@@ -152,6 +152,15 @@ check(
   'every scene is its own separate file',
   new Set(scenesReady.map((s) => s.querySelector('img').getAttribute('src'))).size === 12
 );
+check('every scene is expanded (synopsis, beats, cast, full text)',
+  [...scenes].every((s) => (s.querySelector('.scene-synopsis')?.textContent || '').length > 80
+    && s.querySelectorAll('.scene-beats > div').length === 3
+    && s.querySelectorAll('.scene-cast .cast-chip').length >= 2
+    && (s.querySelector('.scene-full .scene-script')?.textContent || '').length > 300
+    && !!s.querySelector('.scene-full summary')));
+check('scene dialogue is marked up in scenes + library',
+  document.querySelectorAll('.script-dialogue').length >= 40,
+  String(document.querySelectorAll('.script-dialogue').length));
 
 /* ----------------------------- development ------------------------------- */
 check('3 background plates', document.querySelectorAll('#backgroundGrid .plate-card').length === 3);
@@ -207,10 +216,59 @@ document.querySelector('#lbClose').dispatchEvent(new window.MouseEvent('click', 
 await new Promise((r) => setTimeout(r, 320));
 
 /* --------------------------------- nav ---------------------------------- */
-check('10 nav links', document.querySelectorAll('#siteNav a').length === 10, String(document.querySelectorAll('#siteNav a').length));
+check('11 nav links', document.querySelectorAll('#siteNav a').length === 11, String(document.querySelectorAll('#siteNav a').length));
 check('nav toggle exists', !!document.querySelector('#navToggle'));
 document.querySelector('#navToggle').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 check('nav opens on mobile toggle', document.querySelector('#siteNav').classList.contains('is-open'));
+
+/* --------------------- teasers + scenario library ------------------------ */
+const teaserCards = document.querySelectorAll('#teaserGrid .teaser-card');
+check('6 teaser cards', teaserCards.length === 6, String(teaserCards.length));
+check('every teaser has a frame, title and teaser line',
+  [...teaserCards].every((c) => c.querySelector('.teaser-media img')?.getAttribute('src')
+    && c.querySelector('.teaser-title')?.textContent.trim()
+    && (c.querySelector('.teaser-text')?.textContent || '').length > 20));
+const libraryCards = document.querySelectorAll('#libraryList .library-card');
+check('12 scenario library entries', libraryCards.length === 12, String(libraryCards.length));
+check('every library entry has synopsis, 3 beats, teaser line and cast',
+  [...libraryCards].every((c) => (c.querySelector('.library-synopsis')?.textContent || '').length > 80
+    && [...c.querySelectorAll('.library-beats dd')].every((d) => d.textContent.trim().length > 5)
+    && c.querySelectorAll('.library-beats > div').length === 3
+    && (c.querySelector('.library-teaser')?.textContent || '').length > 15
+    && c.querySelectorAll('.cast-chip').length >= 2));
+check('library is ordered by episode 1..12',
+  JSON.stringify([...libraryCards].map((c) => c.querySelector('.library-meta').textContent.match(/Episode (\d+)/)?.[1])) ===
+  JSON.stringify(['1','2','3','4','5','6','7','8','9','10','11','12']));
+
+/* --------------------------- language toggle ----------------------------- */
+const langBtns = document.querySelectorAll('.lang-btn');
+check('PL/EN toggle exists', langBtns.length === 2);
+check('English active by default in this harness',
+  document.querySelector('.lang-btn[data-lang="en"]').getAttribute('aria-pressed') === 'true'
+  && document.querySelector('[data-bind="tagline"]').textContent.trim() === data.project.tagline);
+document.querySelector('.lang-btn[data-lang="pl"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('Polish tagline after PL click',
+  document.querySelector('[data-bind="tagline"]').textContent.trim() === data.project.tagline_pl);
+check('html lang switches to pl', document.documentElement.lang === 'pl');
+check('nav switches to Polish', document.querySelector('#siteNav a').textContent.trim() === 'Postacie');
+check('teaser title switches to Polish',
+  document.querySelector('#teaserGrid .teaser-title')?.textContent.trim() === 'Nocny tramwaj');
+check('library beat labels switch to Polish',
+  document.querySelector('#libraryList .library-beats dt')?.textContent.trim() === 'Cel');
+check('PL button pressed, EN released',
+  document.querySelector('.lang-btn[data-lang="pl"]').getAttribute('aria-pressed') === 'true'
+  && document.querySelector('.lang-btn[data-lang="en"]').getAttribute('aria-pressed') === 'false');
+check('language choice persisted', window.localStorage.getItem('wf-lang') === 'pl');
+check('scenario doc link switches to the Polish file',
+  document.querySelector('[data-scenario-doc]').getAttribute('href') === 'SCENARIUSZ.md'
+  && document.querySelector('[data-scenario-doc]').textContent.trim() === 'Pełny scenariusz (Markdown)');
+document.querySelector('.lang-btn[data-lang="en"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('English restored after EN click',
+  document.querySelector('[data-bind="tagline"]').textContent.trim() === data.project.tagline
+  && document.documentElement.lang === 'en'
+  && document.querySelector('#siteNav a').textContent.trim() === 'Characters');
+check('scenario doc link switches back to the English file',
+  document.querySelector('[data-scenario-doc]').getAttribute('href') === 'SCENARIO.md');
 
 /* ------------------------- every asset resolves ------------------------- */
 const allSrc = [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'));
@@ -234,11 +292,17 @@ const missingFull = Object.values(manifest).filter((m) => !existsSync(path.join(
 check('every lightbox master exists', missingFull.length === 0, String(missingFull.length));
 
 /* --------------------------- required project files --------------------- */
-for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json']) {
+for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py']) {
   check('file present: ' + f, existsSync(path.join(ROOT, f)) && statSync(path.join(ROOT, f)).size > 0);
 }
 
 /* -------------------------------- report -------------------------------- */
+const scenPl = readFileSync(path.join(ROOT, 'SCENARIUSZ.md'), 'utf8');
+const scenEn = readFileSync(path.join(ROOT, 'SCENARIO.md'), 'utf8');
+check('full screenplay PL has 12 episodes', (scenPl.match(/^## Odcinek \d+/gm) || []).length === 12);
+check('full screenplay EN has 12 episodes', (scenEn.match(/^## Episode \d+/gm) || []).length === 12);
+check('screenplay documents contain dialogue', scenPl.includes('**ZOSIA:**') && scenEn.includes('**ZOSIA:**'));
+
 console.error = realWarn;
 console.log('');
 for (const f of fails) console.log('  FAIL  ' + f);

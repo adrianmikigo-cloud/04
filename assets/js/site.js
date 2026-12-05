@@ -81,6 +81,442 @@ function entry(key, title, caption, category) {
   };
 }
 
+/* ---------- i18n (PL / EN) ---------------------------------------------- */
+/* English is the base language of project.json. Every translatable field also
+   carries a `<field>_pl` twin; when Polish is selected the loaded copy of the
+   data is rewritten in place from those twins, so the renderers below stay
+   language-agnostic. UI chrome strings live in the UI dictionary. */
+
+let LANG = 'en';
+let RAW = null;
+
+const UI = {
+  en: {
+    "meta.title": "WARSAW FIVE — Animated Series · Visual Development",
+    "meta.description": "WARSAW FIVE — an original animated series set in Warsaw. Character designs, location and environment art, scene illustrations and the full visual development package.",
+    "skip": "Skip to content",
+    "brand.aria": "WARSAW FIVE — home",
+    "nav.aria": "Sections",
+    "nav.menu": "Menu",
+    "nav.characters": "Characters",
+    "nav.supporting": "Supporting cast",
+    "nav.teasers": "Teasers",
+    "nav.locations": "Locations",
+    "nav.scenes": "Scenes",
+    "nav.library": "Scenario library",
+    "nav.props": "Props",
+    "nav.vehicles": "Vehicles",
+    "nav.styles": "Style studies",
+    "nav.development": "Development",
+    "nav.process": "Process",
+    "hero.kicker": "Original animated series · Season 01 in development",
+    "hero.meet": "Meet the five",
+    "hero.browse": "Browse the gallery",
+    "hero.posterAria": "Season one poster",
+    "hero.posterTag": "Season 01 · Poster",
+    "hero.pieces": "pieces of art",
+    "overview.eyebrow": "The project",
+    "overview.title": "A city that keeps a map of itself — and someone has been erasing it.",
+    "overview.p1": "<strong>WARSAW FIVE</strong> follows five teenagers from five different Warsaw districts who discover that the city is drawing a map of its own history. Every street they can name is on it; every street that was demolished is missing.",
+    "overview.p2": "This package is the complete visual development for the first season: five character designs with portraits and full-body turnaround poses, six painted locations, five key scene illustrations, style explorations, concept art and a documented production process.",
+    "fact.format": "Format",
+    "fact.audience": "Audience",
+    "fact.setting": "Setting",
+    "fact.status": "Status",
+    "side.inside": "What is inside",
+    "side.notesTitle": "Production notes",
+    "side.notes": "All artwork is original and produced for this project. Images are curated at production preview resolution; full-resolution masters are kept outside the web build.",
+    "side.readme": "Read the full project README",
+    "characters.eyebrow": "Character design",
+    "characters.title": "The Five",
+    "characters.sub": "Five kids, five districts, five reasons to lie. Portraits and full-body designs for every member of the ensemble.",
+    "support.eyebrow": "Supporting cast",
+    "support.title": "The adults in the way",
+    "support.sub": "Three faces outside the group. Nobody here is a villain — they are people with their own version of the city, and one of those versions erases someone.",
+    "locations.eyebrow": "Locations & environment",
+    "locations.title": "Warsaw, painted",
+    "locations.sub": "Six locations that carry the season. Each one is built from the same photographic reference plate so the city stays consistent from episode to episode.",
+    "scenes.eyebrow": "Scene illustrations",
+    "scenes.title": "Five frames from Season 01",
+    "scenes.sub": "Key moments painted as finished frames — now expanded with episode, cast, beats and the full scene text for every shot.",
+    "teasers.eyebrow": "Teasers",
+    "teasers.title": "Sixty seconds that hook you",
+    "teasers.sub": "Six hooks from Season 01 — one frame and one line each. Click a teaser to see its frame full size, or open the scenario library below for the full beat.",
+    "library.eyebrow": "Scenario library",
+    "library.title": "Season 01, scene by scene",
+    "library.sub": "The full screenplay backbone: every key scene with its episode, location, cast, goal, conflict and turning point — plus the teaser line that sells it.",
+    "backgrounds.eyebrow": "Backgrounds",
+    "backgrounds.title": "Reusable city plates",
+    "backgrounds.sub": "Painted once, reused all season. Clean plates with no foreground action, keyed to the same landmark list as every other frame.",
+    "props.eyebrow": "Props & hero objects",
+    "props.title": "The things they carry",
+    "props.sub": "Designed on the same neutral studio ground as the characters, so a prop can be dropped into any shot and still catch the same key light.",
+    "vehicles.eyebrow": "Vehicle design",
+    "vehicles.title": "How they move through the city",
+    "vehicles.sub": "Two vehicles carry the whole season — one that should not exist at 1 a.m., and one that should not be running at all.",
+    "styles.eyebrow": "Illustration & style",
+    "styles.title": "One city, ten ways to paint it",
+    "styles.sub": "A single drone frame of Śródmieście pushed through ten rendering styles while the look of the series was still open. Same buildings, same camera, ten different answers — each one a separate image.",
+    "styles.footnote": "Every study keeps the identical composition — Palace of Culture with its clock tower and spire to the right, the twisted glass tower left of centre, the station hall far left, the roundabout, the tram tracks and the lawn squares. Only the rendering changes, which is how the background team compares candidates without losing the location.",
+    "development.eyebrow": "Visual development",
+    "development.title": "Concept art & reference",
+    "development.sub": "The studies that decided the look — including the ones that were rejected.",
+    "process.eyebrow": "Behind the scenes",
+    "process.title": "How a frame gets made",
+    "process.sub": "A short, honest look at the process used for every image in this portfolio.",
+    "gallery.eyebrow": "Everything",
+    "gallery.title": "Full gallery",
+    "gallery.sub": "Every piece in the package. Click any image to view it full size.",
+    "gallery.empty": "No images in this category.",
+    "gallery.filterAria": "Filter gallery",
+    "gallery.all": "All",
+    "footer.aria": "Footer",
+    "footer.overview": "Overview",
+    "footer.styles": "Styles",
+    "footer.gallery": "Gallery",
+    "footer.note": "Visual development package",
+    "footer.legal": "Adrian Miki Studio. All artwork original to this project.",
+    "lb.label": "Image viewer",
+    "lb.download": "Download",
+    "lb.close": "Close viewer",
+    "lb.prev": "Previous image",
+    "lb.next": "Next image",
+    "boot.error": "Project data could not be loaded. If you opened this file directly, serve it over HTTP instead.",
+    "ov.characters": "Character designs",
+    "ov.portraits": "Portraits",
+    "ov.supporting": "Supporting cast",
+    "ov.modelsheets": "Model sheets",
+    "ov.locations": "Locations & environments",
+    "ov.scenes": "Scene illustrations",
+    "ov.backgrounds": "Background plates",
+    "ov.expressions": "Expression studies",
+    "ov.props": "Props & hero objects",
+    "ov.vehicles": "Vehicle designs",
+    "ov.styles": "Style studies",
+    "ov.concept": "Concept art studies",
+    "char.portraitTag": "Portrait",
+    "char.fullBodyTag": "Full body",
+    "char.modelSheet": "Model sheet · four views",
+    "char.poseSheet": "Pose study · five figures",
+    "char.exprSheet": "Expression study · eight faces",
+    "char.years": "years old",
+    "char.expression": "Expression",
+    "char.paletteAria": "Character colour palette",
+    "char.portraitAria": "View {name} portrait full size",
+    "char.bodyAria": "View {name} full-body design full size",
+    "char.turnaroundAria": "View the {name} four-view model sheet full size",
+    "char.sheetAria": "View {name} — {label} full size",
+    "alt.portraitOf": "Portrait of",
+    "alt.characterPortrait": "Character portrait of",
+    "alt.viewFull": "View {name} full size",
+    "alt.locationAlt": "{name}, {district}, Warsaw",
+    "scene.inProduction": "In production",
+    "scene.pendingNote": "This frame is still in the paint queue.",
+    "scene.pendingAria": "{title} — illustration in production",
+    "scene.word": "Scene",
+    "scene.viewFrame": "View the illustration {title} full size",
+    "duo.inProductionAria": "{title} — in production",
+    "plate.seamless": "Seamless reuse",
+    "prop.storyObject": "Story object",
+    "style.renderingOf": "{title} rendering of Śródmieście, Warsaw",
+    "style.openAria": "Open style study {title} full size",
+    "reference.fallback": "Reference plate",
+    "process.bts": "Behind the scenes",
+    "gal.charCaption": "Character design, full figure",
+    "gal.turnaroundCaption": "Four-view turnaround: front, three-quarter, profile, back",
+    "gal.posesCaption": "Five full-body poses · {note}",
+    "gal.exprsCaption": "Eight head studies · {note}",
+    "gal.exprCaption": "Expression study · {note}",
+    "gal.keyArtTitle": "Key Art — Warsaw at Dusk",
+    "gal.keyArtCaption": "Main series key art",
+    "gal.modelSheet": "Model Sheet",
+    "gal.poseSheet": "Pose Sheet",
+    "gal.exprSheet": "Expression Sheet",
+    "gal.styleCaption": "Style study · Śródmieście",
+    "gallery.openAria": "Open {title} full size",
+    "cat.Characters": "Characters",
+    "cat.Locations": "Locations",
+    "cat.Scenes": "Scenes",
+    "cat.Backgrounds": "Backgrounds",
+    "cat.Styles": "Styles",
+    "cat.Concept art": "Concept art",
+    "cat.Process": "Process",
+    "cat.Reference": "Reference",
+    "cat.Props": "Props",
+    "cat.Vehicles": "Vehicles",
+    "cat.Cast": "Cast",
+    "cat.Cover": "Cover",
+    "trait.Wants": "Wants",
+    "trait.Fears": "Fears",
+    "trait.Flaw": "Flaw",
+    "trait.Signature": "Signature",
+    "teaser.openAria": "View teaser frame {title} full size",
+    "teasers.cta": "Open in the scenario library",
+    "library.episode": "Episode",
+    "library.goal": "Goal",
+    "library.conflict": "Conflict",
+    "library.turn": "Turning point",
+    "library.cast": "Cast",
+    "scene.fullScenario": "Full screenplay (Markdown)",
+    "scene.readFull": "Read the full scene",
+  },
+  pl: {
+    "meta.title": "WARSAW FIVE — serial animowany · rozwój wizualny",
+    "meta.description": "WARSAW FIVE — oryginalny serial animowany osadzony w Warszawie. Projekty postaci, lokacje i scenografie, ilustracje scen oraz cały pakiet rozwoju wizualnego.",
+    "skip": "Przejdź do treści",
+    "brand.aria": "WARSAW FIVE — strona główna",
+    "nav.aria": "Sekcje",
+    "nav.menu": "Menu",
+    "nav.characters": "Postacie",
+    "nav.supporting": "Bohaterowie drugoplanowi",
+    "nav.teasers": "Zajawki",
+    "nav.locations": "Lokacje",
+    "nav.scenes": "Sceny",
+    "nav.library": "Biblioteka scenariusza",
+    "nav.props": "Rekwizyty",
+    "nav.vehicles": "Pojazdy",
+    "nav.styles": "Studia stylu",
+    "nav.development": "Rozwój wizualny",
+    "nav.process": "Proces",
+    "hero.kicker": "Oryginalny serial animowany · Sezon 01 w produkcji",
+    "hero.meet": "Poznaj piątkę",
+    "hero.browse": "Przeglądaj galerię",
+    "hero.posterAria": "Plakat pierwszego sezonu",
+    "hero.posterTag": "Sezon 01 · Plakat",
+    "hero.pieces": "dzieł sztuki",
+    "overview.eyebrow": "Projekt",
+    "overview.title": "Miasto, które trzyma własną mapę — a ktoś ją wymazuje.",
+    "overview.p1": "<strong>WARSAW FIVE</strong> opowiada o pięciorgu nastolatków z pięciu różnych dzielnic Warszawy, którzy odkrywają, że miasto rysuje mapę własnej historii. Każda ulica, którą potrafią nazwać, na niej jest; każdej ulicy, którą zburzono, na niej brakuje.",
+    "overview.p2": "Ten pakiet to kompletny rozwój wizualny pierwszego sezonu: projekty pięciorga postaci z portretami i pozami obrotowymi całego ciała, sześć namalowanych lokacji, pięć kluczowych ilustracji scen, studia stylu, sztuka koncepcyjna i udokumentowany proces produkcji.",
+    "fact.format": "Format",
+    "fact.audience": "Widownia",
+    "fact.setting": "Miejsce akcji",
+    "fact.status": "Status",
+    "side.inside": "Co jest w środku",
+    "side.notesTitle": "Uwagi produkcyjne",
+    "side.notes": "Cała grafika jest oryginalna i powstała na potrzeby tego projektu. Obrazy są prezentowane w rozdzielczości podglądu produkcyjnego; oryginały w pełnej rozdzielczości znajdują się poza wersją internetową.",
+    "side.readme": "Przeczytaj pełny README projektu",
+    "characters.eyebrow": "Projekt postaci",
+    "characters.title": "Piątka",
+    "characters.sub": "Pięcioro dzieci, pięć dzielnic, pięć powodów, by kłamać. Portrety i projekty całego ciała dla każdego członka zespołu.",
+    "support.eyebrow": "Bohaterowie drugoplanowi",
+    "support.title": "Dorośli na drodze",
+    "support.sub": "Trzy twarze spoza grupy. Nikt tu nie jest złoczyńcą — to ludzie z własną wersją miasta, a jedna z tych wersji kogoś wymazuje.",
+    "locations.eyebrow": "Lokacje i otoczenie",
+    "locations.title": "Warszawa malowana",
+    "locations.sub": "Sześć lokacji, które niosą sezon. Każda zbudowana z tej samej planszy fotograficznej, żeby miasto było spójne z odcinka na odcinek.",
+    "scenes.eyebrow": "Ilustracje scen",
+    "scenes.title": "Pięć kadrów z sezonu 01",
+    "scenes.sub": "Kluczowe momenty namalowane jako gotowe kadry — teraz rozwinięte o odcinek, obsadę, beaty i pełny tekst każdej sceny.",
+    "teasers.eyebrow": "Zajawki",
+    "teasers.title": "Sześćdziesiąt sekund, które wciągają",
+    "teasers.sub": "Sześć haczyków z sezonu 01 — po jednym kadrze i jednej linii każdy. Kliknij zajawkę, aby zobaczyć jej kadr w pełnym rozmiarze, albo otwórz bibliotekę scenariusza poniżej, aby poznać cały beat.",
+    "library.eyebrow": "Biblioteka scenariusza",
+    "library.title": "Sezon 01, scena po scenie",
+    "library.sub": "Pełny szkielet scenariusza: każda kluczowa scena z odcinkiem, lokacją, obsadą, celem, konfliktem i punktem zwrotnym — oraz linia zajawki, która ją sprzedaje.",
+    "backgrounds.eyebrow": "Tła",
+    "backgrounds.title": "Wielorazowe plansze miasta",
+    "backgrounds.sub": "Namalowane raz, używane przez cały sezon. Czyste plansze bez akcji na pierwszym planie, dopasowane do tej samej listy punktów orientacyjnych co każdy inny kadr.",
+    "props.eyebrow": "Rekwizyty i przedmioty fabularne",
+    "props.title": "Rzeczy, które noszą",
+    "props.sub": "Zaprojektowane na tym samym neutralnym tle studyjnym co postacie, dzięki czemu rekwizyt można wstawić do dowolnego ujęcia, a on i tak złapie to samo światło kluczowe.",
+    "vehicles.eyebrow": "Projekty pojazdów",
+    "vehicles.title": "Jak poruszają się po mieście",
+    "vehicles.sub": "Dwa pojazdy niosą cały sezon — jeden, który o 1:00 w nocy nie powinien istnieć, i jeden, który w ogóle nie powinien jeździć.",
+    "styles.eyebrow": "Ilustracja i styl",
+    "styles.title": "Jedno miasto, dziesięć sposobów malowania",
+    "styles.sub": "Jeden kadr z drona Śródmieścia przepuszczony przez dziesięć stylów renderowania, gdy wygląd serialu był jeszcze otwarty. Te same budynki, ta sama kamera, dziesięć różnych odpowiedzi — każda jako osobny obraz.",
+    "styles.footnote": "Każde studium zachowuje identyczną kompozycję — Pałac Kultury z wieżą zegarową i iglicą po prawej, skręcona szklana wieża na lewo od środka, hala dworca daleko po lewej, rondo, tory tramwajowe i trawniki. Zmienia się tylko renderowanie — tak zespół teł porównuje kandydatów bez utraty lokacji.",
+    "development.eyebrow": "Rozwój wizualny",
+    "development.title": "Sztuka koncepcyjna i referencje",
+    "development.sub": "Studia, które zdecydowały o wyglądzie — włącznie z tymi odrzuconymi.",
+    "process.eyebrow": "Za kulisami",
+    "process.title": "Jak powstaje kadr",
+    "process.sub": "Krótki, uczciwy wgląd w proces użyty dla każdego obrazu w tym portfolio.",
+    "gallery.eyebrow": "Wszystko",
+    "gallery.title": "Pełna galeria",
+    "gallery.sub": "Każdy element pakietu. Kliknij dowolny obraz, aby zobaczyć go w pełnym rozmiarze.",
+    "gallery.empty": "Brak obrazów w tej kategorii.",
+    "gallery.filterAria": "Filtruj galerię",
+    "gallery.all": "Wszystko",
+    "footer.aria": "Stopka",
+    "footer.overview": "Przegląd",
+    "footer.styles": "Style",
+    "footer.gallery": "Galeria",
+    "footer.note": "Pakiet rozwoju wizualnego",
+    "footer.legal": "Adrian Miki Studio. Cała grafika oryginalna dla tego projektu.",
+    "lb.label": "Przeglądarka obrazów",
+    "lb.download": "Pobierz",
+    "lb.close": "Zamknij przeglądarkę",
+    "lb.prev": "Poprzedni obraz",
+    "lb.next": "Następny obraz",
+    "boot.error": "Nie udało się wczytać danych projektu. Jeśli otworzyłeś ten plik bezpośrednio, serwuj go przez HTTP.",
+    "ov.characters": "Projekty postaci",
+    "ov.portraits": "Portrety",
+    "ov.supporting": "Bohaterowie drugoplanowi",
+    "ov.modelsheets": "Plansze modeli",
+    "ov.locations": "Lokacje i otoczenie",
+    "ov.scenes": "Ilustracje scen",
+    "ov.backgrounds": "Plansze teł",
+    "ov.expressions": "Studia ekspresji",
+    "ov.props": "Rekwizyty i przedmioty fabularne",
+    "ov.vehicles": "Projekty pojazdów",
+    "ov.styles": "Studia stylu",
+    "ov.concept": "Studia sztuki koncepcyjnej",
+    "char.portraitTag": "Portret",
+    "char.fullBodyTag": "Cała postać",
+    "char.modelSheet": "Plansza modelu · cztery widoki",
+    "char.poseSheet": "Studium pozy · pięć figur",
+    "char.exprSheet": "Studium ekspresji · osiem twarzy",
+    "char.years": "lat",
+    "char.expression": "Ekspresja",
+    "char.paletteAria": "Paleta kolorów postaci",
+    "char.portraitAria": "Zobacz portret {name} w pełnym rozmiarze",
+    "char.bodyAria": "Zobacz projekt całej postaci {name} w pełnym rozmiarze",
+    "char.turnaroundAria": "Zobacz planszę modelu {name} (cztery widoki) w pełnym rozmiarze",
+    "char.sheetAria": "Zobacz {name} — {label} w pełnym rozmiarze",
+    "alt.portraitOf": "Portret",
+    "alt.characterPortrait": "Portret postaci",
+    "alt.viewFull": "Zobacz {name} w pełnym rozmiarze",
+    "alt.locationAlt": "{name}, {district}, Warszawa",
+    "scene.inProduction": "W produkcji",
+    "scene.pendingNote": "Ten kadr wciąż czeka w kolejce malarskiej.",
+    "scene.pendingAria": "{title} — ilustracja w produkcji",
+    "scene.word": "Scena",
+    "scene.viewFrame": "Zobacz ilustrację {title} w pełnym rozmiarze",
+    "duo.inProductionAria": "{title} — w produkcji",
+    "plate.seamless": "Wielorazowe użycie",
+    "prop.storyObject": "Obiekt fabularny",
+    "style.renderingOf": "{title} — Śródmieście, Warszawa",
+    "style.openAria": "Otwórz studium stylu {title} w pełnym rozmiarze",
+    "reference.fallback": "Plansza referencyjna",
+    "process.bts": "Za kulisami",
+    "gal.charCaption": "Projekt postaci, cała sylwetka",
+    "gal.turnaroundCaption": "Obrót w czterech widokach: przód, trzy czwarte, profil, tył",
+    "gal.posesCaption": "Pięć poz całego ciała · {note}",
+    "gal.exprsCaption": "Osiem studiów głowy · {note}",
+    "gal.exprCaption": "Studium ekspresji · {note}",
+    "gal.keyArtTitle": "Grafika główna — Warszawa o zmierzchu",
+    "gal.keyArtCaption": "Główna grafika serialu",
+    "gal.modelSheet": "Plansza modelu",
+    "gal.poseSheet": "Plansza pozy",
+    "gal.exprSheet": "Plansza ekspresji",
+    "gal.styleCaption": "Studium stylu · Śródmieście",
+    "gallery.openAria": "Otwórz {title} w pełnym rozmiarze",
+    "cat.Characters": "Postacie",
+    "cat.Locations": "Lokacje",
+    "cat.Scenes": "Sceny",
+    "cat.Backgrounds": "Tła",
+    "cat.Styles": "Style",
+    "cat.Concept art": "Sztuka koncepcyjna",
+    "cat.Process": "Proces",
+    "cat.Reference": "Referencje",
+    "cat.Props": "Rekwizyty",
+    "cat.Vehicles": "Pojazdy",
+    "cat.Cast": "Obsada",
+    "cat.Cover": "Okładka",
+    "trait.Wants": "Chce",
+    "trait.Fears": "Boi się",
+    "trait.Flaw": "Słabość",
+    "trait.Signature": "Znak rozpoznawczy",
+    "teaser.openAria": "Zobacz kadr zajawki {title} w pełnym rozmiarze",
+    "teasers.cta": "Otwórz w bibliotece scenariusza",
+    "library.episode": "Odcinek",
+    "library.goal": "Cel",
+    "library.conflict": "Konflikt",
+    "library.turn": "Punkt zwrotny",
+    "library.cast": "Obsada",
+    "scene.fullScenario": "Pełny scenariusz (Markdown)",
+    "scene.readFull": "Przeczytaj pełną scenę",
+  },
+};
+
+/** UI string with {param} interpolation, falling back to English, then the key. */
+function t(key, params) {
+  let v = (UI[LANG] && UI[LANG][key]) || UI.en[key] || key;
+  if (params) {
+    for (const [k, val] of Object.entries(params)) {
+      v = v.split('{' + k + '}').join(String(val ?? ''));
+    }
+  }
+  return v;
+}
+
+/** Display label for a gallery category (internal keys stay English). */
+function tCat(cat) {
+  return LANG === 'pl' ? (UI.pl['cat.' + cat] || cat) : cat;
+}
+
+/** ?lang= wins, then the saved choice, then the browser language, else EN. */
+function detectLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'pl' || q === 'en') return q;
+  } catch (e) { /* no location (tests) — fall through */ }
+  try {
+    const saved = window.localStorage.getItem('wf-lang');
+    if (saved === 'pl' || saved === 'en') return saved;
+  } catch (e) { /* storage unavailable — fall through */ }
+  const nav = (typeof navigator !== 'undefined' && navigator.language) || '';
+  return nav.toLowerCase().startsWith('pl') ? 'pl' : 'en';
+}
+
+/** Rewrite a loaded copy of the data in place: every `<field>_pl` twin wins. */
+function localizeData(obj) {
+  if (!obj || typeof obj !== 'object') return;
+  for (const k of Object.keys(obj)) {
+    if (k.endsWith('_pl')) continue;
+    const plKey = k + '_pl';
+    if (plKey in obj) {
+      const plVal = obj[plKey];
+      if (plVal !== undefined && plVal !== null && plVal !== '') obj[k] = plVal;
+    }
+  }
+  for (const v of Object.values(obj)) localizeData(v);
+}
+
+/** Fresh copy of the raw data, localized when Polish is active. */
+function applyLangToData() {
+  if (!RAW) return;
+  DATA = JSON.parse(JSON.stringify(RAW));
+  if (LANG === 'pl') localizeData(DATA);
+}
+
+/** Static HTML strings, <html lang>, title/meta and the toggle state. */
+function applyStaticI18n() {
+  $$('[data-i18n]').forEach((el) => {
+    const v = t(el.dataset.i18n);
+    if (v !== el.dataset.i18n) el.innerHTML = v;
+  });
+  $$('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+  document.documentElement.lang = LANG;
+  document.title = t('meta.title');
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', t('meta.description'));
+  $$('.lang-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  $$('[data-scenario-doc]').forEach((a) => {
+    a.href = LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md';
+    a.textContent = t('scene.fullScenario');
+  });
+}
+
+/** Switch language in place: persist, re-localize data, re-render everything. */
+function setLang(lang) {
+  if (lang !== 'pl' && lang !== 'en') return;
+  LANG = lang;
+  try { window.localStorage.setItem('wf-lang', lang); } catch (e) { /* ignore */ }
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.set('lang', lang);
+    window.history.replaceState(null, '', u.toString());
+  } catch (e) { /* ignore */ }
+  applyLangToData();
+  applyStaticI18n();
+  renderAll();
+}
+
 /* ---------- render: overview -------------------------------------------- */
 
 function renderOverview() {
@@ -90,18 +526,18 @@ function renderOverview() {
   });
 
   const counts = [
-    ['Character designs', DATA.characters.length],
-    ['Portraits', DATA.characters.length],
-    ['Supporting cast', (DATA.supporting || []).length],
-    ['Model sheets', DATA.characters.filter((c) => c.turnaround).length],
-    ['Locations & environments', DATA.locations.length],
-    ['Scene illustrations', DATA.scenes.filter((s) => !s.pending).length],
-    ['Background plates', DATA.backgrounds.length],
-    ['Expression studies', DATA.characters.filter((c) => c.expression).length],
-    ['Props & hero objects', (DATA.props || []).length],
-    ['Vehicle designs', (DATA.vehicles || []).length],
-    ['Style studies', DATA.styles.length],
-    ['Concept art studies', DATA.conceptArt.filter((i) => !i.pending).length],
+    [t('ov.characters'), DATA.characters.length],
+    [t('ov.portraits'), DATA.characters.length],
+    [t('ov.supporting'), (DATA.supporting || []).length],
+    [t('ov.modelsheets'), DATA.characters.filter((c) => c.turnaround).length],
+    [t('ov.locations'), DATA.locations.length],
+    [t('ov.scenes'), DATA.scenes.filter((s) => !s.pending).length],
+    [t('ov.backgrounds'), DATA.backgrounds.length],
+    [t('ov.expressions'), DATA.characters.filter((c) => c.expression).length],
+    [t('ov.props'), (DATA.props || []).length],
+    [t('ov.vehicles'), (DATA.vehicles || []).length],
+    [t('ov.styles'), DATA.styles.length],
+    [t('ov.concept'), DATA.conceptArt.filter((i) => !i.pending).length],
   ];
   const list = $('#insideList');
   if (list) {
@@ -127,7 +563,7 @@ function renderCharacters() {
       return `<a class="strip-card reveal" href="#character-${esc(c.id)}" data-character="${esc(c.id)}"
           aria-label="${esc(c.name)} — ${esc(c.role)}">
           ${fill('characters/portraits/' + (c.slug || c.id) + '-portrait.png', {
-            alt: 'Portrait of ' + c.name,
+            alt: t('alt.portraitOf') + ' ' + c.name,
             sizes: '(max-width: 720px) 45vw, 20vw',
           })}
           <figcaption>
@@ -143,7 +579,7 @@ function renderCharacters() {
       const portrait = art('characters/portraits/' + (c.slug || c.id) + '-portrait.png');
       const full = art('characters/full-body/' + (c.slug || c.id) + '-full-body.png');
       const traits = (c.traits || [])
-        .map((t) => `<div><dt>${esc(t.label)}</dt><dd>${esc(t.value)}</dd></div>`)
+        .map((tr) => `<div><dt>${esc(t('trait.' + tr.label))}</dt><dd>${esc(tr.value)}</dd></div>`)
         .join('');
       const palette = (c.palette || []).map((p) => `<i style="background:${esc(p)}" title="${esc(p)}"></i>`).join('');
 
@@ -151,57 +587,57 @@ function renderCharacters() {
         <div class="profile-media">
           <div class="profile-pair">
             <figure class="media-frame" data-art="portrait:${esc(c.id)}" tabindex="0" role="button"
-              aria-label="View ${esc(c.name)} portrait full size">
+              aria-label="${esc(t('char.portraitAria', { name: c.name }))}">
               ${fill('characters/portraits/' + (c.slug || c.id) + '-portrait.png', {
-                alt: 'Character portrait of ' + c.name + ', ' + c.role,
+                alt: t('alt.characterPortrait') + ' ' + c.name + ', ' + c.role,
                 sizes: '(max-width: 900px) 45vw, 22vw',
               })}
-              <span class="media-tag">Portrait</span>
+              <span class="media-tag">${t('char.portraitTag')}</span>
             </figure>
             <figure class="media-frame" data-art="body:${esc(c.id)}" tabindex="0" role="button"
-              aria-label="View ${esc(c.name)} full-body design full size">
+              aria-label="${esc(t('char.bodyAria', { name: c.name }))}">
               ${fill('characters/full-body/' + (c.slug || c.id) + '-full-body.png', {
                 alt: 'Full-body character design of ' + c.name,
                 sizes: '(max-width: 900px) 45vw, 22vw',
               })}
-              <span class="media-tag">Full body</span>
+              <span class="media-tag">${t('char.fullBodyTag')}</span>
             </figure>
           </div>
           ${
             c.turnaround
               ? `<div class="turnaround-block">
-                   <p class="turnaround-label">Model sheet · four views</p>
+                   <p class="turnaround-label">${t('char.modelSheet')}</p>
                    <div class="turnaround-media" data-art="turnaround:${esc(c.id)}" tabindex="0" role="button"
-                     aria-label="View the ${esc(c.name)} four-view model sheet full size">
+                     aria-label="${esc(t('char.turnaroundAria', { name: c.name }))}">
                      ${fill(c.turnaround.file, {
-                       alt: c.name + ' — front, three-quarter, profile and back views',
+                       alt: c.name + ' — ' + t('gal.turnaroundCaption'),
                        sizes: '(max-width: 900px) 92vw, 40vw',
                      })}
                    </div>
                  </div>`
               : ''
           }
-          ${sheetBlock(c, 'poses', 'Pose study · five figures')}
-          ${sheetBlock(c, 'expressions', 'Expression study · eight faces')}
+          ${sheetBlock(c, 'poses', t('char.poseSheet'))}
+          ${sheetBlock(c, 'expressions', t('char.exprSheet'))}
         </div>
         <div class="profile-body">
           <p class="profile-index">${String(i + 1).padStart(2, '0')} — ${esc(c.district)}</p>
           <h3 class="profile-name">${esc(c.name)}</h3>
-          <p class="profile-role">${esc(c.role)} · ${esc(c.age)} years old</p>
+          <p class="profile-role">${esc(c.role)} · ${esc(c.age)} ${t('char.years')}</p>
           <p class="profile-epithet">${esc(c.epithet)}</p>
           <p class="profile-bio">${esc(c.bio)}</p>
           ${
             c.expression
               ? `<div class="expression-block">
                    <div class="expression-media" data-art="expression:${esc(c.id)}" tabindex="0" role="button"
-                     aria-label="View the ${esc(c.expression.title)} expression study full size">
+                     aria-label="${esc(t('alt.viewFull', { name: c.name + ' — ' + c.expression.title }))}">
                      ${fill(c.expression.file, {
                        alt: c.name + ' — ' + c.expression.title + ' expression study',
                        sizes: '(max-width: 900px) 92vw, 34vw',
                      })}
                    </div>
                    <div class="expression-copy">
-                     <p class="expression-label">Expression · ${esc(c.expression.title)}</p>
+                     <p class="expression-label">${t('char.expression')} · ${esc(c.expression.title)}</p>
                      <p class="expression-note">${esc(c.expression.note)}</p>
                    </div>
                  </div>`
@@ -209,7 +645,7 @@ function renderCharacters() {
           }
           <dl class="trait-grid">${traits}</dl>
           <div class="profile-foot">
-            <div class="palette" aria-label="Character colour palette">${palette}</div>
+            <div class="palette" aria-label="${esc(t('char.paletteAria'))}">${palette}</div>
             <span class="profile-tier">${esc(c.voice)}</span>
           </div>
         </div>
@@ -227,7 +663,7 @@ function sheetBlock(c, kind, label) {
   return `<div class="sheet-block">
       <p class="sheet-label">${esc(label)}</p>
       <div class="sheet-media" data-art="sheet:${esc(c.id)}:${kind}" tabindex="0" role="button"
-        aria-label="View the ${esc(c.name)} ${esc(kind)} sheet full size">
+        aria-label="${esc(t('char.sheetAria', { name: c.name, label }))}">
         ${fill(sheet.file, {
           alt: c.name + ' — ' + label.toLowerCase(),
           sizes: '(max-width: 900px) 92vw, 40vw',
@@ -243,9 +679,9 @@ function renderSupport() {
   grid.innerHTML = DATA.supporting
     .map((c) => `<article class="support-card reveal">
         <div class="support-media" data-art="support:${esc(c.id)}" tabindex="0" role="button"
-          aria-label="View ${esc(c.name)} portrait full size">
+          aria-label="${esc(t('char.portraitAria', { name: c.name }))}">
           ${fill(c.file, {
-            alt: 'Portrait of ' + c.name,
+            alt: t('alt.portraitOf') + ' ' + c.name,
             sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw',
           })}
         </div>
@@ -267,9 +703,9 @@ function renderLocations() {
     .map((l) => {
       return `<article class="location-card reveal">
         <div class="location-media" data-art="location:${esc(l.id)}" tabindex="0" role="button"
-          aria-label="View ${esc(l.name)} full size">
+          aria-label="${esc(t('alt.viewFull', { name: l.name }))}">
           ${fill(l.file, {
-            alt: l.name + ', ' + l.district + ', Warsaw',
+            alt: t('alt.locationAlt', { name: l.name, district: l.district }),
             sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 32vw',
           })}
         </div>
@@ -284,6 +720,54 @@ function renderLocations() {
     .join('');
 }
 
+/** Cast chips (links to profiles) shared by the scenes + library renderers. */
+function castChips(s) {
+  const byId = {};
+  [...DATA.characters, ...(DATA.supporting || [])].forEach((c) => { byId[c.id] = c; });
+  return (s.characters || [])
+    .map((id) => {
+      const c = byId[id];
+      if (!c) return '';
+      const isMain = DATA.characters.some((x) => x.id === id);
+      const href = isMain ? '#character-' + esc(c.id) : '#support';
+      return `<a class="cast-chip" href="${href}">${esc(c.shortName || c.name)}</a>`;
+    })
+    .join('');
+}
+
+/** Goal / conflict / turning-point beats as a definition list. */
+function beatsHtml(s, cls) {
+  const b = s.beats || {};
+  if (!b.goal && !b.conflict && !b.turn) return '';
+  return `<dl class="${cls}">
+    <div><dt>${t('library.goal')}</dt><dd>${esc(b.goal || '')}</dd></div>
+    <div><dt>${t('library.conflict')}</dt><dd>${esc(b.conflict || '')}</dd></div>
+    <div><dt>${t('library.turn')}</dt><dd>${esc(b.turn || '')}</dd></div>
+  </dl>`;
+}
+
+/** Full screenplay scene text: headings, action paragraphs and dialogue. */
+function scriptHtml(s) {
+  const text = s.script || '';
+  if (!text) return '';
+  const paras = text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      if (/^(INT\.|EXT\.|WN\.|ZEWN\.)/.test(line)) {
+        return `<p class="script-heading">${esc(line)}</p>`;
+      }
+      const m = line.match(/^([A-ZĄĆĘŁŃÓŚŹŻ][A-ZĄĆĘŁŃÓŚŹŻ .'-]{1,28}):\s+(.*)$/);
+      if (m) {
+        return `<p class="script-dialogue"><span class="script-speaker">${esc(m[1])}</span>${esc(m[2])}</p>`;
+      }
+      return `<p>${esc(line)}</p>`;
+    })
+    .join('');
+  return paras ? `<div class="scene-script">${paras}</div>` : '';
+}
+
 /* ---------- render: scenes ---------------------------------------------- */
 
 function renderScenes() {
@@ -294,15 +778,15 @@ function renderScenes() {
       return `<article class="scene reveal">
         ${
           s.pending
-            ? `<div class="scene-media is-pending" aria-label="${esc(s.title)} — illustration in production">
+            ? `<div class="scene-media is-pending" aria-label="${esc(t('scene.pendingAria', { title: s.title }))}">
                  <div class="pending-slot">
-                   <span class="pending-tag">In production</span>
+                   <span class="pending-tag">${t('scene.inProduction')}</span>
                    <p class="pending-text">${esc(s.title)}</p>
-                   <p class="pending-note">This frame is still in the paint queue.</p>
+                   <p class="pending-note">${t('scene.pendingNote')}</p>
                  </div>
                </div>`
             : `<div class="scene-media" data-art="scene:${esc(s.id)}" tabindex="0" role="button"
-                 aria-label="View the illustration ${esc(s.title)} full size">
+                 aria-label="${esc(t('scene.viewFrame', { title: s.title }))}">
                  ${fill(s.file, {
                    alt: s.title + ' — ' + s.caption,
                    sizes: '(max-width: 900px) 92vw, 55vw',
@@ -311,9 +795,16 @@ function renderScenes() {
         }
         <div class="scene-body">
           <span class="scene-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-          <p class="scene-act">${esc(s.act)} · Scene ${i + 1}</p>
+          <p class="scene-act">${esc(s.act || '')} · ${t('scene.word')} ${i + 1}</p>
           <h3 class="scene-title">${esc(s.title)}</h3>
           <p class="scene-caption">${esc(s.caption)}</p>
+          <p class="scene-meta">${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
+          ${s.synopsis ? `<p class="scene-synopsis">${esc(s.synopsis)}</p>` : ''}
+          ${beatsHtml(s, 'scene-beats')}
+          ${s.teaser ? `<blockquote class="library-teaser scene-teaser">${esc(s.teaser)}</blockquote>` : ''}
+          ${s.characters && s.characters.length ? `<div class="library-cast scene-cast">${castChips(s)}</div>` : ''}
+          ${s.script ? `<details class="scene-full"><summary>${t('scene.readFull')}</summary>${scriptHtml(s)}</details>` : ''}
+          <p class="scene-doclink"><a class="text-link" href="${LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md'}" data-scenario-doc>${t('scene.fullScenario')}</a></p>
         </div>
       </article>`;
     })
@@ -328,14 +819,14 @@ function renderDuo(target, items, folder, category, tag) {
   grid.innerHTML = items
     .map((item) => {
       const media = item.pending
-        ? `<div class="duo-media is-pending" aria-label="${esc(item.title)} — in production">
+        ? `<div class="duo-media is-pending" aria-label="${esc(t('duo.inProductionAria', { title: item.title }))}">
              <div class="pending-slot">
-               <span class="pending-tag">In production</span>
+               <span class="pending-tag">${t('scene.inProduction')}</span>
                <p class="pending-text">${esc(item.title)}</p>
              </div>
            </div>`
         : `<div class="duo-media" data-art="${esc(category)}:${esc(item.id)}" tabindex="0" role="button"
-             aria-label="View ${esc(item.title)} full size">
+             aria-label="${esc(t('alt.viewFull', { name: item.title }))}">
              ${fill(item.file || folder + item.id + '.png', {
                alt: item.title,
                sizes: '(max-width: 720px) 92vw, 46vw',
@@ -360,7 +851,7 @@ function renderBackgrounds() {
     .map((b) => {
       return `<article class="plate-card reveal">
         <div class="plate-media" data-art="background:${esc(b.id)}" tabindex="0" role="button"
-          aria-label="View ${esc(b.title)} full size">
+          aria-label="${esc(t('alt.viewFull', { name: b.title }))}">
           ${fill(b.file, {
             alt: b.title,
             sizes: '(max-width: 900px) 92vw, 48vw',
@@ -369,7 +860,7 @@ function renderBackgrounds() {
         <div class="plate-body">
           <div class="plate-head">
             <h3 class="plate-title">${esc(b.title)}</h3>
-            <span class="plate-mode">Seamless reuse</span>
+            <span class="plate-mode">${t('plate.seamless')}</span>
           </div>
           <p class="plate-note">${esc(b.note)}</p>
         </div>
@@ -386,7 +877,7 @@ function renderProps() {
       const owner = p.owner ? DATA.characters.find((c) => c.id === p.owner) : null;
       return `<article class="prop-card reveal">
         <div class="prop-media" data-art="prop:${esc(p.id)}" tabindex="0" role="button"
-          aria-label="View ${esc(p.title)} full size">
+          aria-label="${esc(t('alt.viewFull', { name: p.title }))}">
           ${fill(p.file, {
             alt: p.title,
             sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw',
@@ -395,7 +886,7 @@ function renderProps() {
         <div class="prop-body">
           <div class="prop-head">
             <h3 class="prop-title">${esc(p.title)}</h3>
-            ${owner ? `<span class="prop-owner">${esc(owner.shortName)}</span>` : '<span class="prop-owner">Story object</span>'}
+            ${owner ? `<span class="prop-owner">${esc(owner.shortName)}</span>` : '<span class="prop-owner">' + t('prop.storyObject') + '</span>'}
           </div>
           <p class="prop-note">${esc(p.note)}</p>
         </div>
@@ -410,7 +901,7 @@ function renderVehicles() {
   grid.innerHTML = DATA.vehicles
     .map((v) => `<article class="vehicle-card reveal">
         <div class="vehicle-media" data-art="vehicle:${esc(v.id)}" tabindex="0" role="button"
-          aria-label="View ${esc(v.title)} full size">
+          aria-label="${esc(t('alt.viewFull', { name: v.title }))}">
           ${fill(v.file, {
             alt: v.title + ' — ' + v.role,
             sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 46vw',
@@ -432,9 +923,9 @@ function renderStyles() {
     .map((s, i) => {
       return `<figure class="style-card reveal">
         <button class="style-media" type="button" data-art="style:${esc(s.id)}"
-          aria-label="Open style study ${esc(s.title)} full size">
+          aria-label="${esc(t('style.openAria', { title: s.title }))}">
           ${fill(s.file || 'styles/' + s.id + '.png', {
-            alt: s.title + ' rendering of Śródmieście, Warsaw',
+            alt: t('style.renderingOf', { title: s.title }),
             sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw',
           })}
           <span class="style-badge">${String(i + 1).padStart(2, '0')}</span>
@@ -455,14 +946,14 @@ function renderReference() {
     .map((r) => {
       return `<div class="reference-card reveal">
         <div class="reference-media" data-art="reference:${esc(r.id)}" tabindex="0" role="button"
-          aria-label="View ${esc(r.title)} full size">
+          aria-label="${esc(t('alt.viewFull', { name: r.title }))}">
           ${fill(r.file || 'reference/' + r.id + '.png', {
             alt: r.title,
             sizes: '(max-width: 900px) 92vw, 55vw',
           })}
         </div>
         <div class="reference-body">
-          <p class="reference-tag">${esc(r.source || 'Reference plate')}</p>
+          <p class="reference-tag">${esc(r.source || t('reference.fallback'))}</p>
           <h3 class="reference-title">${esc(r.title)}</h3>
           <p class="reference-note">${esc(r.note)}</p>
         </div>
@@ -480,19 +971,78 @@ function renderProcess() {
       const a = item.file || `behind-the-scenes/${item.id}.png`;
       return `<article class="process-layout reveal ${i > 0 ? 'process-layout--reverse' : ''}">
         <div class="process-media" data-art="bts:${esc(item.id)}" tabindex="0" role="button"
-          aria-label="View ${esc(item.title)} full size">
+          aria-label="${esc(t('alt.viewFull', { name: item.title }))}">
           ${fill(item.file || a, {
             alt: item.title,
             sizes: '(max-width: 900px) 92vw, 58vw',
           })}
         </div>
         <div class="process-body">
-          <p class="eyebrow" style="margin-bottom:.4rem">Behind the scenes · ${String(i + 1).padStart(2, '0')}</p>
+          <p class="eyebrow" style="margin-bottom:.4rem">${t('process.bts')} · ${String(i + 1).padStart(2, '0')}</p>
           <h3 class="duo-title">${esc(item.title)}</h3>
           <p class="duo-note" style="margin-top:.6rem">${esc(item.note)}</p>
           <ol class="process-steps" style="margin-top:1.25rem">
             ${item.steps.map((st) => `<li><span>${esc(st)}</span></li>`).join('')}
           </ol>
+        </div>
+      </article>`;
+    })
+    .join('');
+}
+
+/* ---------- render: teasers & scenario library -------------------------- */
+
+function renderTeasers() {
+  const grid = $('#teaserGrid');
+  if (!grid || !DATA) return;
+  grid.innerHTML = DATA.scenes
+    .filter((s) => s.teaserCard)
+    .map((s) => {
+      const ep = s.episode ? `${t('library.episode')} ${s.episode}` : '';
+      return `<article class="teaser-card reveal">
+        <div class="teaser-media" data-art="scene:${esc(s.id)}" tabindex="0" role="button"
+          aria-label="${esc(t('teaser.openAria', { title: s.title }))}">
+          ${fill(s.file, {
+            alt: s.title + ' — ' + s.caption,
+            sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw',
+          })}
+          ${ep ? `<span class="teaser-badge">${esc(ep)}</span>` : ''}
+        </div>
+        <div class="teaser-body">
+          <p class="teaser-act">${esc(s.act || '')}${ep ? ' · ' + esc(ep) : ''}</p>
+          <h3 class="teaser-title">${esc(s.title)}</h3>
+          <blockquote class="teaser-text">${esc(s.teaser || '')}</blockquote>
+          <a class="text-link teaser-cta" href="#library-${esc(s.id)}">${t('teasers.cta')}</a>
+        </div>
+      </article>`;
+    })
+    .join('');
+}
+
+function renderLibrary() {
+  const list = $('#libraryList');
+  if (!list || !DATA) return;
+  const ordered = [...DATA.scenes].sort((a, b) => (a.episode || 99) - (b.episode || 99));
+  list.innerHTML = ordered
+    .map((s) => {
+      const chips = castChips(s);
+      return `<article class="library-card reveal" id="library-${esc(s.id)}">
+        <div class="library-media" data-art="scene:${esc(s.id)}" tabindex="0" role="button"
+          aria-label="${esc(t('scene.viewFrame', { title: s.title }))}">
+          ${fill(s.file, {
+            alt: s.title + ' — ' + s.caption,
+            sizes: '(max-width: 900px) 92vw, 34vw',
+          })}
+        </div>
+        <div class="library-body">
+          <p class="library-meta">${esc(s.act || '')} · ${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
+          <h3 class="library-title">${esc(s.title)}</h3>
+          <p class="library-synopsis">${esc(s.synopsis || s.caption || '')}</p>
+          ${beatsHtml(s, 'library-beats')}
+          <blockquote class="library-teaser">${esc(s.teaser || '')}</blockquote>
+          ${chips ? `<div class="library-cast" aria-label="${esc(t('library.cast'))}">${chips}</div>` : ''}
+          ${s.script ? `<details class="scene-full"><summary>${t('scene.readFull')}</summary>${scriptHtml(s)}</details>` : ''}
+          <p class="scene-doclink"><a class="text-link" href="${LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md'}" data-scenario-doc>${t('scene.fullScenario')}</a></p>
         </div>
       </article>`;
     })
@@ -507,12 +1057,12 @@ function buildIndex() {
   const push = (key, title, caption, category) => out.push(entry(key, title, caption, category));
 
   DATA.characters.forEach((c) => {
-    push('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — Portrait', c.role + ' · ' + c.epithet, 'Characters');
-    push('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — Full Body', 'Character design, full figure', 'Characters');
-    if (c.expression) push(c.expression.file, c.name + ' — ' + c.expression.title, 'Expression study · ' + c.expression.note, 'Characters');
-    if (c.turnaround) push(c.turnaround.file, c.name + ' — Model Sheet', 'Four-view turnaround: front, three-quarter, profile, back', 'Characters');
-    if (c.sheets && c.sheets.poses) push(c.sheets.poses.file, c.name + ' — Pose Sheet', 'Five full-body poses · ' + c.sheets.poses.note, 'Characters');
-    if (c.sheets && c.sheets.expressions) push(c.sheets.expressions.file, c.name + ' — Expression Sheet', 'Eight head studies · ' + c.sheets.expressions.note, 'Characters');
+    push('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role + ' · ' + c.epithet, 'Characters');
+    push('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters');
+    if (c.expression) push(c.expression.file, c.name + ' — ' + c.expression.title, t('gal.exprCaption', { note: c.expression.note }), 'Characters');
+    if (c.turnaround) push(c.turnaround.file, c.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters');
+    if (c.sheets && c.sheets.poses) push(c.sheets.poses.file, c.name + ' — ' + t('gal.poseSheet'), t('gal.posesCaption', { note: c.sheets.poses.note }), 'Characters');
+    if (c.sheets && c.sheets.expressions) push(c.sheets.expressions.file, c.name + ' — ' + t('gal.exprSheet'), t('gal.exprsCaption', { note: c.sheets.expressions.note }), 'Characters');
   });
   DATA.locations.forEach((l) => push(l.file, l.name, l.district + ' · ' + l.role, 'Locations'));
   DATA.scenes.filter((s) => !s.pending).forEach((s) => push(s.file, s.title, s.act + ' · ' + s.caption, 'Scenes'));
@@ -527,7 +1077,7 @@ function buildIndex() {
   (DATA.vehicles || []).forEach((i) => push(i.file, i.title, i.role, 'Vehicles'));
   (DATA.supporting || []).forEach((i) => push(i.file, i.name, i.role + ' · ' + i.logline, 'Cast'));
   if (DATA.poster) push(DATA.poster.file, DATA.poster.title, DATA.poster.note, 'Cover');
-  push('cover/key-art-warsaw-dusk.png', 'Key Art — Warsaw at Dusk', 'Main series key art', 'Cover');
+  push('cover/key-art-warsaw-dusk.png', t('gal.keyArtTitle'), t('gal.keyArtCaption'), 'Cover');
   return out;
 }
 
@@ -544,20 +1094,22 @@ function renderGallery() {
   bar.innerHTML = cats
     .map(
       (c) =>
-        `<button class="filter-btn" type="button" data-cat="${esc(c)}" aria-pressed="${c === 'All'}">${esc(c)}</button>`
+        `<button class="filter-btn" type="button" data-cat="${esc(c)}" aria-pressed="${c === 'All'}">${esc(c === 'All' ? t('gallery.all') : tCat(c))}</button>`
     )
     .join('');
 
   grid.innerHTML = INDEX.map((item, i) => {
     const alt = item.title + (item.caption ? ' — ' + item.caption : '');
     return `<button class="tile" type="button" data-index="${i}" data-cat="${esc(item.category)}"
-        aria-label="Open ${esc(item.title)} full size">
+        aria-label="${esc(t('gallery.openAria', { title: item.title }))}">
         ${picture(item.key, { alt, sizes: '(max-width: 720px) 92vw, 24vw' })}
         <span class="tile-cap">${esc(item.title)}</span>
       </button>`;
   }).join('');
 
-  bar.addEventListener('click', (e) => {
+  if (!bar.dataset.wired) {
+    bar.dataset.wired = '1';
+    bar.addEventListener('click', (e) => {
     const btn = /** @type {HTMLElement} */ (e.target).closest('.filter-btn');
     if (!btn) return;
     const cat = btn.dataset.cat;
@@ -570,7 +1122,8 @@ function renderGallery() {
     });
     const empty = $('#galleryEmpty');
     if (empty) empty.hidden = shown > 0;
-  });
+    });
+  }
 }
 
 /* ---------- lightbox ---------------------------------------------------- */
@@ -631,8 +1184,8 @@ function lbShow(i) {
   if (title) title.textContent = item.title;
   if (caption) caption.textContent = item.caption || '';
   if (foot) foot.textContent = many
-    ? `${LB.index + 1} / ${LB.items.length} · ${item.category}`
-    : item.category;
+    ? `${LB.index + 1} / ${LB.items.length} · ${tCat(item.category)}`
+    : tCat(item.category);
   const stage = img.closest('.lightbox-stage');
   if (stage) {
     stage.classList.add('is-loading');
@@ -698,8 +1251,8 @@ function collectionFor(token) {
   if (kind === 'portrait' && c) {
     return {
       items: [
-        entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — Portrait', c.role, 'Characters'),
-        entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — Full Body', 'Character design, full figure', 'Characters'),
+        entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role, 'Characters'),
+        entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
       ],
       index: 0,
     };
@@ -707,17 +1260,17 @@ function collectionFor(token) {
   if (kind === 'body' && c) {
     return {
       items: [
-        entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — Portrait', c.role, 'Characters'),
-        entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — Full Body', 'Character design, full figure', 'Characters'),
+        entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role, 'Characters'),
+        entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
       ],
       index: 1,
     };
   }
   if (kind === 'expression' && c && c.expression) {
     const items = [
-      entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — Portrait', c.role, 'Characters'),
-      entry(c.expression.file, c.name + ' — ' + c.expression.title, 'Expression study · ' + c.expression.note, 'Characters'),
-      entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — Full Body', 'Character design, full figure', 'Characters'),
+      entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role, 'Characters'),
+      entry(c.expression.file, c.name + ' — ' + c.expression.title, t('gal.exprCaption', { note: c.expression.note }), 'Characters'),
+      entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
     ];
     return { items, index: 1 };
   }
@@ -733,11 +1286,11 @@ function collectionFor(token) {
   }
   if (kind === 'turnaround' && c && c.turnaround) {
     const items = [
-      entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — Portrait', c.role, 'Characters'),
-      entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — Full Body', 'Character design, full figure', 'Characters'),
+      entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role, 'Characters'),
+      entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
     ];
-    if (c.expression) items.push(entry(c.expression.file, c.name + ' — ' + c.expression.title, 'Expression study', 'Characters'));
-    items.push(entry(c.turnaround.file, c.name + ' — Model Sheet', 'Front, three-quarter, profile and back', 'Characters'));
+    if (c.expression) items.push(entry(c.expression.file, c.name + ' — ' + c.expression.title, t('char.exprSheet'), 'Characters'));
+    items.push(entry(c.turnaround.file, c.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters'));
     return { items, index: items.length - 1 };
   }
   const sheetMatch = token.match(/^sheet:([^:]+):(poses|expressions)$/);
@@ -746,13 +1299,13 @@ function collectionFor(token) {
     if (sc2 && sc2.sheets) {
       const slug = sc2.slug || sc2.id;
       const items = [
-        entry('characters/portraits/' + slug + '-portrait.png', sc2.name + ' — Portrait', sc2.role, 'Characters'),
-        entry('characters/full-body/' + slug + '-full-body.png', sc2.name + ' — Full Body', 'Character design, full figure', 'Characters'),
+        entry('characters/portraits/' + slug + '-portrait.png', sc2.name + ' — ' + t('char.portraitTag'), sc2.role, 'Characters'),
+        entry('characters/full-body/' + slug + '-full-body.png', sc2.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
       ];
-      if (sc2.expression) items.push(entry(sc2.expression.file, sc2.name + ' — ' + sc2.expression.title, 'Expression study', 'Characters'));
-      if (sc2.turnaround) items.push(entry(sc2.turnaround.file, sc2.name + ' — Model Sheet', 'Front, three-quarter, profile and back', 'Characters'));
+      if (sc2.expression) items.push(entry(sc2.expression.file, sc2.name + ' — ' + sc2.expression.title, t('char.exprSheet'), 'Characters'));
+      if (sc2.turnaround) items.push(entry(sc2.turnaround.file, sc2.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters'));
       const wanted = sc2.sheets[sheetMatch[2]];
-      items.push(entry(wanted.file, sc2.name + ' — ' + wanted.title, wanted.note, 'Characters'));
+      items.push(entry(wanted.file, sc2.name + ' — ' + (sheetMatch[2] === 'poses' ? t('gal.poseSheet') : t('gal.exprSheet')), wanted.note, 'Characters'));
       return { items, index: items.length - 1 };
     }
   }
@@ -785,7 +1338,7 @@ function collectionFor(token) {
   }
   if (kind === 'style' && st) {
     const items = DATA.styles.map((x) =>
-      entry(x.file || 'styles/' + x.id + '.png', x.title, 'Style study · Śródmieście', 'Styles')
+      entry(x.file || 'styles/' + x.id + '.png', x.title, t('gal.styleCaption'), 'Styles')
     );
     return { items, index: DATA.styles.findIndex((x) => x.id === id) };
   }
@@ -920,6 +1473,10 @@ function wireNav() {
     nav?.classList.toggle('is-open', !open);
   });
 
+  $$('.lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
   nav?.addEventListener('click', (e) => {
     if (!(e.target instanceof HTMLElement) || !e.target.closest('a')) return;
     nav.classList.remove('is-open');
@@ -932,12 +1489,11 @@ function wireNav() {
     if (DATA?.poster) lbOpen([entry(DATA.poster.file, DATA.poster.title, DATA.poster.note, 'Cover')], 0);
   });
 
-  // Character strip → profile anchors (with offset handled by CSS scroll-margin)
-  $$('[data-character]').forEach((link) => {
-    link.addEventListener('click', () => {
-      nav?.classList.remove('is-open');
-      toggle?.setAttribute('aria-expanded', 'false');
-    });
+  // Character strip → profile anchors (delegated, so it survives re-renders)
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof HTMLElement) || !e.target.closest('[data-character]')) return;
+    nav?.classList.remove('is-open');
+    toggle?.setAttribute('aria-expanded', 'false');
   });
 
   // Active section in the nav
@@ -979,9 +1535,31 @@ function wireReveals() {
   els.forEach((el) => io.observe(el));
 }
 
+/* ---------- render everything (also used on language switch) ------------ */
+
+function renderAll() {
+  renderOverview();
+  renderCharacters();
+  renderSupport();
+  renderLocations();
+  renderScenes();
+  renderTeasers();
+  renderLibrary();
+  renderBackgrounds();
+  renderProps();
+  renderVehicles();
+  renderStyles();
+  renderDuo('#conceptGrid', DATA.conceptArt, '', 'concept', t('cat.Concept art'));
+  renderReference();
+  renderProcess();
+  renderGallery();
+  wireReveals();
+}
+
 /* ---------- boot -------------------------------------------------------- */
 
 async function boot() {
+  LANG = detectLang();
   const year = new Date().getFullYear();
   const y1 = $('#year');
   const y2 = $('#year2');
@@ -995,6 +1573,8 @@ async function boot() {
     ]);
     if (!dataRes.ok) throw new Error('project.json ' + dataRes.status);
     DATA = await dataRes.json();
+    RAW = DATA;
+    applyLangToData();
     MANIFEST = manifestRes.ok ? await manifestRes.json() : {};
   } catch (err) {
     console.error('[warsaw-five] failed to load data', err);
@@ -1003,29 +1583,17 @@ async function boot() {
       const note = document.createElement('p');
       note.className = 'wrap';
       note.style.color = 'var(--ink-mute)';
-      note.textContent = 'Project data could not be loaded. If you opened this file directly, serve it over HTTP instead.';
+      note.textContent = t('boot.error');
       main.prepend(note);
     }
     return;
   }
 
-  renderOverview();
-  renderCharacters();
-  renderSupport();
-  renderLocations();
-  renderScenes();
-  renderBackgrounds();
-  renderProps();
-  renderVehicles();
-  renderStyles();
-  renderDuo('#conceptGrid', DATA.conceptArt, '', 'concept', 'Concept');
-  renderReference();
-  renderProcess();
-  renderGallery();
+  applyStaticI18n();
+  renderAll();
 
   wireNav();
   wireLightbox();
-  wireReveals();
   document.body.dataset.ready = 'true';
 }
 

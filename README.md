@@ -282,6 +282,8 @@ A single static page with hash navigation — no routing server needed, works on
 | Locations | `#locations` | Editorial grid of six Warsaw plates, first one featured |
 | Backgrounds | `#backgrounds` | Two reusable interior/backdrop plates |
 | Scenes | `#scenes` | Five alternating large-frame scene illustrations with act labels |
+| Teasers | `#teasers` | Six Season 01 teaser cards — one key frame and one hook line each |
+| Scenario library | `#library` | All 12 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line |
 | Props | `#props` | Four hero objects on the neutral studio ground |
 | Vehicles | `#vehicles` | Two vehicle design sheets |
 | Style studies | `#styles` | The ten rendering styles of the same frame, in one contact grid |
@@ -323,6 +325,19 @@ transitions and disabled entirely under `prefers-reduced-motion`.
 - Mobile drawer navigation below 900 px.
 - Every image is lazy-loaded with explicit `width`/`height` (no layout shift) and served through
   `srcset` (720 px / 1400 px WebP).
+- **Polish / English:** the PL|EN toggle in the header switches the whole page between English and
+  Polish without reloading. The choice is saved (`localStorage`) and can be deep-linked with
+  `?lang=pl` / `?lang=en`; with neither, the browser language decides. Polish copy lives in
+  `project.json` as `<field>_pl` twins of the English fields, and the UI strings in the `UI`
+  dictionary in `assets/js/site.js` — the loaded data copy is localized in place, so the renderers
+  stay language-agnostic.
+- **Scenario library:** every entry in `assets/data/project.json` `scenes[]` carries `episode`,
+  `location`, `characters`, `synopsis`, `beats` (goal / conflict / turning point) and a one-line
+  `teaser` (each with a `_pl` twin). Scenes flagged `teaserCard` additionally appear in the Teasers
+  section near the top of the page. The Scenes section itself is expanded the same way (synopsis, beats, cast and the full scene text in a
+  `<details>` block), and the complete screenplay is generated from the same data into `SCENARIUSZ.md`
+  (Polish) and `SCENARIO.md` (English) with `python3 tools/build_scenario.py` — both files are linked
+  from the Scenes and Scenario library sections and follow the active page language.
 
 ---
 
