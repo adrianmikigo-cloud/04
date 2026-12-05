@@ -207,10 +207,54 @@ document.querySelector('#lbClose').dispatchEvent(new window.MouseEvent('click', 
 await new Promise((r) => setTimeout(r, 320));
 
 /* --------------------------------- nav ---------------------------------- */
-check('10 nav links', document.querySelectorAll('#siteNav a').length === 10, String(document.querySelectorAll('#siteNav a').length));
+check('11 nav links', document.querySelectorAll('#siteNav a').length === 11, String(document.querySelectorAll('#siteNav a').length));
 check('nav toggle exists', !!document.querySelector('#navToggle'));
 document.querySelector('#navToggle').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 check('nav opens on mobile toggle', document.querySelector('#siteNav').classList.contains('is-open'));
+
+/* --------------------- teasers + scenario library ------------------------ */
+const teaserCards = document.querySelectorAll('#teaserGrid .teaser-card');
+check('6 teaser cards', teaserCards.length === 6, String(teaserCards.length));
+check('every teaser has a frame, title and teaser line',
+  [...teaserCards].every((c) => c.querySelector('.teaser-media img')?.getAttribute('src')
+    && c.querySelector('.teaser-title')?.textContent.trim()
+    && (c.querySelector('.teaser-text')?.textContent || '').length > 20));
+const libraryCards = document.querySelectorAll('#libraryList .library-card');
+check('12 scenario library entries', libraryCards.length === 12, String(libraryCards.length));
+check('every library entry has synopsis, 3 beats, teaser line and cast',
+  [...libraryCards].every((c) => (c.querySelector('.library-synopsis')?.textContent || '').length > 80
+    && [...c.querySelectorAll('.library-beats dd')].every((d) => d.textContent.trim().length > 5)
+    && c.querySelectorAll('.library-beats > div').length === 3
+    && (c.querySelector('.library-teaser')?.textContent || '').length > 15
+    && c.querySelectorAll('.cast-chip').length >= 2));
+check('library is ordered by episode 1..12',
+  JSON.stringify([...libraryCards].map((c) => c.querySelector('.library-meta').textContent.match(/Episode (\d+)/)?.[1])) ===
+  JSON.stringify(['1','2','3','4','5','6','7','8','9','10','11','12']));
+
+/* --------------------------- language toggle ----------------------------- */
+const langBtns = document.querySelectorAll('.lang-btn');
+check('PL/EN toggle exists', langBtns.length === 2);
+check('English active by default in this harness',
+  document.querySelector('.lang-btn[data-lang="en"]').getAttribute('aria-pressed') === 'true'
+  && document.querySelector('[data-bind="tagline"]').textContent.trim() === data.project.tagline);
+document.querySelector('.lang-btn[data-lang="pl"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('Polish tagline after PL click',
+  document.querySelector('[data-bind="tagline"]').textContent.trim() === data.project.tagline_pl);
+check('html lang switches to pl', document.documentElement.lang === 'pl');
+check('nav switches to Polish', document.querySelector('#siteNav a').textContent.trim() === 'Postacie');
+check('teaser title switches to Polish',
+  document.querySelector('#teaserGrid .teaser-title')?.textContent.trim() === 'Nocny tramwaj');
+check('library beat labels switch to Polish',
+  document.querySelector('#libraryList .library-beats dt')?.textContent.trim() === 'Cel');
+check('PL button pressed, EN released',
+  document.querySelector('.lang-btn[data-lang="pl"]').getAttribute('aria-pressed') === 'true'
+  && document.querySelector('.lang-btn[data-lang="en"]').getAttribute('aria-pressed') === 'false');
+check('language choice persisted', window.localStorage.getItem('wf-lang') === 'pl');
+document.querySelector('.lang-btn[data-lang="en"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('English restored after EN click',
+  document.querySelector('[data-bind="tagline"]').textContent.trim() === data.project.tagline
+  && document.documentElement.lang === 'en'
+  && document.querySelector('#siteNav a').textContent.trim() === 'Characters');
 
 /* ------------------------- every asset resolves ------------------------- */
 const allSrc = [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'));

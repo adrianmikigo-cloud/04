@@ -15,7 +15,19 @@
       "Coming of age"
     ],
     "setting": "Warsaw, Poland — Śródmieście, Praga, Powiśle, Ochota",
-    "coverImage": "assets/img/cover/key-art-warsaw-dusk.png"
+    "coverImage": "assets/img/cover/key-art-warsaw-dusk.png",
+    "tagline_pl": "Oryginalny serial animowany osadzony w Warszawie.",
+    "logline_pl": "Pięcioro nastolatków z różnych zakątków Warszawy odkrywa, że samo miasto rysuje mapę — a ktoś od siedemdziesięciu lat wymazuje z niej fragmenty. Aby dokończyć mapę, muszą zaufać sobie nawzajem w jedynej sprawie, której żadne z nich nie umie narysować: prawdzie.",
+    "episodes_pl": "Sezon 01 · 12 × 22 min",
+    "format_pl": "Serial animowany · 2.39:1 · 24 kl/s",
+    "audience_pl": "10–14 lat, wspólne oglądanie z rodziną",
+    "status_pl": "W produkcji · pakiet rozwoju wizualnego",
+    "setting_pl": "Warszawa, Polska — Śródmieście, Praga, Powiśle, Ochota",
+    "genres_pl": [
+      "Przygodowy",
+      "Tajemnica",
+      "Opowieść o dorastaniu"
+    ]
   },
   "crew": [
     {
@@ -58,26 +70,32 @@
       "traits": [
         {
           "label": "Wants",
-          "value": "To be taken seriously as an artist"
+          "value": "To be taken seriously as an artist",
+          "value_pl": "Chce być traktowana poważnie jako artystka"
         },
         {
           "label": "Fears",
-          "value": "That she is making it all up"
+          "value": "That she is making it all up",
+          "value_pl": "Że to wszystko wymyśliła"
         },
         {
           "label": "Flaw",
-          "value": "Keeps proof to herself until it is too late"
+          "value": "Keeps proof to herself until it is too late",
+          "value_pl": "Trzyma dowody dla siebie, aż jest za późno"
         },
         {
           "label": "Signature",
-          "value": "Paint-stained cuffs, a pencil behind the ear"
+          "value": "Paint-stained cuffs, a pencil behind the ear",
+          "value_pl": "Pofarbowane mankiety, ołówek za uchem"
         }
       ],
       "voice": "Fast, warm, apologises mid-sentence and then says the sharpest thing in the room.",
       "expression": {
         "title": "Determination",
         "file": "characters/expressions/zosia-wisniewska-determination.png",
-        "note": "The set jaw she gets before she does something she has not told anyone about."
+        "note": "The set jaw she gets before she does something she has not told anyone about.",
+        "title_pl": "Determinacja",
+        "note_pl": "Zaciśnięta szczęka, którą ma na chwilę przed zrobieniem czegoś, o czym nikomu nie powiedziała."
       },
       "turnaround": {
         "title": "Four-view model sheet",
@@ -88,14 +106,21 @@
         "poses": {
           "title": "Pose sheet · five",
           "file": "characters/poses/zosia-wisniewska-poses.png",
-          "note": "Sketchbook under the arm, then mid-stride looking back, a low crouch, a lean against nothing, and the point. The point is the pose the whole series is built on."
+          "note": "Sketchbook under the arm, then mid-stride looking back, a low crouch, a lean against nothing, and the point. The point is the pose the whole series is built on.",
+          "note_pl": "Szkicownik pod pachą, potem w pełnym biegu ogląda się za siebie, niski przysiad, oparte plecy o nic i wskazywanie palcem. To wskazywanie to poza, na której zbudowany jest cały serial."
         },
         "expressions": {
           "title": "Expression sheet · eight",
           "file": "characters/expressions-sheets/zosia-wisniewska-expressions.png",
-          "note": "Neutral, surprise, held-back anger, laughter, worry, resolve, grief, and the look she gives a street that is not on the map."
+          "note": "Neutral, surprise, held-back anger, laughter, worry, resolve, grief, and the look she gives a street that is not on the map.",
+          "note_pl": "Neutralna, zaskoczona, powstrzymywany gniew, śmiech, zmartwienie, determinacja, smutek i spojrzenie, którym obdarza ulicę, której nie ma na mapie."
         }
-      }
+      },
+      "role_pl": "Artystka",
+      "epithet_pl": "Rysuje to, co widzi — i to, czego się boi",
+      "logline_pl": "Jedyna, która zauważa, że miasto się zmienia, bo rysuje je codziennie.",
+      "bio_pl": "Zosia zapełnia szkicowniki szybciej, niż rodzina zdąża je kupować. Mapuje Warszawę ręcznie — przystanki tramwajowe, kruszący się tynk, dokładny kolor nieba o 16:00 w listopadzie. Kiedy jej rysunki zaczynają nie zgadzać się z prawdziwym miastem, ona pierwsza to widzi — i ostatnia, której się wierzy.",
+      "voice_pl": "Szybki, ciepły, przeprasza w połowie zdania, a potem mówi najcelniejszą rzecz w pokoju."
     },
     {
       "id": "kuba",
@@ -119,26 +144,32 @@
       "traits": [
         {
           "label": "Wants",
-          "value": "To keep the workshop, and to not become his father"
+          "value": "To keep the workshop, and to not become his father",
+          "value_pl": "Zachować warsztat i nie stać się swoim ojcem"
         },
         {
           "label": "Fears",
-          "value": "Being needed — and failing anyway"
+          "value": "Being needed — and failing anyway",
+          "value_pl": "Bycia potrzebnym — i poniesienia porażki mimo to"
         },
         {
           "label": "Flaw",
-          "value": "Solves machines to avoid conversations"
+          "value": "Solves machines to avoid conversations",
+          "value_pl": "Naprawia maszyny, żeby uniknąć rozmów"
         },
         {
           "label": "Signature",
-          "value": "Goggles on the forehead, grease on one knuckle"
+          "value": "Goggles on the forehead, grease on one knuckle",
+          "value_pl": "Gogle na czole, smar na jednym kciuku"
         }
       ],
       "voice": "Dry, low, one-line answers. Talks to objects more easily than to people.",
       "expression": {
         "title": "Laughter",
         "file": "characters/expressions/kuba-nowak-laughter.png",
-        "note": "The one time he forgets to be guarded — usually at someone else's bad idea."
+        "note": "The one time he forgets to be guarded — usually at someone else's bad idea.",
+        "title_pl": "Śmiech",
+        "note_pl": "Jedyny raz, kiedy zapomina się pilnować — zwykle przy czyimś złym pomyśle."
       },
       "turnaround": {
         "title": "Four-view model sheet",
@@ -149,14 +180,21 @@
         "poses": {
           "title": "Pose sheet · five",
           "file": "characters/poses/kuba-nowak-poses.png",
-          "note": "Hands in pockets, then kneeling at floor level, hauling a crate, sitting it out, and walking away with one flat hand raised. He leaves in most of them."
+          "note": "Hands in pockets, then kneeling at floor level, hauling a crate, sitting it out, and walking away with one flat hand raised. He leaves in most of them.",
+          "note_pl": "Ręce w kieszeniach, potem klęczenie na podłodze, ciągnięcie skrzynki, przeczekiwanie na siedząco i odchodzenie z uniesioną płasko dłonią. W większości poz odchodzi."
         },
         "expressions": {
           "title": "Expression sheet · eight",
           "file": "characters/expressions-sheets/kuba-nowak-expressions.png",
-          "note": "Guarded, then surprise he swallows, real anger, a short laugh, sullen hurt, lifted chin, exhaustion, and the grin he does not want seen."
+          "note": "Guarded, then surprise he swallows, real anger, a short laugh, sullen hurt, lifted chin, exhaustion, and the grin he does not want seen.",
+          "note_pl": "Pilnowanie się, potem zaskoczenie, które połyka, prawdziwy gniew, krótki śmiech, naburmuszona uraza, uniesiony podbródek, wyczerpanie i uśmiech, którego nie chce pokazać."
         }
-      }
+      },
+      "role_pl": "Majsterkowicz",
+      "epithet_pl": "Naprawia wszystko poza tym, co naprawdę ważne",
+      "logline_pl": "Warsztat jego dziadka kryje pierwszy prawdziwy trop.",
+      "bio_pl": "Kuba potrafi przywrócić radio z lat 70. do życia spinaczem i pogardą. Prowadzi warsztat naprawczy w garażu po praskiej stronie, bierze tylko gotówkę i nie pyta, skąd pochodzą rzeczy. Warsztat — i księga prowadzona przez jego dziadka — okazuje się osią, wokół której obraca się cała tajemnica.",
+      "voice_pl": "Suchy, niski, odpowiedzi jednolinijkowe. Łatwiej mu rozmawiać z przedmiotami niż z ludźmi."
     },
     {
       "id": "mila",
@@ -180,26 +218,32 @@
       "traits": [
         {
           "label": "Wants",
-          "value": "To win something that is actually hers"
+          "value": "To win something that is actually hers",
+          "value_pl": "Wygrać coś, co naprawdę będzie jej"
         },
         {
           "label": "Fears",
-          "value": "Slowing down and being left behind"
+          "value": "Slowing down and being left behind",
+          "value_pl": "Zwolnienia i zostania w tyle"
         },
         {
           "label": "Flaw",
-          "value": "Runs into danger to avoid standing still"
+          "value": "Runs into danger to avoid standing still",
+          "value_pl": "Wpada w niebezpieczeństwo, byle nie stać w miejscu"
         },
         {
           "label": "Signature",
-          "value": "Braids, whistle, fingerless gloves"
+          "value": "Braids, whistle, fingerless gloves",
+          "value_pl": "Warkocze, gwizdek, rękawiczki bez palców"
         }
       ],
       "voice": "Clipped, direct, counts under her breath when she is nervous.",
       "expression": {
         "title": "Exhaustion",
         "file": "characters/expressions/mila-kowalczyk-exhaustion.png",
-        "note": "Caught after the last lap, when nobody is watching and the grin has to come off."
+        "note": "Caught after the last lap, when nobody is watching and the grin has to come off.",
+        "title_pl": "Wyczerpanie",
+        "note_pl": "Złapana po ostatnim okrążeniu, gdy nikt nie patrzy i uśmiech musi zniknąć."
       },
       "turnaround": {
         "title": "Turnaround · Mila",
@@ -210,14 +254,21 @@
         "poses": {
           "title": "Pose sheet · five",
           "file": "characters/poses/mila-kowalczyk-poses.png",
-          "note": "Hands on hips, a full sprint stride, a fast squat stretch, arms crossed with a hip out, and a reach on tiptoe. Everything is timed, even standing still."
+          "note": "Hands on hips, a full sprint stride, a fast squat stretch, arms crossed with a hip out, and a reach on tiptoe. Everything is timed, even standing still.",
+          "note_pl": "Ręce na biodrach, pełny krok sprintu, szybki przysiad rozciągający, skrzyżowane ręce z biodrem wysuniętym w bok i sięgnięcie na palcach. Wszystko jest na czas, nawet stanie w miejscu."
         },
         "expressions": {
           "title": "Expression sheet · eight",
           "file": "characters/expressions-sheets/mila-kowalczyk-expressions.png",
-          "note": "Watchful, competitive focus, a victory laugh, one eyebrow of irritation, swallowed fear, pride, disappointment, and the face before a start line."
+          "note": "Watchful, competitive focus, a victory laugh, one eyebrow of irritation, swallowed fear, pride, disappointment, and the face before a start line.",
+          "note_pl": "Czujna, rywalizacyjne skupienie, zwycięski śmiech, jedna brew z irytacji, połknięty strach, duma, rozczarowanie i twarz tuż przed linią startu."
         }
-      }
+      },
+      "role_pl": "Biegaczka",
+      "epithet_pl": "Zna każdy skrót, bo przebiegła je wszystkie",
+      "logline_pl": "Jedyna, która fizycznie potrafi dotrzymać kroku mapie.",
+      "bio_pl": "Mila trenuje sześć dni w tygodniu do mistrzostw miasta, w które sama nie jest pewna, czy jeszcze wierzy. Zna Warszawę po nachyleniu — które przejście podziemne zalewa, które podwórko ucina wiatr, która klatka schodowa ma czterdzieści jeden stopni. Jest silnikiem grupy i jej sumieniem — i jest wyczerpana w sposób, o którym nikomu nie powiedziała.",
+      "voice_pl": "Ucinany, bezpośredni, gdy jest zdenerwowana, liczy pod nosem."
     },
     {
       "id": "antek",
@@ -241,26 +292,32 @@
       "traits": [
         {
           "label": "Wants",
-          "value": "To be useful to people older than him"
+          "value": "To be useful to people older than him",
+          "value_pl": "Być przydatnym ludziom starszym od siebie"
         },
         {
           "label": "Fears",
-          "value": "That he is too small to matter"
+          "value": "That he is too small to matter",
+          "value_pl": "Że jest za mały, żeby się liczyć"
         },
         {
           "label": "Flaw",
-          "value": "Hoards information instead of sharing it"
+          "value": "Hoards information instead of sharing it",
+          "value_pl": "Gromadzi informacje zamiast się nimi dzielić"
         },
         {
           "label": "Signature",
-          "value": "Too-big glasses, too-big parka, pencil behind the ear"
+          "value": "Too-big glasses, too-big parka, pencil behind the ear",
+          "value_pl": "Za duże okulary, za duża parka, ołówek za uchem"
         }
       ],
       "voice": "Precise, a little breathless, cites dates and then checks if anyone minded.",
       "expression": {
         "title": "Fear",
         "file": "characters/expressions/antek-zielinski-fear.png",
-        "note": "Not of the dark. Of being right and nobody believing him."
+        "note": "Not of the dark. Of being right and nobody believing him.",
+        "title_pl": "Strach",
+        "note_pl": "Nie przed ciemnością. Przed tym, że ma rację i nikt mu nie wierzy."
       },
       "turnaround": {
         "title": "Turnaround · Antek",
@@ -271,14 +328,21 @@
         "poses": {
           "title": "Pose sheet · five",
           "file": "characters/poses/antek-zielinski-poses.png",
-          "note": "Gripping both straps, scrambling up something, crouched over a map, sitting with the pack in his lap, and backing away with his hands up. The backpack leads every pose."
+          "note": "Gripping both straps, scrambling up something, crouched over a map, sitting with the pack in his lap, and backing away with his hands up. The backpack leads every pose.",
+          "note_pl": "Chwytanie obu pasków, wspinanie się na coś, pochylony nad mapą, siedzenie z plecakiem na kolanach i cofanie się z rękami w górze. Plecak prowadzi każdą pozę."
         },
         "expressions": {
           "title": "Expression sheet · eight",
           "file": "characters/expressions-sheets/antek-zielinski-expressions.png",
-          "note": "Nervous, delighted, full panic, stubborn, tongue-between-teeth concentration, hurt confusion, exhausted relief, and a small proud smile."
+          "note": "Nervous, delighted, full panic, stubborn, tongue-between-teeth concentration, hurt confusion, exhausted relief, and a small proud smile.",
+          "note_pl": "Znerwowany, zachwycony, pełna panika, uparty, koncentracja z językiem między zębami, urażone zmieszanie, wyczerpana ulga i mały dumny uśmiech."
         }
-      }
+      },
+      "role_pl": "Kartograf",
+      "epithet_pl": "Najmłodszy, najmniejszy i jedyny, kto czyta przypisy",
+      "logline_pl": "Potrafi wymienić z pamięci każdy budynek z planu ulic z 1938 roku.",
+      "bio_pl": "Antek to typ dziecka, które dla zabawy uczy się na pamięć rozkładów jazdy tramwajów, a potem za to przeprasza. W plecaku nosi złożony plan miasta, a w głowie drugi, starszy plan — Warszawę, której nie ma na żadnej obecnej mapie. To on zdaje sobie sprawę, że tajemnica jest zapisana w lukach.",
+      "voice_pl": "Precyzyjny, trochę bez tchu, przytacza daty, a potem sprawdza, czy komuś to nie przeszkadzało."
     },
     {
       "id": "nina",
@@ -302,26 +366,32 @@
       "traits": [
         {
           "label": "Wants",
-          "value": "To keep the proof that her street existed"
+          "value": "To keep the proof that her street existed",
+          "value_pl": "Zachować dowód, że jej ulica istniała"
         },
         {
           "label": "Fears",
-          "value": "Being edited out"
+          "value": "Being edited out",
+          "value_pl": "Zostania wycięta z opowieści"
         },
         {
           "label": "Flaw",
-          "value": "Trusts recordings more than people"
+          "value": "Trusts recordings more than people",
+          "value_pl": "Ufa nagraniom bardziej niż ludziom"
         },
         {
           "label": "Signature",
-          "value": "Leopard coat, cassette player, orange headphones"
+          "value": "Leopard coat, cassette player, orange headphones",
+          "value_pl": "Panterkowy płaszcz, magnetofon kasetowy, pomarańczowe słuchawki"
         }
       ],
       "voice": "Low and amused, drops a devastating question and lets it sit.",
       "expression": {
         "title": "Resolve",
         "file": "characters/expressions/nina-sokolowska-resolve.png",
-        "note": "The moment she stops asking questions and starts making a decision."
+        "note": "The moment she stops asking questions and starts making a decision.",
+        "title_pl": "Determinacja",
+        "note_pl": "Moment, w którym przestaje zadawać pytania i zaczyna podejmować decyzję."
       },
       "turnaround": {
         "title": "Turnaround · Nina",
@@ -332,14 +402,21 @@
         "poses": {
           "title": "Pose sheet · five",
           "file": "characters/poses/nina-sokolowska-poses.png",
-          "note": "Headphones on and eyes closed, a dance step, a cassette held up, a coat flare in a walk, and legs swinging from a ledge. The coat does half the acting."
+          "note": "Headphones on and eyes closed, a dance step, a cassette held up, a coat flare in a walk, and legs swinging from a ledge. The coat does half the acting.",
+          "note_pl": "Słuchawki na uszach i zamknięte oczy, krok taneczny, kaseta trzymana w górze, płaszcz falujący w marszu i nogi zwisające z gzymsu. Płaszcz gra połowę roli."
         },
         "expressions": {
           "title": "Expression sheet · eight",
           "file": "characters/expressions-sheets/nina-sokolowska-expressions.png",
-          "note": "Amused, delighted, a slow knowing smile, cold contempt, grief pressed in, whole-face laughter, listening with eyes shut, and a glare straight down the lens."
+          "note": "Amused, delighted, a slow knowing smile, cold contempt, grief pressed in, whole-face laughter, listening with eyes shut, and a glare straight down the lens.",
+          "note_pl": "Rozbawiona, zachwycona, powolny wiedzący uśmiech, chłodna pogarda, przytłumiony smutek, śmiech całą twarzą, słuchanie z zamkniętymi oczami i spojrzenie prosto w obiektyw."
         }
-      }
+      },
+      "role_pl": "Opowiadaczka",
+      "epithet_pl": "Nagrywa wszystko, żeby niczego nie dało się wymazać dwukrotnie",
+      "logline_pl": "Kasety, które zbiera, są pamięcią utraconą przez miasto.",
+      "bio_pl": "Nina pracuje za ladą w sklepie z używaną odzieżą swojej ciotki i nagrywa wszystko — hałas ulicy, rozmowy ze starszymi sąsiadami, dźwięk podwórka o drugiej w nocy. Jest archiwum grupy i jej sceptyczką: jedyną, która pyta, komu zależy na historii, za którą gonją.",
+      "voice_pl": "Niski i rozbawiony, rzuca druzgocące pytanie i pozwala mu wybrzmieć."
     }
   ],
   "locations": [
@@ -350,7 +427,10 @@
       "image": "locations/location-palace-of-culture-dusk.png",
       "role": "The landmark that never moves — the anchor for every map",
       "text": "The group's fixed point. Clocks on the tower face four different directions and, on one page of Zosia's sketchbook, five.",
-      "file": "locations/location-palace-of-culture-dusk.png"
+      "file": "locations/location-palace-of-culture-dusk.png",
+      "name_pl": "Pałac Kultury i Nauki",
+      "role_pl": "Punkt orientacyjny, który nigdy się nie przesuwa — kotwica każdej mapy",
+      "text_pl": "Stały punkt grupy. Zegar na wieży patrzy w cztery różne strony, a na jednej stronie szkicownika Zosi — w pięć."
     },
     {
       "id": "praga-rooftops",
@@ -359,7 +439,10 @@
       "image": "locations/location-praga-rooftops-night.png",
       "role": "Kuba's workshop, and the way across the river without a bridge",
       "text": "Cobblestones, cables, chimney pots and neon. The part of Warsaw the postcards skip, where the boys' grandparents still keep their own maps.",
-      "file": "locations/location-praga-rooftops-night.png"
+      "file": "locations/location-praga-rooftops-night.png",
+      "name_pl": "Dachy Pragi",
+      "role_pl": "Warsztat Kuby i droga przez rzekę bez mostu",
+      "text_pl": "Bruk, kable, kominy i neony. Ta część Warszawy, którą pomijają pocztówki, gdzie dziadkowie chłopców wciąż trzymają własne mapy."
     },
     {
       "id": "vistula-boulevards",
@@ -368,7 +451,10 @@
       "image": "locations/location-vistula-boulevards-golden-hour.png",
       "role": "Where the five of them actually talk",
       "text": "Concrete steps down to the water, a low sun behind the bridges, the river carrying the reflection of a skyline that keeps adding floors.",
-      "file": "locations/location-vistula-boulevards-golden-hour.png"
+      "file": "locations/location-vistula-boulevards-golden-hour.png",
+      "name_pl": "Bulwary Wiślane",
+      "role_pl": "Miejsce, gdzie naprawdę ze sobą rozmawiają",
+      "text_pl": "Betonowe schody schodzące do wody, niskie słońce za mostami, rzeka niosąca odbicie panoramy, która wciąż dokłada piętra."
     },
     {
       "id": "metro-station",
@@ -377,7 +463,10 @@
       "image": "locations/location-centrum-metro-station-night.png",
       "role": "The threshold — every episode starts or ends underground",
       "text": "Fluorescent light, wet stairs, a map on the wall with one station the ticket machines do not recognise.",
-      "file": "locations/location-centrum-metro-station-night.png"
+      "file": "locations/location-centrum-metro-station-night.png",
+      "name_pl": "Stacja metra Centrum",
+      "role_pl": "Próg — każdy odcinek zaczyna się lub kończy pod ziemią",
+      "text_pl": "Światło jarzeniowe, mokre schody i mapa na ścianie z jedną stacją, której nie rozpoznają automaty biletowe."
     },
     {
       "id": "ochota-track",
@@ -386,7 +475,10 @@
       "image": "locations/location-ochota-athletics-track-dawn.png",
       "role": "Mila's territory, and the season's emotional barometer",
       "text": "Fog on the lanes at 6 a.m., one floodlight that never switches off, the whole city still asleep behind the fence.",
-      "file": "locations/location-ochota-athletics-track-dawn.png"
+      "file": "locations/location-ochota-athletics-track-dawn.png",
+      "name_pl": "Bieżnia lekkoatletyczna na Ochocie",
+      "role_pl": "Terytorium Mili i emocjonalny barometr sezonu",
+      "text_pl": "Mgła nad torami o 6 rano, jeden reflektor, który nigdy się nie wyłącza, i całe miasto wciąż śpiące za ogrodzeniem."
     },
     {
       "id": "courtyard",
@@ -395,7 +487,10 @@
       "image": "locations/location-srodmiescie-courtyard-rain.png",
       "role": "The buried centre of the mystery",
       "text": "Four walls, one tree, forty windows. Every building in Warsaw has a courtyard like it — which is exactly why nobody looks twice.",
-      "file": "locations/location-srodmiescie-courtyard-rain.png"
+      "file": "locations/location-srodmiescie-courtyard-rain.png",
+      "name_pl": "Podwórko w Śródmieściu",
+      "role_pl": "Zakopane centrum tajemnicy",
+      "text_pl": "Cztery ściany, jedno drzewo, czterdzieści okien. Każdy budynek w Warszawie ma takie podwórko — i właśnie dlatego nikt nie patrzy dwa razy."
     },
     {
       "id": "old-town",
@@ -404,7 +499,10 @@
       "file": "locations/location-old-town-square-winter.png",
       "image": "locations/location-old-town-square-winter.png",
       "role": "Where the map stops being a theory",
-      "text": "Snow on the cobbles, every window lit. The one square in Warsaw that was rebuilt from paintings — which is exactly why the map is accurate here."
+      "text": "Snow on the cobbles, every window lit. The one square in Warsaw that was rebuilt from paintings — which is exactly why the map is accurate here.",
+      "name_pl": "Rynek Starego Miasta",
+      "role_pl": "Miejsce, gdzie mapa przestaje być teorią",
+      "text_pl": "Śnieg na bruku, każde okno oświetlone. Jedyny plac w Warszawie odbudowany z obrazów — i właśnie dlatego mapa jest tu dokładna."
     },
     {
       "id": "kuba-workshop",
@@ -413,7 +511,10 @@
       "file": "locations/location-kuba-workshop-praga-night.png",
       "image": "locations/location-kuba-workshop-praga-night.png",
       "role": "The garage where the past is stored, and where the first clue turns up",
-      "text": "Roller shutter, one swinging bulb, and shelves of dead radios. Every object in this room is a thing someone threw away and Kuba decided was worth keeping."
+      "text": "Roller shutter, one swinging bulb, and shelves of dead radios. Every object in this room is a thing someone threw away and Kuba decided was worth keeping.",
+      "name_pl": "Warsztat Kuby",
+      "role_pl": "Garaż, w którym przechowuje się przeszłość i gdzie pojawia się pierwszy trop",
+      "text_pl": "Roleta, jedna huśtająca się żarówka i półki martwych radiów. Każdy przedmiot w tym pokoju to coś, co ktoś wyrzucił, a Kuba uznał za warte zachowania."
     },
     {
       "id": "sklad-ze-slizgawka",
@@ -422,7 +523,10 @@
       "file": "locations/location-sklad-ze-slizgawka.png",
       "image": "locations/location-sklad-ze-slizgawka.png",
       "role": "Where the five go when they need to not be found",
-      "text": "An abandoned industrial lot with a rusted slide nobody remembers being built. Kids find these places before adults do, and this one is theirs."
+      "text": "An abandoned industrial lot with a rusted slide nobody remembers being built. Kids find these places before adults do, and this one is theirs.",
+      "name_pl": "Plac ze zjeżdżalnią",
+      "role_pl": "Miejsce, do którego piątka idzie, gdy potrzebuje zniknąć",
+      "text_pl": "Porzucony teren przemysłowy z zardzewiałą zjeżdżalnią, której nikt nie pamięta. Dzieci znajdują takie miejsca przed dorosłymi, a to jedno jest ich."
     },
     {
       "id": "vistula-beach",
@@ -431,7 +535,10 @@
       "file": "locations/location-vistula-beach-dusk.png",
       "image": "locations/location-vistula-beach-dusk.png",
       "role": "The only place where they can be loud and unheard",
-      "text": "Driftwood benches, a cold fire pit, sand that stays warm after the sun is gone. The river does the listening."
+      "text": "Driftwood benches, a cold fire pit, sand that stays warm after the sun is gone. The river does the listening.",
+      "name_pl": "Plaża nad Wisłą",
+      "role_pl": "Jedyne miejsce, gdzie mogą być głośne i niesłyszalne",
+      "text_pl": "Ławy z dryfu, zimne palenisko, piasek, który trzyma ciepło po zachodzie słońca. Słucha rzeka."
     },
     {
       "id": "tram-depot",
@@ -440,7 +547,10 @@
       "file": "locations/location-tram-depot-night.png",
       "image": "locations/location-tram-depot-night.png",
       "role": "Where they find out the night tram is real",
-      "text": "Three vintage trams under inspection lamps, one of them lit from inside. The depot is supposed to be locked after midnight."
+      "text": "Three vintage trams under inspection lamps, one of them lit from inside. The depot is supposed to be locked after midnight.",
+      "name_pl": "Zajezdnia tramwajowa",
+      "role_pl": "Miejsce, gdzie dowiadują się, że nocny tramwaj jest prawdziwy",
+      "text_pl": "Trzy zabytkowe tramwaje pod lampami inspekcyjnymi, jeden oświetlony od środka. Zajezdnia powinna być zamykana po północy."
     },
     {
       "id": "library-garden",
@@ -449,7 +559,10 @@
       "file": "locations/location-library-rooftop-garden.png",
       "image": "locations/location-library-rooftop-garden.png",
       "role": "Neutral ground — where they meet people they do not trust",
-      "text": "Grasses turning gold above the traffic, glass walkways, a bench nobody else uses. High enough that you can see who is coming."
+      "text": "Grasses turning gold above the traffic, glass walkways, a bench nobody else uses. High enough that you can see who is coming.",
+      "name_pl": "Dachowy ogród biblioteki",
+      "role_pl": "Neutralny grunt — miejsce spotkań z ludźmi, którym nie ufają",
+      "text_pl": "Trawy złocące się nad ruchem ulicznym, szklane kładki, ławka, której nikt inny nie używa. Wystarczająco wysoko, by widzieć, kto nadchodzi."
     },
     {
       "id": "palace-foyer",
@@ -458,7 +571,10 @@
       "file": "locations/location-palace-foyer-interior.png",
       "image": "locations/location-palace-foyer-interior.png",
       "role": "The institution that owns the version of the city on record",
-      "text": "Polished stone, chandeliers, marbled stairs. Empty at night it feels less like a lobby and more like a vault."
+      "text": "Polished stone, chandeliers, marbled stairs. Empty at night it feels less like a lobby and more like a vault.",
+      "name_pl": "Hol Pałacu Kultury",
+      "role_pl": "Instytucja, która jest właścicielem urzędowej wersji miasta",
+      "text_pl": "Polerowany kamień, żyrandole, marmurowe schody. Pusty nocą przypomina mniej hol, a bardziej skarbiec."
     },
     {
       "id": "neon-courtyard",
@@ -467,7 +583,10 @@
       "file": "locations/location-neon-courtyard-praga.png",
       "image": "locations/location-neon-courtyard-praga.png",
       "role": "Nina's territory — salvaged signs, salvaged history",
-      "text": "Old signs wired back to life on a brick wall. Everything here was thrown out by someone else first."
+      "text": "Old signs wired back to life on a brick wall. Everything here was thrown out by someone else first.",
+      "name_pl": "Neonowe podwórko",
+      "role_pl": "Terytorium Niny — uratowane szyldy, uratowana historia",
+      "text_pl": "Stare szyldy podłączone z powrotem do życia na ceglanej ścianie. Wszystko tu najpierw zostało przez kogoś wyrzucone."
     },
     {
       "id": "lazienki-park",
@@ -477,7 +596,10 @@
       "district": "Śródmieście",
       "role": "The one place that has not changed — the reference the map is checked against",
       "text": "A frozen canal with a palace at the end of it and nobody in the frame. If a street is going to be erased somewhere else in the city, this is the shot that proves what the city is supposed to look like.",
-      "image": "locations/location-lazienki-park-winter.png"
+      "image": "locations/location-lazienki-park-winter.png",
+      "name_pl": "Łazienki Królewskie",
+      "role_pl": "Jedyne miejsce, które się nie zmieniło — punkt odniesienia dla mapy",
+      "text_pl": "Zamarznięty kanał z pałacem na końcu i nikim w kadrze. Jeśli jakaś ulica ma zostać wymazana gdzieś indziej w mieście, to ujęcie dowodzi, jak miasto powinno wyglądać."
     },
     {
       "id": "rooftop-observation-deck",
@@ -487,7 +609,10 @@
       "district": "Śródmieście",
       "role": "Thirty floors of glass rail, and the erased streets are visible from up here",
       "text": "Every light in Warsaw laid out below in one grid. From the deck the missing blocks read as gaps — but only if you already know where they were.",
-      "image": "locations/location-rooftop-observation-deck-night.png"
+      "image": "locations/location-rooftop-observation-deck-night.png",
+      "name_pl": "Taras widokowy na dachu",
+      "role_pl": "Trzydzieści pięter szklanej balustrady, a wymazane ulice widać stąd",
+      "text_pl": "Każde światło Warszawy rozłożone poniżej w jednej siatce. Z tarasu brakujące kwartały czyta się jako luki — ale tylko wtedy, gdy już wiesz, gdzie były."
     },
     {
       "id": "bakery-dawn",
@@ -497,7 +622,10 @@
       "district": "Praga",
       "role": "Jadwiga's shop, warm while the street outside is still blue",
       "text": "Bread on the shelves, a brass scale, a bare bulb, and a back room where every conversation in this series eventually ends up. The safest room in the film.",
-      "image": "locations/location-bakery-interior-dawn.png"
+      "image": "locations/location-bakery-interior-dawn.png",
+      "name_pl": "Piekarnia",
+      "role_pl": "Sklep Jadwigi, ciepły, gdy ulica na zewnątrz jest jeszcze niebieska",
+      "text_pl": "Chleb na półkach, mosiężna waga, goła żarówka i tylny pokój, w którym kończy się w końcu każda rozmowa w tym serialu. Najbezpieczniejszy pokój w filmie."
     },
     {
       "id": "national-stadium",
@@ -507,7 +635,10 @@
       "role": "The building everyone in the city can see, and the one place nobody has ever mapped from the inside",
       "text": "The woven facade lights up red and white and the masts catch the last of the sky. From the embankment it looks like the city’s own crown — which is why the map has never once drawn it.",
       "file": "locations/location-national-stadium-night.png",
-      "image": "locations/location-national-stadium-night.png"
+      "image": "locations/location-national-stadium-night.png",
+      "name_pl": "Stadion Narodowy",
+      "role_pl": "Budynek, który widzi całe miasto, i jedyne miejsce nigdy nie zmapowane od środka",
+      "text_pl": "Tkana fasada świeci się na czerwono-biało, a maszty łapią ostatnie niebo. Z wału wygląda jak korona samego miasta — dlatego mapa nigdy go nie narysowała."
     },
     {
       "id": "stadium-concourse",
@@ -517,7 +648,10 @@
       "role": "Empty concrete ring between the pitch and the street, one hour after everyone has gone",
       "text": "Ramps, pillars and a parapet over the floodlit pitch. It is loud in here for about four hours a week and completely silent for the other one hundred and sixty-four.",
       "file": "locations/location-stadium-concourse-night.png",
-      "image": "locations/location-stadium-concourse-night.png"
+      "image": "locations/location-stadium-concourse-night.png",
+      "name_pl": "Przestrzeń pod trybunami stadionu",
+      "role_pl": "Pusty betonowy pierścień między płytą a ulicą, godzinę po wyjściu wszystkich",
+      "text_pl": "Rampy, filary i balustrada nad oświetloną płytą. Głośno jest tu przez mniej więcej cztery godziny tygodniowo i całkowicie cicho przez pozostałe sto sześćdziesiąt cztery."
     },
     {
       "id": "stadium-roof-catwalk",
@@ -527,7 +661,10 @@
       "role": "Above the roof, among the masts and cables, where the map is finally read out loud",
       "text": "A narrow steel walkway on top of the stadium with the whole city in front of it and nothing under it. The highest the five of them ever stand.",
       "file": "locations/location-stadium-roof-catwalk.png",
-      "image": "locations/location-stadium-roof-catwalk.png"
+      "image": "locations/location-stadium-roof-catwalk.png",
+      "name_pl": "Kładka na dachu stadionu",
+      "role_pl": "Nad dachem, wśród masztów i lin, gdzie mapę w końcu czyta się na głos",
+      "text_pl": "Wąska stalowa kładka na szczycie stadionu, z całym miastem przed sobą i niczym pod spodem. Najwyżej, jak piątka kiedykolwiek staje."
     }
   ],
   "backgrounds": [
@@ -536,21 +673,27 @@
       "title": "Workshop Interior",
       "note": "Kuba's garage on the Praga side, painted as a reusable interior plate: workbench, hanging tools, a wall of salvaged radios, one caged bulb. Every episode that returns here uses this plate and only changes the lighting.",
       "file": "backgrounds/background-workshop-interior-plate.png",
-      "image": "backgrounds/background-workshop-interior-plate.png"
+      "image": "backgrounds/background-workshop-interior-plate.png",
+      "title_pl": "Wnętrze warsztatu",
+      "note_pl": "Garaż Kuby po praskiej stronie, namalowany jako wielorazowa plansza wnętrza: stół warsztatowy, wiszące narzędzia, ściana uratowanych radiów, jedna żarówka w klatce. Każdy odcinek, który tu wraca, używa tej planszy i zmienia tylko oświetlenie."
     },
     {
       "id": "rooftop-parapet",
       "title": "Rooftop Parapet",
       "note": "The parapet the five keep ending up on. Painted without characters so any dialogue scene can be staged on it — the skyline is the only thing that changes between takes.",
       "file": "backgrounds/background-rooftop-parapet-plate.png",
-      "image": "backgrounds/background-rooftop-parapet-plate.png"
+      "image": "backgrounds/background-rooftop-parapet-plate.png",
+      "title_pl": "Balustrada na dachu",
+      "note_pl": "Balustrada, na której piątka wciąż ląduje. Namalowana bez postaci, żeby każda scena dialogowa mogła się na niej odbyć — między ujęciami zmienia się tylko panorama."
     },
     {
       "id": "rooftop-rain",
       "title": "Rooftop in Rain",
       "file": "backgrounds/background-rooftop-rain-night.png",
       "image": "backgrounds/background-rooftop-rain-night.png",
-      "note": "The rooftop at night in heavy rain, painted deliberately empty so any dialogue scene can be staged on it. Puddles carry the skyline, which means the plate can be re-graded without a repaint."
+      "note": "The rooftop at night in heavy rain, painted deliberately empty so any dialogue scene can be staged on it. Puddles carry the skyline, which means the plate can be re-graded without a repaint.",
+      "title_pl": "Dach w deszczu",
+      "note_pl": "Dach nocą w ulewnym deszczu, namalowany celowo pusty, żeby każda scena dialogowa mogła się na nim odbyć. Kałuże niosą panoramę, więc planszę można przekolorować bez przemalowywania."
     }
   ],
   "scenes": [
@@ -560,7 +703,35 @@
       "act": "Act I",
       "image": "scenes/scene-01-the-night-tram.png",
       "caption": "A number 4 tram that should not be running at 1 a.m. leads them across the river.",
-      "file": "scenes/scene-01-the-night-tram.png"
+      "file": "scenes/scene-01-the-night-tram.png",
+      "episode": 1,
+      "title_pl": "Nocny tramwaj",
+      "caption_pl": "Tramwaj numer 4, który o 1:00 w nocy nie powinien jeździć, prowadzi ich przez rzekę.",
+      "act_pl": "Akt I",
+      "location": "Śródmieście → Powiśle, 1:00 a.m.",
+      "location_pl": "Śródmieście → Powiśle, godz. 1:00 w nocy",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "Five teenagers who have never been in the same room end up on the same night tram — a vintage “4” that should not be running at 1 a.m. The tram does not stop where the timetable says, and Zosia's sketchbook begins to draw streets that are not on any printed map.",
+      "synopsis_pl": "Pięcioro nastolatków, którzy nigdy nie byli w jednym pokoju, trafia do tego samego nocnego tramwaju — zabytkowej „czwórki”, która o 1:00 w nocy nie powinna jeździć. Tramwaj nie zatrzymuje się tam, gdzie mówi rozkład, a szkicownik Zosi zaczyna rysować ulice, których nie ma na żadnej drukowanej mapie.",
+      "beats": {
+        "goal": "Get off the tram — and figure out why it isn't stopping",
+        "conflict": "Nobody agrees on whether this is a prank, a dream, or the beginning of something",
+        "turn": "The tram crosses the river on a bridge that is not on the map"
+      },
+      "beats_pl": {
+        "goal": "Wysiąść z tramwaju — i zrozumieć, dlaczego się nie zatrzymuje",
+        "conflict": "Nikt nie zgadza się, czy to żart, sen, czy początek czegoś",
+        "turn": "Tramwaj przekracza rzekę po moście, którego nie ma na mapie"
+      },
+      "teaser": "A tram that should not be running. A bridge that is not on the map. Five strangers, one night.",
+      "teaser_pl": "Tramwaj, który nie powinien jeździć. Most, którego nie ma na mapie. Pięć obcych osób, jedna noc.",
+      "teaserCard": true
     },
     {
       "id": "workshop-discovery",
@@ -568,7 +739,32 @@
       "act": "Act I",
       "image": "scenes/scene-02-the-ledger.png",
       "caption": "Kuba opens his grandfather's workbench drawer and finds seventy years of maps in one notebook.",
-      "file": "scenes/scene-02-the-ledger.png"
+      "file": "scenes/scene-02-the-ledger.png",
+      "episode": 2,
+      "title_pl": "Księga",
+      "caption_pl": "Kuba otwiera szufladę warsztatu po dziadku i znajduje siedemdziesiąt lat map w jednym zeszycie.",
+      "act_pl": "Akt I",
+      "location": "Kuba's workshop, Praga — night",
+      "location_pl": "Warsztat Kuby, Praga — noc",
+      "characters": [
+        "kuba",
+        "jadwiga",
+        "zosia"
+      ],
+      "synopsis": "In his grandfather's workbench drawer Kuba finds a ledger: seventy years of Warsaw drawn by hand, street by street, in a notebook that was never meant to leave the workshop. Jadwiga has kept it — and kept quiet about it — for fifty-eight years.",
+      "synopsis_pl": "W szufladzie warsztatu po dziadku Kuba znajduje księgę: siedemdziesiąt lat Warszawy narysowanych ręcznie, ulica po ulicy, w zeszycie, który nigdy nie miał opuścić warsztatu. Jadwiga trzymała ją — i milczała o niej — przez pięćdziesiąt osiem lat.",
+      "beats": {
+        "goal": "Understand what the ledger is — before anyone else asks",
+        "conflict": "Kuba wants to burn it. Jadwiga wants him to read it",
+        "turn": "The last page is dated next week"
+      },
+      "beats_pl": {
+        "goal": "Zrozumieć, czym jest księga — zanim zapyta ktoś inny",
+        "conflict": "Kuba chce ją spalić. Jadwiga chce, żeby ją przeczytał",
+        "turn": "Ostatnia strona jest datowana na przyszły tydzień"
+      },
+      "teaser": "Seventy years of maps in one notebook. The last page is dated next week.",
+      "teaser_pl": "Siedemdziesiąt lat map w jednym zeszycie. Ostatnia strona jest datowana na przyszły tydzień."
     },
     {
       "id": "rooftop-argument",
@@ -576,7 +772,35 @@
       "act": "Act II",
       "image": "scenes/scene-03-five-against-the-skyline.png",
       "caption": "The first real fight, on a roof, with the whole city pretending not to listen.",
-      "file": "scenes/scene-03-five-against-the-skyline.png"
+      "file": "scenes/scene-03-five-against-the-skyline.png",
+      "episode": 4,
+      "title_pl": "Pięcioro przeciw panoramie",
+      "caption_pl": "Pierwsza prawdziwa kłótnia, na dachu, z całym miastem udającym, że nie słucha.",
+      "act_pl": "Akt II",
+      "location": "Praga rooftops — dusk",
+      "location_pl": "Dachy Pragi — zmierzch",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "On the workshop roof the five have their first real fight — about whether the map is a game, a hoax, or a warning. Below them the whole city pretends not to listen, and one street goes dark that was lit a minute ago.",
+      "synopsis_pl": "Na dachu warsztatu piątka ma pierwszą prawdziwą kłótnię — o to, czy mapa to gra, mistyfikacja czy ostrzeżenie. Pod nimi całe miasto udaje, że nie słucha, a jedna ulica, która minutę temu była oświetlona, gaśnie.",
+      "beats": {
+        "goal": "Decide, as a group, what the map is",
+        "conflict": "Everyone's version of the city contradicts everyone else's",
+        "turn": "Antek names a street nobody on the roof has ever seen — and it is right there, going dark"
+      },
+      "beats_pl": {
+        "goal": "Zdecydować jako grupa, czym jest mapa",
+        "conflict": "Wersja miasta każdego z nich przeczy wersji pozostałych",
+        "turn": "Antek wymienia ulicę, której nikt na dachu nigdy nie widział — a ona właśnie tam jest i gaśnie"
+      },
+      "teaser": "The first real fight. Five versions of the same city. One street going dark.",
+      "teaser_pl": "Pierwsza prawdziwa kłótnia. Pięć wersji tego samego miasta. Jedna ulica, która gaśnie.",
+      "teaserCard": true
     },
     {
       "id": "courtyard-reveal",
@@ -584,7 +808,33 @@
       "act": "Act II",
       "image": "scenes/scene-04-under-the-courtyard.png",
       "caption": "The tree comes up. What is beneath it has been waiting longer than any of them.",
-      "file": "scenes/scene-04-under-the-courtyard.png"
+      "file": "scenes/scene-04-under-the-courtyard.png",
+      "episode": 6,
+      "title_pl": "Pod podwórkiem",
+      "caption_pl": "Drzewo się podnosi. To, co jest pod nim, czekało dłużej niż ktokolwiek z nich.",
+      "act_pl": "Akt II",
+      "location": "Śródmieście courtyard — night",
+      "location_pl": "Podwórko w Śródmieściu — noc",
+      "characters": [
+        "antek",
+        "nina",
+        "zosia",
+        "mila"
+      ],
+      "synopsis": "Under the courtyard tree the ground is wrong — too hollow, too warm. When they dig, they find what has been waiting under the city longer than any of them has been alive: a door that is not on any plan.",
+      "synopsis_pl": "Pod drzewem na podwórku ziemia jest nie taka — zbyt pusta, zbyt ciepła. Gdy kopią, znajdują to, co czekało pod miastem dłużej, niż którekolwiek z nich żyje: drzwi, których nie ma na żadnym planie.",
+      "beats": {
+        "goal": "Open what is buried under the courtyard tree",
+        "conflict": "The door is locked from the inside — and something knocks back",
+        "turn": "The knocking is in rhythm: the tram's route, tapped out in code"
+      },
+      "beats_pl": {
+        "goal": "Otworzyć to, co zakopane pod drzewem na podwórku",
+        "conflict": "Drzwi są zamknięte od środka — a coś odpowiada pukaniem",
+        "turn": "Pukanie jest rytmiczne: trasa tramwaju wystukana kodem"
+      },
+      "teaser": "Something under the courtyard knocks back — in the rhythm of a tram route.",
+      "teaser_pl": "Coś pod podwórkiem odpowiada pukaniem — w rytmie trasy tramwajowej."
     },
     {
       "id": "boulevard-night",
@@ -592,7 +842,34 @@
       "act": "Act III",
       "image": "scenes/scene-05-the-river-keeps-it.png",
       "caption": "They give the map back to the water, and the water gives something back.",
-      "file": "scenes/scene-05-the-river-keeps-it.png"
+      "file": "scenes/scene-05-the-river-keeps-it.png",
+      "episode": 11,
+      "title_pl": "Rzeka to zatrzymuje",
+      "caption_pl": "Oddają mapę wodzie, a woda oddaje coś w zamian.",
+      "act_pl": "Akt III",
+      "location": "Vistula boulevards — dawn",
+      "location_pl": "Bulwary Wiślane — świt",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "At dawn they carry the map to the river and give it back to the water, page by page. The water gives something back: a street that was erased from every map, drawn now in wet light on the surface, for exactly one minute.",
+      "synopsis_pl": "O świcie niosą mapę nad rzekę i oddają ją wodzie, strona po stronie. Woda oddaje coś w zamian: ulicę wymazaną z każdej mapy, narysowaną teraz mokrym światłem na powierzchni, dokładnie na jedną minutę.",
+      "beats": {
+        "goal": "Return the map to the river before it can be used again",
+        "conflict": "Wiktor arrives with lawyers, money, and a version of the city with his family still in it",
+        "turn": "The river draws the erased street back — briefly, and only for them"
+      },
+      "beats_pl": {
+        "goal": "Oddać mapę rzece, zanim znów da się jej użyć",
+        "conflict": "Przybywa Wiktor — z prawnikami, pieniędzmi i wersją miasta, w której jego rodzina wciąż jest na mapie",
+        "turn": "Rzeka rysuje wymazaną ulicę z powrotem — na krótko i tylko dla nich"
+      },
+      "teaser": "They give the map to the river. The river gives one street back.",
+      "teaser_pl": "Oddają mapę rzece. Rzeka oddaje jedną ulicę."
     },
     {
       "id": "map-room",
@@ -600,7 +877,33 @@
       "act": "Act II",
       "file": "scenes/scene-06-the-map-room.png",
       "image": "scenes/scene-06-the-map-room.png",
-      "caption": "Under the courtyard: every version of Warsaw anyone ever drew, pinned over each other."
+      "caption": "Under the courtyard: every version of Warsaw anyone ever drew, pinned over each other.",
+      "episode": 7,
+      "title_pl": "Pokój map",
+      "caption_pl": "Pod podwórkiem: każda wersja Warszawy, jaką kiedykolwiek narysowano, przypięta jedna na drugą.",
+      "act_pl": "Akt II",
+      "location": "Under the courtyard — continuous",
+      "location_pl": "Pod podwórkiem — ciąg dalszy",
+      "characters": [
+        "antek",
+        "zosia",
+        "nina"
+      ],
+      "synopsis": "Below the courtyard is a room that should not exist: every version of Warsaw anyone ever drew, pinned over each other on the walls — 1938 over 1970 over tomorrow. Antek reads the overlaps like sheet music; Zosia recognises her own handwriting in a drawing dated before she was born.",
+      "synopsis_pl": "Pod podwórkiem znajduje się pokój, który nie powinien istnieć: każda wersja Warszawy, jaką kiedykolwiek narysowano, przypięta na ścianach jedna na drugą — 1938 na 1970 na jutrze. Antek czyta nakładki jak nuty; Zosia rozpoznaje własne pismo w rysunku datowanym sprzed jej narodzin.",
+      "beats": {
+        "goal": "Read the walls before the room decides to move",
+        "conflict": "Every layer contradicts the one beneath it — and one layer is fresh",
+        "turn": "The freshest layer is Zosia's street, drawn in her hand, dated tomorrow"
+      },
+      "beats_pl": {
+        "goal": "Przeczytać ściany, zanim pokój zdecyduje się ruszyć",
+        "conflict": "Każda warstwa przeczy warstwie pod nią — a jedna warstwa jest świeża",
+        "turn": "Najświeższa warstwa to ulica Zosi, narysowana jej ręką, datowana na jutro"
+      },
+      "teaser": "Every Warsaw anyone ever drew, pinned over each other. One layer is still wet.",
+      "teaser_pl": "Każda Warszawa, jaką kiedykolwiek narysowano, przypięta jedna na drugą. Jedna warstwa jest jeszcze mokra.",
+      "teaserCard": true
     },
     {
       "id": "rooftop-goodbye",
@@ -608,7 +911,35 @@
       "act": "Act III",
       "file": "scenes/scene-07-the-rooftop-goodbye.png",
       "image": "scenes/scene-07-the-rooftop-goodbye.png",
-      "caption": "The last frame of the season. Nobody says anything. Nobody has to."
+      "caption": "The last frame of the season. Nobody says anything. Nobody has to.",
+      "episode": 12,
+      "title_pl": "Dach o świcie",
+      "caption_pl": "Ostatni kadr sezonu. Nikt nic nie mówi. Nikt nie musi.",
+      "act_pl": "Akt III",
+      "location": "Praga rooftops — dawn, final episode",
+      "location_pl": "Dachy Pragi — świt, ostatni odcinek",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "The last frame of the season. Five teenagers on a rooftop above a city that looks ordinary again, with a map none of them will ever fully trust — and a blank page none of them is ready to close. Nobody says anything. Nobody has to.",
+      "synopsis_pl": "Ostatni kadr sezonu. Pięcioro nastolatków na dachu nad miastem, które znów wygląda zwyczajnie, z mapą, której żadne z nich nigdy do końca nie zaufa — i czystą stroną, której żadne nie jest gotowe zamknąć. Nikt nic nie mówi. Nikt nie musi.",
+      "beats": {
+        "goal": "Say goodbye to the summer — and decide what to keep",
+        "conflict": "Keeping the map means keeping the secret; letting it go means losing the streets",
+        "turn": "Zosia opens the sketchbook to a blank page — and the city, far below, draws the first line itself"
+      },
+      "beats_pl": {
+        "goal": "Pożegnać lato — i zdecydować, co zachować",
+        "conflict": "Zachowanie mapy znaczy zachowanie tajemnicy; puszczenie jej znaczy utratę ulic",
+        "turn": "Zosia otwiera szkicownik na czystej stronie — a miasto daleko poniżej rysuje pierwszą linię samo"
+      },
+      "teaser": "The last frame of the season. Nobody says anything. Nobody has to.",
+      "teaser_pl": "Ostatni kadr sezonu. Nikt nic nie mówi. Nikt nie musi.",
+      "teaserCard": true
     },
     {
       "id": "scene-08",
@@ -616,7 +947,36 @@
       "title": "The Archive",
       "file": "scenes/scene-08-the-archive.png",
       "logline": "Halina pulls a drawer that should not be unlocked and finds Kuba’s family address on a street that no longer exists.",
-      "note": "Lamp key from screen-right, fluorescent fill from above. Every box in the frame is the same box."
+      "note": "Lamp key from screen-right, fluorescent fill from above. Every box in the frame is the same box.",
+      "episode": 3,
+      "title_pl": "Archiwum",
+      "logline_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje.",
+      "note_pl": "Światło lampy z prawej strony kadru, wypełnienie jarzeniowe z góry. Każde pudełko w kadrze to to samo pudełko.",
+      "act": "Act I",
+      "act_pl": "Akt I",
+      "caption": "Halina pulls a drawer that should not be unlocked and finds Kuba’s family address on a street that no longer exists.",
+      "caption_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje.",
+      "location": "Records office, Śródmieście — day",
+      "location_pl": "Archiwum akt, Śródmieście — dzień",
+      "characters": [
+        "halina",
+        "kuba",
+        "jadwiga"
+      ],
+      "synopsis": "Halina pulls a drawer that should not be unlocked and finds Kuba's family address filed under a street that no longer exists. The file has been photocopied, quietly, for years — by someone who needed it to survive.",
+      "synopsis_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje. Plik był po cichu kserowany od lat — przez kogoś, kto potrzebował, żeby przetrwał.",
+      "beats": {
+        "goal": "Find the Nowak file before the office notices it's gone",
+        "conflict": "The archive's map of the city and the real city stopped matching years ago",
+        "turn": "Every missing street has the same clerk's stamp on it"
+      },
+      "beats_pl": {
+        "goal": "Znaleźć akta Nowaków, zanim biuro zauważy ich brak",
+        "conflict": "Mapa miasta w archiwum przestała zgadzać się z prawdziwym miastem lata temu",
+        "turn": "Każda brakująca ulica ma na sobie ten sam urzędniczy stempel"
+      },
+      "teaser": "A drawer that should not be unlocked. An address on a street that no longer exists.",
+      "teaser_pl": "Szuflada, która nie powinna być odblokowana. Adres przy ulicy, która już nie istnieje."
     },
     {
       "id": "scene-09",
@@ -624,7 +984,36 @@
       "title": "The First Drawing",
       "file": "scenes/scene-09-the-first-drawing.png",
       "logline": "Zosia draws a street that is not on the map, and it stays drawn. The moment the series turns.",
-      "note": "The wall of pinned drawings is the same city nine times over. Warm lamp, cold window, no score."
+      "note": "The wall of pinned drawings is the same city nine times over. Warm lamp, cold window, no score.",
+      "episode": 5,
+      "title_pl": "Pierwszy rysunek",
+      "logline_pl": "Zosia rysuje ulicę, której nie ma na mapie, i ona zostaje narysowana. Moment, w którym serial skręca.",
+      "note_pl": "Ściana przypiętych rysunków to to samo miasto dziewięć razy. Ciepła lampa, zimne okno, bez muzyki.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Zosia draws a street that is not on the map, and it stays drawn. The moment the series turns.",
+      "caption_pl": "Zosia rysuje ulicę, której nie ma na mapie, i ona zostaje narysowana. Moment, w którym serial skręca.",
+      "location": "Zosia's room — night",
+      "location_pl": "Pokój Zosi — noc",
+      "characters": [
+        "zosia",
+        "mila"
+      ],
+      "synopsis": "Zosia draws a street that is not on the map — and it stays drawn. Not on the page: in the city, outside her window, where a street appears between two buildings that have stood there for seventy years. The moment the series turns.",
+      "synopsis_pl": "Zosia rysuje ulicę, której nie ma na mapie — i ona zostaje narysowana. Nie na stronie: w mieście, za jej oknem, gdzie między dwoma budynkami stojącymi tam od siedemdziesięciu lat pojawia się ulica. Moment, w którym serial skręca.",
+      "beats": {
+        "goal": "Prove the drawing is real — without saying it out loud",
+        "conflict": "If she drew it, she can erase it. If she can erase it, she is responsible for every street",
+        "turn": "Mila watches the new street light up — and refuses to be the only witness"
+      },
+      "beats_pl": {
+        "goal": "Udowodnić, że rysunek jest prawdziwy — bez mówienia tego na głos",
+        "conflict": "Jeśli go narysowała, może go wymazać. Jeśli może go wymazać, odpowiada za każdą ulicę",
+        "turn": "Mila patrzy, jak nowa ulica się rozświetla — i odmawia bycia jedynym świadkiem"
+      },
+      "teaser": "She draws a street that isn't on the map. Then it isn't only on the page.",
+      "teaser_pl": "Rysuje ulicę, której nie ma na mapie. Potem ona nie jest tylko na stronie.",
+      "teaserCard": true
     },
     {
       "id": "scene-10",
@@ -632,7 +1021,38 @@
       "title": "Under the Stadium",
       "file": "scenes/scene-10-under-the-stadium.png",
       "logline": "Five at the parapet, looking down at an empty pitch, deciding whether to go out onto the roof.",
-      "note": "Backs to camera, all five readable by silhouette alone. Cold service light above, warm pitch light below."
+      "note": "Backs to camera, all five readable by silhouette alone. Cold service light above, warm pitch light below.",
+      "episode": 9,
+      "title_pl": "Pod stadionem",
+      "logline_pl": "Pięcioro przy balustradzie, patrzących w dół na pustą płytę, decyduje, czy wyjść na dach.",
+      "note_pl": "Plecy do kamery, cała piątka czytelna samymi sylwetkami. Zimne światło służbowe z góry, ciepłe światło płyty z dołu.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Five at the parapet, looking down at an empty pitch, deciding whether to go out onto the roof.",
+      "caption_pl": "Pięcioro przy balustradzie, patrzących w dół na pustą płytę, decyduje, czy wyjść na dach.",
+      "location": "National Stadium — night",
+      "location_pl": "Stadion Narodowy — noc",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "Five at the parapet, looking down at an empty pitch, deciding whether to go out onto the roof. The stadium is the one building the map has never drawn — and the only vantage point from which all the missing streets line up at once.",
+      "synopsis_pl": "Pięcioro przy balustradzie, patrzących w dół na pustą płytę, decyduje, czy wyjść na dach. Stadion to jedyny budynek, którego mapa nigdy nie narysowała — i jedyny punkt widokowy, z którego wszystkie brakujące ulice ustawiają się w jednej linii naraz.",
+      "beats": {
+        "goal": "Reach the roof catwalk before the stadium lights lock down",
+        "conflict": "The route up is guarded, long, and exactly as mapped — which has never happened before",
+        "turn": "From the parapet, the missing streets form a sentence"
+      },
+      "beats_pl": {
+        "goal": "Dotrzeć na kładkę na dachu, zanim światła stadionu się zamkną",
+        "conflict": "Droga na górę jest strzeżona, długa i dokładnie taka, jak na mapie — co nigdy wcześniej się nie zdarzyło",
+        "turn": "Z balustrady brakujące ulice układają się w zdanie"
+      },
+      "teaser": "The one building the map never drew. From its roof, the missing streets spell something.",
+      "teaser_pl": "Jedyny budynek, którego mapa nigdy nie narysowała. Z jego dachu brakujące ulice coś układają."
     },
     {
       "id": "scene-11",
@@ -640,7 +1060,35 @@
       "title": "The Empty Seats",
       "file": "scenes/scene-11-the-empty-seats.png",
       "logline": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above.",
-      "note": "The quiet scene in the middle of the loudest location. A whole sweep of identical seats doing the acting."
+      "note": "The quiet scene in the middle of the loudest location. A whole sweep of identical seats doing the acting.",
+      "episode": 8,
+      "title_pl": "Puste miejsca",
+      "logline_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej.",
+      "note_pl": "Cicha scena w środku najgłośniejszej lokacji. Cały rząd identycznych miejsc gra tę scenę za aktorów.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above.",
+      "caption_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej.",
+      "location": "Stadium tier — night",
+      "location_pl": "Trybuna stadionu — noc",
+      "characters": [
+        "nina",
+        "antek"
+      ],
+      "synopsis": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above. In the quietest scene in the loudest location, Nina plays back seventy years of courtyard recordings — and one of them is not from this city.",
+      "synopsis_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej. W najcichszej scenie w najgłośniejszej lokacji Nina odtwarza siedemdziesiąt lat nagrań z podwórek — a jedno z nich nie pochodzi z tego miasta.",
+      "beats": {
+        "goal": "Listen to all seventy years before the others come down",
+        "conflict": "Antek wants data; Nina wants the one recording nobody catalogued",
+        "turn": "The uncatalogued tape is the sound of a street being erased — recorded from inside it"
+      },
+      "beats_pl": {
+        "goal": "Wysłuchać wszystkich siedemdziesięciu lat, zanim pozostali zejdą",
+        "conflict": "Antek chce danych; Nina chce tego jednego nagrania, którego nikt nie skatalogował",
+        "turn": "Nieskatalogowana taśma to dźwięk wymazywanej ulicy — nagrany z jej wnętrza"
+      },
+      "teaser": "A whole tier of empty seats. One tape that shouldn't exist.",
+      "teaser_pl": "Cały sektor pustych miejsc. Jedna taśma, która nie powinna istnieć."
     },
     {
       "id": "scene-12",
@@ -648,7 +1096,37 @@
       "title": "The Second Map",
       "file": "scenes/scene-12-the-second-map.png",
       "logline": "On a concourse floor, the map draws a street that is not printed on it — and this time Zosia is not the one drawing.",
-      "note": "The torch beam is the only warm source in frame. The new street is a different material from the printed city."
+      "note": "The torch beam is the only warm source in frame. The new street is a different material from the printed city.",
+      "episode": 10,
+      "title_pl": "Druga mapa",
+      "logline_pl": "Na podłodze poziomu pod trybunami mapa rysuje ulicę, której na niej nie wydrukowano — i tym razem to nie Zosia rysuje.",
+      "note_pl": "Snop latarki to jedyne ciepłe źródło w kadrze. Nowa ulica jest z innego materiału niż drukowane miasto.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "On a concourse floor, the map draws a street that is not printed on it — and this time Zosia is not the one drawing.",
+      "caption_pl": "Na podłodze poziomu pod trybunami mapa rysuje ulicę, której na niej nie wydrukowano — i tym razem to nie Zosia rysuje.",
+      "location": "Stadium concourse — night",
+      "location_pl": "Poziom pod trybunami — noc",
+      "characters": [
+        "zosia",
+        "antek",
+        "wiktor"
+      ],
+      "synopsis": "On a concourse floor the map draws a street that is not printed on it — and this time Zosia is not the one drawing. The pen moves by itself, in a hand none of them recognise, writing the city's next version in light.",
+      "synopsis_pl": "Na podłodze poziomu pod trybunami mapa rysuje ulicę, której na niej nie wydrukowano — i tym razem to nie Zosia rysuje. Pióro porusza się samo, ręką, której żadne z nich nie rozpoznaje, pisząc następną wersję miasta światłem.",
+      "beats": {
+        "goal": "Stop the drawing — or read it before it finishes",
+        "conflict": "Wiktor wants the new street to lead to his family's address",
+        "turn": "The map finishes the sentence from the stadium roof — and signs it"
+      },
+      "beats_pl": {
+        "goal": "Zatrzymać rysowanie — albo przeczytać je, zanim się skończy",
+        "conflict": "Wiktor chce, żeby nowa ulica prowadziła do adresu jego rodziny",
+        "turn": "Mapa kończy zdanie z dachu stadionu — i się podpisuje"
+      },
+      "teaser": "This time, Zosia isn't holding the pen.",
+      "teaser_pl": "Tym razem Zosia nie trzyma pióra.",
+      "teaserCard": true
     }
   ],
   "styles": [
@@ -657,70 +1135,90 @@
       "title": "Japanese Anime",
       "image": "styles/style-01-japanese-anime.png",
       "note": "Hand-painted anime background — soft skies, clean architectural line, saturated highlights. The reference for how the city should feel in the pilot's dream sequence.",
-      "file": "styles/style-01-japanese-anime.png"
+      "file": "styles/style-01-japanese-anime.png",
+      "title_pl": "Japońskie anime",
+      "note_pl": "Ręcznie malowane tło anime — miękkie niebo, czysta linia architektoniczna, nasycone światła. Punkt odniesienia dla tego, jak miasto powinno czuć się w sekwencji snu w odcinku pilotażowym."
     },
     {
       "id": "style-02-hand-drawn-pencil-ink",
       "title": "Hand-Drawn Pencil & Ink",
       "image": "styles/style-02-hand-drawn-pencil-ink.png",
       "note": "Graphite and ink wash. This is Zosia's own sketchbook language, used for the in-story drawings that reveal the map.",
-      "file": "styles/style-02-hand-drawn-pencil-ink.png"
+      "file": "styles/style-02-hand-drawn-pencil-ink.png",
+      "title_pl": "Rysunek ołówkiem i tuszem",
+      "note_pl": "Grafit i lawowanie tuszem. To własny język szkicownika Zosi, użyty do rysunków w fabule, które ujawniają mapę."
     },
     {
       "id": "style-03-stylized-3d-animation",
       "title": "Stylized 3D Animation",
       "image": "styles/style-03-stylized-3d-animation.png",
       "note": "Shaped, readable forms with a painted finish — the closest match to the series' intended rendered look.",
-      "file": "styles/style-03-stylized-3d-animation.png"
+      "file": "styles/style-03-stylized-3d-animation.png",
+      "title_pl": "Stylizowana animacja 3D",
+      "note_pl": "Kształtne, czytelne formy z malarskim wykończeniem — najbliższe zamierzonemu wyglądowi serialu."
     },
     {
       "id": "style-04-realistic-digital-painting",
       "title": "Realistic Digital Painting",
       "image": "styles/style-04-realistic-digital-painting.png",
       "note": "Loose matte-painting brushwork with strong atmospheric depth, used for establishing shots and title cards.",
-      "file": "styles/style-04-realistic-digital-painting.png"
+      "file": "styles/style-04-realistic-digital-painting.png",
+      "title_pl": "Realistyczne malarstwo cyfrowe",
+      "note_pl": "Luźne pociągnięcia matte painting o dużej głębi atmosfery, używane do ujęć ustanawiających i kart tytułowych."
     },
     {
       "id": "style-05-comic-book-graphic-novel",
       "title": "Comic Book / Graphic Novel",
       "image": "styles/style-05-comic-book-graphic-novel.png",
       "note": "Heavy ink line, flat cel shading and a limited palette — reserved for the episode cold opens.",
-      "file": "styles/style-05-comic-book-graphic-novel.png"
+      "file": "styles/style-05-comic-book-graphic-novel.png",
+      "title_pl": "Komiks / powieść graficzna",
+      "note_pl": "Ciężka linia tuszu, płaskie cieniowanie cel i ograniczona paleta — zarezerwowane na czołówki odcinków."
     },
     {
       "id": "style-06-watercolour-architectural",
       "title": "Watercolour Architectural",
       "image": "styles/style-06-watercolour-architectural.png",
       "note": "Wet-on-wet washes with lifted highlights. The texture reference for the season's end-credit illustrations.",
-      "file": "styles/style-06-watercolour-architectural.png"
+      "file": "styles/style-06-watercolour-architectural.png",
+      "title_pl": "Akwarela architektoniczna",
+      "note_pl": "Rozlewanie mokre w mokre z podniesionymi światłami. Teksturowy punkt odniesienia dla ilustracji z napisów końcowych sezonu."
     },
     {
       "id": "style-07-unreal-engine-5-environment",
       "title": "Unreal Engine 5 Environment",
       "image": "styles/style-07-unreal-engine-5-environment.png",
       "note": "Photoreal real-time lighting study — a benchmark for how far the rendered look can be pushed.",
-      "file": "styles/style-07-unreal-engine-5-environment.png"
+      "file": "styles/style-07-unreal-engine-5-environment.png",
+      "title_pl": "Środowisko Unreal Engine 5",
+      "note_pl": "Fotorealistyczne studium oświetlenia w czasie rzeczywistym — test, jak daleko można posunąć renderowany wygląd."
     },
     {
       "id": "style-08-semi-realistic-animated-movie",
       "title": "Semi-Realistic Animated Movie",
       "image": "styles/style-08-semi-realistic-animated-movie.png",
       "note": "The locked target: cinematic light, believable materials, expressive but not cartoony proportions.",
-      "file": "styles/style-08-semi-realistic-animated-movie.png"
+      "file": "styles/style-08-semi-realistic-animated-movie.png",
+      "title_pl": "Półrealistyczny film animowany",
+      "note_pl": "Ustalony cel: kinowe światło, wiarygodne materiały, ekspresyjne, ale nie kreskówkowe proporcje."
     },
     {
       "id": "style-09-architectural-concept-art",
       "title": "Architectural Concept Art",
       "image": "styles/style-09-architectural-concept-art.png",
       "note": "Graphic, desaturated, structural. Used by the background team to block a location before painting.",
-      "file": "styles/style-09-architectural-concept-art.png"
+      "file": "styles/style-09-architectural-concept-art.png",
+      "title_pl": "Architektoniczna sztuka koncepcyjna",
+      "note_pl": "Graficzna, odbarwiona, strukturalna. Używana przez zespół teł do zablokowania lokacji przed malowaniem."
     },
     {
       "id": "style-10-photorealistic-original",
       "title": "Photorealistic Original",
       "image": "styles/style-10-photorealistic-original.png",
       "note": "The photographic plate itself, kept in the package as the ground truth every style is measured against.",
-      "file": "styles/style-10-photorealistic-original.png"
+      "file": "styles/style-10-photorealistic-original.png",
+      "title_pl": "Fotorealistyczny oryginał",
+      "note_pl": "Sama plansza fotograficzna, trzymana w pakiecie jako prawda, wobec której mierzy się każdy styl."
     }
   ],
   "props": [
@@ -729,49 +1227,63 @@
       "title": "Zosia's Sketchbook",
       "file": "props/prop-zosia-sketchbook.png",
       "owner": "zosia",
-      "note": "Ring-bound, paint-stained, and the only place the map exists in full. Every page in it is drawn in the series' pencil-and-ink style."
+      "note": "Ring-bound, paint-stained, and the only place the map exists in full. Every page in it is drawn in the series' pencil-and-ink style.",
+      "title_pl": "Szkicownik Zosi",
+      "note_pl": "Spirala, plamy farby i jedyne miejsce, w którym mapa istnieje w pełni. Każda strona jest rysowana ołówkiem i tuszem w stylu serialu."
     },
     {
       "id": "prop-antenna-key",
       "title": "The Antenna Key",
       "file": "props/prop-antenna-key.png",
       "owner": null,
-      "note": "Brass, one piece, with a bow shaped like a radio aerial. The object the whole first season is walking toward — it opens something under the courtyard."
+      "note": "Brass, one piece, with a bow shaped like a radio aerial. The object the whole first season is walking toward — it opens something under the courtyard.",
+      "title_pl": "Klucz-antena",
+      "note_pl": "Mosiężny, z jednego kawałka, z uchwytem w kształcie anteny radiowej. Przedmiot, ku któremu zmierza cały pierwszy sezon — otwiera coś pod podwórkiem."
     },
     {
       "id": "prop-nina-cassette-recorder",
       "title": "Nina's Cassette Recorder",
       "file": "props/prop-nina-cassette-recorder.png",
       "owner": "nina",
-      "note": "Her archive. She records what the city sounds like so the version that gets erased still has a copy."
+      "note": "Her archive. She records what the city sounds like so the version that gets erased still has a copy.",
+      "title_pl": "Magnetofon kasetowy Niny",
+      "note_pl": "Jej archiwum. Nagrywa, jak brzmi miasto, żeby wersja wymazywana nadal miała kopię."
     },
     {
       "id": "prop-mila-stopwatch",
       "title": "Mila's Stopwatch",
       "file": "props/prop-mila-stopwatch.png",
       "owner": "mila",
-      "note": "Her grandfather's, chrome worn down to brass in places. She times everything with it, including things that are not races."
+      "note": "Her grandfather's, chrome worn down to brass in places. She times everything with it, including things that are not races.",
+      "title_pl": "Stoper Mili",
+      "note_pl": "Jej dziadka, chrom miejscami starty do mosiądzu. Mierzy nim wszystko, włącznie z rzeczami, które nie są wyścigami."
     },
     {
       "id": "antek-map-tube",
       "owner": "Antek",
       "title": "The Map Tube",
       "file": "props/prop-antek-map-tube.png",
-      "note": "Cardboard, brass cap, one strap. Holds the only printed copy of the old street plan."
+      "note": "Cardboard, brass cap, one strap. Holds the only printed copy of the old street plan.",
+      "title_pl": "Tuba na mapę",
+      "note_pl": "Karton, mosiężna zakrętka, jeden pasek. Trzyma jedyny drukowany egzemplarz starego planu ulic."
     },
     {
       "id": "wiktor-document-case",
       "owner": "Wiktor",
       "title": "The Document Case",
       "file": "props/prop-wiktor-document-case.png",
-      "note": "Black leather, brass clasp, blank monogram. Money that expects to be obeyed."
+      "note": "Black leather, brass clasp, blank monogram. Money that expects to be obeyed.",
+      "title_pl": "Teczka na dokumenty",
+      "note_pl": "Czarna skóra, mosiężne zapięcie, pusty monogram. Pieniądze, które spodziewają się posłuszeństwa."
     },
     {
       "id": "stadium-ticket-stub",
       "owner": "Kuba",
       "title": "The Ticket Stub",
       "file": "props/prop-stadium-ticket-stub.png",
-      "note": "A seat that no longer exists, kept anyway. The first physical proof that the map edits the city."
+      "note": "A seat that no longer exists, kept anyway. The first physical proof that the map edits the city.",
+      "title_pl": "Bilet na stadion",
+      "note_pl": "Miejsce, które już nie istnieje, zachowane mimo to. Pierwszy fizyczny dowód, że mapa edytuje miasto."
     }
   ],
   "vehicles": [
@@ -780,21 +1292,30 @@
       "title": "Warsaw Tram, 1948",
       "file": "vehicles/vehicle-warsaw-tram-1948.png",
       "role": "The tram that should not be running",
-      "note": "Cream over deep red, wooden window frames, one round headlight. The episode-one tram is this one — which is the first thing that is wrong about the night, before anything else happens."
+      "note": "Cream over deep red, wooden window frames, one round headlight. The episode-one tram is this one — which is the first thing that is wrong about the night, before anything else happens.",
+      "title_pl": "Tramwaj warszawski, 1948",
+      "role_pl": "Tramwaj, który nie powinien jeździć",
+      "note_pl": "Krem nad głęboką czerwienią, drewniane ramy okien, jeden okrągły reflektor. Tramwaj z pierwszego odcinka to ten — i to pierwsza rzecz, która jest nie tak z tą nocą, zanim cokolwiek się wydarzy."
     },
     {
       "id": "vehicle-kuba-repair-van",
       "title": "Kuba's Repair Van",
       "file": "vehicles/vehicle-kuba-repair-van.png",
       "role": "The group's only real means of transport",
-      "note": "A 1970s box van repainted mustard over pale blue, both colours showing through. Roof rack, ladder, cable roll, one mismatched door. It starts on the third try, every time."
+      "note": "A 1970s box van repainted mustard over pale blue, both colours showing through. Roof rack, ladder, cable roll, one mismatched door. It starts on the third try, every time.",
+      "title_pl": "Wóz warsztatowy Kuby",
+      "role_pl": "Jedyny prawdziwy środek transportu grupy",
+      "note_pl": "Furgon z lat 70. przemalowany na musztardowy na bladoniebieskim, oba kolory przebijające. Bagażnik dachowy, drabina, rolka kabla, jedne niedopasowane drzwi. Zapala za trzecim razem, za każdym razem."
     },
     {
       "id": "stadium-floodlight-rig",
       "title": "Floodlight Rig",
       "file": "vehicles/vehicle-stadium-floodlight-rig.png",
       "role": "Stadium lighting head",
-      "note": "Six lamps on a steel gantry. Drawn from the plate so the light direction in every stadium scene is consistent."
+      "note": "Six lamps on a steel gantry. Drawn from the plate so the light direction in every stadium scene is consistent.",
+      "title_pl": "Konstrukcja reflektorów",
+      "role_pl": "Głowica oświetleniowa stadionu",
+      "note_pl": "Sześć lamp na stalowej konstrukcji. Narysowane z planszy, żeby kierunek światła w każdej scenie stadionowej był spójny."
     }
   ],
   "conceptArt": [
@@ -802,19 +1323,25 @@
       "id": "early-skyline",
       "title": "Skyline Silhouette Study",
       "note": "An early, deliberately unfinished pass: the skyline reduced to flat silhouettes against a glowing gradient. It proved the composition read instantly — and that it said nothing about the characters, so the season moved down to the rooftops.",
-      "file": "concept-art/early-skyline.png"
+      "file": "concept-art/early-skyline.png",
+      "title_pl": "Studium sylwetki panoramy",
+      "note_pl": "Wczesna, celowo niedokończona wersja: panorama zredukowana do płaskich sylwetek na świecącym gradiencie. Udowodniła, że kompozycja czyta się natychmiast — i że nic nie mówi o postaciach, więc sezon zszedł na dachy."
     },
     {
       "id": "palette-lock",
       "title": "Palette Lock",
       "note": "The colour key board that fixed the season. Five painted strips, one per character — amber for Zosia, olive for Kuba, red for Mila, navy for Antek, ochre for Nina — over one shared lighting rule: teal in shadow, amber in the light.",
-      "file": "concept-art/palette-lock.png"
+      "file": "concept-art/palette-lock.png",
+      "title_pl": "Ustalenie palety",
+      "note_pl": "Plansza klucza kolorów, która ustaliła sezon. Pięć malowanych pasów, po jednym na postać — bursztyn dla Zosi, oliwka dla Kuby, czerwień dla Mili, granat dla Antka, ochra dla Niny — nad jedną wspólną regułą oświetlenia: turkus w cieniu, bursztyn w świetle."
     },
     {
       "id": "stadium-skyline-dusk",
       "title": "Stadium, Painted from the Plate",
       "file": "concept-art/concept-stadium-skyline-dusk.png",
-      "note": "The aerial photograph pushed through the series palette: graphic masses, amber sun, teal shadow. How the plate becomes a background."
+      "note": "The aerial photograph pushed through the series palette: graphic masses, amber sun, teal shadow. How the plate becomes a background.",
+      "title_pl": "Stadion malowany z planszy",
+      "note_pl": "Zdjęcie lotnicze przepuszczone przez paletę serialu: graficzne masy, bursztynowe słońce, turkusowy cień. Tak plansza staje się tłem."
     }
   ],
   "behindTheScenes": [
@@ -830,7 +1357,16 @@
         "Style pass and paint over",
         "Continuity check against the landmark list"
       ],
-      "file": "behind-the-scenes/process-board.png"
+      "file": "behind-the-scenes/process-board.png",
+      "title_pl": "Od storyboardu do kadru",
+      "note_pl": "Surowy storyboard, klucze kolorów, potem gotowy kadr — ten sam proces dla każdej sceny w pakiecie.",
+      "steps_pl": [
+        "Zapisz beat jednym zdaniem",
+        "Surowy storyboard: tylko sylwetki, bez twarzy",
+        "Klucz kolorów: dwie wartości, jeden akcent",
+        "Przepuszczenie przez styl i przemalowanie",
+        "Kontrola ciągłości wobec listy punktów orientacyjnych"
+      ]
     },
     {
       "id": "lighting-study",
@@ -843,7 +1379,15 @@
         "Pick the pass that serves the scene",
         "Hand the chosen lighting rig to the background team"
       ],
-      "image": "behind-the-scenes/lighting-study.png"
+      "image": "behind-the-scenes/lighting-study.png",
+      "title_pl": "Studium oświetlenia — jeden dach, trzy światła",
+      "note_pl": "Ta sama kompozycja oświetlona na trzy sposoby, zanim namalowano choć jeden kadr. Zachmurzenie do cichych scen, ostre słońce zachodu do konfrontacji, praktyczne światła nocy do finału.",
+      "steps_pl": [
+        "Zablokuj geometrię raz",
+        "Oświetl ją trzy razy, nie maluj trzy razy",
+        "Wybierz wersję, która służy scenie",
+        "Przekaż wybrany zestaw oświetleniowy zespołowi teł"
+      ]
     }
   ],
   "reference": [
@@ -852,27 +1396,37 @@
       "title": "Reference Plate — National Stadium, aerial",
       "file": "reference/reference-national-stadium-aerial.jpg",
       "source": "photograph, supplied by the director",
-      "note": "The real thing, from the air: the woven white-and-red basket facade, the crown of masts, the green embankment above the river, and the city laid out behind. Everything drawn around this location is checked against this plate."
+      "note": "The real thing, from the air: the woven white-and-red basket facade, the crown of masts, the green embankment above the river, and the city laid out behind. Everything drawn around this location is checked against this plate.",
+      "title_pl": "Plansza referencyjna — Stadion Narodowy z lotu ptaka",
+      "note_pl": "Prawdziwa rzecz, z powietrza: tkana biało-czerwona fasada kosza, korona masztów, zielony wał nad rzeką i miasto rozłożone za nim. Wszystko rysowane wokół tej lokacji sprawdza się wobec tej planszy.",
+      "source_pl_pl": "fotografia, dostarczona przez reżysera"
     },
     {
       "id": "drone-srodmiescie",
       "title": "Drone Plate — Śródmieście",
       "note": "The photographic plate the whole visual development package is built on: Palace of Culture, Varso Tower, the station hall, the roundabout and the tram tracks.",
-      "file": "reference/drone-srodmiescie.png"
+      "file": "reference/drone-srodmiescie.png",
+      "title_pl": "Plansza z drona — Śródmieście",
+      "note_pl": "Plansza fotograficzna, na której zbudowano cały pakiet rozwoju wizualnego: Pałac Kultury, Varso Tower, hala dworca, rondo i tory tramwajowe."
     },
     {
       "id": "stadium-facade-study",
       "title": "Reference Study — Facade weave",
       "file": "reference/reference-stadium-facade-study.png",
       "source": "painted study from the plate",
-      "note": "One curved bay of the basket weave, flat light, so the modelling team can read panel depth, joint direction and where the masts land."
+      "note": "One curved bay of the basket weave, flat light, so the modelling team can read panel depth, joint direction and where the masts land.",
+      "title_pl": "Studium referencyjne — splot fasady",
+      "note_pl": "Jedno zakrzywione przęsło kosza, płaskie światło, żeby zespół modelujący mógł czytać głębokość paneli, kierunek spoin i miejsca lądowania masztów.",
+      "source_pl_pl": "studium malarskie na podstawie planszy"
     }
   ],
   "poster": {
     "id": "poster-warsaw-five",
     "title": "Season 01 Poster",
     "file": "poster/poster-warsaw-five-vertical.png",
-    "note": "The one-sheet. Five kids on a rooftop, the city behind them, the wind doing the rest. Cropped from the same rooftop rig as the key art so the characters and the skyline stay consistent."
+    "note": "The one-sheet. Five kids on a rooftop, the city behind them, the wind doing the rest. Cropped from the same rooftop rig as the key art so the characters and the skyline stay consistent.",
+    "title_pl": "Plakat sezonu 01",
+    "note_pl": "Plakat. Pięć dzieciaków na dachu, miasto za nimi, wiatr robi resztę. Przycięty z tego samego zestawu dachowego, co grafika główna, żeby postacie i panorama pozostały spójne."
   },
   "supporting": [
     {
@@ -885,7 +1439,10 @@
       "district": "Praga",
       "file": "characters/portraits/jadwiga-nowak-portrait.png",
       "logline": "Kuba's grandmother. She has seen this map before.",
-      "bio": "She has lived on the same street for fifty-eight years and has opinions about all of them. Jadwiga keeps the workshop's real inventory in her head, remembers which neighbours moved out and which were moved, and decides within four seconds whether a stranger is worth her time. She tells the children the truth in instalments."
+      "bio": "She has lived on the same street for fifty-eight years and has opinions about all of them. Jadwiga keeps the workshop's real inventory in her head, remembers which neighbours moved out and which were moved, and decides within four seconds whether a stranger is worth her time. She tells the children the truth in instalments.",
+      "role_pl": "Strażniczka",
+      "logline_pl": "Babcia Kuby. Widziała już tę mapę.",
+      "bio_pl": "Mieszka przy tej samej ulicy od pięćdziesięciu ośmiu lat i ma opinię o każdej z nich. Prawdziwy spis inwentarza warsztatu trzyma w głowie, pamięta, którzy sąsiedzi się wyprowadzili, a którzy zostali wyprowadzeni, i w cztery sekundy decyduje, czy obcy wart jest jej czasu. Dzieciom mówi prawdę w ratach."
     },
     {
       "id": "halina",
@@ -897,7 +1454,10 @@
       "district": "Śródmieście",
       "file": "characters/portraits/halina-wroblewska-portrait.png",
       "logline": "Runs the records office, and has been quietly photocopying the same file for years.",
-      "bio": "Professionally unimpressed, permanently tired, and the only adult in the building who knows the archive does not match the city. She cannot help them officially. She can leave a drawer unlocked, and she can be very slow to notice."
+      "bio": "Professionally unimpressed, permanently tired, and the only adult in the building who knows the archive does not match the city. She cannot help them officially. She can leave a drawer unlocked, and she can be very slow to notice.",
+      "role_pl": "Urzędniczka",
+      "logline_pl": "Prowadzi archiwum akt i od lat po cichu kseruje ten sam plik.",
+      "bio_pl": "Zawodowo niewzruszona, permanentnie zmęczona i jedyna dorosła w budynku, która wie, że archiwum nie zgadza się z miastem. Oficjalnie nie może im pomóc. Może zostawić szufladę odblokowaną i może być bardzo powolna w zauważaniu."
     },
     {
       "id": "wiktor",
@@ -909,7 +1469,10 @@
       "district": "Śródmieście",
       "file": "characters/portraits/wiktor-baran-portrait.png",
       "logline": "Wants the same map the five want — but he wants the version where his family is still on it.",
-      "bio": "Polite, expensive, and faintly contemptuous of anyone who has to try. Wiktor is not lying about his history, which is what makes him dangerous: he has the documents, the money and the patience, and the only thing he is missing is the one person who can read the map."
+      "bio": "Polite, expensive, and faintly contemptuous of anyone who has to try. Wiktor is not lying about his history, which is what makes him dangerous: he has the documents, the money and the patience, and the only thing he is missing is the one person who can read the map.",
+      "role_pl": "Spadkobierca",
+      "logline_pl": "Chce tej samej mapy, co piątka — ale wersji, w której jego rodzina wciąż na niej jest.",
+      "bio_pl": "Uprzejmy, drogi i lekko pogardliwy wobec każdego, kto musi się starać. Wiktor nie kłamie na temat swojej historii — i właśnie to czyni go niebezpiecznym: ma dokumenty, pieniądze i cierpliwość, a brakuje mu tylko jedynej osoby, która umie czytać mapę."
     }
   ]
 }
