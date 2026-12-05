@@ -6,7 +6,7 @@ name: Deploy static content to Pages
 
 on:
   push:
-    branches: ["main", "arena/b82d1286-04"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
