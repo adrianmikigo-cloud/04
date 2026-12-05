@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Warsaw Five">
+  <defs>
+    <radialGradient id="g" cx="35%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#f0b458"/>
+      <stop offset=".62" stop-color="#c4552f"/>
+      <stop offset="1" stop-color="#6d2718"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0c0f"/>
+  <circle cx="32" cy="30" r="14.5" fill="url(#g)"/>
+  <path d="M32 8.5v6M32 45.5v6M20.5 30h-6M49.5 30h6" stroke="#e5a340" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <path d="M18 50h28" stroke="#f2efe9" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+</svg>

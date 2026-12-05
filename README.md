@@ -1,1 +1,419 @@
-# 04
+# WARSAW FIVE
+
+**An original animated series set in Warsaw — visual development package & online portfolio.**
+
+Five teenagers from five different Warsaw districts discover that the city is drawing a map of its own
+history — and that someone has been erasing parts of it for seventy years.
+
+---
+
+## Live portfolio
+
+| What | URL |
+|---|---|
+| Portfolio (GitHub Pages) | https://adrianmikigo-cloud.github.io/04/ |
+
+The site is fully static — no build step, no framework, no external requests. It runs straight from the
+repository.
+
+---
+
+## What is in this folder
+
+```
+WARSAW-FIVE/
+├── index.html                    # the whole portfolio (single page, hash navigation)
+├── README.md                     # this file
+├── assets/
+│   ├── css/site.css              # dark cinematic design system, responsive
+│   ├── js/
+│   │   ├── site.js               # vanilla ES module: renders every section from project.json
+│   │   └── image-manifest.json   # generated: real pixel size + derivative paths for every image
+│   ├── data/project.json         # single source of truth: characters, locations, scenes, copy
+│   ├── favicon.svg
+│   ├── img/                      # ORIGINAL full-quality PNGs (never modified)
+│   │   ├── cover/                # main key art
+│   │   ├── poster/               # vertical season one one-sheet
+│   │   ├── characters/
+│   │   │   ├── portraits/        # head-and-shoulders portraits, one per character
+│   │   │   ├── full-body/        # full-figure character designs, one per character
+│   │   │   ├── expressions/      # one expression study per character
+│   │   │   ├── expressions-sheets/ # eight-face expression grids
+│   │   │   ├── poses/            # five-figure pose sheets
+│   │   │   ├── turnarounds/      # four-view model sheets
+│   │   │   └── portraits/        # main cast + supporting cast
+│   │   ├── props/                # hero objects and personal props
+│   │   ├── vehicles/             # vehicle design sheets (trams, vans)
+│   │   ├── locations/            # environment plates (Warsaw locations), 2.39:1
+│   │   ├── backgrounds/          # reusable interior / backdrop plates
+│   │   ├── scenes/               # finished scene illustrations, one file per scene
+│   │   ├── styles/               # ten rendering styles of the same Śródmieście frame
+│   │   ├── concept-art/          # visual development studies
+│   │   ├── behind-the-scenes/    # process documentation
+│   │   └── reference/            # photographic reference plates
+│   ├── img-webp/                 # generated: full-size WebP used by the lightbox
+│   └── thumbs/                   # generated: 720 px + 1400 px WebP previews
+├── tools/
+│   ├── build_assets.py           # regenerates WebP derivatives + image-manifest.json
+│   └── check_assets.mjs          # verifies every image referenced by the data exists
+└── tests/
+    └── e2e.mjs                   # jsdom end-to-end test of the published page
+```
+
+### Naming convention
+
+Descriptive English, lower-case kebab-case, subject first, type last:
+
+```
+character-<first>-<last>-portrait.png             e.g. character-zosia-wisniewska-portrait.png
+character-<first>-<last>-full-body.png
+location-<place>-<time-of-day>.png                e.g. location-palace-of-culture-dusk.png
+background-<space>-plate.png                      e.g. background-workshop-interior-plate.png
+scene-<number>-<slug>.png                         e.g. scene-01-the-night-tram.png
+style-<number>-<style-name>.png                   e.g. style-01-japanese-anime.png
+concept-<subject>.png / process-<subject>.png / reference-<subject>.png
+```
+
+No spaces, no Polish diacritics in filenames (diacritics are kept in the visible names).
+
+---
+
+## The five
+
+| # | Character | Age | Role | District |
+|---|---|---|---|---|
+| 01 | Zosia Wiśniewska | 15 | The Artist | Powiśle |
+| 02 | Kuba Nowak | 16 | The Tinkerer | Praga |
+| 03 | Mila Kowalczyk | 15 | The Runner | Ochota |
+| 04 | Antek Zieliński | 13 | The Cartographer | Śródmieście |
+| 05 | Nina Sokołowska | 16 | The Storyteller | Praga |
+
+Each character has a **portrait** (head and shoulders, defined lighting) and a **full-body design**
+(complete figure on a neutral studio ground). Profiles with biography, wants/fears/flaws and colour
+palette live in `assets/data/project.json` and are rendered by the site.
+
+## Supporting cast
+
+| Character | Age | Role | Function |
+|---|---|---|---|
+| Jadwiga Nowak | 78 | The Keeper | Kuba's grandmother; she has seen this map before |
+| Halina Wróblewska | 54 | The Clerk | Runs the records office; the archive does not match the city |
+| Wiktor Baran | 17 | The Heir | Wants the same map, for a version of the city where his family is still on it |
+
+## Model sheets
+
+**All five friends** now have full four-view turnarounds — **front, three-quarter, profile and back** — on one line
+at one height on the same neutral ground, which is what the modelling and 2D teams work from. Each sheet was checked
+against its own character: Mila's braids and whistle, Antek's permanently oversized backpack, Nina's coat flare and
+cassette strap.
+
+## Pose and expression sheets
+
+Every character also carries two wider sheets, the way a studio hands a character to animation:
+
+| Sheet | What is on it |
+|---|---|
+| **Pose sheet** | Five full-body poses on one neutral ground at one scale — relaxed, moving, low, leaning, and a signature action. Zosia's pointing finger, Kuba hauling a crate, Mila's sprint stride, Antek scrambling with the pack in front, Nina's coat flare. |
+| **Expression sheet** | Eight head studies in a 4×2 grid at identical head size and angle — neutral, surprise, anger, laughter, worry, resolve, grief, concentration. Same face in every cell, only the muscle doing the work changes. |
+
+Both sit inside the character's profile, between the model sheet and the bio, and open in the viewer as part of that
+character's set. Each sheet sits inside the character's profile and
+opens in the viewer alongside their portrait, expression study and full-body design.
+
+## The reference plates
+
+The visual development package is built on photographic plates, and each one is kept in the site next to the
+paintings made from it — so the translation can be checked:
+
+| Plate | Source | What it decided |
+|---|---|---|
+| `reference/reference-national-stadium-aerial.jpg` | **Photograph supplied by the director** | The real National Stadium from the air: the woven white-and-red basket facade, the crown of masts, the green embankment above the river, the city behind. Kept at 1920 × 803, cropped to the series' 2.39:1, otherwise untouched. |
+| `reference/reference-stadium-facade-study.png` | Painted study from that plate | One bay of the weave in flat light, so panel depth and mast placement read for modelling. |
+| `reference/drone-srodmiescie.png` | Photographic plate | Palace of Culture, Varso Tower, the station hall and the roundabout. |
+
+Everything drawn around the stadium — the night establishing plate, the concourse, the roof catwalk, the concept
+keyframe and all three scenes — is measured against the supplied photograph, not invented from memory.
+
+## Locations
+
+| Location | District | Function in the season |
+|---|---|---|
+| Palace of Culture and Science | Śródmieście | The fixed landmark every map is measured against |
+| Praga Rooftops | Praga | Kuba's workshop; the crossing that avoids the bridges |
+| Vistula Boulevards | Powiśle | Where the five can actually talk |
+| Centrum Metro Station | Śródmieście | The threshold — every episode passes through it |
+| Ochota Athletics Track | Ochota | Mila's territory and the season's emotional barometer |
+| Śródmieście Courtyard | Śródmieście | The buried centre of the mystery |
+
+## Scenes
+
+Five finished frames, each a separate illustration (never a sheet or collage):
+
+1. **The Night Tram** (Act I) — `scene-01-the-night-tram.png` — a yellow tram on a river bridge at 1 a.m., all five inside
+2. **The Ledger** (Act I) — `scene-02-the-ledger.png` — the workbench drawer, and a notebook of hand-drawn city plans
+3. **Five Against the Skyline** (Act II) — `scene-03-five-against-the-skyline.png` — the first real fight, on a roof
+4. **Under the Courtyard** (Act II) — `scene-04-under-the-courtyard.png` — the tree comes up, steps go down
+5. **The River Keeps It** (Act III) — `scene-05-the-river-keeps-it.png` — they give the map back to the water
+6. **The Map Room** (Act II) — `scene-06-the-map-room.png` — under the courtyard, every version of Warsaw ever drawn
+7. **The Rooftop, at Dawn** (Act III) — `scene-07-the-rooftop-goodbye.png` — the last frame; nobody says anything
+
+## Expression studies
+
+Each character has exactly one pushed expression — the moment their default mask drops:
+
+| Character | Study | What it reveals |
+|---|---|---|
+| Zosia | Determination | The set jaw she gets before doing something she has not told anyone about |
+| Kuba | Laughter | The one time he forgets to be guarded |
+| Mila | Exhaustion | Caught after the last lap, when nobody is watching |
+| Antek | Fear | Not of the dark — of being right and nobody believing him |
+| Nina | Resolve | The moment she stops asking and starts deciding |
+
+## Props
+
+| File | Object | Note |
+|---|---|---|
+| `props/prop-zosia-sketchbook.png` | Zosia's Sketchbook | The only place the map exists in full |
+| `props/prop-antenna-key.png` | The Antenna Key | Brass, one piece; what the whole first season is walking toward |
+| `props/prop-nina-cassette-recorder.png` | Nina's Cassette Recorder | Her archive of the city's sound |
+| `props/prop-mila-stopwatch.png` | Mila's Stopwatch | Her grandfather's; she times everything, including things that are not races |
+| `props/prop-antek-map-tube.png` | The Map Tube | Cardboard and brass; the only printed copy of the old street plan |
+| `props/prop-wiktor-document-case.png` | The Document Case | Black leather, blank monogram. Money that expects to be obeyed |
+
+All props are painted on the same neutral studio ground as the characters, with the same key light, so they can
+be dropped into any shot.
+
+## Vehicles
+
+| File | Design | Note |
+|---|---|---|
+| `vehicles/vehicle-warsaw-tram-1948.png` | Warsaw Tram, 1948 | Cream over deep red, wooden window frames, one round headlight — the tram that should not be running |
+| `vehicles/vehicle-kuba-repair-van.png` | Kuba's Repair Van | 1970s box van repainted mustard over pale blue; starts on the third try, every time |
+
+## Supporting cast
+
+| Character | Age | Role | Function |
+|---|---|---|---|
+| Jadwiga Nowak | 78 | The Keeper | Kuba's grandmother; she has seen this map before |
+| Halina Wróblewska | 54 | The Clerk | Runs the records office; the archive does not match the city |
+| Wiktor Baran | 17 | The Heir | Wants the same map, for a version of the city where his family is still on it |
+
+## Model sheets
+
+**All five friends** now have full four-view turnarounds — **front, three-quarter, profile and back** — on one line
+at one height on the same neutral ground, which is what the modelling and 2D teams work from. Each sheet was checked
+against its own character: Mila's braids and whistle, Antek's permanently oversized backpack, Nina's coat flare and
+cassette strap.
+
+## Pose and expression sheets
+
+Every character also carries two wider sheets, the way a studio hands a character to animation:
+
+| Sheet | What is on it |
+|---|---|
+| **Pose sheet** | Five full-body poses on one neutral ground at one scale — relaxed, moving, low, leaning, and a signature action. Zosia's pointing finger, Kuba hauling a crate, Mila's sprint stride, Antek scrambling with the pack in front, Nina's coat flare. |
+| **Expression sheet** | Eight head studies in a 4×2 grid at identical head size and angle — neutral, surprise, anger, laughter, worry, resolve, grief, concentration. Same face in every cell, only the muscle doing the work changes. |
+
+Both sit inside the character's profile, between the model sheet and the bio, and open in the viewer as part of that
+character's set. Each sheet sits inside the character's profile and
+opens in the viewer alongside their portrait, expression study and full-body design.
+
+## The reference plates
+
+The visual development package is built on photographic plates, and each one is kept in the site next to the
+paintings made from it — so the translation can be checked:
+
+| Plate | Source | What it decided |
+|---|---|---|
+| `reference/reference-national-stadium-aerial.jpg` | **Photograph supplied by the director** | The real National Stadium from the air: the woven white-and-red basket facade, the crown of masts, the green embankment above the river, the city behind. Kept at 1920 × 803, cropped to the series' 2.39:1, otherwise untouched. |
+| `reference/reference-stadium-facade-study.png` | Painted study from that plate | One bay of the weave in flat light, so panel depth and mast placement read for modelling. |
+| `reference/drone-srodmiescie.png` | Photographic plate | Palace of Culture, Varso Tower, the station hall and the roundabout. |
+
+Everything drawn around the stadium — the night establishing plate, the concourse, the roof catwalk, the concept
+keyframe and all three scenes — is measured against the supplied photograph, not invented from memory.
+
+## Locations added after the first pass
+
+| File | Location | Role |
+|---|---|---|
+| `locations/location-kuba-workshop-praga-night.png` | Kuba's Workshop, Praga | Where the past is stored and the first clue turns up |
+| `locations/location-old-town-square-winter.png` | Old Town Market Square | The one square rebuilt from paintings — which is why the map is accurate here |
+| `locations/location-sklad-ze-slizgawka.png` | The Slide Lot, Wola | An abandoned lot with a rusted slide; the five go here to not be found |
+| `locations/location-vistula-beach-dusk.png` | Vistula Beach, Powiśle | The only place where they can be loud and unheard |
+| `locations/location-tram-depot-night.png` | The Tram Depot, Wola | Where they find out the night tram is real |
+| `locations/location-library-rooftop-garden.png` | Library Rooftop Garden | Neutral ground, high enough to see who is coming |
+| `locations/location-palace-foyer-interior.png` | Palace Foyer | The institution that owns the version of the city on record |
+| `locations/location-neon-courtyard-praga.png` | Neon Courtyard, Praga | Nina's territory — salvaged signs, salvaged history |
+| `locations/location-lazienki-park-winter.png` | Łazienki Park, winter | The one place that has not changed — the reference the map is checked against |
+| `locations/location-rooftop-observation-deck-night.png` | Observation Deck, night | Thirty floors of glass rail; the erased streets read as gaps in the grid |
+| `locations/location-bakery-interior-dawn.png` | The Bakery, before dawn | Jadwiga's shop — the safest room in the film |
+| `locations/location-national-stadium-night.png` | National Stadium, night | The building nobody has ever mapped from the inside |
+| `locations/location-stadium-concourse-night.png` | Stadium Concourse | Empty concrete ring, one hour after everyone has gone |
+| `locations/location-stadium-roof-catwalk.png` | Roof Catwalk, dusk | Above the masts, where the map is finally read out loud |
+
+## Concept art
+
+| File | Study | What it settled |
+|---|---|---|
+| `concept-art/early-skyline.png` | Skyline Silhouette Study | That a skyline-only frame reads instantly but says nothing about the kids — so the season moved down onto the rooftops |
+| `concept-art/palette-lock.png` | Palette Lock | One painted colour strip per character over a single shared lighting rule: teal in shadow, amber in the light |
+
+## Style studies — one city, ten ways to paint it
+
+All ten are separate files in `assets/img/styles/`, built from the **same** drone frame of Śródmieście, so the
+composition is identical and only the rendering changes:
+
+`Japanese anime` · `hand-drawn pencil & ink` · `stylized 3D animation` · `realistic digital painting` ·
+`comic book / graphic novel` · `watercolour architectural` · `Unreal Engine 5 environment` ·
+`semi-realistic animated movie` (= the locked target look) · `architectural concept art` · `photorealistic original`
+
+---
+
+## The website
+
+A single static page with hash navigation — no routing server needed, works on GitHub Pages out of the box.
+
+| Section | Anchor | Contents |
+|---|---|---|
+| Hero | `#top` | Key art, logline, format metadata, live art count |
+| Overview | `#overview` | Project description, fact table, contents index |
+| Characters | `#characters` | Five-card strip + five full profiles (portrait, full body, bio, traits, palette, expression study, four-view model sheet) |
+| Supporting cast | `#support` | Three adults outside the group, each with a logline and a role |
+| Locations | `#locations` | Editorial grid of six Warsaw plates, first one featured |
+| Backgrounds | `#backgrounds` | Two reusable interior/backdrop plates |
+| Scenes | `#scenes` | Five alternating large-frame scene illustrations with act labels |
+| Props | `#props` | Four hero objects on the neutral studio ground |
+| Vehicles | `#vehicles` | Two vehicle design sheets |
+| Style studies | `#styles` | The ten rendering styles of the same frame, in one contact grid |
+| Development | `#development` | Concept art + the photographic reference plate |
+| Process | `#process` | Behind-the-scenes board and the five-step pipeline |
+| Gallery | `#gallery` | Every piece, filterable, masonry, opens the lightbox |
+
+### Contents at a glance
+
+| Category | Count | Folder |
+|---|---|---|
+| Poster | 1 | `poster/` |
+| Characters (portrait + full body + expression) | 5 + 5 + 5 | `characters/portraits/`, `characters/full-body/`, `characters/expressions/` |
+| Four-view model sheets | 5 | `characters/turnarounds/` |
+| Pose sheets (5 figures each) | 5 | `characters/poses/` |
+| Expression sheets (8 faces each) | 5 | `characters/expressions-sheets/` |
+| Supporting cast | 3 | `characters/portraits/` |
+| Props & hero objects | 4 | `props/` |
+| Vehicle designs | 2 | `vehicles/` |
+| Locations | 20 | `locations/` |
+| Background plates | 3 | `backgrounds/` |
+| Scene illustrations | 7 | `scenes/` |
+| Style studies | 10 | `styles/` |
+| Concept art | 3 | `concept-art/` |
+| Behind the scenes | 2 | `behind-the-scenes/` |
+| Reference plate | 1 | `reference/` |
+| Key art | 1 | `cover/` |
+| **Total** | **98** | |
+
+**Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
+(`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
+transitions and disabled entirely under `prefers-reduced-motion`.
+
+**Behaviour**
+- Lightbox viewer: full-size WebP, title, caption, position counter, download, `←`/`→`/`Esc` keys,
+  focus returned to the trigger on close.
+- Gallery category filter.
+- Sticky header with scroll-spy on the current section.
+- Mobile drawer navigation below 900 px.
+- Every image is lazy-loaded with explicit `width`/`height` (no layout shift) and served through
+  `srcset` (720 px / 1400 px WebP).
+
+---
+
+## Working on it locally
+
+Any static server works; the page fetches its JSON, so `file://` will not do.
+
+```bash
+cd WARSAW-FIVE
+python3 -m http.server 5300 --bind 0.0.0.0
+# open http://localhost:5300/
+```
+
+### Rebuilding image derivatives
+
+Run this after adding or replacing any PNG in `assets/img/`:
+
+```bash
+python3 tools/build_assets.py
+```
+
+It writes `assets/thumbs/**` (720 px + 1400 px WebP), `assets/img-webp/**` (full-size WebP) and
+refreshes `assets/js/image-manifest.json`. Every derivative keeps the source aspect ratio exactly — the
+build crops nothing. (Character art used to be forced into a 4:5 frame, which cut the background out of wide
+compositions; that is gone, and the check suite now rejects it.)
+
+### Tests
+
+```bash
+# with the server above running
+node tests/e2e.mjs http://127.0.0.1:5300/
+node tools/check_assets.mjs
+```
+
+The end-to-end test loads the real page in jsdom, runs the real `site.js`, and asserts that every
+section rendered, every referenced image resolves, the filters work and the lightbox opens, pages and
+closes. It also walks **all 75 `[data-art]` triggers** one at a time and checks that none of them show
+arrow buttons that do nothing — a viewer with a single frame must hide its arrows instead. `check_assets.mjs`
+verifies the data → file mapping without a browser.
+
+### Viewer behaviour
+
+The lightbox is a *collection* viewer, not a single-image viewer. Clicking a portrait, a full-body
+design, an expression study or a model sheet opens that character's whole set and lands on the frame you
+clicked; clicking a prop, a vehicle, a location, a scene or a piece of concept art opens that whole
+category. So the arrows always have somewhere to go.
+
+**Nothing is ever cropped.** Every artwork frame — portraits, full bodies, model sheets, pose sheets,
+locations, scenes, props, vehicles, posters — shows the whole image, with the frame taking the image's own
+aspect ratio. Where a layout slot cannot match an image's ratio, the image is letterboxed on a dark ground
+rather than cut. The viewer loads the **full original file**, not a cropped thumbnail, so what you click is
+exactly what you get at full screen. The only intentional `cover` left in the stylesheet is the full-bleed
+hero backdrop, which is a background by design — and \`tests/e2e.mjs\` fails if any other rule reintroduces a
+crop, or if any artwork image is stretched to fill a fixed box.
+
+Navigation: **← →** keys, the two round buttons, and a horizontal **swipe** on touch. Neighbouring frames
+are preloaded so a tap switches immediately instead of appearing to stall. `Tab` is trapped inside the
+dialog, `Esc` closes it, and focus returns to whatever you clicked. A one-frame collection (the single
+drone reference plate) hides its arrows rather than showing dead controls.
+
+---
+
+## Publication
+
+GitHub Pages serves this repository from the `main` branch root, so this folder is published as
+`/01/WARSAW-FIVE/` exactly as committed. There is **no build step at deploy time** — what is in the
+repository is what is online.
+
+- All asset paths inside `index.html` are **relative** (`assets/...`), so the site works both at
+  `/01/WARSAW-FIVE/` and at a domain root.
+- `.nojekyll` exists at the repository root, so folders are served verbatim.
+- After any asset change: rebuild derivatives, commit, push, then hard-refresh (Pages caches for a few
+  minutes).
+
+---
+
+## Production notes & honesty
+
+- Every image in this package was produced for this project. No third-party stock art is used.
+- **Resolution:** the image pipeline outputs at production *preview* resolution (roughly 1376 px on the
+  long edge). The site therefore ships WebP derivatives at 720/1400 px, which is what is displayed; the
+  full-size WebP is what the lightbox opens. We do not label anything as 4K, and we do not upscale.
+  Full-resolution masters, once rendered, drop into the same filenames and only `build_assets.py` needs
+  to run again.
+- **Style consistency:** locations and scenes are generated from a locked landmark list (Palace of
+  Culture with its clock tower and spire right of centre, the twisted glass tower to its left, the station
+  hall far left, the roundabout, tram tracks, lawn squares) so the city reads as the same place in every
+  frame.
+- The series itself is fiction. Real Warsaw landmarks are used as setting; the story, characters and
+  events are invented.
+
+---
+
+© 2026 Adrian Miki Studio. All artwork original to this project.

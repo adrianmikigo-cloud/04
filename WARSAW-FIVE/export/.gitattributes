@@ -1,4 +1,0 @@
-# Paczka eksportowa projektu WARSAW-FIVE (przeniesienie na osobne repo).
-# Archiwum 236 MB pocięte na części 45 MB; obrazy w oryginalnej jakości.
-*.part-* -text -diff
-*.tar.gz -text -diff

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WARSAW FIVE — Animated Series · Visual Development</title>
+    <meta
+      name="description"
+      content="WARSAW FIVE — an original animated series set in Warsaw. Character designs, location and environment art, scene illustrations and the full visual development package."
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WARSAW FIVE — Animated Series" />
+    <meta
+      property="og:description"
+      content="Five friends, one city, one mystery. Character, location and scene design for an original animated series set in Warsaw."
+    />
+    <meta property="og:image" content="assets/img/cover/key-art-warsaw-dusk.png" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="672" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="WARSAW FIVE — home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Warsaw<span class="brand-accent">Five</span></span>
+        </a>
+        <nav class="site-nav" id="siteNav" aria-label="Sections">
+          <a href="#characters">Characters</a>
+          <a href="#support">Supporting cast</a>
+          <a href="#support">Cast</a>
+          <a href="#locations">Locations</a>
+          <a href="#scenes">Scenes</a>
+          <a href="#props">Props</a>
+          <a href="#vehicles">Vehicles</a>
+          <a href="#styles">Style studies</a>
+          <a href="#development">Development</a>
+          <a href="#process">Process</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+          <span class="sr-only">Menu</span>
+          <span class="nav-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="top">
+        <div class="hero-media" aria-hidden="true">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/thumbs/cover/key-art-warsaw-dusk.webp 720w, assets/thumbs/cover/key-art-warsaw-dusk@2x.webp 1400w"
+              sizes="100vw"
+            />
+            <img
+              src="assets/img/cover/key-art-warsaw-dusk.png"
+              width="1600"
+              height="672"
+              alt=""
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <p class="hero-kicker">Original animated series · Season 01 in development</p>
+          <h1 class="hero-title">
+            <span>Warsaw</span><span class="hero-title-accent">Five</span>
+          </h1>
+          <p class="hero-sub" data-bind="tagline"></p>
+          <p class="hero-logline" data-bind="logline"></p>
+          <div class="hero-meta">
+            <span data-bind="episodes"></span>
+            <span data-bind="format"></span>
+            <span data-bind="setting"></span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#characters" data-scroll>
+              Meet the five
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#gallery" data-scroll>Browse the gallery</a>
+          </div>
+        </div>
+        <aside class="hero-poster" aria-label="Season one poster">
+          <a class="poster-frame" id="posterFrame" href="#gallery">
+            <img
+              src="assets/thumbs/poster/poster-warsaw-five-vertical@2x.webp"
+              srcset="assets/thumbs/poster/poster-warsaw-five-vertical.webp 720w, assets/thumbs/poster/poster-warsaw-five-vertical@2x.webp 1400w"
+              sizes="(max-width: 1080px) 40vw, 300px"
+              width="840"
+              height="1260"
+              alt="Warsaw Five season one poster: five teenagers on a rooftop above the Warsaw skyline at dusk"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="poster-tag">Season 01 · Poster</span>
+          </a>
+        </aside>
+        <div class="hero-count" aria-hidden="true"><span id="artCount">—</span> pieces of art</div>
+      </section>
+
+      <!-- ================= OVERVIEW ================= -->
+      <section class="section section-overview" id="overview">
+        <div class="wrap overview-grid">
+          <div class="overview-copy">
+            <p class="eyebrow">The project</p>
+            <h2 class="section-title">A city that keeps a map of itself — and someone has been erasing it.</h2>
+            <p class="lede" data-bind="logline"></p>
+            <p>
+              <strong>WARSAW FIVE</strong> follows five teenagers from five different Warsaw districts who
+              discover that the city is drawing a map of its own history. Every street they can name is on it;
+              every street that was demolished is missing.
+            </p>
+            <p>
+              This package is the complete visual development for the first season: five character designs with
+              portraits and full-body turnaround poses, six painted locations, five key scene illustrations,
+              style explorations, concept art and a documented production process.
+            </p>
+            <dl class="fact-grid">
+              <div><dt>Format</dt><dd data-bind="format"></dd></div>
+              <div><dt>Audience</dt><dd data-bind="audience"></dd></div>
+              <div><dt>Setting</dt><dd data-bind="setting"></dd></div>
+              <div><dt>Status</dt><dd data-bind="status"></dd></div>
+            </dl>
+          </div>
+          <aside class="overview-side">
+            <div class="side-card">
+              <h3>What is inside</h3>
+              <ul class="side-list" id="insideList"></ul>
+            </div>
+            <div class="side-card side-card-quiet">
+              <h3>Production notes</h3>
+              <p>
+                All artwork is original and produced for this project. Images are curated at production
+                preview resolution; full-resolution masters are kept outside the web build.
+              </p>
+              <a class="text-link" href="https://github.com/adrianmikigo-cloud/04/blob/main/README.md" target="_blank" rel="noopener">Read the full project README</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= CHARACTERS ================= -->
+      <section class="section section-characters" id="characters">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Character design</p>
+            <h2 class="section-title">The Five</h2>
+            <p class="section-sub">
+              Five kids, five districts, five reasons to lie. Portraits and full-body designs for every
+              member of the ensemble.
+            </p>
+          </header>
+          <div class="character-strip" id="characterStrip"></div>
+
+          <div class="profiles" id="profiles"></div>
+        </div>
+      </section>
+
+      <!-- ================= SUPPORTING CAST ================= -->
+      <section class="section section-support" id="support">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Supporting cast</p>
+            <h2 class="section-title">The adults in the way</h2>
+            <p class="section-sub">
+              Three faces outside the group. Nobody here is a villain — they are people with their own
+              version of the city, and one of those versions erases someone.
+            </p>
+          </header>
+          <div class="support-grid" id="supportGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= LOCATIONS ================= -->
+      <section class="section section-locations" id="locations">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Locations &amp; environment</p>
+            <h2 class="section-title">Warsaw, painted</h2>
+            <p class="section-sub">
+              Six locations that carry the season. Each one is built from the same photographic reference plate
+              so the city stays consistent from episode to episode.
+            </p>
+          </header>
+          <div class="location-grid" id="locationGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= SCENES ================= -->
+      <section class="section section-scenes" id="scenes">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Scene illustrations</p>
+            <h2 class="section-title">Five frames from Season 01</h2>
+            <p class="section-sub">
+              Key moments painted as finished frames — each one a separate illustration, not a sheet.
+            </p>
+          </header>
+          <div class="scene-list" id="sceneList"></div>
+        </div>
+      </section>
+
+      <!-- ================= BACKGROUNDS ================= -->
+      <section class="section section-backgrounds" id="backgrounds">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Backgrounds</p>
+            <h2 class="section-title">Reusable city plates</h2>
+            <p class="section-sub">
+              Painted once, reused all season. Clean plates with no foreground action, keyed to the same
+              landmark list as every other frame.
+            </p>
+          </header>
+          <div class="plate-grid" id="backgroundGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= PROPS ================= -->
+      <section class="section section-props" id="props">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Props &amp; hero objects</p>
+            <h2 class="section-title">The things they carry</h2>
+            <p class="section-sub">
+              Designed on the same neutral studio ground as the characters, so a prop can be dropped into any
+              shot and still catch the same key light.
+            </p>
+          </header>
+          <div class="prop-grid" id="propGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= VEHICLES ================= -->
+      <section class="section section-vehicles" id="vehicles">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Vehicle design</p>
+            <h2 class="section-title">How they move through the city</h2>
+            <p class="section-sub">
+              Two vehicles carry the whole season — one that should not exist at 1 a.m., and one that should
+              not be running at all.
+            </p>
+          </header>
+          <div class="vehicle-grid" id="vehicleGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= STYLE STUDIES ================= -->
+      <section class="section section-styles" id="styles">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Illustration &amp; style</p>
+            <h2 class="section-title">One city, ten ways to paint it</h2>
+            <p class="section-sub">
+              A single drone frame of Śródmieście pushed through ten rendering styles while the look of the
+              series was still open. Same buildings, same camera, ten different answers — each one a separate
+              image.
+            </p>
+          </header>
+          <div class="style-grid" id="styleGrid"></div>
+          <div class="style-footnote">
+            <p>
+              Every study keeps the identical composition — Palace of Culture with its clock tower and spire to
+              the right, the twisted glass tower left of centre, the station hall far left, the roundabout, the
+              tram tracks and the lawn squares. Only the rendering changes, which is how the background team
+              compares candidates without losing the location.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DEVELOPMENT ================= -->
+      <section class="section section-development" id="development">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Visual development</p>
+            <h2 class="section-title">Concept art &amp; reference</h2>
+            <p class="section-sub">
+              The studies that decided the look — including the ones that were rejected.
+            </p>
+          </header>
+          <div class="duo-grid" id="conceptGrid"></div>
+          <div class="reference-block" id="referenceBlock"></div>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS ================= -->
+      <section class="section section-process" id="process">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Behind the scenes</p>
+            <h2 class="section-title">How a frame gets made</h2>
+            <p class="section-sub">
+              A short, honest look at the process used for every image in this portfolio.
+            </p>
+          </header>
+          <div class="process-stack" id="processLayout"></div>
+        </div>
+      </section>
+
+      <!-- ================= FULL GALLERY ================= -->
+      <section class="section section-gallery" id="gallery">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Everything</p>
+            <h2 class="section-title">Full gallery</h2>
+            <p class="section-sub">
+              Every piece in the package. Click any image to view it full size.
+            </p>
+          </header>
+          <div class="filter-bar" id="filterBar" role="group" aria-label="Filter gallery"></div>
+          <div class="masonry" id="galleryGrid"></div>
+          <p class="gallery-empty" id="galleryEmpty" hidden>No images in this category.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="footer-title">WARSAW FIVE</p>
+            <p class="footer-note">Visual development package · <span id="year">2026</span></p>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#overview">Overview</a>
+          <a href="#characters">Characters</a>
+          <a href="#locations">Locations</a>
+          <a href="#scenes">Scenes</a>
+          <a href="#props">Props</a>
+          <a href="#vehicles">Vehicles</a>
+          <a href="#styles">Styles</a>
+          <a href="#gallery">Gallery</a>
+        </nav>
+        <p class="footer-legal">
+          © <span id="year2">2026</span> Adrian Miki Studio. All artwork original to this project.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+      <div class="lightbox-bar">
+        <div class="lightbox-meta">
+          <p class="lightbox-title" id="lbTitle"></p>
+          <p class="lightbox-caption" id="lbCaption"></p>
+        </div>
+        <div class="lightbox-tools">
+          <a class="lb-btn lb-download" id="lbDownload" href="#" download>Download</a>
+          <button class="lb-btn lb-close" id="lbClose" aria-label="Close viewer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <figure class="lightbox-stage">
+        <img id="lbImage" alt="" decoding="async" />
+        <figcaption class="lightbox-foot" id="lbFoot"></figcaption>
+      </figure>
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <script type="module" src="assets/js/site.js"></script>
+  </body>
+</html>
