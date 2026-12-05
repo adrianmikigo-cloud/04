@@ -216,7 +216,7 @@ document.querySelector('#lbClose').dispatchEvent(new window.MouseEvent('click', 
 await new Promise((r) => setTimeout(r, 320));
 
 /* --------------------------------- nav ---------------------------------- */
-check('11 nav links', document.querySelectorAll('#siteNav a').length === 11, String(document.querySelectorAll('#siteNav a').length));
+check('12 nav links', document.querySelectorAll('#siteNav a').length === 12, String(document.querySelectorAll('#siteNav a').length));
 check('nav toggle exists', !!document.querySelector('#navToggle'));
 document.querySelector('#navToggle').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 check('nav opens on mobile toggle', document.querySelector('#siteNav').classList.contains('is-open'));
@@ -270,6 +270,46 @@ check('English restored after EN click',
 check('scenario doc link switches back to the English file',
   document.querySelector('[data-scenario-doc]').getAttribute('href') === 'SCENARIO.md');
 
+/* ---------------------------------- acts ----------------------------------- */
+const actCards = document.querySelectorAll('#actGrid .act-card');
+check('3 act cards', actCards.length === 3, String(actCards.length));
+check('act detail opens on Act I by default',
+  document.querySelector('.act-detail-title')?.textContent.trim() === 'The City Draws'
+  && document.querySelectorAll('.act-episode').length === 3
+  && (document.querySelector('.act-detail-desc')?.textContent || '').length > 200);
+check('every act card has title, tagline and enter button',
+  [...actCards].every((c) => c.querySelector('.act-card-title')?.textContent.trim()
+    && (c.querySelector('.act-card-tagline')?.textContent || '').length > 20
+    && c.querySelector('.act-open[data-act]')));
+document.querySelector('#actGrid .act-open[data-act="2"]')?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('entering Act II shows its 6 episodes and stills',
+  document.querySelector('.act-detail-title')?.textContent.trim() === 'Five Versions of Warsaw'
+  && document.querySelectorAll('.act-episode').length === 6
+  && document.querySelectorAll('.act-media-item').length >= 6
+  && document.querySelector('.act-media-counts')?.textContent.includes('6 images'));
+document.querySelector('#sceneList [data-act="3"]')?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('scene act label enters Act III',
+  document.querySelector('.act-detail-title')?.textContent.trim() === 'The Second Map'
+  && document.querySelectorAll('.act-episode').length === 3);
+const mediaManifest = JSON.parse(readFileSync(path.join(ROOT, 'assets/data/media-manifest.json'), 'utf8'));
+check('media manifest covers acts 1-3',
+  ['1', '2', '3'].every((k) => Array.isArray(mediaManifest.acts?.[k]?.images) && Array.isArray(mediaManifest.acts?.[k]?.videos)));
+check('act ?act= deep link persisted', new URL(window.location.href).searchParams.get('act') === '3');
+document.querySelector('.lang-btn[data-lang="pl"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('act detail switches to Polish',
+  document.querySelector('.act-detail-title')?.textContent.trim() === 'Druga mapa'
+  && document.querySelector('#siteNav a[href="#acts"]')?.textContent.trim() === 'Akty');
+document.querySelector('.lang-btn[data-lang="en"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('act detail switches back to English',
+  document.querySelector('.act-detail-title')?.textContent.trim() === 'The Second Map');
+const videoSrcs = [...document.querySelectorAll('video source')].map((v) => v.getAttribute('src'));
+const missingVideos = [];
+for (const rel of videoSrcs) {
+  const res = await fetch(new URL(rel, BASE + 'index.html'));
+  if (!res.ok) missingVideos.push(rel + ' ' + res.status);
+}
+check('every act video source exists', missingVideos.length === 0, missingVideos.slice(0, 3).join(', '));
+
 /* ------------------------- every asset resolves ------------------------- */
 const allSrc = [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'));
 const allSrcset = [...document.querySelectorAll('img')]
@@ -292,7 +332,7 @@ const missingFull = Object.values(manifest).filter((m) => !existsSync(path.join(
 check('every lightbox master exists', missingFull.length === 0, String(missingFull.length));
 
 /* --------------------------- required project files --------------------- */
-for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py']) {
+for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json', 'assets/data/media-manifest.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py', 'tools/build_media.py']) {
   check('file present: ' + f, existsSync(path.join(ROOT, f)) && statSync(path.join(ROOT, f)).size > 0);
 }
 

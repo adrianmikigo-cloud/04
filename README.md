@@ -29,7 +29,8 @@ WARSAW-FIVE/
 │   ├── js/
 │   │   ├── site.js               # vanilla ES module: renders every section from project.json
 │   │   └── image-manifest.json   # generated: real pixel size + derivative paths for every image
-│   ├── data/project.json         # single source of truth: characters, locations, scenes, copy
+│   ├── data/project.json         # single source of truth: characters, locations, scenes, acts, copy
+│   ├── media/acts/act-1…3/       # drop act frames/clips here — they publish automatically (see below)
 │   ├── favicon.svg
 │   ├── img/                      # ORIGINAL full-quality PNGs (never modified)
 │   │   ├── cover/                # main key art
@@ -55,6 +56,7 @@ WARSAW-FIVE/
 │   └── thumbs/                   # generated: 720 px + 1400 px WebP previews
 ├── tools/
 │   ├── build_assets.py           # regenerates WebP derivatives + image-manifest.json
+│   ├── build_media.py            # regenerates the act multimedia manifest from assets/media/acts/
 │   └── check_assets.mjs          # verifies every image referenced by the data exists
 └── tests/
     └── e2e.mjs                   # jsdom end-to-end test of the published page
@@ -284,6 +286,7 @@ A single static page with hash navigation — no routing server needed, works on
 | Scenes | `#scenes` | Five alternating large-frame scene illustrations with act labels |
 | Teasers | `#teasers` | Six Season 01 teaser cards — one key frame and one hook line each |
 | Scenario library | `#library` | All 12 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line |
+| Acts | `#acts` | Three act cards; entering an act opens its story arc, episode list and auto-growing multimedia gallery |
 | Props | `#props` | Four hero objects on the neutral studio ground |
 | Vehicles | `#vehicles` | Two vehicle design sheets |
 | Style studies | `#styles` | The ten rendering styles of the same frame, in one contact grid |
@@ -338,6 +341,14 @@ transitions and disabled entirely under `prefers-reduced-motion`.
   `<details>` block), and the complete screenplay is generated from the same data into `SCENARIUSZ.md`
   (Polish) and `SCENARIO.md` (English) with `python3 tools/build_scenario.py` — both files are linked
   from the Scenes and Scenario library sections and follow the active page language.
+- **Acts:** `project.json` `acts[]` defines the three acts (episode ranges, tagline, long description,
+  themes — each with a `_pl` twin). The Acts section (`#acts`) renders one card per act; clicking
+  "Enter the act" (or any act label in Scenes / Teasers / Scenario library) opens that act's detail:
+  full text, themes, its episodes and a multimedia gallery. The gallery combines the act's scene
+  stills with whatever lives in `assets/media/acts/act-<n>/` — the Pages workflow runs
+  `tools/build_media.py` on every deploy to regenerate `assets/data/media-manifest.json` from the
+  folder contents, so new frames (PNG/JPG/WebP/GIF/AVIF/SVG) and clips (MP4/WebM/MOV/M4V/OGV)
+  publish with no code changes. A clip's poster comes from a same-named image next to it.
 
 ---
 
@@ -363,6 +374,16 @@ It writes `assets/thumbs/**` (720 px + 1400 px WebP), `assets/img-webp/**` (full
 refreshes `assets/js/image-manifest.json`. Every derivative keeps the source aspect ratio exactly — the
 build crops nothing. (Character art used to be forced into a 4:5 frame, which cut the background out of wide
 compositions; that is gone, and the check suite now rejects it.)
+
+### Adding media to an act
+
+Drop files into `assets/media/acts/act-1/` (episodes 1–3), `act-2/` (4–9) or `act-3/` (10–12) —
+subfolders are fine — and push. The Pages workflow regenerates the manifest on deploy, so the new
+frames/clips appear in that act's gallery automatically. To refresh locally:
+
+```bash
+python3 tools/build_media.py
+```
 
 ### Tests
 
