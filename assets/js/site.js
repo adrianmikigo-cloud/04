@@ -138,7 +138,7 @@ const UI = {
     "locations.sub": "Six locations that carry the season. Each one is built from the same photographic reference plate so the city stays consistent from episode to episode.",
     "scenes.eyebrow": "Scene illustrations",
     "scenes.title": "Five frames from Season 01",
-    "scenes.sub": "Key moments painted as finished frames — each one a separate illustration, not a sheet.",
+    "scenes.sub": "Key moments painted as finished frames — now expanded with episode, cast, beats and the full scene text for every shot.",
     "teasers.eyebrow": "Teasers",
     "teasers.title": "Sixty seconds that hook you",
     "teasers.sub": "Six hooks from Season 01 — one frame and one line each. Click a teaser to see its frame full size, or open the scenario library below for the full beat.",
@@ -257,6 +257,8 @@ const UI = {
     "library.conflict": "Conflict",
     "library.turn": "Turning point",
     "library.cast": "Cast",
+    "scene.fullScenario": "Full screenplay (Markdown)",
+    "scene.readFull": "Read the full scene",
   },
   pl: {
     "meta.title": "WARSAW FIVE — serial animowany · rozwój wizualny",
@@ -305,7 +307,7 @@ const UI = {
     "locations.sub": "Sześć lokacji, które niosą sezon. Każda zbudowana z tej samej planszy fotograficznej, żeby miasto było spójne z odcinka na odcinek.",
     "scenes.eyebrow": "Ilustracje scen",
     "scenes.title": "Pięć kadrów z sezonu 01",
-    "scenes.sub": "Kluczowe momenty namalowane jako gotowe kadry — każda jako osobna ilustracja, nie plansza.",
+    "scenes.sub": "Kluczowe momenty namalowane jako gotowe kadry — teraz rozwinięte o odcinek, obsadę, beaty i pełny tekst każdej sceny.",
     "teasers.eyebrow": "Zajawki",
     "teasers.title": "Sześćdziesiąt sekund, które wciągają",
     "teasers.sub": "Sześć haczyków z sezonu 01 — po jednym kadrze i jednej linii każdy. Kliknij zajawkę, aby zobaczyć jej kadr w pełnym rozmiarze, albo otwórz bibliotekę scenariusza poniżej, aby poznać cały beat.",
@@ -424,6 +426,8 @@ const UI = {
     "library.conflict": "Konflikt",
     "library.turn": "Punkt zwrotny",
     "library.cast": "Obsada",
+    "scene.fullScenario": "Pełny scenariusz (Markdown)",
+    "scene.readFull": "Przeczytaj pełną scenę",
   },
 };
 
@@ -492,6 +496,10 @@ function applyStaticI18n() {
   const md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute('content', t('meta.description'));
   $$('.lang-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  $$('[data-scenario-doc]').forEach((a) => {
+    a.href = LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md';
+    a.textContent = t('scene.fullScenario');
+  });
 }
 
 /** Switch language in place: persist, re-localize data, re-render everything. */
@@ -712,6 +720,54 @@ function renderLocations() {
     .join('');
 }
 
+/** Cast chips (links to profiles) shared by the scenes + library renderers. */
+function castChips(s) {
+  const byId = {};
+  [...DATA.characters, ...(DATA.supporting || [])].forEach((c) => { byId[c.id] = c; });
+  return (s.characters || [])
+    .map((id) => {
+      const c = byId[id];
+      if (!c) return '';
+      const isMain = DATA.characters.some((x) => x.id === id);
+      const href = isMain ? '#character-' + esc(c.id) : '#support';
+      return `<a class="cast-chip" href="${href}">${esc(c.shortName || c.name)}</a>`;
+    })
+    .join('');
+}
+
+/** Goal / conflict / turning-point beats as a definition list. */
+function beatsHtml(s, cls) {
+  const b = s.beats || {};
+  if (!b.goal && !b.conflict && !b.turn) return '';
+  return `<dl class="${cls}">
+    <div><dt>${t('library.goal')}</dt><dd>${esc(b.goal || '')}</dd></div>
+    <div><dt>${t('library.conflict')}</dt><dd>${esc(b.conflict || '')}</dd></div>
+    <div><dt>${t('library.turn')}</dt><dd>${esc(b.turn || '')}</dd></div>
+  </dl>`;
+}
+
+/** Full screenplay scene text: headings, action paragraphs and dialogue. */
+function scriptHtml(s) {
+  const text = s.script || '';
+  if (!text) return '';
+  const paras = text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      if (/^(INT\.|EXT\.|WN\.|ZEWN\.)/.test(line)) {
+        return `<p class="script-heading">${esc(line)}</p>`;
+      }
+      const m = line.match(/^([A-ZĄĆĘŁŃÓŚŹŻ][A-ZĄĆĘŁŃÓŚŹŻ .'-]{1,28}):\s+(.*)$/);
+      if (m) {
+        return `<p class="script-dialogue"><span class="script-speaker">${esc(m[1])}</span>${esc(m[2])}</p>`;
+      }
+      return `<p>${esc(line)}</p>`;
+    })
+    .join('');
+  return paras ? `<div class="scene-script">${paras}</div>` : '';
+}
+
 /* ---------- render: scenes ---------------------------------------------- */
 
 function renderScenes() {
@@ -739,9 +795,16 @@ function renderScenes() {
         }
         <div class="scene-body">
           <span class="scene-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-          <p class="scene-act">${esc(s.act)} · ${t('scene.word')} ${i + 1}</p>
+          <p class="scene-act">${esc(s.act || '')} · ${t('scene.word')} ${i + 1}</p>
           <h3 class="scene-title">${esc(s.title)}</h3>
           <p class="scene-caption">${esc(s.caption)}</p>
+          <p class="scene-meta">${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
+          ${s.synopsis ? `<p class="scene-synopsis">${esc(s.synopsis)}</p>` : ''}
+          ${beatsHtml(s, 'scene-beats')}
+          ${s.teaser ? `<blockquote class="library-teaser scene-teaser">${esc(s.teaser)}</blockquote>` : ''}
+          ${s.characters && s.characters.length ? `<div class="library-cast scene-cast">${castChips(s)}</div>` : ''}
+          ${s.script ? `<details class="scene-full"><summary>${t('scene.readFull')}</summary>${scriptHtml(s)}</details>` : ''}
+          <p class="scene-doclink"><a class="text-link" href="${LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md'}" data-scenario-doc>${t('scene.fullScenario')}</a></p>
         </div>
       </article>`;
     })
@@ -959,21 +1022,10 @@ function renderTeasers() {
 function renderLibrary() {
   const list = $('#libraryList');
   if (!list || !DATA) return;
-  const byId = {};
-  [...DATA.characters, ...(DATA.supporting || [])].forEach((c) => { byId[c.id] = c; });
   const ordered = [...DATA.scenes].sort((a, b) => (a.episode || 99) - (b.episode || 99));
   list.innerHTML = ordered
     .map((s) => {
-      const chips = (s.characters || [])
-        .map((id) => {
-          const c = byId[id];
-          if (!c) return '';
-          const isMain = DATA.characters.some((x) => x.id === id);
-          const href = isMain ? '#character-' + esc(c.id) : '#support';
-          return `<a class="cast-chip" href="${href}">${esc(c.shortName || c.name)}</a>`;
-        })
-        .join('');
-      const beats = s.beats || {};
+      const chips = castChips(s);
       return `<article class="library-card reveal" id="library-${esc(s.id)}">
         <div class="library-media" data-art="scene:${esc(s.id)}" tabindex="0" role="button"
           aria-label="${esc(t('scene.viewFrame', { title: s.title }))}">
@@ -986,13 +1038,11 @@ function renderLibrary() {
           <p class="library-meta">${esc(s.act || '')} · ${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
           <h3 class="library-title">${esc(s.title)}</h3>
           <p class="library-synopsis">${esc(s.synopsis || s.caption || '')}</p>
-          <dl class="library-beats">
-            <div><dt>${t('library.goal')}</dt><dd>${esc(beats.goal || '')}</dd></div>
-            <div><dt>${t('library.conflict')}</dt><dd>${esc(beats.conflict || '')}</dd></div>
-            <div><dt>${t('library.turn')}</dt><dd>${esc(beats.turn || '')}</dd></div>
-          </dl>
+          ${beatsHtml(s, 'library-beats')}
           <blockquote class="library-teaser">${esc(s.teaser || '')}</blockquote>
           ${chips ? `<div class="library-cast" aria-label="${esc(t('library.cast'))}">${chips}</div>` : ''}
+          ${s.script ? `<details class="scene-full"><summary>${t('scene.readFull')}</summary>${scriptHtml(s)}</details>` : ''}
+          <p class="scene-doclink"><a class="text-link" href="${LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md'}" data-scenario-doc>${t('scene.fullScenario')}</a></p>
         </div>
       </article>`;
     })

@@ -3101,3 +3101,87 @@ html[lang="en"] .teaser-text::after { content: "”"; }
   .teaser-grid { grid-template-columns: minmax(0, 1fr); }
   .library-beats { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* --- expanded scenes ------------------------------------------------------ */
+.section-doclink { margin-top: 2rem; }
+.scene-meta {
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.scene-synopsis {
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.scene-beats { display: grid; gap: 0.55rem; margin-top: 1rem; }
+.scene-beats div {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 0.8rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
+}
+.scene-beats dt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  padding-top: 0.15rem;
+}
+.scene-beats dd { margin: 0; color: var(--ink-mute); font-size: 0.9rem; line-height: 1.5; }
+.scene-teaser { margin-top: 1rem; }
+.scene-cast { margin-top: 1rem; }
+.scene-full {
+  margin-top: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.85rem 1rem;
+}
+.scene-full summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.scene-full summary:hover { color: var(--ink); }
+.scene-script {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+.scene-script p { margin: 0; }
+.script-heading {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+.script-dialogue { margin-left: 2rem; }
+.script-speaker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+}
+.scene-doclink { margin-top: 1rem; }
+@media (max-width: 720px) {
+  .scene-beats div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .script-dialogue { margin-left: 0.8rem; }
+}

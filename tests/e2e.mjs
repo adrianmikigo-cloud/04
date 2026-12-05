@@ -152,6 +152,15 @@ check(
   'every scene is its own separate file',
   new Set(scenesReady.map((s) => s.querySelector('img').getAttribute('src'))).size === 12
 );
+check('every scene is expanded (synopsis, beats, cast, full text)',
+  [...scenes].every((s) => (s.querySelector('.scene-synopsis')?.textContent || '').length > 80
+    && s.querySelectorAll('.scene-beats > div').length === 3
+    && s.querySelectorAll('.scene-cast .cast-chip').length >= 2
+    && (s.querySelector('.scene-full .scene-script')?.textContent || '').length > 300
+    && !!s.querySelector('.scene-full summary')));
+check('scene dialogue is marked up in scenes + library',
+  document.querySelectorAll('.script-dialogue').length >= 40,
+  String(document.querySelectorAll('.script-dialogue').length));
 
 /* ----------------------------- development ------------------------------- */
 check('3 background plates', document.querySelectorAll('#backgroundGrid .plate-card').length === 3);
@@ -250,11 +259,16 @@ check('PL button pressed, EN released',
   document.querySelector('.lang-btn[data-lang="pl"]').getAttribute('aria-pressed') === 'true'
   && document.querySelector('.lang-btn[data-lang="en"]').getAttribute('aria-pressed') === 'false');
 check('language choice persisted', window.localStorage.getItem('wf-lang') === 'pl');
+check('scenario doc link switches to the Polish file',
+  document.querySelector('[data-scenario-doc]').getAttribute('href') === 'SCENARIUSZ.md'
+  && document.querySelector('[data-scenario-doc]').textContent.trim() === 'Pełny scenariusz (Markdown)');
 document.querySelector('.lang-btn[data-lang="en"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 check('English restored after EN click',
   document.querySelector('[data-bind="tagline"]').textContent.trim() === data.project.tagline
   && document.documentElement.lang === 'en'
   && document.querySelector('#siteNav a').textContent.trim() === 'Characters');
+check('scenario doc link switches back to the English file',
+  document.querySelector('[data-scenario-doc]').getAttribute('href') === 'SCENARIO.md');
 
 /* ------------------------- every asset resolves ------------------------- */
 const allSrc = [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'));
@@ -278,11 +292,17 @@ const missingFull = Object.values(manifest).filter((m) => !existsSync(path.join(
 check('every lightbox master exists', missingFull.length === 0, String(missingFull.length));
 
 /* --------------------------- required project files --------------------- */
-for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json']) {
+for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py']) {
   check('file present: ' + f, existsSync(path.join(ROOT, f)) && statSync(path.join(ROOT, f)).size > 0);
 }
 
 /* -------------------------------- report -------------------------------- */
+const scenPl = readFileSync(path.join(ROOT, 'SCENARIUSZ.md'), 'utf8');
+const scenEn = readFileSync(path.join(ROOT, 'SCENARIO.md'), 'utf8');
+check('full screenplay PL has 12 episodes', (scenPl.match(/^## Odcinek \d+/gm) || []).length === 12);
+check('full screenplay EN has 12 episodes', (scenEn.match(/^## Episode \d+/gm) || []).length === 12);
+check('screenplay documents contain dialogue', scenPl.includes('**ZOSIA:**') && scenEn.includes('**ZOSIA:**'));
+
 console.error = realWarn;
 console.log('');
 for (const f of fails) console.log('  FAIL  ' + f);

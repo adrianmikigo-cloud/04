@@ -334,7 +334,10 @@ transitions and disabled entirely under `prefers-reduced-motion`.
 - **Scenario library:** every entry in `assets/data/project.json` `scenes[]` carries `episode`,
   `location`, `characters`, `synopsis`, `beats` (goal / conflict / turning point) and a one-line
   `teaser` (each with a `_pl` twin). Scenes flagged `teaserCard` additionally appear in the Teasers
-  section near the top of the page.
+  section near the top of the page. The Scenes section itself is expanded the same way (synopsis, beats, cast and the full scene text in a
+  `<details>` block), and the complete screenplay is generated from the same data into `SCENARIUSZ.md`
+  (Polish) and `SCENARIO.md` (English) with `python3 tools/build_scenario.py` — both files are linked
+  from the Scenes and Scenario library sections and follow the active page language.
 
 ---
 
