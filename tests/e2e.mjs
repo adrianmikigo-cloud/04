@@ -107,7 +107,7 @@ check('names match data', JSON.stringify(names) === JSON.stringify(data.characte
 
 /* ----------------------- supporting cast + sheet ------------------------ */
 const supportCards = document.querySelectorAll('#supportGrid .support-card');
-check('3 supporting cast cards', supportCards.length === 3, String(supportCards.length));
+check(`${data.supporting.length} supporting cast cards`, supportCards.length === data.supporting.length, String(supportCards.length));
 check('supporting cast have bios', [...supportCards].every((c) => (c.querySelector('.support-bio')?.textContent || '').length > 80));
 check('5 four-view model sheets', document.querySelectorAll('.turnaround-block').length === 5);
 check('10 pose + expression sheets (2 per character)', document.querySelectorAll('.sheet-block').length === 10);

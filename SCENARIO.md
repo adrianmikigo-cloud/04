@@ -16,6 +16,11 @@ _This document is generated automatically from `assets/data/project.json` by `to
 - **Jadwiga Nowak** (The Keeper, Praga) — Kuba's grandmother. She has seen this map before.
 - **Halina Wróblewska** (The Clerk, Śródmieście) — Runs the records office, and has been quietly photocopying the same file for years.
 - **Wiktor Baran** (The Heir, Śródmieście) — Wants the same map the five want — but he wants the version where his family is still on it.
+- **Radosław Kaczmarek** (The Fighter, Praga) — He has spent his whole life teaching boys how to fall — and he cannot teach them to stop.
+- **Marek Sowa** (The Hooligan, Praga) — He stopped going to matches the year the stand was pulled down, and he has never once said why.
+- **Irena Wolska** (The Doctor, Ochota) — She has treated every one of the five for something, and she keeps the X-rays in a shoebox with a map on the lid.
+- **Tomasz Wróbel** (The Plumber, Wola) — He has opened every wall in Wola except the one that matters — and he knows exactly which one it is.
+- **Wanda Rutkowska** (The Driver, Wola) — She has driven the number 4 for thirty-one years, and it has never once been on the timetable.
 
 ## Season 01 · 12 episodes
 
@@ -549,6 +554,10 @@ The intercom does not answer twice.
 
 ## Episode 8 — The Empty Seats
 
+*Key scenes in this episode: The Empty Seats; The Cellar Door; The Night Shift*
+
+### The Empty Seats
+
 - **Act:** Act II
 - **Location:** Stadium tier — night
 - **Cast:** Nina Sokołowska, Antek Zieliński
@@ -580,9 +589,89 @@ Silence. Then, faintly, from the tape: a whole street saying goodbye.
 
 ---
 
+### The Cellar Door
+
+- **Act:** Act II
+- **Location:** Basement, Wola tenement — night
+- **Cast:** Tomasz Wróbel, Mila Kowalczyk
+
+> **Teaser:** There is water coming from a street that does not exist.
+
+**Synopsis:** A burst pipe calls Tomasz into a basement he has worked in a dozen times, and this time his lamp catches a seam in the plaster that should not be there. Behind it is a bricked-up passage and, above it, an enamel sign for a street that no map in the building has. He does not call the city. He calls the only kid he knows who draws everything.
+
+**Scene beats:**
+- Goal: Find the source of the leak before the basement floods
+- Conflict: The water is coming from behind a wall that is not on any plan of the building
+- Turning point: Behind the plaster there is a doorway, and above it a street sign
+
+#### Full scene text
+
+INT. BASEMENT, WOLA TENEMENT — NIGHT
+
+The floor is an inch deep in water. TOMASZ is on his knees at the far wall with a headlamp on, listening to the brick.
+
+**TOMASZ:** (to himself) That's not a pipe. That's a room.
+
+**MILA:** (at the top of the stairs) You said the leak was here.
+
+**TOMASZ:** The leak is here. The water's coming from a wall that isn't in the plans. Been in this basement eleven years and I never looked at this wall.
+
+He taps the plaster, then puts the wrench through it. It comes away in a sheet, and behind it brickwork that has been laid to fill a doorway, neatly, by someone in a hurry and in a way that was meant to hold.
+
+Above the doorway, screwed into the brick, an enamel sign: UL. PAMIĄTKA 12.
+
+**MILA:** That street isn't on the map.
+
+**TOMASZ:** Then the map's wrong. (he wipes the sign with his sleeve) I've been flushing water through this wall for a decade. Anybody ever tell you water remembers where it used to go?
+
+---
+
+### The Night Shift
+
+- **Act:** Act II
+- **Location:** Hospital, Ochota — night shift
+- **Cast:** Irena Wolska, Zosia Wiśniewska
+
+> **Teaser:** She stitches the cut and asks nothing. That is the whole reason Zosia tells her everything.
+
+**Synopsis:** Zosia comes in from a fall off a rooftop with a split brow and no adult with her. Dr Wolska stitches her, writes the hour on the chart, and does not ask. Then she opens the drawer for a new pen and the girl sees the shoebox — thirty years of drawings of a street that is no longer in the city.
+
+**Scene beats:**
+- Goal: Close the cut and get the girl home before dawn
+- Conflict: The girl has no adult, no address she will give, and no intention of going home
+- Turning point: Zosia recognises the drawings in the shoebox as the same street she has been drawing
+
+#### Full scene text
+
+INT. HOSPITAL ROOM, OCHOTA — NIGHT
+
+Green walls, one strip light, a clock at ten past three. ZOSIA sits on the bed in a foil blanket, a butterfly strip over one eyebrow. IRENA snaps her gloves off.
+
+**IRENA:** Two stitches. You'll have a small scar and a good story, in that order.
+
+**ZOSIA:** Aren't you going to ask?
+
+**IRENA:** Ask what?
+
+**ZOSIA:** Where my parents are. Why I was on a roof at two in the morning.
+
+**IRENA:** (writing the hour on the chart) I'm on until seven. If I start asking, I stop being useful.
+
+She pulls the drawer for a pen. It sticks, and ZOSIA sees what is inside: a shoebox, lid off, full of drawings.
+
+**ZOSIA:** Where did you get those?
+
+**IRENA:** My mother drew them. Before the war, and after it. Same street, every time.
+
+**ZOSIA:** (very quietly) I know that street.
+
+**IRENA:** (finally looking at her) Then we should talk, and you should know that talking to me has never once got a child into trouble.
+
+---
+
 ## Episode 9 — Under the Stadium
 
-*Key scenes in this episode: Under the Stadium; The Bakery Back Room*
+*Key scenes in this episode: Under the Stadium; The Bakery Back Room; The Empty Terrace; The Gym*
 
 ### Under the Stadium
 
@@ -651,6 +740,82 @@ She unties her apron, hangs it on the hook, and sits down at her own table for t
 She stops. Her finger is on a street that is still there, and her hand is shaking.
 
 **JADWIGA:** This one went last night.
+
+---
+
+### The Empty Terrace
+
+- **Act:** Act II
+- **Location:** Stadium terrace, Praga — after the match
+- **Cast:** Marek Sowa, Antek Zieliński, Nina Sokołowska
+
+> **Teaser:** He kept every ticket. He never kept a single photograph.
+
+**Synopsis:** The five need someone who remembers where the old stand used to be, and the only name anybody gives them is Marek Sowa. He is sitting alone on an empty terrace with a tin of ticket stubs, and he can read the numbering on the map the way a man reads his own handwriting — because it is his.
+
+**Scene beats:**
+- Goal: Get someone who remembers the old stand to read the map
+- Conflict: Marek does not talk about the year the stand came down, to anyone
+- Turning point: He recognises the handwriting on the map as his own, from 1998
+
+#### Full scene text
+
+EXT. STADIUM TERRACE, PRAGA — AFTER THE MATCH
+
+The stand is empty, the pitch still lit. SOWA sits two rows up from the rail with a tin on his knees. ANTEK and NINA come up the steps, out of breath.
+
+**ANTEK:** They said you were the one who knows the old stand.
+
+**SOWA:** They said a lot of things. Sit down or don't, but stop standing in my light.
+
+**NINA:** (recorder out, low) We have a map with numbers on it that don't match the seats.
+
+He holds out a hand without looking. He turns the map over once, twice, and then his thumb stops on a line of figures.
+
+**SOWA:** 1998. That's my writing.
+
+**ANTEK:** How?
+
+**SOWA:** Because I sat on the wall every Sunday for nine years and painted the numbers where the stewards couldn't see them. (beat) And then the club knocked the wall down and told us it had never been there.
+
+**NINA:** (very quietly, into the microphone) Note the time. He said it out loud.
+
+---
+
+### The Gym
+
+- **Act:** Act II
+- **Location:** Kaczmarek's gym, Brzeska, Praga — night
+- **Cast:** Radosław Kaczmarek, Kuba Nowak, Antek Zieliński
+
+> **Teaser:** The coach doesn't take the map. He turns the photocopier on.
+
+**Synopsis:** Kuba and Antek break into the gym on Brzeska to use the old photocopier in the office, and Kaczmarek is already there, wrapping his hands at midnight. He does not call the police and he does not raise his voice. He stands in the middle of the room, and makes them say what they are doing, out loud, in his gym.
+
+**Scene beats:**
+- Goal: Copy the map before anyone notices the original is gone
+- Conflict: The gym is not empty, and the man in it is not going to move
+- Turning point: Kaczmarek has seen the same map before, in 1989, in this room
+
+#### Full scene text
+
+INT. KACZMAREK'S GYM, BRZESKA — NIGHT
+
+Heavy bags, ring ropes, one caged lamp. KUBA has one foot in the office door, the copier already humming. KACZMAREK stands in the middle of the mat, taping his right hand, and does not come any closer.
+
+**KACZMAREK:** Whatever you're copying, copy it properly. That machine jams if you rush it.
+
+**KUBA:** (frozen) We'll pay for the paper.
+
+**KACZMAREK:** You'll pay for the paper. And then you'll tell me why a map has my grandfather's street on it and not mine.
+
+**ANTEK:** You've seen it?
+
+**KACZMAREK:** I saw one like it in nineteen eighty-nine, in this room, when the wall came down and my father thought it meant every door in this city would open. (beat) It didn't open ours.
+
+He nods at the machine.
+
+**KACZMAREK:** Two copies. One for you, one stays here. If it disappears again, it disappears from two places at once.
 
 ---
 
@@ -726,6 +891,10 @@ Behind them the lamp goes out, then the window, then the doorway, in that order,
 
 ## Episode 11 — The River Keeps It
 
+*Key scenes in this episode: The River Keeps It; The Paper Timetable*
+
+### The River Keeps It
+
 - **Act:** Act III
 - **Location:** Vistula boulevards — dawn
 - **Cast:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -756,6 +925,43 @@ At dawn they carry the ledger to the river. Page by page they give it back to th
 The last page goes under. For exactly one minute, wet light draws a street on the surface of the water — a street erased from every map.
 
 **ANTEK:** It's back. It's actually back. Read it before it dries.
+
+---
+
+### The Paper Timetable
+
+- **Act:** Act III
+- **Location:** Tram depot, Wola — dawn
+- **Cast:** Wanda Rutkowska, Nina Sokołowska, Zosia Wiśniewska
+
+> **Teaser:** The tram is real. The timetable isn't.
+
+**Synopsis:** The five follow the '4' back to the depot at dawn and find the cab still warm. Wanda Rutkowska does not deny any of it. She has been driving the 4 since before they were born, on paper, on a line nobody signed — and she has kept every roster sheet in a folder under the seat.
+
+**Scene beats:**
+- Goal: Find out whether the night tram is real
+- Conflict: The answer would cost her a job she has held for thirty-one years
+- Turning point: She shows them thirty-one years of roster sheets with an unsigned line 22
+
+#### Full scene text
+
+INT. TRAM CAB, DEPOT, WOLA — DAWN
+
+The cab smells of oil and coffee. WANDA has her hands on the levers and her eyes on the yard.
+
+**NINA:** Was that you? On Tuesday. The number 4 that didn't stop.
+
+**WANDA:** Thirty-one years I've driven whatever they put on the paper. Tuesday was a 4. (beat) I don't ask where it comes from. I just drive it.
+
+**ZOSIA:** Who signs the paper?
+
+**WANDA:** Nobody. (she reaches under the seat and pulls out a battered folder) Line twenty-two, 4:50, unsigned. Every day since I got this cab.
+
+She opens it on her knees without letting go of the levers. Thirty-one years of thin, folded roster sheets.
+
+**NINA:** (recording, quietly) Why keep them?
+
+**WANDA:** Because when they come and tell me I invented it, I want to be able to prove I didn't. (she looks at them for the first time) You're the first ones who ever asked.
 
 ---
 

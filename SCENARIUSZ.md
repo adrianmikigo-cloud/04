@@ -16,6 +16,11 @@ _Dokument generowany automatycznie z `assets/data/project.json` przez `tools/bui
 - **Jadwiga Nowak** (Strażniczka, Praga) — Babcia Kuby. Widziała już tę mapę.
 - **Halina Wróblewska** (Urzędniczka, Śródmieście) — Prowadzi archiwum akt i od lat po cichu kseruje ten sam plik.
 - **Wiktor Baran** (Spadkobierca, Śródmieście) — Chce tej samej mapy, co piątka — ale wersji, w której jego rodzina wciąż na niej jest.
+- **Radosław Kaczmarek** (Zawodnik, Praga) — Całe życie uczy chłopaków, jak upadać — i nie umie ich nauczyć, żeby przestali.
+- **Marek Sowa** (Kibic, Praga) — Przestał chodzić na mecze w roku, w którym rozebrano trybunę, i ani razu nie powiedział dlaczego.
+- **Irena Wolska** (Lekarka, Ochota) — Leczyła całą piątkę na coś i trzyma ich zdjęcia rentgenowskie w pudełku po butach z mapą na wieczku.
+- **Tomasz Wróbel** (Hydraulik, Wola) — Otworzył każdą ścianę na Woli oprócz tej, która się liczy — i dokładnie wie, która to.
+- **Wanda Rutkowska** (Motornicza, Wola) — Od trzydziestu jeden lat prowadzi czwórkę i ani raz nie było jej w rozkładzie.
 
 ## Sezon 01 · 12 odcinków
 
@@ -549,6 +554,10 @@ Domofon nie odpowiada dwa razy.
 
 ## Odcinek 8 — Puste miejsca
 
+*Kluczowe sceny odcinka: Puste miejsca; Drzwi w piwnicy; Nocna zmiana*
+
+### Puste miejsca
+
 - **Akt:** Akt II
 - **Lokacja:** Trybuna stadionu — noc
 - **Obsada:** Nina Sokołowska, Antek Zieliński
@@ -580,9 +589,89 @@ Cisza. Potem, słabo, z taśmy: cała ulica żegna się.
 
 ---
 
+### Drzwi w piwnicy
+
+- **Akt:** Akt II
+- **Lokacja:** Piwnica kamienicy na Woli — noc
+- **Obsada:** Tomasz Wróbel, Mila Kowalczyk
+
+> **Zajawka:** Woda leci z ulicy, której nie ma.
+
+**Streszczenie:** Pęknięta rura wzywa Tomasza do piwnicy, w której pracował już kilkanaście razy, ale tym razem jego lampa łapie w tynku szew, którego nie powinno być. Za nim jest zamurowane przejście, a nad nim emaliowana tablica z nazwą ulicy, której nie ma na żadnej mapie w tym budynku. Nie dzwoni do urzędu. Dzwoni do jedynego dzieciaka, którego zna, a który rysuje wszystko.
+
+**Beaty sceny:**
+- Cel: Znaleźć źródło wycieku, zanim piwnica zaleje się wodą
+- Konflikt: Woda idzie zza ściany, której nie ma na żadnym planie budynku
+- Punkt zwrotny: Za tynkiem są drzwi, a nad nimi tablica z nazwą ulicy
+
+#### Pełny tekst sceny
+
+WN. PIWNICA KAMIENICY NA WOLI — NOC
+
+Woda stoi na kilka centymetrów. TOMASZ klęczy przy dalekiej ścianie z lampą na głowie i przysłuchuje się cegle.
+
+**TOMASZ:** (do siebie) To nie rura. To pokój.
+
+**MILA:** (na górze schodów) Mówił pan, że wyciek jest tutaj.
+
+**TOMASZ:** Wyciek jest tutaj. Woda idzie ze ściany, której nie ma na planach. Jedenaście lat chodzę do tej piwnicy i nigdy nie spojrzałem na tę ścianę.
+
+Stuka w tynk, potem wbija weń klucz. Tynk schodzi całym płatem, a za nim cegła wyłożona tak, żeby zamknąć przejście — porządnie, przez kogoś, kto się spieszył, ale chciał, żeby trzymało.
+
+Nad przejściem, wkręcona w cegłę, emaliowana tablica: UL. PAMIĄTKA 12.
+
+**MILA:** Tej ulicy nie ma na mapie.
+
+**TOMASZ:** To mapa się myli. (przeciera tablicę rękawem) Od dziesięciu lat puszczam tędy wodę. Ktoś ci kiedyś mówił, że woda pamięta, gdzie kiedyś płynęła?
+
+---
+
+### Nocna zmiana
+
+- **Akt:** Akt II
+- **Lokacja:** Szpital, Ochota — nocna zmiana
+- **Obsada:** Irena Wolska, Zosia Wiśniewska
+
+> **Zajawka:** Zszywa ranę i o nic nie pyta. Właśnie dlatego Zosia mówi jej wszystko.
+
+**Streszczenie:** Zosia trafia po upadku z dachu z rozciętą brwią i bez żadnego dorosłego. Dr Wolska ją zszywa, wpisuje godzinę do karty i nie pyta. Potem otwiera szufladę po długopis i dziewczyna widzi pudełko po butach — trzydzieści lat rysunków ulicy, której nie ma już w mieście.
+
+**Beaty sceny:**
+- Cel: Zamknąć ranę i odesłać dziewczynę do domu przed świtem
+- Konflikt: Dziewczyna nie ma dorosłego, adresu, którego chce udzielić, ani zamiaru wracać do domu
+- Punkt zwrotny: Zosia rozpoznaje rysunki z pudełka jako tę samą ulicę, którą sama rysuje
+
+#### Pełny tekst sceny
+
+WN. IZBA SZPITALNA, OCHOTA — NOC
+
+Zielone ściany, jedna lampa sufitowa, zegar pokazuje dziesięć po trzeciej. ZOSIA siedzi na łóżku w folii termicznej, nad brwią ma plaster. IRENA zdejmuje rękawiczki.
+
+**IRENA:** Dwa szwy. Będziesz miała małą bliznę i dobrą historię, w tej kolejności.
+
+**ZOSIA:** Nie zapyta mnie pani?
+
+**IRENA:** O co?
+
+**ZOSIA:** Gdzie są moi rodzice. Dlaczego byłam na dachu o drugiej w nocy.
+
+**IRENA:** (wpisuje godzinę do karty) Mam dyżur do siódmej. Jak zacznę pytać, przestaję być przydatna.
+
+Otwiera szufladę po długopis. Szuflada się zacina i ZOSIA widzi, co jest w środku: pudełko po butach, bez wieczka, pełne rysunków.
+
+**ZOSIA:** Skąd je pani ma?
+
+**IRENA:** Rysowała je moja matka. Przed wojną i po niej. Za każdym razem ta sama ulica.
+
+**ZOSIA:** (bardzo cicho) Ja znam tę ulicę.
+
+**IRENA:** (w końcu na nią patrzy) To porozmawiajmy. I wiedz jedno: rozmowa ze mną ani raz nie wpakowała dziecka w kłopoty.
+
+---
+
 ## Odcinek 9 — Pod stadionem
 
-*Kluczowe sceny odcinka: Pod stadionem; Zaplecze piekarni*
+*Kluczowe sceny odcinka: Pod stadionem; Zaplecze piekarni; Pusta trybuna; Siłownia*
 
 ### Pod stadionem
 
@@ -651,6 +740,82 @@ Rozwiązuje fartuch, wiesza go na haku i pierwszy raz w serialu siada przy włas
 Przerywa. Palec ma na ulicy, która wciąż istnieje, i ręka jej drży.
 
 **JADWIGA:** Ta poszła ostatniej nocy.
+
+---
+
+### Pusta trybuna
+
+- **Akt:** Akt II
+- **Lokacja:** Trybuna stadionu, Praga — po meczu
+- **Obsada:** Marek Sowa, Antek Zieliński, Nina Sokołowska
+
+> **Zajawka:** Zatrzymał każdy bilet. Nie zatrzymał ani jednej fotografii.
+
+**Streszczenie:** Piątka potrzebuje kogoś, kto pamięta, gdzie stała stara trybuna, i jedyne nazwisko, jakie dostaje, to Marek Sowa. Siedzi sam na pustej trybunie z puszką po ciastkach pełną biletów i czyta numerację z mapy tak, jak człowiek czyta własne pismo — bo to jest jego pismo.
+
+**Beaty sceny:**
+- Cel: Znaleźć kogoś, kto pamięta starą trybunę, żeby odczytał mapę
+- Konflikt: Marek nie mówi o roku, w którym rozebrano trybunę, nikomu
+- Punkt zwrotny: Rozpoznaje na mapie własne pismo, z 1998 roku
+
+#### Pełny tekst sceny
+
+ZEWN. TRYBUNA STADIONU, PRAGA — PO MECZU
+
+Trybuna jest pusta, boisko wciąż oświetlone. SOWA siedzi dwa rzędy nad balustradą z puszką na kolanach. ANTEK i NINA wchodzą po schodach, zdyszani.
+
+**ANTEK:** Mówili, że pan wie o starej trybunie.
+
+**SOWA:** Mówili różne rzeczy. Siadajcie albo nie, ale przestańcie stać mi w świetle.
+
+**NINA:** (włączony magnetofon, cicho) Mamy mapę z numerami, które nie pasują do krzeseł.
+
+Wyciąga rękę, nie patrząc. Obraca mapę raz, drugi, a potem jego kciuk zatrzymuje się na rzędzie cyfr.
+
+**SOWA:** 1998. To moje pismo.
+
+**ANTEK:** Jak to?
+
+**SOWA:** Bo siedziałem na tym murku w każdą niedzielę przez dziewięć lat i malowałem numery tam, gdzie ochroniarze nie widzieli. (pauza) A potem klub zburzył murek i powiedział, że nigdy go nie było.
+
+**NINA:** (bardzo cicho, do mikrofonu) Zapisz godzinę. Powiedział to na głos.
+
+---
+
+### Siłownia
+
+- **Akt:** Akt II
+- **Lokacja:** Sala Kaczmarka, Brzeska, Praga — noc
+- **Obsada:** Radosław Kaczmarek, Kuba Nowak, Antek Zieliński
+
+> **Zajawka:** Trener nie zabiera mapy. Włącza kserokopiarkę.
+
+**Streszczenie:** Kuba i Antek wchodzą do sali na Brzeskiej, żeby użyć starej kserokopiarki w biurze, a Kaczmarek już tam jest i owija sobie ręce o północy. Nie dzwoni na policję i nie podnosi głosu. Staje na środku sali i każe im powiedzieć, co robią — na głos, w jego sali.
+
+**Beaty sceny:**
+- Cel: Skserować mapę, zanim ktokolwiek zauważy, że oryginał zniknął
+- Konflikt: Sala nie jest pusta, a człowiek w niej nie zamierza się ruszyć
+- Punkt zwrotny: Kaczmarek widział już tę mapę, w 1989 roku, w tej sali
+
+#### Pełny tekst sceny
+
+WN. SALA KACZMARKA, BRZESKA — NOC
+
+Wiszące worki, liny ringu, jedna żarówka w klatce. KUBA ma jedną nogę w drzwiach biura, kserokopiarka już mruczy. KACZMAREK stoi na środku maty, owija prawą dłoń i nie podchodzi ani kroku.
+
+**KACZMAREK:** Cokolwiek kopiujecie, kopiujcie porządnie. Ta maszyna się zacina, jak się spieszycie.
+
+**KUBA:** (znieruchomiony) Zapłacimy za papier.
+
+**KACZMAREK:** Zapłacicie za papier. A potem powiecie mi, dlaczego na mapie jest ulica mojego dziadka, a mojej nie ma.
+
+**ANTEK:** Pan to widział?
+
+**KACZMAREK:** Widziałem podobną w tysiąc dziewięćset osiemdziesiątym dziewiątym, w tej sali, kiedy padł mur i mój ojciec myślał, że to znaczy, że otworzą się wszystkie drzwi w tym mieście. (pauza) Naszych nie otworzyli.
+
+Kiwa głową w stronę maszyny.
+
+**KACZMAREK:** Dwie kopie. Jedna dla was, jedna zostaje tutaj. Jeśli zniknie znowu, zniknie z dwóch miejsc naraz.
 
 ---
 
@@ -726,6 +891,10 @@ Za nimi gaśnie latarnia, potem okno, potem drzwi — w tej kolejności, uprzejm
 
 ## Odcinek 11 — Rzeka to zatrzymuje
 
+*Kluczowe sceny odcinka: Rzeka to zatrzymuje; Papierowy rozkład*
+
+### Rzeka to zatrzymuje
+
 - **Akt:** Akt III
 - **Lokacja:** Bulwary Wiślane — świt
 - **Obsada:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -756,6 +925,43 @@ O świcie niosą księgę nad rzekę. Strona po stronie oddają ją wodzie. Przy
 Ostatnia strona znika pod wodą. Dokładnie na jedną minutę mokre światło rysuje ulicę na powierzchni wody — ulicę wymazaną z każdej mapy.
 
 **ANTEK:** Wróciła. Naprawdę wróciła. Przeczytajcie ją, zanim wyschnie.
+
+---
+
+### Papierowy rozkład
+
+- **Akt:** Akt III
+- **Lokacja:** Zajezdnia tramwajowa, Wola — świt
+- **Obsada:** Wanda Rutkowska, Nina Sokołowska, Zosia Wiśniewska
+
+> **Zajawka:** Tramwaj jest prawdziwy. Rozkład nie.
+
+**Streszczenie:** Piątka idzie za „czwórką” do zajezdni o świcie i znajduje wciąż ciepłą kabinę. Wanda Rutkowska niczego nie zaprzecza. Prowadzi czwórkę dłużej, niż oni żyją, na papierze, na linii, której nikt nie podpisał — a wszystkie karty rozkładu trzyma w teczce pod siedzeniem.
+
+**Beaty sceny:**
+- Cel: Dowiedzieć się, czy nocny tramwaj jest prawdziwy
+- Konflikt: Odpowiedź kosztowałaby ją pracę, którą ma od trzydziestu jeden lat
+- Punkt zwrotny: Pokazuje im trzydzieści jeden lat kart rozkładu z niepodpisaną linią 22
+
+#### Pełny tekst sceny
+
+WN. KABINA TRAMWAJU, ZAJEZDNIA, WOLA — ŚWIT
+
+Kabina pachnie olejem i kawą. WANDA trzyma ręce na dźwigniach, a oczy na placu.
+
+**NINA:** To była pani? We wtorek. Czwórka, która się nie zatrzymała.
+
+**WANDA:** Trzydzieści jeden lat prowadzę to, co mi wpiszą na papierze. We wtorek była czwórka. (pauza) Nie pytam, skąd się bierze. Po prostu ją prowadzę.
+
+**ZOSIA:** Kto podpisuje papier?
+
+**WANDA:** Nikt. (sięga pod siedzenie i wyciąga wytartą teczkę) Linia dwadzieścia dwa, 4:50, bez podpisu. Codziennie, odkąd mam tę kabinę.
+
+Otwiera teczkę na kolanach, nie puszczając dźwigni. Trzydzieści jeden lat cienkich, złożonych kart rozkładu.
+
+**NINA:** (nagrywa cicho) Po co je pani trzyma?
+
+**WANDA:** Bo jak przyjdą i powiedzą, że to wymyśliłam, chcę móc udowodnić, że nie. (patrzy na nich pierwszy raz) Jesteście pierwsi, którzy w ogóle zapytali.
 
 ---
 

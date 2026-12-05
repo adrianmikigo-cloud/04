@@ -175,6 +175,14 @@
     "width": 1408,
     "height": 768
   },
+  "characters/portraits/irena-wolska-portrait.png": {
+    "src": "assets/img/characters/portraits/irena-wolska-portrait.png",
+    "thumb": "assets/thumbs/characters/portraits/irena-wolska-portrait.webp",
+    "thumb2x": "assets/thumbs/characters/portraits/irena-wolska-portrait@2x.webp",
+    "webp": "assets/img-webp/characters/portraits/irena-wolska-portrait.webp",
+    "width": 768,
+    "height": 1376
+  },
   "characters/portraits/jadwiga-nowak-portrait.png": {
     "src": "assets/img/characters/portraits/jadwiga-nowak-portrait.png",
     "thumb": "assets/thumbs/characters/portraits/jadwiga-nowak-portrait.webp",
@@ -191,6 +199,14 @@
     "width": 1376,
     "height": 768
   },
+  "characters/portraits/marek-sowa-portrait.png": {
+    "src": "assets/img/characters/portraits/marek-sowa-portrait.png",
+    "thumb": "assets/thumbs/characters/portraits/marek-sowa-portrait.webp",
+    "thumb2x": "assets/thumbs/characters/portraits/marek-sowa-portrait@2x.webp",
+    "webp": "assets/img-webp/characters/portraits/marek-sowa-portrait.webp",
+    "width": 768,
+    "height": 1376
+  },
   "characters/portraits/mila-kowalczyk-portrait.png": {
     "src": "assets/img/characters/portraits/mila-kowalczyk-portrait.png",
     "thumb": "assets/thumbs/characters/portraits/mila-kowalczyk-portrait.webp",
@@ -204,6 +220,30 @@
     "thumb": "assets/thumbs/characters/portraits/nina-sokolowska-portrait.webp",
     "thumb2x": "assets/thumbs/characters/portraits/nina-sokolowska-portrait@2x.webp",
     "webp": "assets/img-webp/characters/portraits/nina-sokolowska-portrait.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/portraits/radoslaw-kaczmarek-portrait.png": {
+    "src": "assets/img/characters/portraits/radoslaw-kaczmarek-portrait.png",
+    "thumb": "assets/thumbs/characters/portraits/radoslaw-kaczmarek-portrait.webp",
+    "thumb2x": "assets/thumbs/characters/portraits/radoslaw-kaczmarek-portrait@2x.webp",
+    "webp": "assets/img-webp/characters/portraits/radoslaw-kaczmarek-portrait.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/portraits/tomasz-wrobel-portrait.png": {
+    "src": "assets/img/characters/portraits/tomasz-wrobel-portrait.png",
+    "thumb": "assets/thumbs/characters/portraits/tomasz-wrobel-portrait.webp",
+    "thumb2x": "assets/thumbs/characters/portraits/tomasz-wrobel-portrait@2x.webp",
+    "webp": "assets/img-webp/characters/portraits/tomasz-wrobel-portrait.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/portraits/wanda-rutkowska-portrait.png": {
+    "src": "assets/img/characters/portraits/wanda-rutkowska-portrait.png",
+    "thumb": "assets/thumbs/characters/portraits/wanda-rutkowska-portrait.webp",
+    "thumb2x": "assets/thumbs/characters/portraits/wanda-rutkowska-portrait@2x.webp",
+    "webp": "assets/img-webp/characters/portraits/wanda-rutkowska-portrait.webp",
     "width": 768,
     "height": 1376
   },
@@ -756,6 +796,46 @@
     "thumb": "assets/thumbs/scenes/scene-22-the-bridge-at-dawn.webp",
     "thumb2x": "assets/thumbs/scenes/scene-22-the-bridge-at-dawn@2x.webp",
     "webp": "assets/img-webp/scenes/scene-22-the-bridge-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-23-the-cellar-door.png": {
+    "src": "assets/img/scenes/scene-23-the-cellar-door.png",
+    "thumb": "assets/thumbs/scenes/scene-23-the-cellar-door.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-23-the-cellar-door@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-23-the-cellar-door.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-24-the-night-shift.png": {
+    "src": "assets/img/scenes/scene-24-the-night-shift.png",
+    "thumb": "assets/thumbs/scenes/scene-24-the-night-shift.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-24-the-night-shift@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-24-the-night-shift.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-25-the-empty-terrace.png": {
+    "src": "assets/img/scenes/scene-25-the-empty-terrace.png",
+    "thumb": "assets/thumbs/scenes/scene-25-the-empty-terrace.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-25-the-empty-terrace@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-25-the-empty-terrace.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-26-the-gym.png": {
+    "src": "assets/img/scenes/scene-26-the-gym.png",
+    "thumb": "assets/thumbs/scenes/scene-26-the-gym.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-26-the-gym@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-26-the-gym.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-27-the-last-tram.png": {
+    "src": "assets/img/scenes/scene-27-the-last-tram.png",
+    "thumb": "assets/thumbs/scenes/scene-27-the-last-tram.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-27-the-last-tram@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-27-the-last-tram.webp",
     "width": 1600,
     "height": 672
   },
