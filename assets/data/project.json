@@ -1094,6 +1094,46 @@
       "image": "scenes/scene-17-the-stadium-gate.png"
     },
     {
+      "id": "the-pads",
+      "number": "28",
+      "title": "The Pads",
+      "file": "scenes/scene-28-the-pads.png",
+      "logline": "The coach teaches Mila a punch and forgets to teach her when to stop.",
+      "note": "The only warm thing in the room is the bulb over the two of them. Kuba is lit by the corridor and does not come in.",
+      "episode": 5,
+      "title_pl": "Łapy",
+      "logline_pl": "Trener uczy Milę zadawać cios i zapomina nauczyć ją, kiedy przestać.",
+      "note_pl": "Jedyną ciepłą rzeczą w sali jest żarówka nad nimi dwojgiem. Kuba jest oświetlony korytarzem i nie wchodzi.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Kaczmarek holds the pads, Mila throws the punch, and Kuba watches from the office door.",
+      "caption_pl": "Kaczmarek trzyma łapy, Mila bije, a Kuba patrzy z drzwi biura.",
+      "location": "Kaczmarek's gym, Brzeska, Praga — night",
+      "location_pl": "Sala Kaczmarka, Brzeska, Praga — noc",
+      "characters": [
+        "kaczmarek",
+        "mila",
+        "kuba"
+      ],
+      "synopsis": "Mila turns up at the gym at eleven at night because she cannot run off the thing she is angry about. Kaczmarek does not ask what it is. He puts the pads on, tells her to breathe on the second beat, and lets her hit until her arms are shaking — and then says the sentence she has not heard from any adult this season.",
+      "synopsis_pl": "Mila zjawia się w sali o jedenastej w nocy, bo nie potrafi wybiegać tego, na co jest zła. Kaczmarek nie pyta, co to jest. Zakłada łapy, każe oddychać na drugie uderzenie i pozwala jej bić, aż trzęsą się jej ręce — a potem mówi zdanie, którego żaden dorosły nie powiedział jej przez cały sezon.",
+      "beats": {
+        "goal": "Hit something until she can think again",
+        "conflict": "The coach will not let her hit without breathing with it",
+        "turn": "He tells her she is allowed to stop before she is finished"
+      },
+      "beats_pl": {
+        "goal": "Uderzyć w coś, aż znowu będzie mogła myśleć",
+        "conflict": "Trener nie pozwala jej bić bez oddechu w to uderzenie",
+        "turn": "Mówi jej, że wolno jej przestać przed końcem"
+      },
+      "teaser": "You're allowed to stop before you're finished. Nobody had told her that.",
+      "teaser_pl": "Wolno ci przestać, zanim skończysz. Nikt jej tego nie powiedział.",
+      "script": "INT. KACZMAREK'S GYM, BRZESKA — NIGHT\nOne bulb over the mat. KACZMAREK crouches, pads up. MILA hits, hard, and her breath is a mess.\nKACZMAREK: Again. Breathe on the second one, not the first.\nMILA: (hitting) I am breathing.\nKACZMAREK: You're not. But you're hitting. One at a time.\nShe hits four more, and on the fifth her arms give out and she doubles over. KUBA is in the office doorway with his arms folded, not saying anything.\nKACZMAREK: (pads down) Right. That's enough.\nMILA: No, I've got more.\nKACZMAREK: I know you have. I'm telling you that you're allowed to stop before you're finished. That's a thing you're allowed to do.\nMILA: (very still) Nobody's ever said that to me.\nKACZMAREK: Then the rest of them are doing it wrong. (he nods at the door) Go home. Both of you.",
+      "script_pl": "WN. SALA KACZMARKA, BRZESKA — NOC\nJedna żarówka nad matą. KACZMAREK klęczy z łapami. MILA uderza, mocno, a jej oddech jest rozsypany.\nKACZMAREK: Jeszcze. Oddychaj na drugie, nie na pierwsze.\nMILA: (bije) Oddycham.\nKACZMAREK: Nie. Ale bijesz. Jedno po drugim.\nUderza jeszcze cztery razy, a przy piątym ręce jej opadają i składa się wpół. KUBA stoi w drzwiach biura ze złożonymi rękami i nic nie mówi.\nKACZMAREK: (opuszcza łapy) Dobrze. Wystarczy.\nMILA: Nie, mam jeszcze.\nKACZMAREK: Wiem, że masz. Mówię ci, że wolno ci przestać, zanim skończysz. To jest coś, co wolno ci zrobić.\nMILA: (zupełnie nieruchomo) Nikt mi tego nigdy nie powiedział.\nKACZMAREK: To reszta robi to źle. (kiwa głową w stronę drzwi) Do domu. Oboje.",
+      "image": "scenes/scene-28-the-pads.png"
+    },
+    {
       "id": "courtyard-reveal",
       "title": "Under the Courtyard",
       "act": "Act II",
@@ -1364,6 +1404,46 @@
       "image": "scenes/scene-24-the-night-shift.png"
     },
     {
+      "id": "basement-plans",
+      "number": "29",
+      "title": "The Basement Plans",
+      "file": "scenes/scene-29-the-basement-plans.png",
+      "logline": "A plumber, two boys and the 1944 plan of a district the city stopped drawing.",
+      "note": "The map is the only thing in this frame being lit from two sides at once.",
+      "episode": 8,
+      "title_pl": "Plany w piwnicy",
+      "logline_pl": "Hydraulik, dwóch chłopców i plan 1944 dzielnicy, której miasto przestało rysować.",
+      "note_pl": "Mapa jest jedyną rzeczą w tym kadrze oświetloną z dwóch stron naraz.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Tomasz unrolls the 1944 plan over two crates; Kuba holds it, Antek lights it with the torch from below.",
+      "caption_pl": "Tomasz rozkłada plan z 1944 roku na dwóch skrzynkach; Kuba go trzyma, Antek świeci latarką od spodu.",
+      "location": "Basement, Wola tenement — night",
+      "location_pl": "Piwnica kamienicy na Woli — noc",
+      "characters": [
+        "tomasz",
+        "kuba",
+        "antek"
+      ],
+      "synopsis": "Tomasz comes back with the plan he was not supposed to take — the 1944 survey of Wola, before the district was redrawn. He does not know what he is looking at. Kuba does. Antek holds the torch with his teeth so both hands are free to count the missing blocks.",
+      "synopsis_pl": "Tomasz wraca z planem, którego nie powinien był brać — pomiarem Woli z 1944 roku, zanim dzielnicę przerysowano. Nie wie, na co patrzy. Kuba wie. Antek trzyma latarkę w zębach, żeby mieć obie ręce wolne do liczenia brakujących kwartałów.",
+      "beats": {
+        "goal": "Read a 1944 survey of Wola against the present day",
+        "conflict": "The plan shows four streets where the boys can count two",
+        "turn": "One of the missing streets is the one Tomasz walled up"
+      },
+      "beats_pl": {
+        "goal": "Odczytać pomiar Woli z 1944 roku zestawiony z dniem dzisiejszym",
+        "conflict": "Plan pokazuje cztery ulice, tam gdzie chłopcy potrafią doliczyć się dwóch",
+        "turn": "Jedną z brakujących ulic jest ta, którą Tomasz zamurował"
+      },
+      "teaser": "Four streets on the paper. Two on the ground.",
+      "teaser_pl": "Cztery ulice na papierze. Dwie w terenie.",
+      "script": "INT. BASEMENT, WOLA — NIGHT\nTOMASZ unrolls a huge brittle survey sheet across two crates. KUBA flattens one edge, ANTEK crouches with a torch in his teeth.\nTOMASZ: Nineteen forty-four. My supervisor's office has three copies and none of them are allowed out of the room.\nKUBA: So you took one.\nTOMASZ: I photocopied one. There's a difference and I'd like it noted.\nANTEK: (around the torch) Four streets here. (he looks up) We have two.\nTOMASZ: I've been under this building eleven years. Those two streets are somebody's coal cellars. They were never streets.\nKUBA: They were in forty-four.\nANTEK: Kryształowa. That's a whole block. That's not two metres.\nTOMASZ: (quietly) Then either that plan is wrong, or I've been standing on a street I never noticed.\nHe looks down at the damp floor and, for the first time, refuses to take the weight of his own boots.",
+      "script_pl": "WN. PIWNICA, WOLA — NOC\nTOMASZ rozkłada ogromny, kruchy arkusz pomiarowy na dwóch skrzynkach. KUBA przyciska jeden brzeg, ANTEK klęczy z latarką w zębach.\nTOMASZ: Tysiąc dziewięćset czterdziesty czwarty. W biurze mojego kierownika są trzy kopie i żadna nie może wyjść z pokoju.\nKUBA: To pan wziął jedną.\nTOMASZ: Skserowałem jedną. Jest różnica i chciałbym, żeby została odnotowana.\nANTEK: (mówi przez latarkę) Cztery ulice tutaj. (podnosi wzrok) Mamy dwie.\nTOMASZ: Jedenaście lat jestem pod tym budynkiem. Te dwie ulice to czyjeś piwnice na węgiel. Nigdy nie były ulicami.\nKUBA: W czterdziestym czwartym były.\nANTEK: Kryształowa. To cały kwartał. To nie są dwa metry.\nTOMASZ: (cicho) To albo ten plan się myli, albo całe życie stałem na ulicy, której nie zauważyłem.\nPatrzy w dół na wilgotną podłogę i pierwszy raz nie chce przenieść ciężaru własnych butów.",
+      "image": "scenes/scene-29-the-basement-plans.png"
+    },
+    {
       "id": "scene-10",
       "title": "Under the Stadium",
       "file": "scenes/scene-10-under-the-stadium.png",
@@ -1527,6 +1607,47 @@
       "image": "scenes/scene-26-the-gym.png"
     },
     {
+      "id": "two-names-on-a-chart",
+      "number": "30",
+      "title": "Two Names on a Chart",
+      "file": "scenes/scene-30-two-names-on-a-chart.png",
+      "logline": "The doctor writes down two names she should not know, in front of two children she has not met.",
+      "note": "Nina and Kuba stop in the doorway and do not come in. That is the whole shot.",
+      "episode": 9,
+      "title_pl": "Dwa nazwiska na karcie",
+      "logline_pl": "Lekarka zapisuje dwa nazwiska, których nie powinna znać, przy dwojgu dzieciach, których nie poznała.",
+      "note_pl": "Nina i Kuba zatrzymują się w drzwiach i nie wchodzą. To cały kadr.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Dr Wolska writes on the chart, Zosia draws on the bed, and the other two wait in the doorway like they are at a funeral.",
+      "caption_pl": "Dr Wolska pisze na karcie, Zosia rysuje na łóżku, a dwie pozostałe stoją w drzwiach jak na pogrzebie.",
+      "location": "Hospital, Ochota — night shift",
+      "location_pl": "Szpital, Ochota — nocna zmiana",
+      "characters": [
+        "irena",
+        "zosia",
+        "nina",
+        "kuba"
+      ],
+      "synopsis": "Kuba and Nina come to collect Zosia and walk into something they were not supposed to see: Dr Wolska writing two surnames on a chart that neither of the children gave her. One of them is the hooligan's. The other one is Jadwiga's maiden name, and nobody in this room has said it out loud in sixty years.",
+      "synopsis_pl": "Kuba i Nina przychodzą po Zosię i wchodzą w coś, czego nie powinni widzieć: Dr Wolska pisze na karcie dwa nazwiska, których żadne z dzieci jej nie podało. Jedno z nich jest kibica. Drugie to panieńskie nazwisko Jadwigi, którego w tym pokoju nikt nie wymówił na głos od sześćdziesięciu lat.",
+      "beats": {
+        "goal": "Collect Zosia and get out before anyone asks for a surname",
+        "conflict": "The doctor is already writing names nobody gave her",
+        "turn": "One of the names is on the old bakery sign in Jadwiga's shop"
+      },
+      "beats_pl": {
+        "goal": "Odebrać Zosię i wyjść, zanim ktokolwiek zapyta o nazwisko",
+        "conflict": "Lekarka już pisze nazwiska, których nikt jej nie podał",
+        "turn": "Jedno z nazwisk jest na starej tablicy w piekarni Jadwigi"
+      },
+      "teaser": "She wrote down two names nobody said out loud.",
+      "teaser_pl": "Zapisała dwa nazwiska, których nikt nie powiedział na głos.",
+      "script": "INT. HOSPITAL ROOM, OCHOTA — NIGHT\nIRENA writes on the chart. ZOSIA sketches on the bed. KUBA and NINA appear in the door and stop dead.\nIRENA: (not turning) You can come in or you can stand there, but decide.\nKUBA: We came for Zosia.\nIRENA: She's not a parcel. (she caps the pen) Two names went on this chart tonight. Neither of them came from her.\nNINA: (violin-quiet) What names?\nIRENA: Sowa. (beat) And Nowak — the one that isn't your grandmother's married name.\nZOSIA: (looking up from the drawing) How do you know that name?\nIRENA: Because it's on a sign in a bakery on Brzeska, and it has been since before your grandmother owned the shop. (she closes the folder) Now ask me why I know the other one.",
+      "script_pl": "WN. IZBA SZPITALNA, OCHOTA — NOC\nIRENA pisze na karcie. ZOSIA szkicuje na łóżku. KUBA i NINA pojawiają się w drzwiach i zastygają.\nIRENA: (nie odwracając się) Możecie wejść albo możecie tam stać, ale zdecydujcie.\nKUBA: Przyszliśmy po Zosię.\nIRENA: To nie paczka. (zamyka długopis) Dziś w nocy trafiły na tę kartę dwa nazwiska. Żadne nie wyszło od niej.\nNINA: (cicho jak skrzypce) Jakie nazwiska?\nIRENA: Sowa. (pauza) I Nowak — ten, który nie jest nazwiskiem po mężu waszej babci.\nZOSIA: (podnosi wzrok znad rysunku) Skąd pani zna to nazwisko?\nIRENA: Bo jest na tablicy w piekarni na Brzeskiej i jest tam, odkąd wasza babcia nie była jeszcze właścicielką tego sklepu. (zamyka teczkę) A teraz zapytajcie, skąd znam to drugie.",
+      "image": "scenes/scene-30-two-names-on-a-chart.png"
+    },
+    {
       "id": "scene-12",
       "title": "The Second Map",
       "file": "scenes/scene-12-the-second-map.png",
@@ -1607,6 +1728,85 @@
       "image": "scenes/scene-21-the-last-street.png"
     },
     {
+      "id": "stand-and-heir",
+      "number": "31",
+      "title": "The Stand and the Heir",
+      "file": "scenes/scene-31-the-stand-and-the-heir.png",
+      "logline": "The hooligan and the heir meet on an empty stand, and neither of them brought a map.",
+      "note": "Twelve rows of empty red seats between them and a biscuit tin in the middle. Nobody is sitting down.",
+      "episode": 10,
+      "title_pl": "Trybuna i spadkobierca",
+      "logline_pl": "Kibic i spadkobierca spotykają się na pustej trybunie i żaden z nich nie przyniósł mapy.",
+      "note_pl": "Między nimi dwanaście rzędów pustych czerwonych krzeseł i puszka po ciastkach na środku. Nikt nie siada.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "Sowa and Wiktor, three rows apart on an empty stand, with a tin of ticket stubs between them.",
+      "caption_pl": "Sowa i Wiktor, trzy rzędy od siebie na pustej trybunie, a między nimi puszka po ciastkach z biletami.",
+      "location": "Stadium terrace, Praga — night",
+      "location_pl": "Trybuna stadionu, Praga — noc",
+      "characters": [
+        "sowa",
+        "wiktor"
+      ],
+      "synopsis": "Wiktor buys the old stand's archive from the club and comes to the terrace to be seen doing it. Sowa is already there, sitting where the wall used to be. They do not fight. They talk about which of them has the right to be angry, and the answer is neither, and they both know it before the tin is opened.",
+      "synopsis_pl": "Wiktor kupuje od klubu archiwum starej trybuny i przychodzi na nią, żeby było go widać. Sowa już tam jest i siedzi tam, gdzie stał murek. Nie biją się. Rozmawiają o tym, któremu z nich wolno być złym, a odpowiedź brzmi: żadnemu, i obaj wiedzą to przed otwarciem puszki.",
+      "beats": {
+        "goal": "Buy the stand's archive and be seen buying it",
+        "conflict": "The one man who can read the archive will not sell it",
+        "turn": "They find the same name on two different ticket stubs, sixty years apart"
+      },
+      "beats_pl": {
+        "goal": "Kupić archiwum trybuny i żeby było widać, że się je kupiło",
+        "conflict": "Jedyny człowiek, który umie czytać to archiwum, nie chce go sprzedać",
+        "turn": "Znajdują to samo nazwisko na dwóch biletach, sześćdziesiąt lat od siebie"
+      },
+      "teaser": "Two men, one stand, and a name that bought a ticket in 1964 and again last week.",
+      "teaser_pl": "Dwóch ludzi, jedna trybuna i nazwisko, które kupiło bilet w 1964 i znowu w zeszłym tygodniu.",
+      "script": "EXT. STADIUM TERRACE, PRAGA — NIGHT\nThe bowl is empty. SOWA stands at a rail. WIKTOR comes down the steps in a dark coat and gloves, a folded document in one hand.\nWIKTOR: The club sold me the stand's archive. All of it. Tickets, rosters, the lot.\nSOWA: Then you bought a box of paper and a wall somebody knocked down.\nWIKTOR: I bought the right to be angry about it.\nSOWA: (turning) No. You bought the receipt. Being angry's free and you don't need a coat for it.\nWIKTOR: (after a beat) The tin's open.\nThey both look. Two stubs, side by side, sixty years apart, the same surname printed in the same faded ink.\nSOWA: That's not possible.\nWIKTOR: It's a computer error.\nSOWA: (quietly) Son, that ink's older than the computer.",
+      "script_pl": "ZEWN. TRYBUNA STADIONU, PRAGA — NOC\nMiska jest pusta. SOWA stoi przy balustradzie. WIKTOR schodzi po schodach w ciemnym płaszczu i rękawiczkach, ze złożonym dokumentem w ręce.\nWIKTOR: Klub sprzedał mi archiwum trybuny. Całe. Bilety, listy, wszystko.\nSOWA: To kupiłeś pudło papieru i murek, który ktoś zburzył.\nWIKTOR: Kupiłem prawo, żeby być o to złym.\nSOWA: (odwraca się) Nie. Kupiłeś paragon. Złym można być za darmo i nie trzeba do tego płaszcza.\nWIKTOR: (po chwili) Puszka jest otwarta.\nObaj patrzą. Dwa bilety, obok siebie, sześćdziesiąt lat od siebie, to samo nazwisko wydrukowane tym samym wyblakłym tuszem.\nSOWA: To niemożliwe.\nWIKTOR: To błąd komputera.\nSOWA: (cicho) Synu, ten tusz jest starszy niż komputer.",
+      "image": "scenes/scene-31-the-stand-and-the-heir.png"
+    },
+    {
+      "id": "bakery-bench",
+      "number": "32",
+      "title": "The Bakery Bench",
+      "file": "scenes/scene-32-the-bakery-bench.png",
+      "logline": "Jadwiga sits across from the fighter, and the two oldest people in the story finally compare maps.",
+      "note": "Both of their hands are flat on the paper. Neither of them is holding a pencil yet.",
+      "episode": 10,
+      "title_pl": "Ława w piekarni",
+      "logline_pl": "Jadwiga siada naprzeciwko zawodnika i dwoje najstarszych ludzi w historii wreszcie porównuje mapy.",
+      "note_pl": "Oboje mają ręce płasko na papierze. Żadne z nich jeszcze nie trzyma ołówka.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "Jadwiga at the head of the bakery table, Kaczmarek across from her, Kuba behind her chair, four bread weights on the plan.",
+      "caption_pl": "Jadwiga na szczycie piekarnianego stołu, Kaczmarek naprzeciwko, Kuba za jej krzesłem, cztery ciężarki na planie.",
+      "location": "Jadwiga's bakery, back room, Praga — dawn",
+      "location_pl": "Piekarnia Jadwigi, zaplecze, Praga — świt",
+      "characters": [
+        "jadwiga",
+        "kaczmarek",
+        "kuba"
+      ],
+      "synopsis": "Kaczmarek brings the 1989 map he has kept folded in his jacket for thirty-five years, and Jadwiga brings nothing, because she has kept hers in her head. They lay them side by side on the bakery table and find the same street missing from both, and Kaczmarek finally says out loud what he has never said to his own family.",
+      "synopsis_pl": "Kaczmarek przynosi mapę z 1989 roku, którą trzyma złożoną w kurtce od trzydziestu pięciu lat, a Jadwiga nie przynosi nic, bo swoją trzyma w głowie. Kładą je obok siebie na piekarnianym stole i znajdują tę samą ulicę nieobecną na obu, a Kaczmarek wreszcie mówi na głos to, czego nigdy nie powiedział własnej rodzinie.",
+      "beats": {
+        "goal": "Compare forty years of maps on neutral ground",
+        "conflict": "Jadwiga will not put her map on paper",
+        "turn": "Kaczmarek admits his family's street was taken in 1989, not in the war"
+      },
+      "beats_pl": {
+        "goal": "Porównać czterdzieści lat map na neutralnym gruncie",
+        "conflict": "Jadwiga nie chce położyć swojej mapy na papierze",
+        "turn": "Kaczmarek przyznaje, że ulicę jego rodziny zabrano w 1989, nie na wojnie"
+      },
+      "teaser": "They both kept a map. Forty years apart, the same street is missing.",
+      "teaser_pl": "Oboje trzymali mapę. Czterdzieści lat różnicy, ta sama ulica nieobecna.",
+      "script": "INT. BAKERY BACK ROOM, PRAGA — DAWN\nBread cooling. One bulb. The 1989 map under bread weights. JADWIGA at the head of the table, KACZMAREK across, KUBA behind her chair.\nKACZMAREK: That's my street. 1989. My father had it framed.\nJADWIGA: Then your father was wrong about the year.\nKACZMAREK: He wasn't wrong about anything. He just didn't talk about it.\nJADWIGA: (touching the paper) Nobody does. That's the whole method.\nKACZMAREK: (after a long beat) I've told my students to stop being angry about things they can't fix. And I have kept a map in my jacket for thirty-five years like a man who's still angry.\nJADWIGA: Then you're consistent. (she looks at KUBA) Sit down, Kuba. And bring the good pencil. The one that doesn't smudge.",
+      "script_pl": "WN. ZAPLECZE PIEKARNI, PRAGA — ŚWIT\nChleb stygnie. Jedna żarówka. Mapa z 1989 roku pod ciężarkami. JADWIGA na szczycie stołu, KACZMAREK naprzeciwko, KUBA za jej krzesłem.\nKACZMAREK: To moja ulica. 1989. Ojciec ją oprawił.\nJADWIGA: To twój ojciec mylił się co do roku.\nKACZMAREK: On się nie mylił w niczym. Po prostu o tym nie mówił.\nJADWIGA: (dotyka papieru) Nikt nie mówi. Na tym polega cała metoda.\nKACZMAREK: (po długiej pauzie) Uczę swoich chłopaków, żeby przestali się złościć o rzeczy, których nie naprawią. I trzymam mapę w kurtce od trzydziestu pięciu lat jak człowiek, który wciąż jest zły.\nJADWIGA: To przynajmniej konsekwentnie. (patrzy na Kubę) Siadaj, Kuba. I przynieś dobry ołówek. Ten, który się nie rozmazuje.",
+      "image": "scenes/scene-32-the-bakery-bench.png"
+    },
+    {
       "id": "boulevard-night",
       "title": "The River Keeps It",
       "act": "Act III",
@@ -1685,6 +1885,85 @@
       "image": "scenes/scene-27-the-last-tram.png"
     },
     {
+      "id": "tape-and-driver",
+      "number": "33",
+      "title": "The Tape and the Driver",
+      "file": "scenes/scene-33-the-tape-and-the-driver.png",
+      "logline": "Nina plays the driver a recording she did not know she had made.",
+      "note": "Her hand never leaves the brake lever. The cassette counter is lit like a little warm number in the middle of the frame.",
+      "episode": 11,
+      "title_pl": "Taśma i motornicza",
+      "logline_pl": "Nina puszcza motorniczej nagranie, o którym nie wiedziała, że je zrobiła.",
+      "note_pl": "Jej ręka nie schodzi z dźwigni hamulca. Licznik w kasecie świeci jak mała ciepła cyfra na środku kadru.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "Wanda at the levers, Nina in the doorway holding the recorder between them, at dawn in the depot.",
+      "caption_pl": "Wanda przy dźwigniach, Nina w drzwiach z magnetofonem między nimi, o świcie w zajezdni.",
+      "location": "Tram depot, Wola — dawn",
+      "location_pl": "Zajezdnia tramwajowa, Wola — świt",
+      "characters": [
+        "wanda",
+        "nina"
+      ],
+      "synopsis": "Nina asks the driver to listen to the tape from the night tram, and Wanda does — for four minutes she does not move her hands from the brake. When it ends she rewinds it and plays one line again, a station name spoken in a voice she has not heard since 1994, and she says the one thing she has never told the depot.",
+      "synopsis_pl": "Nina prosi motorniczą, żeby posłuchała taśmy z nocnego tramwaju, i Wanda słucha — przez cztery minuty nie zdejmuje rąk z hamulca. Kiedy nagranie się kończy, przewija je i puszcza jeszcze raz jedną linijkę, nazwę przystanku wypowiedzianą głosem, którego nie słyszała od 1994 roku, i mówi jedyną rzecz, której nigdy nie powiedziała zajezdni.",
+      "beats": {
+        "goal": "Get an adult to hear the tape and confirm it is real",
+        "conflict": "Wanda is one signature away from retirement",
+        "turn": "The voice on the tape announces a stop that was closed in 1994"
+      },
+      "beats_pl": {
+        "goal": "Sprawić, żeby dorosły usłyszał taśmę i potwierdził, że jest prawdziwa",
+        "conflict": "Wanda jest o jeden podpis od emerytury",
+        "turn": "Głos na taśmie ogłasza przystanek zamknięty w 1994 roku"
+      },
+      "teaser": "The tape announces a stop that closed thirty years ago.",
+      "teaser_pl": "Taśma ogłasza przystanek zamknięty trzydzieści lat temu.",
+      "script": "INT. TRAM CAB, DEPOT, WOLA — DAWN\nNINA holds the recorder up. WANDA keeps her hand on the brake and listens all the way through. Then she rewinds.\nWANDA: Again. That bit.\nThe tape hisses: a station name, and a second voice under it, saying something small.\nNINA: That stop doesn't exist.\nWANDA: It closed in ninety-four. I drove the last tram through it. (beat) I was there. That's my conductor announcing it.\nNINA: Your conductor.\nWANDA: Róża. She died in ninety-eight. (she takes her hand off the brake at last) Now you know why I sign the paper nobody signs. I'm not driving a ghost. I'm driving her route.",
+      "script_pl": "WN. KABINA, ZAJEZDNIA, WOLA — ŚWIT\nNINA podnosi magnetofon. WANDA trzyma rękę na hamulcu i słucha do końca. Potem przewija.\nWANDA: Jeszcze raz. Ten fragment.\nTaśma szumi: nazwa przystanku i drugi głos pod nim, mówiący coś cicho.\nNINA: Ten przystanek nie istnieje.\nWANDA: Zamknięty w dziewięćdziesiątym czwartym. Prowadziłam ostatni tramwaj przez niego. (pauza) Byłam tam. To moja konduktorka go ogłasza.\nNINA: Pani konduktorka.\nWANDA: Róża. Zmarła w dziewięćdziesiątym ósmym. (wreszcie zdejmuje rękę z hamulca) Teraz wiecie, dlaczego podpisuję papier, którego nikt nie podpisuje. Nie prowadzę ducha. Prowadzę jej trasę.",
+      "image": "scenes/scene-33-the-tape-and-the-driver.png"
+    },
+    {
+      "id": "clerks-copy",
+      "number": "34",
+      "title": "The Clerk's Copy",
+      "file": "scenes/scene-34-the-clerks-copy.png",
+      "logline": "Halina has been photocopying the same file for years, and tonight she finally lets someone see the copies.",
+      "note": "The photocopier's light is the only white in the whole building. Everything else is green and brown.",
+      "episode": 11,
+      "title_pl": "Kopia urzędniczki",
+      "logline_pl": "Halina od lat kopiuje tę samą teczkę, a dziś wreszcie pozwala komuś zobaczyć kopie.",
+      "note_pl": "Światło ksera to jedyna biel w całym budynku. Wszystko inne jest zielone i brązowe.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "Halina feeds the crumbling 1953 file through the copier while Zosia holds the sketchbook and Antek sorts the copies into order.",
+      "caption_pl": "Halina puszcza przez ksero kruszącą się teczkę z 1953, Zosia trzyma szkicownik, a Antek porządkuje kopie.",
+      "location": "City records room, Śródmieście — night",
+      "location_pl": "Archiwum miejskie, Śródmieście — noc",
+      "characters": [
+        "halina",
+        "zosia",
+        "antek"
+      ],
+      "synopsis": "The drawer Halina swore was empty was never empty. She has been quietly copying it, sheet by sheet, for eleven years, because the originals keep disappearing and a copy she made is the only thing in this building that cannot be taken out of it. Tonight she hands the whole stack to two children and asks them to make sure one copy leaves the building.",
+      "synopsis_pl": "Szuflada, która według Haliny była pusta, nigdy nie była pusta. Od jedenastu lat kopiuje ją po kartce, bo oryginały wciąż znikają, a zrobiona przez nią kopia jest jedyną rzeczą w tym budynku, której nie da się z niego wynieść. Dziś wręcza cały plik dwóm dzieciakom i prosi, żeby jedna kopia opuściła budynek.",
+      "beats": {
+        "goal": "Finish the copy run before the night manager does his round",
+        "conflict": "The originals are being removed from the archive faster than she can copy them",
+        "turn": "She gives a child the only complete copy that exists"
+      },
+      "beats_pl": {
+        "goal": "Skończyć kopiowanie, zanim nocny kierownik zrobi obchód",
+        "conflict": "Oryginały znikają z archiwum szybciej, niż ona je kopiuje",
+        "turn": "Oddaje dziecku jedyną kompletną kopię, jaka istnieje"
+      },
+      "teaser": "She has made eleven years of copies. Tonight one copy leaves the building.",
+      "teaser_pl": "Przez jedenaście lat robiła kopie. Dziś jedna opuści budynek.",
+      "script": "INT. CITY RECORDS ROOM, ŚRÓDMIEŚCIE — NIGHT\nGreen lamp, white copier light, the two of them like accomplices. HALINA feeds pages one at a time, smoothing each one flat with two fingers.\nANTEK: (counting) This is the fourth copy of the same year.\nHALINA: Because the first three are gone. They go out of here in somebody's coat, Antek. Always have.\nZOSIA: Then why keep coming back?\nHALINA: Because a copy I carried out myself doesn't need permission to exist. (she hands the stack over) There's only one complete set. That's it. Take it.\nZOSIA: You'll be in trouble.\nHALINA: (a small dry smile) I've been in trouble since 1988. I've just been very tidy about it.",
+      "script_pl": "WN. ARCHIWUM MIEJSKIE, ŚRÓDMIEŚCIE — NOC\nZielona lampka, białe światło ksera, oni dwoje jak wspólnicy. HALINA podaje kartki po jednej, wygładzając każdą dwoma palcami.\nANTEK: (liczy) To czwarta kopia tego samego roku.\nHALINA: Bo pierwsze trzy zniknęły. Wychodzą stąd w czyimś płaszczu, Antek. Zawsze wychodziły.\nZOSIA: To po co pani wraca?\nHALINA: Bo kopia, którą sama wyniosłam, nie potrzebuje pozwolenia, żeby istnieć. (wręcza plik) Jest tylko jeden komplet. Tylko ten. Bierzcie.\nZOSIA: Będzie pani miała kłopoty.\nHALINA: (mały, suchy uśmiech) Mam kłopoty od tysiąc dziewięćset osiemdziesiątego ósmego. Tylko bardzo o to dbam.",
+      "image": "scenes/scene-34-the-clerks-copy.png"
+    },
+    {
       "id": "rooftop-goodbye",
       "title": "The Rooftop, at Dawn",
       "act": "Act III",
@@ -1761,6 +2040,129 @@
       "script_pl": "ZEWN. MOST PRZEZ WISŁĘ — ŚWIT\nMgła nad wodą, żelazo nad głową, kładka pusta w obie strony. ZOSIA trzyma otwarty szkicownik przy balustradzie.\nANTEK: (w telefonie, zniekształcony) Jak daleko doszłaś?\nZOSIA: Do drugiej wieży. Trzecia nie chce przyjąć linii.\nANTEK: To przestań rysować i podnieś wzrok.\nPodnosi wzrok. Trzecia wieża jest. Mostu za nią nie ma — mgła ciągnie się i ciągnie, a szyny wybiegają w nic.\nZOSIA: (cicho) Nie umiem narysować czegoś, czego nie ma.\nANTEK: Robisz to cały sezon.\nZOSIA: Wiem. W tym problem.",
       "number": "22",
       "image": "scenes/scene-22-the-bridge-at-dawn.png"
+    },
+    {
+      "id": "track-at-six",
+      "number": "35",
+      "title": "The Track at Six",
+      "file": "scenes/scene-35-the-track-at-six.png",
+      "logline": "The doctor turns up at the track before sunrise with a bag of ice and a question.",
+      "note": "The fog is doing most of the work in this frame. Two small figures on a huge red loop.",
+      "episode": 12,
+      "title_pl": "Bieżnia o szóstej",
+      "logline_pl": "Lekarka zjawia się na bieżni przed wschodem z siatką lodu i pytaniem.",
+      "note_pl": "Mgła robi w tym kadrze większość roboty. Dwie małe postacie na ogromnej czerwonej pętli.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "Dr Wolska kneeling on the cold lane, Mila on the kerb, a stopwatch on the ground between them.",
+      "caption_pl": "Dr Wolska klęczy na zimnej bieżni, Mila siedzi na krawężniku, między nimi leży stoper.",
+      "location": "Ochota athletics track — 6 a.m.",
+      "location_pl": "Bieżnia lekkoatletyczna na Ochocie — 6:00",
+      "characters": [
+        "irena",
+        "mila"
+      ],
+      "synopsis": "Mila runs at six because that is the only hour the city is not watching. Dr Wolska knows this, because she has been reading the same ankle on the chart for two years. She brings ice, sits on the kerb, and asks the question every other adult has asked as a threat: what are you actually trying to prove?",
+      "synopsis_pl": "Mila biega o szóstej, bo to jedyna godzina, w której miasto nie patrzy. Dr Wolska o tym wie, bo od dwóch lat czyta w karcie tę samą kostkę. Przynosi lód, siada na krawężniku i zadaje pytanie, które każdy inny dorosły zadawał jako groźbę: co ty właściwie próbujesz udowodnić?",
+      "beats": {
+        "goal": "Fix the ankle before the season's last race",
+        "conflict": "Mila will not stop running long enough to be treated",
+        "turn": "Wolska does not tell her to stop — she asks her what she is running from"
+      },
+      "beats_pl": {
+        "goal": "Naprawić kostkę przed ostatnim biegiem sezonu",
+        "conflict": "Mila nie przestanie biegać na tyle długo, żeby dać się opatrzyć",
+        "turn": "Wolska nie każe jej przestać — pyta, przed czym ucieka"
+      },
+      "teaser": "Every adult tells her to stop. One of them finally asks why she started.",
+      "teaser_pl": "Każdy dorosły każe jej przestać. Jeden wreszcie pyta, dlaczego zaczęła.",
+      "script": "EXT. OCHOTA TRACK — 6 A.M.\nFog on the lanes. One floodlight. MILA sits on the kerb with her shoe off; IRENA kneels in the cold with a bag of ice and a face that has not slept.\nIRENA: Same ankle. Third time this year.\nMILA: It's fine once it's warm.\nIRENA: Everything's fine once it's warm. (she presses the ice on) I'm not going to tell you to stop.\nMILA: Everyone tells me to stop.\nIRENA: I know. That's why it doesn't work. (beat) What are you running from?\nMILA: (a long pause, fog moving) The house. It's quiet in the house.\nIRENA: Then we'll fix the ankle and I'll give you a bus pass. Not everything has to be run.",
+      "script_pl": "ZEWN. BIEŻNIA NA OCHOCIE — 6:00\nMgła nad torami. Jeden reflektor. MILA siedzi na krawężniku bez buta; IRENA klęczy w zimnie z siatką lodu i twarzą człowieka, który nie spał.\nIRENA: Ta sama kostka. Trzeci raz w tym roku.\nMILA: Jak się rozgrzeje, to jest dobrze.\nIRENA: Wszystko jest dobrze, jak się rozgrzeje. (przyciska lód) Nie będę ci mówić, żebyś przestała.\nMILA: Wszyscy mi mówią, żebym przestała.\nIRENA: Wiem. Dlatego to nie działa. (pauza) Przed czym uciekasz?\nMILA: (długa pauza, mgła się rusza) Przed domem. W domu jest cicho.\nIRENA: To naprawimy kostkę i dam ci bilet miesięczny. Nie wszystko trzeba przebiegać.",
+      "image": "scenes/scene-35-the-track-at-six.png"
+    },
+    {
+      "id": "workshop-detour",
+      "number": "36",
+      "title": "The Detour",
+      "file": "scenes/scene-36-the-workshop-detour.png",
+      "logline": "A plumber draws the old water route on Kuba's wall, and the wall turns out to be a map.",
+      "note": "The chalk line is the only white in the workshop and it ends exactly where it should not.",
+      "episode": 12,
+      "title_pl": "Objazd",
+      "logline_pl": "Hydraulik rysuje na ścianie Kuby stary bieg wody, a ściana okazuje się mapą.",
+      "note_pl": "Kredowa linia to jedyna biel w warsztacie i kończy się dokładnie tam, gdzie nie powinna.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "Tomasz chalking a pipe route across Kuba's brick wall while Kuba holds the torch and the notebook.",
+      "caption_pl": "Tomasz kredą rysuje bieg rur na ceglanej ścianie Kuby, a Kuba trzyma latarkę i notes.",
+      "location": "Kuba's workshop, Praga — night",
+      "location_pl": "Warsztat Kuby, Praga — noc",
+      "characters": [
+        "tomasz",
+        "kuba"
+      ],
+      "synopsis": "Tomasz comes to Kuba's workshop with a stub of chalk and a theory: water in this city still runs along the pipes laid before the war, and the pipes follow the streets that were there first. He draws the route on the brick, and it joins the two halves of the mystery by going straight through a wall that is not on the workshop's plans either.",
+      "synopsis_pl": "Tomasz przychodzi do warsztatu Kuby z resztką kredy i teorią: woda w tym mieście wciąż płynie rurami położonymi przed wojną, a rury idą ulicami, które były tam pierwsze. Rysuje bieg na cegle i łączy dwie połowy zagadki, przechodząc prosto przez ścianę, której nie ma też na planach warsztatu.",
+      "beats": {
+        "goal": "Prove that the old pipes follow the old streets",
+        "conflict": "Kuba's workshop wall is on nobody's plan in the first place",
+        "turn": "The chalk route ends at a bricked-up doorway behind the shelf"
+      },
+      "beats_pl": {
+        "goal": "Udowodnić, że stare rury idą starymi ulicami",
+        "conflict": "Ściany warsztatu Kuby nie ma na niczyim planie",
+        "turn": "Kredowy bieg kończy się na zamurowanych drzwiach za regałem"
+      },
+      "teaser": "The water in this city still runs along streets that were erased.",
+      "teaser_pl": "Woda w tym mieście wciąż płynie ulicami, które wymazano.",
+      "script": "INT. KUBA'S WORKSHOP, PRAGA — NIGHT\nChalk, brick, one bulb. TOMASZ draws a pipe route up the wall and across, narrating it like a man reading a sentence.\nTOMASZ: Water doesn't get re-routed for free. When they moved the street, they left the pipe. When they moved the pipe, they left the water.\nKUBA: So the water's still going where the street used to go.\nTOMASZ: The water's been telling us where the street was for seventy years and nobody's been listening. (he draws a final corner) There. That's where it goes.\nThe chalk stops on a plain stretch of brick. KUBA moves the shelf with one hand like a man who has been waiting to move it.\nKUBA: That's the wall my grandfather put up. He said the shelf had to go there.\nTOMASZ: (quietly) He wasn't hiding a shelf.",
+      "script_pl": "WN. WARSZTAT KUBY, PRAGA — NOC\nKreda, cegła, jedna żarówka. TOMASZ rysuje bieg rur w górę ściany i w poprzek, opowiadając go jak człowiek czytający zdanie.\nTOMASZ: Woda nie zmienia trasy za darmo. Jak przesuwali ulicę, zostawili rurę. Jak przesuwali rurę, zostawili wodę.\nKUBA: Czyli woda wciąż idzie tam, gdzie szła ulica.\nTOMASZ: Woda mówi nam, gdzie była ulica, od siedemdziesięciu lat i nikt nie słuchał. (dorysowuje ostatni róg) Tutaj. Tędy idzie.\nKreda zatrzymuje się na gładkim kawałku cegły. KUBA odsuwa regał jedną ręką, jak człowiek, który czekał, żeby go odsunąć.\nKUBA: Tę ścianę postawił mój dziadek. Mówił, że regał musi tu stać.\nTOMASZ: (cicho) On nie ukrywał regału.",
+      "image": "scenes/scene-36-the-workshop-detour.png"
+    },
+    {
+      "id": "the-deck",
+      "number": "37",
+      "title": "The Deck",
+      "file": "scenes/scene-37-the-deck.png",
+      "logline": "Eight of them on one rooftop, looking at the city they have been arguing about all season.",
+      "note": "Nobody is facing anybody. That is how you know it's the last scene.",
+      "episode": 12,
+      "title_pl": "Taras",
+      "logline_pl": "Osiem osób na jednym dachu patrzy na miasto, o które kłócili się cały sezon.",
+      "note_pl": "Nikt nie stoi twarzą do nikogo. Po tym poznaje się ostatnią scenę.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "Five kids and three adults along the glass rail of a rooftop deck, Warsaw laid out below.",
+      "caption_pl": "Piątka nastolatków i troje dorosłych przy szklanej balustradzie tarasu widokowego, a pod nimi cała Warszawa.",
+      "location": "Rooftop observation deck, Śródmieście — night",
+      "location_pl": "Taras widokowy na dachu, Śródmieście — noc",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina",
+        "wanda",
+        "tomasz",
+        "sowa"
+      ],
+      "synopsis": "The last frame of the season puts every adult who helped them and all five of the children on the same rooftop, looking at the city as a grid of lights. Nobody says the theme out loud. Somebody counts the missing blocks under her breath, and somebody else quietly corrects the number.",
+      "synopsis_pl": "Ostatni kadr sezonu stawia wszystkich dorosłych, którzy im pomogli, i całą piątkę na jednym dachu, patrzących na miasto jak na siatkę świateł. Nikt nie mówi motywu na głos. Ktoś liczy brakujące kwartały pod nosem, a ktoś inny cicho poprawia liczbę.",
+      "beats": {
+        "goal": "Look at the city once with everyone in the same frame",
+        "conflict": "Nobody has agreed on what they actually fixed",
+        "turn": "The missing blocks are still missing — and now they can all see where"
+      },
+      "beats_pl": {
+        "goal": "Spojrzeć na miasto raz, ze wszystkimi w jednym kadrze",
+        "conflict": "Nikt nie uzgodnił, co właściwie naprawili",
+        "turn": "Brakujące kwartały wciąż brakują — i teraz wszyscy widzą gdzie"
+      },
+      "teaser": "The city looks whole from up here. It isn't, and now they all know it.",
+      "teaser_pl": "Z góry miasto wygląda na całe. Nie jest, i teraz wszyscy o tym wiedzą.",
+      "script": "EXT. ROOFTOP OBSERVATION DECK, ŚRÓDMIEŚCIE — NIGHT\nEight people at a glass rail. The city below them in a single grid of amber windows.\nANTEK: (counting, quiet) Forty-one.\nMILA: Forty-three. You missed the two behind the stadium.\nNINA: (recording, not looking) Note the time. Nobody is crying, which is a surprise.\nWANDA: (to nobody in particular) I've driven past this view for thirty-one years and never once stood and looked at it.\nTOMASZ: (pointing down into the grid) There. You can see it from up here. It's just a hole.\nSOWA: (hands in pockets) It's not a hole. It's an address.\nZOSIA: (sketchbook open against the rail, pencil moving) Then we draw the address and not the hole.\nNobody answers her. The city keeps humming. The pencil keeps going.",
+      "script_pl": "ZEWN. TARAS WIDOKOWY, ŚRÓDMIEŚCIE — NOC\nOsiem osób przy szklanej balustradzie. Pod nimi miasto w jednej siatce bursztynowych okien.\nANTEK: (liczy cicho) Czterdzieści jeden.\nMILA: Czterdzieści trzy. Nie doliczyłeś dwóch za stadionem.\nNINA: (nagrywa, nie patrząc) Zapisz godzinę. Nikt nie płacze, co jest zaskoczeniem.\nWANDA: (do nikogo konkretnego) Trzydzieści jeden lat mijam ten widok i ani raz nie stanęłam, żeby na niego popatrzeć.\nTOMASZ: (wskazuje w głąb siatki) Tu. Widać z góry. To po prostu dziura.\nSOWA: (ręce w kieszeniach) To nie dziura. To adres.\nZOSIA: (szkicownik przy balustradzie, ołówek w ruchu) To narysujmy adres, a nie dziurę.\nNikt jej nie odpowiada. Miasto dalej szumi. Ołówek dalej idzie.",
+      "image": "scenes/scene-37-the-deck.png"
     }
   ],
   "styles": [

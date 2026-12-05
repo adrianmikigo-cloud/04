@@ -156,8 +156,8 @@ the library rooftop, the Palace foyer, the neon courtyard, the observation deck 
 
 ## Scenes
 
-Twenty-seven finished frames, each a separate illustration (never a sheet or collage) — at least one for every
-episode of the season:
+Thirty-seven finished frames, each a separate illustration (never a sheet or collage) — at least one for every
+episode of the season, and the last ten pair the five with the adults in the same locations:
 
 | File | Scene | Act · Episode |
 |---|---|---|
@@ -171,6 +171,7 @@ episode of the season:
 | `scenes/scene-16-the-rainy-crossing.png` | The Rainy Crossing | Act II · Ep 4 |
 | `scenes/scene-09-the-first-drawing.png` | The First Drawing | Act II · Ep 5 |
 | `scenes/scene-17-the-stadium-gate.png` | The Stadium Gate | Act II · Ep 5 |
+| `scenes/scene-28-the-pads.png` | The Pads | Act II · Ep 5 |
 | `scenes/scene-04-under-the-courtyard.png` | Under the Courtyard | Act II · Ep 6 |
 | `scenes/scene-18-the-printing-house.png` | The Printing House | Act II · Ep 6 |
 | `scenes/scene-06-the-map-room.png` | The Map Room | Act II · Ep 7 |
@@ -178,16 +179,25 @@ episode of the season:
 | `scenes/scene-11-the-empty-seats.png` | The Empty Seats | Act II · Ep 8 |
 | `scenes/scene-23-the-cellar-door.png` | The Cellar Door | Act II · Ep 8 |
 | `scenes/scene-24-the-night-shift.png` | The Night Shift | Act II · Ep 8 |
+| `scenes/scene-29-the-basement-plans.png` | The Basement Plans | Act II · Ep 8 |
 | `scenes/scene-10-under-the-stadium.png` | Under the Stadium | Act II · Ep 9 |
 | `scenes/scene-20-the-bakery-back-room.png` | The Bakery Back Room | Act II · Ep 9 |
 | `scenes/scene-25-the-empty-terrace.png` | The Empty Terrace | Act II · Ep 9 |
 | `scenes/scene-26-the-gym.png` | The Gym | Act II · Ep 9 |
+| `scenes/scene-30-two-names-on-a-chart.png` | Two Names on a Chart | Act II · Ep 9 |
 | `scenes/scene-12-the-second-map.png` | The Second Map | Act III · Ep 10 |
 | `scenes/scene-21-the-last-street.png` | The Last Street | Act III · Ep 10 |
+| `scenes/scene-31-the-stand-and-the-heir.png` | The Stand and the Heir | Act III · Ep 10 |
+| `scenes/scene-32-the-bakery-bench.png` | The Bakery Bench | Act III · Ep 10 |
 | `scenes/scene-05-the-river-keeps-it.png` | The River Keeps It | Act III · Ep 11 |
 | `scenes/scene-27-the-last-tram.png` | The Paper Timetable | Act III · Ep 11 |
+| `scenes/scene-33-the-tape-and-the-driver.png` | The Tape and the Driver | Act III · Ep 11 |
+| `scenes/scene-34-the-clerks-copy.png` | The Clerk's Copy | Act III · Ep 11 |
 | `scenes/scene-07-the-rooftop-goodbye.png` | The Rooftop, at Dawn | Act III · Ep 12 |
 | `scenes/scene-22-the-bridge-at-dawn.png` | The Bridge at Dawn | Act III · Ep 12 |
+| `scenes/scene-35-the-track-at-six.png` | The Track at Six | Act III · Ep 12 |
+| `scenes/scene-36-the-workshop-detour.png` | The Detour | Act III · Ep 12 |
+| `scenes/scene-37-the-deck.png` | The Deck | Act III · Ep 12 |
 
 Each scene carries its own synopsis, goal/conflict/turning-point beats, cast, teaser line and full scene
 text in `assets/data/project.json`, so it appears in the Scenes section, in the Scenario library and in the
@@ -322,9 +332,9 @@ A single static page with hash navigation — no routing server needed, works on
 | Supporting cast | `#support` | Eight adults outside the group, each with a logline and a role |
 | Locations | `#locations` | Editorial grid of twenty Warsaw plates, first one featured |
 | Backgrounds | `#backgrounds` | Two reusable interior/backdrop plates |
-| Scenes | `#scenes` | Twenty-seven alternating large-frame scene illustrations with act labels |
+| Scenes | `#scenes` | Thirty-seven alternating large-frame scene illustrations with act labels |
 | Teasers | `#teasers` | Six Season 01 teaser cards — one key frame and one hook line each |
-| Scenario library | `#library` | All 27 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line |
+| Scenario library | `#library` | All 37 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line |
 | Props | `#props` | Four hero objects on the neutral studio ground |
 | Vehicles | `#vehicles` | Two vehicle design sheets |
 | Style studies | `#styles` | The ten rendering styles of the same frame, in one contact grid |
@@ -346,13 +356,13 @@ A single static page with hash navigation — no routing server needed, works on
 | Vehicle designs | 3 | `vehicles/` |
 | Locations | 20 | `locations/` |
 | Background plates | 3 | `backgrounds/` |
-| Scene illustrations | 27 | `scenes/` |
+| Scene illustrations | 37 | `scenes/` |
 | Style studies | 10 | `styles/` |
 | Concept art | 3 | `concept-art/` |
 | Behind the scenes | 2 | `behind-the-scenes/` |
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
-| **Total** | **118** | |
+| **Total** | **128** | |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful

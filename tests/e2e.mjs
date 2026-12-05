@@ -178,6 +178,15 @@ check('reference plates present', document.querySelectorAll('#referenceBlock .re
 check('2 behind-the-scenes entries', document.querySelectorAll('#processLayout .process-layout').length === 2);
 check('process steps rendered', document.querySelectorAll('#processLayout .process-steps li').length === 9);
 
+/* --------------------------- adult / kid team-ups ------------------------ */
+const mainIds = new Set(data.characters.map((c) => c.id));
+const adultIds = new Set((data.supporting || []).map((c) => c.id));
+const teamUps = data.scenes.filter((s) => (s.characters || []).some((c) => mainIds.has(c))
+  && (s.characters || []).some((c) => adultIds.has(c)));
+check('scenes pair the five with supporting adults', teamUps.length >= 10, String(teamUps.length));
+const biggestCast = Math.max(...data.scenes.map((s) => (s.characters || []).length));
+check('at least one scene holds the whole cast', biggestCast >= 8, String(biggestCast));
+
 /* -------------------------------- gallery ------------------------------- */
 const tiles = document.querySelectorAll('#galleryGrid .tile');
 check('gallery renders every piece', tiles.length >= 20, String(tiles.length));

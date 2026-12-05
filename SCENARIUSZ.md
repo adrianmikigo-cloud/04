@@ -330,7 +330,7 @@ Czwórka prześlizguje się obok przystanku bez zwalniania, ciemne okna, żadneg
 
 ## Odcinek 5 — Pierwszy rysunek
 
-*Kluczowe sceny odcinka: Pierwszy rysunek; Brama stadionu*
+*Kluczowe sceny odcinka: Pierwszy rysunek; Brama stadionu; Łapy*
 
 ### Pierwszy rysunek
 
@@ -399,6 +399,47 @@ Taśma szumi, a pod szumem głos wypowiada numer, którego tej nocy jeszcze nikt
 Brama siódma jest otwarta. Ciepłe światło kładzie się długim pasem na mokrym bruku. Nikt jej przy nich nie otwiera.
 
 **NINA:** (do mikrofonu, cicho) Zapisz godzinę. Nikt nie otworzył bramy.
+
+---
+
+### Łapy
+
+- **Akt:** Akt II
+- **Lokacja:** Sala Kaczmarka, Brzeska, Praga — noc
+- **Obsada:** Radosław Kaczmarek, Mila Kowalczyk, Kuba Nowak
+
+> **Zajawka:** Wolno ci przestać, zanim skończysz. Nikt jej tego nie powiedział.
+
+**Streszczenie:** Mila zjawia się w sali o jedenastej w nocy, bo nie potrafi wybiegać tego, na co jest zła. Kaczmarek nie pyta, co to jest. Zakłada łapy, każe oddychać na drugie uderzenie i pozwala jej bić, aż trzęsą się jej ręce — a potem mówi zdanie, którego żaden dorosły nie powiedział jej przez cały sezon.
+
+**Beaty sceny:**
+- Cel: Uderzyć w coś, aż znowu będzie mogła myśleć
+- Konflikt: Trener nie pozwala jej bić bez oddechu w to uderzenie
+- Punkt zwrotny: Mówi jej, że wolno jej przestać przed końcem
+
+#### Pełny tekst sceny
+
+WN. SALA KACZMARKA, BRZESKA — NOC
+
+Jedna żarówka nad matą. KACZMAREK klęczy z łapami. MILA uderza, mocno, a jej oddech jest rozsypany.
+
+**KACZMAREK:** Jeszcze. Oddychaj na drugie, nie na pierwsze.
+
+**MILA:** (bije) Oddycham.
+
+**KACZMAREK:** Nie. Ale bijesz. Jedno po drugim.
+
+Uderza jeszcze cztery razy, a przy piątym ręce jej opadają i składa się wpół. KUBA stoi w drzwiach biura ze złożonymi rękami i nic nie mówi.
+
+**KACZMAREK:** (opuszcza łapy) Dobrze. Wystarczy.
+
+**MILA:** Nie, mam jeszcze.
+
+**KACZMAREK:** Wiem, że masz. Mówię ci, że wolno ci przestać, zanim skończysz. To jest coś, co wolno ci zrobić.
+
+**MILA:** (zupełnie nieruchomo) Nikt mi tego nigdy nie powiedział.
+
+**KACZMAREK:** To reszta robi to źle. (kiwa głową w stronę drzwi) Do domu. Oboje.
 
 ---
 
@@ -554,7 +595,7 @@ Domofon nie odpowiada dwa razy.
 
 ## Odcinek 8 — Puste miejsca
 
-*Kluczowe sceny odcinka: Puste miejsca; Drzwi w piwnicy; Nocna zmiana*
+*Kluczowe sceny odcinka: Puste miejsca; Drzwi w piwnicy; Nocna zmiana; Plany w piwnicy*
 
 ### Puste miejsca
 
@@ -669,9 +710,50 @@ Otwiera szufladę po długopis. Szuflada się zacina i ZOSIA widzi, co jest w ś
 
 ---
 
+### Plany w piwnicy
+
+- **Akt:** Akt II
+- **Lokacja:** Piwnica kamienicy na Woli — noc
+- **Obsada:** Tomasz Wróbel, Kuba Nowak, Antek Zieliński
+
+> **Zajawka:** Cztery ulice na papierze. Dwie w terenie.
+
+**Streszczenie:** Tomasz wraca z planem, którego nie powinien był brać — pomiarem Woli z 1944 roku, zanim dzielnicę przerysowano. Nie wie, na co patrzy. Kuba wie. Antek trzyma latarkę w zębach, żeby mieć obie ręce wolne do liczenia brakujących kwartałów.
+
+**Beaty sceny:**
+- Cel: Odczytać pomiar Woli z 1944 roku zestawiony z dniem dzisiejszym
+- Konflikt: Plan pokazuje cztery ulice, tam gdzie chłopcy potrafią doliczyć się dwóch
+- Punkt zwrotny: Jedną z brakujących ulic jest ta, którą Tomasz zamurował
+
+#### Pełny tekst sceny
+
+WN. PIWNICA, WOLA — NOC
+
+TOMASZ rozkłada ogromny, kruchy arkusz pomiarowy na dwóch skrzynkach. KUBA przyciska jeden brzeg, ANTEK klęczy z latarką w zębach.
+
+**TOMASZ:** Tysiąc dziewięćset czterdziesty czwarty. W biurze mojego kierownika są trzy kopie i żadna nie może wyjść z pokoju.
+
+**KUBA:** To pan wziął jedną.
+
+**TOMASZ:** Skserowałem jedną. Jest różnica i chciałbym, żeby została odnotowana.
+
+**ANTEK:** (mówi przez latarkę) Cztery ulice tutaj. (podnosi wzrok) Mamy dwie.
+
+**TOMASZ:** Jedenaście lat jestem pod tym budynkiem. Te dwie ulice to czyjeś piwnice na węgiel. Nigdy nie były ulicami.
+
+**KUBA:** W czterdziestym czwartym były.
+
+**ANTEK:** Kryształowa. To cały kwartał. To nie są dwa metry.
+
+**TOMASZ:** (cicho) To albo ten plan się myli, albo całe życie stałem na ulicy, której nie zauważyłem.
+
+Patrzy w dół na wilgotną podłogę i pierwszy raz nie chce przenieść ciężaru własnych butów.
+
+---
+
 ## Odcinek 9 — Pod stadionem
 
-*Kluczowe sceny odcinka: Pod stadionem; Zaplecze piekarni; Pusta trybuna; Siłownia*
+*Kluczowe sceny odcinka: Pod stadionem; Zaplecze piekarni; Pusta trybuna; Siłownia; Dwa nazwiska na karcie*
 
 ### Pod stadionem
 
@@ -819,9 +901,46 @@ Kiwa głową w stronę maszyny.
 
 ---
 
+### Dwa nazwiska na karcie
+
+- **Akt:** Akt II
+- **Lokacja:** Szpital, Ochota — nocna zmiana
+- **Obsada:** Irena Wolska, Zosia Wiśniewska, Nina Sokołowska, Kuba Nowak
+
+> **Zajawka:** Zapisała dwa nazwiska, których nikt nie powiedział na głos.
+
+**Streszczenie:** Kuba i Nina przychodzą po Zosię i wchodzą w coś, czego nie powinni widzieć: Dr Wolska pisze na karcie dwa nazwiska, których żadne z dzieci jej nie podało. Jedno z nich jest kibica. Drugie to panieńskie nazwisko Jadwigi, którego w tym pokoju nikt nie wymówił na głos od sześćdziesięciu lat.
+
+**Beaty sceny:**
+- Cel: Odebrać Zosię i wyjść, zanim ktokolwiek zapyta o nazwisko
+- Konflikt: Lekarka już pisze nazwiska, których nikt jej nie podał
+- Punkt zwrotny: Jedno z nazwisk jest na starej tablicy w piekarni Jadwigi
+
+#### Pełny tekst sceny
+
+WN. IZBA SZPITALNA, OCHOTA — NOC
+
+IRENA pisze na karcie. ZOSIA szkicuje na łóżku. KUBA i NINA pojawiają się w drzwiach i zastygają.
+
+**IRENA:** (nie odwracając się) Możecie wejść albo możecie tam stać, ale zdecydujcie.
+
+**KUBA:** Przyszliśmy po Zosię.
+
+**IRENA:** To nie paczka. (zamyka długopis) Dziś w nocy trafiły na tę kartę dwa nazwiska. Żadne nie wyszło od niej.
+
+**NINA:** (cicho jak skrzypce) Jakie nazwiska?
+
+**IRENA:** Sowa. (pauza) I Nowak — ten, który nie jest nazwiskiem po mężu waszej babci.
+
+**ZOSIA:** (podnosi wzrok znad rysunku) Skąd pani zna to nazwisko?
+
+**IRENA:** Bo jest na tablicy w piekarni na Brzeskiej i jest tam, odkąd wasza babcia nie była jeszcze właścicielką tego sklepu. (zamyka teczkę) A teraz zapytajcie, skąd znam to drugie.
+
+---
+
 ## Odcinek 10 — Druga mapa
 
-*Kluczowe sceny odcinka: Druga mapa; Ostatnia ulica*
+*Kluczowe sceny odcinka: Druga mapa; Ostatnia ulica; Trybuna i spadkobierca; Ława w piekarni*
 
 ### Druga mapa
 
@@ -889,9 +1008,85 @@ Za nimi gaśnie latarnia, potem okno, potem drzwi — w tej kolejności, uprzejm
 
 ---
 
+### Trybuna i spadkobierca
+
+- **Akt:** Akt III
+- **Lokacja:** Trybuna stadionu, Praga — noc
+- **Obsada:** Marek Sowa, Wiktor Baran
+
+> **Zajawka:** Dwóch ludzi, jedna trybuna i nazwisko, które kupiło bilet w 1964 i znowu w zeszłym tygodniu.
+
+**Streszczenie:** Wiktor kupuje od klubu archiwum starej trybuny i przychodzi na nią, żeby było go widać. Sowa już tam jest i siedzi tam, gdzie stał murek. Nie biją się. Rozmawiają o tym, któremu z nich wolno być złym, a odpowiedź brzmi: żadnemu, i obaj wiedzą to przed otwarciem puszki.
+
+**Beaty sceny:**
+- Cel: Kupić archiwum trybuny i żeby było widać, że się je kupiło
+- Konflikt: Jedyny człowiek, który umie czytać to archiwum, nie chce go sprzedać
+- Punkt zwrotny: Znajdują to samo nazwisko na dwóch biletach, sześćdziesiąt lat od siebie
+
+#### Pełny tekst sceny
+
+ZEWN. TRYBUNA STADIONU, PRAGA — NOC
+
+Miska jest pusta. SOWA stoi przy balustradzie. WIKTOR schodzi po schodach w ciemnym płaszczu i rękawiczkach, ze złożonym dokumentem w ręce.
+
+**WIKTOR:** Klub sprzedał mi archiwum trybuny. Całe. Bilety, listy, wszystko.
+
+**SOWA:** To kupiłeś pudło papieru i murek, który ktoś zburzył.
+
+**WIKTOR:** Kupiłem prawo, żeby być o to złym.
+
+**SOWA:** (odwraca się) Nie. Kupiłeś paragon. Złym można być za darmo i nie trzeba do tego płaszcza.
+
+**WIKTOR:** (po chwili) Puszka jest otwarta.
+
+Obaj patrzą. Dwa bilety, obok siebie, sześćdziesiąt lat od siebie, to samo nazwisko wydrukowane tym samym wyblakłym tuszem.
+
+**SOWA:** To niemożliwe.
+
+**WIKTOR:** To błąd komputera.
+
+**SOWA:** (cicho) Synu, ten tusz jest starszy niż komputer.
+
+---
+
+### Ława w piekarni
+
+- **Akt:** Akt III
+- **Lokacja:** Piekarnia Jadwigi, zaplecze, Praga — świt
+- **Obsada:** Jadwiga Nowak, Radosław Kaczmarek, Kuba Nowak
+
+> **Zajawka:** Oboje trzymali mapę. Czterdzieści lat różnicy, ta sama ulica nieobecna.
+
+**Streszczenie:** Kaczmarek przynosi mapę z 1989 roku, którą trzyma złożoną w kurtce od trzydziestu pięciu lat, a Jadwiga nie przynosi nic, bo swoją trzyma w głowie. Kładą je obok siebie na piekarnianym stole i znajdują tę samą ulicę nieobecną na obu, a Kaczmarek wreszcie mówi na głos to, czego nigdy nie powiedział własnej rodzinie.
+
+**Beaty sceny:**
+- Cel: Porównać czterdzieści lat map na neutralnym gruncie
+- Konflikt: Jadwiga nie chce położyć swojej mapy na papierze
+- Punkt zwrotny: Kaczmarek przyznaje, że ulicę jego rodziny zabrano w 1989, nie na wojnie
+
+#### Pełny tekst sceny
+
+WN. ZAPLECZE PIEKARNI, PRAGA — ŚWIT
+
+Chleb stygnie. Jedna żarówka. Mapa z 1989 roku pod ciężarkami. JADWIGA na szczycie stołu, KACZMAREK naprzeciwko, KUBA za jej krzesłem.
+
+**KACZMAREK:** To moja ulica. 1989. Ojciec ją oprawił.
+
+**JADWIGA:** To twój ojciec mylił się co do roku.
+
+**KACZMAREK:** On się nie mylił w niczym. Po prostu o tym nie mówił.
+
+**JADWIGA:** (dotyka papieru) Nikt nie mówi. Na tym polega cała metoda.
+
+**KACZMAREK:** (po długiej pauzie) Uczę swoich chłopaków, żeby przestali się złościć o rzeczy, których nie naprawią. I trzymam mapę w kurtce od trzydziestu pięciu lat jak człowiek, który wciąż jest zły.
+
+**JADWIGA:** To przynajmniej konsekwentnie. (patrzy na Kubę) Siadaj, Kuba. I przynieś dobry ołówek. Ten, który się nie rozmazuje.
+
+---
+
 ## Odcinek 11 — Rzeka to zatrzymuje
 
-*Kluczowe sceny odcinka: Rzeka to zatrzymuje; Papierowy rozkład*
+*Kluczowe sceny odcinka: Rzeka to zatrzymuje; Papierowy rozkład; Taśma i motornicza; Kopia urzędniczki*
 
 ### Rzeka to zatrzymuje
 
@@ -965,9 +1160,79 @@ Otwiera teczkę na kolanach, nie puszczając dźwigni. Trzydzieści jeden lat ci
 
 ---
 
+### Taśma i motornicza
+
+- **Akt:** Akt III
+- **Lokacja:** Zajezdnia tramwajowa, Wola — świt
+- **Obsada:** Wanda Rutkowska, Nina Sokołowska
+
+> **Zajawka:** Taśma ogłasza przystanek zamknięty trzydzieści lat temu.
+
+**Streszczenie:** Nina prosi motorniczą, żeby posłuchała taśmy z nocnego tramwaju, i Wanda słucha — przez cztery minuty nie zdejmuje rąk z hamulca. Kiedy nagranie się kończy, przewija je i puszcza jeszcze raz jedną linijkę, nazwę przystanku wypowiedzianą głosem, którego nie słyszała od 1994 roku, i mówi jedyną rzecz, której nigdy nie powiedziała zajezdni.
+
+**Beaty sceny:**
+- Cel: Sprawić, żeby dorosły usłyszał taśmę i potwierdził, że jest prawdziwa
+- Konflikt: Wanda jest o jeden podpis od emerytury
+- Punkt zwrotny: Głos na taśmie ogłasza przystanek zamknięty w 1994 roku
+
+#### Pełny tekst sceny
+
+WN. KABINA, ZAJEZDNIA, WOLA — ŚWIT
+
+NINA podnosi magnetofon. WANDA trzyma rękę na hamulcu i słucha do końca. Potem przewija.
+
+**WANDA:** Jeszcze raz. Ten fragment.
+
+Taśma szumi: nazwa przystanku i drugi głos pod nim, mówiący coś cicho.
+
+**NINA:** Ten przystanek nie istnieje.
+
+**WANDA:** Zamknięty w dziewięćdziesiątym czwartym. Prowadziłam ostatni tramwaj przez niego. (pauza) Byłam tam. To moja konduktorka go ogłasza.
+
+**NINA:** Pani konduktorka.
+
+**WANDA:** Róża. Zmarła w dziewięćdziesiątym ósmym. (wreszcie zdejmuje rękę z hamulca) Teraz wiecie, dlaczego podpisuję papier, którego nikt nie podpisuje. Nie prowadzę ducha. Prowadzę jej trasę.
+
+---
+
+### Kopia urzędniczki
+
+- **Akt:** Akt III
+- **Lokacja:** Archiwum miejskie, Śródmieście — noc
+- **Obsada:** Halina Wróblewska, Zosia Wiśniewska, Antek Zieliński
+
+> **Zajawka:** Przez jedenaście lat robiła kopie. Dziś jedna opuści budynek.
+
+**Streszczenie:** Szuflada, która według Haliny była pusta, nigdy nie była pusta. Od jedenastu lat kopiuje ją po kartce, bo oryginały wciąż znikają, a zrobiona przez nią kopia jest jedyną rzeczą w tym budynku, której nie da się z niego wynieść. Dziś wręcza cały plik dwóm dzieciakom i prosi, żeby jedna kopia opuściła budynek.
+
+**Beaty sceny:**
+- Cel: Skończyć kopiowanie, zanim nocny kierownik zrobi obchód
+- Konflikt: Oryginały znikają z archiwum szybciej, niż ona je kopiuje
+- Punkt zwrotny: Oddaje dziecku jedyną kompletną kopię, jaka istnieje
+
+#### Pełny tekst sceny
+
+WN. ARCHIWUM MIEJSKIE, ŚRÓDMIEŚCIE — NOC
+
+Zielona lampka, białe światło ksera, oni dwoje jak wspólnicy. HALINA podaje kartki po jednej, wygładzając każdą dwoma palcami.
+
+**ANTEK:** (liczy) To czwarta kopia tego samego roku.
+
+**HALINA:** Bo pierwsze trzy zniknęły. Wychodzą stąd w czyimś płaszczu, Antek. Zawsze wychodziły.
+
+**ZOSIA:** To po co pani wraca?
+
+**HALINA:** Bo kopia, którą sama wyniosłam, nie potrzebuje pozwolenia, żeby istnieć. (wręcza plik) Jest tylko jeden komplet. Tylko ten. Bierzcie.
+
+**ZOSIA:** Będzie pani miała kłopoty.
+
+**HALINA:** (mały, suchy uśmiech) Mam kłopoty od tysiąc dziewięćset osiemdziesiątego ósmego. Tylko bardzo o to dbam.
+
+---
+
 ## Odcinek 12 — Dach o świcie
 
-*Kluczowe sceny odcinka: Dach o świcie; Most o świcie*
+*Kluczowe sceny odcinka: Dach o świcie; Most o świcie; Bieżnia o szóstej; Objazd; Taras*
 
 ### Dach o świcie
 
@@ -1038,5 +1303,116 @@ Podnosi wzrok. Trzecia wieża jest. Mostu za nią nie ma — mgła ciągnie się
 **ANTEK:** Robisz to cały sezon.
 
 **ZOSIA:** Wiem. W tym problem.
+
+---
+
+### Bieżnia o szóstej
+
+- **Akt:** Akt III
+- **Lokacja:** Bieżnia lekkoatletyczna na Ochocie — 6:00
+- **Obsada:** Irena Wolska, Mila Kowalczyk
+
+> **Zajawka:** Każdy dorosły każe jej przestać. Jeden wreszcie pyta, dlaczego zaczęła.
+
+**Streszczenie:** Mila biega o szóstej, bo to jedyna godzina, w której miasto nie patrzy. Dr Wolska o tym wie, bo od dwóch lat czyta w karcie tę samą kostkę. Przynosi lód, siada na krawężniku i zadaje pytanie, które każdy inny dorosły zadawał jako groźbę: co ty właściwie próbujesz udowodnić?
+
+**Beaty sceny:**
+- Cel: Naprawić kostkę przed ostatnim biegiem sezonu
+- Konflikt: Mila nie przestanie biegać na tyle długo, żeby dać się opatrzyć
+- Punkt zwrotny: Wolska nie każe jej przestać — pyta, przed czym ucieka
+
+#### Pełny tekst sceny
+
+ZEWN. BIEŻNIA NA OCHOCIE — 6:00
+
+Mgła nad torami. Jeden reflektor. MILA siedzi na krawężniku bez buta; IRENA klęczy w zimnie z siatką lodu i twarzą człowieka, który nie spał.
+
+**IRENA:** Ta sama kostka. Trzeci raz w tym roku.
+
+**MILA:** Jak się rozgrzeje, to jest dobrze.
+
+**IRENA:** Wszystko jest dobrze, jak się rozgrzeje. (przyciska lód) Nie będę ci mówić, żebyś przestała.
+
+**MILA:** Wszyscy mi mówią, żebym przestała.
+
+**IRENA:** Wiem. Dlatego to nie działa. (pauza) Przed czym uciekasz?
+
+**MILA:** (długa pauza, mgła się rusza) Przed domem. W domu jest cicho.
+
+**IRENA:** To naprawimy kostkę i dam ci bilet miesięczny. Nie wszystko trzeba przebiegać.
+
+---
+
+### Objazd
+
+- **Akt:** Akt III
+- **Lokacja:** Warsztat Kuby, Praga — noc
+- **Obsada:** Tomasz Wróbel, Kuba Nowak
+
+> **Zajawka:** Woda w tym mieście wciąż płynie ulicami, które wymazano.
+
+**Streszczenie:** Tomasz przychodzi do warsztatu Kuby z resztką kredy i teorią: woda w tym mieście wciąż płynie rurami położonymi przed wojną, a rury idą ulicami, które były tam pierwsze. Rysuje bieg na cegle i łączy dwie połowy zagadki, przechodząc prosto przez ścianę, której nie ma też na planach warsztatu.
+
+**Beaty sceny:**
+- Cel: Udowodnić, że stare rury idą starymi ulicami
+- Konflikt: Ściany warsztatu Kuby nie ma na niczyim planie
+- Punkt zwrotny: Kredowy bieg kończy się na zamurowanych drzwiach za regałem
+
+#### Pełny tekst sceny
+
+WN. WARSZTAT KUBY, PRAGA — NOC
+
+Kreda, cegła, jedna żarówka. TOMASZ rysuje bieg rur w górę ściany i w poprzek, opowiadając go jak człowiek czytający zdanie.
+
+**TOMASZ:** Woda nie zmienia trasy za darmo. Jak przesuwali ulicę, zostawili rurę. Jak przesuwali rurę, zostawili wodę.
+
+**KUBA:** Czyli woda wciąż idzie tam, gdzie szła ulica.
+
+**TOMASZ:** Woda mówi nam, gdzie była ulica, od siedemdziesięciu lat i nikt nie słuchał. (dorysowuje ostatni róg) Tutaj. Tędy idzie.
+
+Kreda zatrzymuje się na gładkim kawałku cegły. KUBA odsuwa regał jedną ręką, jak człowiek, który czekał, żeby go odsunąć.
+
+**KUBA:** Tę ścianę postawił mój dziadek. Mówił, że regał musi tu stać.
+
+**TOMASZ:** (cicho) On nie ukrywał regału.
+
+---
+
+### Taras
+
+- **Akt:** Akt III
+- **Lokacja:** Taras widokowy na dachu, Śródmieście — noc
+- **Obsada:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska, Wanda Rutkowska, Tomasz Wróbel, Marek Sowa
+
+> **Zajawka:** Z góry miasto wygląda na całe. Nie jest, i teraz wszyscy o tym wiedzą.
+
+**Streszczenie:** Ostatni kadr sezonu stawia wszystkich dorosłych, którzy im pomogli, i całą piątkę na jednym dachu, patrzących na miasto jak na siatkę świateł. Nikt nie mówi motywu na głos. Ktoś liczy brakujące kwartały pod nosem, a ktoś inny cicho poprawia liczbę.
+
+**Beaty sceny:**
+- Cel: Spojrzeć na miasto raz, ze wszystkimi w jednym kadrze
+- Konflikt: Nikt nie uzgodnił, co właściwie naprawili
+- Punkt zwrotny: Brakujące kwartały wciąż brakują — i teraz wszyscy widzą gdzie
+
+#### Pełny tekst sceny
+
+ZEWN. TARAS WIDOKOWY, ŚRÓDMIEŚCIE — NOC
+
+Osiem osób przy szklanej balustradzie. Pod nimi miasto w jednej siatce bursztynowych okien.
+
+**ANTEK:** (liczy cicho) Czterdzieści jeden.
+
+**MILA:** Czterdzieści trzy. Nie doliczyłeś dwóch za stadionem.
+
+**NINA:** (nagrywa, nie patrząc) Zapisz godzinę. Nikt nie płacze, co jest zaskoczeniem.
+
+**WANDA:** (do nikogo konkretnego) Trzydzieści jeden lat mijam ten widok i ani raz nie stanęłam, żeby na niego popatrzeć.
+
+**TOMASZ:** (wskazuje w głąb siatki) Tu. Widać z góry. To po prostu dziura.
+
+**SOWA:** (ręce w kieszeniach) To nie dziura. To adres.
+
+**ZOSIA:** (szkicownik przy balustradzie, ołówek w ruchu) To narysujmy adres, a nie dziurę.
+
+Nikt jej nie odpowiada. Miasto dalej szumi. Ołówek dalej idzie.
 
 ---

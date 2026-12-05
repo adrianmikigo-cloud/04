@@ -330,7 +330,7 @@ The number 4 slides past the stop without slowing, dark windows, no bell. When i
 
 ## Episode 5 — The First Drawing
 
-*Key scenes in this episode: The First Drawing; The Stadium Gate*
+*Key scenes in this episode: The First Drawing; The Stadium Gate; The Pads*
 
 ### The First Drawing
 
@@ -399,6 +399,47 @@ The tape hisses, and under it a voice says a number that has not been said yet t
 Gate seven is open. Warm light lies on the wet paving in a long strip. Nobody opens it in front of them.
 
 **NINA:** (into the microphone, quietly) Note the time. Nobody opened the gate.
+
+---
+
+### The Pads
+
+- **Act:** Act II
+- **Location:** Kaczmarek's gym, Brzeska, Praga — night
+- **Cast:** Radosław Kaczmarek, Mila Kowalczyk, Kuba Nowak
+
+> **Teaser:** You're allowed to stop before you're finished. Nobody had told her that.
+
+**Synopsis:** Mila turns up at the gym at eleven at night because she cannot run off the thing she is angry about. Kaczmarek does not ask what it is. He puts the pads on, tells her to breathe on the second beat, and lets her hit until her arms are shaking — and then says the sentence she has not heard from any adult this season.
+
+**Scene beats:**
+- Goal: Hit something until she can think again
+- Conflict: The coach will not let her hit without breathing with it
+- Turning point: He tells her she is allowed to stop before she is finished
+
+#### Full scene text
+
+INT. KACZMAREK'S GYM, BRZESKA — NIGHT
+
+One bulb over the mat. KACZMAREK crouches, pads up. MILA hits, hard, and her breath is a mess.
+
+**KACZMAREK:** Again. Breathe on the second one, not the first.
+
+**MILA:** (hitting) I am breathing.
+
+**KACZMAREK:** You're not. But you're hitting. One at a time.
+
+She hits four more, and on the fifth her arms give out and she doubles over. KUBA is in the office doorway with his arms folded, not saying anything.
+
+**KACZMAREK:** (pads down) Right. That's enough.
+
+**MILA:** No, I've got more.
+
+**KACZMAREK:** I know you have. I'm telling you that you're allowed to stop before you're finished. That's a thing you're allowed to do.
+
+**MILA:** (very still) Nobody's ever said that to me.
+
+**KACZMAREK:** Then the rest of them are doing it wrong. (he nods at the door) Go home. Both of you.
 
 ---
 
@@ -554,7 +595,7 @@ The intercom does not answer twice.
 
 ## Episode 8 — The Empty Seats
 
-*Key scenes in this episode: The Empty Seats; The Cellar Door; The Night Shift*
+*Key scenes in this episode: The Empty Seats; The Cellar Door; The Night Shift; The Basement Plans*
 
 ### The Empty Seats
 
@@ -669,9 +710,50 @@ She pulls the drawer for a pen. It sticks, and ZOSIA sees what is inside: a shoe
 
 ---
 
+### The Basement Plans
+
+- **Act:** Act II
+- **Location:** Basement, Wola tenement — night
+- **Cast:** Tomasz Wróbel, Kuba Nowak, Antek Zieliński
+
+> **Teaser:** Four streets on the paper. Two on the ground.
+
+**Synopsis:** Tomasz comes back with the plan he was not supposed to take — the 1944 survey of Wola, before the district was redrawn. He does not know what he is looking at. Kuba does. Antek holds the torch with his teeth so both hands are free to count the missing blocks.
+
+**Scene beats:**
+- Goal: Read a 1944 survey of Wola against the present day
+- Conflict: The plan shows four streets where the boys can count two
+- Turning point: One of the missing streets is the one Tomasz walled up
+
+#### Full scene text
+
+INT. BASEMENT, WOLA — NIGHT
+
+TOMASZ unrolls a huge brittle survey sheet across two crates. KUBA flattens one edge, ANTEK crouches with a torch in his teeth.
+
+**TOMASZ:** Nineteen forty-four. My supervisor's office has three copies and none of them are allowed out of the room.
+
+**KUBA:** So you took one.
+
+**TOMASZ:** I photocopied one. There's a difference and I'd like it noted.
+
+**ANTEK:** (around the torch) Four streets here. (he looks up) We have two.
+
+**TOMASZ:** I've been under this building eleven years. Those two streets are somebody's coal cellars. They were never streets.
+
+**KUBA:** They were in forty-four.
+
+**ANTEK:** Kryształowa. That's a whole block. That's not two metres.
+
+**TOMASZ:** (quietly) Then either that plan is wrong, or I've been standing on a street I never noticed.
+
+He looks down at the damp floor and, for the first time, refuses to take the weight of his own boots.
+
+---
+
 ## Episode 9 — Under the Stadium
 
-*Key scenes in this episode: Under the Stadium; The Bakery Back Room; The Empty Terrace; The Gym*
+*Key scenes in this episode: Under the Stadium; The Bakery Back Room; The Empty Terrace; The Gym; Two Names on a Chart*
 
 ### Under the Stadium
 
@@ -819,9 +901,46 @@ He nods at the machine.
 
 ---
 
+### Two Names on a Chart
+
+- **Act:** Act II
+- **Location:** Hospital, Ochota — night shift
+- **Cast:** Irena Wolska, Zosia Wiśniewska, Nina Sokołowska, Kuba Nowak
+
+> **Teaser:** She wrote down two names nobody said out loud.
+
+**Synopsis:** Kuba and Nina come to collect Zosia and walk into something they were not supposed to see: Dr Wolska writing two surnames on a chart that neither of the children gave her. One of them is the hooligan's. The other one is Jadwiga's maiden name, and nobody in this room has said it out loud in sixty years.
+
+**Scene beats:**
+- Goal: Collect Zosia and get out before anyone asks for a surname
+- Conflict: The doctor is already writing names nobody gave her
+- Turning point: One of the names is on the old bakery sign in Jadwiga's shop
+
+#### Full scene text
+
+INT. HOSPITAL ROOM, OCHOTA — NIGHT
+
+IRENA writes on the chart. ZOSIA sketches on the bed. KUBA and NINA appear in the door and stop dead.
+
+**IRENA:** (not turning) You can come in or you can stand there, but decide.
+
+**KUBA:** We came for Zosia.
+
+**IRENA:** She's not a parcel. (she caps the pen) Two names went on this chart tonight. Neither of them came from her.
+
+**NINA:** (violin-quiet) What names?
+
+**IRENA:** Sowa. (beat) And Nowak — the one that isn't your grandmother's married name.
+
+**ZOSIA:** (looking up from the drawing) How do you know that name?
+
+**IRENA:** Because it's on a sign in a bakery on Brzeska, and it has been since before your grandmother owned the shop. (she closes the folder) Now ask me why I know the other one.
+
+---
+
 ## Episode 10 — The Second Map
 
-*Key scenes in this episode: The Second Map; The Last Street*
+*Key scenes in this episode: The Second Map; The Last Street; The Stand and the Heir; The Bakery Bench*
 
 ### The Second Map
 
@@ -889,9 +1008,85 @@ Behind them the lamp goes out, then the window, then the doorway, in that order,
 
 ---
 
+### The Stand and the Heir
+
+- **Act:** Act III
+- **Location:** Stadium terrace, Praga — night
+- **Cast:** Marek Sowa, Wiktor Baran
+
+> **Teaser:** Two men, one stand, and a name that bought a ticket in 1964 and again last week.
+
+**Synopsis:** Wiktor buys the old stand's archive from the club and comes to the terrace to be seen doing it. Sowa is already there, sitting where the wall used to be. They do not fight. They talk about which of them has the right to be angry, and the answer is neither, and they both know it before the tin is opened.
+
+**Scene beats:**
+- Goal: Buy the stand's archive and be seen buying it
+- Conflict: The one man who can read the archive will not sell it
+- Turning point: They find the same name on two different ticket stubs, sixty years apart
+
+#### Full scene text
+
+EXT. STADIUM TERRACE, PRAGA — NIGHT
+
+The bowl is empty. SOWA stands at a rail. WIKTOR comes down the steps in a dark coat and gloves, a folded document in one hand.
+
+**WIKTOR:** The club sold me the stand's archive. All of it. Tickets, rosters, the lot.
+
+**SOWA:** Then you bought a box of paper and a wall somebody knocked down.
+
+**WIKTOR:** I bought the right to be angry about it.
+
+**SOWA:** (turning) No. You bought the receipt. Being angry's free and you don't need a coat for it.
+
+**WIKTOR:** (after a beat) The tin's open.
+
+They both look. Two stubs, side by side, sixty years apart, the same surname printed in the same faded ink.
+
+**SOWA:** That's not possible.
+
+**WIKTOR:** It's a computer error.
+
+**SOWA:** (quietly) Son, that ink's older than the computer.
+
+---
+
+### The Bakery Bench
+
+- **Act:** Act III
+- **Location:** Jadwiga's bakery, back room, Praga — dawn
+- **Cast:** Jadwiga Nowak, Radosław Kaczmarek, Kuba Nowak
+
+> **Teaser:** They both kept a map. Forty years apart, the same street is missing.
+
+**Synopsis:** Kaczmarek brings the 1989 map he has kept folded in his jacket for thirty-five years, and Jadwiga brings nothing, because she has kept hers in her head. They lay them side by side on the bakery table and find the same street missing from both, and Kaczmarek finally says out loud what he has never said to his own family.
+
+**Scene beats:**
+- Goal: Compare forty years of maps on neutral ground
+- Conflict: Jadwiga will not put her map on paper
+- Turning point: Kaczmarek admits his family's street was taken in 1989, not in the war
+
+#### Full scene text
+
+INT. BAKERY BACK ROOM, PRAGA — DAWN
+
+Bread cooling. One bulb. The 1989 map under bread weights. JADWIGA at the head of the table, KACZMAREK across, KUBA behind her chair.
+
+**KACZMAREK:** That's my street. 1989. My father had it framed.
+
+**JADWIGA:** Then your father was wrong about the year.
+
+**KACZMAREK:** He wasn't wrong about anything. He just didn't talk about it.
+
+**JADWIGA:** (touching the paper) Nobody does. That's the whole method.
+
+**KACZMAREK:** (after a long beat) I've told my students to stop being angry about things they can't fix. And I have kept a map in my jacket for thirty-five years like a man who's still angry.
+
+**JADWIGA:** Then you're consistent. (she looks at KUBA) Sit down, Kuba. And bring the good pencil. The one that doesn't smudge.
+
+---
+
 ## Episode 11 — The River Keeps It
 
-*Key scenes in this episode: The River Keeps It; The Paper Timetable*
+*Key scenes in this episode: The River Keeps It; The Paper Timetable; The Tape and the Driver; The Clerk's Copy*
 
 ### The River Keeps It
 
@@ -965,9 +1160,79 @@ She opens it on her knees without letting go of the levers. Thirty-one years of 
 
 ---
 
+### The Tape and the Driver
+
+- **Act:** Act III
+- **Location:** Tram depot, Wola — dawn
+- **Cast:** Wanda Rutkowska, Nina Sokołowska
+
+> **Teaser:** The tape announces a stop that closed thirty years ago.
+
+**Synopsis:** Nina asks the driver to listen to the tape from the night tram, and Wanda does — for four minutes she does not move her hands from the brake. When it ends she rewinds it and plays one line again, a station name spoken in a voice she has not heard since 1994, and she says the one thing she has never told the depot.
+
+**Scene beats:**
+- Goal: Get an adult to hear the tape and confirm it is real
+- Conflict: Wanda is one signature away from retirement
+- Turning point: The voice on the tape announces a stop that was closed in 1994
+
+#### Full scene text
+
+INT. TRAM CAB, DEPOT, WOLA — DAWN
+
+NINA holds the recorder up. WANDA keeps her hand on the brake and listens all the way through. Then she rewinds.
+
+**WANDA:** Again. That bit.
+
+The tape hisses: a station name, and a second voice under it, saying something small.
+
+**NINA:** That stop doesn't exist.
+
+**WANDA:** It closed in ninety-four. I drove the last tram through it. (beat) I was there. That's my conductor announcing it.
+
+**NINA:** Your conductor.
+
+**WANDA:** Róża. She died in ninety-eight. (she takes her hand off the brake at last) Now you know why I sign the paper nobody signs. I'm not driving a ghost. I'm driving her route.
+
+---
+
+### The Clerk's Copy
+
+- **Act:** Act III
+- **Location:** City records room, Śródmieście — night
+- **Cast:** Halina Wróblewska, Zosia Wiśniewska, Antek Zieliński
+
+> **Teaser:** She has made eleven years of copies. Tonight one copy leaves the building.
+
+**Synopsis:** The drawer Halina swore was empty was never empty. She has been quietly copying it, sheet by sheet, for eleven years, because the originals keep disappearing and a copy she made is the only thing in this building that cannot be taken out of it. Tonight she hands the whole stack to two children and asks them to make sure one copy leaves the building.
+
+**Scene beats:**
+- Goal: Finish the copy run before the night manager does his round
+- Conflict: The originals are being removed from the archive faster than she can copy them
+- Turning point: She gives a child the only complete copy that exists
+
+#### Full scene text
+
+INT. CITY RECORDS ROOM, ŚRÓDMIEŚCIE — NIGHT
+
+Green lamp, white copier light, the two of them like accomplices. HALINA feeds pages one at a time, smoothing each one flat with two fingers.
+
+**ANTEK:** (counting) This is the fourth copy of the same year.
+
+**HALINA:** Because the first three are gone. They go out of here in somebody's coat, Antek. Always have.
+
+**ZOSIA:** Then why keep coming back?
+
+**HALINA:** Because a copy I carried out myself doesn't need permission to exist. (she hands the stack over) There's only one complete set. That's it. Take it.
+
+**ZOSIA:** You'll be in trouble.
+
+**HALINA:** (a small dry smile) I've been in trouble since 1988. I've just been very tidy about it.
+
+---
+
 ## Episode 12 — The Rooftop, at Dawn
 
-*Key scenes in this episode: The Rooftop, at Dawn; The Bridge at Dawn*
+*Key scenes in this episode: The Rooftop, at Dawn; The Bridge at Dawn; The Track at Six; The Detour; The Deck*
 
 ### The Rooftop, at Dawn
 
@@ -1038,5 +1303,116 @@ She looks up. The third tower is there. The bridge beyond it is not — the fog 
 **ANTEK:** You've been doing it all season.
 
 **ZOSIA:** I know. That's the problem.
+
+---
+
+### The Track at Six
+
+- **Act:** Act III
+- **Location:** Ochota athletics track — 6 a.m.
+- **Cast:** Irena Wolska, Mila Kowalczyk
+
+> **Teaser:** Every adult tells her to stop. One of them finally asks why she started.
+
+**Synopsis:** Mila runs at six because that is the only hour the city is not watching. Dr Wolska knows this, because she has been reading the same ankle on the chart for two years. She brings ice, sits on the kerb, and asks the question every other adult has asked as a threat: what are you actually trying to prove?
+
+**Scene beats:**
+- Goal: Fix the ankle before the season's last race
+- Conflict: Mila will not stop running long enough to be treated
+- Turning point: Wolska does not tell her to stop — she asks her what she is running from
+
+#### Full scene text
+
+EXT. OCHOTA TRACK — 6 A.M.
+
+Fog on the lanes. One floodlight. MILA sits on the kerb with her shoe off; IRENA kneels in the cold with a bag of ice and a face that has not slept.
+
+**IRENA:** Same ankle. Third time this year.
+
+**MILA:** It's fine once it's warm.
+
+**IRENA:** Everything's fine once it's warm. (she presses the ice on) I'm not going to tell you to stop.
+
+**MILA:** Everyone tells me to stop.
+
+**IRENA:** I know. That's why it doesn't work. (beat) What are you running from?
+
+**MILA:** (a long pause, fog moving) The house. It's quiet in the house.
+
+**IRENA:** Then we'll fix the ankle and I'll give you a bus pass. Not everything has to be run.
+
+---
+
+### The Detour
+
+- **Act:** Act III
+- **Location:** Kuba's workshop, Praga — night
+- **Cast:** Tomasz Wróbel, Kuba Nowak
+
+> **Teaser:** The water in this city still runs along streets that were erased.
+
+**Synopsis:** Tomasz comes to Kuba's workshop with a stub of chalk and a theory: water in this city still runs along the pipes laid before the war, and the pipes follow the streets that were there first. He draws the route on the brick, and it joins the two halves of the mystery by going straight through a wall that is not on the workshop's plans either.
+
+**Scene beats:**
+- Goal: Prove that the old pipes follow the old streets
+- Conflict: Kuba's workshop wall is on nobody's plan in the first place
+- Turning point: The chalk route ends at a bricked-up doorway behind the shelf
+
+#### Full scene text
+
+INT. KUBA'S WORKSHOP, PRAGA — NIGHT
+
+Chalk, brick, one bulb. TOMASZ draws a pipe route up the wall and across, narrating it like a man reading a sentence.
+
+**TOMASZ:** Water doesn't get re-routed for free. When they moved the street, they left the pipe. When they moved the pipe, they left the water.
+
+**KUBA:** So the water's still going where the street used to go.
+
+**TOMASZ:** The water's been telling us where the street was for seventy years and nobody's been listening. (he draws a final corner) There. That's where it goes.
+
+The chalk stops on a plain stretch of brick. KUBA moves the shelf with one hand like a man who has been waiting to move it.
+
+**KUBA:** That's the wall my grandfather put up. He said the shelf had to go there.
+
+**TOMASZ:** (quietly) He wasn't hiding a shelf.
+
+---
+
+### The Deck
+
+- **Act:** Act III
+- **Location:** Rooftop observation deck, Śródmieście — night
+- **Cast:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska, Wanda Rutkowska, Tomasz Wróbel, Marek Sowa
+
+> **Teaser:** The city looks whole from up here. It isn't, and now they all know it.
+
+**Synopsis:** The last frame of the season puts every adult who helped them and all five of the children on the same rooftop, looking at the city as a grid of lights. Nobody says the theme out loud. Somebody counts the missing blocks under her breath, and somebody else quietly corrects the number.
+
+**Scene beats:**
+- Goal: Look at the city once with everyone in the same frame
+- Conflict: Nobody has agreed on what they actually fixed
+- Turning point: The missing blocks are still missing — and now they can all see where
+
+#### Full scene text
+
+EXT. ROOFTOP OBSERVATION DECK, ŚRÓDMIEŚCIE — NIGHT
+
+Eight people at a glass rail. The city below them in a single grid of amber windows.
+
+**ANTEK:** (counting, quiet) Forty-one.
+
+**MILA:** Forty-three. You missed the two behind the stadium.
+
+**NINA:** (recording, not looking) Note the time. Nobody is crying, which is a surprise.
+
+**WANDA:** (to nobody in particular) I've driven past this view for thirty-one years and never once stood and looked at it.
+
+**TOMASZ:** (pointing down into the grid) There. You can see it from up here. It's just a hole.
+
+**SOWA:** (hands in pockets) It's not a hole. It's an address.
+
+**ZOSIA:** (sketchbook open against the rail, pencil moving) Then we draw the address and not the hole.
+
+Nobody answers her. The city keeps humming. The pencil keeps going.
 
 ---

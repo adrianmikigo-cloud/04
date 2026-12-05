@@ -839,6 +839,86 @@
     "width": 1600,
     "height": 672
   },
+  "scenes/scene-28-the-pads.png": {
+    "src": "assets/img/scenes/scene-28-the-pads.png",
+    "thumb": "assets/thumbs/scenes/scene-28-the-pads.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-28-the-pads@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-28-the-pads.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-29-the-basement-plans.png": {
+    "src": "assets/img/scenes/scene-29-the-basement-plans.png",
+    "thumb": "assets/thumbs/scenes/scene-29-the-basement-plans.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-29-the-basement-plans@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-29-the-basement-plans.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-30-two-names-on-a-chart.png": {
+    "src": "assets/img/scenes/scene-30-two-names-on-a-chart.png",
+    "thumb": "assets/thumbs/scenes/scene-30-two-names-on-a-chart.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-30-two-names-on-a-chart@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-30-two-names-on-a-chart.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-31-the-stand-and-the-heir.png": {
+    "src": "assets/img/scenes/scene-31-the-stand-and-the-heir.png",
+    "thumb": "assets/thumbs/scenes/scene-31-the-stand-and-the-heir.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-31-the-stand-and-the-heir@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-31-the-stand-and-the-heir.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-32-the-bakery-bench.png": {
+    "src": "assets/img/scenes/scene-32-the-bakery-bench.png",
+    "thumb": "assets/thumbs/scenes/scene-32-the-bakery-bench.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-32-the-bakery-bench@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-32-the-bakery-bench.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-33-the-tape-and-the-driver.png": {
+    "src": "assets/img/scenes/scene-33-the-tape-and-the-driver.png",
+    "thumb": "assets/thumbs/scenes/scene-33-the-tape-and-the-driver.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-33-the-tape-and-the-driver@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-33-the-tape-and-the-driver.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-34-the-clerks-copy.png": {
+    "src": "assets/img/scenes/scene-34-the-clerks-copy.png",
+    "thumb": "assets/thumbs/scenes/scene-34-the-clerks-copy.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-34-the-clerks-copy@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-34-the-clerks-copy.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-35-the-track-at-six.png": {
+    "src": "assets/img/scenes/scene-35-the-track-at-six.png",
+    "thumb": "assets/thumbs/scenes/scene-35-the-track-at-six.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-35-the-track-at-six@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-35-the-track-at-six.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-36-the-workshop-detour.png": {
+    "src": "assets/img/scenes/scene-36-the-workshop-detour.png",
+    "thumb": "assets/thumbs/scenes/scene-36-the-workshop-detour.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-36-the-workshop-detour@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-36-the-workshop-detour.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-37-the-deck.png": {
+    "src": "assets/img/scenes/scene-37-the-deck.png",
+    "thumb": "assets/thumbs/scenes/scene-37-the-deck.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-37-the-deck@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-37-the-deck.webp",
+    "width": 1600,
+    "height": 672
+  },
   "styles/style-01-japanese-anime.png": {
     "src": "assets/img/styles/style-01-japanese-anime.png",
     "thumb": "assets/thumbs/styles/style-01-japanese-anime.webp",
