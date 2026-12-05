@@ -1,0 +1,915 @@
+{
+  "project": {
+    "id": "warsaw-five",
+    "title": "WARSAW FIVE",
+    "subtitle": "Pięć przyjaciół, jedno miasto, jedna tajemnica",
+    "tagline": "An original animated series set in Warsaw.",
+    "logline": "Five teenagers from different corners of Warsaw discover that the city itself is drawing a map — and that someone has been erasing parts of it for seventy years. To finish the map they have to trust each other with the only thing none of them can draw: the truth.",
+    "episodes": "Season 01 · 12 × 22 min",
+    "format": "Animated series · 2.39:1 · 24 fps",
+    "audience": "10–14, family co-viewing",
+    "status": "In development · visual development package",
+    "genres": [
+      "Adventure",
+      "Mystery",
+      "Coming of age"
+    ],
+    "setting": "Warsaw, Poland — Śródmieście, Praga, Powiśle, Ochota",
+    "coverImage": "assets/img/cover/key-art-warsaw-dusk.png"
+  },
+  "crew": [
+    {
+      "role": "Created by",
+      "name": "Adrian Miki Studio"
+    },
+    {
+      "role": "Art direction",
+      "name": "Visual development unit"
+    },
+    {
+      "role": "Story",
+      "name": "Warsaw Five writers' room"
+    },
+    {
+      "role": "Pipeline",
+      "name": "Canvas 01 — image studio + curated AI concepts"
+    }
+  ],
+  "characters": [
+    {
+      "id": "zosia",
+      "slug": "zosia-wisniewska",
+      "name": "Zosia Wiśniewska",
+      "shortName": "Zosia",
+      "age": 15,
+      "role": "The Artist",
+      "epithet": "Draws what she sees — and what she is afraid of",
+      "district": "Powiśle",
+      "portrait": "characters/portraits/zosia-wisniewska-portrait.png",
+      "fullBody": "characters/full-body/zosia-wisniewska-full-body.png",
+      "palette": [
+        "#E9A03C",
+        "#C4552F",
+        "#2E6E6A",
+        "#F2E3C6"
+      ],
+      "logline": "The one who notices the city is changing, because she draws it every day.",
+      "bio": "Zosia fills sketchbooks faster than her family can buy them. She maps Warsaw by hand — tram stops, crumbling plaster, the exact colour of the sky at 4 p.m. in November. When her drawings start disagreeing with the real city, she is the first to see it, and the last to be believed.",
+      "traits": [
+        {
+          "label": "Wants",
+          "value": "To be taken seriously as an artist"
+        },
+        {
+          "label": "Fears",
+          "value": "That she is making it all up"
+        },
+        {
+          "label": "Flaw",
+          "value": "Keeps proof to herself until it is too late"
+        },
+        {
+          "label": "Signature",
+          "value": "Paint-stained cuffs, a pencil behind the ear"
+        }
+      ],
+      "voice": "Fast, warm, apologises mid-sentence and then says the sharpest thing in the room.",
+      "expression": {
+        "title": "Determination",
+        "file": "characters/expressions/zosia-wisniewska-determination.png",
+        "note": "The set jaw she gets before she does something she has not told anyone about."
+      },
+      "turnaround": {
+        "title": "Four-view model sheet",
+        "file": "characters/turnarounds/zosia-wisniewska-turnaround.png",
+        "note": "Front, three-quarter, profile and back, on one line at one height — the sheet the modelling and 2D teams work from."
+      },
+      "sheets": {
+        "poses": {
+          "title": "Pose sheet · five",
+          "file": "characters/poses/zosia-wisniewska-poses.png",
+          "note": "Sketchbook under the arm, then mid-stride looking back, a low crouch, a lean against nothing, and the point. The point is the pose the whole series is built on."
+        },
+        "expressions": {
+          "title": "Expression sheet · eight",
+          "file": "characters/expressions-sheets/zosia-wisniewska-expressions.png",
+          "note": "Neutral, surprise, held-back anger, laughter, worry, resolve, grief, and the look she gives a street that is not on the map."
+        }
+      }
+    },
+    {
+      "id": "kuba",
+      "slug": "kuba-nowak",
+      "name": "Kuba Nowak",
+      "shortName": "Kuba",
+      "age": 16,
+      "role": "The Tinkerer",
+      "epithet": "Fixes everything except the thing that matters",
+      "district": "Praga",
+      "portrait": "characters/portraits/kuba-nowak-portrait.png",
+      "fullBody": "characters/full-body/kuba-nowak-full-body.png",
+      "palette": [
+        "#6E7F4B",
+        "#C9A227",
+        "#2B3A42",
+        "#D8CFC0"
+      ],
+      "logline": "His grandfather's workshop hides the first real clue.",
+      "bio": "Kuba can bring a 1970s radio back to life with a paper clip and contempt. He runs a repair bench out of a garage on the Praga side, takes cash only, and does not ask where things came from. The workshop — and the ledger his grandfather kept — turns out to be the hinge the whole mystery swings on.",
+      "traits": [
+        {
+          "label": "Wants",
+          "value": "To keep the workshop, and to not become his father"
+        },
+        {
+          "label": "Fears",
+          "value": "Being needed — and failing anyway"
+        },
+        {
+          "label": "Flaw",
+          "value": "Solves machines to avoid conversations"
+        },
+        {
+          "label": "Signature",
+          "value": "Goggles on the forehead, grease on one knuckle"
+        }
+      ],
+      "voice": "Dry, low, one-line answers. Talks to objects more easily than to people.",
+      "expression": {
+        "title": "Laughter",
+        "file": "characters/expressions/kuba-nowak-laughter.png",
+        "note": "The one time he forgets to be guarded — usually at someone else's bad idea."
+      },
+      "turnaround": {
+        "title": "Four-view model sheet",
+        "file": "characters/turnarounds/kuba-nowak-turnaround.png",
+        "note": "Front, three-quarter, profile and back, on one line at one height — the sheet the modelling and 2D teams work from."
+      },
+      "sheets": {
+        "poses": {
+          "title": "Pose sheet · five",
+          "file": "characters/poses/kuba-nowak-poses.png",
+          "note": "Hands in pockets, then kneeling at floor level, hauling a crate, sitting it out, and walking away with one flat hand raised. He leaves in most of them."
+        },
+        "expressions": {
+          "title": "Expression sheet · eight",
+          "file": "characters/expressions-sheets/kuba-nowak-expressions.png",
+          "note": "Guarded, then surprise he swallows, real anger, a short laugh, sullen hurt, lifted chin, exhaustion, and the grin he does not want seen."
+        }
+      }
+    },
+    {
+      "id": "mila",
+      "slug": "mila-kowalczyk",
+      "name": "Mila Kowalczyk",
+      "shortName": "Mila",
+      "age": 15,
+      "role": "The Runner",
+      "epithet": "Knows every shortcut because she has run all of them",
+      "district": "Ochota",
+      "portrait": "characters/portraits/mila-kowalczyk-portrait.png",
+      "fullBody": "characters/full-body/mila-kowalczyk-full-body.png",
+      "palette": [
+        "#B3242B",
+        "#EFE7DD",
+        "#1E3B3A",
+        "#7E8C8D"
+      ],
+      "logline": "The only one who can physically keep up with the map.",
+      "bio": "Mila trains six days a week for a city championship she is not sure she still wants. She knows Warsaw by gradient — which underpass floods, which courtyard cuts the wind, which stairwell has forty-one steps. She is the group's engine and its conscience, and she is exhausted in a way she has not told anyone.",
+      "traits": [
+        {
+          "label": "Wants",
+          "value": "To win something that is actually hers"
+        },
+        {
+          "label": "Fears",
+          "value": "Slowing down and being left behind"
+        },
+        {
+          "label": "Flaw",
+          "value": "Runs into danger to avoid standing still"
+        },
+        {
+          "label": "Signature",
+          "value": "Braids, whistle, fingerless gloves"
+        }
+      ],
+      "voice": "Clipped, direct, counts under her breath when she is nervous.",
+      "expression": {
+        "title": "Exhaustion",
+        "file": "characters/expressions/mila-kowalczyk-exhaustion.png",
+        "note": "Caught after the last lap, when nobody is watching and the grin has to come off."
+      },
+      "turnaround": {
+        "title": "Turnaround · Mila",
+        "file": "characters/turnarounds/mila-kowalczyk-turnaround.png",
+        "note": "Boxer braids read clean in profile and back; the whistle sits exactly on the sternum line in all four."
+      },
+      "sheets": {
+        "poses": {
+          "title": "Pose sheet · five",
+          "file": "characters/poses/mila-kowalczyk-poses.png",
+          "note": "Hands on hips, a full sprint stride, a fast squat stretch, arms crossed with a hip out, and a reach on tiptoe. Everything is timed, even standing still."
+        },
+        "expressions": {
+          "title": "Expression sheet · eight",
+          "file": "characters/expressions-sheets/mila-kowalczyk-expressions.png",
+          "note": "Watchful, competitive focus, a victory laugh, one eyebrow of irritation, swallowed fear, pride, disappointment, and the face before a start line."
+        }
+      }
+    },
+    {
+      "id": "antek",
+      "slug": "antek-zielinski",
+      "name": "Antek Zieliński",
+      "shortName": "Antek",
+      "age": 13,
+      "role": "The Cartographer",
+      "epithet": "Youngest, smallest, and the only one who reads the footnotes",
+      "district": "Śródmieście",
+      "portrait": "characters/portraits/antek-zielinski-portrait.png",
+      "fullBody": "characters/full-body/antek-zielinski-full-body.png",
+      "palette": [
+        "#2C4A63",
+        "#8C9E6E",
+        "#D9B26A",
+        "#EAE2D6"
+      ],
+      "logline": "He can name every building on a 1938 street plan, from memory.",
+      "bio": "Antek is the kind of kid who memorises tram timetables for fun and then apologises for it. He carries a folded city plan in his backpack and a second, older plan in his head — the Warsaw that is not on any current map. He is the one who realises the mystery is written in the gaps.",
+      "traits": [
+        {
+          "label": "Wants",
+          "value": "To be useful to people older than him"
+        },
+        {
+          "label": "Fears",
+          "value": "That he is too small to matter"
+        },
+        {
+          "label": "Flaw",
+          "value": "Hoards information instead of sharing it"
+        },
+        {
+          "label": "Signature",
+          "value": "Too-big glasses, too-big parka, pencil behind the ear"
+        }
+      ],
+      "voice": "Precise, a little breathless, cites dates and then checks if anyone minded.",
+      "expression": {
+        "title": "Fear",
+        "file": "characters/expressions/antek-zielinski-fear.png",
+        "note": "Not of the dark. Of being right and nobody believing him."
+      },
+      "turnaround": {
+        "title": "Turnaround · Antek",
+        "file": "characters/turnarounds/antek-zielinski-turnaround.png",
+        "note": "The backpack is the silhouette - it only works if it stays too big in front, three-quarter and back."
+      },
+      "sheets": {
+        "poses": {
+          "title": "Pose sheet · five",
+          "file": "characters/poses/antek-zielinski-poses.png",
+          "note": "Gripping both straps, scrambling up something, crouched over a map, sitting with the pack in his lap, and backing away with his hands up. The backpack leads every pose."
+        },
+        "expressions": {
+          "title": "Expression sheet · eight",
+          "file": "characters/expressions-sheets/antek-zielinski-expressions.png",
+          "note": "Nervous, delighted, full panic, stubborn, tongue-between-teeth concentration, hurt confusion, exhausted relief, and a small proud smile."
+        }
+      }
+    },
+    {
+      "id": "nina",
+      "slug": "nina-sokolowska",
+      "name": "Nina Sokołowska",
+      "shortName": "Nina",
+      "age": 16,
+      "role": "The Storyteller",
+      "epithet": "Records everything, so nothing can be erased twice",
+      "district": "Praga",
+      "portrait": "characters/portraits/nina-sokolowska-portrait.png",
+      "fullBody": "characters/full-body/nina-sokolowska-full-body.png",
+      "palette": [
+        "#C9932F",
+        "#3A2A22",
+        "#7A2E36",
+        "#E6D6BE"
+      ],
+      "logline": "The cassette tapes she collects are the memory the city lost.",
+      "bio": "Nina works the counter at her aunt's second-hand shop and records everything — street noise, interviews with old neighbours, the sound of a courtyard at 2 a.m. She is the group's archive and its skeptic: the only one who asks who benefits from the story they are chasing.",
+      "traits": [
+        {
+          "label": "Wants",
+          "value": "To keep the proof that her street existed"
+        },
+        {
+          "label": "Fears",
+          "value": "Being edited out"
+        },
+        {
+          "label": "Flaw",
+          "value": "Trusts recordings more than people"
+        },
+        {
+          "label": "Signature",
+          "value": "Leopard coat, cassette player, orange headphones"
+        }
+      ],
+      "voice": "Low and amused, drops a devastating question and lets it sit.",
+      "expression": {
+        "title": "Resolve",
+        "file": "characters/expressions/nina-sokolowska-resolve.png",
+        "note": "The moment she stops asking questions and starts making a decision."
+      },
+      "turnaround": {
+        "title": "Turnaround · Nina",
+        "file": "characters/turnarounds/nina-sokolowska-turnaround.png",
+        "note": "Coat flare and the cassette strap are the two shapes that must survive every angle."
+      },
+      "sheets": {
+        "poses": {
+          "title": "Pose sheet · five",
+          "file": "characters/poses/nina-sokolowska-poses.png",
+          "note": "Headphones on and eyes closed, a dance step, a cassette held up, a coat flare in a walk, and legs swinging from a ledge. The coat does half the acting."
+        },
+        "expressions": {
+          "title": "Expression sheet · eight",
+          "file": "characters/expressions-sheets/nina-sokolowska-expressions.png",
+          "note": "Amused, delighted, a slow knowing smile, cold contempt, grief pressed in, whole-face laughter, listening with eyes shut, and a glare straight down the lens."
+        }
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "palace-of-culture",
+      "name": "Palace of Culture and Science",
+      "district": "Śródmieście",
+      "image": "locations/location-palace-of-culture-dusk.png",
+      "role": "The landmark that never moves — the anchor for every map",
+      "text": "The group's fixed point. Clocks on the tower face four different directions and, on one page of Zosia's sketchbook, five.",
+      "file": "locations/location-palace-of-culture-dusk.png"
+    },
+    {
+      "id": "praga-rooftops",
+      "name": "Praga Rooftops",
+      "district": "Praga",
+      "image": "locations/location-praga-rooftops-night.png",
+      "role": "Kuba's workshop, and the way across the river without a bridge",
+      "text": "Cobblestones, cables, chimney pots and neon. The part of Warsaw the postcards skip, where the boys' grandparents still keep their own maps.",
+      "file": "locations/location-praga-rooftops-night.png"
+    },
+    {
+      "id": "vistula-boulevards",
+      "name": "Vistula Boulevards",
+      "district": "Powiśle",
+      "image": "locations/location-vistula-boulevards-golden-hour.png",
+      "role": "Where the five of them actually talk",
+      "text": "Concrete steps down to the water, a low sun behind the bridges, the river carrying the reflection of a skyline that keeps adding floors.",
+      "file": "locations/location-vistula-boulevards-golden-hour.png"
+    },
+    {
+      "id": "metro-station",
+      "name": "Centrum Metro Station",
+      "district": "Śródmieście",
+      "image": "locations/location-centrum-metro-station-night.png",
+      "role": "The threshold — every episode starts or ends underground",
+      "text": "Fluorescent light, wet stairs, a map on the wall with one station the ticket machines do not recognise.",
+      "file": "locations/location-centrum-metro-station-night.png"
+    },
+    {
+      "id": "ochota-track",
+      "name": "Ochota Athletics Track",
+      "district": "Ochota",
+      "image": "locations/location-ochota-athletics-track-dawn.png",
+      "role": "Mila's territory, and the season's emotional barometer",
+      "text": "Fog on the lanes at 6 a.m., one floodlight that never switches off, the whole city still asleep behind the fence.",
+      "file": "locations/location-ochota-athletics-track-dawn.png"
+    },
+    {
+      "id": "courtyard",
+      "name": "Śródmieście Courtyard",
+      "district": "Śródmieście",
+      "image": "locations/location-srodmiescie-courtyard-rain.png",
+      "role": "The buried centre of the mystery",
+      "text": "Four walls, one tree, forty windows. Every building in Warsaw has a courtyard like it — which is exactly why nobody looks twice.",
+      "file": "locations/location-srodmiescie-courtyard-rain.png"
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town Market Square",
+      "district": "Stare Miasto",
+      "file": "locations/location-old-town-square-winter.png",
+      "image": "locations/location-old-town-square-winter.png",
+      "role": "Where the map stops being a theory",
+      "text": "Snow on the cobbles, every window lit. The one square in Warsaw that was rebuilt from paintings — which is exactly why the map is accurate here."
+    },
+    {
+      "id": "kuba-workshop",
+      "name": "Kuba's Workshop",
+      "district": "Praga",
+      "file": "locations/location-kuba-workshop-praga-night.png",
+      "image": "locations/location-kuba-workshop-praga-night.png",
+      "role": "The garage where the past is stored, and where the first clue turns up",
+      "text": "Roller shutter, one swinging bulb, and shelves of dead radios. Every object in this room is a thing someone threw away and Kuba decided was worth keeping."
+    },
+    {
+      "id": "sklad-ze-slizgawka",
+      "name": "The Slide Lot",
+      "district": "Wola",
+      "file": "locations/location-sklad-ze-slizgawka.png",
+      "image": "locations/location-sklad-ze-slizgawka.png",
+      "role": "Where the five go when they need to not be found",
+      "text": "An abandoned industrial lot with a rusted slide nobody remembers being built. Kids find these places before adults do, and this one is theirs."
+    },
+    {
+      "id": "vistula-beach",
+      "name": "Vistula Beach",
+      "district": "Powiśle",
+      "file": "locations/location-vistula-beach-dusk.png",
+      "image": "locations/location-vistula-beach-dusk.png",
+      "role": "The only place where they can be loud and unheard",
+      "text": "Driftwood benches, a cold fire pit, sand that stays warm after the sun is gone. The river does the listening."
+    },
+    {
+      "id": "tram-depot",
+      "name": "The Tram Depot",
+      "district": "Wola",
+      "file": "locations/location-tram-depot-night.png",
+      "image": "locations/location-tram-depot-night.png",
+      "role": "Where they find out the night tram is real",
+      "text": "Three vintage trams under inspection lamps, one of them lit from inside. The depot is supposed to be locked after midnight."
+    },
+    {
+      "id": "library-garden",
+      "name": "Library Rooftop Garden",
+      "district": "Powiśle",
+      "file": "locations/location-library-rooftop-garden.png",
+      "image": "locations/location-library-rooftop-garden.png",
+      "role": "Neutral ground — where they meet people they do not trust",
+      "text": "Grasses turning gold above the traffic, glass walkways, a bench nobody else uses. High enough that you can see who is coming."
+    },
+    {
+      "id": "palace-foyer",
+      "name": "Palace Foyer",
+      "district": "Śródmieście",
+      "file": "locations/location-palace-foyer-interior.png",
+      "image": "locations/location-palace-foyer-interior.png",
+      "role": "The institution that owns the version of the city on record",
+      "text": "Polished stone, chandeliers, marbled stairs. Empty at night it feels less like a lobby and more like a vault."
+    },
+    {
+      "id": "neon-courtyard",
+      "name": "Neon Courtyard",
+      "district": "Praga",
+      "file": "locations/location-neon-courtyard-praga.png",
+      "image": "locations/location-neon-courtyard-praga.png",
+      "role": "Nina's territory — salvaged signs, salvaged history",
+      "text": "Old signs wired back to life on a brick wall. Everything here was thrown out by someone else first."
+    },
+    {
+      "id": "lazienki-park",
+      "name": "Łazienki Park",
+      "time": "winter · late afternoon",
+      "file": "locations/location-lazienki-park-winter.png",
+      "district": "Śródmieście",
+      "role": "The one place that has not changed — the reference the map is checked against",
+      "text": "A frozen canal with a palace at the end of it and nobody in the frame. If a street is going to be erased somewhere else in the city, this is the shot that proves what the city is supposed to look like.",
+      "image": "locations/location-lazienki-park-winter.png"
+    },
+    {
+      "id": "rooftop-observation-deck",
+      "name": "Rooftop Observation Deck",
+      "time": "night",
+      "file": "locations/location-rooftop-observation-deck-night.png",
+      "district": "Śródmieście",
+      "role": "Thirty floors of glass rail, and the erased streets are visible from up here",
+      "text": "Every light in Warsaw laid out below in one grid. From the deck the missing blocks read as gaps — but only if you already know where they were.",
+      "image": "locations/location-rooftop-observation-deck-night.png"
+    },
+    {
+      "id": "bakery-dawn",
+      "name": "The Bakery",
+      "time": "dawn · before opening",
+      "file": "locations/location-bakery-interior-dawn.png",
+      "district": "Praga",
+      "role": "Jadwiga's shop, warm while the street outside is still blue",
+      "text": "Bread on the shelves, a brass scale, a bare bulb, and a back room where every conversation in this series eventually ends up. The safest room in the film.",
+      "image": "locations/location-bakery-interior-dawn.png"
+    },
+    {
+      "id": "national-stadium",
+      "name": "National Stadium",
+      "district": "Praga",
+      "time": "night",
+      "role": "The building everyone in the city can see, and the one place nobody has ever mapped from the inside",
+      "text": "The woven facade lights up red and white and the masts catch the last of the sky. From the embankment it looks like the city’s own crown — which is why the map has never once drawn it.",
+      "file": "locations/location-national-stadium-night.png",
+      "image": "locations/location-national-stadium-night.png"
+    },
+    {
+      "id": "stadium-concourse",
+      "name": "Stadium Concourse",
+      "district": "Praga",
+      "time": "night · after the match",
+      "role": "Empty concrete ring between the pitch and the street, one hour after everyone has gone",
+      "text": "Ramps, pillars and a parapet over the floodlit pitch. It is loud in here for about four hours a week and completely silent for the other one hundred and sixty-four.",
+      "file": "locations/location-stadium-concourse-night.png",
+      "image": "locations/location-stadium-concourse-night.png"
+    },
+    {
+      "id": "stadium-roof-catwalk",
+      "name": "Roof Catwalk",
+      "district": "Praga",
+      "time": "dusk",
+      "role": "Above the roof, among the masts and cables, where the map is finally read out loud",
+      "text": "A narrow steel walkway on top of the stadium with the whole city in front of it and nothing under it. The highest the five of them ever stand.",
+      "file": "locations/location-stadium-roof-catwalk.png",
+      "image": "locations/location-stadium-roof-catwalk.png"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "workshop-interior",
+      "title": "Workshop Interior",
+      "note": "Kuba's garage on the Praga side, painted as a reusable interior plate: workbench, hanging tools, a wall of salvaged radios, one caged bulb. Every episode that returns here uses this plate and only changes the lighting.",
+      "file": "backgrounds/background-workshop-interior-plate.png",
+      "image": "backgrounds/background-workshop-interior-plate.png"
+    },
+    {
+      "id": "rooftop-parapet",
+      "title": "Rooftop Parapet",
+      "note": "The parapet the five keep ending up on. Painted without characters so any dialogue scene can be staged on it — the skyline is the only thing that changes between takes.",
+      "file": "backgrounds/background-rooftop-parapet-plate.png",
+      "image": "backgrounds/background-rooftop-parapet-plate.png"
+    },
+    {
+      "id": "rooftop-rain",
+      "title": "Rooftop in Rain",
+      "file": "backgrounds/background-rooftop-rain-night.png",
+      "image": "backgrounds/background-rooftop-rain-night.png",
+      "note": "The rooftop at night in heavy rain, painted deliberately empty so any dialogue scene can be staged on it. Puddles carry the skyline, which means the plate can be re-graded without a repaint."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "tram-chase",
+      "title": "The Night Tram",
+      "act": "Act I",
+      "image": "scenes/scene-01-the-night-tram.png",
+      "caption": "A number 4 tram that should not be running at 1 a.m. leads them across the river.",
+      "file": "scenes/scene-01-the-night-tram.png"
+    },
+    {
+      "id": "workshop-discovery",
+      "title": "The Ledger",
+      "act": "Act I",
+      "image": "scenes/scene-02-the-ledger.png",
+      "caption": "Kuba opens his grandfather's workbench drawer and finds seventy years of maps in one notebook.",
+      "file": "scenes/scene-02-the-ledger.png"
+    },
+    {
+      "id": "rooftop-argument",
+      "title": "Five Against the Skyline",
+      "act": "Act II",
+      "image": "scenes/scene-03-five-against-the-skyline.png",
+      "caption": "The first real fight, on a roof, with the whole city pretending not to listen.",
+      "file": "scenes/scene-03-five-against-the-skyline.png"
+    },
+    {
+      "id": "courtyard-reveal",
+      "title": "Under the Courtyard",
+      "act": "Act II",
+      "image": "scenes/scene-04-under-the-courtyard.png",
+      "caption": "The tree comes up. What is beneath it has been waiting longer than any of them.",
+      "file": "scenes/scene-04-under-the-courtyard.png"
+    },
+    {
+      "id": "boulevard-night",
+      "title": "The River Keeps It",
+      "act": "Act III",
+      "image": "scenes/scene-05-the-river-keeps-it.png",
+      "caption": "They give the map back to the water, and the water gives something back.",
+      "file": "scenes/scene-05-the-river-keeps-it.png"
+    },
+    {
+      "id": "map-room",
+      "title": "The Map Room",
+      "act": "Act II",
+      "file": "scenes/scene-06-the-map-room.png",
+      "image": "scenes/scene-06-the-map-room.png",
+      "caption": "Under the courtyard: every version of Warsaw anyone ever drew, pinned over each other."
+    },
+    {
+      "id": "rooftop-goodbye",
+      "title": "The Rooftop, at Dawn",
+      "act": "Act III",
+      "file": "scenes/scene-07-the-rooftop-goodbye.png",
+      "image": "scenes/scene-07-the-rooftop-goodbye.png",
+      "caption": "The last frame of the season. Nobody says anything. Nobody has to."
+    },
+    {
+      "id": "scene-08",
+      "number": "08",
+      "title": "The Archive",
+      "file": "scenes/scene-08-the-archive.png",
+      "logline": "Halina pulls a drawer that should not be unlocked and finds Kuba’s family address on a street that no longer exists.",
+      "note": "Lamp key from screen-right, fluorescent fill from above. Every box in the frame is the same box."
+    },
+    {
+      "id": "scene-09",
+      "number": "09",
+      "title": "The First Drawing",
+      "file": "scenes/scene-09-the-first-drawing.png",
+      "logline": "Zosia draws a street that is not on the map, and it stays drawn. The moment the series turns.",
+      "note": "The wall of pinned drawings is the same city nine times over. Warm lamp, cold window, no score."
+    },
+    {
+      "id": "scene-10",
+      "number": "10",
+      "title": "Under the Stadium",
+      "file": "scenes/scene-10-under-the-stadium.png",
+      "logline": "Five at the parapet, looking down at an empty pitch, deciding whether to go out onto the roof.",
+      "note": "Backs to camera, all five readable by silhouette alone. Cold service light above, warm pitch light below."
+    },
+    {
+      "id": "scene-11",
+      "number": "11",
+      "title": "The Empty Seats",
+      "file": "scenes/scene-11-the-empty-seats.png",
+      "logline": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above.",
+      "note": "The quiet scene in the middle of the loudest location. A whole sweep of identical seats doing the acting."
+    },
+    {
+      "id": "scene-12",
+      "number": "12",
+      "title": "The Second Map",
+      "file": "scenes/scene-12-the-second-map.png",
+      "logline": "On a concourse floor, the map draws a street that is not printed on it — and this time Zosia is not the one drawing.",
+      "note": "The torch beam is the only warm source in frame. The new street is a different material from the printed city."
+    }
+  ],
+  "styles": [
+    {
+      "id": "style-01-japanese-anime",
+      "title": "Japanese Anime",
+      "image": "styles/style-01-japanese-anime.png",
+      "note": "Hand-painted anime background — soft skies, clean architectural line, saturated highlights. The reference for how the city should feel in the pilot's dream sequence.",
+      "file": "styles/style-01-japanese-anime.png"
+    },
+    {
+      "id": "style-02-hand-drawn-pencil-ink",
+      "title": "Hand-Drawn Pencil & Ink",
+      "image": "styles/style-02-hand-drawn-pencil-ink.png",
+      "note": "Graphite and ink wash. This is Zosia's own sketchbook language, used for the in-story drawings that reveal the map.",
+      "file": "styles/style-02-hand-drawn-pencil-ink.png"
+    },
+    {
+      "id": "style-03-stylized-3d-animation",
+      "title": "Stylized 3D Animation",
+      "image": "styles/style-03-stylized-3d-animation.png",
+      "note": "Shaped, readable forms with a painted finish — the closest match to the series' intended rendered look.",
+      "file": "styles/style-03-stylized-3d-animation.png"
+    },
+    {
+      "id": "style-04-realistic-digital-painting",
+      "title": "Realistic Digital Painting",
+      "image": "styles/style-04-realistic-digital-painting.png",
+      "note": "Loose matte-painting brushwork with strong atmospheric depth, used for establishing shots and title cards.",
+      "file": "styles/style-04-realistic-digital-painting.png"
+    },
+    {
+      "id": "style-05-comic-book-graphic-novel",
+      "title": "Comic Book / Graphic Novel",
+      "image": "styles/style-05-comic-book-graphic-novel.png",
+      "note": "Heavy ink line, flat cel shading and a limited palette — reserved for the episode cold opens.",
+      "file": "styles/style-05-comic-book-graphic-novel.png"
+    },
+    {
+      "id": "style-06-watercolour-architectural",
+      "title": "Watercolour Architectural",
+      "image": "styles/style-06-watercolour-architectural.png",
+      "note": "Wet-on-wet washes with lifted highlights. The texture reference for the season's end-credit illustrations.",
+      "file": "styles/style-06-watercolour-architectural.png"
+    },
+    {
+      "id": "style-07-unreal-engine-5-environment",
+      "title": "Unreal Engine 5 Environment",
+      "image": "styles/style-07-unreal-engine-5-environment.png",
+      "note": "Photoreal real-time lighting study — a benchmark for how far the rendered look can be pushed.",
+      "file": "styles/style-07-unreal-engine-5-environment.png"
+    },
+    {
+      "id": "style-08-semi-realistic-animated-movie",
+      "title": "Semi-Realistic Animated Movie",
+      "image": "styles/style-08-semi-realistic-animated-movie.png",
+      "note": "The locked target: cinematic light, believable materials, expressive but not cartoony proportions.",
+      "file": "styles/style-08-semi-realistic-animated-movie.png"
+    },
+    {
+      "id": "style-09-architectural-concept-art",
+      "title": "Architectural Concept Art",
+      "image": "styles/style-09-architectural-concept-art.png",
+      "note": "Graphic, desaturated, structural. Used by the background team to block a location before painting.",
+      "file": "styles/style-09-architectural-concept-art.png"
+    },
+    {
+      "id": "style-10-photorealistic-original",
+      "title": "Photorealistic Original",
+      "image": "styles/style-10-photorealistic-original.png",
+      "note": "The photographic plate itself, kept in the package as the ground truth every style is measured against.",
+      "file": "styles/style-10-photorealistic-original.png"
+    }
+  ],
+  "props": [
+    {
+      "id": "prop-zosia-sketchbook",
+      "title": "Zosia's Sketchbook",
+      "file": "props/prop-zosia-sketchbook.png",
+      "owner": "zosia",
+      "note": "Ring-bound, paint-stained, and the only place the map exists in full. Every page in it is drawn in the series' pencil-and-ink style."
+    },
+    {
+      "id": "prop-antenna-key",
+      "title": "The Antenna Key",
+      "file": "props/prop-antenna-key.png",
+      "owner": null,
+      "note": "Brass, one piece, with a bow shaped like a radio aerial. The object the whole first season is walking toward — it opens something under the courtyard."
+    },
+    {
+      "id": "prop-nina-cassette-recorder",
+      "title": "Nina's Cassette Recorder",
+      "file": "props/prop-nina-cassette-recorder.png",
+      "owner": "nina",
+      "note": "Her archive. She records what the city sounds like so the version that gets erased still has a copy."
+    },
+    {
+      "id": "prop-mila-stopwatch",
+      "title": "Mila's Stopwatch",
+      "file": "props/prop-mila-stopwatch.png",
+      "owner": "mila",
+      "note": "Her grandfather's, chrome worn down to brass in places. She times everything with it, including things that are not races."
+    },
+    {
+      "id": "antek-map-tube",
+      "owner": "Antek",
+      "title": "The Map Tube",
+      "file": "props/prop-antek-map-tube.png",
+      "note": "Cardboard, brass cap, one strap. Holds the only printed copy of the old street plan."
+    },
+    {
+      "id": "wiktor-document-case",
+      "owner": "Wiktor",
+      "title": "The Document Case",
+      "file": "props/prop-wiktor-document-case.png",
+      "note": "Black leather, brass clasp, blank monogram. Money that expects to be obeyed."
+    },
+    {
+      "id": "stadium-ticket-stub",
+      "owner": "Kuba",
+      "title": "The Ticket Stub",
+      "file": "props/prop-stadium-ticket-stub.png",
+      "note": "A seat that no longer exists, kept anyway. The first physical proof that the map edits the city."
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "vehicle-warsaw-tram-1948",
+      "title": "Warsaw Tram, 1948",
+      "file": "vehicles/vehicle-warsaw-tram-1948.png",
+      "role": "The tram that should not be running",
+      "note": "Cream over deep red, wooden window frames, one round headlight. The episode-one tram is this one — which is the first thing that is wrong about the night, before anything else happens."
+    },
+    {
+      "id": "vehicle-kuba-repair-van",
+      "title": "Kuba's Repair Van",
+      "file": "vehicles/vehicle-kuba-repair-van.png",
+      "role": "The group's only real means of transport",
+      "note": "A 1970s box van repainted mustard over pale blue, both colours showing through. Roof rack, ladder, cable roll, one mismatched door. It starts on the third try, every time."
+    },
+    {
+      "id": "stadium-floodlight-rig",
+      "title": "Floodlight Rig",
+      "file": "vehicles/vehicle-stadium-floodlight-rig.png",
+      "role": "Stadium lighting head",
+      "note": "Six lamps on a steel gantry. Drawn from the plate so the light direction in every stadium scene is consistent."
+    }
+  ],
+  "conceptArt": [
+    {
+      "id": "early-skyline",
+      "title": "Skyline Silhouette Study",
+      "note": "An early, deliberately unfinished pass: the skyline reduced to flat silhouettes against a glowing gradient. It proved the composition read instantly — and that it said nothing about the characters, so the season moved down to the rooftops.",
+      "file": "concept-art/early-skyline.png"
+    },
+    {
+      "id": "palette-lock",
+      "title": "Palette Lock",
+      "note": "The colour key board that fixed the season. Five painted strips, one per character — amber for Zosia, olive for Kuba, red for Mila, navy for Antek, ochre for Nina — over one shared lighting rule: teal in shadow, amber in the light.",
+      "file": "concept-art/palette-lock.png"
+    },
+    {
+      "id": "stadium-skyline-dusk",
+      "title": "Stadium, Painted from the Plate",
+      "file": "concept-art/concept-stadium-skyline-dusk.png",
+      "note": "The aerial photograph pushed through the series palette: graphic masses, amber sun, teal shadow. How the plate becomes a background."
+    }
+  ],
+  "behindTheScenes": [
+    {
+      "id": "board-to-frame",
+      "title": "Board to Frame",
+      "image": "behind-the-scenes/process-board.png",
+      "note": "Rough board, colour keys, then the finished frame — the same pipeline for every scene in this package.",
+      "steps": [
+        "Write the beat in one sentence",
+        "Rough board: silhouette only, no faces",
+        "Colour key: two values, one accent",
+        "Style pass and paint over",
+        "Continuity check against the landmark list"
+      ],
+      "file": "behind-the-scenes/process-board.png"
+    },
+    {
+      "id": "lighting-study",
+      "title": "Lighting Study — One Rooftop, Three Lights",
+      "file": "behind-the-scenes/lighting-study.png",
+      "note": "The same composition lit three ways before a single frame was painted. Overcast for the quiet scenes, hard sunset for the confrontations, night practicals for the finale.",
+      "steps": [
+        "Block the geometry once",
+        "Light it three times, not repaint it three times",
+        "Pick the pass that serves the scene",
+        "Hand the chosen lighting rig to the background team"
+      ],
+      "image": "behind-the-scenes/lighting-study.png"
+    }
+  ],
+  "reference": [
+    {
+      "id": "national-stadium-aerial",
+      "title": "Reference Plate — National Stadium, aerial",
+      "file": "reference/reference-national-stadium-aerial.jpg",
+      "source": "photograph, supplied by the director",
+      "note": "The real thing, from the air: the woven white-and-red basket facade, the crown of masts, the green embankment above the river, and the city laid out behind. Everything drawn around this location is checked against this plate."
+    },
+    {
+      "id": "drone-srodmiescie",
+      "title": "Drone Plate — Śródmieście",
+      "note": "The photographic plate the whole visual development package is built on: Palace of Culture, Varso Tower, the station hall, the roundabout and the tram tracks.",
+      "file": "reference/drone-srodmiescie.png"
+    },
+    {
+      "id": "stadium-facade-study",
+      "title": "Reference Study — Facade weave",
+      "file": "reference/reference-stadium-facade-study.png",
+      "source": "painted study from the plate",
+      "note": "One curved bay of the basket weave, flat light, so the modelling team can read panel depth, joint direction and where the masts land."
+    }
+  ],
+  "poster": {
+    "id": "poster-warsaw-five",
+    "title": "Season 01 Poster",
+    "file": "poster/poster-warsaw-five-vertical.png",
+    "note": "The one-sheet. Five kids on a rooftop, the city behind them, the wind doing the rest. Cropped from the same rooftop rig as the key art so the characters and the skyline stay consistent."
+  },
+  "supporting": [
+    {
+      "id": "jadwiga",
+      "slug": "jadwiga-nowak",
+      "name": "Jadwiga Nowak",
+      "shortName": "Jadwiga",
+      "age": "78",
+      "role": "The Keeper",
+      "district": "Praga",
+      "file": "characters/portraits/jadwiga-nowak-portrait.png",
+      "logline": "Kuba's grandmother. She has seen this map before.",
+      "bio": "She has lived on the same street for fifty-eight years and has opinions about all of them. Jadwiga keeps the workshop's real inventory in her head, remembers which neighbours moved out and which were moved, and decides within four seconds whether a stranger is worth her time. She tells the children the truth in instalments."
+    },
+    {
+      "id": "halina",
+      "slug": "halina-wroblewska",
+      "name": "Halina Wróblewska",
+      "shortName": "Halina",
+      "age": "54",
+      "role": "The Clerk",
+      "district": "Śródmieście",
+      "file": "characters/portraits/halina-wroblewska-portrait.png",
+      "logline": "Runs the records office, and has been quietly photocopying the same file for years.",
+      "bio": "Professionally unimpressed, permanently tired, and the only adult in the building who knows the archive does not match the city. She cannot help them officially. She can leave a drawer unlocked, and she can be very slow to notice."
+    },
+    {
+      "id": "wiktor",
+      "slug": "wiktor-baran",
+      "name": "Wiktor Baran",
+      "shortName": "Wiktor",
+      "age": "17",
+      "role": "The Heir",
+      "district": "Śródmieście",
+      "file": "characters/portraits/wiktor-baran-portrait.png",
+      "logline": "Wants the same map the five want — but he wants the version where his family is still on it.",
+      "bio": "Polite, expensive, and faintly contemptuous of anyone who has to try. Wiktor is not lying about his history, which is what makes him dangerous: he has the documents, the money and the patience, and the only thing he is missing is the one person who can read the map."
+    }
+  ]
+}
