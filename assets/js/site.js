@@ -12,6 +12,11 @@ let DATA = null;
 /** @type {Record<string, {thumb:string,thumb2x:string,webp:string,width:number,height:number}>} */
 let MANIFEST = {};
 
+/** Act multimedia manifest (assets/data/media-manifest.json), generated from assets/media/acts/. */
+let MEDIA = { acts: {} };
+/** Currently open act number (1–3). */
+let CURRENT_ACT = 1;
+
 const $ = (sel, root = document) => /** @type {HTMLElement|null} */ (root.querySelector(sel));
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -104,6 +109,7 @@ const UI = {
     "nav.locations": "Locations",
     "nav.scenes": "Scenes",
     "nav.library": "Scenario library",
+    "nav.acts": "Acts",
     "nav.props": "Props",
     "nav.vehicles": "Vehicles",
     "nav.styles": "Style studies",
@@ -206,6 +212,7 @@ const UI = {
     "char.bodyAria": "View {name} full-body design full size",
     "char.turnaroundAria": "View the {name} four-view model sheet full size",
     "char.sheetAria": "View {name} — {label} full size",
+    "char.extras": "More frames",
     "alt.portraitOf": "Portrait of",
     "alt.characterPortrait": "Character portrait of",
     "alt.viewFull": "View {name} full size",
@@ -245,6 +252,7 @@ const UI = {
     "cat.Props": "Props",
     "cat.Vehicles": "Vehicles",
     "cat.Cast": "Cast",
+    "cat.Extras": "Extras",
     "cat.Cover": "Cover",
     "trait.Wants": "Wants",
     "trait.Fears": "Fears",
@@ -259,6 +267,15 @@ const UI = {
     "library.cast": "Cast",
     "scene.fullScenario": "Full screenplay (Markdown)",
     "scene.readFull": "Read the full scene",
+    "act.word": "Act",
+    "act.enter": "Enter the act",
+    "act.episodes": "Episodes {range}",
+    "act.media": "Multimedia",
+    "act.counts": "{v} videos · {i} images",
+    "act.episodeList": "Episodes in this act",
+    "act.themes": "Themes",
+    "act.mediaHint": "New frames and clips for this act appear here automatically — drop files into assets/media/acts/act-{n}/ and they publish with the next deploy.",
+    "act.openAria": "Open Act {n}: {title}",
   },
   pl: {
     "meta.title": "WARSAW FIVE — serial animowany · rozwój wizualny",
@@ -273,6 +290,7 @@ const UI = {
     "nav.locations": "Lokacje",
     "nav.scenes": "Sceny",
     "nav.library": "Biblioteka scenariusza",
+    "nav.acts": "Akty",
     "nav.props": "Rekwizyty",
     "nav.vehicles": "Pojazdy",
     "nav.styles": "Studia stylu",
@@ -375,6 +393,7 @@ const UI = {
     "char.bodyAria": "Zobacz projekt całej postaci {name} w pełnym rozmiarze",
     "char.turnaroundAria": "Zobacz planszę modelu {name} (cztery widoki) w pełnym rozmiarze",
     "char.sheetAria": "Zobacz {name} — {label} w pełnym rozmiarze",
+    "char.extras": "Więcej kadrów",
     "alt.portraitOf": "Portret",
     "alt.characterPortrait": "Portret postaci",
     "alt.viewFull": "Zobacz {name} w pełnym rozmiarze",
@@ -414,6 +433,7 @@ const UI = {
     "cat.Props": "Rekwizyty",
     "cat.Vehicles": "Pojazdy",
     "cat.Cast": "Obsada",
+    "cat.Extras": "Dodatki",
     "cat.Cover": "Okładka",
     "trait.Wants": "Chce",
     "trait.Fears": "Boi się",
@@ -428,6 +448,15 @@ const UI = {
     "library.cast": "Obsada",
     "scene.fullScenario": "Pełny scenariusz (Markdown)",
     "scene.readFull": "Przeczytaj pełną scenę",
+    "act.word": "Akt",
+    "act.enter": "Wejdź w akt",
+    "act.episodes": "Odcinki {range}",
+    "act.media": "Multimedia",
+    "act.counts": "{v} wideo · {i} obrazów",
+    "act.episodeList": "Odcinki w tym akcie",
+    "act.themes": "Motywy",
+    "act.mediaHint": "Nowe kadry i klipy dla tego aktu pojawią się tu automatycznie — wrzuć pliki do folderu assets/media/acts/act-{n}/, a opublikują się przy kolejnym wdrożeniu.",
+    "act.openAria": "Otwórz akt {n}: {title}",
   },
 };
 
@@ -644,6 +673,7 @@ function renderCharacters() {
                  </div>`
               : ''
           }
+          ${extrasBlock(c)}
           <dl class="trait-grid">${traits}</dl>
           <div class="profile-foot">
             <div class="palette" aria-label="${esc(t('char.paletteAria'))}">${palette}</div>
@@ -672,6 +702,24 @@ function sheetBlock(c, kind, label) {
       </div>
       <p class="sheet-note">${esc(sheet.note)}</p>
     </div>`;
+}
+
+function extrasBlock(c) {
+  const extras = c.extras || [];
+  if (!extras.length) return '';
+  const items = extras
+    .map((x, i) => `<figure class="extras-item">
+      <div class="extras-media" data-art="extra:${esc(c.id)}:${i}" tabindex="0" role="button"
+        aria-label="${esc(t('alt.viewFull', { name: c.name + ' — ' + x.title }))}">
+        ${fill(x.file, { alt: c.name + ' — ' + x.title, sizes: '(max-width: 720px) 45vw, 18vw' })}
+      </div>
+      <figcaption>${esc(x.title)}</figcaption>
+    </figure>`)
+    .join('');
+  return `<div class="extras-block">
+    <p class="extras-title">${t('char.extras')}</p>
+    <div class="extras-grid">${items}</div>
+  </div>`;
 }
 
 function renderSupport() {
@@ -796,7 +844,7 @@ function renderScenes() {
         }
         <div class="scene-body">
           <span class="scene-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-          <p class="scene-act">${esc(s.act || '')} · ${t('scene.word')} ${i + 1}</p>
+          <p class="scene-act">${actLink(s)} · ${t('scene.word')} ${i + 1}</p>
           <h3 class="scene-title">${esc(s.title)}</h3>
           <p class="scene-caption">${esc(s.caption)}</p>
           <p class="scene-meta">${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
@@ -1010,7 +1058,7 @@ function renderTeasers() {
           ${ep ? `<span class="teaser-badge">${esc(ep)}</span>` : ''}
         </div>
         <div class="teaser-body">
-          <p class="teaser-act">${esc(s.act || '')}${ep ? ' · ' + esc(ep) : ''}</p>
+          <p class="teaser-act">${actLink(s)}${ep ? ' · ' + esc(ep) : ''}</p>
           <h3 class="teaser-title">${esc(s.title)}</h3>
           <blockquote class="teaser-text">${esc(s.teaser || '')}</blockquote>
           <a class="text-link teaser-cta" href="#library-${esc(s.id)}">${t('teasers.cta')}</a>
@@ -1036,7 +1084,7 @@ function renderLibrary() {
           })}
         </div>
         <div class="library-body">
-          <p class="library-meta">${esc(s.act || '')} · ${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
+          <p class="library-meta">${actLink(s)} · ${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
           <h3 class="library-title">${esc(s.title)}</h3>
           <p class="library-synopsis">${esc(s.synopsis || s.caption || '')}</p>
           ${beatsHtml(s, 'library-beats')}
@@ -1048,6 +1096,182 @@ function renderLibrary() {
       </article>`;
     })
     .join('');
+}
+
+/* ---------- render: acts ------------------------------------------------- */
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+const roman = (n) => ROMAN[n - 1] || String(n);
+
+/** Act number from a scene's act label ("Act II" / "Akt II"). */
+function actNumberFromLabel(label) {
+  const romanMap = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+  const token = String(label || '').trim().split(/\s+/).pop();
+  return romanMap[token] || 1;
+}
+
+/** The act a scene belongs to (from DATA.acts episode ranges when present). */
+function actNumberOfScene(s) {
+  if (DATA && Array.isArray(DATA.acts) && s.episode != null) {
+    const found = DATA.acts.find((a) => (a.episodes || []).map(Number).includes(Number(s.episode)));
+    if (found) return Number(found.number);
+  }
+  return actNumberFromLabel(s.act);
+}
+
+/** Act definitions from the data, with a scene-derived fallback. */
+function actsData() {
+  if (DATA && Array.isArray(DATA.acts) && DATA.acts.length) return DATA.acts;
+  const map = new Map();
+  ((DATA && DATA.scenes) || []).forEach((s) => {
+    const n = actNumberOfScene(s);
+    if (!map.has(n)) map.set(n, []);
+    if (s.episode != null) map.get(n).push(Number(s.episode));
+  });
+  return [...map.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([n, eps]) => ({ number: n, episodes: eps.sort((a, b) => a - b), title: '', tagline: '', description: '', themes: [] }));
+}
+
+function actByNumber(n) {
+  return actsData().find((a) => Number(a.number) === Number(n)) || null;
+}
+
+/** Scenes of an act, in episode order. */
+function actScenes(a) {
+  const eps = (a.episodes || []).map(Number);
+  return [...((DATA && DATA.scenes) || [])]
+    .filter((s) => (eps.length ? eps.includes(Number(s.episode)) : actNumberOfScene(s) === Number(a.number)))
+    .sort((x, y) => (x.episode || 99) - (y.episode || 99));
+}
+
+function episodeRange(a) {
+  const eps = (a.episodes || []).map(Number);
+  if (!eps.length) return '';
+  return eps.length === 1 ? String(eps[0]) : `${eps[0]}–${eps[eps.length - 1]}`;
+}
+
+/** Inline button that enters an act (used in scene / teaser / library meta lines). */
+function actLink(s) {
+  const n = actNumberOfScene(s);
+  const a = actByNumber(n);
+  return `<button type="button" class="act-link" data-act="${n}" aria-label="${esc(t('act.openAria', { n, title: (a && a.title) || '' }))}">${esc(t('act.word'))} ${roman(n)}</button>`;
+}
+
+/** Multimedia for an act: manifest files (assets/media/acts/) + scene stills. */
+function actMedia(a) {
+  const n = Number(a.number);
+  const entry = (MEDIA && MEDIA.acts && (MEDIA.acts[String(n)] || MEDIA.acts[n])) || {};
+  return {
+    videos: Array.isArray(entry.videos) ? entry.videos : [],
+    images: Array.isArray(entry.images) ? entry.images : [],
+    stills: actScenes(a).filter((s) => !s.pending),
+  };
+}
+
+const VIDEO_TYPES = { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', m4v: 'video/mp4', ogv: 'video/ogg' };
+
+function actVideoHtml(v) {
+  const ext = String(v.src || '').split('.').pop().toLowerCase();
+  return `<figure class="act-video">
+    <video controls preload="none"${v.poster ? ` poster="${esc(v.poster)}"` : ''}>
+      <source src="${esc(v.src)}" type="${VIDEO_TYPES[ext] || 'video/mp4'}">
+    </video>
+    <figcaption>${esc(v.title || '')}</figcaption>
+  </figure>`;
+}
+
+function renderActs() {
+  const grid = $('#actGrid');
+  if (!grid || !DATA) return;
+  grid.innerHTML = actsData()
+    .map((a) => {
+      const n = Number(a.number);
+      const scenes = actScenes(a).filter((s) => !s.pending);
+      const collage = scenes
+        .slice(0, 3)
+        .map((s) => fill(s.file, { alt: '', sizes: '(max-width: 720px) 30vw, 22vw' }))
+        .join('');
+      return `<article class="act-card reveal${n === CURRENT_ACT ? ' is-active' : ''}">
+        ${collage ? `<div class="act-collage">${collage}</div>` : ''}
+        <div class="act-card-body">
+          <p class="act-card-eyebrow">${esc(t('act.word'))} ${roman(n)} · ${esc(t('act.episodes', { range: episodeRange(a) }))}</p>
+          <h3 class="act-card-title">${esc(a.title || '')}</h3>
+          <p class="act-card-tagline">${esc(a.tagline || '')}</p>
+          <button type="button" class="btn btn-ghost act-open" data-act="${n}" aria-pressed="${n === CURRENT_ACT}" aria-label="${esc(t('act.openAria', { n, title: a.title || '' }))}">${t('act.enter')}</button>
+        </div>
+      </article>`;
+    })
+    .join('');
+}
+
+function renderActDetail() {
+  const box = $('#actDetail');
+  if (!box || !DATA) return;
+  const a = actByNumber(CURRENT_ACT) || actsData()[0];
+  if (!a) { box.innerHTML = ''; return; }
+  const n = Number(a.number);
+  const scenes = actScenes(a);
+  const media = actMedia(a);
+  const desc = String(a.description || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const episodeRows = scenes
+    .map((s) => `<li><a class="act-episode" href="#library-${esc(s.id)}"><span class="act-episode-num">${esc(t('library.episode'))} ${esc(s.episode ?? '')}</span><span class="act-episode-title">${esc(s.title)}</span><span class="act-episode-teaser">${esc(s.teaser || '')}</span></a></li>`)
+    .join('');
+  const stillsHtml = media.stills
+    .map((s) => `<figure class="act-media-item">
+        <div class="act-media-frame" data-art="scene:${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(t('scene.viewFrame', { title: s.title }))}">${fill(s.file, { alt: s.title + ' — ' + s.caption, sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw' })}</div>
+        <figcaption>${esc(t('library.episode'))} ${esc(s.episode ?? '')} · ${esc(s.title)}</figcaption>
+      </figure>`)
+    .join('');
+  const imagesHtml = media.images
+    .map((im) => `<figure class="act-media-item"><img src="${esc(im.src)}" alt="${esc(im.title || '')}" loading="lazy" decoding="async"><figcaption>${esc(im.title || '')}</figcaption></figure>`)
+    .join('');
+  const videosHtml = media.videos.map(actVideoHtml).join('');
+  const imageCount = media.stills.length + media.images.length;
+  box.innerHTML = `<article class="act-detail-card" id="act-${n}">
+    <p class="act-detail-eyebrow">${esc(t('act.word'))} ${roman(n)} · ${esc(t('act.episodes', { range: episodeRange(a) }))}</p>
+    <h3 class="act-detail-title">${esc(a.title || '')}</h3>
+    ${a.tagline ? `<blockquote class="library-teaser act-detail-tagline">${esc(a.tagline)}</blockquote>` : ''}
+    ${desc.map((p) => `<p class="act-detail-desc">${esc(p)}</p>`).join('')}
+    ${a.themes && a.themes.length ? `<div class="act-themes" aria-label="${esc(t('act.themes'))}">${a.themes.map((th) => `<span class="cast-chip">${esc(th)}</span>`).join('')}</div>` : ''}
+    ${episodeRows ? `<h4 class="act-subhead">${t('act.episodeList')}</h4><ul class="act-episodes">${episodeRows}</ul>` : ''}
+    <h4 class="act-subhead">${t('act.media')}</h4>
+    <p class="act-media-counts">${esc(t('act.counts', { v: media.videos.length, i: imageCount }))}</p>
+    ${videosHtml ? `<div class="act-video-grid">${videosHtml}</div>` : ''}
+    ${stillsHtml || imagesHtml ? `<div class="act-media-grid">${stillsHtml}${imagesHtml}</div>` : ''}
+    <p class="act-media-hint">${esc(t('act.mediaHint', { n }))}</p>
+  </article>`;
+}
+
+/** Open an act: re-render cards + detail, persist ?act=, scroll to the detail. */
+function selectAct(n, scroll = true) {
+  const num = Number(n);
+  if (!actByNumber(num)) return;
+  CURRENT_ACT = num;
+  renderActs();
+  renderActDetail();
+  wireReveals();
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.set('act', String(num));
+    window.history.replaceState(null, '', u.toString());
+  } catch (e) { /* ignore */ }
+  if (scroll) {
+    const el = $('#actDetail');
+    try { el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ }
+  }
+}
+
+/** Initial act from ?act= / #act-N deep links. */
+function initialAct() {
+  try {
+    const u = new URL(window.location.href);
+    const q = Number(u.searchParams.get('act'));
+    if (q >= 1) return q;
+    const m = u.hash.match(/^#act-(\d+)$/);
+    if (m) return Number(m[1]);
+  } catch (e) { /* ignore */ }
+  return 1;
 }
 
 /* ---------- render: gallery --------------------------------------------- */
@@ -1077,6 +1301,8 @@ function buildIndex() {
   (DATA.props || []).forEach((i) => push(i.file, i.title, i.note, 'Props'));
   (DATA.vehicles || []).forEach((i) => push(i.file, i.title, i.role, 'Vehicles'));
   (DATA.supporting || []).forEach((i) => push(i.file, i.name, i.role + ' · ' + i.logline, 'Cast'));
+  DATA.characters.forEach((c) => (c.extras || []).forEach((x) => push(x.file, c.name + ' — ' + x.title, x.title, 'Extras')));
+  (DATA.groupArt || []).forEach((x) => push(x.file, x.title, x.title, 'Extras'));
   if (DATA.poster) push(DATA.poster.file, DATA.poster.title, DATA.poster.note, 'Cover');
   push('cover/key-art-warsaw-dusk.png', t('gal.keyArtTitle'), t('gal.keyArtCaption'), 'Cover');
   return out;
@@ -1301,6 +1527,14 @@ function collectionFor(token) {
     items.push(entry(c.turnaround.file, c.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters'));
     return { items, index: items.length - 1 };
   }
+  const extraMatch = token.match(/^extra:([^:]+):(\d+)$/);
+  if (extraMatch) {
+    const ec = DATA.characters.find((x) => x.id === extraMatch[1]);
+    if (ec && ec.extras && ec.extras.length) {
+      const items = ec.extras.map((x) => entry(x.file, ec.name + ' — ' + x.title, x.title, 'Extras'));
+      return { items, index: Math.min(Number(extraMatch[2]) || 0, items.length - 1) };
+    }
+  }
   const sheetMatch = token.match(/^sheet:([^:]+):(poses|expressions)$/);
   if (sheetMatch) {
     const sc2 = DATA.characters.find((x) => x.id === sheetMatch[1]);
@@ -1504,6 +1738,16 @@ function wireNav() {
     toggle?.setAttribute('aria-expanded', 'false');
   });
 
+  // Act cards + act labels → open that act (delegated, survives re-renders)
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof HTMLElement)) return;
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    selectAct(btn.dataset.act);
+    nav?.classList.remove('is-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+  });
+
   // Active section in the nav
   const links = $$('#siteNav a');
   const sections = links
@@ -1553,6 +1797,8 @@ function renderAll() {
   renderScenes();
   renderTeasers();
   renderLibrary();
+  renderActs();
+  renderActDetail();
   renderBackgrounds();
   renderProps();
   renderVehicles();
@@ -1568,6 +1814,7 @@ function renderAll() {
 
 async function boot() {
   LANG = detectLang();
+  CURRENT_ACT = initialAct();
   const year = new Date().getFullYear();
   const y1 = $('#year');
   const y2 = $('#year2');
@@ -1575,15 +1822,17 @@ async function boot() {
   if (y2) y2.textContent = String(year);
 
   try {
-    const [dataRes, manifestRes] = await Promise.all([
+    const [dataRes, manifestRes, mediaRes] = await Promise.all([
       fetch('assets/data/project.json', { cache: 'no-cache' }),
       fetch('assets/js/image-manifest.json', { cache: 'no-cache' }),
+      fetch('assets/data/media-manifest.json', { cache: 'no-cache' }),
     ]);
     if (!dataRes.ok) throw new Error('project.json ' + dataRes.status);
     DATA = await dataRes.json();
     RAW = DATA;
     applyLangToData();
     MANIFEST = manifestRes.ok ? await manifestRes.json() : {};
+    MEDIA = mediaRes.ok ? await mediaRes.json() : { acts: {} };
   } catch (err) {
     console.error('[warsaw-five] failed to load data', err);
     const main = $('#main');

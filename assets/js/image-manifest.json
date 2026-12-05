@@ -119,6 +119,190 @@
     "width": 1408,
     "height": 768
   },
+  "characters/extras/antek-zielinski/antek-kid-fullbody.png": {
+    "src": "assets/img/characters/extras/antek-zielinski/antek-kid-fullbody.png",
+    "thumb": "assets/thumbs/characters/extras/antek-zielinski/antek-kid-fullbody.webp",
+    "thumb2x": "assets/thumbs/characters/extras/antek-zielinski/antek-kid-fullbody@2x.webp",
+    "webp": "assets/img-webp/characters/extras/antek-zielinski/antek-kid-fullbody.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/antek-zielinski/antek-kid-portrait-map.png": {
+    "src": "assets/img/characters/extras/antek-zielinski/antek-kid-portrait-map.png",
+    "thumb": "assets/thumbs/characters/extras/antek-zielinski/antek-kid-portrait-map.webp",
+    "thumb2x": "assets/thumbs/characters/extras/antek-zielinski/antek-kid-portrait-map@2x.webp",
+    "webp": "assets/img-webp/characters/extras/antek-zielinski/antek-kid-portrait-map.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/group/kids-group-street-dawn.png": {
+    "src": "assets/img/characters/extras/group/kids-group-street-dawn.png",
+    "thumb": "assets/thumbs/characters/extras/group/kids-group-street-dawn.webp",
+    "thumb2x": "assets/thumbs/characters/extras/group/kids-group-street-dawn@2x.webp",
+    "webp": "assets/img-webp/characters/extras/group/kids-group-street-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "characters/extras/group/kids-group-studio.png": {
+    "src": "assets/img/characters/extras/group/kids-group-studio.png",
+    "thumb": "assets/thumbs/characters/extras/group/kids-group-studio.webp",
+    "thumb2x": "assets/thumbs/characters/extras/group/kids-group-studio@2x.webp",
+    "webp": "assets/img-webp/characters/extras/group/kids-group-studio.webp",
+    "width": 1408,
+    "height": 768
+  },
+  "characters/extras/kuba-nowak/kuba-kid-fixing-bike.png": {
+    "src": "assets/img/characters/extras/kuba-nowak/kuba-kid-fixing-bike.png",
+    "thumb": "assets/thumbs/characters/extras/kuba-nowak/kuba-kid-fixing-bike.webp",
+    "thumb2x": "assets/thumbs/characters/extras/kuba-nowak/kuba-kid-fixing-bike@2x.webp",
+    "webp": "assets/img-webp/characters/extras/kuba-nowak/kuba-kid-fixing-bike.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/kuba-nowak/kuba-kid-fullbody.png": {
+    "src": "assets/img/characters/extras/kuba-nowak/kuba-kid-fullbody.png",
+    "thumb": "assets/thumbs/characters/extras/kuba-nowak/kuba-kid-fullbody.webp",
+    "thumb2x": "assets/thumbs/characters/extras/kuba-nowak/kuba-kid-fullbody@2x.webp",
+    "webp": "assets/img-webp/characters/extras/kuba-nowak/kuba-kid-fullbody.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/kuba-nowak/kuba-kid-portrait-wrench.png": {
+    "src": "assets/img/characters/extras/kuba-nowak/kuba-kid-portrait-wrench.png",
+    "thumb": "assets/thumbs/characters/extras/kuba-nowak/kuba-kid-portrait-wrench.webp",
+    "thumb2x": "assets/thumbs/characters/extras/kuba-nowak/kuba-kid-portrait-wrench@2x.webp",
+    "webp": "assets/img-webp/characters/extras/kuba-nowak/kuba-kid-portrait-wrench.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-hurdle-jump.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-hurdle-jump.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-hurdle-jump.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-hurdle-jump@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-hurdle-jump.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-kid-sprint.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-kid-sprint.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-kid-sprint.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-kid-sprint@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-kid-sprint.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-pointing-ahead.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-pointing-ahead.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-pointing-ahead.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-pointing-ahead@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-pointing-ahead.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-portrait-determined.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-portrait-determined.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-portrait-determined.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-portrait-determined@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-portrait-determined.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-portrait-laughing.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-portrait-laughing.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-portrait-laughing.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-portrait-laughing@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-portrait-laughing.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-rooftop-balance.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-rooftop-balance.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-rooftop-balance.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-rooftop-balance@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-rooftop-balance.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "characters/extras/mila-kowalczyk/mila-rooftop-vault.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-rooftop-vault.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-rooftop-vault.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-rooftop-vault@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-rooftop-vault.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "characters/extras/mila-kowalczyk/mila-sprint-start.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-sprint-start.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-sprint-start.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-sprint-start@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-sprint-start.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-stopwatch.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-stopwatch.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-stopwatch.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-stopwatch@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-stopwatch.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-stretch.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-stretch.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-stretch.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-stretch@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-stretch.webp",
+    "width": 1376,
+    "height": 768
+  },
+  "characters/extras/mila-kowalczyk/mila-track-dawn.png": {
+    "src": "assets/img/characters/extras/mila-kowalczyk/mila-track-dawn.png",
+    "thumb": "assets/thumbs/characters/extras/mila-kowalczyk/mila-track-dawn.webp",
+    "thumb2x": "assets/thumbs/characters/extras/mila-kowalczyk/mila-track-dawn@2x.webp",
+    "webp": "assets/img-webp/characters/extras/mila-kowalczyk/mila-track-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "characters/extras/nina-sokolowska/nina-kid-fullbody.png": {
+    "src": "assets/img/characters/extras/nina-sokolowska/nina-kid-fullbody.png",
+    "thumb": "assets/thumbs/characters/extras/nina-sokolowska/nina-kid-fullbody.webp",
+    "thumb2x": "assets/thumbs/characters/extras/nina-sokolowska/nina-kid-fullbody@2x.webp",
+    "webp": "assets/img-webp/characters/extras/nina-sokolowska/nina-kid-fullbody.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/extras/nina-sokolowska/nina-kid-portrait-recorder.png": {
+    "src": "assets/img/characters/extras/nina-sokolowska/nina-kid-portrait-recorder.png",
+    "thumb": "assets/thumbs/characters/extras/nina-sokolowska/nina-kid-portrait-recorder.webp",
+    "thumb2x": "assets/thumbs/characters/extras/nina-sokolowska/nina-kid-portrait-recorder@2x.webp",
+    "webp": "assets/img-webp/characters/extras/nina-sokolowska/nina-kid-portrait-recorder.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/extras/zosia-wisniewska/zosia-kid-chalk-street.png": {
+    "src": "assets/img/characters/extras/zosia-wisniewska/zosia-kid-chalk-street.png",
+    "thumb": "assets/thumbs/characters/extras/zosia-wisniewska/zosia-kid-chalk-street.webp",
+    "thumb2x": "assets/thumbs/characters/extras/zosia-wisniewska/zosia-kid-chalk-street@2x.webp",
+    "webp": "assets/img-webp/characters/extras/zosia-wisniewska/zosia-kid-chalk-street.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/extras/zosia-wisniewska/zosia-kid-fullbody.png": {
+    "src": "assets/img/characters/extras/zosia-wisniewska/zosia-kid-fullbody.png",
+    "thumb": "assets/thumbs/characters/extras/zosia-wisniewska/zosia-kid-fullbody.webp",
+    "thumb2x": "assets/thumbs/characters/extras/zosia-wisniewska/zosia-kid-fullbody@2x.webp",
+    "webp": "assets/img-webp/characters/extras/zosia-wisniewska/zosia-kid-fullbody.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/extras/zosia-wisniewska/zosia-kid-portrait-sketchbook.png": {
+    "src": "assets/img/characters/extras/zosia-wisniewska/zosia-kid-portrait-sketchbook.png",
+    "thumb": "assets/thumbs/characters/extras/zosia-wisniewska/zosia-kid-portrait-sketchbook.webp",
+    "thumb2x": "assets/thumbs/characters/extras/zosia-wisniewska/zosia-kid-portrait-sketchbook@2x.webp",
+    "webp": "assets/img-webp/characters/extras/zosia-wisniewska/zosia-kid-portrait-sketchbook.webp",
+    "width": 768,
+    "height": 1376
+  },
   "characters/full-body/antek-zielinski-full-body.png": {
     "src": "assets/img/characters/full-body/antek-zielinski-full-body.png",
     "thumb": "assets/thumbs/characters/full-body/antek-zielinski-full-body.webp",

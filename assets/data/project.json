@@ -120,7 +120,24 @@
       "epithet_pl": "Rysuje to, co widzi — i to, czego się boi",
       "logline_pl": "Jedyna, która zauważa, że miasto się zmienia, bo rysuje je codziennie.",
       "bio_pl": "Zosia zapełnia szkicowniki szybciej, niż rodzina zdąża je kupować. Mapuje Warszawę ręcznie — przystanki tramwajowe, kruszący się tynk, dokładny kolor nieba o 16:00 w listopadzie. Kiedy jej rysunki zaczynają nie zgadzać się z prawdziwym miastem, ona pierwsza to widzi — i ostatnia, której się wierzy.",
-      "voice_pl": "Szybki, ciepły, przeprasza w połowie zdania, a potem mówi najcelniejszą rzecz w pokoju."
+      "voice_pl": "Szybki, ciepły, przeprasza w połowie zdania, a potem mówi najcelniejszą rzecz w pokoju.",
+      "extras": [
+        {
+          "file": "characters/extras/zosia-wisniewska/zosia-kid-portrait-sketchbook.png",
+          "title": "Hugging her sketchbook",
+          "title_pl": "Przytulająca szkicownik"
+        },
+        {
+          "file": "characters/extras/zosia-wisniewska/zosia-kid-fullbody.png",
+          "title": "Little artist",
+          "title_pl": "Mała artystka"
+        },
+        {
+          "file": "characters/extras/zosia-wisniewska/zosia-kid-chalk-street.png",
+          "title": "Drawing a street in chalk",
+          "title_pl": "Rysuje ulicę kredą"
+        }
+      ]
     },
     {
       "id": "kuba",
@@ -194,7 +211,24 @@
       "epithet_pl": "Naprawia wszystko poza tym, co naprawdę ważne",
       "logline_pl": "Warsztat jego dziadka kryje pierwszy prawdziwy trop.",
       "bio_pl": "Kuba potrafi przywrócić radio z lat 70. do życia spinaczem i pogardą. Prowadzi warsztat naprawczy w garażu po praskiej stronie, bierze tylko gotówkę i nie pyta, skąd pochodzą rzeczy. Warsztat — i księga prowadzona przez jego dziadka — okazuje się osią, wokół której obraca się cała tajemnica.",
-      "voice_pl": "Suchy, niski, odpowiedzi jednolinijkowe. Łatwiej mu rozmawiać z przedmiotami niż z ludźmi."
+      "voice_pl": "Suchy, niski, odpowiedzi jednolinijkowe. Łatwiej mu rozmawiać z przedmiotami niż z ludźmi.",
+      "extras": [
+        {
+          "file": "characters/extras/kuba-nowak/kuba-kid-portrait-wrench.png",
+          "title": "Little tinkerer",
+          "title_pl": "Mały majsterkowicz"
+        },
+        {
+          "file": "characters/extras/kuba-nowak/kuba-kid-fullbody.png",
+          "title": "Thumbs up",
+          "title_pl": "Kciuk w górę"
+        },
+        {
+          "file": "characters/extras/kuba-nowak/kuba-kid-fixing-bike.png",
+          "title": "Fixing a bike",
+          "title_pl": "Naprawia rower"
+        }
+      ]
     },
     {
       "id": "mila",
@@ -268,7 +302,64 @@
       "epithet_pl": "Zna każdy skrót, bo przebiegła je wszystkie",
       "logline_pl": "Jedyna, która fizycznie potrafi dotrzymać kroku mapie.",
       "bio_pl": "Mila trenuje sześć dni w tygodniu do mistrzostw miasta, w które sama nie jest pewna, czy jeszcze wierzy. Zna Warszawę po nachyleniu — które przejście podziemne zalewa, które podwórko ucina wiatr, która klatka schodowa ma czterdzieści jeden stopni. Jest silnikiem grupy i jej sumieniem — i jest wyczerpana w sposób, o którym nikomu nie powiedziała.",
-      "voice_pl": "Ucinany, bezpośredni, gdy jest zdenerwowana, liczy pod nosem."
+      "voice_pl": "Ucinany, bezpośredni, gdy jest zdenerwowana, liczy pod nosem.",
+      "extras": [
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-sprint-start.png",
+          "title": "Sprint start",
+          "title_pl": "Start sprinterski"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-hurdle-jump.png",
+          "title": "Hurdle jump",
+          "title_pl": "Skok przez płotek"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-rooftop-vault.png",
+          "title": "Rooftop vault",
+          "title_pl": "Przeskok na dachu"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-portrait-determined.png",
+          "title": "Determined portrait",
+          "title_pl": "Portret determinacji"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-portrait-laughing.png",
+          "title": "Laughing portrait",
+          "title_pl": "Portret ze śmiechem"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-stretch.png",
+          "title": "Quad stretch",
+          "title_pl": "Rozciąganie czwórki"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-stopwatch.png",
+          "title": "Checking the time",
+          "title_pl": "Sprawdzanie czasu"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-pointing-ahead.png",
+          "title": "This way!",
+          "title_pl": "Tędy!"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-track-dawn.png",
+          "title": "Track at dawn",
+          "title_pl": "Bieżnia o świcie"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-rooftop-balance.png",
+          "title": "Balancing at night",
+          "title_pl": "Równowaga nocą"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-kid-sprint.png",
+          "title": "Little Mila, sprint start",
+          "title_pl": "Mała Mila, start sprinterski"
+        }
+      ]
     },
     {
       "id": "antek",
@@ -342,7 +433,19 @@
       "epithet_pl": "Najmłodszy, najmniejszy i jedyny, kto czyta przypisy",
       "logline_pl": "Potrafi wymienić z pamięci każdy budynek z planu ulic z 1938 roku.",
       "bio_pl": "Antek to typ dziecka, które dla zabawy uczy się na pamięć rozkładów jazdy tramwajów, a potem za to przeprasza. W plecaku nosi złożony plan miasta, a w głowie drugi, starszy plan — Warszawę, której nie ma na żadnej obecnej mapie. To on zdaje sobie sprawę, że tajemnica jest zapisana w lukach.",
-      "voice_pl": "Precyzyjny, trochę bez tchu, przytacza daty, a potem sprawdza, czy komuś to nie przeszkadzało."
+      "voice_pl": "Precyzyjny, trochę bez tchu, przytacza daty, a potem sprawdza, czy komuś to nie przeszkadzało.",
+      "extras": [
+        {
+          "file": "characters/extras/antek-zielinski/antek-kid-portrait-map.png",
+          "title": "Little cartographer",
+          "title_pl": "Mały kartograf"
+        },
+        {
+          "file": "characters/extras/antek-zielinski/antek-kid-fullbody.png",
+          "title": "A map taller than him",
+          "title_pl": "Mapa wyższa od niego"
+        }
+      ]
     },
     {
       "id": "nina",
@@ -416,7 +519,31 @@
       "epithet_pl": "Nagrywa wszystko, żeby niczego nie dało się wymazać dwukrotnie",
       "logline_pl": "Kasety, które zbiera, są pamięcią utraconą przez miasto.",
       "bio_pl": "Nina pracuje za ladą w sklepie z używaną odzieżą swojej ciotki i nagrywa wszystko — hałas ulicy, rozmowy ze starszymi sąsiadami, dźwięk podwórka o drugiej w nocy. Jest archiwum grupy i jej sceptyczką: jedyną, która pyta, komu zależy na historii, za którą gonją.",
-      "voice_pl": "Niski i rozbawiony, rzuca druzgocące pytanie i pozwala mu wybrzmieć."
+      "voice_pl": "Niski i rozbawiony, rzuca druzgocące pytanie i pozwala mu wybrzmieć.",
+      "extras": [
+        {
+          "file": "characters/extras/nina-sokolowska/nina-kid-portrait-recorder.png",
+          "title": "Recording everything",
+          "title_pl": "Nagrywa wszystko"
+        },
+        {
+          "file": "characters/extras/nina-sokolowska/nina-kid-fullbody.png",
+          "title": "Young reporter",
+          "title_pl": "Młoda reporterka"
+        }
+      ]
+    }
+  ],
+  "groupArt": [
+    {
+      "file": "characters/extras/group/kids-group-studio.png",
+      "title": "The five, age ten",
+      "title_pl": "Piątka, dziesięć lat"
+    },
+    {
+      "file": "characters/extras/group/kids-group-street-dawn.png",
+      "title": "Walking into the sunrise",
+      "title_pl": "Idą w stronę wschodu słońca"
     }
   ],
   "locations": [
@@ -2163,6 +2290,83 @@
       "script": "EXT. ROOFTOP OBSERVATION DECK, ŚRÓDMIEŚCIE — NIGHT\nEight people at a glass rail. The city below them in a single grid of amber windows.\nANTEK: (counting, quiet) Forty-one.\nMILA: Forty-three. You missed the two behind the stadium.\nNINA: (recording, not looking) Note the time. Nobody is crying, which is a surprise.\nWANDA: (to nobody in particular) I've driven past this view for thirty-one years and never once stood and looked at it.\nTOMASZ: (pointing down into the grid) There. You can see it from up here. It's just a hole.\nSOWA: (hands in pockets) It's not a hole. It's an address.\nZOSIA: (sketchbook open against the rail, pencil moving) Then we draw the address and not the hole.\nNobody answers her. The city keeps humming. The pencil keeps going.",
       "script_pl": "ZEWN. TARAS WIDOKOWY, ŚRÓDMIEŚCIE — NOC\nOsiem osób przy szklanej balustradzie. Pod nimi miasto w jednej siatce bursztynowych okien.\nANTEK: (liczy cicho) Czterdzieści jeden.\nMILA: Czterdzieści trzy. Nie doliczyłeś dwóch za stadionem.\nNINA: (nagrywa, nie patrząc) Zapisz godzinę. Nikt nie płacze, co jest zaskoczeniem.\nWANDA: (do nikogo konkretnego) Trzydzieści jeden lat mijam ten widok i ani raz nie stanęłam, żeby na niego popatrzeć.\nTOMASZ: (wskazuje w głąb siatki) Tu. Widać z góry. To po prostu dziura.\nSOWA: (ręce w kieszeniach) To nie dziura. To adres.\nZOSIA: (szkicownik przy balustradzie, ołówek w ruchu) To narysujmy adres, a nie dziurę.\nNikt jej nie odpowiada. Miasto dalej szumi. Ołówek dalej idzie.",
       "image": "scenes/scene-37-the-deck.png"
+    }
+  ],
+  "acts": [
+    {
+      "number": 1,
+      "title": "The City Draws",
+      "title_pl": "Miasto rysuje",
+      "episodes": [
+        1,
+        2,
+        3
+      ],
+      "tagline": "A tram that should not be running. A ledger that should not exist. A city that has started drawing back.",
+      "tagline_pl": "Tramwaj, który nie powinien jeździć. Księga, która nie powinna istnieć. Miasto, które zaczęło rysować z powrotem.",
+      "description": "Five teenagers who have never been in the same room end up in the same night tram — a heritage number 4 that should not be running at 1 a.m., crossing a bridge that is not on any map they own. Zosia's sketchbook begins to draw streets nobody printed, and the pencil moves before she does.\n\nIn Kuba's workshop the second discovery waits in a drawer: his grandfather's ledger, seventy years of Warsaw drawn by hand, street by street, its last page dated next week. In the city archive, Halina pulls a file that should never have been unlocked — proof that someone has been quietly photocopying the evidence for years. Act I is the discovery arc: five strangers become a group, and the question stops being whether the map is real. It becomes who has been erasing it — and why.",
+      "description_pl": "Pięcioro nastolatków, które nigdy nie były w jednym pokoju, trafia do tego samego nocnego tramwaju — zabytkowej „czwórki”, która o 1:00 w nocy nie powinna jeździć i przekracza most, którego nie ma na żadnej ich mapie. Szkicownik Zosi zaczyna rysować ulice, których nikt nie wydrukował, a ołówek porusza się, zanim zrobi to ona.\n\nW warsztacie Kuby w szufladzie czeka drugie odkrycie: księga jego dziadka — siedemdziesiąt lat Warszawy narysowanych ręcznie, ulica po ulicy, z ostatnią stroną datowaną na przyszły tydzień. W archiwum miejskim Halina wyciąga akta, które nigdy nie powinny być odblokowane — dowód, że ktoś od lat po cichu kseruje ślady. Akt I to łuk odkrycia: pięcioro obcych staje się grupą, a pytanie brzmi już nie „czy mapa jest prawdziwa”, lecz „kto ją wymazuje — i dlaczego”.",
+      "themes": [
+        "Discovery",
+        "The erased city",
+        "First trust"
+      ],
+      "themes_pl": [
+        "Odkrycie",
+        "Wymazane miasto",
+        "Pierwsze zaufanie"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Five Versions of Warsaw",
+      "title_pl": "Pięć wersji Warszawy",
+      "episodes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "tagline": "The first real fight. The first drawing that stayed drawn. The map room under the courtyard.",
+      "tagline_pl": "Pierwsza prawdziwa kłótnia. Pierwszy rysunek, który został narysowany. Pokój map pod podwórkiem.",
+      "description": "On a Praga rooftop the five have their first real fight: is the map a game, a hoax, or a warning? Each of them carries a different Warsaw — and under them, one lit street goes dark. Then Zosia draws a street that is not on any map, and it stays drawn: not on the page, but in the city outside her window. The series turns.\n\nUnder a Śródmieście courtyard the group finds the map room — every Warsaw anyone ever drew, pinned over each other, one layer still wet. Jadwiga's memory, the river that keeps what the city forgets, empty stadium seats and the space under the stadium pull the mystery wider: the map is not one drawing but seventy years of them, and someone is still adding layers. Act II is the conflict arc — the group splits over what the map means, and Zosia has to decide whether her pencil is proof or a weapon.",
+      "description_pl": "Na dachu na Pradze piątka ma pierwszą prawdziwą kłótnię: czy mapa to gra, mistyfikacja, czy ostrzeżenie? Każde z nich niesie inną Warszawę — a pod nimi jedna oświetlona ulica gaśnie. Potem Zosia rysuje ulicę, której nie ma na żadnej mapie, i ona zostaje narysowana: nie na stronie, lecz w mieście za jej oknem. Serial skręca.\n\nPod podwórkiem w Śródmieściu grupa znajduje pokój map — każdą Warszawę, jaką kiedykolwiek narysowano, przypiętą jedna na drugą, z jedną warstwą jeszcze mokrą. Pamięć Jadwigi, rzeka, która trzyma to, co miasto zapomina, puste miejsca na stadionie i przestrzeń pod stadionem poszerzają tajemnicę: mapa to nie jeden rysunek, lecz siedemdziesiąt lat rysunków — i ktoś wciąż dokłada warstwy. Akt II to łuk konfliktu: grupa dzieli się co do znaczenia mapy, a Zosia musi zdecydować, czy jej ołówek jest dowodem, czy bronią.",
+      "themes": [
+        "Conflict",
+        "Drawing the city",
+        "The map room"
+      ],
+      "themes_pl": [
+        "Konflikt",
+        "Rysowanie miasta",
+        "Pokój map"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Second Map",
+      "title_pl": "Druga mapa",
+      "episodes": [
+        10,
+        11,
+        12
+      ],
+      "tagline": "The map draws a street nobody printed — and this time, Zosia is not holding the pen.",
+      "tagline_pl": "Mapa rysuje ulicę, której nikt nie wydrukował — i tym razem Zosia nie trzyma pióra.",
+      "description": "On the stadium concourse the map draws a new street on the floor — and this time Zosia is not the one drawing. The river gives back what it kept, the empty seats fill with the city's missing streets, and the five finally understand the ledger's last page: it was never a prediction. It was an invitation, dated seventy years too late for the people who started it.\n\nAct III is the choice arc. To finish the map, the five have to trust each other with the only thing none of them can draw — the truth about their own streets, their own families, and the version of Warsaw each of them has been protecting. The season ends where it began, on a rooftop at dawn: nobody says anything. Nobody has to. The second map is open, and Season 02 will draw what they choose to put on it.",
+      "description_pl": "Na poziomie pod trybunami stadionu mapa rysuje na podłodze nową ulicę — i tym razem to nie Zosia rysuje. Rzeka oddaje to, co trzymała, puste miejsca zapełniają się brakującymi ulicami miasta, a piątka wreszcie rozumie ostatnią stronę księgi: nigdy nie była przepowiednią. Była zaproszeniem, datowanym o siedemdziesiąt lat za późno dla tych, którzy je zaczęli.\n\nAkt III to łuk wyboru. Aby dokończyć mapę, piątka musi zaufać sobie w jedynej sprawie, której żadne z nich nie umie narysować — prawdzie o własnych ulicach, własnych rodzinach i wersji Warszawy, którą każde z nich chroniło. Sezon kończy się tam, gdzie się zaczął: na dachu o świcie. Nikt nic nie mówi. Nikt nie musi. Druga mapa jest otwarta, a sezon 02 narysuje to, co zdecydują na niej umieścić.",
+      "themes": [
+        "Choice",
+        "The river remembers",
+        "Dawn"
+      ],
+      "themes_pl": [
+        "Wybór",
+        "Rzeka pamięta",
+        "Świt"
+      ]
     }
   ],
   "styles": [

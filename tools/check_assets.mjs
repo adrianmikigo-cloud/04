@@ -50,6 +50,10 @@ data.characters.filter((c) => c.sheets).forEach((c) => {
 data.characters.filter((c) => c.expression).forEach((c) =>
   expected.push([c.expression.file, `expression: ${c.name}`])
 );
+data.characters.forEach((c) =>
+  (c.extras || []).forEach((x) => expected.push([x.file, `extra: ${c.name} — ${x.title}`]))
+);
+(data.groupArt || []).forEach((x) => expected.push([x.file, `group art: ${x.title}`]));
 if (data.poster) expected.push([data.poster.file, 'poster']);
 data.behindTheScenes.forEach((i) => expected.push([i.file || `behind-the-scenes/${i.id}.png`, `process: ${i.title}`]));
 data.reference.forEach((i) => expected.push([i.file || `reference/${i.id}.png`, `reference: ${i.title}`]));

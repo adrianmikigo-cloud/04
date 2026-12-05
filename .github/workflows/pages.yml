@@ -1,7 +1,8 @@
 # Deploy the fully static WARSAW FIVE site to GitHub Pages.
-# The site needs no build step: index.html + assets/ are served as-is
-# (see README.md). This matches the Pages configuration already enabled
-# on this repository (build_type: workflow).
+# The site needs no build step: index.html + assets/ are served as-is,
+# except that tools/build_media.py regenerates the act multimedia manifest
+# from assets/media/acts/ before upload (see README.md). This matches the
+# Pages configuration already enabled on this repository (build_type: workflow).
 name: Deploy static content to Pages
 
 on:
@@ -27,6 +28,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build act media manifest
+        # Scans assets/media/acts/act-*/ so dropped-in frames/clips publish
+        # automatically; the committed manifest is just a fallback.
+        run: python3 tools/build_media.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

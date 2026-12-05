@@ -22,6 +22,39 @@ _Dokument generowany automatycznie z `assets/data/project.json` przez `tools/bui
 - **Tomasz Wróbel** (Hydraulik, Wola) — Otworzył każdą ścianę na Woli oprócz tej, która się liczy — i dokładnie wie, która to.
 - **Wanda Rutkowska** (Motornicza, Wola) — Od trzydziestu jeden lat prowadzi czwórkę i ani raz nie było jej w rozkładzie.
 
+## Akty sezonu
+
+
+### Akt I — Miasto rysuje (Odcinek 1–3)
+
+> Tramwaj, który nie powinien jeździć. Księga, która nie powinna istnieć. Miasto, które zaczęło rysować z powrotem.
+
+Pięcioro nastolatków, które nigdy nie były w jednym pokoju, trafia do tego samego nocnego tramwaju — zabytkowej „czwórki”, która o 1:00 w nocy nie powinna jeździć i przekracza most, którego nie ma na żadnej ich mapie. Szkicownik Zosi zaczyna rysować ulice, których nikt nie wydrukował, a ołówek porusza się, zanim zrobi to ona.
+
+W warsztacie Kuby w szufladzie czeka drugie odkrycie: księga jego dziadka — siedemdziesiąt lat Warszawy narysowanych ręcznie, ulica po ulicy, z ostatnią stroną datowaną na przyszły tydzień. W archiwum miejskim Halina wyciąga akta, które nigdy nie powinny być odblokowane — dowód, że ktoś od lat po cichu kseruje ślady. Akt I to łuk odkrycia: pięcioro obcych staje się grupą, a pytanie brzmi już nie „czy mapa jest prawdziwa”, lecz „kto ją wymazuje — i dlaczego”.
+
+**Motywy:** Odkrycie, Wymazane miasto, Pierwsze zaufanie
+
+### Akt II — Pięć wersji Warszawy (Odcinek 4–9)
+
+> Pierwsza prawdziwa kłótnia. Pierwszy rysunek, który został narysowany. Pokój map pod podwórkiem.
+
+Na dachu na Pradze piątka ma pierwszą prawdziwą kłótnię: czy mapa to gra, mistyfikacja, czy ostrzeżenie? Każde z nich niesie inną Warszawę — a pod nimi jedna oświetlona ulica gaśnie. Potem Zosia rysuje ulicę, której nie ma na żadnej mapie, i ona zostaje narysowana: nie na stronie, lecz w mieście za jej oknem. Serial skręca.
+
+Pod podwórkiem w Śródmieściu grupa znajduje pokój map — każdą Warszawę, jaką kiedykolwiek narysowano, przypiętą jedna na drugą, z jedną warstwą jeszcze mokrą. Pamięć Jadwigi, rzeka, która trzyma to, co miasto zapomina, puste miejsca na stadionie i przestrzeń pod stadionem poszerzają tajemnicę: mapa to nie jeden rysunek, lecz siedemdziesiąt lat rysunków — i ktoś wciąż dokłada warstwy. Akt II to łuk konfliktu: grupa dzieli się co do znaczenia mapy, a Zosia musi zdecydować, czy jej ołówek jest dowodem, czy bronią.
+
+**Motywy:** Konflikt, Rysowanie miasta, Pokój map
+
+### Akt III — Druga mapa (Odcinek 10–12)
+
+> Mapa rysuje ulicę, której nikt nie wydrukował — i tym razem Zosia nie trzyma pióra.
+
+Na poziomie pod trybunami stadionu mapa rysuje na podłodze nową ulicę — i tym razem to nie Zosia rysuje. Rzeka oddaje to, co trzymała, puste miejsca zapełniają się brakującymi ulicami miasta, a piątka wreszcie rozumie ostatnią stronę księgi: nigdy nie była przepowiednią. Była zaproszeniem, datowanym o siedemdziesiąt lat za późno dla tych, którzy je zaczęli.
+
+Akt III to łuk wyboru. Aby dokończyć mapę, piątka musi zaufać sobie w jedynej sprawie, której żadne z nich nie umie narysować — prawdzie o własnych ulicach, własnych rodzinach i wersji Warszawy, którą każde z nich chroniło. Sezon kończy się tam, gdzie się zaczął: na dachu o świcie. Nikt nic nie mówi. Nikt nie musi. Druga mapa jest otwarta, a sezon 02 narysuje to, co zdecydują na niej umieścić.
+
+**Motywy:** Wybór, Rzeka pamięta, Świt
+
 ## Sezon 01 · 12 odcinków
 
 ## Odcinek 1 — Nocny tramwaj

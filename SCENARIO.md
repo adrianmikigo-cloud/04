@@ -22,6 +22,39 @@ _This document is generated automatically from `assets/data/project.json` by `to
 - **Tomasz Wróbel** (The Plumber, Wola) — He has opened every wall in Wola except the one that matters — and he knows exactly which one it is.
 - **Wanda Rutkowska** (The Driver, Wola) — She has driven the number 4 for thirty-one years, and it has never once been on the timetable.
 
+## Season acts
+
+
+### Act I — The City Draws (Episode 1–3)
+
+> A tram that should not be running. A ledger that should not exist. A city that has started drawing back.
+
+Five teenagers who have never been in the same room end up in the same night tram — a heritage number 4 that should not be running at 1 a.m., crossing a bridge that is not on any map they own. Zosia's sketchbook begins to draw streets nobody printed, and the pencil moves before she does.
+
+In Kuba's workshop the second discovery waits in a drawer: his grandfather's ledger, seventy years of Warsaw drawn by hand, street by street, its last page dated next week. In the city archive, Halina pulls a file that should never have been unlocked — proof that someone has been quietly photocopying the evidence for years. Act I is the discovery arc: five strangers become a group, and the question stops being whether the map is real. It becomes who has been erasing it — and why.
+
+**Themes:** Discovery, The erased city, First trust
+
+### Act II — Five Versions of Warsaw (Episode 4–9)
+
+> The first real fight. The first drawing that stayed drawn. The map room under the courtyard.
+
+On a Praga rooftop the five have their first real fight: is the map a game, a hoax, or a warning? Each of them carries a different Warsaw — and under them, one lit street goes dark. Then Zosia draws a street that is not on any map, and it stays drawn: not on the page, but in the city outside her window. The series turns.
+
+Under a Śródmieście courtyard the group finds the map room — every Warsaw anyone ever drew, pinned over each other, one layer still wet. Jadwiga's memory, the river that keeps what the city forgets, empty stadium seats and the space under the stadium pull the mystery wider: the map is not one drawing but seventy years of them, and someone is still adding layers. Act II is the conflict arc — the group splits over what the map means, and Zosia has to decide whether her pencil is proof or a weapon.
+
+**Themes:** Conflict, Drawing the city, The map room
+
+### Act III — The Second Map (Episode 10–12)
+
+> The map draws a street nobody printed — and this time, Zosia is not holding the pen.
+
+On the stadium concourse the map draws a new street on the floor — and this time Zosia is not the one drawing. The river gives back what it kept, the empty seats fill with the city's missing streets, and the five finally understand the ledger's last page: it was never a prediction. It was an invitation, dated seventy years too late for the people who started it.
+
+Act III is the choice arc. To finish the map, the five have to trust each other with the only thing none of them can draw — the truth about their own streets, their own families, and the version of Warsaw each of them has been protecting. The season ends where it began, on a rooftop at dawn: nobody says anything. Nobody has to. The second map is open, and Season 02 will draw what they choose to put on it.
+
+**Themes:** Choice, The river remembers, Dawn
+
 ## Season 01 · 12 episodes
 
 ## Episode 1 — The Night Tram

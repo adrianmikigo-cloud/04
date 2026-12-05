@@ -49,6 +49,8 @@ def build(lang):
         "title": "WARSAW FIVE — Pełny scenariusz" if pl else "WARSAW FIVE — Full screenplay",
         "season": "## Sezon 01 · 12 odcinków" if pl else "## Season 01 · 12 episodes",
         "cast": "## Postacie" if pl else "## Characters",
+        "acts": "## Akty sezonu" if pl else "## Season acts",
+        "themes": "Motywy" if pl else "Themes",
         "episode": "Odcinek" if pl else "Episode",
         "act": "Akt" if pl else "Act",
         "location": "Lokacja" if pl else "Location",
@@ -87,6 +89,22 @@ def build(lang):
         lines.append(
             f"- **{c['name']}** ({L(c, 'role', lang)}, {c['district']}) — {L(c, 'epithet', lang) if 'epithet' in c else L(c, 'logline', lang)}"
         )
+    lines += ["", t["acts"], ""]
+    roman = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V"}
+    for a in DATA.get("acts", []):
+        eps = a.get("episodes", [])
+        span = f"{eps[0]}–{eps[-1]}" if len(eps) > 1 else str(eps[0]) if eps else "?"
+        lines += [
+            "",
+            f"### {t['act']} {roman.get(a['number'], a['number'])} — {L(a, 'title', lang)} "
+            f"({t['episode']} {span})",
+            "",
+            f"> {L(a, 'tagline', lang)}",
+            "",
+            L(a, "description", lang),
+            "",
+            f"**{t['themes']}:** {', '.join(L(a, 'themes', lang) or [])}",
+        ]
     lines += ["", t["season"], ""]
 
     scenes = sorted(DATA["scenes"], key=lambda s: s.get("episode", 99))
