@@ -212,6 +212,7 @@ const UI = {
     "char.bodyAria": "View {name} full-body design full size",
     "char.turnaroundAria": "View the {name} four-view model sheet full size",
     "char.sheetAria": "View {name} — {label} full size",
+    "char.extras": "More frames",
     "alt.portraitOf": "Portrait of",
     "alt.characterPortrait": "Character portrait of",
     "alt.viewFull": "View {name} full size",
@@ -251,6 +252,7 @@ const UI = {
     "cat.Props": "Props",
     "cat.Vehicles": "Vehicles",
     "cat.Cast": "Cast",
+    "cat.Extras": "Extras",
     "cat.Cover": "Cover",
     "trait.Wants": "Wants",
     "trait.Fears": "Fears",
@@ -391,6 +393,7 @@ const UI = {
     "char.bodyAria": "Zobacz projekt całej postaci {name} w pełnym rozmiarze",
     "char.turnaroundAria": "Zobacz planszę modelu {name} (cztery widoki) w pełnym rozmiarze",
     "char.sheetAria": "Zobacz {name} — {label} w pełnym rozmiarze",
+    "char.extras": "Więcej kadrów",
     "alt.portraitOf": "Portret",
     "alt.characterPortrait": "Portret postaci",
     "alt.viewFull": "Zobacz {name} w pełnym rozmiarze",
@@ -430,6 +433,7 @@ const UI = {
     "cat.Props": "Rekwizyty",
     "cat.Vehicles": "Pojazdy",
     "cat.Cast": "Obsada",
+    "cat.Extras": "Dodatki",
     "cat.Cover": "Okładka",
     "trait.Wants": "Chce",
     "trait.Fears": "Boi się",
@@ -668,6 +672,7 @@ function renderCharacters() {
                  </div>`
               : ''
           }
+          ${extrasBlock(c)}
           <dl class="trait-grid">${traits}</dl>
           <div class="profile-foot">
             <div class="palette" aria-label="${esc(t('char.paletteAria'))}">${palette}</div>
@@ -696,6 +701,24 @@ function sheetBlock(c, kind, label) {
       </div>
       <p class="sheet-note">${esc(sheet.note)}</p>
     </div>`;
+}
+
+function extrasBlock(c) {
+  const extras = c.extras || [];
+  if (!extras.length) return '';
+  const items = extras
+    .map((x, i) => `<figure class="extras-item">
+      <div class="extras-media" data-art="extra:${esc(c.id)}:${i}" tabindex="0" role="button"
+        aria-label="${esc(t('alt.viewFull', { name: c.name + ' — ' + x.title }))}">
+        ${fill(x.file, { alt: c.name + ' — ' + x.title, sizes: '(max-width: 720px) 45vw, 18vw' })}
+      </div>
+      <figcaption>${esc(x.title)}</figcaption>
+    </figure>`)
+    .join('');
+  return `<div class="extras-block">
+    <p class="extras-title">${t('char.extras')}</p>
+    <div class="extras-grid">${items}</div>
+  </div>`;
 }
 
 function renderSupport() {
@@ -1277,6 +1300,8 @@ function buildIndex() {
   (DATA.props || []).forEach((i) => push(i.file, i.title, i.note, 'Props'));
   (DATA.vehicles || []).forEach((i) => push(i.file, i.title, i.role, 'Vehicles'));
   (DATA.supporting || []).forEach((i) => push(i.file, i.name, i.role + ' · ' + i.logline, 'Cast'));
+  DATA.characters.forEach((c) => (c.extras || []).forEach((x) => push(x.file, c.name + ' — ' + x.title, x.title, 'Extras')));
+  (DATA.groupArt || []).forEach((x) => push(x.file, x.title, x.title, 'Extras'));
   if (DATA.poster) push(DATA.poster.file, DATA.poster.title, DATA.poster.note, 'Cover');
   push('cover/key-art-warsaw-dusk.png', t('gal.keyArtTitle'), t('gal.keyArtCaption'), 'Cover');
   return out;
@@ -1493,6 +1518,14 @@ function collectionFor(token) {
     if (c.expression) items.push(entry(c.expression.file, c.name + ' — ' + c.expression.title, t('char.exprSheet'), 'Characters'));
     items.push(entry(c.turnaround.file, c.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters'));
     return { items, index: items.length - 1 };
+  }
+  const extraMatch = token.match(/^extra:([^:]+):(\d+)$/);
+  if (extraMatch) {
+    const ec = DATA.characters.find((x) => x.id === extraMatch[1]);
+    if (ec && ec.extras && ec.extras.length) {
+      const items = ec.extras.map((x) => entry(x.file, ec.name + ' — ' + x.title, x.title, 'Extras'));
+      return { items, index: Math.min(Number(extraMatch[2]) || 0, items.length - 1) };
+    }
   }
   const sheetMatch = token.match(/^sheet:([^:]+):(poses|expressions)$/);
   if (sheetMatch) {

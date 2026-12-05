@@ -120,7 +120,24 @@
       "epithet_pl": "Rysuje to, co widzi — i to, czego się boi",
       "logline_pl": "Jedyna, która zauważa, że miasto się zmienia, bo rysuje je codziennie.",
       "bio_pl": "Zosia zapełnia szkicowniki szybciej, niż rodzina zdąża je kupować. Mapuje Warszawę ręcznie — przystanki tramwajowe, kruszący się tynk, dokładny kolor nieba o 16:00 w listopadzie. Kiedy jej rysunki zaczynają nie zgadzać się z prawdziwym miastem, ona pierwsza to widzi — i ostatnia, której się wierzy.",
-      "voice_pl": "Szybki, ciepły, przeprasza w połowie zdania, a potem mówi najcelniejszą rzecz w pokoju."
+      "voice_pl": "Szybki, ciepły, przeprasza w połowie zdania, a potem mówi najcelniejszą rzecz w pokoju.",
+      "extras": [
+        {
+          "file": "characters/extras/zosia-wisniewska/zosia-kid-portrait-sketchbook.png",
+          "title": "Hugging her sketchbook",
+          "title_pl": "Przytulająca szkicownik"
+        },
+        {
+          "file": "characters/extras/zosia-wisniewska/zosia-kid-fullbody.png",
+          "title": "Little artist",
+          "title_pl": "Mała artystka"
+        },
+        {
+          "file": "characters/extras/zosia-wisniewska/zosia-kid-chalk-street.png",
+          "title": "Drawing a street in chalk",
+          "title_pl": "Rysuje ulicę kredą"
+        }
+      ]
     },
     {
       "id": "kuba",
@@ -194,7 +211,24 @@
       "epithet_pl": "Naprawia wszystko poza tym, co naprawdę ważne",
       "logline_pl": "Warsztat jego dziadka kryje pierwszy prawdziwy trop.",
       "bio_pl": "Kuba potrafi przywrócić radio z lat 70. do życia spinaczem i pogardą. Prowadzi warsztat naprawczy w garażu po praskiej stronie, bierze tylko gotówkę i nie pyta, skąd pochodzą rzeczy. Warsztat — i księga prowadzona przez jego dziadka — okazuje się osią, wokół której obraca się cała tajemnica.",
-      "voice_pl": "Suchy, niski, odpowiedzi jednolinijkowe. Łatwiej mu rozmawiać z przedmiotami niż z ludźmi."
+      "voice_pl": "Suchy, niski, odpowiedzi jednolinijkowe. Łatwiej mu rozmawiać z przedmiotami niż z ludźmi.",
+      "extras": [
+        {
+          "file": "characters/extras/kuba-nowak/kuba-kid-portrait-wrench.png",
+          "title": "Little tinkerer",
+          "title_pl": "Mały majsterkowicz"
+        },
+        {
+          "file": "characters/extras/kuba-nowak/kuba-kid-fullbody.png",
+          "title": "Thumbs up",
+          "title_pl": "Kciuk w górę"
+        },
+        {
+          "file": "characters/extras/kuba-nowak/kuba-kid-fixing-bike.png",
+          "title": "Fixing a bike",
+          "title_pl": "Naprawia rower"
+        }
+      ]
     },
     {
       "id": "mila",
@@ -268,7 +302,64 @@
       "epithet_pl": "Zna każdy skrót, bo przebiegła je wszystkie",
       "logline_pl": "Jedyna, która fizycznie potrafi dotrzymać kroku mapie.",
       "bio_pl": "Mila trenuje sześć dni w tygodniu do mistrzostw miasta, w które sama nie jest pewna, czy jeszcze wierzy. Zna Warszawę po nachyleniu — które przejście podziemne zalewa, które podwórko ucina wiatr, która klatka schodowa ma czterdzieści jeden stopni. Jest silnikiem grupy i jej sumieniem — i jest wyczerpana w sposób, o którym nikomu nie powiedziała.",
-      "voice_pl": "Ucinany, bezpośredni, gdy jest zdenerwowana, liczy pod nosem."
+      "voice_pl": "Ucinany, bezpośredni, gdy jest zdenerwowana, liczy pod nosem.",
+      "extras": [
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-sprint-start.png",
+          "title": "Sprint start",
+          "title_pl": "Start sprinterski"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-hurdle-jump.png",
+          "title": "Hurdle jump",
+          "title_pl": "Skok przez płotek"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-rooftop-vault.png",
+          "title": "Rooftop vault",
+          "title_pl": "Przeskok na dachu"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-portrait-determined.png",
+          "title": "Determined portrait",
+          "title_pl": "Portret determinacji"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-portrait-laughing.png",
+          "title": "Laughing portrait",
+          "title_pl": "Portret ze śmiechem"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-stretch.png",
+          "title": "Quad stretch",
+          "title_pl": "Rozciąganie czwórki"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-stopwatch.png",
+          "title": "Checking the time",
+          "title_pl": "Sprawdzanie czasu"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-pointing-ahead.png",
+          "title": "This way!",
+          "title_pl": "Tędy!"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-track-dawn.png",
+          "title": "Track at dawn",
+          "title_pl": "Bieżnia o świcie"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-rooftop-balance.png",
+          "title": "Balancing at night",
+          "title_pl": "Równowaga nocą"
+        },
+        {
+          "file": "characters/extras/mila-kowalczyk/mila-kid-sprint.png",
+          "title": "Little Mila, sprint start",
+          "title_pl": "Mała Mila, start sprinterski"
+        }
+      ]
     },
     {
       "id": "antek",
@@ -342,7 +433,19 @@
       "epithet_pl": "Najmłodszy, najmniejszy i jedyny, kto czyta przypisy",
       "logline_pl": "Potrafi wymienić z pamięci każdy budynek z planu ulic z 1938 roku.",
       "bio_pl": "Antek to typ dziecka, które dla zabawy uczy się na pamięć rozkładów jazdy tramwajów, a potem za to przeprasza. W plecaku nosi złożony plan miasta, a w głowie drugi, starszy plan — Warszawę, której nie ma na żadnej obecnej mapie. To on zdaje sobie sprawę, że tajemnica jest zapisana w lukach.",
-      "voice_pl": "Precyzyjny, trochę bez tchu, przytacza daty, a potem sprawdza, czy komuś to nie przeszkadzało."
+      "voice_pl": "Precyzyjny, trochę bez tchu, przytacza daty, a potem sprawdza, czy komuś to nie przeszkadzało.",
+      "extras": [
+        {
+          "file": "characters/extras/antek-zielinski/antek-kid-portrait-map.png",
+          "title": "Little cartographer",
+          "title_pl": "Mały kartograf"
+        },
+        {
+          "file": "characters/extras/antek-zielinski/antek-kid-fullbody.png",
+          "title": "A map taller than him",
+          "title_pl": "Mapa wyższa od niego"
+        }
+      ]
     },
     {
       "id": "nina",
@@ -416,7 +519,31 @@
       "epithet_pl": "Nagrywa wszystko, żeby niczego nie dało się wymazać dwukrotnie",
       "logline_pl": "Kasety, które zbiera, są pamięcią utraconą przez miasto.",
       "bio_pl": "Nina pracuje za ladą w sklepie z używaną odzieżą swojej ciotki i nagrywa wszystko — hałas ulicy, rozmowy ze starszymi sąsiadami, dźwięk podwórka o drugiej w nocy. Jest archiwum grupy i jej sceptyczką: jedyną, która pyta, komu zależy na historii, za którą gonją.",
-      "voice_pl": "Niski i rozbawiony, rzuca druzgocące pytanie i pozwala mu wybrzmieć."
+      "voice_pl": "Niski i rozbawiony, rzuca druzgocące pytanie i pozwala mu wybrzmieć.",
+      "extras": [
+        {
+          "file": "characters/extras/nina-sokolowska/nina-kid-portrait-recorder.png",
+          "title": "Recording everything",
+          "title_pl": "Nagrywa wszystko"
+        },
+        {
+          "file": "characters/extras/nina-sokolowska/nina-kid-fullbody.png",
+          "title": "Young reporter",
+          "title_pl": "Młoda reporterka"
+        }
+      ]
+    }
+  ],
+  "groupArt": [
+    {
+      "file": "characters/extras/group/kids-group-studio.png",
+      "title": "The five, age ten",
+      "title_pl": "Piątka, dziesięć lat"
+    },
+    {
+      "file": "characters/extras/group/kids-group-street-dawn.png",
+      "title": "Walking into the sunrise",
+      "title_pl": "Idą w stronę wschodu słońca"
     }
   ],
   "locations": [

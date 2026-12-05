@@ -349,6 +349,11 @@ transitions and disabled entirely under `prefers-reduced-motion`.
   `tools/build_media.py` on every deploy to regenerate `assets/data/media-manifest.json` from the
   folder contents, so new frames (PNG/JPG/WebP/GIF/AVIF/SVG) and clips (MP4/WebM/MOV/M4V/OGV)
   publish with no code changes. A clip's poster comes from a same-named image next to it.
+- **Character extras:** profiles carry extra generated frames (`characters[].extras` in
+  `project.json`, files under `assets/img/characters/extras/`): action poses, expressions,
+  childhood versions of the five and group shots (`groupArt`). They render as a "More frames"
+  grid inside each profile, open in the lightbox, and appear in the full gallery under the
+  Extras filter. Scene frames for acts live in `assets/media/acts/act-<n>/` (see above).
 
 ---
 

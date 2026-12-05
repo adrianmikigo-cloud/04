@@ -285,8 +285,8 @@ document.querySelector('#actGrid .act-open[data-act="2"]')?.dispatchEvent(new wi
 check('entering Act II shows its 6 episodes and stills',
   document.querySelector('.act-detail-title')?.textContent.trim() === 'Five Versions of Warsaw'
   && document.querySelectorAll('.act-episode').length === 6
-  && document.querySelectorAll('.act-media-item').length >= 6
-  && document.querySelector('.act-media-counts')?.textContent.includes('6 images'));
+  && document.querySelectorAll('.act-media-item').length >= 13
+  && document.querySelector('.act-media-counts')?.textContent.includes('13 images'));
 document.querySelector('#sceneList [data-act="3"]')?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 check('scene act label enters Act III',
   document.querySelector('.act-detail-title')?.textContent.trim() === 'The Second Map'
@@ -302,6 +302,22 @@ check('act detail switches to Polish',
 document.querySelector('.lang-btn[data-lang="en"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 check('act detail switches back to English',
   document.querySelector('.act-detail-title')?.textContent.trim() === 'The Second Map');
+check('every character profile shows its extra frames',
+  [...document.querySelectorAll('#profiles .profile')].every((p) => p.querySelectorAll('.extras-item').length >= 2));
+check('Mila profile shows 11 extra frames',
+  document.querySelectorAll('#character-mila .extras-item').length === 11,
+  String(document.querySelectorAll('#character-mila .extras-item').length));
+document.querySelector('.lang-btn[data-lang="pl"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('extras heading switches to Polish',
+  document.querySelector('.extras-title')?.textContent.trim() === 'Więcej kadrów');
+document.querySelector('.lang-btn[data-lang="en"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+const extrasFilter = document.querySelector('.filter-btn[data-cat="Extras"]');
+check('gallery has an Extras filter', !!extrasFilter);
+extrasFilter?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('Extras filter shows 23 frames',
+  [...document.querySelectorAll('#galleryGrid .tile')].filter((t) => !t.hidden).length === 23,
+  String([...document.querySelectorAll('#galleryGrid .tile')].filter((t) => !t.hidden).length));
+document.querySelector('.filter-btn[data-cat="All"]')?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 const videoSrcs = [...document.querySelectorAll('video source')].map((v) => v.getAttribute('src'));
 const missingVideos = [];
 for (const rel of videoSrcs) {
@@ -401,7 +417,7 @@ check('escape closes the viewer after stepping', !lbOpenNow());
 const artworkSelectors = [
   '.location-media', '.scene-media', '.duo-media', '.reference-media', '.prop-media',
   '.vehicle-media', '.turnaround-media', '.sheet-media', '.support-media',
-  '.expression-media', '.style-media', '.strip-card', '.media-frame',
+  '.expression-media', '.style-media', '.strip-card', '.media-frame', '.extras-media', '.act-media-frame',
 ];
 const cropping = [];
 for (const sel of artworkSelectors) {
