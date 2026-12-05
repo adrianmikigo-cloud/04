@@ -21,6 +21,10 @@ _Dokument generowany automatycznie z `assets/data/project.json` przez `tools/bui
 
 ## Odcinek 1 — Nocny tramwaj
 
+*Kluczowe sceny odcinka: Nocny tramwaj; Stół w kuchni*
+
+### Nocny tramwaj
+
 - **Akt:** Akt I
 - **Lokacja:** Śródmieście → Powiśle, godz. 1:00 w nocy
 - **Obsada:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -34,7 +38,7 @@ _Dokument generowany automatycznie z `assets/data/project.json` przez `tools/bui
 - Konflikt: Nikt nie zgadza się, czy to żart, sen, czy początek czegoś
 - Punkt zwrotny: Tramwaj przekracza rzekę po moście, którego nie ma na mapie
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 ZEWN. ULICA W ŚRÓDMIEŚCIU — NOC
 
@@ -56,7 +60,48 @@ Tramwaj wznosi się — przez rzekę, po moście, którego nie ma na żadnej map
 
 ---
 
+### Stół w kuchni
+
+- **Akt:** Akt I
+- **Lokacja:** Kuchnia Kuby, Praga — świt
+- **Obsada:** Zosia Wiśniewska, Kuba Nowak, Antek Zieliński
+
+> **Zajawka:** Mapa powstała, zanim się poznali. Ostatnia kreska jest ręką, do której nikt się nie przyznaje.
+
+**Streszczenie:** Nikt nie spał. O świcie cała piątka wciąż stoi wokół kuchennego stołu Jadwigi, a między nimi leży strona z tramwaju — odręczny plan Warszawy, w którym jedna ulica została zaczęta i niedokończona, i żadne z nich nie przyzna, że narysowało ostatnią kreskę.
+
+**Beaty sceny:**
+- Cel: Zdecydować, czy mapa jest prawdziwa, zanim ktokolwiek pójdzie do domu
+- Konflikt: Każdy ma jakieś wyjaśnienie, a w każdym wyjaśnieniu jest dziura
+- Punkt zwrotny: Niedokończona ulica jest napisana charakterem pisma Antka
+
+#### Pełny tekst sceny
+
+WN. KUCHNIA KUBY, PRAGA — ŚWIT
+
+Szare światło. Goła żarówka wciąż pali się nad stołem. Cztery ciężarki przyciskają jedną kartkę papieru.
+
+**ZOSIA:** Narysowałam do tego miejsca. Ten róg. Nic dalej.
+
+**KUBA:** To kto dokończył ulicę?
+
+**ANTEK:** (cicho) Nikt nie dokończył. Ona nie jest skończona. Kończy się tam, gdzie kończy się miasto.
+
+**MILA:** To pismo Antka.
+
+**ANTEK:** O czwartej rano to pismo każdego.
+
+W przejściu pojawia się Jadwiga w płaszczu, patrzy długo na stół i nie pyta, co robią w jej kuchni.
+
+**JADWIGA:** Odłóżcie ciężarki, jak skończycie. I nie rysujcie po linii tramwajowej. Jest nowsza, niż myślicie.
+
+---
+
 ## Odcinek 2 — Księga
+
+*Kluczowe sceny odcinka: Księga; Stara fotografia*
+
+### Księga
 
 - **Akt:** Akt I
 - **Lokacja:** Warsztat Kuby, Praga — noc
@@ -71,7 +116,7 @@ Tramwaj wznosi się — przez rzekę, po moście, którego nie ma na żadnej map
 - Konflikt: Kuba chce ją spalić. Jadwiga chce, żeby ją przeczytał
 - Punkt zwrotny: Ostatnia strona jest datowana na przyszły tydzień
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 WN. WARSZTAT KUBY — NOC
 
@@ -91,7 +136,46 @@ Siada. Ostatnia strona jest datowana na przyszły tydzień.
 
 ---
 
+### Stara fotografia
+
+- **Akt:** Akt I
+- **Lokacja:** Warsztat Kuby, Praga — noc
+- **Obsada:** Jadwiga Nowak, Kuba Nowak, Zosia Wiśniewska
+
+> **Zajawka:** Ulicy z fotografii nie ma na mapie, którą mają. Jadwiga mówi, że była na mapie, którą ona miała.
+
+**Streszczenie:** W warsztacie Jadwiga otwiera wreszcie puszkę po ciastkach, którą przeniosła przez dwa mieszkania i jedną rzekę. W środku jest fotografia jej starej ulicy, z kamienicą obwiedzioną jednym atramentem, a numerem drugim — i plan z 1956 roku, na którym ta ulica wciąż jest wydrukowana.
+
+**Beaty sceny:**
+- Cel: Skłonić Jadwigę, by powiedziała, co wie o tej ulicy
+- Konflikt: Odpowiada tylko na pytania o chleb
+- Punkt zwrotny: Wymienia nazwę ulicy, której brakuje na współczesnej mapie
+
+#### Pełny tekst sceny
+
+WN. WARSZTAT KUBY, PRAGA — NOC
+
+Puszka po zdjęciach pod huśtającą się żarówką. Jadwiga obraca jedno i nie wypuszcza go z ręki.
+
+**JADWIGA:** To Marszałkowska. Zanim zdecydowali, że będzie tu parking.
+
+**KUBA:** Tej kamienicy nie ma w żadnych dokumentach. Sprawdzałem w urzędzie.
+
+**JADWIGA:** Urząd przebudowywano trzy razy. Mnie raz.
+
+**ZOSIA:** (wyciąga ołówek) Mogę to narysować? Nie ruiny. Ulicę taką, jaka była.
+
+**JADWIGA:** Możesz rysować. Tylko nie zdziw się, jak ona odrysuje ciebie.
+
+Kładzie fotografię obok planu z 1956 roku i wyrównuje ją do krawędzi stołu, dokładnie, tak jak wyrównuje się mapę.
+
+---
+
 ## Odcinek 3 — Archiwum
+
+*Kluczowe sceny odcinka: Archiwum; Sala akt*
+
+### Archiwum
 
 - **Akt:** Akt I
 - **Lokacja:** Archiwum akt, Śródmieście — dzień
@@ -106,7 +190,7 @@ Siada. Ostatnia strona jest datowana na przyszły tydzień.
 - Konflikt: Mapa miasta w archiwum przestała zgadzać się z prawdziwym miastem lata temu
 - Punkt zwrotny: Każda brakująca ulica ma na sobie ten sam urzędniczy stempel
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 WN. ARCHIWUM AKT — DZIEŃ
 
@@ -124,7 +208,46 @@ Zostawia szufladę otwartą. Na każdej brakującej ulicy w aktach: ten sam urz�
 
 ---
 
+### Sala akt
+
+- **Akt:** Akt I
+- **Lokacja:** Archiwum miasta, Śródmieście — noc
+- **Obsada:** Halina Wróblewska, Antek Zieliński, Nina Sokołowska
+
+> **Zajawka:** Szuflada istnieje. Ulica nie. Kurz mówi, że opróżniono ją w tym tygodniu.
+
+**Streszczenie:** Halina wpuszcza ich po zamknięciu i natychmiast tego żałuje. Indeks jest kompletny, szuflada podpisana, a szuflada jest pusta — wymiarkowana w tym tygodniu, kurz to potwierdza. Wszystko o tej ulicy zostało skatalogowane poza samą ulicą.
+
+**Beaty sceny:**
+- Cel: Znaleźć teczkę ulicy, której nie ma na mapie
+- Konflikt: Halina nie może wydać teczki ulicy, która oficjalnie nigdy nie istniała
+- Punkt zwrotny: Szuflada jest pusta, ale kurz pokazuje, że opróżniono ją w tym tygodniu
+
+#### Pełny tekst sceny
+
+WN. ARCHIWUM MIEJSKIE, ŚRÓDMIEŚCIE — NOC
+
+Sala szaf, wyższych niż sięga światło. HALINA idzie alejką z latarką, ANTEK liczy pod nosem etykiety szuflad.
+
+**HALINA:** Każda ulica w tym mieście ma swoją szufladę. To nie przechwałka, to standard kancelaryjny.
+
+**ANTEK:** Kryształowa. Od 1961 do 1974.
+
+**HALINA:** W tej dzielnicy nie ma Kryształowej.
+
+**NINA:** (nagrywa) Nie zapytał, czy jest. Zapytał, gdzie jest szuflada.
+
+Halina przystaje. Etykieta jest, wypisana na maszynie, jedna z setek. Otwiera szufladę. Wysuwa się pusta i lekka, kurz zmiotnięty w czysty prostokąt.
+
+**HALINA:** Ten kurz jest z tego tygodnia. Wiedziałabym. To ja zajmuję się kurzem.
+
+---
+
 ## Odcinek 4 — Pięcioro przeciw panoramie
+
+*Kluczowe sceny odcinka: Pięcioro przeciw panoramie; Deszczowy przystanek*
+
+### Pięcioro przeciw panoramie
 
 - **Akt:** Akt II
 - **Lokacja:** Dachy Pragi — zmierzch
@@ -139,7 +262,7 @@ Zostawia szufladę otwartą. Na każdej brakującej ulicy w aktach: ten sam urz�
 - Konflikt: Wersja miasta każdego z nich przeczy wersji pozostałych
 - Punkt zwrotny: Antek wymienia ulicę, której nikt na dachu nigdy nie widział — a ona właśnie tam jest i gaśnie
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 ZEWN. DACH NA PRADZE — ZMIERZCH
 
@@ -163,7 +286,48 @@ Pod nimi jedna oświetlona ulica gaśnie.
 
 ---
 
+### Deszczowy przystanek
+
+- **Akt:** Akt II
+- **Lokacja:** Przystanek Miodowa, Śródmieście — noc, deszcz
+- **Obsada:** Mila Kowalczyk, Nina Sokołowska, Kuba Nowak, Antek Zieliński
+
+> **Zajawka:** Ktoś zostawił im klucz. Tramwaj, który go zostawił, już tu nie staje.
+
+**Streszczenie:** Umawiają się w miejscu publicznym, w deszczu, żeby zdecydować, ile sobie powiedzą. Czwórka przejeżdża bez zatrzymania, bez świateł, a potem na mokrym bruku leży mosiężny klucz tam, gdzie nie otworzyły się żadne drzwi tramwaju.
+
+**Beaty sceny:**
+- Cel: Spotkać się publicznie i uzgodnić, co sobie mówią
+- Konflikt: Mila ma już dosyć bycia tą, która dowiaduje się ostatnia
+- Punkt zwrotny: Czwórka przejeżdża bez świateł, a klucz, który zostawia, jest ciepły
+
+#### Pełny tekst sceny
+
+ZEWN. PRZYSTANEK MIODOWA — NOC, DESZCZ
+
+Cała czwórka pod jednym dachem wiaty, deszcz leje się z krawędzi ścianami. Szyba rozkładu zaparowana.
+
+**MILA:** To powiem to wprost. Nie robię tego, jeśli mam być tą, która dowiaduje się ostatnia.
+
+**KUBA:** Nikt nie decyduje, kto dowiaduje się ostatni. To mapa, nie sztafeta.
+
+**ANTEK:** To mapa, która się zmienia. W tym cały problem.
+
+**NINA:** (włączony magnetofon) Powtórz to do taśmy, tym razem bez żartu.
+
+Czwórka prześlizguje się obok przystanku bez zwalniania, ciemne okna, żadnego dzwonka. Kiedy znika, na bruku leży klucz na czerwonej wstążce, wciąż ciepły.
+
+**MILA:** Nie zatrzymał się.
+
+**KUBA:** Nie. Dostarczył.
+
+---
+
 ## Odcinek 5 — Pierwszy rysunek
+
+*Kluczowe sceny odcinka: Pierwszy rysunek; Brama stadionu*
+
+### Pierwszy rysunek
 
 - **Akt:** Akt II
 - **Lokacja:** Pokój Zosi — noc
@@ -178,7 +342,7 @@ Pod nimi jedna oświetlona ulica gaśnie.
 - Konflikt: Jeśli go narysowała, może go wymazać. Jeśli może go wymazać, odpowiada za każdą ulicę
 - Punkt zwrotny: Mila patrzy, jak nowa ulica się rozświetla — i odmawia bycia jedynym świadkiem
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 WN. POKÓJ ZOSI — NOC
 
@@ -196,7 +360,48 @@ Poniżej narysowana ulica wypełnia się światłem lamp, okno po oknie.
 
 ---
 
+### Brama stadionu
+
+- **Akt:** Akt II
+- **Lokacja:** Stadion Narodowy, Praga — noc
+- **Obsada:** Zosia Wiśniewska, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
+
+> **Zajawka:** Stadion jest pusty od dziewięciu dni. Brama i tak jest otwarta.
+
+**Streszczenie:** Nina znajduje w nagraniu numer bramy, którego nikt nie pamięta, żeby ktoś go wypowiedział, i cała czwórka przechodzi nocą całą długość podejścia do stadionu. Brama jest otwarta, reflektory świecą, a do najbliższego meczu zostało dziewięć dni.
+
+**Beaty sceny:**
+- Cel: Wejść do jedynego budynku, którego mapa nigdy nie narysowała
+- Konflikt: Nie ma meczu, nie ma obsługi i nie ma powodu, żeby bramy były otwarte
+- Punkt zwrotny: Numer bramy z nagrania to ta, która stoi otwarta
+
+#### Pełny tekst sceny
+
+ZEWN. PODEJŚCIE DO STADIONU NARODOWEGO — NOC
+
+Czerwono-białe światło pełznie po plecionej elewacji. Podejście jest puste, barierki złożone, maszty trzeszczą od ciepła.
+
+**MILA:** Nikogo tu nie ma. Nigdzie nikogo nie ma.
+
+**NINA:** (podnosi magnetofon) Brama siódma. Posłuchaj.
+
+Taśma szumi, a pod szumem głos wypowiada numer, którego tej nocy jeszcze nikt nie powiedział.
+
+**ANTEK:** Mapa ma każdą ulicę wokół tego budynku i ani jednej linii w środku.
+
+**ZOSIA:** To nie jest mapa miasta. To mapa tego, czym zdecydowano, że miasto może być.
+
+Brama siódma jest otwarta. Ciepłe światło kładzie się długim pasem na mokrym bruku. Nikt jej przy nich nie otwiera.
+
+**NINA:** (do mikrofonu, cicho) Zapisz godzinę. Nikt nie otworzył bramy.
+
+---
+
 ## Odcinek 6 — Pod podwórkiem
+
+*Kluczowe sceny odcinka: Pod podwórkiem; Drukarnia*
+
+### Pod podwórkiem
 
 - **Akt:** Akt II
 - **Lokacja:** Podwórko w Śródmieściu — noc
@@ -211,7 +416,7 @@ Poniżej narysowana ulica wypełnia się światłem lamp, okno po oknie.
 - Konflikt: Drzwi są zamknięte od środka — a coś odpowiada pukaniem
 - Punkt zwrotny: Pukanie jest rytmiczne: trasa tramwaju wystukana kodem
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 ZEWN. PODWÓRKO W ŚRÓDMIEŚCIU — NOC
 
@@ -233,7 +438,46 @@ Pauza. Trzy puknięcia, przerwa, dwa puknięcia, przerwa, cztery.
 
 ---
 
+### Drukarnia
+
+- **Akt:** Akt II
+- **Lokacja:** Drukarnia, Wola — noc
+- **Obsada:** Antek Zieliński, Nina Sokołowska, Zosia Wiśniewska
+
+> **Zajawka:** Mapy nikt nie przerysowuje. Mapę się dodrukowuje — z ulicą dopisaną po fakcie.
+
+**Streszczenie:** Trop prowadzi do drukarni, która zamyka się od przyszłego miesiąca od trzydziestu lat. Forma jest ta sama, co zawsze, przysięga drukarz — ale arkusz, który schodzi z prasy dziś w nocy, ma ulicę, której nie wydrukuje żadna forma w tym pomieszczeniu.
+
+**Beaty sceny:**
+- Cel: Dowiedzieć się, kto o trzeciej nad ranem wciąż drukuje mapy miasta
+- Konflikt: Drukarz utrzymuje, że forma nie zmieniła się od 1974 roku
+- Punkt zwrotny: Jedna ulica na świeżym arkuszu jest wydrukowana tuszem, który wciąż jest mokry
+
+#### Pełny tekst sceny
+
+WN. DRUKARNIA, WOLA — NOC
+
+Prasa wielkości pianina, ściana kaszt z czcionkami, jedna żarówka. ANTEK ma nos centymetr od świeżego arkusza.
+
+**ANTEK:** Każda ulica na tym arkuszu zgadza się z formą z 1974 roku. Oprócz jednej.
+
+**DRUKARZ:** (nie podnosząc wzroku) To zły odbit. Wyrzucić.
+
+**NINA:** (nagrywa) To nie jest zły odbit. To jedyna część tej strony zrobiona porządnie.
+
+**ZOSIA:** (dotyka tuszu) Wciąż jest mokry.
+
+**ANTEK:** Wszystko inne wyschło godzinę temu.
+
+Drukarz w końcu patrzy. Potem gasi żarówkę, a maszyna dalej pracuje w ciemności, podając papier, którego nikt nie trzyma.
+
+---
+
 ## Odcinek 7 — Pokój map
+
+*Kluczowe sceny odcinka: Pokój map; Stary domofon*
+
+### Pokój map
 
 - **Akt:** Akt II
 - **Lokacja:** Pod podwórkiem — ciąg dalszy
@@ -248,7 +492,7 @@ Pauza. Trzy puknięcia, przerwa, dwa puknięcia, przerwa, cztery.
 - Konflikt: Każda warstwa przeczy warstwie pod nią — a jedna warstwa jest świeża
 - Punkt zwrotny: Najświeższa warstwa to ulica Zosi, narysowana jej ręką, datowana na jutro
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 WN. POKÓJ POD PODWÓRKIEM — CIĄG DALSZY
 
@@ -268,6 +512,41 @@ Pod podwórkiem: pokój, który nie powinien istnieć. Każda wersja Warszawy, j
 
 ---
 
+### Stary domofon
+
+- **Akt:** Akt II
+- **Lokacja:** Klatka schodowa, Brzeska 24 (adres nieobecny na mapach) — noc
+- **Obsada:** Kuba Nowak, Wiktor Baran
+
+> **Zajawka:** Domofon jest martwy od 1968 roku. Dziś w nocy ma dla niego odpowiedź.
+
+**Streszczenie:** Kuba idzie za adresem z zeszytu do klatki schodowej, która nie powinna już stać. Domofon ma mosiężne guziki do mieszkań w budynku zburzonym w 1968 roku — jeden z nich świeci, a ktoś po drugiej stronie zna imię jego dziadka.
+
+**Beaty sceny:**
+- Cel: Wydobyć odpowiedź z mieszkania, którego nie ma w żadnym rejestrze
+- Konflikt: Panel obsługuje budynek zburzony sześćdziesiąt lat temu
+- Punkt zwrotny: Głos po drugiej stronie wypowiada imię dziadka Kuby
+
+#### Pełny tekst sceny
+
+WN. KLATKA SCHODOWA, BRZESKA 24 — NOC
+
+Łuszcząca się niebieska farba, rząd mosiężnych skrzynek, jedna żarówka robiąca, co może. KUBA przyciska kartkę z zeszytu do ściany i porównuje ją z panelem domofonu.
+
+**KUBA:** Brzeska dwadzieścia cztery. Czternaście mieszkań. Żadne nie powinno istnieć.
+
+**WIKTOR:** (ze schodów, nie patrząc na niego) To przestań w nie dzwonić.
+
+**KUBA:** Jeszcze w nic nie dzwoniłem.
+
+Guzik od mieszkania 24 już się pali. Głośnik trzeszczy, odchrząkuje i wypowiada imię: imię dziadka Kuby, tak jak mówi je tylko rodzina.
+
+**KUBA:** (bardzo cicho) Powtórz to.
+
+Domofon nie odpowiada dwa razy.
+
+---
+
 ## Odcinek 8 — Puste miejsca
 
 - **Akt:** Akt II
@@ -283,7 +562,7 @@ Pod podwórkiem: pokój, który nie powinien istnieć. Każda wersja Warszawy, j
 - Konflikt: Antek chce danych; Nina chce tego jednego nagrania, którego nikt nie skatalogował
 - Punkt zwrotny: Nieskatalogowana taśma to dźwięk wymazywanej ulicy — nagrany z jej wnętrza
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 WN. TRYBUNA STADIONU — NOC
 
@@ -303,6 +582,10 @@ Cisza. Potem, słabo, z taśmy: cała ulica żegna się.
 
 ## Odcinek 9 — Pod stadionem
 
+*Kluczowe sceny odcinka: Pod stadionem; Zaplecze piekarni*
+
+### Pod stadionem
+
 - **Akt:** Akt II
 - **Lokacja:** Stadion Narodowy — noc
 - **Obsada:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -316,7 +599,7 @@ Cisza. Potem, słabo, z taśmy: cała ulica żegna się.
 - Konflikt: Droga na górę jest strzeżona, długa i dokładnie taka, jak na mapie — co nigdy wcześniej się nie zdarzyło
 - Punkt zwrotny: Z balustrady brakujące ulice układają się w zdanie
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 ZEWN. STADION NARODOWY — BALUSTRADA — NOC
 
@@ -334,7 +617,48 @@ Wychodzą na dach. Stąd wszystkie brakujące ulice ustawiają się w jednej lin
 
 ---
 
+### Zaplecze piekarni
+
+- **Akt:** Akt II
+- **Lokacja:** Piekarnia Jadwigi, zaplecze, Praga — świt
+- **Obsada:** Jadwiga Nowak, Kuba Nowak, Mila Kowalczyk
+
+> **Zajawka:** Jest w tym mieście jeden pokój, w którym mapa może się mylić. Jadwiga trzyma go ciepłym.
+
+**Streszczenie:** Przynoszą to, co znaleźli pod stadionem, do jedynego pokoju w Warszawie, w którym nikt nie krzyczy. Jadwiga patrzy długo na plan, potem rozwiązuje fartuch i pierwszy raz w filmie siada przy własnym stole — i zaczyna zaznaczać ulice, które zabrano.
+
+**Beaty sceny:**
+- Cel: Sprawić, żeby dorosły potraktował mapę poważnie
+- Konflikt: Jadwiga nie chce mówić o mapie przy chlebie
+- Punkt zwrotny: Zdejmuje fartuch i siada przy własnym stole
+
+#### Pełny tekst sceny
+
+WN. ZAPLECZE PIEKARNI, PRAGA — ŚWIT
+
+Mąka w powietrzu, chleb stygnie w rzędach. Na stole plan stadionu pod czterema ciężarkami. Jadwiga stoi ze złożonymi rękami.
+
+**JADWIGA:** Nie przy chlebie.
+
+**KUBA:** Babciu.
+
+**JADWIGA:** (długi oddech) Dobrze. Siadajcie.
+
+Rozwiązuje fartuch, wiesza go na haku i pierwszy raz w serialu siada przy własnym stole. MILA bez słowa przesuwa jej ołówek.
+
+**JADWIGA:** Ta poszła w sześćdziesiątym ósmym. Ta w siedemdziesiątym czwartym. A ta —
+
+Przerywa. Palec ma na ulicy, która wciąż istnieje, i ręka jej drży.
+
+**JADWIGA:** Ta poszła ostatniej nocy.
+
+---
+
 ## Odcinek 10 — Druga mapa
+
+*Kluczowe sceny odcinka: Druga mapa; Ostatnia ulica*
+
+### Druga mapa
 
 - **Akt:** Akt III
 - **Lokacja:** Poziom pod trybunami — noc
@@ -349,7 +673,7 @@ Wychodzą na dach. Stąd wszystkie brakujące ulice ustawiają się w jednej lin
 - Konflikt: Wiktor chce, żeby nowa ulica prowadziła do adresu jego rodziny
 - Punkt zwrotny: Mapa kończy zdanie z dachu stadionu — i się podpisuje
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 WN. POZIOM POD TRYBUNAMI STADIONU — NOC
 
@@ -362,6 +686,41 @@ Na betonowej podłodze, w snopie światła latarki, mapa rysuje ulicę, której 
 **ANTEK:** Nikt nie trzyma. Przeczytajcie ją, zanim skończy. Pisze zdanie.
 
 Pióro kończy zdanie, które brakujące ulice ułożyły z dachu stadionu — i podpisuje je nazwiskiem, którego żadne z nich nigdy nie słyszało.
+
+---
+
+### Ostatnia ulica
+
+- **Akt:** Akt III
+- **Lokacja:** Boczna ulica przy Brzeskiej, Praga — noc
+- **Obsada:** Mila Kowalczyk, Kuba Nowak, Nina Sokołowska
+
+> **Zajawka:** Warszawa nie traci swoich ulic. Odzyskuje je, jedna po drugiej.
+
+**Streszczenie:** Zaczyna się od dźwięku — ulica cichnie tak, jak cichnie pokój. Kiedy tam docierają, środek jezdni rozlatuje się na cegły i światło, a w oświetlonych drzwiach wciąż stoi rodzina i zastanawia się, co wynieść najpierw.
+
+**Beaty sceny:**
+- Cel: Wyprowadzić ostatnią rodzinę z ulicy
+- Konflikt: Ulica rozpada się od środka na zewnątrz
+- Punkt zwrotny: Tej ulicy nie ma już na żadnej mapie, którą mają w rękach
+
+#### Pełny tekst sceny
+
+ZEWN. BOCZNA ULICZKA PRZY BRZESKIEJ — NOC
+
+Bruk, jedna latarnia, hulajnoga na boku. Środka ulicy już nie ma: cegły wiszą w powietrzu, między nimi świecą bursztynowe linie mapy.
+
+**MILA:** Drzwi. Ruszamy.
+
+**KUBA:** Chodnik jeszcze trzyma.
+
+**NINA:** (nagrywa spokojnie) Jak długo?
+
+Z oświetlonych drzwi wychodzi kobieta z walizką i dzieckiem. MILA bierze walizkę. KUBA bez pytania bierze dziecko na ręce i zanosi na róg ulicy.
+
+**NINA:** (do taśmy, cicho) Zapisz godzinę. Ulica wciąż jest na mapie. Brakuje jej tylko w mieście.
+
+Za nimi gaśnie latarnia, potem okno, potem drzwi — w tej kolejności, uprzejmie.
 
 ---
 
@@ -380,7 +739,7 @@ Pióro kończy zdanie, które brakujące ulice ułożyły z dachu stadionu — i
 - Konflikt: Przybywa Wiktor — z prawnikami, pieniędzmi i wersją miasta, w której jego rodzina wciąż jest na mapie
 - Punkt zwrotny: Rzeka rysuje wymazaną ulicę z powrotem — na krótko i tylko dla nich
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 ZEWN. BULWARY WIŚLANE — ŚWIT
 
@@ -402,6 +761,10 @@ Ostatnia strona znika pod wodą. Dokładnie na jedną minutę mokre światło ry
 
 ## Odcinek 12 — Dach o świcie
 
+*Kluczowe sceny odcinka: Dach o świcie; Most o świcie*
+
+### Dach o świcie
+
 - **Akt:** Akt III
 - **Lokacja:** Dachy Pragi — świt, ostatni odcinek
 - **Obsada:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -415,7 +778,7 @@ Ostatnia strona znika pod wodą. Dokładnie na jedną minutę mokre światło ry
 - Konflikt: Zachowanie mapy znaczy zachowanie tajemnicy; puszczenie jej znaczy utratę ulic
 - Punkt zwrotny: Zosia otwiera szkicownik na czystej stronie — a miasto daleko poniżej rysuje pierwszą linię samo
 
-### Pełny tekst sceny
+#### Pełny tekst sceny
 
 ZEWN. DACH NA PRADZE — ŚWIT
 
@@ -432,5 +795,42 @@ Ostatni kadr sezonu. Pięcioro nastolatków na dachu nad miastem, które znów w
 Daleko poniżej ulica, która została wymazana, rysuje się z powrotem, linia po linii. Nikt nie sięga po ołówek.
 
 **ANTEK:** (cicho) To zaczynamy od nowa. Jutro.
+
+---
+
+### Most o świcie
+
+- **Akt:** Akt III
+- **Lokacja:** Most przez Wisłę, Powiśle — świt
+- **Obsada:** Zosia Wiśniewska, Antek Zieliński
+
+> **Zajawka:** Wyszła narysować most ostatni raz. Most miał inne plany.
+
+**Streszczenie:** Przed ostatnim dniem Zosia wraca sama na most, żeby narysować go porządnie — i daleki koniec nie chce się dokończyć na kartce, bo dalekiego końca nie ma już na mapie, na której rysuje.
+
+**Beaty sceny:**
+- Cel: Narysować most w całości, zanim miasto o nim zapomni
+- Konflikt: Ołówek nie chce dokończyć dalekiego końca
+- Punkt zwrotny: Dalekiego końca mostu nie ma już na kartce — ani nad rzeką
+
+#### Pełny tekst sceny
+
+ZEWN. MOST PRZEZ WISŁĘ — ŚWIT
+
+Mgła nad wodą, żelazo nad głową, kładka pusta w obie strony. ZOSIA trzyma otwarty szkicownik przy balustradzie.
+
+**ANTEK:** (w telefonie, zniekształcony) Jak daleko doszłaś?
+
+**ZOSIA:** Do drugiej wieży. Trzecia nie chce przyjąć linii.
+
+**ANTEK:** To przestań rysować i podnieś wzrok.
+
+Podnosi wzrok. Trzecia wieża jest. Mostu za nią nie ma — mgła ciągnie się i ciągnie, a szyny wybiegają w nic.
+
+**ZOSIA:** (cicho) Nie umiem narysować czegoś, czego nie ma.
+
+**ANTEK:** Robisz to cały sezon.
+
+**ZOSIA:** Wiem. W tym problem.
 
 ---

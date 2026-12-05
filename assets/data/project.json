@@ -731,9 +731,50 @@
       },
       "teaser": "A tram that should not be running. A bridge that is not on the map. Five strangers, one night.",
       "teaser_pl": "Tramwaj, który nie powinien jeździć. Most, którego nie ma na mapie. Pięć obcych osób, jedna noc.",
-      "teaserCard": true,
       "script": "EXT. ŚRÓDMIEŚCIE STREET — NIGHT\nA vintage number 4 tram rolls out of the mist where no tram should be running at 1 a.m. Its windows are lit gold. Inside, five teenagers who have never met are thrown together — and the tram refuses to stop.\nZOSIA: This is not my stop. This is not anybody's stop.\nKUBA: I pulled the cord twice. It's decorative.\nMILA: (counting under her breath) Corners. We've passed the same corner three times.\nANTEK: No. We've passed three corners that are identical. That's worse.\nNINA: (recorder running) Say that again. Slowly. Into the microphone.\nThe tram climbs — across the river, on a bridge that is not on any map they own. Zosia's pencil moves by itself, drawing the bridge before they cross it.\nZOSIA: I didn't draw that. I want it noted that I didn't draw that.",
-      "script_pl": "ZEWN. ULICA W ŚRÓDMIEŚCIU — NOC\nZabytkowy tramwaj numer 4 wyłania się z mgły tam, gdzie o 1:00 w nocy żaden tramwaj nie powinien jeździć. Jego okna świecą złotem. W środku pięcioro nastolatków, które nigdy się nie spotkało, zostaje rzuconych razem — a tramwaj odmawia zatrzymania się.\nZOSIA: To nie jest mój przystanek. To nie jest niczyj przystanek.\nKUBA: Pociągałem za linkę dwa razy. Jest dekoracyjna.\nMILA: (licząc pod nosem) Zakręty. Przejechaliśmy ten sam zakręt trzy razy.\nANTEK: Nie. Przejechaliśmy trzy identyczne zakręty. To gorzej.\nNINA: (włączony magnetofon) Powtórz to. Powoli. Do mikrofonu.\nTramwaj wznosi się — przez rzekę, po moście, którego nie ma na żadnej mapie, którą posiadają. Ołówek Zosi porusza się sam, rysując most, zanim go przejadą.\nZOSIA: Ja tego nie narysowałam. Chcę, żeby było odnotowane, że ja tego nie narysowałam."
+      "script_pl": "ZEWN. ULICA W ŚRÓDMIEŚCIU — NOC\nZabytkowy tramwaj numer 4 wyłania się z mgły tam, gdzie o 1:00 w nocy żaden tramwaj nie powinien jeździć. Jego okna świecą złotem. W środku pięcioro nastolatków, które nigdy się nie spotkało, zostaje rzuconych razem — a tramwaj odmawia zatrzymania się.\nZOSIA: To nie jest mój przystanek. To nie jest niczyj przystanek.\nKUBA: Pociągałem za linkę dwa razy. Jest dekoracyjna.\nMILA: (licząc pod nosem) Zakręty. Przejechaliśmy ten sam zakręt trzy razy.\nANTEK: Nie. Przejechaliśmy trzy identyczne zakręty. To gorzej.\nNINA: (włączony magnetofon) Powtórz to. Powoli. Do mikrofonu.\nTramwaj wznosi się — przez rzekę, po moście, którego nie ma na żadnej mapie, którą posiadają. Ołówek Zosi porusza się sam, rysując most, zanim go przejadą.\nZOSIA: Ja tego nie narysowałam. Chcę, żeby było odnotowane, że ja tego nie narysowałam.",
+      "teaserCard": true,
+      "number": "01"
+    },
+    {
+      "id": "kitchen-table",
+      "title": "The Kitchen Table",
+      "file": "scenes/scene-13-the-kitchen-table.png",
+      "logline": "Dawn in Jadwiga's kitchen, and a map on the table that none of them drew.",
+      "note": "One bulb, three mugs, four bread weights. The map is the only warm thing in the room and it is not finished.",
+      "episode": 1,
+      "title_pl": "Stół w kuchni",
+      "logline_pl": "Świt w kuchni Jadwigi i mapa na stole, której żadne z nich nie narysowało.",
+      "note_pl": "Jedna żarówka, trzy kubki, cztery ciężarki do chleba. Mapa jest jedyną ciepłą rzeczą w tym pokoju i nie jest skończona.",
+      "act": "Act I",
+      "act_pl": "Akt I",
+      "caption": "Dawn in Kuba's kitchen: the page they took off the night tram is on the table, held flat by bread weights, one street left blank.",
+      "caption_pl": "Świt w kuchni Kuby: strona zabrana z nocnego tramwaju leży na stole przyciśnięta ciężarkami do chleba, jedna ulica wciąż pusta.",
+      "location": "Kuba's kitchen, Praga — dawn",
+      "location_pl": "Kuchnia Kuby, Praga — świt",
+      "characters": [
+        "zosia",
+        "kuba",
+        "antek"
+      ],
+      "synopsis": "Nobody slept. At dawn the five of them are still standing around Jadwiga's kitchen table with the page from the tram between them — a hand-drawn plan of Warsaw in which one street has been started and then left unfinished, and not one of them will say they drew the last line.",
+      "synopsis_pl": "Nikt nie spał. O świcie cała piątka wciąż stoi wokół kuchennego stołu Jadwigi, a między nimi leży strona z tramwaju — odręczny plan Warszawy, w którym jedna ulica została zaczęta i niedokończona, i żadne z nich nie przyzna, że narysowało ostatnią kreskę.",
+      "beats": {
+        "goal": "Decide whether the map is real before anyone goes home",
+        "conflict": "Everyone has an explanation, and every explanation has a hole in it",
+        "turn": "The unfinished street is in Antek's handwriting"
+      },
+      "beats_pl": {
+        "goal": "Zdecydować, czy mapa jest prawdziwa, zanim ktokolwiek pójdzie do domu",
+        "conflict": "Każdy ma jakieś wyjaśnienie, a w każdym wyjaśnieniu jest dziura",
+        "turn": "Niedokończona ulica jest napisana charakterem pisma Antka"
+      },
+      "teaser": "The map was drawn before they met. The last line is in a hand none of them admits to.",
+      "teaser_pl": "Mapa powstała, zanim się poznali. Ostatnia kreska jest ręką, do której nikt się nie przyznaje.",
+      "script": "INT. KUBA'S KITCHEN, PRAGA — DAWN\nGrey light. A bare bulb still on above the table. Four bread weights hold down a single sheet of paper.\nZOSIA: I drew up to here. That corner. Nothing after it.\nKUBA: Then who finished the street?\nANTEK: (quietly) Nobody finished it. It's not finished. It stops where the city stops.\nMILA: That's Antek's handwriting.\nANTEK: That's everybody's handwriting at four in the morning.\nJadwiga appears in the doorway in her coat, looks at the table for a long moment, and does not ask what they are doing in her kitchen.\nJADWIGA: Put the bread weights back when you're done. And don't draw over the tram line. It's newer than you think.",
+      "script_pl": "WN. KUCHNIA KUBY, PRAGA — ŚWIT\nSzare światło. Goła żarówka wciąż pali się nad stołem. Cztery ciężarki przyciskają jedną kartkę papieru.\nZOSIA: Narysowałam do tego miejsca. Ten róg. Nic dalej.\nKUBA: To kto dokończył ulicę?\nANTEK: (cicho) Nikt nie dokończył. Ona nie jest skończona. Kończy się tam, gdzie kończy się miasto.\nMILA: To pismo Antka.\nANTEK: O czwartej rano to pismo każdego.\nW przejściu pojawia się Jadwiga w płaszczu, patrzy długo na stół i nie pyta, co robią w jej kuchni.\nJADWIGA: Odłóżcie ciężarki, jak skończycie. I nie rysujcie po linii tramwajowej. Jest nowsza, niż myślicie.",
+      "teaserCard": true,
+      "number": "13"
     },
     {
       "id": "workshop-discovery",
@@ -768,7 +809,125 @@
       "teaser": "Seventy years of maps in one notebook. The last page is dated next week.",
       "teaser_pl": "Siedemdziesiąt lat map w jednym zeszycie. Ostatnia strona jest datowana na przyszły tydzień.",
       "script": "INT. KUBA'S WORKSHOP — NIGHT\nKuba opens the drawer of his grandfather's workbench and finds a ledger: seventy years of Warsaw drawn by hand, street by street. Jadwiga watches from the doorway. She has known about the drawer for fifty-eight years.\nKUBA: Babcia. Tell me this is a phone book.\nJADWIGA: It is seventy years, Kubuś. Every street I ever lived on. And the ones I didn't.\nZOSIA: (turning pages) The handwriting changes. Like the city kept changing hands.\nKUBA: Then we burn it, and the city wins.\nJADWIGA: Then the city wins twice. Sit down.\nHe sits. The last page is dated next week.",
-      "script_pl": "WN. WARSZTAT KUBY — NOC\nKuba otwiera szufladę warsztatu po dziadku i znajduje księgę: siedemdziesiąt lat Warszawy narysowanych ręcznie, ulica po ulicy. Jadwiga patrzy z progu. O szufladzie wie od pięćdziesięciu ośmiu lat.\nKUBA: Babcia. Powiedz, że to książka telefoniczna.\nJADWIGA: To siedemdziesiąt lat, Kubusiu. Każda ulica, na której kiedykolwiek mieszkałam. I te, na których nie.\nZOSIA: (przewracając strony) Pismo się zmienia. Jakby miasto wciąż przechodziło z rąk do rąk.\nKUBA: To ją spalamy i miasto wygrywa.\nJADWIGA: To miasto wygrywa dwa razy. Usiądź.\nSiada. Ostatnia strona jest datowana na przyszły tydzień."
+      "script_pl": "WN. WARSZTAT KUBY — NOC\nKuba otwiera szufladę warsztatu po dziadku i znajduje księgę: siedemdziesiąt lat Warszawy narysowanych ręcznie, ulica po ulicy. Jadwiga patrzy z progu. O szufladzie wie od pięćdziesięciu ośmiu lat.\nKUBA: Babcia. Powiedz, że to książka telefoniczna.\nJADWIGA: To siedemdziesiąt lat, Kubusiu. Każda ulica, na której kiedykolwiek mieszkałam. I te, na których nie.\nZOSIA: (przewracając strony) Pismo się zmienia. Jakby miasto wciąż przechodziło z rąk do rąk.\nKUBA: To ją spalamy i miasto wygrywa.\nJADWIGA: To miasto wygrywa dwa razy. Usiądź.\nSiada. Ostatnia strona jest datowana na przyszły tydzień.",
+      "number": "02"
+    },
+    {
+      "id": "old-photograph",
+      "title": "The Old Photograph",
+      "file": "scenes/scene-14-the-old-photograph.png",
+      "logline": "Jadwiga keeps a photograph of a street Warsaw no longer admits to having built.",
+      "note": "The photograph is annotated in two different inks. One of them is not old.",
+      "episode": 2,
+      "title_pl": "Stara fotografia",
+      "logline_pl": "Jadwiga trzyma fotografię ulicy, której Warszawa nie przyznaje się już, że zbudowała.",
+      "note_pl": "Fotografia ma notatki w dwóch różnych atramentach. Jeden z nich nie jest stary.",
+      "act": "Act I",
+      "act_pl": "Akt I",
+      "caption": "Two pairs of hands over a 1950s photograph of Marszałkowska, the ruined block ringed in ink, a 1956 city plan underneath.",
+      "caption_pl": "Dwie pary rąk nad fotografią Marszałkowskiej z lat 50., zniszczona kamienica obwiedziona tuszem, pod spodem plan miasta z 1956 roku.",
+      "location": "Kuba's workshop, Praga — night",
+      "location_pl": "Warsztat Kuby, Praga — noc",
+      "characters": [
+        "jadwiga",
+        "kuba",
+        "zosia"
+      ],
+      "synopsis": "In the workshop, Jadwiga finally opens the biscuit tin she has carried across two flats and one river. Inside is a photograph of her old street, its ruined block circled in one ink and its number circled in another — and a 1956 plan on which that street is still printed.",
+      "synopsis_pl": "W warsztacie Jadwiga otwiera wreszcie puszkę po ciastkach, którą przeniosła przez dwa mieszkania i jedną rzekę. W środku jest fotografia jej starej ulicy, z kamienicą obwiedzioną jednym atramentem, a numerem drugim — i plan z 1956 roku, na którym ta ulica wciąż jest wydrukowana.",
+      "beats": {
+        "goal": "Get Jadwiga to say what she knows about the street",
+        "conflict": "She will only answer questions about bread",
+        "turn": "She names the street that is missing from the modern map"
+      },
+      "beats_pl": {
+        "goal": "Skłonić Jadwigę, by powiedziała, co wie o tej ulicy",
+        "conflict": "Odpowiada tylko na pytania o chleb",
+        "turn": "Wymienia nazwę ulicy, której brakuje na współczesnej mapie"
+      },
+      "teaser": "The street on the photograph is not on the map they own. Jadwiga says it was on the map she owned.",
+      "teaser_pl": "Ulicy z fotografii nie ma na mapie, którą mają. Jadwiga mówi, że była na mapie, którą ona miała.",
+      "script": "INT. KUBA'S WORKSHOP, PRAGA — NIGHT\nA tin of photographs under a swinging bulb. Jadwiga turns one over and does not let go of it.\nJADWIGA: This is Marszałkowska. Before they decided it was a car park.\nKUBA: This block isn't in any record. I checked the tax office.\nJADWIGA: The tax office has been rebuilt three times. I have been rebuilt once.\nZOSIA: (pencil out) Can I draw it? Not the ruins. The street as it was.\nJADWIGA: You can draw it. Just don't be surprised when it draws back.\nShe sets the photograph down beside the 1956 plan and squares it to the table edge, exactly, the way you line up a map.",
+      "script_pl": "WN. WARSZTAT KUBY, PRAGA — NOC\nPuszka po zdjęciach pod huśtającą się żarówką. Jadwiga obraca jedno i nie wypuszcza go z ręki.\nJADWIGA: To Marszałkowska. Zanim zdecydowali, że będzie tu parking.\nKUBA: Tej kamienicy nie ma w żadnych dokumentach. Sprawdzałem w urzędzie.\nJADWIGA: Urząd przebudowywano trzy razy. Mnie raz.\nZOSIA: (wyciąga ołówek) Mogę to narysować? Nie ruiny. Ulicę taką, jaka była.\nJADWIGA: Możesz rysować. Tylko nie zdziw się, jak ona odrysuje ciebie.\nKładzie fotografię obok planu z 1956 roku i wyrównuje ją do krawędzi stołu, dokładnie, tak jak wyrównuje się mapę.",
+      "number": "14"
+    },
+    {
+      "id": "scene-08",
+      "title": "The Archive",
+      "file": "scenes/scene-08-the-archive.png",
+      "logline": "Halina pulls a drawer that should not be unlocked and finds Kuba’s family address on a street that no longer exists.",
+      "note": "Lamp key from screen-right, fluorescent fill from above. Every box in the frame is the same box.",
+      "episode": 3,
+      "title_pl": "Archiwum",
+      "logline_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje.",
+      "note_pl": "Światło lampy z prawej strony kadru, wypełnienie jarzeniowe z góry. Każde pudełko w kadrze to to samo pudełko.",
+      "act": "Act I",
+      "act_pl": "Akt I",
+      "caption": "Halina pulls a drawer that should not be unlocked and finds Kuba’s family address on a street that no longer exists.",
+      "caption_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje.",
+      "location": "Records office, Śródmieście — day",
+      "location_pl": "Archiwum akt, Śródmieście — dzień",
+      "characters": [
+        "halina",
+        "kuba",
+        "jadwiga"
+      ],
+      "synopsis": "Halina pulls a drawer that should not be unlocked and finds Kuba's family address filed under a street that no longer exists. The file has been photocopied, quietly, for years — by someone who needed it to survive.",
+      "synopsis_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje. Plik był po cichu kserowany od lat — przez kogoś, kto potrzebował, żeby przetrwał.",
+      "beats": {
+        "goal": "Find the Nowak file before the office notices it's gone",
+        "conflict": "The archive's map of the city and the real city stopped matching years ago",
+        "turn": "Every missing street has the same clerk's stamp on it"
+      },
+      "beats_pl": {
+        "goal": "Znaleźć akta Nowaków, zanim biuro zauważy ich brak",
+        "conflict": "Mapa miasta w archiwum przestała zgadzać się z prawdziwym miastem lata temu",
+        "turn": "Każda brakująca ulica ma na sobie ten sam urzędniczy stempel"
+      },
+      "teaser": "A drawer that should not be unlocked. An address on a street that no longer exists.",
+      "teaser_pl": "Szuflada, która nie powinna być odblokowana. Adres przy ulicy, która już nie istnieje.",
+      "script": "INT. RECORDS OFFICE — DAY\nFluorescent light, endless shelves. Halina pulls a drawer that should not be unlocked. Inside: the Nowak file, filed under a street that no longer exists.\nHALINA: (without looking up) We don't have a street by that name.\nKUBA: You have my grandmother's address under it.\nJADWIGA: Fifty-eight years I've lived on it, pani Halino. Somebody kept copying this file. Somebody needed it to survive.\nHALINA: (a beat) Then somebody should stop erasing.\nShe leaves the drawer open. On every missing street in the file: the same clerk's stamp.",
+      "script_pl": "WN. ARCHIWUM AKT — DZIEŃ\nŚwiatło jarzeniowe, niekończące się półki. Halina wyciąga szufladę, która nie powinna być odblokowana. W środku: akta Nowaków, pod ulicą, która już nie istnieje.\nHALINA: (bez podnoszenia wzroku) Nie mamy ulicy o tej nazwie.\nKUBA: Macie pod nią adres mojej babci.\nJADWIGA: Mieszkam przy niej od pięćdziesięciu ośmiu lat, pani Halino. Ktoś wciąż kserował ten plik. Ktoś potrzebował, żeby przetrwał.\nHALINA: (pauza) To ktoś powinien przestać wymazywać.\nZostawia szufladę otwartą. Na każdej brakującej ulicy w aktach: ten sam urzędniczy stempel.",
+      "number": "08"
+    },
+    {
+      "id": "record-room",
+      "title": "The Record Room",
+      "file": "scenes/scene-15-the-record-room.png",
+      "logline": "The drawer for the missing street exists. The street does not.",
+      "note": "The dust in the drawer says someone emptied it this week, not in 1968.",
+      "episode": 3,
+      "title_pl": "Sala akt",
+      "logline_pl": "Szuflada na zaginioną ulicę istnieje. Ulica nie.",
+      "note_pl": "Kurz w szufladzie mówi, że opróżniono ją w tym tygodniu, a nie w 1968 roku.",
+      "act": "Act I",
+      "act_pl": "Akt I",
+      "caption": "A vast municipal records hall at night: wooden card cabinets to the ceiling, one green reading lamp, and an open file of plans on the floor.",
+      "caption_pl": "Ogromna sala archiwum nocą: drewniane katalogi po sufit, jedna zielona lampka i otwarta teczka planów na podłodze.",
+      "location": "Warsaw records office, Śródmieście — night",
+      "location_pl": "Archiwum miasta, Śródmieście — noc",
+      "characters": [
+        "halina",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "Halina lets them in after closing and regrets it immediately. The index is complete, the drawer is labelled, and the drawer is empty — swept out this week, the dust says so. Everything about the street has been catalogued except the street.",
+      "synopsis_pl": "Halina wpuszcza ich po zamknięciu i natychmiast tego żałuje. Indeks jest kompletny, szuflada podpisana, a szuflada jest pusta — wymiarkowana w tym tygodniu, kurz to potwierdza. Wszystko o tej ulicy zostało skatalogowane poza samą ulicą.",
+      "beats": {
+        "goal": "Find the file for a street that is not on the map",
+        "conflict": "Halina cannot release a file for a street that officially never existed",
+        "turn": "The drawer is empty, but the dust shows it was emptied this week"
+      },
+      "beats_pl": {
+        "goal": "Znaleźć teczkę ulicy, której nie ma na mapie",
+        "conflict": "Halina nie może wydać teczki ulicy, która oficjalnie nigdy nie istniała",
+        "turn": "Szuflada jest pusta, ale kurz pokazuje, że opróżniono ją w tym tygodniu"
+      },
+      "teaser": "The drawer exists. The street does not. The dust says it was emptied this week.",
+      "teaser_pl": "Szuflada istnieje. Ulica nie. Kurz mówi, że opróżniono ją w tym tygodniu.",
+      "script": "INT. CITY RECORDS ROOM, ŚRÓDMIEŚCIE — NIGHT\nA hall of cabinets, taller than the light reaches. HALINA walks the aisle with a torch, ANTEK counting drawer labels under his breath.\nHALINA: Every street in this city has a drawer. That is not a boast, it is a filing standard.\nANTEK: Kryształowa. 1961 to 1974.\nHALINA: There is no Kryształowa in this district.\nNINA: (recording) He didn't ask if there was. He asked where the drawer is.\nHalina stops. The label is there, typed, one line among hundreds. She pulls it. The drawer comes out empty and light, dust disturbed in a clean rectangle.\nHALINA: That dust is from this week. I would know. I do the dust.",
+      "script_pl": "WN. ARCHIWUM MIEJSKIE, ŚRÓDMIEŚCIE — NOC\nSala szaf, wyższych niż sięga światło. HALINA idzie alejką z latarką, ANTEK liczy pod nosem etykiety szuflad.\nHALINA: Każda ulica w tym mieście ma swoją szufladę. To nie przechwałka, to standard kancelaryjny.\nANTEK: Kryształowa. Od 1961 do 1974.\nHALINA: W tej dzielnicy nie ma Kryształowej.\nNINA: (nagrywa) Nie zapytał, czy jest. Zapytał, gdzie jest szuflada.\nHalina przystaje. Etykieta jest, wypisana na maszynie, jedna z setek. Otwiera szufladę. Wysuwa się pusta i lekka, kurz zmiotnięty w czysty prostokąt.\nHALINA: Ten kurz jest z tego tygodnia. Wiedziałabym. To ja zajmuję się kurzem.",
+      "number": "15"
     },
     {
       "id": "rooftop-argument",
@@ -804,9 +963,128 @@
       },
       "teaser": "The first real fight. Five versions of the same city. One street going dark.",
       "teaser_pl": "Pierwsza prawdziwa kłótnia. Pięć wersji tego samego miasta. Jedna ulica, która gaśnie.",
-      "teaserCard": true,
       "script": "EXT. PRAGA ROOFTOP — DUSK\nThe five stand on the workshop roof with the ledger between them and the whole skyline listening. It is the first real fight: a game, a hoax, or a warning?\nKUBA: It's a dead man's notebook. That's all.\nZOSIA: Dead men don't date pages next week.\nMILA: I ran the streets in that book this morning. They're there. All of them. Except one.\nANTEK: Which one?\nMILA: The one I'm standing in.\nNINA: Everybody quiet. Antek — say the street name again.\nANTEK: (looking down) Now. Look down. Now.\nBelow them, one lit street goes dark.",
-      "script_pl": "ZEWN. DACH NA PRADZE — ZMIERZCH\nPiątka stoi na dachu warsztatu z księgą między sobą i całą panoramą słuchającą. To pierwsza prawdziwa kłótnia: gra, mistyfikacja czy ostrzeżenie?\nKUBA: To zeszyt zmarłego człowieka. Nic więcej.\nZOSIA: Zmarli nie datują stron na przyszły tydzień.\nMILA: Biegałam dziś rano po ulicach z tej księgi. Są tam. Wszystkie. Poza jedną.\nANTEK: Którą?\nMILA: Tą, na której stoję.\nNINA: Wszyscy cicho. Antek — powtórz nazwę ulicy.\nANTEK: (patrząc w dół) Teraz. Patrzcie w dół. Teraz.\nPod nimi jedna oświetlona ulica gaśnie."
+      "script_pl": "ZEWN. DACH NA PRADZE — ZMIERZCH\nPiątka stoi na dachu warsztatu z księgą między sobą i całą panoramą słuchającą. To pierwsza prawdziwa kłótnia: gra, mistyfikacja czy ostrzeżenie?\nKUBA: To zeszyt zmarłego człowieka. Nic więcej.\nZOSIA: Zmarli nie datują stron na przyszły tydzień.\nMILA: Biegałam dziś rano po ulicach z tej księgi. Są tam. Wszystkie. Poza jedną.\nANTEK: Którą?\nMILA: Tą, na której stoję.\nNINA: Wszyscy cicho. Antek — powtórz nazwę ulicy.\nANTEK: (patrząc w dół) Teraz. Patrzcie w dół. Teraz.\nPod nimi jedna oświetlona ulica gaśnie.",
+      "teaserCard": true,
+      "number": "03"
+    },
+    {
+      "id": "rainy-crossing",
+      "title": "The Rainy Crossing",
+      "file": "scenes/scene-16-the-rainy-crossing.png",
+      "logline": "A key on a wet pavement, left where the number 4 no longer stops.",
+      "note": "The pavement is lit like a stage and there is nobody in the wet frame but them, arriving separately.",
+      "episode": 4,
+      "title_pl": "Deszczowy przystanek",
+      "logline_pl": "Klucz na mokrym chodniku, zostawiony tam, gdzie czwórka już nie staje.",
+      "note_pl": "Chodnik jest oświetlony jak scena i nie ma w tym mokrym kadrze nikogo poza nimi, którzy przychodzą osobno.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "A rain-soaked Warsaw tram stop at night: the cast-iron shelter lit gold, a red-and-cream tram blurred past, a brass key on a ribbon on the cobbles.",
+      "caption_pl": "Zalany deszczem warszawski przystanek nocą: żeliwna wiata w złotym świetle, rozmyty czerwono-kremowy tramwaj i mosiężny klucz na wstążce na bruku.",
+      "location": "Miodowa tram stop, Śródmieście — night, rain",
+      "location_pl": "Przystanek Miodowa, Śródmieście — noc, deszcz",
+      "characters": [
+        "mila",
+        "nina",
+        "kuba",
+        "antek"
+      ],
+      "synopsis": "They agree to meet somewhere public, in the rain, to decide how much they tell each other. The number 4 goes past without stopping, without lights, and afterwards there is a brass key lying on the wet cobbles where no tram door ever opened.",
+      "synopsis_pl": "Umawiają się w miejscu publicznym, w deszczu, żeby zdecydować, ile sobie powiedzą. Czwórka przejeżdża bez zatrzymania, bez świateł, a potem na mokrym bruku leży mosiężny klucz tam, gdzie nie otworzyły się żadne drzwi tramwaju.",
+      "beats": {
+        "goal": "Meet in public and agree what they tell each other",
+        "conflict": "Mila is finished being the last one to know",
+        "turn": "The number 4 passes with no lights on, and the key it leaves is warm"
+      },
+      "beats_pl": {
+        "goal": "Spotkać się publicznie i uzgodnić, co sobie mówią",
+        "conflict": "Mila ma już dosyć bycia tą, która dowiaduje się ostatnia",
+        "turn": "Czwórka przejeżdża bez świateł, a klucz, który zostawia, jest ciepły"
+      },
+      "teaser": "Somebody left them a key. The tram that left it no longer stops here.",
+      "teaser_pl": "Ktoś zostawił im klucz. Tramwaj, który go zostawił, już tu nie staje.",
+      "script": "EXT. MIODOWA TRAM STOP — NIGHT, RAIN\nFour of them under one shelter roof, rain coming off the edges in sheets. The timetable glass is fogged.\nMILA: I'll say the thing, then. I'm not doing this if I'm the one who finds out last.\nKUBA: Nobody's deciding who finds out last. It's a map, not a relay race.\nANTEK: It's a map that changes. That's the whole problem.\nNINA: (recorder out) Say it again for the tape, this time without the joke.\nThe number 4 slides past the stop without slowing, dark windows, no bell. When it is gone there is a key on the cobbles, on a red ribbon, still warm.\nMILA: It didn't stop.\nKUBA: No. It delivered.",
+      "script_pl": "ZEWN. PRZYSTANEK MIODOWA — NOC, DESZCZ\nCała czwórka pod jednym dachem wiaty, deszcz leje się z krawędzi ścianami. Szyba rozkładu zaparowana.\nMILA: To powiem to wprost. Nie robię tego, jeśli mam być tą, która dowiaduje się ostatnia.\nKUBA: Nikt nie decyduje, kto dowiaduje się ostatni. To mapa, nie sztafeta.\nANTEK: To mapa, która się zmienia. W tym cały problem.\nNINA: (włączony magnetofon) Powtórz to do taśmy, tym razem bez żartu.\nCzwórka prześlizguje się obok przystanku bez zwalniania, ciemne okna, żadnego dzwonka. Kiedy znika, na bruku leży klucz na czerwonej wstążce, wciąż ciepły.\nMILA: Nie zatrzymał się.\nKUBA: Nie. Dostarczył.",
+      "number": "16"
+    },
+    {
+      "id": "scene-09",
+      "title": "The First Drawing",
+      "file": "scenes/scene-09-the-first-drawing.png",
+      "logline": "Zosia draws a street that is not on the map, and it stays drawn. The moment the series turns.",
+      "note": "The wall of pinned drawings is the same city nine times over. Warm lamp, cold window, no score.",
+      "episode": 5,
+      "title_pl": "Pierwszy rysunek",
+      "logline_pl": "Zosia rysuje ulicę, której nie ma na mapie, i ona zostaje narysowana. Moment, w którym serial skręca.",
+      "note_pl": "Ściana przypiętych rysunków to to samo miasto dziewięć razy. Ciepła lampa, zimne okno, bez muzyki.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Zosia draws a street that is not on the map, and it stays drawn. The moment the series turns.",
+      "caption_pl": "Zosia rysuje ulicę, której nie ma na mapie, i ona zostaje narysowana. Moment, w którym serial skręca.",
+      "location": "Zosia's room — night",
+      "location_pl": "Pokój Zosi — noc",
+      "characters": [
+        "zosia",
+        "mila"
+      ],
+      "synopsis": "Zosia draws a street that is not on the map — and it stays drawn. Not on the page: in the city, outside her window, where a street appears between two buildings that have stood there for seventy years. The moment the series turns.",
+      "synopsis_pl": "Zosia rysuje ulicę, której nie ma na mapie — i ona zostaje narysowana. Nie na stronie: w mieście, za jej oknem, gdzie między dwoma budynkami stojącymi tam od siedemdziesięciu lat pojawia się ulica. Moment, w którym serial skręca.",
+      "beats": {
+        "goal": "Prove the drawing is real — without saying it out loud",
+        "conflict": "If she drew it, she can erase it. If she can erase it, she is responsible for every street",
+        "turn": "Mila watches the new street light up — and refuses to be the only witness"
+      },
+      "beats_pl": {
+        "goal": "Udowodnić, że rysunek jest prawdziwy — bez mówienia tego na głos",
+        "conflict": "Jeśli go narysowała, może go wymazać. Jeśli może go wymazać, odpowiada za każdą ulicę",
+        "turn": "Mila patrzy, jak nowa ulica się rozświetla — i odmawia bycia jedynym świadkiem"
+      },
+      "teaser": "She draws a street that isn't on the map. Then it isn't only on the page.",
+      "teaser_pl": "Rysuje ulicę, której nie ma na mapie. Potem ona nie jest tylko na stronie.",
+      "script": "INT. ZOSIA'S ROOM — NIGHT\nZosia draws a street that is not on the map. She turns the page over. The street is still there — not on the page. Outside her window, between two buildings that have stood there for seventy years, a new street lights up.\nZOSIA: I drew it here. (beat) It's also out there.\nMILA: I'm not witnessing this alone. Wake the others. Now.\nZOSIA: If I can draw it, I can erase it. Do you understand what that makes me?\nMILA: It makes you the only one who gets a choice. Don't waste it.\nBelow, the drawn street fills with lamplight, window by window.",
+      "script_pl": "WN. POKÓJ ZOSI — NOC\nZosia rysuje ulicę, której nie ma na mapie. Odwraca stronę. Ulica wciąż tam jest — nie na stronie. Za jej oknem, między dwoma budynkami stojącymi tam od siedemdziesięciu lat, zapala się nowa ulica.\nZOSIA: Narysowałam ją tutaj. (pauza) Jest też tam.\nMILA: Nie będę tego świadkiem sama. Obudź resztę. Teraz.\nZOSIA: Jeśli umiem ją narysować, umiem ją wymazać. Rozumiesz, czym to mnie czyni?\nMILA: Czyni cię jedyną, która ma wybór. Nie zmarnuj go.\nPoniżej narysowana ulica wypełnia się światłem lamp, okno po oknie.",
+      "number": "09"
+    },
+    {
+      "id": "stadium-gate",
+      "title": "The Stadium Gate",
+      "file": "scenes/scene-17-the-stadium-gate.png",
+      "logline": "Four of them walk into the one building the map has never drawn.",
+      "note": "The facade is lit red and white and the gate is the only warm thing on the ground. They are small in this frame on purpose.",
+      "episode": 5,
+      "title_pl": "Brama stadionu",
+      "logline_pl": "Czworo z nich wchodzi do jedynego budynku, którego mapa nigdy nie narysowała.",
+      "note_pl": "Elewacja świeci na czerwono i biało, a brama jest jedyną ciepłą rzeczą na ziemi. W tym kadrze są mali celowo.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Four of them walk toward the stadium gate the map has never drawn — and someone inside has already opened it.",
+      "caption_pl": "Czworo z nich idzie w stronę bramy stadionu, której mapa nigdy nie narysowała — a ktoś w środku już ją otworzył.",
+      "location": "National Stadium, Praga — night",
+      "location_pl": "Stadion Narodowy, Praga — noc",
+      "characters": [
+        "zosia",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "Nina finds a gate number in the recording that nobody remembers saying, and the four of them walk the length of the stadium approach at night. The gate is open, the floodlights are on, and there is no fixture for another nine days.",
+      "synopsis_pl": "Nina znajduje w nagraniu numer bramy, którego nikt nie pamięta, żeby ktoś go wypowiedział, i cała czwórka przechodzi nocą całą długość podejścia do stadionu. Brama jest otwarta, reflektory świecą, a do najbliższego meczu zostało dziewięć dni.",
+      "beats": {
+        "goal": "Get inside the one building the map has never drawn",
+        "conflict": "There is no match, no staff and no reason for the gates to be open",
+        "turn": "The gate number in the recording is the one that is standing open"
+      },
+      "beats_pl": {
+        "goal": "Wejść do jedynego budynku, którego mapa nigdy nie narysowała",
+        "conflict": "Nie ma meczu, nie ma obsługi i nie ma powodu, żeby bramy były otwarte",
+        "turn": "Numer bramy z nagrania to ta, która stoi otwarta"
+      },
+      "teaser": "The stadium has been empty for nine days. The gate is open anyway.",
+      "teaser_pl": "Stadion jest pusty od dziewięciu dni. Brama i tak jest otwarta.",
+      "script": "EXT. NATIONAL STADIUM APPROACH — NIGHT\nRed and white light crawls across the woven facade. The approach is empty, the barriers stacked, the masts ticking with heat.\nMILA: There's nobody here. There's nobody anywhere.\nNINA: (holding up the recorder) Gate seven. Listen.\nThe tape hisses, and under it a voice says a number that has not been said yet tonight.\nANTEK: The map has every street around this building and not one line inside it.\nZOSIA: Then it's not a map of the city. It's a map of what they've decided the city can be.\nGate seven is open. Warm light lies on the wet paving in a long strip. Nobody opens it in front of them.\nNINA: (into the microphone, quietly) Note the time. Nobody opened the gate.",
+      "script_pl": "ZEWN. PODEJŚCIE DO STADIONU NARODOWEGO — NOC\nCzerwono-białe światło pełznie po plecionej elewacji. Podejście jest puste, barierki złożone, maszty trzeszczą od ciepła.\nMILA: Nikogo tu nie ma. Nigdzie nikogo nie ma.\nNINA: (podnosi magnetofon) Brama siódma. Posłuchaj.\nTaśma szumi, a pod szumem głos wypowiada numer, którego tej nocy jeszcze nikt nie powiedział.\nANTEK: Mapa ma każdą ulicę wokół tego budynku i ani jednej linii w środku.\nZOSIA: To nie jest mapa miasta. To mapa tego, czym zdecydowano, że miasto może być.\nBrama siódma jest otwarta. Ciepłe światło kładzie się długim pasem na mokrym bruku. Nikt jej przy nich nie otwiera.\nNINA: (do mikrofonu, cicho) Zapisz godzinę. Nikt nie otworzył bramy.",
+      "number": "17"
     },
     {
       "id": "courtyard-reveal",
@@ -842,44 +1120,47 @@
       "teaser": "Something under the courtyard knocks back — in the rhythm of a tram route.",
       "teaser_pl": "Coś pod podwórkiem odpowiada pukaniem — w rytmie trasy tramwajowej.",
       "script": "EXT. ŚRÓDMIEŚCIE COURTYARD — NIGHT\nFour walls, one tree, forty windows. Under the tree the ground sounds hollow — too hollow, too warm. They dig with a shovel, a helmet and their hands.\nMILA: Ground doesn't echo. This echoes.\nANTEK: Something built down there. Something with a ceiling.\nThey uncover a door. It is locked from the inside. From behind it: knocking. Slow. Patient.\nNINA: Everybody be quiet. Listen to the pattern.\nA pause. Three knocks, a gap, two knocks, a gap, four.\nMILA: That's not knocking. That's a timetable.\nZOSIA: It's the tram route. Our tram route. Knocked back.",
-      "script_pl": "ZEWN. PODWÓRKO W ŚRÓDMIEŚCIU — NOC\nCztery ściany, jedno drzewo, czterdzieści okien. Pod drzewem ziemia brzmi pusto — zbyt pusto, zbyt ciepło. Kopią łopatą, kaskiem i rękami.\nMILA: Ziemia nie odbija echa. Ta odbija.\nANTEK: Coś tam zbudowano. Coś z sufitem.\nOdkrywają drzwi. Są zamknięte od środka. Za nimi: pukanie. Powolne. Cierpliwe.\nNINA: Wszyscy cicho. Słuchajcie rytmu.\nPauza. Trzy puknięcia, przerwa, dwa puknięcia, przerwa, cztery.\nMILA: To nie jest pukanie. To jest rozkład jazdy.\nZOSIA: To trasa tramwaju. Naszego tramwaju. Odstukana z powrotem."
+      "script_pl": "ZEWN. PODWÓRKO W ŚRÓDMIEŚCIU — NOC\nCztery ściany, jedno drzewo, czterdzieści okien. Pod drzewem ziemia brzmi pusto — zbyt pusto, zbyt ciepło. Kopią łopatą, kaskiem i rękami.\nMILA: Ziemia nie odbija echa. Ta odbija.\nANTEK: Coś tam zbudowano. Coś z sufitem.\nOdkrywają drzwi. Są zamknięte od środka. Za nimi: pukanie. Powolne. Cierpliwe.\nNINA: Wszyscy cicho. Słuchajcie rytmu.\nPauza. Trzy puknięcia, przerwa, dwa puknięcia, przerwa, cztery.\nMILA: To nie jest pukanie. To jest rozkład jazdy.\nZOSIA: To trasa tramwaju. Naszego tramwaju. Odstukana z powrotem.",
+      "number": "04"
     },
     {
-      "id": "boulevard-night",
-      "title": "The River Keeps It",
-      "act": "Act III",
-      "image": "scenes/scene-05-the-river-keeps-it.png",
-      "caption": "They give the map back to the water, and the water gives something back.",
-      "file": "scenes/scene-05-the-river-keeps-it.png",
-      "episode": 11,
-      "title_pl": "Rzeka to zatrzymuje",
-      "caption_pl": "Oddają mapę wodzie, a woda oddaje coś w zamian.",
-      "act_pl": "Akt III",
-      "location": "Vistula boulevards — dawn",
-      "location_pl": "Bulwary Wiślane — świt",
+      "id": "printing-house",
+      "title": "The Printing House",
+      "file": "scenes/scene-18-the-printing-house.png",
+      "logline": "Somebody is still printing the city at three in the morning.",
+      "note": "Every street on the fresh sheet is clean. One street is still wet.",
+      "episode": 6,
+      "title_pl": "Drukarnia",
+      "logline_pl": "Ktoś wciąż drukuje miasto o trzeciej nad ranem.",
+      "note_pl": "Każda ulica na świeżym arkuszu jest czysta. Jedna jest jeszcze mokra.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "An old letterpress room at night: paper coming off the press, a wall of type drawers, one bulb, and a city map with one street in the wrong ink.",
+      "caption_pl": "Stara zecernia nocą: papier schodzący z prasy, ściana kaszt z czcionkami, jedna żarówka i mapa miasta z jedną ulicą w niewłaściwym tuszu.",
+      "location": "Printing house, Wola — night",
+      "location_pl": "Drukarnia, Wola — noc",
       "characters": [
-        "zosia",
-        "kuba",
-        "mila",
         "antek",
-        "nina"
+        "nina",
+        "zosia"
       ],
-      "synopsis": "At dawn they carry the map to the river and give it back to the water, page by page. The water gives something back: a street that was erased from every map, drawn now in wet light on the surface, for exactly one minute.",
-      "synopsis_pl": "O świcie niosą mapę nad rzekę i oddają ją wodzie, strona po stronie. Woda oddaje coś w zamian: ulicę wymazaną z każdej mapy, narysowaną teraz mokrym światłem na powierzchni, dokładnie na jedną minutę.",
+      "synopsis": "The trail on the map runs through a print shop that has been closing next month for thirty years. The plate is the same plate it has always been, the printer swears — but the sheet coming off it tonight carries a street that no plate in this room can print.",
+      "synopsis_pl": "Trop prowadzi do drukarni, która zamyka się od przyszłego miesiąca od trzydziestu lat. Forma jest ta sama, co zawsze, przysięga drukarz — ale arkusz, który schodzi z prasy dziś w nocy, ma ulicę, której nie wydrukuje żadna forma w tym pomieszczeniu.",
       "beats": {
-        "goal": "Return the map to the river before it can be used again",
-        "conflict": "Wiktor arrives with lawyers, money, and a version of the city with his family still in it",
-        "turn": "The river draws the erased street back — briefly, and only for them"
+        "goal": "Find out who still prints city maps at three in the morning",
+        "conflict": "The printer insists the plate has not changed since 1974",
+        "turn": "One street on the fresh sheet is printed in ink that is still wet"
       },
       "beats_pl": {
-        "goal": "Oddać mapę rzece, zanim znów da się jej użyć",
-        "conflict": "Przybywa Wiktor — z prawnikami, pieniędzmi i wersją miasta, w której jego rodzina wciąż jest na mapie",
-        "turn": "Rzeka rysuje wymazaną ulicę z powrotem — na krótko i tylko dla nich"
+        "goal": "Dowiedzieć się, kto o trzeciej nad ranem wciąż drukuje mapy miasta",
+        "conflict": "Drukarz utrzymuje, że forma nie zmieniła się od 1974 roku",
+        "turn": "Jedna ulica na świeżym arkuszu jest wydrukowana tuszem, który wciąż jest mokry"
       },
-      "teaser": "They give the map to the river. The river gives one street back.",
-      "teaser_pl": "Oddają mapę rzece. Rzeka oddaje jedną ulicę.",
-      "script": "EXT. VISTULA BOULEVARDS — DAWN\nAt dawn they carry the ledger to the river. Page by page they give it back to the water. Wiktor arrives with two lawyers and a folder, unhurried, expensive.\nWIKTOR: You have something that belongs to a family. Mine.\nZOSIA: It belongs to the river now. Watch.\nKUBA: Babcia's pages first. She drew half of them.\nJADWIGA: (from the steps) Then the river owes our family a street.\nThe last page goes under. For exactly one minute, wet light draws a street on the surface of the water — a street erased from every map.\nANTEK: It's back. It's actually back. Read it before it dries.",
-      "script_pl": "ZEWN. BULWARY WIŚLANE — ŚWIT\nO świcie niosą księgę nad rzekę. Strona po stronie oddają ją wodzie. Przybywa Wiktor z dwoma prawnikami i teczką, bez pośpiechu, drogo.\nWIKTOR: Macie coś, co należy do rodziny. Mojej.\nZOSIA: Teraz należy do rzeki. Patrzcie.\nKUBA: Strony babci najpierw. Połowę z nich narysowała.\nJADWIGA: (ze schodów) To rzeka jest winna naszej rodzinie ulicę.\nOstatnia strona znika pod wodą. Dokładnie na jedną minutę mokre światło rysuje ulicę na powierzchni wody — ulicę wymazaną z każdej mapy.\nANTEK: Wróciła. Naprawdę wróciła. Przeczytajcie ją, zanim wyschnie."
+      "teaser": "The map is not being redrawn. It is being reprinted — with a street added after the fact.",
+      "teaser_pl": "Mapy nikt nie przerysowuje. Mapę się dodrukowuje — z ulicą dopisaną po fakcie.",
+      "script": "INT. PRINTING HOUSE, WOLA — NIGHT\nA letterpress the size of a piano, a wall of type drawers, one bulb. ANTEK has his nose an inch from the fresh sheet.\nANTEK: Every street on this sheet matches the 1974 plate. Except one.\nPRINTER: (not looking up) Then it's a bad pull. Throw it out.\nNINA: (recording) It's not a bad pull. It's the only part of the page that's done properly.\nZOSIA: (touching the ink) It's still wet.\nANTEK: Everything else dried an hour ago.\nThe printer finally looks. Then he turns off the bulb, and the machine keeps running in the dark, feeding paper nobody is holding.",
+      "script_pl": "WN. DRUKARNIA, WOLA — NOC\nPrasa wielkości pianina, ściana kaszt z czcionkami, jedna żarówka. ANTEK ma nos centymetr od świeżego arkusza.\nANTEK: Każda ulica na tym arkuszu zgadza się z formą z 1974 roku. Oprócz jednej.\nDRUKARZ: (nie podnosząc wzroku) To zły odbit. Wyrzucić.\nNINA: (nagrywa) To nie jest zły odbit. To jedyna część tej strony zrobiona porządnie.\nZOSIA: (dotyka tuszu) Wciąż jest mokry.\nANTEK: Wszystko inne wyschło godzinę temu.\nDrukarz w końcu patrzy. Potem gasi żarówkę, a maszyna dalej pracuje w ciemności, podając papier, którego nikt nie trzyma.",
+      "number": "18"
     },
     {
       "id": "map-room",
@@ -913,129 +1194,89 @@
       },
       "teaser": "Every Warsaw anyone ever drew, pinned over each other. One layer is still wet.",
       "teaser_pl": "Każda Warszawa, jaką kiedykolwiek narysowano, przypięta jedna na drugą. Jedna warstwa jest jeszcze mokra.",
-      "teaserCard": true,
       "script": "INT. ROOM UNDER THE COURTYARD — CONTINUOUS\nBelow the courtyard: a room that should not exist. Every version of Warsaw anyone ever drew is pinned over each other on the walls — 1938 over 1970 over tomorrow.\nANTEK: (reading the overlaps) It's sheet music. Every layer is a year. Listen to where they don't match.\nZOSIA: Stop. That corner. That handwriting.\nNINA: Whose?\nZOSIA: Mine. I haven't drawn that yet.\nNINA: (recorder running) Say the date again. For the archive.\nANTEK: Tomorrow. It's dated tomorrow — and it's still wet.",
-      "script_pl": "WN. POKÓJ POD PODWÓRKIEM — CIĄG DALSZY\nPod podwórkiem: pokój, który nie powinien istnieć. Każda wersja Warszawy, jaką kiedykolwiek narysowano, jest przypięta na ścianach jedna na drugą — 1938 na 1970 na jutrze.\nANTEK: (czytając nakładki) To są nuty. Każda warstwa to jeden rok. Słuchajcie, gdzie się nie zgadzają.\nZOSIA: Stop. Ten róg. To pismo.\nNINA: Czyje?\nZOSIA: Moje. Ja tego jeszcze nie narysowałam.\nNINA: (włączony magnetofon) Powtórz datę. Dla archiwum.\nANTEK: Jutro. Jest datowana na jutro — i wciąż jest mokra."
-    },
-    {
-      "id": "rooftop-goodbye",
-      "title": "The Rooftop, at Dawn",
-      "act": "Act III",
-      "file": "scenes/scene-07-the-rooftop-goodbye.png",
-      "image": "scenes/scene-07-the-rooftop-goodbye.png",
-      "caption": "The last frame of the season. Nobody says anything. Nobody has to.",
-      "episode": 12,
-      "title_pl": "Dach o świcie",
-      "caption_pl": "Ostatni kadr sezonu. Nikt nic nie mówi. Nikt nie musi.",
-      "act_pl": "Akt III",
-      "location": "Praga rooftops — dawn, final episode",
-      "location_pl": "Dachy Pragi — świt, ostatni odcinek",
-      "characters": [
-        "zosia",
-        "kuba",
-        "mila",
-        "antek",
-        "nina"
-      ],
-      "synopsis": "The last frame of the season. Five teenagers on a rooftop above a city that looks ordinary again, with a map none of them will ever fully trust — and a blank page none of them is ready to close. Nobody says anything. Nobody has to.",
-      "synopsis_pl": "Ostatni kadr sezonu. Pięcioro nastolatków na dachu nad miastem, które znów wygląda zwyczajnie, z mapą, której żadne z nich nigdy do końca nie zaufa — i czystą stroną, której żadne nie jest gotowe zamknąć. Nikt nic nie mówi. Nikt nie musi.",
-      "beats": {
-        "goal": "Say goodbye to the summer — and decide what to keep",
-        "conflict": "Keeping the map means keeping the secret; letting it go means losing the streets",
-        "turn": "Zosia opens the sketchbook to a blank page — and the city, far below, draws the first line itself"
-      },
-      "beats_pl": {
-        "goal": "Pożegnać lato — i zdecydować, co zachować",
-        "conflict": "Zachowanie mapy znaczy zachowanie tajemnicy; puszczenie jej znaczy utratę ulic",
-        "turn": "Zosia otwiera szkicownik na czystej stronie — a miasto daleko poniżej rysuje pierwszą linię samo"
-      },
-      "teaser": "The last frame of the season. Nobody says anything. Nobody has to.",
-      "teaser_pl": "Ostatni kadr sezonu. Nikt nic nie mówi. Nikt nie musi.",
+      "script_pl": "WN. POKÓJ POD PODWÓRKIEM — CIĄG DALSZY\nPod podwórkiem: pokój, który nie powinien istnieć. Każda wersja Warszawy, jaką kiedykolwiek narysowano, jest przypięta na ścianach jedna na drugą — 1938 na 1970 na jutrze.\nANTEK: (czytając nakładki) To są nuty. Każda warstwa to jeden rok. Słuchajcie, gdzie się nie zgadzają.\nZOSIA: Stop. Ten róg. To pismo.\nNINA: Czyje?\nZOSIA: Moje. Ja tego jeszcze nie narysowałam.\nNINA: (włączony magnetofon) Powtórz datę. Dla archiwum.\nANTEK: Jutro. Jest datowana na jutro — i wciąż jest mokra.",
       "teaserCard": true,
-      "script": "EXT. PRAGA ROOFTOP — DAWN\nThe last frame of the season. Five teenagers on a rooftop above a city that looks ordinary again. Zosia's sketchbook is open to a blank page. Nobody says anything for a long time.\nMILA: We keep it?\nZOSIA: We keep the blank page.\nKUBA: And the city?\nNINA: (switching off the recorder) The city keeps itself. That's the whole problem — and the whole point.\nFar below, a street that was erased draws itself back, one line at a time. Nobody reaches for a pencil.\nANTEK: (quietly) Then we start again. Tomorrow.",
-      "script_pl": "ZEWN. DACH NA PRADZE — ŚWIT\nOstatni kadr sezonu. Pięcioro nastolatków na dachu nad miastem, które znów wygląda zwyczajnie. Szkicownik Zosi jest otwarty na czystej stronie. Przez długi czas nikt nic nie mówi.\nMILA: Zachowujemy ją?\nZOSIA: Zachowujemy czystą stronę.\nKUBA: A miasto?\nNINA: (wyłączając magnetofon) Miasto zachowuje samo siebie. To jest cały problem — i cały sens.\nDaleko poniżej ulica, która została wymazana, rysuje się z powrotem, linia po linii. Nikt nie sięga po ołówek.\nANTEK: (cicho) To zaczynamy od nowa. Jutro."
+      "number": "06"
     },
     {
-      "id": "scene-08",
-      "number": "08",
-      "title": "The Archive",
-      "file": "scenes/scene-08-the-archive.png",
-      "logline": "Halina pulls a drawer that should not be unlocked and finds Kuba’s family address on a street that no longer exists.",
-      "note": "Lamp key from screen-right, fluorescent fill from above. Every box in the frame is the same box.",
-      "episode": 3,
-      "title_pl": "Archiwum",
-      "logline_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje.",
-      "note_pl": "Światło lampy z prawej strony kadru, wypełnienie jarzeniowe z góry. Każde pudełko w kadrze to to samo pudełko.",
-      "act": "Act I",
-      "act_pl": "Akt I",
-      "caption": "Halina pulls a drawer that should not be unlocked and finds Kuba’s family address on a street that no longer exists.",
-      "caption_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje.",
-      "location": "Records office, Śródmieście — day",
-      "location_pl": "Archiwum akt, Śródmieście — dzień",
-      "characters": [
-        "halina",
-        "kuba",
-        "jadwiga"
-      ],
-      "synopsis": "Halina pulls a drawer that should not be unlocked and finds Kuba's family address filed under a street that no longer exists. The file has been photocopied, quietly, for years — by someone who needed it to survive.",
-      "synopsis_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje. Plik był po cichu kserowany od lat — przez kogoś, kto potrzebował, żeby przetrwał.",
-      "beats": {
-        "goal": "Find the Nowak file before the office notices it's gone",
-        "conflict": "The archive's map of the city and the real city stopped matching years ago",
-        "turn": "Every missing street has the same clerk's stamp on it"
-      },
-      "beats_pl": {
-        "goal": "Znaleźć akta Nowaków, zanim biuro zauważy ich brak",
-        "conflict": "Mapa miasta w archiwum przestała zgadzać się z prawdziwym miastem lata temu",
-        "turn": "Każda brakująca ulica ma na sobie ten sam urzędniczy stempel"
-      },
-      "teaser": "A drawer that should not be unlocked. An address on a street that no longer exists.",
-      "teaser_pl": "Szuflada, która nie powinna być odblokowana. Adres przy ulicy, która już nie istnieje.",
-      "script": "INT. RECORDS OFFICE — DAY\nFluorescent light, endless shelves. Halina pulls a drawer that should not be unlocked. Inside: the Nowak file, filed under a street that no longer exists.\nHALINA: (without looking up) We don't have a street by that name.\nKUBA: You have my grandmother's address under it.\nJADWIGA: Fifty-eight years I've lived on it, pani Halino. Somebody kept copying this file. Somebody needed it to survive.\nHALINA: (a beat) Then somebody should stop erasing.\nShe leaves the drawer open. On every missing street in the file: the same clerk's stamp.",
-      "script_pl": "WN. ARCHIWUM AKT — DZIEŃ\nŚwiatło jarzeniowe, niekończące się półki. Halina wyciąga szufladę, która nie powinna być odblokowana. W środku: akta Nowaków, pod ulicą, która już nie istnieje.\nHALINA: (bez podnoszenia wzroku) Nie mamy ulicy o tej nazwie.\nKUBA: Macie pod nią adres mojej babci.\nJADWIGA: Mieszkam przy niej od pięćdziesięciu ośmiu lat, pani Halino. Ktoś wciąż kserował ten plik. Ktoś potrzebował, żeby przetrwał.\nHALINA: (pauza) To ktoś powinien przestać wymazywać.\nZostawia szufladę otwartą. Na każdej brakującej ulicy w aktach: ten sam urzędniczy stempel."
-    },
-    {
-      "id": "scene-09",
-      "number": "09",
-      "title": "The First Drawing",
-      "file": "scenes/scene-09-the-first-drawing.png",
-      "logline": "Zosia draws a street that is not on the map, and it stays drawn. The moment the series turns.",
-      "note": "The wall of pinned drawings is the same city nine times over. Warm lamp, cold window, no score.",
-      "episode": 5,
-      "title_pl": "Pierwszy rysunek",
-      "logline_pl": "Zosia rysuje ulicę, której nie ma na mapie, i ona zostaje narysowana. Moment, w którym serial skręca.",
-      "note_pl": "Ściana przypiętych rysunków to to samo miasto dziewięć razy. Ciepła lampa, zimne okno, bez muzyki.",
+      "id": "old-intercom",
+      "title": "The Old Intercom",
+      "file": "scenes/scene-19-the-old-intercom.png",
+      "logline": "The intercom of a demolished building answers.",
+      "note": "The brass buttons are warm and one of them is lit. The boy is not pressing it. It is already pressed.",
+      "episode": 7,
+      "title_pl": "Stary domofon",
+      "logline_pl": "Domofon zburzonego budynku odpowiada.",
+      "note_pl": "Mosiężne guziki są ciepłe i jeden z nich świeci. Chłopak go nie naciska. On jest już naciśnięty.",
       "act": "Act II",
       "act_pl": "Akt II",
-      "caption": "Zosia draws a street that is not on the map, and it stays drawn. The moment the series turns.",
-      "caption_pl": "Zosia rysuje ulicę, której nie ma na mapie, i ona zostaje narysowana. Moment, w którym serial skręca.",
-      "location": "Zosia's room — night",
-      "location_pl": "Pokój Zosi — noc",
+      "caption": "A peeling blue-green stair hall at night: a brass 1970s intercom panel, one lit button, and Kuba leaning close, listening.",
+      "caption_pl": "Odrapana niebiesko-zielona klatka schodowa nocą: mosiężny panel domofonu z lat 70., jeden świecący guzik i Kuba przysłuchujący się z bliska.",
+      "location": "Stair hall, Brzeska 24 (an address on no map) — night",
+      "location_pl": "Klatka schodowa, Brzeska 24 (adres nieobecny na mapach) — noc",
       "characters": [
-        "zosia",
-        "mila"
+        "kuba",
+        "wiktor"
       ],
-      "synopsis": "Zosia draws a street that is not on the map — and it stays drawn. Not on the page: in the city, outside her window, where a street appears between two buildings that have stood there for seventy years. The moment the series turns.",
-      "synopsis_pl": "Zosia rysuje ulicę, której nie ma na mapie — i ona zostaje narysowana. Nie na stronie: w mieście, za jej oknem, gdzie między dwoma budynkami stojącymi tam od siedemdziesięciu lat pojawia się ulica. Moment, w którym serial skręca.",
+      "synopsis": "Kuba follows the address from the ledger to a stair hall that should not still be standing. The intercom has brass buttons for flats in a building demolished in 1968 — and one of them is lit, and somebody on the other end knows his grandfather's name.",
+      "synopsis_pl": "Kuba idzie za adresem z zeszytu do klatki schodowej, która nie powinna już stać. Domofon ma mosiężne guziki do mieszkań w budynku zburzonym w 1968 roku — jeden z nich świeci, a ktoś po drugiej stronie zna imię jego dziadka.",
       "beats": {
-        "goal": "Prove the drawing is real — without saying it out loud",
-        "conflict": "If she drew it, she can erase it. If she can erase it, she is responsible for every street",
-        "turn": "Mila watches the new street light up — and refuses to be the only witness"
+        "goal": "Get an answer out of a flat that is not in any record",
+        "conflict": "The panel serves a building that was demolished sixty years ago",
+        "turn": "The voice on the other end says Kuba's grandfather's name"
       },
       "beats_pl": {
-        "goal": "Udowodnić, że rysunek jest prawdziwy — bez mówienia tego na głos",
-        "conflict": "Jeśli go narysowała, może go wymazać. Jeśli może go wymazać, odpowiada za każdą ulicę",
-        "turn": "Mila patrzy, jak nowa ulica się rozświetla — i odmawia bycia jedynym świadkiem"
+        "goal": "Wydobyć odpowiedź z mieszkania, którego nie ma w żadnym rejestrze",
+        "conflict": "Panel obsługuje budynek zburzony sześćdziesiąt lat temu",
+        "turn": "Głos po drugiej stronie wypowiada imię dziadka Kuby"
       },
-      "teaser": "She draws a street that isn't on the map. Then it isn't only on the page.",
-      "teaser_pl": "Rysuje ulicę, której nie ma na mapie. Potem ona nie jest tylko na stronie.",
-      "teaserCard": true,
-      "script": "INT. ZOSIA'S ROOM — NIGHT\nZosia draws a street that is not on the map. She turns the page over. The street is still there — not on the page. Outside her window, between two buildings that have stood there for seventy years, a new street lights up.\nZOSIA: I drew it here. (beat) It's also out there.\nMILA: I'm not witnessing this alone. Wake the others. Now.\nZOSIA: If I can draw it, I can erase it. Do you understand what that makes me?\nMILA: It makes you the only one who gets a choice. Don't waste it.\nBelow, the drawn street fills with lamplight, window by window.",
-      "script_pl": "WN. POKÓJ ZOSI — NOC\nZosia rysuje ulicę, której nie ma na mapie. Odwraca stronę. Ulica wciąż tam jest — nie na stronie. Za jej oknem, między dwoma budynkami stojącymi tam od siedemdziesięciu lat, zapala się nowa ulica.\nZOSIA: Narysowałam ją tutaj. (pauza) Jest też tam.\nMILA: Nie będę tego świadkiem sama. Obudź resztę. Teraz.\nZOSIA: Jeśli umiem ją narysować, umiem ją wymazać. Rozumiesz, czym to mnie czyni?\nMILA: Czyni cię jedyną, która ma wybór. Nie zmarnuj go.\nPoniżej narysowana ulica wypełnia się światłem lamp, okno po oknie."
+      "teaser": "The intercom has been dead since 1968. Tonight it has an answer for him.",
+      "teaser_pl": "Domofon jest martwy od 1968 roku. Dziś w nocy ma dla niego odpowiedź.",
+      "script": "INT. STAIR HALL, BRZESKA 24 — NIGHT\nPeeling blue paint, a row of brass letterboxes, one bulb doing its best. KUBA holds the ledger page against the wall and compares it to the intercom plate.\nKUBA: Brzeska twenty-four. Fourteen flats. None of them should exist.\nWIKTOR: (from the stairs, not looking at him) Then stop ringing it.\nKUBA: I haven't rung anything yet.\nThe button for flat 24 is already lit. The speaker crackles, clears its throat, and says a name: Kuba's grandfather, the way only family says it.\nKUBA: (very quietly) Say that again.\nThe intercom does not answer twice.",
+      "script_pl": "WN. KLATKA SCHODOWA, BRZESKA 24 — NOC\nŁuszcząca się niebieska farba, rząd mosiężnych skrzynek, jedna żarówka robiąca, co może. KUBA przyciska kartkę z zeszytu do ściany i porównuje ją z panelem domofonu.\nKUBA: Brzeska dwadzieścia cztery. Czternaście mieszkań. Żadne nie powinno istnieć.\nWIKTOR: (ze schodów, nie patrząc na niego) To przestań w nie dzwonić.\nKUBA: Jeszcze w nic nie dzwoniłem.\nGuzik od mieszkania 24 już się pali. Głośnik trzeszczy, odchrząkuje i wypowiada imię: imię dziadka Kuby, tak jak mówi je tylko rodzina.\nKUBA: (bardzo cicho) Powtórz to.\nDomofon nie odpowiada dwa razy.",
+      "number": "19"
+    },
+    {
+      "id": "scene-11",
+      "title": "The Empty Seats",
+      "file": "scenes/scene-11-the-empty-seats.png",
+      "logline": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above.",
+      "note": "The quiet scene in the middle of the loudest location. A whole sweep of identical seats doing the acting.",
+      "episode": 8,
+      "title_pl": "Puste miejsca",
+      "logline_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej.",
+      "note_pl": "Cicha scena w środku najgłośniejszej lokacji. Cały rząd identycznych miejsc gra tę scenę za aktorów.",
+      "act": "Act II",
+      "act_pl": "Akt II",
+      "caption": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above.",
+      "caption_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej.",
+      "location": "Stadium tier — night",
+      "location_pl": "Trybuna stadionu — noc",
+      "characters": [
+        "nina",
+        "antek"
+      ],
+      "synopsis": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above. In the quietest scene in the loudest location, Nina plays back seventy years of courtyard recordings — and one of them is not from this city.",
+      "synopsis_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej. W najcichszej scenie w najgłośniejszej lokacji Nina odtwarza siedemdziesiąt lat nagrań z podwórek — a jedno z nich nie pochodzi z tego miasta.",
+      "beats": {
+        "goal": "Listen to all seventy years before the others come down",
+        "conflict": "Antek wants data; Nina wants the one recording nobody catalogued",
+        "turn": "The uncatalogued tape is the sound of a street being erased — recorded from inside it"
+      },
+      "beats_pl": {
+        "goal": "Wysłuchać wszystkich siedemdziesięciu lat, zanim pozostali zejdą",
+        "conflict": "Antek chce danych; Nina chce tego jednego nagrania, którego nikt nie skatalogował",
+        "turn": "Nieskatalogowana taśma to dźwięk wymazywanej ulicy — nagrany z jej wnętrza"
+      },
+      "teaser": "A whole tier of empty seats. One tape that shouldn't exist.",
+      "teaser_pl": "Cały sektor pustych miejsc. Jedna taśma, która nie powinna istnieć.",
+      "script": "INT. STADIUM TIER — NIGHT\nA whole tier of empty red seats. Nina and Antek sit alone while the others argue somewhere above. Nina plays back seventy years of courtyard recordings on her cassette player.\nNINA: Track forty-one. Courtyard, two in the morning. Listen to how the street ends.\nANTEK: Streets don't end like that. They just stop being recorded.\nNINA: This one was recorded from inside. While it was being erased.\nSilence. Then, faintly, from the tape: a whole street saying goodbye.\nANTEK: Play it again. From the beginning this time.",
+      "script_pl": "WN. TRYBUNA STADIONU — NOC\nCały sektor pustych czerwonych miejsc. Nina i Antek siedzą sami, podczas gdy pozostali kłócą się gdzieś powyżej. Nina odtwarza siedemdziesiąt lat nagrań z podwórek na swoim magnetofonie kasetowym.\nNINA: Ścieżka czterdzieści jeden. Podwórko, druga w nocy. Słuchaj, jak kończy się ulica.\nANTEK: Ulice tak nie kończą. Po prostu przestaje się je nagrywać.\nNINA: Ta została nagrana z wnętrza. W trakcie wymazywania.\nCisza. Potem, słabo, z taśmy: cała ulica żegna się.\nANTEK: Odtwórz jeszcze raz. Tym razem od początku.",
+      "number": "11"
     },
     {
       "id": "scene-10",
-      "number": "10",
       "title": "Under the Stadium",
       "file": "scenes/scene-10-under-the-stadium.png",
       "logline": "Five at the parapet, looking down at an empty pitch, deciding whether to go out onto the roof.",
@@ -1072,49 +1313,51 @@
       "teaser": "The one building the map never drew. From its roof, the missing streets spell something.",
       "teaser_pl": "Jedyny budynek, którego mapa nigdy nie narysowała. Z jego dachu brakujące ulice coś układają.",
       "script": "EXT. NATIONAL STADIUM — PARAPET — NIGHT\nFive at the parapet, looking down at an empty pitch. The stadium is the one building the map has never drawn. The route up to the roof catwalk is long, guarded — and exactly as mapped.\nANTEK: For once the map is honest. I don't trust it.\nNINA: That's the first honest thing said all night.\nKUBA: Up, then. Before honest gets rare.\nMILA: On my count. Three — two — one. Move.\nThey go out onto the roof. From up here, every missing street lines up at once.",
-      "script_pl": "ZEWN. STADION NARODOWY — BALUSTRADA — NOC\nPięcioro przy balustradzie, patrzących w dół na pustą płytę. Stadion to jedyny budynek, którego mapa nigdy nie narysowała. Droga na kładkę na dachu jest długa, strzeżona — i dokładnie taka, jak na mapie.\nANTEK: Po raz pierwszy mapa jest uczciwa. Nie ufam jej.\nNINA: To pierwsza uczciwa rzecz powiedziana dziś w nocy.\nKUBA: W takim razie na górę. Zanim uczciwość stanie się rzadka.\nMILA: Na mój znak. Trzy — dwa — jeden. Ruszamy.\nWychodzą na dach. Stąd wszystkie brakujące ulice ustawiają się w jednej linii naraz."
+      "script_pl": "ZEWN. STADION NARODOWY — BALUSTRADA — NOC\nPięcioro przy balustradzie, patrzących w dół na pustą płytę. Stadion to jedyny budynek, którego mapa nigdy nie narysowała. Droga na kładkę na dachu jest długa, strzeżona — i dokładnie taka, jak na mapie.\nANTEK: Po raz pierwszy mapa jest uczciwa. Nie ufam jej.\nNINA: To pierwsza uczciwa rzecz powiedziana dziś w nocy.\nKUBA: W takim razie na górę. Zanim uczciwość stanie się rzadka.\nMILA: Na mój znak. Trzy — dwa — jeden. Ruszamy.\nWychodzą na dach. Stąd wszystkie brakujące ulice ustawiają się w jednej linii naraz.",
+      "number": "10"
     },
     {
-      "id": "scene-11",
-      "number": "11",
-      "title": "The Empty Seats",
-      "file": "scenes/scene-11-the-empty-seats.png",
-      "logline": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above.",
-      "note": "The quiet scene in the middle of the loudest location. A whole sweep of identical seats doing the acting.",
-      "episode": 8,
-      "title_pl": "Puste miejsca",
-      "logline_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej.",
-      "note_pl": "Cicha scena w środku najgłośniejszej lokacji. Cały rząd identycznych miejsc gra tę scenę za aktorów.",
+      "id": "bakery-back-room",
+      "title": "The Bakery Back Room",
+      "file": "scenes/scene-20-the-bakery-back-room.png",
+      "logline": "The safest room in the film, and the first time Jadwiga sits down in it.",
+      "note": "Bread on the rack, flour in the air, four weights on the corners of an old plan. Nobody is joking in this frame.",
+      "episode": 9,
+      "title_pl": "Zaplecze piekarni",
+      "logline_pl": "Najbezpieczniejszy pokój w filmie i pierwszy raz, kiedy Jadwiga w nim siada.",
+      "note_pl": "Chleb na regale, mąka w powietrzu, cztery ciężarki na rogach starego planu. W tym kadrze nikt nie żartuje.",
       "act": "Act II",
       "act_pl": "Akt II",
-      "caption": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above.",
-      "caption_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej.",
-      "location": "Stadium tier — night",
-      "location_pl": "Trybuna stadionu — noc",
+      "caption": "A bakery back room at dawn: loaves cooling, one bulb, an old city plan under bread weights, and two teenagers leaning over it while Jadwiga finally sits down.",
+      "caption_pl": "Zaplecze piekarni o świcie: stygnący chleb, jedna żarówka, stary plan miasta pod ciężarkami i dwoje nastolatków nad nim, podczas gdy Jadwiga w końcu siada.",
+      "location": "Jadwiga's bakery, back room, Praga — dawn",
+      "location_pl": "Piekarnia Jadwigi, zaplecze, Praga — świt",
       "characters": [
-        "nina",
-        "antek"
+        "jadwiga",
+        "kuba",
+        "mila"
       ],
-      "synopsis": "Nina and Antek sit alone in a whole tier of empty red seats while the others are still arguing somewhere above. In the quietest scene in the loudest location, Nina plays back seventy years of courtyard recordings — and one of them is not from this city.",
-      "synopsis_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej. W najcichszej scenie w najgłośniejszej lokacji Nina odtwarza siedemdziesiąt lat nagrań z podwórek — a jedno z nich nie pochodzi z tego miasta.",
+      "synopsis": "They bring what they found under the stadium to the one room in Warsaw where nobody shouts. Jadwiga looks at the plan for a long time, then unties her apron and sits down at her own table for the first time in the film — and starts marking the streets that were taken.",
+      "synopsis_pl": "Przynoszą to, co znaleźli pod stadionem, do jedynego pokoju w Warszawie, w którym nikt nie krzyczy. Jadwiga patrzy długo na plan, potem rozwiązuje fartuch i pierwszy raz w filmie siada przy własnym stole — i zaczyna zaznaczać ulice, które zabrano.",
       "beats": {
-        "goal": "Listen to all seventy years before the others come down",
-        "conflict": "Antek wants data; Nina wants the one recording nobody catalogued",
-        "turn": "The uncatalogued tape is the sound of a street being erased — recorded from inside it"
+        "goal": "Get an adult to take the map seriously",
+        "conflict": "Jadwiga will not talk about the map in front of the bread",
+        "turn": "She takes off her apron and sits down at her own table"
       },
       "beats_pl": {
-        "goal": "Wysłuchać wszystkich siedemdziesięciu lat, zanim pozostali zejdą",
-        "conflict": "Antek chce danych; Nina chce tego jednego nagrania, którego nikt nie skatalogował",
-        "turn": "Nieskatalogowana taśma to dźwięk wymazywanej ulicy — nagrany z jej wnętrza"
+        "goal": "Sprawić, żeby dorosły potraktował mapę poważnie",
+        "conflict": "Jadwiga nie chce mówić o mapie przy chlebie",
+        "turn": "Zdejmuje fartuch i siada przy własnym stole"
       },
-      "teaser": "A whole tier of empty seats. One tape that shouldn't exist.",
-      "teaser_pl": "Cały sektor pustych miejsc. Jedna taśma, która nie powinna istnieć.",
-      "script": "INT. STADIUM TIER — NIGHT\nA whole tier of empty red seats. Nina and Antek sit alone while the others argue somewhere above. Nina plays back seventy years of courtyard recordings on her cassette player.\nNINA: Track forty-one. Courtyard, two in the morning. Listen to how the street ends.\nANTEK: Streets don't end like that. They just stop being recorded.\nNINA: This one was recorded from inside. While it was being erased.\nSilence. Then, faintly, from the tape: a whole street saying goodbye.\nANTEK: Play it again. From the beginning this time.",
-      "script_pl": "WN. TRYBUNA STADIONU — NOC\nCały sektor pustych czerwonych miejsc. Nina i Antek siedzą sami, podczas gdy pozostali kłócą się gdzieś powyżej. Nina odtwarza siedemdziesiąt lat nagrań z podwórek na swoim magnetofonie kasetowym.\nNINA: Ścieżka czterdzieści jeden. Podwórko, druga w nocy. Słuchaj, jak kończy się ulica.\nANTEK: Ulice tak nie kończą. Po prostu przestaje się je nagrywać.\nNINA: Ta została nagrana z wnętrza. W trakcie wymazywania.\nCisza. Potem, słabo, z taśmy: cała ulica żegna się.\nANTEK: Odtwórz jeszcze raz. Tym razem od początku."
+      "teaser": "There is one room in this city where the map is allowed to be wrong. Jadwiga keeps it warm.",
+      "teaser_pl": "Jest w tym mieście jeden pokój, w którym mapa może się mylić. Jadwiga trzyma go ciepłym.",
+      "script": "INT. BAKERY BACK ROOM, PRAGA — DAWN\nFlour in the air, bread cooling in rows. The stadium plan is on the table under four bread weights. Jadwiga stands with her arms folded.\nJADWIGA: Not in front of the bread.\nKUBA: Babciu.\nJADWIGA: (a long breath) All right. Sit down.\nShe unties her apron, hangs it on the hook, and sits down at her own table for the first time in the series. MILA pushes the pencil across to her without a word.\nJADWIGA: This one went in sixty-eight. This one in seventy-four. And this one —\nShe stops. Her finger is on a street that is still there, and her hand is shaking.\nJADWIGA: This one went last night.",
+      "script_pl": "WN. ZAPLECZE PIEKARNI, PRAGA — ŚWIT\nMąka w powietrzu, chleb stygnie w rzędach. Na stole plan stadionu pod czterema ciężarkami. Jadwiga stoi ze złożonymi rękami.\nJADWIGA: Nie przy chlebie.\nKUBA: Babciu.\nJADWIGA: (długi oddech) Dobrze. Siadajcie.\nRozwiązuje fartuch, wiesza go na haku i pierwszy raz w serialu siada przy własnym stole. MILA bez słowa przesuwa jej ołówek.\nJADWIGA: Ta poszła w sześćdziesiątym ósmym. Ta w siedemdziesiątym czwartym. A ta —\nPrzerywa. Palec ma na ulicy, która wciąż istnieje, i ręka jej drży.\nJADWIGA: Ta poszła ostatniej nocy.",
+      "teaserCard": true,
+      "number": "20"
     },
     {
       "id": "scene-12",
-      "number": "12",
       "title": "The Second Map",
       "file": "scenes/scene-12-the-second-map.png",
       "logline": "On a concourse floor, the map draws a street that is not printed on it — and this time Zosia is not the one drawing.",
@@ -1148,9 +1391,163 @@
       },
       "teaser": "This time, Zosia isn't holding the pen.",
       "teaser_pl": "Tym razem Zosia nie trzyma pióra.",
-      "teaserCard": true,
       "script": "INT. STADIUM CONCOURSE — NIGHT\nOn the concrete floor, under a single torch beam, the map draws a street that is not printed on it. The pen moves by itself, in a hand none of them recognise.\nWIKTOR: That street. Finish it toward Brzeska. My family's address is — was — there.\nZOSIA: I'm not holding the pen.\nANTEK: Nobody is. Read it before it finishes. It's writing a sentence.\nThe pen completes the sentence the missing streets spelled from the stadium roof — and signs it, with a name none of them has ever heard.",
-      "script_pl": "WN. POZIOM POD TRYBUNAMI STADIONU — NOC\nNa betonowej podłodze, w snopie światła latarki, mapa rysuje ulicę, której na niej nie wydrukowano. Pióro porusza się samo, ręką, której żadne z nich nie rozpoznaje.\nWIKTOR: Ta ulica. Dokończcie ją w stronę Brzeskiej. Adres mojej rodziny jest — był — tam.\nZOSIA: Ja nie trzymam pióra.\nANTEK: Nikt nie trzyma. Przeczytajcie ją, zanim skończy. Pisze zdanie.\nPióro kończy zdanie, które brakujące ulice ułożyły z dachu stadionu — i podpisuje je nazwiskiem, którego żadne z nich nigdy nie słyszało."
+      "script_pl": "WN. POZIOM POD TRYBUNAMI STADIONU — NOC\nNa betonowej podłodze, w snopie światła latarki, mapa rysuje ulicę, której na niej nie wydrukowano. Pióro porusza się samo, ręką, której żadne z nich nie rozpoznaje.\nWIKTOR: Ta ulica. Dokończcie ją w stronę Brzeskiej. Adres mojej rodziny jest — był — tam.\nZOSIA: Ja nie trzymam pióra.\nANTEK: Nikt nie trzyma. Przeczytajcie ją, zanim skończy. Pisze zdanie.\nPióro kończy zdanie, które brakujące ulice ułożyły z dachu stadionu — i podpisuje je nazwiskiem, którego żadne z nich nigdy nie słyszało.",
+      "number": "12"
+    },
+    {
+      "id": "last-street",
+      "title": "The Last Street",
+      "file": "scenes/scene-21-the-last-street.png",
+      "logline": "A street un-draws itself from the middle outwards.",
+      "note": "A child's scooter left standing, a window going dark, and the ground coming apart into floating bricks with map lines glowing between them.",
+      "episode": 10,
+      "title_pl": "Ostatnia ulica",
+      "logline_pl": "Ulica wymazuje się od środka na zewnątrz.",
+      "note_pl": "Hulajnoga dziecka stojąca samotnie, gasnące okno i ziemia rozpadająca się na unoszące się cegły, między którymi świecą linie mapy.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "An empty Warsaw side street at night, the middle of the road breaking into floating bricks and amber map lines, a scooter left on the near pavement.",
+      "caption_pl": "Pusta boczna ulica w Warszawie nocą, środek jezdni rozpadający się na unoszące się cegły i bursztynowe linie mapy, hulajnoga zostawiona na bliskim chodniku.",
+      "location": "Side street off Brzeska, Praga — night",
+      "location_pl": "Boczna ulica przy Brzeskiej, Praga — noc",
+      "characters": [
+        "mila",
+        "kuba",
+        "nina"
+      ],
+      "synopsis": "It starts as a sound — the street going quiet the way a room does. By the time they get there, the middle of the road is coming apart into bricks and light, and a family is still standing in a lit doorway deciding what to carry out first.",
+      "synopsis_pl": "Zaczyna się od dźwięku — ulica cichnie tak, jak cichnie pokój. Kiedy tam docierają, środek jezdni rozlatuje się na cegły i światło, a w oświetlonych drzwiach wciąż stoi rodzina i zastanawia się, co wynieść najpierw.",
+      "beats": {
+        "goal": "Get the last family off the street",
+        "conflict": "The street is unmaking itself from the middle outwards",
+        "turn": "The street is already gone from every map in their hands"
+      },
+      "beats_pl": {
+        "goal": "Wyprowadzić ostatnią rodzinę z ulicy",
+        "conflict": "Ulica rozpada się od środka na zewnątrz",
+        "turn": "Tej ulicy nie ma już na żadnej mapie, którą mają w rękach"
+      },
+      "teaser": "Warsaw is not losing its streets. It is taking them back, one at a time.",
+      "teaser_pl": "Warszawa nie traci swoich ulic. Odzyskuje je, jedna po drugiej.",
+      "script": "EXT. BRZESKA SIDE STREET — NIGHT\nCobbles, one lamp, a scooter on its side. The middle of the street is not there any more: bricks hanging in the air, amber lines of a map glowing between them.\nMILA: Doorway. Move.\nKUBA: The pavement's still holding.\nNINA: (recording, calm) For how long?\nA woman comes out of the lit door with a suitcase and a child. MILA takes the suitcase. KUBA picks up the child without asking and carries her to the corner.\nNINA: (to the tape, quietly) Note the time. The street is still there on the map. It's only missing in the city.\nBehind them the lamp goes out, then the window, then the doorway, in that order, politely.",
+      "script_pl": "ZEWN. BOCZNA ULICZKA PRZY BRZESKIEJ — NOC\nBruk, jedna latarnia, hulajnoga na boku. Środka ulicy już nie ma: cegły wiszą w powietrzu, między nimi świecą bursztynowe linie mapy.\nMILA: Drzwi. Ruszamy.\nKUBA: Chodnik jeszcze trzyma.\nNINA: (nagrywa spokojnie) Jak długo?\nZ oświetlonych drzwi wychodzi kobieta z walizką i dzieckiem. MILA bierze walizkę. KUBA bez pytania bierze dziecko na ręce i zanosi na róg ulicy.\nNINA: (do taśmy, cicho) Zapisz godzinę. Ulica wciąż jest na mapie. Brakuje jej tylko w mieście.\nZa nimi gaśnie latarnia, potem okno, potem drzwi — w tej kolejności, uprzejmie.",
+      "number": "21"
+    },
+    {
+      "id": "boulevard-night",
+      "title": "The River Keeps It",
+      "act": "Act III",
+      "image": "scenes/scene-05-the-river-keeps-it.png",
+      "caption": "They give the map back to the water, and the water gives something back.",
+      "file": "scenes/scene-05-the-river-keeps-it.png",
+      "episode": 11,
+      "title_pl": "Rzeka to zatrzymuje",
+      "caption_pl": "Oddają mapę wodzie, a woda oddaje coś w zamian.",
+      "act_pl": "Akt III",
+      "location": "Vistula boulevards — dawn",
+      "location_pl": "Bulwary Wiślane — świt",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "At dawn they carry the map to the river and give it back to the water, page by page. The water gives something back: a street that was erased from every map, drawn now in wet light on the surface, for exactly one minute.",
+      "synopsis_pl": "O świcie niosą mapę nad rzekę i oddają ją wodzie, strona po stronie. Woda oddaje coś w zamian: ulicę wymazaną z każdej mapy, narysowaną teraz mokrym światłem na powierzchni, dokładnie na jedną minutę.",
+      "beats": {
+        "goal": "Return the map to the river before it can be used again",
+        "conflict": "Wiktor arrives with lawyers, money, and a version of the city with his family still in it",
+        "turn": "The river draws the erased street back — briefly, and only for them"
+      },
+      "beats_pl": {
+        "goal": "Oddać mapę rzece, zanim znów da się jej użyć",
+        "conflict": "Przybywa Wiktor — z prawnikami, pieniędzmi i wersją miasta, w której jego rodzina wciąż jest na mapie",
+        "turn": "Rzeka rysuje wymazaną ulicę z powrotem — na krótko i tylko dla nich"
+      },
+      "teaser": "They give the map to the river. The river gives one street back.",
+      "teaser_pl": "Oddają mapę rzece. Rzeka oddaje jedną ulicę.",
+      "script": "EXT. VISTULA BOULEVARDS — DAWN\nAt dawn they carry the ledger to the river. Page by page they give it back to the water. Wiktor arrives with two lawyers and a folder, unhurried, expensive.\nWIKTOR: You have something that belongs to a family. Mine.\nZOSIA: It belongs to the river now. Watch.\nKUBA: Babcia's pages first. She drew half of them.\nJADWIGA: (from the steps) Then the river owes our family a street.\nThe last page goes under. For exactly one minute, wet light draws a street on the surface of the water — a street erased from every map.\nANTEK: It's back. It's actually back. Read it before it dries.",
+      "script_pl": "ZEWN. BULWARY WIŚLANE — ŚWIT\nO świcie niosą księgę nad rzekę. Strona po stronie oddają ją wodzie. Przybywa Wiktor z dwoma prawnikami i teczką, bez pośpiechu, drogo.\nWIKTOR: Macie coś, co należy do rodziny. Mojej.\nZOSIA: Teraz należy do rzeki. Patrzcie.\nKUBA: Strony babci najpierw. Połowę z nich narysowała.\nJADWIGA: (ze schodów) To rzeka jest winna naszej rodzinie ulicę.\nOstatnia strona znika pod wodą. Dokładnie na jedną minutę mokre światło rysuje ulicę na powierzchni wody — ulicę wymazaną z każdej mapy.\nANTEK: Wróciła. Naprawdę wróciła. Przeczytajcie ją, zanim wyschnie.",
+      "number": "05"
+    },
+    {
+      "id": "rooftop-goodbye",
+      "title": "The Rooftop, at Dawn",
+      "act": "Act III",
+      "file": "scenes/scene-07-the-rooftop-goodbye.png",
+      "image": "scenes/scene-07-the-rooftop-goodbye.png",
+      "caption": "The last frame of the season. Nobody says anything. Nobody has to.",
+      "episode": 12,
+      "title_pl": "Dach o świcie",
+      "caption_pl": "Ostatni kadr sezonu. Nikt nic nie mówi. Nikt nie musi.",
+      "act_pl": "Akt III",
+      "location": "Praga rooftops — dawn, final episode",
+      "location_pl": "Dachy Pragi — świt, ostatni odcinek",
+      "characters": [
+        "zosia",
+        "kuba",
+        "mila",
+        "antek",
+        "nina"
+      ],
+      "synopsis": "The last frame of the season. Five teenagers on a rooftop above a city that looks ordinary again, with a map none of them will ever fully trust — and a blank page none of them is ready to close. Nobody says anything. Nobody has to.",
+      "synopsis_pl": "Ostatni kadr sezonu. Pięcioro nastolatków na dachu nad miastem, które znów wygląda zwyczajnie, z mapą, której żadne z nich nigdy do końca nie zaufa — i czystą stroną, której żadne nie jest gotowe zamknąć. Nikt nic nie mówi. Nikt nie musi.",
+      "beats": {
+        "goal": "Say goodbye to the summer — and decide what to keep",
+        "conflict": "Keeping the map means keeping the secret; letting it go means losing the streets",
+        "turn": "Zosia opens the sketchbook to a blank page — and the city, far below, draws the first line itself"
+      },
+      "beats_pl": {
+        "goal": "Pożegnać lato — i zdecydować, co zachować",
+        "conflict": "Zachowanie mapy znaczy zachowanie tajemnicy; puszczenie jej znaczy utratę ulic",
+        "turn": "Zosia otwiera szkicownik na czystej stronie — a miasto daleko poniżej rysuje pierwszą linię samo"
+      },
+      "teaser": "The last frame of the season. Nobody says anything. Nobody has to.",
+      "teaser_pl": "Ostatni kadr sezonu. Nikt nic nie mówi. Nikt nie musi.",
+      "script": "EXT. PRAGA ROOFTOP — DAWN\nThe last frame of the season. Five teenagers on a rooftop above a city that looks ordinary again. Zosia's sketchbook is open to a blank page. Nobody says anything for a long time.\nMILA: We keep it?\nZOSIA: We keep the blank page.\nKUBA: And the city?\nNINA: (switching off the recorder) The city keeps itself. That's the whole problem — and the whole point.\nFar below, a street that was erased draws itself back, one line at a time. Nobody reaches for a pencil.\nANTEK: (quietly) Then we start again. Tomorrow.",
+      "script_pl": "ZEWN. DACH NA PRADZE — ŚWIT\nOstatni kadr sezonu. Pięcioro nastolatków na dachu nad miastem, które znów wygląda zwyczajnie. Szkicownik Zosi jest otwarty na czystej stronie. Przez długi czas nikt nic nie mówi.\nMILA: Zachowujemy ją?\nZOSIA: Zachowujemy czystą stronę.\nKUBA: A miasto?\nNINA: (wyłączając magnetofon) Miasto zachowuje samo siebie. To jest cały problem — i cały sens.\nDaleko poniżej ulica, która została wymazana, rysuje się z powrotem, linia po linii. Nikt nie sięga po ołówek.\nANTEK: (cicho) To zaczynamy od nowa. Jutro.",
+      "teaserCard": true,
+      "number": "07"
+    },
+    {
+      "id": "bridge-at-dawn",
+      "title": "The Bridge at Dawn",
+      "file": "scenes/scene-22-the-bridge-at-dawn.png",
+      "logline": "Zosia goes out to draw the bridge before the city can finish forgetting it.",
+      "note": "Steel above, fog below, one girl at the railing with an open sketchbook and no idea how the frame ends.",
+      "episode": 12,
+      "title_pl": "Most o świcie",
+      "logline_pl": "Zosia wychodzi narysować most, zanim miasto dokończy o nim zapominać.",
+      "note_pl": "Stal nad głową, mgła pod nią, jedna dziewczyna przy balustradzie z otwartym szkicownikiem i bez pojęcia, jak kończy się kadr.",
+      "act": "Act III",
+      "act_pl": "Akt III",
+      "caption": "A steel truss bridge over the Vistula at first light, Zosia at the railing drawing, the city pale in the fog ahead.",
+      "caption_pl": "Stalowy most kratownicowy przez Wisłę o pierwszym świetle, Zosia rysująca przy balustradzie, miasto blade we mgle.",
+      "location": "Bridge over the Vistula, Powiśle — dawn",
+      "location_pl": "Most przez Wisłę, Powiśle — świt",
+      "characters": [
+        "zosia",
+        "antek"
+      ],
+      "synopsis": "Before the last day starts, Zosia goes back to the bridge alone to draw the whole thing properly — and the far end of it will not finish on the page, because the far end of it is already gone from the map she is drawing on.",
+      "synopsis_pl": "Przed ostatnim dniem Zosia wraca sama na most, żeby narysować go porządnie — i daleki koniec nie chce się dokończyć na kartce, bo dalekiego końca nie ma już na mapie, na której rysuje.",
+      "beats": {
+        "goal": "Draw the bridge completely before the city forgets it",
+        "conflict": "The pencil will not finish the far end",
+        "turn": "The far end of the bridge is already gone from the page — and from the river"
+      },
+      "beats_pl": {
+        "goal": "Narysować most w całości, zanim miasto o nim zapomni",
+        "conflict": "Ołówek nie chce dokończyć dalekiego końca",
+        "turn": "Dalekiego końca mostu nie ma już na kartce — ani nad rzeką"
+      },
+      "teaser": "She went out to draw the bridge one last time. The bridge had other plans.",
+      "teaser_pl": "Wyszła narysować most ostatni raz. Most miał inne plany.",
+      "script": "EXT. VISTULA BRIDGE — DAWN\nFog on the water, iron overhead, the walkway empty in both directions. ZOSIA has the sketchbook open against the railing.\nANTEK: (on the phone, tinny) How far have you got?\nZOSIA: To the second tower. The third one won't take the line.\nANTEK: Then stop drawing and look up.\nShe looks up. The third tower is there. The bridge beyond it is not — the fog goes on and on, and the rails run out over nothing at all.\nZOSIA: (quietly) I can't draw what isn't there.\nANTEK: You've been doing it all season.\nZOSIA: I know. That's the problem.",
+      "script_pl": "ZEWN. MOST PRZEZ WISŁĘ — ŚWIT\nMgła nad wodą, żelazo nad głową, kładka pusta w obie strony. ZOSIA trzyma otwarty szkicownik przy balustradzie.\nANTEK: (w telefonie, zniekształcony) Jak daleko doszłaś?\nZOSIA: Do drugiej wieży. Trzecia nie chce przyjąć linii.\nANTEK: To przestań rysować i podnieś wzrok.\nPodnosi wzrok. Trzecia wieża jest. Mostu za nią nie ma — mgła ciągnie się i ciągnie, a szyny wybiegają w nic.\nZOSIA: (cicho) Nie umiem narysować czegoś, czego nie ma.\nANTEK: Robisz to cały sezon.\nZOSIA: Wiem. W tym problem.",
+      "number": "22"
     }
   ],
   "styles": [

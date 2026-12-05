@@ -21,6 +21,10 @@ _This document is generated automatically from `assets/data/project.json` by `to
 
 ## Episode 1 — The Night Tram
 
+*Key scenes in this episode: The Night Tram; The Kitchen Table*
+
+### The Night Tram
+
 - **Act:** Act I
 - **Location:** Śródmieście → Powiśle, 1:00 a.m.
 - **Cast:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -34,7 +38,7 @@ _This document is generated automatically from `assets/data/project.json` by `to
 - Conflict: Nobody agrees on whether this is a prank, a dream, or the beginning of something
 - Turning point: The tram crosses the river on a bridge that is not on the map
 
-### Full scene text
+#### Full scene text
 
 EXT. ŚRÓDMIEŚCIE STREET — NIGHT
 
@@ -56,7 +60,48 @@ The tram climbs — across the river, on a bridge that is not on any map they ow
 
 ---
 
+### The Kitchen Table
+
+- **Act:** Act I
+- **Location:** Kuba's kitchen, Praga — dawn
+- **Cast:** Zosia Wiśniewska, Kuba Nowak, Antek Zieliński
+
+> **Teaser:** The map was drawn before they met. The last line is in a hand none of them admits to.
+
+**Synopsis:** Nobody slept. At dawn the five of them are still standing around Jadwiga's kitchen table with the page from the tram between them — a hand-drawn plan of Warsaw in which one street has been started and then left unfinished, and not one of them will say they drew the last line.
+
+**Scene beats:**
+- Goal: Decide whether the map is real before anyone goes home
+- Conflict: Everyone has an explanation, and every explanation has a hole in it
+- Turning point: The unfinished street is in Antek's handwriting
+
+#### Full scene text
+
+INT. KUBA'S KITCHEN, PRAGA — DAWN
+
+Grey light. A bare bulb still on above the table. Four bread weights hold down a single sheet of paper.
+
+**ZOSIA:** I drew up to here. That corner. Nothing after it.
+
+**KUBA:** Then who finished the street?
+
+**ANTEK:** (quietly) Nobody finished it. It's not finished. It stops where the city stops.
+
+**MILA:** That's Antek's handwriting.
+
+**ANTEK:** That's everybody's handwriting at four in the morning.
+
+Jadwiga appears in the doorway in her coat, looks at the table for a long moment, and does not ask what they are doing in her kitchen.
+
+**JADWIGA:** Put the bread weights back when you're done. And don't draw over the tram line. It's newer than you think.
+
+---
+
 ## Episode 2 — The Ledger
+
+*Key scenes in this episode: The Ledger; The Old Photograph*
+
+### The Ledger
 
 - **Act:** Act I
 - **Location:** Kuba's workshop, Praga — night
@@ -71,7 +116,7 @@ The tram climbs — across the river, on a bridge that is not on any map they ow
 - Conflict: Kuba wants to burn it. Jadwiga wants him to read it
 - Turning point: The last page is dated next week
 
-### Full scene text
+#### Full scene text
 
 INT. KUBA'S WORKSHOP — NIGHT
 
@@ -91,7 +136,46 @@ He sits. The last page is dated next week.
 
 ---
 
+### The Old Photograph
+
+- **Act:** Act I
+- **Location:** Kuba's workshop, Praga — night
+- **Cast:** Jadwiga Nowak, Kuba Nowak, Zosia Wiśniewska
+
+> **Teaser:** The street on the photograph is not on the map they own. Jadwiga says it was on the map she owned.
+
+**Synopsis:** In the workshop, Jadwiga finally opens the biscuit tin she has carried across two flats and one river. Inside is a photograph of her old street, its ruined block circled in one ink and its number circled in another — and a 1956 plan on which that street is still printed.
+
+**Scene beats:**
+- Goal: Get Jadwiga to say what she knows about the street
+- Conflict: She will only answer questions about bread
+- Turning point: She names the street that is missing from the modern map
+
+#### Full scene text
+
+INT. KUBA'S WORKSHOP, PRAGA — NIGHT
+
+A tin of photographs under a swinging bulb. Jadwiga turns one over and does not let go of it.
+
+**JADWIGA:** This is Marszałkowska. Before they decided it was a car park.
+
+**KUBA:** This block isn't in any record. I checked the tax office.
+
+**JADWIGA:** The tax office has been rebuilt three times. I have been rebuilt once.
+
+**ZOSIA:** (pencil out) Can I draw it? Not the ruins. The street as it was.
+
+**JADWIGA:** You can draw it. Just don't be surprised when it draws back.
+
+She sets the photograph down beside the 1956 plan and squares it to the table edge, exactly, the way you line up a map.
+
+---
+
 ## Episode 3 — The Archive
+
+*Key scenes in this episode: The Archive; The Record Room*
+
+### The Archive
 
 - **Act:** Act I
 - **Location:** Records office, Śródmieście — day
@@ -106,7 +190,7 @@ He sits. The last page is dated next week.
 - Conflict: The archive's map of the city and the real city stopped matching years ago
 - Turning point: Every missing street has the same clerk's stamp on it
 
-### Full scene text
+#### Full scene text
 
 INT. RECORDS OFFICE — DAY
 
@@ -124,7 +208,46 @@ She leaves the drawer open. On every missing street in the file: the same clerk'
 
 ---
 
+### The Record Room
+
+- **Act:** Act I
+- **Location:** Warsaw records office, Śródmieście — night
+- **Cast:** Halina Wróblewska, Antek Zieliński, Nina Sokołowska
+
+> **Teaser:** The drawer exists. The street does not. The dust says it was emptied this week.
+
+**Synopsis:** Halina lets them in after closing and regrets it immediately. The index is complete, the drawer is labelled, and the drawer is empty — swept out this week, the dust says so. Everything about the street has been catalogued except the street.
+
+**Scene beats:**
+- Goal: Find the file for a street that is not on the map
+- Conflict: Halina cannot release a file for a street that officially never existed
+- Turning point: The drawer is empty, but the dust shows it was emptied this week
+
+#### Full scene text
+
+INT. CITY RECORDS ROOM, ŚRÓDMIEŚCIE — NIGHT
+
+A hall of cabinets, taller than the light reaches. HALINA walks the aisle with a torch, ANTEK counting drawer labels under his breath.
+
+**HALINA:** Every street in this city has a drawer. That is not a boast, it is a filing standard.
+
+**ANTEK:** Kryształowa. 1961 to 1974.
+
+**HALINA:** There is no Kryształowa in this district.
+
+**NINA:** (recording) He didn't ask if there was. He asked where the drawer is.
+
+Halina stops. The label is there, typed, one line among hundreds. She pulls it. The drawer comes out empty and light, dust disturbed in a clean rectangle.
+
+**HALINA:** That dust is from this week. I would know. I do the dust.
+
+---
+
 ## Episode 4 — Five Against the Skyline
+
+*Key scenes in this episode: Five Against the Skyline; The Rainy Crossing*
+
+### Five Against the Skyline
 
 - **Act:** Act II
 - **Location:** Praga rooftops — dusk
@@ -139,7 +262,7 @@ She leaves the drawer open. On every missing street in the file: the same clerk'
 - Conflict: Everyone's version of the city contradicts everyone else's
 - Turning point: Antek names a street nobody on the roof has ever seen — and it is right there, going dark
 
-### Full scene text
+#### Full scene text
 
 EXT. PRAGA ROOFTOP — DUSK
 
@@ -163,7 +286,48 @@ Below them, one lit street goes dark.
 
 ---
 
+### The Rainy Crossing
+
+- **Act:** Act II
+- **Location:** Miodowa tram stop, Śródmieście — night, rain
+- **Cast:** Mila Kowalczyk, Nina Sokołowska, Kuba Nowak, Antek Zieliński
+
+> **Teaser:** Somebody left them a key. The tram that left it no longer stops here.
+
+**Synopsis:** They agree to meet somewhere public, in the rain, to decide how much they tell each other. The number 4 goes past without stopping, without lights, and afterwards there is a brass key lying on the wet cobbles where no tram door ever opened.
+
+**Scene beats:**
+- Goal: Meet in public and agree what they tell each other
+- Conflict: Mila is finished being the last one to know
+- Turning point: The number 4 passes with no lights on, and the key it leaves is warm
+
+#### Full scene text
+
+EXT. MIODOWA TRAM STOP — NIGHT, RAIN
+
+Four of them under one shelter roof, rain coming off the edges in sheets. The timetable glass is fogged.
+
+**MILA:** I'll say the thing, then. I'm not doing this if I'm the one who finds out last.
+
+**KUBA:** Nobody's deciding who finds out last. It's a map, not a relay race.
+
+**ANTEK:** It's a map that changes. That's the whole problem.
+
+**NINA:** (recorder out) Say it again for the tape, this time without the joke.
+
+The number 4 slides past the stop without slowing, dark windows, no bell. When it is gone there is a key on the cobbles, on a red ribbon, still warm.
+
+**MILA:** It didn't stop.
+
+**KUBA:** No. It delivered.
+
+---
+
 ## Episode 5 — The First Drawing
+
+*Key scenes in this episode: The First Drawing; The Stadium Gate*
+
+### The First Drawing
 
 - **Act:** Act II
 - **Location:** Zosia's room — night
@@ -178,7 +342,7 @@ Below them, one lit street goes dark.
 - Conflict: If she drew it, she can erase it. If she can erase it, she is responsible for every street
 - Turning point: Mila watches the new street light up — and refuses to be the only witness
 
-### Full scene text
+#### Full scene text
 
 INT. ZOSIA'S ROOM — NIGHT
 
@@ -196,7 +360,48 @@ Below, the drawn street fills with lamplight, window by window.
 
 ---
 
+### The Stadium Gate
+
+- **Act:** Act II
+- **Location:** National Stadium, Praga — night
+- **Cast:** Zosia Wiśniewska, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
+
+> **Teaser:** The stadium has been empty for nine days. The gate is open anyway.
+
+**Synopsis:** Nina finds a gate number in the recording that nobody remembers saying, and the four of them walk the length of the stadium approach at night. The gate is open, the floodlights are on, and there is no fixture for another nine days.
+
+**Scene beats:**
+- Goal: Get inside the one building the map has never drawn
+- Conflict: There is no match, no staff and no reason for the gates to be open
+- Turning point: The gate number in the recording is the one that is standing open
+
+#### Full scene text
+
+EXT. NATIONAL STADIUM APPROACH — NIGHT
+
+Red and white light crawls across the woven facade. The approach is empty, the barriers stacked, the masts ticking with heat.
+
+**MILA:** There's nobody here. There's nobody anywhere.
+
+**NINA:** (holding up the recorder) Gate seven. Listen.
+
+The tape hisses, and under it a voice says a number that has not been said yet tonight.
+
+**ANTEK:** The map has every street around this building and not one line inside it.
+
+**ZOSIA:** Then it's not a map of the city. It's a map of what they've decided the city can be.
+
+Gate seven is open. Warm light lies on the wet paving in a long strip. Nobody opens it in front of them.
+
+**NINA:** (into the microphone, quietly) Note the time. Nobody opened the gate.
+
+---
+
 ## Episode 6 — Under the Courtyard
+
+*Key scenes in this episode: Under the Courtyard; The Printing House*
+
+### Under the Courtyard
 
 - **Act:** Act II
 - **Location:** Śródmieście courtyard — night
@@ -211,7 +416,7 @@ Below, the drawn street fills with lamplight, window by window.
 - Conflict: The door is locked from the inside — and something knocks back
 - Turning point: The knocking is in rhythm: the tram's route, tapped out in code
 
-### Full scene text
+#### Full scene text
 
 EXT. ŚRÓDMIEŚCIE COURTYARD — NIGHT
 
@@ -233,7 +438,46 @@ A pause. Three knocks, a gap, two knocks, a gap, four.
 
 ---
 
+### The Printing House
+
+- **Act:** Act II
+- **Location:** Printing house, Wola — night
+- **Cast:** Antek Zieliński, Nina Sokołowska, Zosia Wiśniewska
+
+> **Teaser:** The map is not being redrawn. It is being reprinted — with a street added after the fact.
+
+**Synopsis:** The trail on the map runs through a print shop that has been closing next month for thirty years. The plate is the same plate it has always been, the printer swears — but the sheet coming off it tonight carries a street that no plate in this room can print.
+
+**Scene beats:**
+- Goal: Find out who still prints city maps at three in the morning
+- Conflict: The printer insists the plate has not changed since 1974
+- Turning point: One street on the fresh sheet is printed in ink that is still wet
+
+#### Full scene text
+
+INT. PRINTING HOUSE, WOLA — NIGHT
+
+A letterpress the size of a piano, a wall of type drawers, one bulb. ANTEK has his nose an inch from the fresh sheet.
+
+**ANTEK:** Every street on this sheet matches the 1974 plate. Except one.
+
+**PRINTER:** (not looking up) Then it's a bad pull. Throw it out.
+
+**NINA:** (recording) It's not a bad pull. It's the only part of the page that's done properly.
+
+**ZOSIA:** (touching the ink) It's still wet.
+
+**ANTEK:** Everything else dried an hour ago.
+
+The printer finally looks. Then he turns off the bulb, and the machine keeps running in the dark, feeding paper nobody is holding.
+
+---
+
 ## Episode 7 — The Map Room
+
+*Key scenes in this episode: The Map Room; The Old Intercom*
+
+### The Map Room
 
 - **Act:** Act II
 - **Location:** Under the courtyard — continuous
@@ -248,7 +492,7 @@ A pause. Three knocks, a gap, two knocks, a gap, four.
 - Conflict: Every layer contradicts the one beneath it — and one layer is fresh
 - Turning point: The freshest layer is Zosia's street, drawn in her hand, dated tomorrow
 
-### Full scene text
+#### Full scene text
 
 INT. ROOM UNDER THE COURTYARD — CONTINUOUS
 
@@ -268,6 +512,41 @@ Below the courtyard: a room that should not exist. Every version of Warsaw anyon
 
 ---
 
+### The Old Intercom
+
+- **Act:** Act II
+- **Location:** Stair hall, Brzeska 24 (an address on no map) — night
+- **Cast:** Kuba Nowak, Wiktor Baran
+
+> **Teaser:** The intercom has been dead since 1968. Tonight it has an answer for him.
+
+**Synopsis:** Kuba follows the address from the ledger to a stair hall that should not still be standing. The intercom has brass buttons for flats in a building demolished in 1968 — and one of them is lit, and somebody on the other end knows his grandfather's name.
+
+**Scene beats:**
+- Goal: Get an answer out of a flat that is not in any record
+- Conflict: The panel serves a building that was demolished sixty years ago
+- Turning point: The voice on the other end says Kuba's grandfather's name
+
+#### Full scene text
+
+INT. STAIR HALL, BRZESKA 24 — NIGHT
+
+Peeling blue paint, a row of brass letterboxes, one bulb doing its best. KUBA holds the ledger page against the wall and compares it to the intercom plate.
+
+**KUBA:** Brzeska twenty-four. Fourteen flats. None of them should exist.
+
+**WIKTOR:** (from the stairs, not looking at him) Then stop ringing it.
+
+**KUBA:** I haven't rung anything yet.
+
+The button for flat 24 is already lit. The speaker crackles, clears its throat, and says a name: Kuba's grandfather, the way only family says it.
+
+**KUBA:** (very quietly) Say that again.
+
+The intercom does not answer twice.
+
+---
+
 ## Episode 8 — The Empty Seats
 
 - **Act:** Act II
@@ -283,7 +562,7 @@ Below the courtyard: a room that should not exist. Every version of Warsaw anyon
 - Conflict: Antek wants data; Nina wants the one recording nobody catalogued
 - Turning point: The uncatalogued tape is the sound of a street being erased — recorded from inside it
 
-### Full scene text
+#### Full scene text
 
 INT. STADIUM TIER — NIGHT
 
@@ -303,6 +582,10 @@ Silence. Then, faintly, from the tape: a whole street saying goodbye.
 
 ## Episode 9 — Under the Stadium
 
+*Key scenes in this episode: Under the Stadium; The Bakery Back Room*
+
+### Under the Stadium
+
 - **Act:** Act II
 - **Location:** National Stadium — night
 - **Cast:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -316,7 +599,7 @@ Silence. Then, faintly, from the tape: a whole street saying goodbye.
 - Conflict: The route up is guarded, long, and exactly as mapped — which has never happened before
 - Turning point: From the parapet, the missing streets form a sentence
 
-### Full scene text
+#### Full scene text
 
 EXT. NATIONAL STADIUM — PARAPET — NIGHT
 
@@ -334,7 +617,48 @@ They go out onto the roof. From up here, every missing street lines up at once.
 
 ---
 
+### The Bakery Back Room
+
+- **Act:** Act II
+- **Location:** Jadwiga's bakery, back room, Praga — dawn
+- **Cast:** Jadwiga Nowak, Kuba Nowak, Mila Kowalczyk
+
+> **Teaser:** There is one room in this city where the map is allowed to be wrong. Jadwiga keeps it warm.
+
+**Synopsis:** They bring what they found under the stadium to the one room in Warsaw where nobody shouts. Jadwiga looks at the plan for a long time, then unties her apron and sits down at her own table for the first time in the film — and starts marking the streets that were taken.
+
+**Scene beats:**
+- Goal: Get an adult to take the map seriously
+- Conflict: Jadwiga will not talk about the map in front of the bread
+- Turning point: She takes off her apron and sits down at her own table
+
+#### Full scene text
+
+INT. BAKERY BACK ROOM, PRAGA — DAWN
+
+Flour in the air, bread cooling in rows. The stadium plan is on the table under four bread weights. Jadwiga stands with her arms folded.
+
+**JADWIGA:** Not in front of the bread.
+
+**KUBA:** Babciu.
+
+**JADWIGA:** (a long breath) All right. Sit down.
+
+She unties her apron, hangs it on the hook, and sits down at her own table for the first time in the series. MILA pushes the pencil across to her without a word.
+
+**JADWIGA:** This one went in sixty-eight. This one in seventy-four. And this one —
+
+She stops. Her finger is on a street that is still there, and her hand is shaking.
+
+**JADWIGA:** This one went last night.
+
+---
+
 ## Episode 10 — The Second Map
+
+*Key scenes in this episode: The Second Map; The Last Street*
+
+### The Second Map
 
 - **Act:** Act III
 - **Location:** Stadium concourse — night
@@ -349,7 +673,7 @@ They go out onto the roof. From up here, every missing street lines up at once.
 - Conflict: Wiktor wants the new street to lead to his family's address
 - Turning point: The map finishes the sentence from the stadium roof — and signs it
 
-### Full scene text
+#### Full scene text
 
 INT. STADIUM CONCOURSE — NIGHT
 
@@ -362,6 +686,41 @@ On the concrete floor, under a single torch beam, the map draws a street that is
 **ANTEK:** Nobody is. Read it before it finishes. It's writing a sentence.
 
 The pen completes the sentence the missing streets spelled from the stadium roof — and signs it, with a name none of them has ever heard.
+
+---
+
+### The Last Street
+
+- **Act:** Act III
+- **Location:** Side street off Brzeska, Praga — night
+- **Cast:** Mila Kowalczyk, Kuba Nowak, Nina Sokołowska
+
+> **Teaser:** Warsaw is not losing its streets. It is taking them back, one at a time.
+
+**Synopsis:** It starts as a sound — the street going quiet the way a room does. By the time they get there, the middle of the road is coming apart into bricks and light, and a family is still standing in a lit doorway deciding what to carry out first.
+
+**Scene beats:**
+- Goal: Get the last family off the street
+- Conflict: The street is unmaking itself from the middle outwards
+- Turning point: The street is already gone from every map in their hands
+
+#### Full scene text
+
+EXT. BRZESKA SIDE STREET — NIGHT
+
+Cobbles, one lamp, a scooter on its side. The middle of the street is not there any more: bricks hanging in the air, amber lines of a map glowing between them.
+
+**MILA:** Doorway. Move.
+
+**KUBA:** The pavement's still holding.
+
+**NINA:** (recording, calm) For how long?
+
+A woman comes out of the lit door with a suitcase and a child. MILA takes the suitcase. KUBA picks up the child without asking and carries her to the corner.
+
+**NINA:** (to the tape, quietly) Note the time. The street is still there on the map. It's only missing in the city.
+
+Behind them the lamp goes out, then the window, then the doorway, in that order, politely.
 
 ---
 
@@ -380,7 +739,7 @@ The pen completes the sentence the missing streets spelled from the stadium roof
 - Conflict: Wiktor arrives with lawyers, money, and a version of the city with his family still in it
 - Turning point: The river draws the erased street back — briefly, and only for them
 
-### Full scene text
+#### Full scene text
 
 EXT. VISTULA BOULEVARDS — DAWN
 
@@ -402,6 +761,10 @@ The last page goes under. For exactly one minute, wet light draws a street on th
 
 ## Episode 12 — The Rooftop, at Dawn
 
+*Key scenes in this episode: The Rooftop, at Dawn; The Bridge at Dawn*
+
+### The Rooftop, at Dawn
+
 - **Act:** Act III
 - **Location:** Praga rooftops — dawn, final episode
 - **Cast:** Zosia Wiśniewska, Kuba Nowak, Mila Kowalczyk, Antek Zieliński, Nina Sokołowska
@@ -415,7 +778,7 @@ The last page goes under. For exactly one minute, wet light draws a street on th
 - Conflict: Keeping the map means keeping the secret; letting it go means losing the streets
 - Turning point: Zosia opens the sketchbook to a blank page — and the city, far below, draws the first line itself
 
-### Full scene text
+#### Full scene text
 
 EXT. PRAGA ROOFTOP — DAWN
 
@@ -432,5 +795,42 @@ The last frame of the season. Five teenagers on a rooftop above a city that look
 Far below, a street that was erased draws itself back, one line at a time. Nobody reaches for a pencil.
 
 **ANTEK:** (quietly) Then we start again. Tomorrow.
+
+---
+
+### The Bridge at Dawn
+
+- **Act:** Act III
+- **Location:** Bridge over the Vistula, Powiśle — dawn
+- **Cast:** Zosia Wiśniewska, Antek Zieliński
+
+> **Teaser:** She went out to draw the bridge one last time. The bridge had other plans.
+
+**Synopsis:** Before the last day starts, Zosia goes back to the bridge alone to draw the whole thing properly — and the far end of it will not finish on the page, because the far end of it is already gone from the map she is drawing on.
+
+**Scene beats:**
+- Goal: Draw the bridge completely before the city forgets it
+- Conflict: The pencil will not finish the far end
+- Turning point: The far end of the bridge is already gone from the page — and from the river
+
+#### Full scene text
+
+EXT. VISTULA BRIDGE — DAWN
+
+Fog on the water, iron overhead, the walkway empty in both directions. ZOSIA has the sketchbook open against the railing.
+
+**ANTEK:** (on the phone, tinny) How far have you got?
+
+**ZOSIA:** To the second tower. The third one won't take the line.
+
+**ANTEK:** Then stop drawing and look up.
+
+She looks up. The third tower is there. The bridge beyond it is not — the fog goes on and on, and the rails run out over nothing at all.
+
+**ZOSIA:** (quietly) I can't draw what isn't there.
+
+**ANTEK:** You've been doing it all season.
+
+**ZOSIA:** I know. That's the problem.
 
 ---

@@ -679,6 +679,86 @@
     "width": 1600,
     "height": 672
   },
+  "scenes/scene-13-the-kitchen-table.png": {
+    "src": "assets/img/scenes/scene-13-the-kitchen-table.png",
+    "thumb": "assets/thumbs/scenes/scene-13-the-kitchen-table.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-13-the-kitchen-table@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-13-the-kitchen-table.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-14-the-old-photograph.png": {
+    "src": "assets/img/scenes/scene-14-the-old-photograph.png",
+    "thumb": "assets/thumbs/scenes/scene-14-the-old-photograph.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-14-the-old-photograph@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-14-the-old-photograph.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-15-the-record-room.png": {
+    "src": "assets/img/scenes/scene-15-the-record-room.png",
+    "thumb": "assets/thumbs/scenes/scene-15-the-record-room.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-15-the-record-room@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-15-the-record-room.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-16-the-rainy-crossing.png": {
+    "src": "assets/img/scenes/scene-16-the-rainy-crossing.png",
+    "thumb": "assets/thumbs/scenes/scene-16-the-rainy-crossing.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-16-the-rainy-crossing@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-16-the-rainy-crossing.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-17-the-stadium-gate.png": {
+    "src": "assets/img/scenes/scene-17-the-stadium-gate.png",
+    "thumb": "assets/thumbs/scenes/scene-17-the-stadium-gate.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-17-the-stadium-gate@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-17-the-stadium-gate.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-18-the-printing-house.png": {
+    "src": "assets/img/scenes/scene-18-the-printing-house.png",
+    "thumb": "assets/thumbs/scenes/scene-18-the-printing-house.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-18-the-printing-house@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-18-the-printing-house.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-19-the-old-intercom.png": {
+    "src": "assets/img/scenes/scene-19-the-old-intercom.png",
+    "thumb": "assets/thumbs/scenes/scene-19-the-old-intercom.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-19-the-old-intercom@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-19-the-old-intercom.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-20-the-bakery-back-room.png": {
+    "src": "assets/img/scenes/scene-20-the-bakery-back-room.png",
+    "thumb": "assets/thumbs/scenes/scene-20-the-bakery-back-room.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-20-the-bakery-back-room@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-20-the-bakery-back-room.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-21-the-last-street.png": {
+    "src": "assets/img/scenes/scene-21-the-last-street.png",
+    "thumb": "assets/thumbs/scenes/scene-21-the-last-street.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-21-the-last-street@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-21-the-last-street.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "scenes/scene-22-the-bridge-at-dawn.png": {
+    "src": "assets/img/scenes/scene-22-the-bridge-at-dawn.png",
+    "thumb": "assets/thumbs/scenes/scene-22-the-bridge-at-dawn.webp",
+    "thumb2x": "assets/thumbs/scenes/scene-22-the-bridge-at-dawn@2x.webp",
+    "webp": "assets/img-webp/scenes/scene-22-the-bridge-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
   "styles/style-01-japanese-anime.png": {
     "src": "assets/img/styles/style-01-japanese-anime.png",
     "thumb": "assets/thumbs/styles/style-01-japanese-anime.webp",

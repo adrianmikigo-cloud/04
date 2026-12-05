@@ -146,11 +146,12 @@ check('every location has a name + role', [...locs].every((l) => l.querySelector
 const scenes = document.querySelectorAll('#sceneList .scene');
 const scenesReady = [...scenes].filter((s) => s.querySelector('img'));
 const scenesPending = [...scenes].filter((s) => s.querySelector('.is-pending'));
-check('12 scene illustrations', scenes.length === 12, String(scenes.length));
+const sceneCount = data.scenes.length;
+check(`${sceneCount} scene illustrations (every scene in the data)`, scenes.length === sceneCount, String(scenes.length));
 check('no scene is left in production', scenesPending.length === 0, String(scenesPending.length) + ' pending');
 check(
   'every scene is its own separate file',
-  new Set(scenesReady.map((s) => s.querySelector('img').getAttribute('src'))).size === 12
+  new Set(scenesReady.map((s) => s.querySelector('img').getAttribute('src'))).size === sceneCount
 );
 check('every scene is expanded (synopsis, beats, cast, full text)',
   [...scenes].every((s) => (s.querySelector('.scene-synopsis')?.textContent || '').length > 80
@@ -181,6 +182,9 @@ check('process steps rendered', document.querySelectorAll('#processLayout .proce
 const tiles = document.querySelectorAll('#galleryGrid .tile');
 check('gallery renders every piece', tiles.length >= 20, String(tiles.length));
 check('gallery count is announced', Number(document.querySelector('#artCount').textContent) > 0);
+check('hero count equals the real number of gallery pieces',
+  Number(document.querySelector('#artCount').textContent) === document.querySelectorAll('#galleryGrid .tile').length,
+  document.querySelector('#artCount').textContent + ' vs ' + document.querySelectorAll('#galleryGrid .tile').length);
 const filters = document.querySelectorAll('#filterBar .filter-btn');
 check('filter bar has All + categories', filters.length >= 7, String(filters.length));
 check('All filter active by default', filters[0].getAttribute('aria-pressed') === 'true');
@@ -229,16 +233,18 @@ check('every teaser has a frame, title and teaser line',
     && c.querySelector('.teaser-title')?.textContent.trim()
     && (c.querySelector('.teaser-text')?.textContent || '').length > 20));
 const libraryCards = document.querySelectorAll('#libraryList .library-card');
-check('12 scenario library entries', libraryCards.length === 12, String(libraryCards.length));
+check(`${sceneCount} scenario library entries`, libraryCards.length === sceneCount, String(libraryCards.length));
 check('every library entry has synopsis, 3 beats, teaser line and cast',
   [...libraryCards].every((c) => (c.querySelector('.library-synopsis')?.textContent || '').length > 80
     && [...c.querySelectorAll('.library-beats dd')].every((d) => d.textContent.trim().length > 5)
     && c.querySelectorAll('.library-beats > div').length === 3
     && (c.querySelector('.library-teaser')?.textContent || '').length > 15
     && c.querySelectorAll('.cast-chip').length >= 2));
-check('library is ordered by episode 1..12',
-  JSON.stringify([...libraryCards].map((c) => c.querySelector('.library-meta').textContent.match(/Episode (\d+)/)?.[1])) ===
-  JSON.stringify(['1','2','3','4','5','6','7','8','9','10','11','12']));
+const libraryEpisodes = [...libraryCards].map((c) => Number(c.querySelector('.library-meta').textContent.match(/Episode (\d+)/)?.[1]));
+check('library is ordered by episode, one or more key scenes per episode',
+  libraryEpisodes.every((n, i) => Number.isFinite(n) && (i === 0 || n >= libraryEpisodes[i - 1])) &&
+  new Set(libraryEpisodes).size === 12,
+  libraryEpisodes.join(','));
 
 /* --------------------------- language toggle ----------------------------- */
 const langBtns = document.querySelectorAll('.lang-btn');

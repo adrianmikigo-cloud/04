@@ -118,7 +118,7 @@ const UI = {
     "overview.eyebrow": "The project",
     "overview.title": "A city that keeps a map of itself — and someone has been erasing it.",
     "overview.p1": "<strong>WARSAW FIVE</strong> follows five teenagers from five different Warsaw districts who discover that the city is drawing a map of its own history. Every street they can name is on it; every street that was demolished is missing.",
-    "overview.p2": "This package is the complete visual development for the first season: five character designs with portraits and full-body turnaround poses, six painted locations, five key scene illustrations, style explorations, concept art and a documented production process.",
+    "overview.p2": "This package is the complete visual development for the first season: five character designs with portraits and full-body turnaround poses, twenty painted locations, twenty-two key scene illustrations — one for every key beat of the season — style explorations, concept art and a documented production process.",
     "fact.format": "Format",
     "fact.audience": "Audience",
     "fact.setting": "Setting",
@@ -135,9 +135,9 @@ const UI = {
     "support.sub": "Three faces outside the group. Nobody here is a villain — they are people with their own version of the city, and one of those versions erases someone.",
     "locations.eyebrow": "Locations & environment",
     "locations.title": "Warsaw, painted",
-    "locations.sub": "Six locations that carry the season. Each one is built from the same photographic reference plate so the city stays consistent from episode to episode.",
+    "locations.sub": "Twenty locations that carry the season. Each one is built from the same photographic reference plate so the city stays consistent from episode to episode.",
     "scenes.eyebrow": "Scene illustrations",
-    "scenes.title": "Five frames from Season 01",
+    "scenes.title": "Season 01, frame by frame",
     "scenes.sub": "Key moments painted as finished frames — now expanded with episode, cast, beats and the full scene text for every shot.",
     "teasers.eyebrow": "Teasers",
     "teasers.title": "Sixty seconds that hook you",
@@ -287,7 +287,7 @@ const UI = {
     "overview.eyebrow": "Projekt",
     "overview.title": "Miasto, które trzyma własną mapę — a ktoś ją wymazuje.",
     "overview.p1": "<strong>WARSAW FIVE</strong> opowiada o pięciorgu nastolatków z pięciu różnych dzielnic Warszawy, którzy odkrywają, że miasto rysuje mapę własnej historii. Każda ulica, którą potrafią nazwać, na niej jest; każdej ulicy, którą zburzono, na niej brakuje.",
-    "overview.p2": "Ten pakiet to kompletny rozwój wizualny pierwszego sezonu: projekty pięciorga postaci z portretami i pozami obrotowymi całego ciała, sześć namalowanych lokacji, pięć kluczowych ilustracji scen, studia stylu, sztuka koncepcyjna i udokumentowany proces produkcji.",
+    "overview.p2": "Ten pakiet to kompletny rozwój wizualny pierwszego sezonu: projekty pięciorga postaci z portretami i pozami obrotowymi całego ciała, dwadzieścia namalowanych lokacji, dwadzieścia dwie kluczowe ilustracje scen — po jednej na każdy kluczowy beat sezonu — studia stylu, sztuka koncepcyjna i udokumentowany proces produkcji.",
     "fact.format": "Format",
     "fact.audience": "Widownia",
     "fact.setting": "Miejsce akcji",
@@ -304,9 +304,9 @@ const UI = {
     "support.sub": "Trzy twarze spoza grupy. Nikt tu nie jest złoczyńcą — to ludzie z własną wersją miasta, a jedna z tych wersji kogoś wymazuje.",
     "locations.eyebrow": "Lokacje i otoczenie",
     "locations.title": "Warszawa malowana",
-    "locations.sub": "Sześć lokacji, które niosą sezon. Każda zbudowana z tej samej planszy fotograficznej, żeby miasto było spójne z odcinka na odcinek.",
+    "locations.sub": "Dwadzieścia lokacji, które niosą sezon. Każda zbudowana z tej samej planszy fotograficznej, żeby miasto było spójne z odcinka na odcinek.",
     "scenes.eyebrow": "Ilustracje scen",
-    "scenes.title": "Pięć kadrów z sezonu 01",
+    "scenes.title": "Sezon 01, kadr po kadrze",
     "scenes.sub": "Kluczowe momenty namalowane jako gotowe kadry — teraz rozwinięte o odcinek, obsadę, beaty i pełny tekst każdej sceny.",
     "teasers.eyebrow": "Zajawki",
     "teasers.title": "Sześćdziesiąt sekund, które wciągają",
@@ -546,9 +546,10 @@ function renderOverview() {
       .join('');
   }
 
-  const total = counts.reduce((sum, [, n]) => sum + n, 0) + DATA.reference.length;
+  // The hero counter is filled from the real gallery index in renderGallery();
+  // summing these section counts would miss turns, pose sheets and the poster.
   const artCount = $('#artCount');
-  if (artCount) artCount.textContent = String(total);
+  if (artCount && GALLERY_TOTAL) artCount.textContent = String(GALLERY_TOTAL);
 }
 
 /* ---------- render: characters ------------------------------------------ */
@@ -1083,9 +1084,16 @@ function buildIndex() {
 
 /** @type {ReturnType<typeof buildIndex>} */
 let INDEX = [];
+/** Total pieces in the gallery — shown in the hero counter. */
+let GALLERY_TOTAL = 0;
 
 function renderGallery() {
   INDEX = buildIndex();
+  // The hero count is the real number of pieces in the gallery, not a sum of
+  // section totals (which misses turns, pose sheets, the poster and key art).
+  GALLERY_TOTAL = INDEX.length;
+  const artCount = $('#artCount');
+  if (artCount) artCount.textContent = String(GALLERY_TOTAL);
   const grid = $('#galleryGrid');
   const bar = $('#filterBar');
   if (!grid || !bar) return;
