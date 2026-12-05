@@ -101,6 +101,11 @@ palette live in `assets/data/project.json` and are rendered by the site.
 | Jadwiga Nowak | 78 | The Keeper | Kuba's grandmother; she has seen this map before |
 | Halina Wróblewska | 54 | The Clerk | Runs the records office; the archive does not match the city |
 | Wiktor Baran | 17 | The Heir | Wants the same map, for a version of the city where his family is still on it |
+| Radosław Kaczmarek | 41 | The Fighter | MMA coach on Brzeska; keeps every map he was ever handed |
+| Marek Sowa | 41 | The Hooligan | Stopped going the year the old stand came down; can read its numbering |
+| Irena Wolska | 51 | The Doctor | Night-shift physician; her mother drew the same streets |
+| Tomasz Wróbel | 45 | The Plumber | Finds a bricked-up doorway behind a Wola basement wall |
+| Wanda Rutkowska | 58 | The Driver | Has driven the number 4 for thirty-one years, off the timetable |
 
 ## Model sheets
 
@@ -147,17 +152,58 @@ keyframe and all three scenes — is measured against the supplied photograph, n
 | Ochota Athletics Track | Ochota | Mila's territory and the season's emotional barometer |
 | Śródmieście Courtyard | Śródmieście | The buried centre of the mystery |
 
+…plus fourteen more plates in `assets/img/locations/` covering the Old Town, Łazienki, the stadium
+(establishing, concourse, roof catwalk), the tram depot, the bakery, the slide lot, the river beach,
+the library rooftop, the Palace foyer, the neon courtyard, the observation deck and Kuba's workshop.
+
 ## Scenes
 
-Five finished frames, each a separate illustration (never a sheet or collage):
+Thirty-seven finished frames, each a separate illustration (never a sheet or collage) — at least one for every
+episode of the season, and the last ten pair the five with the adults in the same locations:
 
-1. **The Night Tram** (Act I) — `scene-01-the-night-tram.png` — a yellow tram on a river bridge at 1 a.m., all five inside
-2. **The Ledger** (Act I) — `scene-02-the-ledger.png` — the workbench drawer, and a notebook of hand-drawn city plans
-3. **Five Against the Skyline** (Act II) — `scene-03-five-against-the-skyline.png` — the first real fight, on a roof
-4. **Under the Courtyard** (Act II) — `scene-04-under-the-courtyard.png` — the tree comes up, steps go down
-5. **The River Keeps It** (Act III) — `scene-05-the-river-keeps-it.png` — they give the map back to the water
-6. **The Map Room** (Act II) — `scene-06-the-map-room.png` — under the courtyard, every version of Warsaw ever drawn
-7. **The Rooftop, at Dawn** (Act III) — `scene-07-the-rooftop-goodbye.png` — the last frame; nobody says anything
+| File | Scene | Act · Episode |
+|---|---|---|
+| `scenes/scene-01-the-night-tram.png` | The Night Tram | Act I · Ep 1 |
+| `scenes/scene-13-the-kitchen-table.png` | The Kitchen Table | Act I · Ep 1 |
+| `scenes/scene-02-the-ledger.png` | The Ledger | Act I · Ep 2 |
+| `scenes/scene-14-the-old-photograph.png` | The Old Photograph | Act I · Ep 2 |
+| `scenes/scene-08-the-archive.png` | The Archive | Act I · Ep 3 |
+| `scenes/scene-15-the-record-room.png` | The Record Room | Act I · Ep 3 |
+| `scenes/scene-03-five-against-the-skyline.png` | Five Against the Skyline | Act II · Ep 4 |
+| `scenes/scene-16-the-rainy-crossing.png` | The Rainy Crossing | Act II · Ep 4 |
+| `scenes/scene-09-the-first-drawing.png` | The First Drawing | Act II · Ep 5 |
+| `scenes/scene-17-the-stadium-gate.png` | The Stadium Gate | Act II · Ep 5 |
+| `scenes/scene-28-the-pads.png` | The Pads | Act II · Ep 5 |
+| `scenes/scene-04-under-the-courtyard.png` | Under the Courtyard | Act II · Ep 6 |
+| `scenes/scene-18-the-printing-house.png` | The Printing House | Act II · Ep 6 |
+| `scenes/scene-06-the-map-room.png` | The Map Room | Act II · Ep 7 |
+| `scenes/scene-19-the-old-intercom.png` | The Old Intercom | Act II · Ep 7 |
+| `scenes/scene-11-the-empty-seats.png` | The Empty Seats | Act II · Ep 8 |
+| `scenes/scene-23-the-cellar-door.png` | The Cellar Door | Act II · Ep 8 |
+| `scenes/scene-24-the-night-shift.png` | The Night Shift | Act II · Ep 8 |
+| `scenes/scene-29-the-basement-plans.png` | The Basement Plans | Act II · Ep 8 |
+| `scenes/scene-10-under-the-stadium.png` | Under the Stadium | Act II · Ep 9 |
+| `scenes/scene-20-the-bakery-back-room.png` | The Bakery Back Room | Act II · Ep 9 |
+| `scenes/scene-25-the-empty-terrace.png` | The Empty Terrace | Act II · Ep 9 |
+| `scenes/scene-26-the-gym.png` | The Gym | Act II · Ep 9 |
+| `scenes/scene-30-two-names-on-a-chart.png` | Two Names on a Chart | Act II · Ep 9 |
+| `scenes/scene-12-the-second-map.png` | The Second Map | Act III · Ep 10 |
+| `scenes/scene-21-the-last-street.png` | The Last Street | Act III · Ep 10 |
+| `scenes/scene-31-the-stand-and-the-heir.png` | The Stand and the Heir | Act III · Ep 10 |
+| `scenes/scene-32-the-bakery-bench.png` | The Bakery Bench | Act III · Ep 10 |
+| `scenes/scene-05-the-river-keeps-it.png` | The River Keeps It | Act III · Ep 11 |
+| `scenes/scene-27-the-last-tram.png` | The Paper Timetable | Act III · Ep 11 |
+| `scenes/scene-33-the-tape-and-the-driver.png` | The Tape and the Driver | Act III · Ep 11 |
+| `scenes/scene-34-the-clerks-copy.png` | The Clerk's Copy | Act III · Ep 11 |
+| `scenes/scene-07-the-rooftop-goodbye.png` | The Rooftop, at Dawn | Act III · Ep 12 |
+| `scenes/scene-22-the-bridge-at-dawn.png` | The Bridge at Dawn | Act III · Ep 12 |
+| `scenes/scene-35-the-track-at-six.png` | The Track at Six | Act III · Ep 12 |
+| `scenes/scene-36-the-workshop-detour.png` | The Detour | Act III · Ep 12 |
+| `scenes/scene-37-the-deck.png` | The Deck | Act III · Ep 12 |
+
+Each scene carries its own synopsis, goal/conflict/turning-point beats, cast, teaser line and full scene
+text in `assets/data/project.json`, so it appears in the Scenes section, in the Scenario library and in the
+generated `SCENARIO.md` / `SCENARIUSZ.md` without a second copy of the writing.
 
 ## Expression studies
 
@@ -199,6 +245,11 @@ be dropped into any shot.
 | Jadwiga Nowak | 78 | The Keeper | Kuba's grandmother; she has seen this map before |
 | Halina Wróblewska | 54 | The Clerk | Runs the records office; the archive does not match the city |
 | Wiktor Baran | 17 | The Heir | Wants the same map, for a version of the city where his family is still on it |
+| Radosław Kaczmarek | 41 | The Fighter | MMA coach on Brzeska; keeps every map he was ever handed |
+| Marek Sowa | 41 | The Hooligan | Stopped going the year the old stand came down; can read its numbering |
+| Irena Wolska | 51 | The Doctor | Night-shift physician; her mother drew the same streets |
+| Tomasz Wróbel | 45 | The Plumber | Finds a bricked-up doorway behind a Wola basement wall |
+| Wanda Rutkowska | 58 | The Driver | Has driven the number 4 for thirty-one years, off the timetable |
 
 ## Model sheets
 
@@ -280,12 +331,12 @@ A single static page with hash navigation — no routing server needed, works on
 | Hero | `#top` | Key art, logline, format metadata, live art count |
 | Overview | `#overview` | Project description, fact table, contents index |
 | Characters | `#characters` | Five-card strip + five full profiles (portrait, full body, bio, traits, palette, expression study, four-view model sheet) |
-| Supporting cast | `#support` | Three adults outside the group, each with a logline and a role |
-| Locations | `#locations` | Editorial grid of six Warsaw plates, first one featured |
+| Supporting cast | `#support` | Eight adults outside the group, each with a logline and a role |
+| Locations | `#locations` | Editorial grid of twenty Warsaw plates, first one featured |
 | Backgrounds | `#backgrounds` | Two reusable interior/backdrop plates |
-| Scenes | `#scenes` | Five alternating large-frame scene illustrations with act labels |
+| Scenes | `#scenes` | Thirty-seven alternating large-frame scene illustrations with act labels |
 | Teasers | `#teasers` | Six Season 01 teaser cards — one key frame and one hook line each |
-| Scenario library | `#library` | All 12 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line |
+| Scenario library | `#library` | All 37 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line |
 | Acts | `#acts` | Three act cards; entering an act opens its story arc, episode list and auto-growing multimedia gallery |
 | Props | `#props` | Four hero objects on the neutral studio ground |
 | Vehicles | `#vehicles` | Two vehicle design sheets |
@@ -303,18 +354,18 @@ A single static page with hash navigation — no routing server needed, works on
 | Four-view model sheets | 5 | `characters/turnarounds/` |
 | Pose sheets (5 figures each) | 5 | `characters/poses/` |
 | Expression sheets (8 faces each) | 5 | `characters/expressions-sheets/` |
-| Supporting cast | 3 | `characters/portraits/` |
-| Props & hero objects | 4 | `props/` |
-| Vehicle designs | 2 | `vehicles/` |
+| Supporting cast | 8 | `characters/portraits/` |
+| Props & hero objects | 7 | `props/` |
+| Vehicle designs | 3 | `vehicles/` |
 | Locations | 20 | `locations/` |
 | Background plates | 3 | `backgrounds/` |
-| Scene illustrations | 7 | `scenes/` |
+| Scene illustrations | 37 | `scenes/` |
 | Style studies | 10 | `styles/` |
 | Concept art | 3 | `concept-art/` |
 | Behind the scenes | 2 | `behind-the-scenes/` |
-| Reference plate | 1 | `reference/` |
+| Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
-| **Total** | **98** | |
+| **Total** | **128** | |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
@@ -400,7 +451,7 @@ node tools/check_assets.mjs
 
 The end-to-end test loads the real page in jsdom, runs the real `site.js`, and asserts that every
 section rendered, every referenced image resolves, the filters work and the lightbox opens, pages and
-closes. It also walks **all 75 `[data-art]` triggers** one at a time and checks that none of them show
+closes. It also walks **every `[data-art]` trigger** one at a time and checks that none of them show
 arrow buttons that do nothing — a viewer with a single frame must hide its arrows instead. `check_assets.mjs`
 verifies the data → file mapping without a browser.
 

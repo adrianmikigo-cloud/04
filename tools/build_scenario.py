@@ -61,7 +61,8 @@ def build(lang):
         "goal": "Cel" if pl else "Goal",
         "conflict": "Konflikt" if pl else "Conflict",
         "turn": "Punkt zwrotny" if pl else "Turning point",
-        "full_text": "### Pełny tekst sceny" if pl else "### Full scene text",
+        "full_text": "#### Pełny tekst sceny" if pl else "#### Full scene text",
+        "key_scenes": "Kluczowe sceny odcinka" if pl else "Key scenes in this episode",
         "generated": (
             "_Dokument generowany automatycznie z `assets/data/project.json` "
             "przez `tools/build_scenario.py` — nie edytuj ręcznie; zmieniaj dane i wygeneruj ponownie._"
@@ -107,34 +108,49 @@ def build(lang):
     lines += ["", t["season"], ""]
 
     scenes = sorted(DATA["scenes"], key=lambda s: s.get("episode", 99))
+    # Several key scenes can share an episode; the document is grouped by
+    # episode so the screenplay still reads as a twelve-episode season.
+    by_episode = {}
     for s in scenes:
-        cast_names = ", ".join(
-            by_id[cid]["name"] for cid in s.get("characters", []) if cid in by_id
-        )
-        beats = L(s, "beats", lang) if isinstance(L(s, "beats", lang), dict) else s.get("beats", {})
-        lines += [
-            f"## {t['episode']} {s.get('episode', '?')} — {L(s, 'title', lang)}",
-            "",
-            f"- **{t['act']}:** {L(s, 'act', lang)}",
-            f"- **{t['location']}:** {L(s, 'location', lang)}",
-            f"- **{t['cast_in_scene']}:** {cast_names}",
-            "",
-            f"> **{t['teaser']}:** {L(s, 'teaser', lang)}",
-            "",
-            f"**{t['synopsis']}:** {L(s, 'synopsis', lang)}",
-            "",
-            f"**{t['beats']}:**",
-            f"- {t['goal']}: {beats.get('goal', '')}",
-            f"- {t['conflict']}: {beats.get('conflict', '')}",
-            f"- {t['turn']}: {beats.get('turn', '')}",
-            "",
-            t["full_text"],
-            "",
-            md_dialogue(L(s, "script", lang)),
-            "",
-            "---",
-            "",
-        ]
+        by_episode.setdefault(s.get("episode", 99), []).append(s)
+
+    for episode in sorted(by_episode):
+        episode_scenes = by_episode[episode]
+        primary = episode_scenes[0]
+        lines += [f"## {t['episode']} {episode} — {L(primary, 'title', lang)}", ""]
+        if len(episode_scenes) > 1:
+            lines.append(
+                f"*{t['key_scenes']}: " + "; ".join(L(x, "title", lang) for x in episode_scenes) + "*"
+            )
+            lines.append("")
+        for s in episode_scenes:
+            cast_names = ", ".join(
+                by_id[cid]["name"] for cid in s.get("characters", []) if cid in by_id
+            )
+            beats = L(s, "beats", lang) if isinstance(L(s, "beats", lang), dict) else s.get("beats", {})
+            if len(episode_scenes) > 1:
+                lines += [f"### {L(s, 'title', lang)}", ""]
+            lines += [
+                f"- **{t['act']}:** {L(s, 'act', lang)}",
+                f"- **{t['location']}:** {L(s, 'location', lang)}",
+                f"- **{t['cast_in_scene']}:** {cast_names}",
+                "",
+                f"> **{t['teaser']}:** {L(s, 'teaser', lang)}",
+                "",
+                f"**{t['synopsis']}:** {L(s, 'synopsis', lang)}",
+                "",
+                f"**{t['beats']}:**",
+                f"- {t['goal']}: {beats.get('goal', '')}",
+                f"- {t['conflict']}: {beats.get('conflict', '')}",
+                f"- {t['turn']}: {beats.get('turn', '')}",
+                "",
+                t["full_text"],
+                "",
+                md_dialogue(L(s, "script", lang)),
+                "",
+                "---",
+                "",
+            ]
     return "\n".join(lines).rstrip() + "\n"
 
 
