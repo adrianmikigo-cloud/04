@@ -823,6 +823,88 @@
       "note_pl": "Dach nocą w ulewnym deszczu, namalowany celowo pusty, żeby każda scena dialogowa mogła się na nim odbyć. Kałuże niosą panoramę, więc planszę można przekolorować bez przemalowywania."
     }
   ],
+  "keyframes": [
+    {
+      "id": "the-depot-at-dawn",
+      "title": "The Depot at Dawn",
+      "file": "keyframes/keyframe-01-the-depot-at-dawn.png",
+      "note": "First light over the tram depot: rows of sleeping cars, one already lit, a lone depot hand walking the rails. The city draws its first line of the day.",
+      "title_pl": "Świt na zajezdni",
+      "note_pl": "Pierwsze światło nad zajezdnią tramwajową: rzędy śpiących wagonów, jeden już oświetlony, samotny pracownik przechodzący między torami. Miasto rysuje pierwszą linię dnia."
+    },
+    {
+      "id": "the-erased-street",
+      "title": "The Erased Street",
+      "file": "keyframes/keyframe-02-the-erased-street.png",
+      "note": "The group stops where the street stops: the far end of the block loses colour and detail into blank white — the eraser at work, one house at a time.",
+      "title_pl": "Zatarta ulica",
+      "note_pl": "Grupa zatrzymuje się tam, gdzie kończy się ulica: dalszy koniec kwartału traci kolor i detal w białą pustkę — ktoś ściera, dom po domu."
+    },
+    {
+      "id": "bikes-on-the-bridge",
+      "title": "Bikes on the Bridge",
+      "file": "keyframes/keyframe-03-bikes-on-the-bridge.png",
+      "note": "Five teenagers cross the wet span at night, tram rails glistening, the stadium and the cable-stayed bridge burning on the far bank.",
+      "title_pl": "Rowerami przez most",
+      "note_pl": "Pięcioro nastolatków przejeżdża mokrym mostem nocą, szyny lśnią, stadion i most wantowy płoną na drugim brzegu."
+    },
+    {
+      "id": "the-clock-face",
+      "title": "The Clock Face",
+      "file": "keyframes/keyframe-04-the-clock-face.png",
+      "note": "The clock on the Palace at night: four faces, five watchers. The teenagers stand on the observation deck with the whole city grid glowing beneath them.",
+      "title_pl": "Tarcza zegara",
+      "note_pl": "Zegar na Pałacu nocą: cztery tarcze, pięć par oczu. Nastolatki stoją na tarasie widokowym, a pod nimi świeci cała siatka miasta."
+    },
+    {
+      "id": "the-courtyard-neon",
+      "title": "The Courtyard Neon",
+      "file": "keyframes/keyframe-05-the-courtyard-neon.png",
+      "note": "A Praga courtyard under a bare bulb and a flickering neon: laundry lines, bicycles, a cat on the sill, and the map spread across a crate.",
+      "title_pl": "Neon na podwórku",
+      "note_pl": "Praskie podwórko pod gołą żarówką i migoczącym neonem: sznury prania, rowery, kot na parapecie i mapa rozłożona na skrzynce."
+    },
+    {
+      "id": "the-escalator",
+      "title": "The Escalator",
+      "file": "keyframes/keyframe-06-the-escalator.png",
+      "note": "The long descent under the river: the advertising panels replaced by glowing map lines, the five riding down in silence.",
+      "title_pl": "Ruchome schody",
+      "note_pl": "Długi zjazd pod rzeką: panele reklamowe zastąpione świecącymi liniami mapy, piątka zjeżdża w ciszy."
+    },
+    {
+      "id": "the-first-snow",
+      "title": "The First Snow",
+      "file": "keyframes/keyframe-07-the-first-snow.png",
+      "note": "First snow over the Old Town: a yellow tram crossing the river, five figures around a map on a rooftop table while the flakes settle on the tiles.",
+      "title_pl": "Pierwszy śnieg",
+      "note_pl": "Pierwszy śnieg nad Starym Miastem: żółty tramwaj przejeżdża przez rzekę, pięć sylwetek nad mapą na stoliku dachowym, a płatki osiadają na dachówce."
+    },
+    {
+      "id": "the-kiosk-at-midnight",
+      "title": "The Kiosk at Midnight",
+      "file": "keyframes/keyframe-08-the-kiosk-at-midnight.png",
+      "note": "The press kiosk glowing like a lantern after midnight: three of them under the awning reading a hand-drawn map while the rain keeps falling.",
+      "title_pl": "Kiosk o północy",
+      "note_pl": "Kiosk z prasą świeci jak lampa po północy: trójka pod markizą czyta ręcznie rysowaną mapę, a pada dalej."
+    },
+    {
+      "id": "the-antenna-forest",
+      "title": "The Antenna Forest",
+      "file": "keyframes/keyframe-09-the-antenna-forest.png",
+      "note": "Dusk on the roof: a forest of antennas and satellite dishes, teenagers climbing the masts, pigeons scattering past the Palace spire.",
+      "title_pl": "Las anten",
+      "note_pl": "Zmierzch na dachu: las anten i talerzy, nastolatki na masztach, gołębie rozlatują się wokół iglicy Pałacu."
+    },
+    {
+      "id": "the-old-town-at-two",
+      "title": "The Old Town at Two",
+      "file": "keyframes/keyframe-10-the-old-town-at-two.png",
+      "note": "Two in the morning in the Market Place: wet cobbles, lamplight, five small figures crossing the empty square with a rolled-up map.",
+      "title_pl": "Stare Miasto o drugiej",
+      "note_pl": "Druga w nocy na Rynku: mokry bruk, światło latarni, pięć małych sylwetek przez pusty plac z zwiniętą mapą."
+    }
+  ],
   "scenes": [
     {
       "id": "tram-chase",

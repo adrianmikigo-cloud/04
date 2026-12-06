@@ -33,6 +33,7 @@ data.characters.forEach((c) => {
 data.locations.forEach((l) => expected.push([l.file, `location: ${l.name}`]));
 data.scenes.filter((s) => !s.pending).forEach((s) => expected.push([s.file, `scene: ${s.title}`]));
 (data.backgrounds || []).forEach((b) => expected.push([b.file, `background: ${b.title}`]));
+(data.keyframes || []).forEach((k) => expected.push([k.file, `keyframe: ${k.title}`]));
 (data.styles || []).forEach((st) => expected.push([st.file || `styles/${st.id}.png`, `style: ${st.title}`]));
 data.conceptArt
   .filter((i) => !i.pending)
