@@ -4,6 +4,8 @@ Autonomiczny test animacji wykonany **wyłącznie z istniejących ilustracji pro
 
 > **Playbook kolejnych testów (gotowe komendy i pełny prompt startowy):** [`../ANIMATION_WORKFLOW.md`](../ANIMATION_WORKFLOW.md) — dokument bliźniaczy do `WORKFLOW.md` dla grafik.
 
+> **Test 02 (2026-12-06):** [`02-unmapped-bridge/`](02-unmapped-bridge/) — pojedyncze ujęcie 6,0 s: nocny tramwaj na moście ku widzowi; wyłącznie z jednego kadru autora; kamera zamrożona; MP4 PL/EN + weryfikacja.
+
 ## ★ Gotowy film (zweryfikowany)
 
 - **Online (GitHub Pages, odtwarzacz PL/EN + storyboard + raport):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/
