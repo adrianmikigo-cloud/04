@@ -122,6 +122,13 @@ const UI = {
     "header.catalog": "Catalog",
     "library.catalogBtn": "Open slider & visual catalog →",
     "footer.catalog": "Catalog & slider",
+    "logos.eyebrow": "Series title explorations · 5 styles × EN / PL",
+    "logos.title": "Logo proposals: WARSAW MAP / WARSZAWA MAPA",
+    "logos.sub": "Presentation boards collecting all ten proposals (five English, five Polish) locked to the series palette, plus every standalone full-resolution PNG. Click any frame to inspect full-screen.",
+    "logos.openSlider": "Open all in slider →",
+    "logos.boardsLabel": "Comparison boards",
+    "logos.singlesLabel": "Standalone proposals (1376×768 PNG)",
+    "logos.cat": "Logo proposals",
     "hero.posterAria": "Season one poster",
     "hero.posterTag": "Season 01 · Poster",
     "hero.pieces": "pieces of art",
@@ -323,6 +330,13 @@ const UI = {
     "header.catalog": "Katalog",
     "library.catalogBtn": "Otwórz slider i katalog grafik →",
     "footer.catalog": "Katalog i slider",
+    "logos.eyebrow": "Identyfikacja serii · 5 stylów × EN / PL",
+    "logos.title": "Propozycje logo: WARSAW MAP / WARSZAWA MAPA",
+    "logos.sub": "Plansze zbiorcze ze wszystkimi dziesięcioma propozycjami (5× EN, 5× PL) w palecie serialu oraz każdy znak osobno w pełnej rozdzielczości. Kliknij dowolną grafikę, aby powiększyć.",
+    "logos.openSlider": "Otwórz w sliderze →",
+    "logos.boardsLabel": "Plansze zbiorcze",
+    "logos.singlesLabel": "Pojedyncze warianty (1376×768 PNG)",
+    "logos.cat": "Propozycje logo",
     "hero.posterAria": "Plakat pierwszego sezonu",
     "hero.posterTag": "Sezon 01 · Plakat",
     "hero.pieces": "dzieł sztuki",
@@ -1049,6 +1063,81 @@ function renderReference() {
       </div>`;
     })
     .join('');
+}
+
+function renderLogoBoards() {
+  const block = $('#logoBoardsBlock');
+  if (!block) return;
+  const list = Array.isArray(MEDIA?.logos) ? MEDIA.logos : [];
+  if (!list.length) {
+    block.innerHTML = '';
+    block.hidden = true;
+    return;
+  }
+  block.hidden = false;
+  const pickTxt = (im, field) => (LANG === 'pl' ? (im[field + '_pl'] || im[field] || '') : (im[field] || im[field + '_pl'] || ''));
+  const boards = list.map((im, idx) => ({ im, idx })).filter((x) => x.im.isBoard);
+  const singles = list.map((im, idx) => ({ im, idx })).filter((x) => !x.im.isBoard);
+  const heroBoard = boards[0];
+  const moreBoards = boards.slice(1);
+
+  block.innerHTML = `
+    <div class="logo-boards-head">
+      <div>
+        <p class="eyebrow">${esc(t('logos.eyebrow'))}</p>
+        <h3 class="logo-boards-title">${esc(t('logos.title'))}</h3>
+        <p class="logo-boards-sub">${esc(t('logos.sub'))}</p>
+      </div>
+      <a class="btn btn-primary" href="catalog.html?source=logos&amp;deck=logos">${esc(t('logos.openSlider'))}</a>
+    </div>
+    ${heroBoard ? `
+      <figure class="logo-hero-card reveal">
+        <div class="logo-card-frame" data-art="logo:${heroBoard.idx}" tabindex="0" role="button"
+          aria-label="${esc(t('alt.viewFull', { name: pickTxt(heroBoard.im, 'title') }))}">
+          <img src="${esc(heroBoard.im.src)}" alt="${esc(pickTxt(heroBoard.im, 'title'))}"
+            width="${heroBoard.im.width || 3200}" height="${heroBoard.im.height || 1420}" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="logo-card-cap">
+          <strong>${esc(pickTxt(heroBoard.im, 'title'))}</strong>
+          <span>${esc(pickTxt(heroBoard.im, 'note'))}</span>
+        </figcaption>
+      </figure>
+    ` : ''}
+    ${moreBoards.length ? `
+      <p class="logo-strip-label">${esc(t('logos.boardsLabel'))} (${boards.length})</p>
+      <div class="logo-boards-row">
+        ${moreBoards.map(({ im, idx }) => `
+          <figure class="logo-mini-card reveal">
+            <div class="logo-card-frame" data-art="logo:${idx}" tabindex="0" role="button"
+              aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
+              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 2560}" height="${im.height || 1620}" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="logo-card-cap">
+              <strong>${esc(pickTxt(im, 'title'))}</strong>
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>
+    ` : ''}
+    ${singles.length ? `
+      <p class="logo-strip-label">${esc(t('logos.singlesLabel'))} (${singles.length})</p>
+      <div class="logo-singles-grid">
+        ${singles.map(({ im, idx }) => `
+          <figure class="logo-mini-card reveal">
+            <div class="logo-card-frame" data-art="logo:${idx}" tabindex="0" role="button"
+              aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
+              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 1376}" height="${im.height || 768}" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="logo-card-cap">
+              <strong>${esc(pickTxt(im, 'title'))}</strong>
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
 }
 
 function renderProcess() {
@@ -1908,6 +1997,14 @@ function collectionFor(token) {
       return { items, index: idx };
     }
   }
+  if (kind === 'logo') {
+    const list = Array.isArray(MEDIA?.logos) ? MEDIA.logos : [];
+    if (list.length) {
+      const items = list.map((im) => mediaToEntry(im, t('logos.cat'), 'Concept art'));
+      const idx = Math.max(0, Math.min(Number(id) || 0, items.length - 1));
+      return { items, index: idx };
+    }
+  }
   if (kind === 'concept' && ca) {
     const items = DATA.conceptArt.filter((x) => !x.pending).map((x) => entry(x.file || 'concept-art/' + x.id + '.png', x.title, x.note, 'Concept art'));
     return { items, index: items.findIndex((_, i) => DATA.conceptArt.filter((x) => !x.pending)[i] === ca) };
@@ -2155,6 +2252,7 @@ function renderAll() {
   renderStyles();
   renderDuo('#conceptGrid', DATA.conceptArt, '', 'concept', t('cat.Concept art'));
   renderReference();
+  renderLogoBoards();
   renderProcess();
   renderGallery();
   wireReveals();
