@@ -15,7 +15,7 @@ const UI = {
     'nav.catalog': 'Katalog',
     'nav.library': 'Biblioteka scen',
     'nav.portfolio': '← Portfolio',
-    'header.count': '{total} grafik · {auto} auto-mediów',
+    'header.count': '{total} elementów katalogowych · {auto} auto-mediów',
     'hero.eyebrow': 'Sala projekcyjna · automatyczny podgląd',
     'hero.title': 'Slider & katalog nowych grafik',
     'hero.sub': 'Każdy nowy kadr wrzucony do repozytorium automatycznie pojawia się w sliderze, sekcji najnowszych grafik oraz pełnym katalogu — w oryginalnych proporcjach, bez przycinania.',
@@ -37,6 +37,7 @@ const UI = {
     'deck.filtered': 'Aktualny filtr',
     'badge.new': 'NOWE',
     'badge.batch': 'OSTATNIA PACZKA',
+    'badge.video': 'FILM',
     'action.zoom': 'Powiększ kadr',
     'action.zoomShort': 'Powiększ',
     'action.inSlider': 'W sliderze',
@@ -87,6 +88,7 @@ const UI = {
     'view.storyboard': 'Storyboard',
     'kind.sceneMedia': 'Kadr sceny (auto-media)',
     'kind.actMedia': 'Media aktu (auto-media)',
+    'kind.video': 'Film (auto-media)',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Główny kadr sceny',
     'kind.location': 'Lokacja',
@@ -107,7 +109,7 @@ const UI = {
     'sb.playScene': 'Slider tej grupy',
     'drop.eyebrow': 'Automatyczna publikacja · WORKFLOW.md',
     'drop.title': 'Jak dodawać kolejne grafiki do tego katalogu?',
-    'drop.copy': 'Wrzuć pliki PNG/WebP/JPG do folderu odpowiedniej sceny według konwencji poniżej, dodaj opcjonalny <code>captions.json</code> (PL/EN) i odpal <code>python3 tools/build_media.py</code> — GitHub Pages automatycznie odświeża manifest przy każdym deployu.',
+    'drop.copy': 'Wrzuć pliki PNG/WebP/JPG/MP4 do folderu odpowiedniej sceny według konwencji poniżej, dodaj opcjonalny <code>captions.json</code> (PL/EN) i odpal <code>python3 tools/build_media.py</code> — GitHub Pages automatycznie odświeża manifest przy każdym deployu.',
     'drop.workflow': 'Otwórz WORKFLOW.md',
     'drop.library': 'Pełna biblioteka scen',
     'footer.home': 'Portfolio główne',
@@ -127,7 +129,7 @@ const UI = {
     'nav.catalog': 'Catalog',
     'nav.library': 'Scenario library',
     'nav.portfolio': '← Portfolio',
-    'header.count': '{total} artworks · {auto} auto-media',
+    'header.count': '{total} catalog assets · {auto} auto-media',
     'hero.eyebrow': 'Screening room · auto-synced viewer',
     'hero.title': 'Slider & new graphics catalog',
     'hero.sub': 'Every new frame added to the repository automatically appears in the slider, the latest additions shelf, and the browsable catalog — in native aspect ratio, never cropped.',
@@ -149,6 +151,7 @@ const UI = {
     'deck.filtered': 'Current filter',
     'badge.new': 'NEW',
     'badge.batch': 'LATEST DROP',
+    'badge.video': 'FILM',
     'action.zoom': 'Inspect full size',
     'action.zoomShort': 'Inspect',
     'action.inSlider': 'In slider',
@@ -199,6 +202,7 @@ const UI = {
     'view.storyboard': 'Storyboard',
     'kind.sceneMedia': 'Scene shot (auto-media)',
     'kind.actMedia': 'Act media (auto-media)',
+    'kind.video': 'Video (auto-media)',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Hero scene still',
     'kind.location': 'Location plate',
@@ -219,7 +223,7 @@ const UI = {
     'sb.playScene': 'Slide this group',
     'drop.eyebrow': 'Auto-publish · WORKFLOW.md',
     'drop.title': 'How to add more graphics to this catalog?',
-    'drop.copy': 'Drop PNG/WebP/JPG files into the matching scene folder using the naming convention below, add an optional bilingual <code>captions.json</code>, and run <code>python3 tools/build_media.py</code> — GitHub Pages rebuilds the manifest automatically on every deploy.',
+    'drop.copy': 'Drop PNG/WebP/JPG/MP4 files into the matching scene folder using the naming convention below, add an optional bilingual <code>captions.json</code>, and run <code>python3 tools/build_media.py</code> — GitHub Pages rebuilds the manifest automatically on every deploy.',
     'drop.workflow': 'Open WORKFLOW.md',
     'drop.library': 'Full scenario library',
     'footer.home': 'Main portfolio',
@@ -432,6 +436,51 @@ function buildDataset() {
     };
     AUTO_LATEST.push(rec);
     items.push(rec);
+  });
+
+  // 1b. Auto-media videos (same drop-zone convention; poster = same-stem image)
+  Object.values(MEDIA?.acts || {}).forEach((group) => {
+    (group?.videos || []).forEach((vd, vidx) => {
+      if (!vd?.src || seen.has(vd.src)) return;
+      seen.add(vd.src);
+      const sc = vd.scene ? SCENE_MAP.get(vd.scene) : null;
+      const poster = vd.poster || vd.src.replace(/\.(mp4|webm|mov)$/i, '.jpg');
+      const rec = {
+        uid: vd.src,
+        src: vd.src,
+        video: true,
+        poster,
+        display: poster,
+        thumb: poster,
+        thumb2x: poster,
+        width: 1600,
+        height: 672,
+        videoWidth: 1920,
+        videoHeight: 1080,
+        filename: vd.src.split('/').pop() || vd.src,
+        title: vd.title || vd.src.split('/').pop(),
+        title_pl: vd.title_pl || vd.title || '',
+        note: vd.note || (sc ? sc.caption || '' : ''),
+        note_pl: vd.note_pl || vd.note || (sc ? sc.caption_pl || sc.caption || '' : ''),
+        act: vd.act != null ? Number(vd.act) : (sc ? sc._actNum : null),
+        episode: vd.episode != null ? Number(vd.episode) : (sc ? sc._epNum : null),
+        sceneId: vd.scene || null,
+        sceneNumber: vd.sceneNumber || (sc ? sc.number : null),
+        sceneOrder: sc ? sc._order : 999,
+        shot: vd.shot ? Number(vd.shot) : 0,
+        kindKey: 'kind.video',
+        group: vd.scene ? 'scenes' : 'acts',
+        isAuto: true,
+        isSceneMedia: Boolean(vd.scene),
+        isKeyframe: false,
+        isNew: Boolean(LATEST_BATCH_TS && vd.added && vd.added === LATEST_BATCH_TS),
+        added: vd.added || '',
+        freshRank: 500 + vidx,
+        characters: sc?.characters || [],
+      };
+      AUTO_LATEST.push(rec);
+      items.push(rec);
+    });
   });
 
   // 2. Keyframes (newest first: 25 -> 01)
@@ -823,15 +872,35 @@ function renderSlider(animate = false) {
 
   const frame = $('#sliderFrame');
   const img = $('#sliderImg');
+  const vid = $('#sliderVideo');
   const title = itemTitle(it);
   const note = itemNote(it);
   const code = codeFor(it);
 
   const swap = () => {
-    img.src = it.display;
-    img.width = it.width;
-    img.height = it.height;
-    img.alt = title + (note ? ' — ' + note : '');
+    if (it.video && vid) {
+      img.hidden = true;
+      vid.hidden = false;
+      if (vid.getAttribute('src') !== it.src) vid.src = it.src;
+      if (vid.poster !== it.poster) vid.poster = it.poster;
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
+    } else if (vid) {
+      vid.pause();
+      vid.hidden = true;
+      vid.removeAttribute('src');
+      vid.load();
+      img.hidden = false;
+      img.src = it.display;
+      img.width = it.width;
+      img.height = it.height;
+      img.alt = title + (note ? ' — ' + note : '');
+    } else {
+      img.src = it.display;
+      img.width = it.width;
+      img.height = it.height;
+      img.alt = title + (note ? ' — ' + note : '');
+    }
     frame.classList.remove('is-swapping');
   };
 
@@ -882,8 +951,10 @@ function renderSlider(animate = false) {
   }
 
   const specs = [
-    { k: t('spec.dimensions'), v: `${it.width} × ${it.height} px` },
-    { k: t('spec.ratio'), v: formatRatio(it.width, it.height) },
+    it.video
+      ? { k: t('spec.dimensions'), v: `${it.videoWidth || 1920} × ${it.videoHeight || 1080} px · H.264` }
+      : { k: t('spec.dimensions'), v: `${it.width} × ${it.height} px` },
+    { k: t('spec.ratio'), v: it.video ? '16:9' : formatRatio(it.width, it.height) },
     { k: t('spec.added'), v: formatDate(it.added) },
     { k: t('spec.source'), v: t(it.kindKey) },
   ];
@@ -1183,7 +1254,8 @@ function artCardHtml(it, scope = 'catalog', extraContext = false) {
   return `<article class="art-card">
     <div class="art-card-media" data-open-lb="${esc(it.uid)}" data-lb-scope="${esc(scope)}" tabindex="0" role="button" aria-label="${esc(title)}">
       <img src="${esc(imgSrc)}" alt="${esc(title)}" width="${it.width}" height="${it.height}" loading="lazy" decoding="async" />
-      ${(it.isNew || code) ? `<div class="art-card-overlay-badge">
+      ${(it.isNew || code || it.video) ? `<div class="art-card-overlay-badge">
+        ${it.video ? `<span class="pill pill-video">▶ ${esc(t('badge.video'))}</span>` : ''}
         ${it.isNew ? `<span class="pill pill-new">${esc(t('badge.new'))}</span>` : ''}
         ${code ? `<span class="pill pill-code">${esc(code)}</span>` : ''}
       </div>` : ''}
@@ -1314,10 +1386,27 @@ function lbShow(idx) {
   const note = itemNote(it);
 
   const img = $('#lbImage');
-  img.src = it.src;
-  img.width = it.width;
-  img.height = it.height;
-  img.alt = title;
+  const vid = $('#lbVideo');
+  if (it.video && vid) {
+    img.hidden = true;
+    vid.hidden = false;
+    if (vid.getAttribute('src') !== it.src) vid.src = it.src;
+    if (vid.poster !== it.poster) vid.poster = it.poster;
+    vid.currentTime = 0;
+    vid.play().catch(() => {});
+  } else {
+    if (vid) {
+      vid.pause();
+      vid.hidden = true;
+      vid.removeAttribute('src');
+      vid.load();
+    }
+    img.hidden = false;
+    img.src = it.src;
+    img.width = it.width;
+    img.height = it.height;
+    img.alt = title;
+  }
 
   $('#lbCounter').textContent = `${LB.index + 1} / ${LB.items.length}`;
   $('#lbTitle').textContent = title;
@@ -1330,7 +1419,9 @@ function lbShow(idx) {
   if (teaser) tEl.textContent = `„${teaser}”`;
 
   const specs = [
-    { k: t('spec.dimensions'), v: `${it.width} × ${it.height} px · ${formatRatio(it.width, it.height)}` },
+    it.video
+      ? { k: t('spec.dimensions'), v: `${it.videoWidth || 1920} × ${it.videoHeight || 1080} px · H.264` }
+      : { k: t('spec.dimensions'), v: `${it.width} × ${it.height} px · ${formatRatio(it.width, it.height)}` },
     { k: t('spec.added'), v: formatDate(it.added) },
     { k: t('spec.source'), v: t(it.kindKey) },
   ];
@@ -1383,6 +1474,13 @@ function lbClose() {
   LB.open = false;
   box.classList.remove('is-open');
   document.body.classList.remove('is-locked');
+  const vid = $('#lbVideo');
+  if (vid) {
+    vid.pause();
+    vid.hidden = true;
+    vid.removeAttribute('src');
+    vid.load();
+  }
   const finish = () => {
     box.hidden = true;
     LB.lastFocus?.focus();

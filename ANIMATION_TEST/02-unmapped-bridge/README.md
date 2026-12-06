@@ -32,7 +32,7 @@ kamera zamrożona · 6,00 s @ 24 fps (144 kl.) · H.264 High yuv420p BT.709 + AA
 
 ## Weryfikacja
 
-- `ffmpeg -f null -` — pełne dekodowanie, exit 0 · OpenCV: 144/144 klatek, MAE kolejnych klatek min 0 / mediana 0,35 / max 0,93, zero klatek prawie-czarnych · ebur128: −70,0 LUFS (strumień AAC to cisza) · kadr 0 ≡ oryginał (max diff 0 pre-ekodim).
+- `ffmpeg -f null -` — pełne dekodowanie, exit 0 · OpenCV: 144/144 klatek, MAE kolejnych klatek min 0,0065 / mediana 0,45 / max 1,33, zero klatek prawie-czarnych · ebur128: −70,0 LUFS (strumień AAC to cisza) · kadr 0 złożony z pikseli mastera (po H.264: śr. błąd 3,89 / max 57).
 - `verification.json` · `PROVENANCE.md` / `PROVENANCE.json` · `used_masters/` (SHA-256 źródła).
 
 ## Regeneracja (lokalnie)
@@ -41,4 +41,5 @@ Pipeline narzędziowy (segmentacja → płyta → klatki → encode) jest w kata
 deterministyczne kroki: maska ręczna (OpenCV polygon + morphology) → rekonstrukcja płyty
 (mirror+lerp+vertical mix) → skalowanie/przesunięcie sprite'a wokół pivotu (700,335) →
 encode `imageio-ffmpeg` (GPL FFmpeg 9.0.2, użycie wewnętrzne). Brak kont, API, kredytów.
-Master użyty: `used_masters/the-unmapped-bridge.jpg` (SHA-256 w PROVENANCE).
+Master użyty: `used_masters/the-unmapped-bridge.png` (bezstratny PNG; SHA-256 w PROVENANCE).
+Rewizja **v2** re-renderowana wprost z bezstratnego PNG (`6746d1af…` — patrz PROVENANCE); v1 była renderowana z pochodnej JPEG i została zastąpiona.
