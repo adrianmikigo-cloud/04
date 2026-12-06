@@ -1,10 +1,10 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-06T14:38:17Z",
+  "lastAdded": "2026-12-06T15:31:30Z",
   "counts": {
-    "totalImages": 56,
-    "totalVideos": 5,
+    "totalImages": 57,
+    "totalVideos": 6,
     "linkedScenes": 6,
     "linkedImages": 39,
     "linkedVideos": 5,
@@ -13,7 +13,7 @@
     "characters": 13,
     "characterBoards": 3,
     "byAct": {
-      "1": 44,
+      "1": 45,
       "2": 7,
       "3": 5
     }
@@ -36,6 +36,17 @@
           "sceneNumber": "01",
           "shot": "90",
           "added": "2026-12-06T13:55:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.jpg",
+          "title": "Warsaw in Light — Zoom & Transitions Showcase · Test 05 (28 s)",
+          "title_pl": "Warszawa w świetle — pokaz zoomów i przejść · Test 05 (28 s)",
+          "note": "Plot-free visual reel from 10 plates never used in Tests 01–04: pure smootherstep camera zooms and 9 choreographed transitions (tunnel zoom-through, luma-wipe, PKiN match-zoom, overscanned whip-pan, counter-zoom, mist veil, map-to-water match, horizon flare, sunset-to-sunrise) locked to a 90 BPM original score.",
+          "note_pl": "Przekrojowy pokaz wizualny bez fabuły z 10 plansz nieużywanych w Testach 01–04: czyste najazdy i cofnięcia kamery (smootherstep) oraz 9 przejść (zoom-through tunelem, luma-wipe, match-zoom PKiN, whip-pan z overscanem, counter-zoom, zasłona mgły, mapa→woda, pas horyzontu, zachód→świt) w rytmie autorskiej muzyki 90 BPM.",
+          "width": 1920,
+          "height": 1080,
+          "act": 1,
+          "added": "2026-12-06T15:31:30Z"
         },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
@@ -662,6 +673,16 @@
           "sceneNumber": "01",
           "shot": "90",
           "added": "2026-12-06T13:55:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.mp4",
+          "title": "Warsaw in Light — Zoom & Transitions Showcase · Test 05 (28 s)",
+          "title_pl": "Warszawa w świetle — pokaz zoomów i przejść · Test 05 (28 s)",
+          "note": "Plot-free visual reel from 10 plates never used in Tests 01–04: pure smootherstep camera zooms and 9 choreographed transitions (tunnel zoom-through, luma-wipe, PKiN match-zoom, overscanned whip-pan, counter-zoom, mist veil, map-to-water match, horizon flare, sunset-to-sunrise) locked to a 90 BPM original score.",
+          "note_pl": "Przekrojowy pokaz wizualny bez fabuły z 10 plansz nieużywanych w Testach 01–04: czyste najazdy i cofnięcia kamery (smootherstep) oraz 9 przejść (zoom-through tunelem, luma-wipe, match-zoom PKiN, whip-pan z overscanem, counter-zoom, zasłona mgły, mapa→woda, pas horyzontu, zachód→świt) w rytmie autorskiej muzyki 90 BPM.",
+          "poster": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.jpg",
+          "act": 1,
+          "added": "2026-12-06T15:31:30Z"
         },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
@@ -3152,6 +3173,17 @@
     }
   ],
   "latest": [
+    {
+      "src": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.jpg",
+      "title": "Warsaw in Light — Zoom & Transitions Showcase · Test 05 (28 s)",
+      "title_pl": "Warszawa w świetle — pokaz zoomów i przejść · Test 05 (28 s)",
+      "note": "Plot-free visual reel from 10 plates never used in Tests 01–04: pure smootherstep camera zooms and 9 choreographed transitions (tunnel zoom-through, luma-wipe, PKiN match-zoom, overscanned whip-pan, counter-zoom, mist veil, map-to-water match, horizon flare, sunset-to-sunrise) locked to a 90 BPM original score.",
+      "note_pl": "Przekrojowy pokaz wizualny bez fabuły z 10 plansz nieużywanych w Testach 01–04: czyste najazdy i cofnięcia kamery (smootherstep) oraz 9 przejść (zoom-through tunelem, luma-wipe, match-zoom PKiN, whip-pan z overscanem, counter-zoom, zasłona mgły, mapa→woda, pas horyzontu, zachód→świt) w rytmie autorskiej muzyki 90 BPM.",
+      "width": 1920,
+      "height": 1080,
+      "act": 1,
+      "added": "2026-12-06T15:31:30Z"
+    },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
       "title": "Train on the Bridge — End Card (poster)",
