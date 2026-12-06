@@ -903,6 +903,126 @@
       "note": "Two in the morning in the Market Place: wet cobbles, lamplight, five small figures crossing the empty square with a rolled-up map.",
       "title_pl": "Stare Miasto o drugiej",
       "note_pl": "Druga w nocy na Rynku: mokry bruk, światło latarni, pięć małych sylwetek przez pusty plac z zwiniętą mapą."
+    },
+    {
+      "id": "the-fog-on-the-vistula",
+      "title": "Fog on the Vistula",
+      "file": "keyframes/keyframe-11-the-fog-on-the-vistula.png",
+      "note": "Dawn mist on the Powiśle steps: Zosia sketches beside Antek while the stadium softens across the river and golden street lines shimmer beneath the water.",
+      "title_pl": "Mgła nad Wisłą",
+      "note_pl": "Poranna mgła na schodkach na Powiślu: Zosia szkicuje obok Antka, stadion rozpływa się po drugiej stronie rzeki, a pod wodą lśnią złote linie dawnych ulic."
+    },
+    {
+      "id": "the-midnight-bakery",
+      "title": "The Midnight Bakery",
+      "file": "keyframes/keyframe-12-the-midnight-bakery.png",
+      "note": "Pre-dawn rain in Praga: steam rises from the cellar grate while Kuba and Jadwiga bend over an unfolded map in the warm glow of the bakery window.",
+      "title_pl": "Piekarnia przed świtem",
+      "note_pl": "Deszcz przed świtem na Pradze: para unosi się z kratki piwnicznej, a Kuba i Jadwiga pochylają się nad rozłożoną mapą w ciepłym świetle witryny piekarni."
+    },
+    {
+      "id": "the-underpass-echo",
+      "title": "The Underpass Echo",
+      "file": "keyframes/keyframe-13-the-underpass-echo.png",
+      "note": "Late night under a Śródmieście avenue: Nina kneels beside the tiled wall, holding her cassette recorder against a glowing hairline crack to tape what breathes behind it.",
+      "title_pl": "Echo w przejściu",
+      "note_pl": "Późna noc pod śródmiejską aleją: Nina klęka przy wyłożonej kafelkami ścianie i przykłada magnetofon do świecącej rysy, by nagrać to, co słychać po drugiej stronie."
+    },
+    {
+      "id": "the-ghost-stop",
+      "title": "The Ghost Stop",
+      "file": "keyframes/keyframe-14-the-ghost-stop.png",
+      "note": "A wet brick street in Wola after midnight: the 1948 line 4 tram glides through the mist past the luminous blueprint outline of a shelter that was torn down decades ago.",
+      "title_pl": "Przystanek widmo",
+      "note_pl": "Mokra, ceglana ulica na Woli po północy: wagon linii 4 z 1948 roku sunie przez mgłę obok świetlistego zarysu wiaty rozebranej przed dekadami."
+    },
+    {
+      "id": "laps-before-six",
+      "title": "Laps Before Six",
+      "file": "keyframes/keyframe-15-laps-before-six.png",
+      "note": "Quarter to six on the Ochota track: Mila catches her breath over her stopwatch under burning floodlights while faint golden lines split off from the wet chalk lanes behind her.",
+      "title_pl": "Okrążenia przed szóstą",
+      "note_pl": "Za kwadrans szósta na bieżni na Ochocie: Mila łapie oddech nad stoperem w świetle jupiterów, a za jej plecami z mokrej kredy torów wyłamują się nikłe złote linie."
+    },
+    {
+      "id": "the-archive-ladders",
+      "title": "The Archive Ladders",
+      "file": "keyframes/keyframe-16-the-archive-ladders.png",
+      "note": "After hours in the municipal archive: balanced on pulled-out plan drawers beside the rolling ladder, Antek frees a brass-capped map tube while Zosia holds the beam.",
+      "title_pl": "Drabiny archiwum",
+      "note_pl": "Po godzinach w miejskim archiwum: stojąc na wysuniętych szufladach obok wysokiej drabiny, Antek wyciąga tubę z planami, a Zosia świeci mu z dołu latarką."
+    },
+    {
+      "id": "the-greenhouse-roof",
+      "title": "The Greenhouse Roof",
+      "file": "keyframes/keyframe-17-the-greenhouse-roof.png",
+      "note": "Blue hour on the library rooftop garden: autumn vines, warm skylights below, and all five gathered along the rail reading the map against the river, the bridge and the stadium.",
+      "title_pl": "Ogród na dachu",
+      "note_pl": "Niebieska godzina na dachu biblioteki: jesienne pnącza, ciepłe świetliki pod stopami i cała piątka przy balustradzie z mapą naprzeciwko rzeki, mostu i stadionu."
+    },
+    {
+      "id": "the-bricked-archway",
+      "title": "The Bricked Archway",
+      "file": "keyframes/keyframe-18-the-bricked-archway.png",
+      "note": "Beneath a Wola tenement: a dozen loose bricks lie on the wet floor where Kuba and Mila open a jagged breach in a sealed archway and meet warm light from a buried room.",
+      "title_pl": "Zamurowana brama",
+      "note_pl": "Pod wolską kamienicą: kilkanaście wyjętych cegieł na mokrej posadzce — Kuba i Mila zaglądają w wyłom zamurowanej bramy, z której bije ciepłe światło zapomnianego pomieszczenia."
+    },
+    {
+      "id": "the-winter-peacock",
+      "title": "Winter in Łazienki",
+      "file": "keyframes/keyframe-19-the-winter-peacock.png",
+      "note": "Twilight hush in Łazienki Park: the Palace on the Isle warms the half-frozen pond, footprints fade down the lantern path, and a peacock keeps watch over a map left on a snowy bench.",
+      "title_pl": "Zima w Łazienkach",
+      "note_pl": "Zmierzchowa cisza w Łazienkach: Pałac na Wyspie ociepla na wpół zamarznięty staw, ślady nikną wzdłuż latarni, a paw pilnuje mapy zostawionej na zaśnieżonej ławce."
+    },
+    {
+      "id": "the-catwalk-above-the-city",
+      "title": "Above the Floodlights",
+      "file": "keyframes/keyframe-20-the-catwalk-above-the-city.png",
+      "note": "High on the National Stadium roof catwalk at stormy dusk: all five face the lit Warsaw skyline over the blazing bowl while Zosia raises the brass antenna key against the clouds.",
+      "title_pl": "Nad reflektorami",
+      "note_pl": "Wysoko na kładce dachowej Stadionu Narodowego o burzowym zmierzchu: cała piątka patrzy na rozświetloną Warszawę ponad łuną reflektorów, a Zosia unosi mosiężny klucz antenowy."
+    },
+    {
+      "id": "metro-last-train-gone",
+      "title": "Centrum Metro, 00:47",
+      "file": "keyframes/keyframe-21-metro-last-train-gone.png",
+      "note": "Episode 1 opening: the last train's red taillights vanish into the Centrum tunnel at 00:47, leaving five strangers spaced apart along the wet tiled platform under cold teal fluorescents.",
+      "title_pl": "Metro Centrum, 00:47",
+      "note_pl": "Otwarcie odcinka 1: czerwone światła ostatniego pociągu znikają w tunelu Centrum o 00:47, zostawiając pięcioro obcych sobie nastolatków rozrzuconych po mokrym peronie pod chłodnymi świetlówkami."
+    },
+    {
+      "id": "the-extra-station",
+      "title": "The Extra Station",
+      "file": "keyframes/keyframe-22-the-extra-station.png",
+      "note": "Beside the backlit transit map on a Centrum pillar: Antek points at a glowing golden branch line running under the river that should not exist, while Zosia stops behind his shoulder to look.",
+      "title_pl": "Stacja, której nie ma",
+      "note_pl": "Przy podświetlanym schemacie na słupie stacji Centrum: Antek wskazuje świecącą złotą odnogę biegnącą pod rzeką, której nie powinno być na mapie, a Zosia zatrzymuje się za jego ramieniem."
+    },
+    {
+      "id": "gates-closing-at-centrum",
+      "title": "Turnstiles After Midnight",
+      "file": "keyframes/keyframe-23-gates-closing-at-centrum.png",
+      "note": "The steel night shutter rolls down over the misty stairs at Centrum mezzanine: Kuba glances back as he clears the turnstiles toward the warm street exit while Nina tapes the echo from the closed tunnel.",
+      "title_pl": "Bramki po północy",
+      "note_pl": "Stalowa roleta nocna opada nad zamglonymi schodami na antresoli metra Centrum: Kuba ogląda się za siebie przy bramkach w stronę ciepłego wyjścia, a Nina nagrywa echo z zamkniętego tunelu."
+    },
+    {
+      "id": "steps-into-the-patelnia",
+      "title": "Out of the Underpass",
+      "file": "keyframes/keyframe-24-steps-into-the-patelnia.png",
+      "note": "Climbing out onto the rain-wet Patelnia plaza beneath the Palace of Culture: Mila pauses mid-stride on the granite stairs as a warm headlight cuts through the fog along the street rim above.",
+      "title_pl": "Wyjście na „Patelnię”",
+      "note_pl": "Wyjście na mokrą od deszczu „Patelnię” pod Pałacem Kultury: Mila przystaje w biegu na granitowych schodach, gdy górną krawędź mgły przecina ciepły reflektor nadjeżdżającego tramwaju."
+    },
+    {
+      "id": "the-pencil-moves-alone",
+      "title": "The Pencil Moves Alone",
+      "file": "keyframes/keyframe-25-the-pencil-moves-alone.png",
+      "note": "Inside the 1:00 AM line 4 tram (Scene 01): Zosia lifts her hands in disbelief as her pencil draws a glowing golden arch bridge across her sketchbook while the other four watch the same bridge rush past the glass.",
+      "title_pl": "Ołówek rysuje sam",
+      "note_pl": "Wnętrze nocnej „czwórki” o 1:00 (Scena 01): Zosia unosi ręce w niedowierzaniu, gdy jej ołówek sam kreśli w szkicowniku świecący most łukowy, a pozostała czwórka widzi ten sam most za mokrą szybą."
     }
   ],
   "scenes": [
