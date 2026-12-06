@@ -20,16 +20,16 @@ Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma sp�
 
 ```text
 # Nowy test — autonomiczny wybór najlepszej spójnej sekwencji (jak Test 01 i 03)
-Wg ANIMATION_WORKFLOW.md: Test 04 — wybierz najlepszy ciąg 20–30 s z istniejących plansz, zanimuj, QC, zweryfikuj i opublikuj na Pages + link.
+Wg ANIMATION_WORKFLOW.md: Test 05 — wybierz najlepszy ciąg 20–30 s z istniejących plansz, zanimuj, QC, zweryfikuj i opublikuj na Pages + katalog + link.
 
-# Konkretna lokacja / odcinki (rekomendowane klastry: nocny tramwaj „4”, dachy Pragi, warsztat Kuby)
-Wg ANIMATION_WORKFLOW.md: Test 04 — dachy Pragi (odc. 4, 12), 25–30 s, muzyka + foley, QC, weryfikacja i deploy na Pages.
+# Konkretna lokacja / odcinki (rekomendowane klastry: dachy Pragi, warsztat Kuby, piekarnia Jadwigi)
+Wg ANIMATION_WORKFLOW.md: Test 05 — dachy Pragi (odc. 4, 12), 25–30 s, muzyka + foley, QC, weryfikacja i deploy na Pages + katalog.
 
 # Konkretne sceny / pliki wejściowe
-Wg ANIMATION_WORKFLOW.md: Test 04 — nocny tramwaj (scene-16 → act1-ep01-tram-interior → scene-01 → scene-33), 25 s, spójne kostiumy, pages.
+Wg ANIMATION_WORKFLOW.md: Test 05 — warsztat Kuby i kuchnia (location-kuba-workshop-praga-night → act1-ep02-ledger-drawer → scene-14-the-old-photograph → scene-13-the-kitchen-table), 28 s, spójne kostiumy, pages + katalog.
 
 # Test z użyciem AI Image-to-Video WYŁĄCZNIE jeśli narzędzie/API jest realnie dostępne
-Wg ANIMATION_WORKFLOW.md: Test 05 — dachy Pragi (zmierzch → świt), 25 s; I2V tylko na ujęciach bez twarzy / dalekich sylwetkach i tylko jeśli nie deformuje stylu; reszta kamera + warstwy; pages.
+Wg ANIMATION_WORKFLOW.md: Test 06 — dachy Pragi (zmierzch → świt), 25 s; I2V tylko na ujęciach bez twarzy / dalekich sylwetkach i tylko jeśli nie deformuje stylu; reszta kamera + warstwy; pages + katalog.
 
 # Poprawka istniejącego testu (bez ruszania oryginałów w assets/**)
 Wg ANIMATION_WORKFLOW.md: popraw Test 01 — <co zmienić: timing / przejście / miks / kadr>, prerenderuj, zweryfikuj i wrzuć na pages.
@@ -47,7 +47,7 @@ Jesteś autonomicznym reżyserem, animatorem 2D/2.5D, montażystą i inżynierem
 Przeczytaj najpierw ANIMATION_WORKFLOW.md (playbook animacji), WORKFLOW.md (design bible postaci i palety) oraz assets/data/project.json / SCENARIUSZ.md.
 
 ZADANIE: Wykonaj i opublikuj realny test animacji 2D/2.5D o długości 20–30 s wyłącznie z już istniejących ilustracji projektu.
-Temat testu: <np. autonomiczny wybór najlepszego ciągu ALBO Stadion Narodowy, odc. 5 / 8–10>.
+Temat testu: <np. autonomiczny wybór najlepszego ciągu ALBO dachy Pragi, odc. 4 / 12>.
 
 ZASADY NIENARUSZALNE:
 1. Nie buduj aplikacji webowej zamiast animacji; nie kończ na planie, storyboardzie ani niewykonanym kodzie — musisz faktycznie wyrenderować wideo i je zdekodować.
@@ -260,7 +260,7 @@ Pełna mapa 10 klastrów: `ANIMATION_TEST/01_SOURCE_SELECTION/location_clusters.
 | Klaster | Lokacja / odcinki | Plansze 1600×672 | Propozycja łuku 25–30 s i techniki |
 |---|---|---:|---|
 | **LOC-02** ✅ *(zrealizowano w Teście 03)* | **Stadion Narodowy nocą → świt** (odc. 5, 8, 9, 10, 12) | 16 | `location-national-stadium-night` → `scene-17-the-stadium-gate` → `act2-ep09-stadium-tunnel` (najazd w tunel, echo kroków) → `scene-10-under-the-stadium` → `scene-11-the-empty-seats` / `act2-ep08-empty-seats-glow` → `act3-ep10-second-map-floor` (świetlna mapa na płycie) → `act3-group-stadium-dawn` (finał o świcie). Duży potencjał na pulsujące oświetlenie trybun i mgłę nad boiskiem. |
-| **LOC-04** | **Nocny tramwaj „4” / Zajezdnia / Miodowa** (odc. 1, 4, 11) | 9 (+ nowe kadry Aktu I z Odc. 1!) | `scene-16-the-rainy-crossing` (match cut na reflektorach w deszczu) → `act1-ep01-tram-interior` + kadry `ep01-sc01-tram-chase` (paralaksa okien i szyb, przesuwające się światła ulic) → `scene-01-the-night-tram` → `scene-33-the-tape-and-the-driver` (kaseta Niny / motornicza Wanda). |
+| **LOC-04** ✅ *(zrealizowano w Teście 04)* | **Nocny tramwaj „Czwórka” / Miodowa / kabina Wandy / most / wiata-widmo** (odc. 1, sc. 01; establishing z odc. 4, sc. 16) | 15 w audycie (8 użytych `1600×672`) | `scene-16-the-rainy-crossing` *(ujawniony establishing z odc. 4)* → `a01-e01-s01-01-boarding-the-four` → `act1-ep01-tram-interior` → `s01-02-pulling-the-cord` (puppet ramienia Kuby) → `s01-03-counting-the-turns` (3 zakręty) → `s01-04-cab-of-wanda` → `scene-01-the-night-tram` *(ujawniony wariant żółto-czerwony)* → `keyframe-14-the-ghost-stop`. `s01-05-the-unmapped-bridge` wyłączono (Test 02). Pozostały kandydat na osobny krótki test: zajezdnia Wola + `scene-33-the-tape-and-the-driver` (odc. 11). |
 | **LOC-03** | **Dachy Pragi i panorama Warszawy — zmierzch → świt** (odc. 4, 12) | 15 | `location-praga-rooftops-night` / `keyframe-09-the-antenna-forest` → `act2-ep04-street-goes-dark` (wygaszanie dzielnicy w oknach) → `scene-03-five-against-the-skyline` → `scene-07-the-rooftop-goodbye` → `act3-ep12-rooftop-dawn` (przejście czasu noc → świt przez rozpuszczenie nieba i światła na PKiN). |
 | **LOC-05** | **Warsztat Kuby i kuchnia na Pradze** (odc. 1, 2, 12) | 9 (+ 8 kadrów Odc. 2) | `location-kuba-workshop-praga-night` → `scene-02-the-ledger` / `act1-ep02-ledger-drawer` → `scene-14-the-old-photograph` (powolny push na zdjęcie i datę z przyszłości, ciepła lampa warsztatowa, iskry/pył w snopie) → `scene-13-the-kitchen-table`. |
 | **LOC-06** | **Piekarnia Jadwigi o świcie** (odc. 9, 10) | 3 + `keyframe-12-the-midnight-bakery` | Krótszy, kameralny test 15–20 s: nocna witryna piekarni → `location-bakery-interior-dawn` → `scene-20-the-bakery-back-room` → `scene-32-the-bakery-bench`; para od pieczywa, kurz w porannym świetle, ciepły kontrast bursztynu z chłodem ulicy. |
@@ -274,3 +274,4 @@ Pełna mapa 10 klastrów: `ANIMATION_TEST/01_SOURCE_SELECTION/location_clusters.
 | **01 — Pokój map** | #13 | `LOC-01` Podwórko Śródmieście → właz → Pokój map (odc. 6–7) | **28,00 s** (672 kl.) | 6 × 1600×672 | 1080p24 H.264 High + AAC, −15,3 LUFS / −1,5 dBTP, 7-planowa paralaksa, SIFT dissolve S5→S6, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4) |
 | **02 — The Unmapped Bridge** | #11, #16 | Odc. 1, sc. 01.05 — nocny tramwaj na moście ku widzowi (`a01-e01-s01-05`) | **6,00 s** (144 kl.) | 1 × 1600×672 | 1080p24 H.264 + AAC, zamrożona kamera, ruch tła/rekwizytów z pojedynczego kadru autora, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-unmapped-bridge/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1080p24.mp4) |
 | **03 — Stadion Narodowy / Druga mapa** | #17 | `LOC-02` Wisła → Brama 7 → tunel → balustrada → trybuny (ślad 41) → druga mapa → siatka ulic → świt (odc. 5, 8–10) | **28,00 s** (672 kl.) | 8 × 1600×672 | 1080p24 H.264 High BT.709 (VUI + kontener) + AAC 256k, **−15,3 LUFS / −1,8 dBTP / LRA 7,4 LU**, 34 cele fringe-RGBA (spoczynek MAE = 0/255), 5 przejść świetlnych (0 par SIFT), puppet latarki, MAE koloru 1,92/255, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/03-stadion-druga-mapa/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24.mp4) · [Raport](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/03-stadion-druga-mapa/06_REPORT/RAPORT_KONCOWY.md) |
+| **04 — Nocny tramwaj „Czwórka”** | PR_T04 | `LOC-04` Miodowa (establishing) → wsiadanie → mapa → linka → 3 zakręty → kabina Wandy → most nad Wisłą → wiata-widmo (odc. 1, sc. 01) | **28,00 s** (672 kl.) | 8 × 1600×672 | 1080p24 H.264 High CRF 17 BT.709 (**SPS VUI 1/1/1** `trace_headers` + kontener) + AAC 256k, **−15,0 LUFS / −1,9 dBTP / LRA 6,5 LU**, 27 celów fringe-RGBA (spoczynek MAE = 0/255), 1 cut + 6 przejść świetlnych, puppet ramienia Kuby, deszcz w głębi, MAE koloru **1,97/255** (8 PNG), karta FILM w katalogu, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4) · [Raport](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/06_REPORT/RAPORT_KONCOWY.md) |

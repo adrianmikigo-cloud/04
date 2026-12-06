@@ -291,3 +291,4 @@ WORKFLOW.md pozostaje schematem **grafik**, ale łańcuch publikacji jest wspól
 | #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..04` | 8 | 176 (+35 media aktów/scen) |
 | #7 | 2026-12-06 | Auto-media Odc. 3 · Akt I (**komplet Aktu I!** `ep03-sc08-scene-08` + `ep03-sc15-record-room`) | `a01-e03-s08-01..05`, `a01-e03-s15-01..04` | 9 | 176 (+44 media aktów/scen = **220** łącznie) |
 | #8 | 2026-12-06 | Auto-media wideo (Test 02) + dokumentacja łańcucha Pages/catalog dla MP4 | `a01-e01-s01-05-the-unmapped-bridge.mp4` (+ poster PNG) + sekcja 8a / krok 8 w `ANIMATION_WORKFLOW.md` | 1 film | 220 (+1 video) |
+| #9 | PR_T04 | Auto-media wideo (Test 04 — Nocny tramwaj „Czwórka”, odc. 1, sc. 01) | `a01-e01-s01-06-nocny-tramwaj-czworka.mp4` + poster JPG (f196 z renderu) + `act-1/captions.json` (PL/EN) + odtwarzacz Testu 04 | 1 film + 1 poster | 222 (+2 video) |
