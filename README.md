@@ -13,6 +13,7 @@ history — and that someone has been erasing parts of it for seventy years.
 |---|---|
 | Portfolio (GitHub Pages) | https://adrianmikigo-cloud.github.io/04/ |
 | Visual catalog & slider (new graphics) | https://adrianmikigo-cloud.github.io/04/catalog.html |
+| Interactive illustrated book (PL, 42 spreads / 84 pages) | https://adrianmikigo-cloud.github.io/04/book/ |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -25,6 +26,7 @@ repository.
 WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
 ├── catalog.html                  # auto-synced slider with descriptions, latest art & 4-mode visual catalog
+├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
 ├── ANIMATION_TEST/               # Animation Tests 01–04 (Map Room, Unmapped Bridge, Stadium, Night Tram Four) + PL/EN Pages players
