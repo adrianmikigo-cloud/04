@@ -31,6 +31,7 @@ const UI = {
     'slider.next': 'Następny kadr',
     'slider.turnLabel': 'Zwrot sceny:',
     'deck.latest': 'Najnowsze',
+    'deck.characters': 'Casting postaci',
     'deck.logos': 'Logo i plansze',
     'deck.scenes': 'Kadry scen',
     'deck.acts': 'Wszystkie media aktów',
@@ -67,7 +68,8 @@ const UI = {
     'catalog.reset': 'Resetuj filtry',
     'catalog.empty': 'Brak grafik pasujących do wybranych filtrów.',
     'catalog.status': 'Wyświetlono {shown} z {pool} grafik w tym widoku (łącznie w portfolio: {all}).',
-    'source.fresh': 'Nowe: kadry, logo i keyframes',
+    'source.fresh': 'Nowe: kadry, postacie, logo i keyframes',
+    'source.characters': 'Casting postaci',
     'source.logos': 'Logo i plansze',
     'source.scenes': 'Kadry scen',
     'source.acts': 'Media aktów',
@@ -92,6 +94,8 @@ const UI = {
     'kind.actMedia': 'Media aktu (auto-media)',
     'kind.logoBoard': 'Plansza zbiorcza logo',
     'kind.logo': 'Propozycja logo serii',
+    'kind.charBoard': 'Plansza castingowa postaci',
+    'kind.charCandidate': 'Kandydat postaci (casting)',
     'kind.video': 'Film (auto-media)',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Główny kadr sceny',
@@ -109,6 +113,7 @@ const UI = {
     'kind.keyArt': 'Key art / Plakat',
     'sb.unlinked': 'Pozostałe grafiki w tym filtrze',
     'sb.logos': 'Propozycje logo — WARSAW MAP / WARSZAWA MAPA',
+    'sb.characters': 'Casting postaci — wybór ostatecznych wersji',
     'sb.keyframes': 'Keyframes · kluczowe kadry sezonu',
     'sb.shotsCount': '{n} kadrów',
     'sb.playScene': 'Slider tej grupy',
@@ -150,6 +155,7 @@ const UI = {
     'slider.next': 'Next frame',
     'slider.turnLabel': 'Scene turn:',
     'deck.latest': 'Latest',
+    'deck.characters': 'Character casting',
     'deck.logos': 'Logos & boards',
     'deck.scenes': 'Scene shots',
     'deck.acts': 'All act media',
@@ -186,7 +192,8 @@ const UI = {
     'catalog.reset': 'Reset filters',
     'catalog.empty': 'No artworks match the current filters.',
     'catalog.status': 'Showing {shown} of {pool} frames in this view (full portfolio: {all}).',
-    'source.fresh': 'New: shots, logos & keyframes',
+    'source.fresh': 'New: shots, characters, logos & keyframes',
+    'source.characters': 'Character casting',
     'source.logos': 'Logos & boards',
     'source.scenes': 'Scene shots',
     'source.acts': 'Act media',
@@ -211,6 +218,8 @@ const UI = {
     'kind.actMedia': 'Act media (auto-media)',
     'kind.logoBoard': 'Logo presentation board',
     'kind.logo': 'Series logo proposal',
+    'kind.charBoard': 'Character casting board',
+    'kind.charCandidate': 'Character candidate',
     'kind.video': 'Video (auto-media)',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Hero scene still',
@@ -228,6 +237,7 @@ const UI = {
     'kind.keyArt': 'Key art / Poster',
     'sb.unlinked': 'Other frames in this filter',
     'sb.logos': 'Logo proposals — WARSAW MAP / WARSZAWA MAPA',
+    'sb.characters': 'Character casting — final version selection',
     'sb.keyframes': 'Keyframes · season hero beats',
     'sb.shotsCount': '{n} frames',
     'sb.playScene': 'Slide this group',
@@ -356,6 +366,8 @@ function codeFor(item) {
   if (item.sceneNumber) parts.push('S' + pad2(item.sceneNumber));
   if (item.shot) parts.push(pad2(item.shot));
   if (parts.length) return parts.join('·');
+  if (item.isCharBoard) return 'BOARD';
+  if (item.isChar) return item.charVariant === 'v01' ? 'A·2D' : (item.charVariant === 'v02' ? 'B·3D' : String(item.charVariant || 'CHAR').toUpperCase());
   if (item.isLogoBoard) return 'BOARD';
   if (item.isLogo) return `${String(item.logoLang || 'LOGO').toUpperCase()}${item.logoStyle ? '·' + item.logoStyle : ''}`;
   if (item.kfNum != null) return 'KF·' + pad2(item.kfNum);
@@ -417,6 +429,8 @@ function buildDataset() {
     seen.add(im.src);
     const isLogo = im.category === 'logo' || im.src.startsWith('assets/media/logos/');
     const isLogoBoard = Boolean(isLogo && (im.isBoard || im.src.split('/').pop()?.startsWith('board-')));
+    const isChar = im.category === 'character' || im.src.startsWith('assets/media/characters/');
+    const isCharBoard = Boolean(isChar && (im.isBoard || im.src.split('/').pop()?.startsWith('board-')));
     const sc = im.scene ? SCENE_MAP.get(im.scene) : null;
     const isNew = Boolean(LATEST_BATCH_TS && im.added && im.added === LATEST_BATCH_TS);
     const rec = {
@@ -436,22 +450,26 @@ function buildDataset() {
       episode: im.episode != null ? Number(im.episode) : (sc ? sc._epNum : null),
       sceneId: im.scene || null,
       sceneNumber: im.sceneNumber || (sc ? sc.number : null),
-      sceneOrder: isLogo ? -100 + idx : (sc ? sc._order : 999),
+      sceneOrder: isChar ? -200 + idx : (isLogo ? -100 + idx : (sc ? sc._order : 999)),
       shot: im.shot ? Number(im.shot) : 0,
-      kindKey: isLogoBoard ? 'kind.logoBoard' : (isLogo ? 'kind.logo' : (im.scene ? 'kind.sceneMedia' : 'kind.actMedia')),
-      group: isLogo ? 'logos' : (im.scene ? 'scenes' : 'acts'),
+      kindKey: isCharBoard ? 'kind.charBoard' : (isChar ? 'kind.charCandidate' : (isLogoBoard ? 'kind.logoBoard' : (isLogo ? 'kind.logo' : (im.scene ? 'kind.sceneMedia' : 'kind.actMedia')))),
+      group: isChar ? 'characters' : (isLogo ? 'logos' : (im.scene ? 'scenes' : 'acts')),
       isAuto: true,
+      isChar,
+      isCharBoard,
       isLogo,
       isLogoBoard,
       isTransparent: Boolean(im.transparent),
       logoLang: im.lang || '',
       logoStyle: im.style || '',
+      charVariant: im.variant || '',
+      charId: im.character || '',
       isSceneMedia: Boolean(im.scene),
       isKeyframe: false,
       isNew,
       added: im.added || '',
       freshRank: idx,
-      characters: sc?.characters || [],
+      characters: (isChar && im.character && im.character !== 'all') ? [im.character] : (sc?.characters || []),
     };
     AUTO_LATEST.push(rec);
     items.push(rec);
@@ -704,12 +722,14 @@ function castNames(ids) {
 
 function sourcePool(source = STATE.source) {
   switch (source) {
+    case 'characters':
+      return ALL_ITEMS.filter((x) => x.isChar);
     case 'logos':
       return ALL_ITEMS.filter((x) => x.isLogo);
     case 'scenes':
       return ALL_ITEMS.filter((x) => x.isSceneMedia);
     case 'acts':
-      return ALL_ITEMS.filter((x) => x.isAuto && !x.isLogo);
+      return ALL_ITEMS.filter((x) => x.isAuto && !x.isLogo && !x.isChar);
     case 'keyframes':
       return ALL_ITEMS.filter((x) => x.isKeyframe);
     case 'all':
@@ -777,6 +797,9 @@ function getSliderDeck() {
     const f = filteredItems();
     return f.length ? f : AUTO_LATEST.slice(0, latestDeckSize());
   }
+  if (STATE.deck === 'characters') {
+    return ALL_ITEMS.filter((x) => x.isChar);
+  }
   if (STATE.deck === 'logos') {
     return ALL_ITEMS.filter((x) => x.isLogo);
   }
@@ -785,7 +808,7 @@ function getSliderDeck() {
       .filter((x) => x.isSceneMedia)
       .sort((a, b) => a.episode - b.episode || a.sceneOrder - b.sceneOrder || a.shot - b.shot);
   }
-  if (STATE.deck === 'acts') return AUTO_LATEST.filter((x) => !x.isLogo);
+  if (STATE.deck === 'acts') return AUTO_LATEST.filter((x) => !x.isLogo && !x.isChar);
   if (STATE.deck === 'keyframes') {
     return ALL_ITEMS.filter((x) => x.isKeyframe).sort((a, b) => (b.kfNum || 0) - (a.kfNum || 0));
   }
@@ -849,10 +872,12 @@ function renderDeckBar() {
     .filter(([, cnt]) => cnt >= 2)
     .sort((a, b) => a[0] - b[0]);
 
+  const charCount = ALL_ITEMS.filter((x) => x.isChar).length;
   const logoCount = ALL_ITEMS.filter((x) => x.isLogo).length;
-  const actMediaCount = AUTO_LATEST.filter((x) => !x.isLogo).length;
+  const actMediaCount = AUTO_LATEST.filter((x) => !x.isLogo && !x.isChar).length;
   const decks = [
     { id: 'latest', label: t('deck.latest'), count: latestDeckSize() },
+    ...(charCount ? [{ id: 'characters', label: t('deck.characters'), count: charCount }] : []),
     ...(logoCount ? [{ id: 'logos', label: t('deck.logos'), count: logoCount }] : []),
     { id: 'scenes', label: t('deck.scenes'), count: sceneCount },
     ...richEps.map(([ep, cnt]) => ({ id: `ep:${ep}`, label: `${t('ep.short')} ${ep}`, count: cnt })),
@@ -1065,7 +1090,7 @@ function loadItemInSlider(uid, deckItems = null, scroll = true) {
     } else {
       const found = ALL_ITEMS.find((x) => x.uid === uid);
       if (!found) return;
-      STATE.deck = found.isLogo ? 'logos' : (found.isKeyframe ? 'keyframes' : (found.isAuto ? 'acts' : 'custom'));
+      STATE.deck = found.isChar ? 'characters' : (found.isLogo ? 'logos' : (found.isKeyframe ? 'keyframes' : (found.isAuto ? 'acts' : 'custom')));
       if (STATE.deck === 'custom') STATE.customDeck = filteredItems();
       const nd = getSliderDeck();
       const idx = nd.findIndex((x) => x.uid === uid);
@@ -1208,9 +1233,11 @@ function renderSeasonProgress() {
 
 /* --- Catalog Toolbar & Cards --------------------------------------------- */
 function renderToolbar() {
+  const charTotal = sourcePool('characters').length;
   const logoTotal = sourcePool('logos').length;
   const tabs = [
     { id: 'fresh', label: t('source.fresh'), count: sourcePool('fresh').length },
+    ...(charTotal ? [{ id: 'characters', label: t('source.characters'), count: charTotal }] : []),
     ...(logoTotal ? [{ id: 'logos', label: t('source.logos'), count: logoTotal }] : []),
     { id: 'scenes', label: t('source.scenes'), count: sourcePool('scenes').length },
     { id: 'acts', label: t('source.acts'), count: sourcePool('acts').length },
@@ -1325,7 +1352,8 @@ function renderStoryboard(items) {
 
   ordered.forEach((it) => {
     let key;
-    if (it.isLogo) key = 'logos';
+    if (it.isChar) key = 'characters';
+    else if (it.isLogo) key = 'logos';
     else if (it.sceneId) key = 'scene:' + it.sceneId;
     else if (it.isKeyframe) key = 'keyframes';
     else key = 'other:' + (it.act || 0);
@@ -1340,7 +1368,10 @@ function renderStoryboard(items) {
       let syn = '';
       let sceneHref = '';
 
-      if (key === 'logos') {
+      if (key === 'characters') {
+        eyebrow = 'CASTING · CHARACTERS';
+        title = t('sb.characters');
+      } else if (key === 'logos') {
         eyebrow = 'BRAND IDENTITY · LOGO';
         title = t('sb.logos');
       } else if (key.startsWith('scene:')) {
@@ -1808,7 +1839,7 @@ function applyUrlParams() {
     const view = p.get('view');
     if (['grid', 'editorial', 'cinema', 'storyboard'].includes(view)) STATE.view = view;
     const srcTab = p.get('source');
-    if (['fresh', 'logos', 'scenes', 'acts', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
+    if (['fresh', 'characters', 'logos', 'scenes', 'acts', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
     const act = p.get('act');
     if (['1', '2', '3'].includes(act)) STATE.act = act;
     const ep = p.get('ep');
