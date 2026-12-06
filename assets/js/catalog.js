@@ -73,6 +73,13 @@ const UI = {
     'source.logos': 'Logo i plansze',
     'source.scenes': 'Kadry scen',
     'source.acts': 'Media aktów',
+    'source.videos': 'Filmy',
+    'deck.videos': 'Filmy',
+    'nav.video': 'Kino wideo',
+    'spec.duration': 'Czas / FPS',
+    'spec.loudness': 'Głośność (LUFS / TP)',
+    'action.openPlayer': 'Pełny odtwarzacz + rozdziały →',
+    'action.openCinema': 'Kino wideo →',
     'source.keyframes': 'Keyframes',
     'source.all': 'Całe portfolio',
     'act.all': 'Wszystkie akty',
@@ -197,6 +204,13 @@ const UI = {
     'source.logos': 'Logos & boards',
     'source.scenes': 'Scene shots',
     'source.acts': 'Act media',
+    'source.videos': 'Films',
+    'deck.videos': 'Films',
+    'nav.video': 'Video cinema',
+    'spec.duration': 'Duration / FPS',
+    'spec.loudness': 'Loudness (LUFS / TP)',
+    'action.openPlayer': 'Full chapter player →',
+    'action.openCinema': 'Video cinema →',
     'source.keyframes': 'Keyframes',
     'source.all': 'Full portfolio',
     'act.all': 'All acts',
@@ -478,10 +492,18 @@ function buildDataset() {
     items.push(rec);
   });
 
-  // 1b. Auto-media videos (same drop-zone convention; poster = same-stem image)
-  Object.values(MEDIA?.acts || {}).forEach((group) => {
-    (group?.videos || []).forEach((vd, vidx) => {
+  // 1b. All branch videos: drop-zone clips + branch films outside assets/media/acts/ (deduped by videoId)
+  const allVideoRecords = [
+    ...Object.values(MEDIA?.acts || {}).flatMap((group) => group?.videos || []),
+    ...(MEDIA?.branchVideos || []),
+  ];
+  const seenVideoIds = new Set();
+  [allVideoRecords].forEach((groupList) => {
+    groupList.forEach((vd, vidx) => {
       if (!vd?.src || seen.has(vd.src)) return;
+      const vKey = vd.videoId || vd.canonicalSrc || vd.src;
+      if (seenVideoIds.has(vKey)) return;
+      seenVideoIds.add(vKey);
       seen.add(vd.src);
       const sc = vd.scene ? SCENE_MAP.get(vd.scene) : null;
       const poster = vd.poster || vd.src.replace(/\.(mp4|webm|mov)$/i, '.jpg');
@@ -495,8 +517,14 @@ function buildDataset() {
         thumb2x: poster,
         width: 1600,
         height: 672,
-        videoWidth: 1920,
-        videoHeight: 1080,
+        videoWidth: vd.videoWidth || 1920,
+        videoHeight: vd.videoHeight || 1080,
+        duration: vd.duration || 0,
+        fps: vd.fps || 24,
+        loudness: vd.loudness || null,
+        videoId: vd.videoId || '',
+        playerUrl: vd.playerUrl || '',
+        reportUrl: vd.reportUrl || '',
         filename: vd.src.split('/').pop() || vd.src,
         title: vd.title || vd.src.split('/').pop(),
         title_pl: vd.title_pl || vd.title || '',
@@ -733,6 +761,8 @@ function sourcePool(source = STATE.source) {
       return ALL_ITEMS.filter((x) => x.isSceneMedia);
     case 'acts':
       return ALL_ITEMS.filter((x) => x.isAuto && !x.isLogo && !x.isChar);
+    case 'videos':
+      return ALL_ITEMS.filter((x) => x.video);
     case 'keyframes':
       return ALL_ITEMS.filter((x) => x.isKeyframe);
     case 'all':
@@ -811,6 +841,7 @@ function getSliderDeck() {
       .filter((x) => x.isSceneMedia)
       .sort((a, b) => a.episode - b.episode || a.sceneOrder - b.sceneOrder || a.shot - b.shot);
   }
+  if (STATE.deck === 'videos') return ALL_ITEMS.filter((x) => x.video);
   if (STATE.deck === 'acts') return AUTO_LATEST.filter((x) => !x.isLogo && !x.isChar);
   if (STATE.deck === 'keyframes') {
     return ALL_ITEMS.filter((x) => x.isKeyframe).sort((a, b) => (b.kfNum || 0) - (a.kfNum || 0));
@@ -878,8 +909,10 @@ function renderDeckBar() {
   const charCount = ALL_ITEMS.filter((x) => x.isChar).length;
   const logoCount = ALL_ITEMS.filter((x) => x.isLogo).length;
   const actMediaCount = AUTO_LATEST.filter((x) => !x.isLogo && !x.isChar).length;
+  const videoCount = ALL_ITEMS.filter((x) => x.video).length;
   const decks = [
     { id: 'latest', label: t('deck.latest'), count: latestDeckSize() },
+    { id: 'videos', label: t('deck.videos'), count: videoCount },
     ...(charCount ? [{ id: 'characters', label: t('deck.characters'), count: charCount }] : []),
     ...(logoCount ? [{ id: 'logos', label: t('deck.logos'), count: logoCount }] : []),
     { id: 'scenes', label: t('deck.scenes'), count: sceneCount },
@@ -1022,6 +1055,13 @@ function renderSlider(animate = false) {
   if (sc && (sc.location || sc.location_pl)) {
     specs.push({ k: t('spec.location'), v: pick(sc.location, sc.location_pl) });
   }
+  if (it.video) {
+    const durTxt = it.duration ? `${Number(it.duration).toFixed(2)} s · ${it.fps || 24} fps` : `${it.fps || 24} fps`;
+    specs.push({ k: t('spec.duration'), v: durTxt });
+    if (it.loudness && it.loudness.integrated_lufs != null) {
+      specs.push({ k: t('spec.loudness'), v: `${it.loudness.integrated_lufs} LUFS · ${it.loudness.true_peak_dbtp} dBTP` });
+    }
+  }
   specs.push({ k: t('spec.file'), v: it.filename, mono: true });
 
   $('#sliderSpecs').innerHTML = specs
@@ -1043,6 +1083,7 @@ function renderSlider(animate = false) {
     castEl.innerHTML = '';
   }
 
+
   const sceneLink = $('#sliderSceneLink');
   if (it.sceneId) {
     sceneLink.hidden = false;
@@ -1050,6 +1091,18 @@ function renderSlider(animate = false) {
   } else {
     sceneLink.hidden = true;
   }
+
+  const isLb = false;
+
+  const setVideoLink = (el, href, fallback) => {
+    if (!el) return;
+    const url = href || fallback || '';
+    el.hidden = !url;
+    if (url) el.href = url;
+  };
+  const cinemaHref = it.video ? `video.html?film=${encodeURIComponent(it.videoId || it.filename.replace(/\.[^.]+$/, ''))}` : '';
+  setVideoLink($(isLb ? '#lbPlayerLink' : '#sliderPlayerLink'), it.video ? it.playerUrl : '', '');
+  setVideoLink($(isLb ? '#lbCinemaLink' : '#sliderCinemaLink'), it.video ? cinemaHref : '', '');
 
   const dl = $('#sliderDownload');
   dl.href = it.src;
@@ -1093,7 +1146,7 @@ function loadItemInSlider(uid, deckItems = null, scroll = true) {
     } else {
       const found = ALL_ITEMS.find((x) => x.uid === uid);
       if (!found) return;
-      STATE.deck = found.isChar ? 'characters' : (found.isLogo ? 'logos' : (found.isKeyframe ? 'keyframes' : (found.isAuto ? 'acts' : 'custom')));
+      STATE.deck = found.video ? 'videos' : (found.isChar ? 'characters' : (found.isLogo ? 'logos' : (found.isKeyframe ? 'keyframes' : (found.isAuto ? 'acts' : 'custom'))));
       if (STATE.deck === 'custom') STATE.customDeck = filteredItems();
       const nd = getSliderDeck();
       const idx = nd.findIndex((x) => x.uid === uid);
@@ -1244,6 +1297,7 @@ function renderToolbar() {
     ...(logoTotal ? [{ id: 'logos', label: t('source.logos'), count: logoTotal }] : []),
     { id: 'scenes', label: t('source.scenes'), count: sourcePool('scenes').length },
     { id: 'acts', label: t('source.acts'), count: sourcePool('acts').length },
+    { id: 'videos', label: t('source.videos'), count: sourcePool('videos').length },
     { id: 'keyframes', label: t('source.keyframes'), count: sourcePool('keyframes').length },
     { id: 'all', label: t('source.all'), count: sourcePool('all').length },
   ];
@@ -1503,6 +1557,13 @@ function lbShow(idx) {
   if (sc && (sc.location || sc.location_pl)) {
     specs.push({ k: t('spec.location'), v: pick(sc.location, sc.location_pl) });
   }
+  if (it.video) {
+    const durTxt = it.duration ? `${Number(it.duration).toFixed(2)} s · ${it.fps || 24} fps` : `${it.fps || 24} fps`;
+    specs.push({ k: t('spec.duration'), v: durTxt });
+    if (it.loudness && it.loudness.integrated_lufs != null) {
+      specs.push({ k: t('spec.loudness'), v: `${it.loudness.integrated_lufs} LUFS · ${it.loudness.true_peak_dbtp} dBTP` });
+    }
+  }
   specs.push({ k: t('spec.file'), v: it.filename, mono: true });
   $('#lbSpecs').innerHTML = specs
     .map((s) => `<div><dt>${esc(s.k)}</dt><dd class="${s.mono ? 'is-mono' : ''}" title="${esc(s.v)}">${esc(s.v)}</dd></div>`)
@@ -1513,6 +1574,7 @@ function lbShow(idx) {
   cEl.hidden = !cast.length;
   cEl.innerHTML = cast.map((n) => `<span class="cast-chip">${esc(n)}</span>`).join('');
 
+
   const sLink = $('#lbSceneLink');
   if (it.sceneId) {
     sLink.hidden = false;
@@ -1520,6 +1582,18 @@ function lbShow(idx) {
   } else {
     sLink.hidden = true;
   }
+
+  const isLb = true;
+
+  const setVideoLink = (el, href, fallback) => {
+    if (!el) return;
+    const url = href || fallback || '';
+    el.hidden = !url;
+    if (url) el.href = url;
+  };
+  const cinemaHref = it.video ? `video.html?film=${encodeURIComponent(it.videoId || it.filename.replace(/\.[^.]+$/, ''))}` : '';
+  setVideoLink($(isLb ? '#lbPlayerLink' : '#sliderPlayerLink'), it.video ? it.playerUrl : '', '');
+  setVideoLink($(isLb ? '#lbCinemaLink' : '#sliderCinemaLink'), it.video ? cinemaHref : '', '');
 
   const dl = $('#lbDownload');
   dl.href = it.src;
@@ -1842,7 +1916,7 @@ function applyUrlParams() {
     const view = p.get('view');
     if (['grid', 'editorial', 'cinema', 'storyboard'].includes(view)) STATE.view = view;
     const srcTab = p.get('source');
-    if (['fresh', 'characters', 'logos', 'scenes', 'acts', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
+    if (['fresh', 'characters', 'logos', 'scenes', 'acts', 'videos', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
     const act = p.get('act');
     if (['1', '2', '3'].includes(act)) STATE.act = act;
     const ep = p.get('ep');

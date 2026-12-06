@@ -201,3 +201,9 @@ Krótki zapis poleceń, które ukształtowały obecne prompty (pełna dokumentac
 | Data (UTC) | PR | Zmiana |
 |---|---|---|
 | 2026-12-06 | [#33](https://github.com/adrianmikigo-cloud/04/pull/33) | Utworzenie `PROMPTY.md`: pełne prompty animacyjne A1–A9 (fabularne 2.5D, pokaz zoomów i przejść bez fabuły, hybryda, warunkowe I2V, poprawki, sam deploy), indeks szablonów ilustracyjnych `WORKFLOW.md` §5, rdzeń shadera Final Lock „Tusz 3D”, 5 pułapek promptowych z QC, warianty overlay logo oraz historia briefów. |
+
+### Publikacja całej zawartości i moduł wideo — 2026-12-06
+
+> „wszystko co jest w galezi umiesc na pages i na strone catalog, strone glowna , wszystkie strony uaktualnic, zrobic oddzielny modul do samego wideo”
+
+Przy kolejnych publikacjach sprawdź zawartość gałęzi, manifesty, katalog, stronę główną, nawigację modułów oraz `video.html`. Nie kopiuj dużych plików wideo bez potrzeby; wersje i kopie oznaczaj jawnie.
