@@ -2,6 +2,7 @@
 
 **Tytuł pokazu:** *Warszawa w świetle* — **czysty pokaz zoomów i przejść (bez fabuły)**  
 **Data (UTC):** 2026-12-06  
+**Pull request:** [#32](https://github.com/adrianmikigo-cloud/04/pull/32)  
 **Czas trwania:** **28,000 s** (672 klatki @ 24 fps) · **10 plansz `1600×672`** · **9 przejść** · **90 BPM**  
 **Odtwarzacz PL/EN:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/  
 **Bezpośredni MP4:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4  

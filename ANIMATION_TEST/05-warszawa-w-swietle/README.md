@@ -3,7 +3,7 @@
 28-sekundowy pokaz wizualny **bez fabuły**: wyłącznie płynne ruchy kamery (`smootherstep` push-in / pull-out / drift) i **9 zaprojektowanych przejść** między **10 planszami `1600×672`**, z których **żadna nie wystąpiła w Testach 01–04**. Zero nowych ilustracji AI, zero puppetów, zero modyfikacji oryginałów w `assets/**`.
 
 > Playbook: [`../../ANIMATION_WORKFLOW.md`](../../ANIMATION_WORKFLOW.md) · publikacja wideo: [`../../WORKFLOW.md`](../../WORKFLOW.md) (§8a).  
-> Hub wszystkich testów: [`../`](../index.html).
+> Hub wszystkich testów: [`../`](../index.html). Pull request: [#32](https://github.com/adrianmikigo-cloud/04/pull/32).
 
 ## ★ Gotowy, zweryfikowany film
 
