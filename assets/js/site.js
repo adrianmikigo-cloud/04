@@ -130,9 +130,9 @@ const UI = {
     "logos.singlesLabel": "Standalone files & transparent RGBA PNGs (1376×768)",
     "logos.cat": "Logo proposals",
     "logos.dlRgba": "Download PNG · RGBA ↓",
-    "chars.eyebrow": "Final character selection · Round 1 · 5 heroes × 2 unified styles",
-    "chars.title": "Character casting sheets: The Five (#01–#10)",
-    "chars.sub": "Two cohesive visual directions locking Zosia, Kuba, Mila, Antek, and Nina into one shared world (eliminating the earlier photorealistic vs Pixar drift): Style A — Painterly Ink 2D/2.5D (#01–#05, 5/5 locked) and Style B — Stylized Cinema 3D (#06–#10; Mila, Antek & Nina pure 3D, Kuba #07 flagged for pure-3D regen in Round 2). Click any frame to inspect full-screen.",
+    "chars.eyebrow": "Final character selection · Rounds 1 & 2 · 5 heroes × 4 styles (#01–#20)",
+    "chars.title": "Character casting sheets: The Five — 4 Styles & Team Lineups",
+    "chars.sub": "Twenty portrait locks and 7 comparison / ensemble boards across four cohesive directions: Style A — Painterly Ink 2D (#01–#05, 5/5 PASS), Style B — Cinema 3D (#06–#10; Kuba #07 QC contour), Style C — Mature Arcane / Fortiche Oil Painted (#11–#15, 5/5 PASS ★), and Style D — Cinema Anime / Europa 2D (#16–#20; Mila #18 QC 3rd hand — flagged for regen). Click any board or portrait to inspect full-screen.",
     "chars.openSlider": "Open casting in slider →",
     "chars.boardsLabel": "Comparison sheets",
     "chars.singlesLabel": "Standalone character portraits (896×1200 PNG)",
@@ -348,9 +348,9 @@ const UI = {
     "logos.singlesLabel": "Pojedyncze pliki i wersje przezroczyste RGBA (1376×768)",
     "logos.cat": "Propozycje logo",
     "logos.dlRgba": "Pobierz PNG · RGBA ↓",
-    "chars.eyebrow": "Wybór ostatecznych postaci · Runda 1 · 5 bohaterów × 2 spójne style",
-    "chars.title": "Casting postaci: Główna Piątka (#01–#10)",
-    "chars.sub": "Dwa spójne kierunki wizualne ujednolicające Zosię, Kubę, Milę, Antka i Ninę w jednym świecie (koniec z rozjazdem fotorealizm vs Pixar): Wariant A — Malarski tusz 2D/2.5D (#01–#05, spójność 5/5) oraz Wariant B — Kinowe 3D painterly (#06–#10; Mila, Antek i Nina czyste 3D, Kuba #07 oznaczony do regeneracji w Rundzie 2). Kliknij dowolną grafikę, aby powiększyć.",
+    "chars.eyebrow": "Wybór ostatecznych postaci · Rundy 1 i 2 · 5 bohaterów × 4 style (#01–#20)",
+    "chars.title": "Casting postaci: Główna Piątka — 4 style i wspólne plansze",
+    "chars.sub": "Dwadzieścia portretów i 7 plansz porównawczych / drużynowych w czterech spójnych kierunkach: Styl A — Malarski tusz 2D (#01–#05, 5/5 PASS), Styl B — Kinowe 3D (#06–#10; Kuba #07 QC kontur), Styl C — Dojrzały olej Arcane / Fortiche (#11–#15, 5/5 PASS ★) oraz Styl D — Kinowe Anime / Europa 2D (#16–#20; Mila #18 QC: 3. dłoń — do regeneracji). Kliknij dowolną planszę lub portret, aby powiększyć.",
     "chars.openSlider": "Otwórz casting w sliderze →",
     "chars.boardsLabel": "Plansze porównawcze",
     "chars.singlesLabel": "Pojedyncze portrety kandydatów (896×1200 PNG)",
@@ -1191,10 +1191,24 @@ function renderCharBoards() {
   }
   block.hidden = false;
   const pickTxt = (im, field) => (LANG === 'pl' ? (im[field + '_pl'] || im[field] || '') : (im[field] || im[field + '_pl'] || ''));
+  const boardPriority = (src) => {
+    const fn = (src || '').split('/').pop() || '';
+    const order = [
+      'board-char-05-mega-all-20-matrix.jpg',
+      'board-char-06-team-lineups-4styles.jpg',
+      'board-char-04-round2-cd-lineup.jpg',
+      'board-char-07-closeups-by-hero.jpg',
+      'board-char-01-all-10-lineup.jpg',
+      'board-char-02-before-after-3row.jpg',
+      'board-char-03-side-by-side-pairs.jpg',
+    ];
+    const i = order.indexOf(fn);
+    return i >= 0 ? i : 99;
+  };
   const boards = list
     .map((im, idx) => ({ im, idx }))
     .filter((x) => x.im.isBoard)
-    .sort((a, b) => (b.im.added || '').localeCompare(a.im.added || '') || a.im.src.localeCompare(b.im.src));
+    .sort((a, b) => boardPriority(a.im.src) - boardPriority(b.im.src) || a.im.src.localeCompare(b.im.src));
   const singles = list
     .map((im, idx) => ({ im, idx }))
     .filter((x) => !x.im.isBoard)

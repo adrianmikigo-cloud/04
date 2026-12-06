@@ -367,7 +367,10 @@ function codeFor(item) {
   if (item.shot) parts.push(pad2(item.shot));
   if (parts.length) return parts.join('·');
   if (item.isCharBoard) return 'BOARD';
-  if (item.isChar) return item.charVariant === 'v01' ? 'A·2D' : (item.charVariant === 'v02' ? 'B·3D' : String(item.charVariant || 'CHAR').toUpperCase());
+  if (item.isChar) {
+    const map = { v01: 'A·2D', v02: 'B·3D', v03: 'C·ARC', v04: 'D·ANI' };
+    return map[item.charVariant] || String(item.charVariant || 'CHAR').toUpperCase();
+  }
   if (item.isLogoBoard) return 'BOARD';
   if (item.isLogo) return `${String(item.logoLang || 'LOGO').toUpperCase()}${item.logoStyle ? '·' + item.logoStyle : ''}`;
   if (item.kfNum != null) return 'KF·' + pad2(item.kfNum);
