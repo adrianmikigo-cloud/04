@@ -1,0 +1,57 @@
+# WARSAW FIVE — Test animacji 2D/2.5D: „Pokój map”
+
+Autonomiczny test animacji wykonany **wyłącznie z istniejących ilustracji projektu** — bez generowania nowych plansz, postaci lub teł przez AI i bez modyfikowania oryginałów w `assets/**`.
+
+## ★ Gotowy film (zweryfikowany)
+
+- **Online (GitHub Pages, odtwarzacz PL/EN + storyboard + raport):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/
+- **Bezpośredni link do MP4 na Pages:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4
+- **W repo — z dźwiękiem:** [`05_RENDER/warsaw_five_pokoj_map_1080p24.mp4`](05_RENDER/warsaw_five_pokoj_map_1080p24.mp4) — **28,00 s**, 1920×1080 @ 24 fps, H.264 High CRF 16 (yuv420p, BT.709) + AAC 48 kHz stereo 256 kb/s, bez znaku wodnego.
+- **Niemą kopię wideo:** [`05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4`](05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4)
+- **Raport końcowy (8 punktów):** [`06_REPORT/RAPORT_KONCOWY.md`](06_REPORT/RAPORT_KONCOWY.md)
+- **Plansza storyboardu z renderu:** [`03_STORYBOARD/storyboard_sheet.jpg`](03_STORYBOARD/storyboard_sheet.jpg)
+
+**Sekwencja (LOC-01, odc. 6–7):**
+1. **S1 (0–4,5 s):** deszczowe podwórko na Śródmieściu — powolny najazd na obumarłe drzewo.
+2. **S2 (4,5–9,0 s):** match cut na piątkę nad wyrwą; światło w wyrwie pulsuje w kodzie pukań **3–2–4**.
+3. **S3 (9,0–13,2 s):** niski kąt na otwarty właz, słup pary i złoty rozbłysk prowadzący pod ziemię.
+4. **S4 (13,2–18,0 s):** crane / pull-back w sklepionej komnacie — piątka z tyłu na świetlnej mapie.
+5. **S5 (18,0–22,5 s):** front grupy badającej mapy na ścianach; wahadło latarni Kuby (sztywny 2D puppet) i 7-planowa paralaksa.
+6. **S6 (22,5–28,0 s):** rozpuszczenie na wspólnej planszy SIFT do piątki nad rozłożoną mapą, błysk wzdłuż Wisły, fade-out i karta końcowa odcinka.
+
+## Struktura katalogów
+
+| Katalog | Zawartość |
+|---|---|
+| [`01_SOURCE_SELECTION/`](01_SOURCE_SELECTION/) | Audyt 178 masterów (662 plików graficznych w repo), 10 klastrów lokacji, para shared-plate SIFT, wybór 6 masterów + polskie uzasadnienie |
+| [`02_CONTACT_SHEETS/`](02_CONTACT_SHEETS/) | 9 opisanych plansz kontaktowych obejmujących wszystkie 178 masterów |
+| [`03_STORYBOARD/`](03_STORYBOARD/) | Plan montażu / kamery / głębi / FX / sync audio, plansza storyboardu i 13 klatek z renderu |
+| [`04_WORKING_FILES/`](04_WORKING_FILES/) | Wszystkie skrypty produkcyjne + lokalne bufory robocze: warstwy RGBA, maski, master audio WAV 48 kHz/24-bit, klatki QA (`layers/`, `previews/`, `audio/*.wav` są wykluczone z Git przez `.gitignore`, aby paczka repo zmieściła się pod limitem ~128 MB — odtwarzane deterministycznie komendami poniżej; obecne w bieżącym workspace) |
+| [`05_RENDER/`](05_RENDER/) | Finalny MP4 + niemy MP4, kopie 6 użytych masterów (SHA-256 = oryginały), `PROVENANCE` i `verification.json` |
+| [`06_REPORT/`](06_REPORT/) | Pełny raport końcowy po polsku (narzędzia i blokady, możliwości, statystyki, techniki, weryfikacja, ograniczenia) |
+
+## Odtworzenie produkcji od zera (lokalnie, bez kont i API)
+
+Wymaga Pythona 3.11 i dostępu do PyPI. Środowisko `.venv/` jest lokalne (wykluczone z Git przez `.git/info/exclude`).
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install imageio-ffmpeg pillow numpy opencv-python-headless scipy
+
+# 1. Inwentarz, duplikaty i plansze kontaktowe
+.venv/bin/python ANIMATION_TEST/04_WORKING_FILES/build_contact_sheets.py
+
+# 2. Separacja warstw i czyszczenie tła pod paralaksę (read-only na assets/**)
+.venv/bin/python ANIMATION_TEST/04_WORKING_FILES/prepare_layers_maproom.py
+.venv/bin/python ANIMATION_TEST/04_WORKING_FILES/prepare_layers_shots1to4.py
+
+# 3. Proceduralna muzyka + foley (28 s, 48 kHz / 24-bit)
+.venv/bin/python ANIMATION_TEST/04_WORKING_FILES/build_soundtrack.py
+
+# 4. Klatki kontrolne QA (13 szt.) i pełny render 672 klatek + mux audio
+.venv/bin/python ANIMATION_TEST/04_WORKING_FILES/render_animation.py --previews
+.venv/bin/python ANIMATION_TEST/04_WORKING_FILES/render_animation.py --render
+
+# 5. Weryfikacja dekodowania, kopie masterów, sumy SHA-256 i storyboard
+.venv/bin/python ANIMATION_TEST/04_WORKING_FILES/package_deliverables.py
+```
