@@ -1946,3 +1946,42 @@ code {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* --- Auto-media videos (ANIMATION_TEST-style MP4s dropped into assets/media) --- */
+.stage-frame video {
+  width: auto;
+  max-width: 100%;
+  max-height: min(64vh, 540px);
+  border-radius: 10px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #090b0e;
+  transition: opacity 0.24s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+.stage-frame.is-swapping video {
+  opacity: 0.22;
+  transform: scale(0.992);
+}
+
+.lb-stage video {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 7.5rem);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  background: #090b0e;
+}
+
+.pill-video {
+  background: var(--amber);
+  color: #0a0c0f;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .lb-stage video {
+    max-height: 58vh;
+  }
+}
