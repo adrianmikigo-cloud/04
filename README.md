@@ -29,7 +29,7 @@ WARSAW-FIVE/
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
-├── ANIMATION_TEST/               # Animation Tests 01–04 (Map Room, Unmapped Bridge, Stadium, Night Tram Four) + PL/EN Pages players
+├── ANIMATION_TEST/               # Animation Tests 01–05 (Map Room, Bridge, Stadium, Night Tram, Warsaw in Light zoom/transition reel) + PL/EN Pages players
 ├── README.md                     # this file
 ├── assets/
 │   ├── css/site.css              # dark cinematic design system, responsive
