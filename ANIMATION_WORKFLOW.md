@@ -12,6 +12,7 @@ Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma sp�
 >    - Odtwarzacz testu: `https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/` (lub `.../ANIMATION_TEST/<NN>-<slug>/`)
 >    - Bezpośredni MP4: `https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/<ścieżka-do-mp4>`
 >    - Portfolio: `https://adrianmikigo-cloud.github.io/04/`
+>    - Katalog z filmem (jeśli MP4 trafił do `assets/media/acts/`): `https://adrianmikigo-cloud.github.io/04/catalog.html`
 
 ---
 
@@ -64,7 +65,7 @@ PRZEBIEG PRACY (zgodnie z ANIMATION_WORKFLOW.md):
 - Zbuduj ciągłą sekwencję jak wycinek serialu: ujęcie otwierające → przejście → push/pan → inna perspektywa tej samej lokacji → ujęcie z postaciami → ciekawe przejście → kulminacja i zakończenie z kartą odcinka. Dodaj zsynchronizowaną ścieżkę audio (muzyka + foley; cel ok. −15 LUFS, TP ≤ −1,5 dBFS).
 - Najpierw wyrenderuj klatki QA i obejrzyj je, usuń błędy (m.in. konwencja macierzy warpAffine i skala masek 0..1!), potem wyrenderuj pełny film: 1920×1080, 16:9 (aktywny obraz 2,39:1 z letterboxem bez cropu plansz), 24 fps, MP4 H.264 High yuv420p BT.709 + AAC 48 kHz stereo, bez znaku wodnego (+ opcjonalny _silent.mp4).
 - Zweryfikuj plik wykonawczo: pełne dekodowanie FFmpeg (-f null -, exit 0) i OpenCV (liczba klatek, wymiary, fps, brak zamrożonych klatek w akcji, MAE koloru < 3/255), pomiar ebur128 na finalnym MP4, zgodność SHA-256 kopii masterów. Zapisz verification.json, PROVENANCE i 8-punktowy raport PL.
-- Dodaj stronę odtwarzacza PL/EN, dopnij limit paczki Git < ~115 MB (.gitignore na regenerowalne bufory), zsynchronizuj z origin/main, przejdź walidację, zrób commit + push + PR do main + merge, poczekaj na success workflow „Deploy static content to Pages”, zweryfikuj żywy URL i zwróć link do odtwarzacza oraz bezpośredni link do MP4.
+- Dodaj stronę odtwarzacza PL/EN, dopnij limit paczki Git < ~115 MB (.gitignore na regenerowalne bufory), zsynchronizuj z origin/main, przejdź walidację, zrób commit + push + PR do main + merge, poczekaj na success workflow „Deploy static content to Pages”, zweryfikuj żywy URL i zwróć link do odtwarzacza oraz bezpośredni link do MP4. Dodatkowo skopiuj MP4 (+ stem-poster) do `assets/media/acts/act-<A>/` i uruchom `python3 tools/build_media.py`, aby film pojawił się w `catalog.html` (karta FILM, inline playback) — szczegóły: WORKFLOW.md §8a.
 ```
 
 ---
@@ -138,6 +139,8 @@ Sprawdź realne wykonanie, nie zakładaj dostępności:
 - Sprawdź rozmiar śledzonych plików (`< 115 MB`), walidację repo i wszystkie względne linki.
 - Napisz `06_REPORT/RAPORT_KONCOWY.md` wg 8 punktów (narzędzia i blokady; możliwości; liczba przeanalizowanych grafik; wybór; techniki; co wyrenderowano i jak zweryfikowano; ścieżki; ograniczenia i kolejne ulepszenia).
 - Dopisz wiersz do sekcji 9 poniżej → `git merge origin/main` → commit → push → PR → merge → `gh run watch` do `success` → `fetch_page` na żywym URL → podaj linki.
+- **Obowiązkowo dla nowych MP4 — film do katalogu:** finalny MP4 (+ identyczny stem `.png`/`.jpg` jako poster — zwykle ten sam master) skopiuj do `assets/media/acts/act-<A>/` jako `a<AA>-e<EE>-s<SS>-<KK>-<slug>.mp4`, uruchom `python3 tools/build_media.py`. `catalog.html` pokaże kartę **FILM** (odtwarzanie inline w sliderze i lightboxie; patrz `WORKFLOW.md` §8a). Przy zmianach CSS/JS podbij cache-bust `?v=YYYYMMDDn`. Pełny odtwarzacz testu zostaje w `ANIMATION_TEST/<NN>-<slug>/` — katalog pokazuje ten sam film jako auto-media, nie zastępuje strony testu.
+- **Awaria deployu Pages („Deployment failed, try again later”):** build/upload mogą przejść, a deploy odpaść po stronie GitHuba — to nie błąd paczki. Nie zgłaszaj „gotowe” bez żywego URL; `gh run rerun <run-id> --failed` + re-fetch; po kilku nieudanych próbach raportuj uczciwie (dziś: deploy przeszedł dopiero przy kolejnym wejściu).
 
 ---
 
