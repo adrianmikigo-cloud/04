@@ -1,0 +1,47 @@
+{
+  "char-02-kuba_view-front_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: FRONT (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: FRONT (rozbudowa)",
+    "note": "New expansion turnaround in canonical v01 Painterly Ink 2D style, generated only from assets/media/characters/ references (char-02-kuba-v01 + ink3d portrait). Goggles on forehead, right-eyebrow scar, olive bomber, headphones, wrench, cargo trousers. Footwear completed conservatively (dark work boots) because source crops below the knees. QC PASS 2026-12-06.",
+    "note_pl": "Nowy turnaround rozbudowy w stylu v01 Malarski tusz 2D, tylko z referencji assets/media/characters/. Gogle na czole, blizna prawej brwi, oliwkowy bomber, sluchawki, klucz, bojowki. Obuwie uzupelnione zachowawczo (ciemne buty robocze), bo zrodlo kadruje ponizej kolan. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_view-back_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: BACK (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: BACK / tyl (rozbudowa)",
+    "note": "Back view: buzzcut and goggles strap, shearling collar and hood, bomber back seams, cargo trousers back pockets, wrench in right hand. QC PASS 2026-12-06.",
+    "note_pl": "Widok od tylu: buzzcut i pasek gogli, kolnierz z kozuszkiem i kaptur, szwy bombera, tylne kieszenie bojowek, klucz w prawej dloni. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_view-left-profile_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: LEFT PROFILE (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: LEWY PROFIL (rozbudowa)",
+    "note": "Strict left profile (faces left edge of frame), complete silhouette to boot soles. QC PASS 2026-12-06.",
+    "note_pl": "Scisly lewy profil (zwrocony do lewej krawedzi kadru), pelna sylwetka do podeszw butow. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_view-right-profile_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: RIGHT PROFILE (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: PRAWY PROFIL (rozbudowa)",
+    "note": "Strict right profile (faces right edge of frame); right-eyebrow scar visible. QC PASS 2026-12-06.",
+    "note_pl": "Scisly prawy profil (zwrocony do prawej krawedzi kadru); widoczna blizna prawej brwi. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_turnaround-4views_board.jpg": {
+    "title": "Kuba Nowak - Turnaround Board 4 Views (Expansion)",
+    "title_pl": "Kuba Nowak - plansza turnaround 4 widoki (rozbudowa)",
+    "note": "Contact board assembled 2026-12-06 from the four new full-body views above. Assembly only - no new drawing.",
+    "note_pl": "Plansza zlozona 2026-12-06 z czterech nowych widokow pelnego ciala powyzej. Wylacznie zlozenie - bez nowej grafiki.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  }
+}

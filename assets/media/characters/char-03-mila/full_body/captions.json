@@ -1,0 +1,29 @@
+{
+  "char-03-mila_view-front_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: FRONT (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: FRONT (rozbudowa)",
+    "note": "New expansion front view in canonical v01 Painterly Ink 2D style, generated only from assets/media/characters/ references (char-03-mila-v01 + ink3d portrait). Twin boxer braids, cream-crimson tracksuit, whistle, fingerless gloves, stopwatch. Footwear completed conservatively (white-red trainers) because source crops below the knees. QC note: pose keeps source hand-on-hip instead of fully neutral - accepted as usable front view, candidate for neutral regeneration. QC PASS WITH NOTE 2026-12-06.",
+    "note_pl": "Nowy widok front rozbudowy w stylu v01 Malarski tusz 2D, tylko z referencji assets/media/characters/. Dwa warkocze bokserskie, kremowo-karmazynowy dres, gwizdek, rekawiczki, stoper. Obuwie uzupelnione zachowawczo (bialo-czerwone sportowe), bo zrodlo kadruje ponizej kolan. Uwaga QC: poza zachowuje reke na biodrze ze zrodla zamiast w pelni neutralnej - zaakceptowano jako uzyteczny widok front, kandydat do regeneracji neutralnej. QC PASS Z UWAGA 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_view-back_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: BACK (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: BACK / tyl (rozbudowa)",
+    "note": "Back view: twin boxer braids down the back, cream-crimson tracksuit back panels and red stripes, track trousers, trainers. QC PASS 2026-12-06. Left/right profiles still pending (next batch).",
+    "note_pl": "Widok od tylu: dwa warkocze bokserskie na plecach, tyl kremowo-karmazynowego dresu i czerwone paski, spodnie dresowe, buty sportowe. QC PASS 2026-12-06. Profile lewy/prawy nadal oczekuja (nastepna partia).",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_turnaround-2views-partial_board.jpg": {
+    "title": "Mila Kowalczyk - Partial Board FRONT+BACK (Expansion)",
+    "title_pl": "Mila Kowalczyk - plansza czesciowa FRONT+TYL (rozbudowa)",
+    "note": "Partial contact board assembled 2026-12-06 from the two new views so far. Profiles pending - do not use as complete turnaround yet. Assembly only.",
+    "note_pl": "Czesciowa plansza zlozona 2026-12-06 z dwoch dotychczasowych widokow. Profile oczekuja - nie uzywac jeszcze jako kompletnego turnaroundu. Wylacznie zlozenie.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  }
+}
