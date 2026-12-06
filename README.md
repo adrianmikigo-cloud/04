@@ -12,6 +12,7 @@ history — and that someone has been erasing parts of it for seventy years.
 | What | URL |
 |---|---|
 | Portfolio (GitHub Pages) | https://adrianmikigo-cloud.github.io/04/ |
+| Visual catalog & slider (new graphics) | https://adrianmikigo-cloud.github.io/04/catalog.html |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -23,6 +24,8 @@ repository.
 ```
 WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
+├── catalog.html                  # auto-synced slider with descriptions, latest art & 4-mode visual catalog
+├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── README.md                     # this file
 ├── assets/
 │   ├── css/site.css              # dark cinematic design system, responsive
