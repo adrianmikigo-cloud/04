@@ -379,10 +379,10 @@ A single static page with hash navigation — no routing server needed, works on
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
 | **Total (`assets/img/`)** | **182** | |
-| Auto-linked act & scene media | 56 (+5 MP4) | `assets/media/acts/act-1…3/` (`44` + 5 MP4 / `7` / `5`; incl. `39` scene-linked Act I shots + 5 MP4 across Ep 1–3) |
+| Auto-linked act & scene media | 57 (+6 MP4) | `assets/media/acts/act-1…3/` (`45` + 6 MP4 / `7` / `5`; incl. `40` scene-linked Act I shots + 6 MP4 across Ep 1–3) |
 | Series logo proposals & boards | 41 | `assets/media/logos/` (selected Style #02 frameless pack: 4 dark + 8 true 32-bit RGBA transparent PNGs + 20 R1/R2 proposals + 9 composed boards incl. `board-09` RGBA showcase & Mega 20) |
 | Character casting sheets (Rounds 1 & 2) | 27 | `assets/media/characters/` (5 main heroes × 4 unified style candidates `896×1200` PNG: A `v01-painterly-ink`, B `v02-cinema-3d`, C `v03-arcane-painted`, D `v04-anime-europa` + 7 comparison & team lineup boards `board-char-01..07.jpg`) |
-| **Combined portfolio frames** | **306** (+5 MP4) | All full-resolution originals (`311` items in `catalog.html`) |
+| **Combined portfolio frames** | **307** (+6 MP4) | All full-resolution originals (`313` items in `catalog.html`) |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
