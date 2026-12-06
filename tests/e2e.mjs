@@ -25,7 +25,7 @@ const check = (name, cond, detail = '') => {
 };
 
 const html = await (await fetch(BASE + 'index.html')).text();
-const dom = new JSDOM(html.replace(/<script[^>]*src="assets\/js\/site\.js"[^>]*><\/script>/, ''), {
+const dom = new JSDOM(html.replace(/<script[^>]*src="assets\/js\/site\.js[^"]*"[^>]*><\/script>/, ''), {
   url: BASE + 'index.html',
   pretendToBeVisual: true,
 });
