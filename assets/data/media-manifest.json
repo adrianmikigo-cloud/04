@@ -1,7 +1,7 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-06T11:16:48Z",
+  "lastAdded": "2026-12-06T11:24:40Z",
   "counts": {
     "totalImages": 45,
     "totalVideos": 1,
@@ -19,7 +19,7 @@
     "1": {
       "images": [
         {
-          "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.jpg",
+          "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "width": 1600,
           "height": 672,
@@ -28,7 +28,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "05",
-          "added": "2026-12-06T11:16:48Z"
+          "added": "2026-12-06T11:24:40Z"
         },
         {
           "src": "assets/media/acts/act-1/act1-ep01-tram-interior.png",
@@ -483,7 +483,7 @@
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
-          "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.jpg",
+          "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "act": 1,
           "episode": 1,
           "scene": "tram-chase",
@@ -614,7 +614,7 @@
       "act": 1,
       "images": [
         {
-          "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.jpg",
+          "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "width": 1600,
           "height": 672,
@@ -623,7 +623,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "05",
-          "added": "2026-12-06T11:16:48Z"
+          "added": "2026-12-06T11:24:40Z"
         },
         {
           "src": "assets/media/acts/act-1/act1-ep01-tram-interior.png",
@@ -789,7 +789,7 @@
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
-          "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.jpg",
+          "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "act": 1,
           "episode": 1,
           "scene": "tram-chase",
@@ -1229,7 +1229,7 @@
       "pattern": "a01-e01-s01-01-slug.png",
       "images": [
         {
-          "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.jpg",
+          "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "width": 1600,
           "height": 672,
@@ -1238,7 +1238,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "05",
-          "added": "2026-12-06T11:16:48Z"
+          "added": "2026-12-06T11:24:40Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-boarding-the-four.png",
@@ -1320,7 +1320,7 @@
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
-          "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.jpg",
+          "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "act": 1,
           "episode": 1,
           "scene": "tram-chase",
@@ -1713,7 +1713,7 @@
   },
   "latest": [
     {
-      "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.jpg",
+      "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
       "title": "Act1 e01 s01 05 the unmapped bridge",
       "width": 1600,
       "height": 672,
@@ -1722,7 +1722,7 @@
       "scene": "tram-chase",
       "sceneNumber": "01",
       "shot": "05",
-      "added": "2026-12-06T11:16:48Z"
+      "added": "2026-12-06T11:24:40Z"
     },
     {
       "src": "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-04-recording-the-silence.png",

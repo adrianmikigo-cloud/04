@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="pl" href="https://adrianmikigo-cloud.github.io/04/catalog.html?lang=pl" />
     <link rel="alternate" hreflang="en" href="https://adrianmikigo-cloud.github.io/04/catalog.html?lang=en" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/catalog.css?v=202612066" />
+    <link rel="stylesheet" href="assets/css/catalog.css?v=202612067" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Przejdź do treści</a>
@@ -115,6 +115,7 @@
 
               <figure class="stage-frame" id="sliderFrame">
                 <img id="sliderImg" alt="" decoding="async" fetchpriority="high" />
+                <video id="sliderVideo" playsinline muted controls preload="metadata" hidden></video>
               </figure>
 
               <button type="button" class="stage-arrow stage-next" id="sliderNext" aria-label="Następny kadr" data-i18n-aria="slider.next">
@@ -320,6 +321,7 @@
 
         <figure class="lb-stage">
           <img id="lbImage" alt="" decoding="async" />
+          <video id="lbVideo" playsinline muted controls preload="metadata" hidden></video>
         </figure>
 
         <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Następne zdjęcie">
@@ -337,6 +339,6 @@
       </div>
     </div>
 
-    <script type="module" src="assets/js/catalog.js?v=202612066"></script>
+    <script type="module" src="assets/js/catalog.js?v=202612067"></script>
   </body>
 </html>

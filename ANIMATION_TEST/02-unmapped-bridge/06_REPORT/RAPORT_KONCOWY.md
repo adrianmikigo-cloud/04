@@ -3,8 +3,10 @@
 Język: PL · Data: 2026-12-06 · Gałąź: `arena/47fbe256-04` · Weryfikacja: `05_RENDER/verification.json` · Provenance: `05_RENDER/PROVENANCE.md`
 
 ## 1. Zakres i źródło
-- Pojedyncza scena **a01-e01-s01-05** (nocny tramwaj na moście do Widma-Mostu, panorama Warszawy, Pałac Kultury i Most-Widmo).
-- Źródło: **załącznik autora w czacie** (JPEG 1600×672). Kadr **nie istnieje w repo** `assets/img/**`; kopia mastera + SHA-256 w `used_masters/`.
+- Rewizja **v2** (re-render z bezstratnego PNG)
+
+Pojedyncza scena **a01-e01-s01-05** (nocny tramwaj na moście do Widma-Mostu, panorama Warszawy, Pałac Kultury i Most-Widmo).
+- Źródło: **załącznik autora w czacie** (PNG 1600×672) — byte-identyczny z planszą repo `assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png`. Kopia mastera + SHA-256 w `used_masters/`.
 - Zakres świadomie **zwężony do jednego ujęcia 6,0 s** — nie jest to 25–30 s sekwencja (wzorzec Testu 01); pełny montaż odcinka to Test 03 (z dźwiękiem i kartą odcinka).
 
 ## 2. Narzędzia i blokady (uczciwie)
@@ -19,8 +21,8 @@ Język: PL · Data: 2026-12-06 · Gałąź: `arena/47fbe256-04` · Weryfikacja: 
 
 ## 4. Statistyki
 - 144 klatki @ 24 fps · 6,00 s · 1920×1080 (aktywny obraz 1920×806; letterbox 137 px góra/dół) oraz wariant natywny 1600×672 (aspekt 2,381:1 bez pasów).
-- MAE kolejnych klatek: min 0,0 / mediana 0,35 / max 0,93 (0–255). Zero klatek prawie-czarnych (mean<8). Klatki 141–143 identyczne (sub-pikselowy dojazd easingu — „miękki postój”).
-- Kadr 0 ≡ master (max diff 0 przed enkodem). Po H.264: max diff 20.
+- MAE kolejnych klatek (natywny encode): min 0,0065 / mediana 0,45 / max 1,33 (0–255). Zero klatek prawie-czarnych (mean<8); brak kolejnych klatek bitowo-identycznych po CRF 16.
+- Kadr 0 złożony z pikseli mastera; po H.264: średni błąd 3,89, max 57 (0–255) — najjaśniejsze piksele (iskra, okna).
 - Kodowanie: libx264 High, CRF 16, yuv420p, BT.709, +faststart. Audio: AAC-LC cisza 48 kHz stereo 192 kb/s (film niemy) lub wariant `_silent`.
 
 ## 5. Weryfikacja (wykonana)
