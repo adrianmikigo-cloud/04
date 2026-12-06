@@ -263,10 +263,22 @@ const UI = {
     "teaser.openAria": "View teaser frame {title} full size",
     "teasers.cta": "Open in the scenario library",
     "library.episode": "Episode",
+    "library.epShort": "Ep",
+    "library.sceneShort": "Sc.",
     "library.goal": "Goal",
     "library.conflict": "Conflict",
     "library.turn": "Turning point",
     "library.cast": "Cast",
+    "library.filterAria": "Filter scenario library by act and episode",
+    "library.allActs": "All acts",
+    "library.allEps": "All episodes",
+    "library.withMedia": "With extra frames ({n})",
+    "library.summary": "{shown} scenes · {linked} auto-linked frames",
+    "library.framesBadge": "+{n} frames",
+    "library.framesLabel": "Scene frames ({n})",
+    "library.dropLabel": "Auto-media folder & name",
+    "library.openShot": "Open shot {title} in scene dossier",
+    "library.empty": "No scenes match this filter.",
     "scene.fullScenario": "Full screenplay (Markdown)",
     "scene.readFull": "Read the full scene",
     "act.word": "Act",
@@ -276,8 +288,10 @@ const UI = {
     "act.counts": "{v} videos · {i} images",
     "act.episodeList": "Episodes in this act",
     "act.themes": "Themes",
-    "act.mediaHint": "New frames and clips for this act appear here automatically — drop files into assets/media/acts/act-{n}/ and they publish with the next deploy.",
+    "act.mediaHint": "New frames and clips appear here and in the matching Scenario library scene automatically — drop files into assets/media/acts/act-{n}/ (or subfolder epEE-scSS-scene-id/ named a0{n}-eEE-sSS-KK-slug.png) and they publish on the next deploy.",
     "act.openAria": "Open Act {n}: {title}",
+    "act.openImageAria": "Open act frame {title} full size",
+    "act.sceneLink": "Ep {ep} · Sc. {sc}",
   },
   pl: {
     "meta.title": "WARSAW FIVE — serial animowany · rozwój wizualny",
@@ -446,10 +460,22 @@ const UI = {
     "teaser.openAria": "Zobacz kadr zajawki {title} w pełnym rozmiarze",
     "teasers.cta": "Otwórz w bibliotece scenariusza",
     "library.episode": "Odcinek",
+    "library.epShort": "Odc.",
+    "library.sceneShort": "Sc.",
     "library.goal": "Cel",
     "library.conflict": "Konflikt",
     "library.turn": "Punkt zwrotny",
     "library.cast": "Obsada",
+    "library.filterAria": "Filtruj bibliotekę scenariusza po akcie i odcinku",
+    "library.allActs": "Wszystkie akty",
+    "library.allEps": "Wszystkie odcinki",
+    "library.withMedia": "Z dodanymi kadrami ({n})",
+    "library.summary": "{shown} scen · {linked} powiązanych kadrów",
+    "library.framesBadge": "+{n} kadrów",
+    "library.framesLabel": "Kadry sceny ({n})",
+    "library.dropLabel": "Folder i nazwa auto-kadrów",
+    "library.openShot": "Otwórz kadr {title} w dossier sceny",
+    "library.empty": "Brak scen spełniających ten filtr.",
     "scene.fullScenario": "Pełny scenariusz (Markdown)",
     "scene.readFull": "Przeczytaj pełną scenę",
     "act.word": "Akt",
@@ -459,8 +485,10 @@ const UI = {
     "act.counts": "{v} wideo · {i} obrazów",
     "act.episodeList": "Odcinki w tym akcie",
     "act.themes": "Motywy",
-    "act.mediaHint": "Nowe kadry i klipy dla tego aktu pojawią się tu automatycznie — wrzuć pliki do folderu assets/media/acts/act-{n}/, a opublikują się przy kolejnym wdrożeniu.",
+    "act.mediaHint": "Nowe kadry i klipy pojawią się tu oraz przy odpowiedniej scenie w Bibliotece scenariusza automatycznie — wrzuć pliki do assets/media/acts/act-{n}/ (lub podfolderu epEE-scSS-id-sceny/ o nazwie a0{n}-eEE-sSS-KK-opis.png), a opublikują się przy kolejnym wdrożeniu.",
     "act.openAria": "Otwórz akt {n}: {title}",
+    "act.openImageAria": "Otwórz kadr aktu {title} w pełnym rozmiarze",
+    "act.sceneLink": "Odc. {ep} · Sc. {sc}",
   },
 };
 
@@ -1072,35 +1100,250 @@ function renderTeasers() {
     .join('');
 }
 
+const LIB_FILTER = { act: 'all', ep: 'all', mediaOnly: false };
+
+const pad2 = (n) => String(Number(n) || 0).padStart(2, '0');
+
+/** Auto-linked multimedia for one scene from assets/data/media-manifest.json. */
+function sceneMedia(s) {
+  const bucket = (MEDIA && MEDIA.scenes && MEDIA.scenes[s.id]) || {};
+  return {
+    images: Array.isArray(bucket.images) ? bucket.images : [],
+    videos: Array.isArray(bucket.videos) ? bucket.videos : [],
+  };
+}
+
+/** Canonical folder & file-name template for dropping auto-linked scene media. */
+function sceneDropSpec(s) {
+  const act = actNumberOfScene(s);
+  const ep = s.episode != null ? pad2(s.episode) : '00';
+  const num = s.number != null && String(s.number).trim() ? pad2(s.number) : '00';
+  return {
+    act,
+    ep,
+    num,
+    folder: `assets/media/acts/act-${act}/ep${ep}-sc${num}-${s.id}/`,
+    pattern: `a${pad2(act)}-e${ep}-s${num}-01-slug.png`,
+  };
+}
+
+function mediaTitle(im) {
+  return (LANG === 'pl' && im.title_pl) ? im.title_pl : (im.title || '');
+}
+
+function mediaNote(im) {
+  return (LANG === 'pl' && im.note_pl) ? im.note_pl : (im.note || '');
+}
+
+function mediaCode(im) {
+  const parts = [];
+  if (im.act != null) parts.push('A' + pad2(im.act));
+  if (im.episode != null) parts.push('E' + pad2(im.episode));
+  if (im.sceneNumber) parts.push('S' + pad2(im.sceneNumber));
+  if (im.shot) parts.push(pad2(im.shot));
+  return parts.join('·');
+}
+
+function mediaToEntry(im, fallbackCaption, category) {
+  const note = mediaNote(im);
+  const code = mediaCode(im);
+  const caption = [code, note || fallbackCaption].filter(Boolean).join(' · ');
+  return {
+    key: im.src,
+    title: mediaTitle(im),
+    caption,
+    category,
+    thumb: im.src,
+    thumb2x: im.src,
+    webp: im.src,
+    src: im.src,
+    width: im.width || 1600,
+    height: im.height || 672,
+  };
+}
+
+function renderLibraryFilters() {
+  const bar = $('#libraryFilters');
+  if (!bar || !DATA) return;
+  const scenes = DATA.scenes || [];
+  const acts = actsData();
+  const withMediaCount = scenes.filter((s) => {
+    const m = sceneMedia(s);
+    return m.images.length > 0 || m.videos.length > 0;
+  }).length;
+  const epSet = new Set(scenes.map((s) => Number(s.episode)).filter((n) => Number.isFinite(n) && n > 0));
+  const eps = [...epSet].sort((a, b) => a - b);
+  const epHasMedia = new Set(
+    scenes
+      .filter((s) => {
+        const m = sceneMedia(s);
+        return m.images.length > 0 || m.videos.length > 0;
+      })
+      .map((s) => Number(s.episode))
+  );
+
+  const actBtns = [
+    `<button type="button" class="lib-filter-btn" data-lib-act="all" aria-pressed="${LIB_FILTER.act === 'all'}">${esc(t('library.allActs'))}</button>`,
+    ...acts.map((a) => {
+      const n = String(a.number);
+      return `<button type="button" class="lib-filter-btn" data-lib-act="${esc(n)}" aria-pressed="${LIB_FILTER.act === n}">${esc(t('act.word'))} ${roman(Number(n))}</button>`;
+    }),
+  ].join('');
+
+  const mediaToggle = `<button type="button" class="lib-filter-btn lib-filter-accent" data-lib-media="1" aria-pressed="${LIB_FILTER.mediaOnly}">${esc(t('library.withMedia', { n: withMediaCount }))}</button>`;
+
+  const epBtns = [
+    `<button type="button" class="lib-ep-btn" data-lib-ep="all" aria-pressed="${LIB_FILTER.ep === 'all'}">${esc(t('library.allEps'))}</button>`,
+    ...eps.map((ep) => {
+      const k = String(ep);
+      const hasM = epHasMedia.has(ep);
+      return `<button type="button" class="lib-ep-btn${hasM ? ' has-media' : ''}" data-lib-ep="${esc(k)}" aria-pressed="${LIB_FILTER.ep === k}">${esc(t('library.epShort'))} ${ep}</button>`;
+    }),
+  ].join('');
+
+  bar.innerHTML = `
+    <div class="library-filter-row">
+      <div class="library-filter-group">${actBtns}${mediaToggle}</div>
+      <p class="library-summary" id="librarySummary"></p>
+    </div>
+    <div class="library-ep-row">${epBtns}</div>
+  `;
+}
+
+function applyLibraryFilter() {
+  const list = $('#libraryList');
+  if (!list) return;
+  const cards = [...list.querySelectorAll('.library-card')];
+  let shown = 0;
+  let linked = 0;
+  cards.forEach((card) => {
+    const matchAct = LIB_FILTER.act === 'all' || card.dataset.sceneAct === LIB_FILTER.act;
+    const matchEp = LIB_FILTER.ep === 'all' || card.dataset.episode === LIB_FILTER.ep;
+    const count = Number(card.dataset.mediaCount || '0');
+    const matchMedia = !LIB_FILTER.mediaOnly || count > 0;
+    const vis = matchAct && matchEp && matchMedia;
+    card.hidden = !vis;
+    if (vis) {
+      shown++;
+      linked += count;
+    }
+  });
+  const sum = $('#librarySummary');
+  if (sum) sum.textContent = t('library.summary', { shown, linked });
+  const empty = $('#libraryEmpty');
+  if (empty) empty.hidden = shown > 0;
+}
+
+function wireLibraryFilters() {
+  document.addEventListener('click', (e) => {
+    const target = /** @type {HTMLElement} */ (e.target);
+    const actBtn = target.closest('[data-lib-act]');
+    if (actBtn) {
+      LIB_FILTER.act = actBtn.getAttribute('data-lib-act') || 'all';
+      LIB_FILTER.ep = 'all';
+      renderLibraryFilters();
+      applyLibraryFilter();
+      return;
+    }
+    const epBtn = target.closest('[data-lib-ep]');
+    if (epBtn) {
+      LIB_FILTER.ep = epBtn.getAttribute('data-lib-ep') || 'all';
+      if (LIB_FILTER.ep !== 'all') {
+        const match = (DATA && DATA.scenes || []).find((s) => String(s.episode) === LIB_FILTER.ep);
+        if (match) LIB_FILTER.act = String(actNumberOfScene(match));
+      }
+      renderLibraryFilters();
+      applyLibraryFilter();
+      return;
+    }
+    const mediaBtn = target.closest('[data-lib-media]');
+    if (mediaBtn) {
+      LIB_FILTER.mediaOnly = !LIB_FILTER.mediaOnly;
+      renderLibraryFilters();
+      applyLibraryFilter();
+      return;
+    }
+    const anchor = target.closest('a[href^="#library-"]');
+    if (anchor) {
+      const id = (anchor.getAttribute('href') || '').slice(1);
+      const card = id ? document.getElementById(id) : null;
+      if (card && card.hidden) {
+        LIB_FILTER.act = 'all';
+        LIB_FILTER.ep = 'all';
+        LIB_FILTER.mediaOnly = false;
+        renderLibraryFilters();
+        applyLibraryFilter();
+      }
+    }
+  });
+}
+
 function renderLibrary() {
   const list = $('#libraryList');
   if (!list || !DATA) return;
+  renderLibraryFilters();
   const ordered = [...DATA.scenes].sort((a, b) => (a.episode || 99) - (b.episode || 99));
   list.innerHTML = ordered
     .map((s) => {
       const chips = castChips(s);
-      return `<article class="library-card reveal" id="library-${esc(s.id)}">
-        <div class="library-media" data-art="scene:${esc(s.id)}" tabindex="0" role="button"
-          aria-label="${esc(t('scene.viewFrame', { title: s.title }))}">
-          ${fill(s.file, {
-            alt: s.title + ' — ' + s.caption,
-            sizes: '(max-width: 900px) 92vw, 34vw',
-          })}
+      const actNum = actNumberOfScene(s);
+      const sm = sceneMedia(s);
+      const extraTotal = sm.images.length + sm.videos.length;
+      const spec = sceneDropSpec(s);
+      const stripHtml = sm.images.length
+        ? `<div class="library-strip-wrap">
+            <p class="library-strip-label">${esc(t('library.framesLabel', { n: sm.images.length }))}</p>
+            <div class="library-strip">
+              ${sm.images
+                .map((im, idx) => {
+                  const title = mediaTitle(im);
+                  const w = im.width ? ` width="${im.width}"` : '';
+                  const h = im.height ? ` height="${im.height}"` : '';
+                  const shotTag = im.shot ? `<span class="library-shot-num">${esc(im.shot)}</span>` : '';
+                  return `<button type="button" class="library-thumb" data-art="scene:${esc(s.id)}:${idx + 1}"
+                    aria-label="${esc(t('library.openShot', { title }))}" title="${esc(title)}">
+                    <img src="${esc(im.src)}" alt="${esc(title)}"${w}${h} loading="lazy" decoding="async">
+                    ${shotTag}
+                  </button>`;
+                })
+                .join('')}
+            </div>
+          </div>`
+        : '';
+      const vidsHtml = sm.videos.length
+        ? `<div class="library-videos">${sm.videos.map(actVideoHtml).join('')}</div>`
+        : '';
+      const packTotal = 1 + sm.images.length + (s.characters ? s.characters.length : 0);
+      const openLabel = sm.images.length ? `${t('scene.open')} (${packTotal})` : t('scene.open');
+      return `<article class="library-card reveal" id="library-${esc(s.id)}" data-scene-act="${actNum}" data-episode="${esc(s.episode ?? '')}" data-media-count="${extraTotal}">
+        <div class="library-media-col">
+          <div class="library-media" data-art="scene:${esc(s.id)}" tabindex="0" role="button"
+            aria-label="${esc(t('scene.viewFrame', { title: s.title }))}">
+            ${fill(s.file, {
+              alt: s.title + ' — ' + s.caption,
+              sizes: '(max-width: 900px) 92vw, 34vw',
+            })}
+            ${extraTotal > 0 ? `<span class="library-frame-badge">${esc(t('library.framesBadge', { n: extraTotal }))}</span>` : ''}
+          </div>
+          ${stripHtml}
+          ${vidsHtml}
         </div>
         <div class="library-body">
-          <p class="library-meta">${actLink(s)} · ${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
+          <p class="library-meta">${actLink(s)} · ${t('library.episode')} ${esc(s.episode ?? '')}${s.number ? ` · ${esc(t('library.sceneShort'))} ${esc(pad2(s.number))}` : ''}${s.location ? ' · ' + esc(s.location) : ''}</p>
           <h3 class="library-title">${esc(s.title)}</h3>
           <p class="library-synopsis">${esc(s.synopsis || s.caption || '')}</p>
           ${beatsHtml(s, 'library-beats')}
           <blockquote class="library-teaser">${esc(s.teaser || '')}</blockquote>
           ${chips ? `<div class="library-cast" aria-label="${esc(t('library.cast'))}">${chips}</div>` : ''}
           ${s.script ? `<details class="scene-full"><summary>${t('scene.readFull')}</summary>${scriptHtml(s)}</details>` : ''}
-          <button type="button" class="scene-open" data-art="scene:${esc(s.id)}">${t('scene.open')}</button>
+          <button type="button" class="scene-open" data-art="scene:${esc(s.id)}">${openLabel}</button>
+          <p class="library-drop"><span>${esc(t('library.dropLabel'))}:</span> <code>${esc(spec.folder)}${esc(spec.pattern)}</code></p>
           <p class="scene-doclink"><a class="text-link" href="${LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md'}" data-scenario-doc>${t('scene.fullScenario')}</a></p>
         </div>
       </article>`;
     })
     .join('');
+  applyLibraryFilter();
 }
 
 /* ---------- render: acts ------------------------------------------------- */
@@ -1229,7 +1472,20 @@ function renderActDetail() {
       </figure>`)
     .join('');
   const imagesHtml = media.images
-    .map((im) => `<figure class="act-media-item"><img src="${esc(im.src)}" alt="${esc(im.title || '')}" loading="lazy" decoding="async"><figcaption>${esc(im.title || '')}</figcaption></figure>`)
+    .map((im, idx) => {
+      const title = mediaTitle(im);
+      const w = im.width ? ` width="${im.width}"` : '';
+      const h = im.height ? ` height="${im.height}"` : '';
+      const sceneTag = im.scene && im.episode != null && im.sceneNumber
+        ? `<a class="act-scene-tag" href="#library-${esc(im.scene)}">${esc(t('act.sceneLink', { ep: im.episode, sc: pad2(im.sceneNumber) }))}</a> `
+        : (im.episode != null ? `<span class="act-ep-tag">${esc(t('library.epShort'))} ${esc(im.episode)}</span> ` : '');
+      return `<figure class="act-media-item">
+        <div class="act-media-frame" data-art="actimg:${n}:${idx}" tabindex="0" role="button" aria-label="${esc(t('act.openImageAria', { title }))}">
+          <img src="${esc(im.src)}" alt="${esc(title)}"${w}${h} loading="lazy" decoding="async">
+        </div>
+        <figcaption>${sceneTag}${esc(title)}</figcaption>
+      </figure>`;
+    })
     .join('');
   const videosHtml = media.videos.map(actVideoHtml).join('');
   const imageCount = media.stills.length + media.images.length;
@@ -1506,11 +1762,14 @@ function lbStep(dir) {
   lbShow(LB.index + dir);
 }
 
-/** Graphics segmented to one scene: the scene still plus portraits of its cast. */
+/** Graphics segmented to one scene: hero still, auto-linked scene frames, then cast portraits. */
 function scenePack(s) {
   const byId = {};
   [...DATA.characters, ...(DATA.supporting || [])].forEach((c) => { byId[c.id] = c; });
   const still = entry(s.file, s.title, s.act + ' · ' + (s.location || ''), 'Scenes');
+  const linked = sceneMedia(s).images.map((im) =>
+    mediaToEntry(im, s.title + (s.location ? ' · ' + s.location : ''), 'Scenes')
+  );
   const cast = (s.characters || [])
     .map((id) => byId[id])
     .filter(Boolean)
@@ -1520,7 +1779,7 @@ function scenePack(s) {
       c.role + (c.epithet ? ' · ' + c.epithet : ''),
       'Scenes'
     ));
-  return [still, ...cast];
+  return [still, ...linked, ...cast];
 }
 
 /** The scene dossier rendered in the lightbox side panel. */
@@ -1538,7 +1797,7 @@ function sceneInfo(s) {
 
 /** Resolve a data-art token ("portrait:zosia") to { items, index, title }. */
 function collectionFor(token) {
-  const [kind, id] = token.split(':');
+  const [kind, id, subIdx] = token.split(':');
   const c = DATA.characters.find((x) => x.id === id);
   const loc = DATA.locations.find((x) => x.id === id);
   const sc = DATA.scenes.find((x) => x.id === id);
@@ -1627,7 +1886,19 @@ function collectionFor(token) {
     return { items, index: DATA.locations.indexOf(loc) };
   }
   if (kind === 'scene' && sc) {
-    return { items: scenePack(sc), index: 0, info: sceneInfo(sc) };
+    const items = scenePack(sc);
+    const idx = subIdx != null ? Math.max(0, Math.min(Number(subIdx) || 0, items.length - 1)) : 0;
+    return { items, index: idx, info: sceneInfo(sc) };
+  }
+  if (kind === 'actimg') {
+    const actObj = actByNumber(id);
+    if (actObj) {
+      const m = actMedia(actObj);
+      const actLabel = `${t('act.word')} ${roman(Number(actObj.number))}`;
+      const items = m.images.map((im) => mediaToEntry(im, actLabel + (actObj.title ? ' · ' + actObj.title : ''), 'Scenes'));
+      const idx = Math.max(0, Math.min(Number(subIdx) || 0, Math.max(0, items.length - 1)));
+      return { items, index: idx };
+    }
   }
   if (kind === 'concept' && ca) {
     const items = DATA.conceptArt.filter((x) => !x.pending).map((x) => entry(x.file || 'concept-art/' + x.id + '.png', x.title, x.note, 'Concept art'));
@@ -1812,7 +2083,7 @@ function wireNav() {
   // Act cards + act labels → open that act (delegated, survives re-renders)
   document.addEventListener('click', (e) => {
     if (!(e.target instanceof HTMLElement)) return;
-    const btn = e.target.closest('[data-act]');
+    const btn = e.target.closest('button[data-act], a[data-act]');
     if (!btn) return;
     selectAct(btn.dataset.act);
     nav?.classList.remove('is-open');
@@ -1921,6 +2192,7 @@ async function boot() {
   renderAll();
 
   wireNav();
+  wireLibraryFilters();
   wireLightbox();
   document.body.dataset.ready = 'true';
 }

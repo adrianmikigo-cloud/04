@@ -3,7 +3,7 @@
 Powtarzalny przewodnik produkcyjny dla kolejnych paczek grafik do portfolio **WARSAW FIVE**.
 Trzyma spójny styl wizualny, rozpoznawalność postaci, dokładne formaty plików i pełną synchronizację ze stroną.
 
-> **Preferowany tryb pracy (domyślny):** **paczki 5–10 grafik bez wybierania wariantów** (`offer_options: false`), następnie szybki przegląd jakości (QC) i regeneracja wyłącznie wskazanych kadrów. Jeśli w danej sesji użytkownik poprosi o warianty, przełączamy na 2 kandydatów na kadr.
+> **Preferowany tryb pracy (domyślny):** **paczki 5–9 grafik na turę bez wybierania wariantów** (`offer_options: false`), następnie szybki przegląd jakości (QC) i regeneracja wyłącznie wskazanych kadrów. Limit generatora to **10 wywołań na jedną turę** — przy paczce 10 grafik poprawki QC przesuwają 1–2 ostatnie kadry do kolejnej wiadomości. Jeśli użytkownik poprosi o warianty, przełączamy na 2 kandydatów na kadr.
 
 ---
 
@@ -159,7 +159,18 @@ Przed dodaniem pliku do `project.json` sprawdź każdy obraz:
 | Props | `props/prop-slug.png` | `props[]` |
 | Vehicles | `vehicles/vehicle-slug.png` | `vehicles[]` |
 | Supporting full-body | `characters/full-body/<slug>-full-body.png` | `supporting[]` |
-| Akty (auto-media) | `assets/media/acts/act-<1\|2\|3>/slug.png` | automatycznie → `tools/build_media.py` |
+| **Kadry sceny i aktu (auto-media)** | `assets/media/acts/act-<A>/ep<EE>-sc<SS>-<scene-id>/a<AA>-e<EE>-s<SS>-<KK>-<opis>.png` | **automatycznie** → `tools/build_media.py` (przypina się do `#acts`, `#library` i dossier sceny!) |
+| Media ogólne aktu (auto-media) | `assets/media/acts/act-<1\|2\|3>/act<A>-ep<EE>-<opis>.png` | automatycznie → `tools/build_media.py` |
+
+### Standard nazewnictwa auto-kadrów sceny (Odcinki 1–12)
+Format pliku: **`a{ACT:02d}-e{EP:02d}-s{SCENE:02d}-{SHOT:02d}-{slug}.png`**
+- `a01` = Akt I, `e01` = Odcinek 1, `s01` = Scena 01, `01` = numer ujęcia w scenie, `slug` = krótki angielski opis.
+- **Odcinek 1 (Akt I):**
+  - Scena 01 (*Nocny tramwaj*, `tram-chase`): `assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-slug.png`
+  - Scena 13 (*Stół w kuchni*, `kitchen-table`): `assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-slug.png`
+- Opcjonalny plik **`captions.json`** w tym samym folderze dodaje własne tytuły i opisy **PL/EN** (`title`, `title_pl`, `note`, `note_pl`). Bez niego tytuł powstaje sam z nazwy pliku (po odcięciu prefiksu `a01-e01-s01-01-`).
+- Dokładna ścieżka dla **każdej z 37 scen** jest też widoczna bezpośrednio na jej karcie w **Bibliotece scenariusza (`#library`)**.
+- Uwaga: `tools/build_media.py` używa wyłącznie biblioteki standardowej Pythona (bez Pillow), bo GitHub Actions uruchamia go przy każdym wdrożeniu na Pages.
 
 Przykładowy wpis w `assets/data/project.json` → `keyframes[]`:
 ```json
@@ -207,5 +218,7 @@ node tests/e2e.mjs http://127.0.0.1:8000/
 |---|---|---|---|---:|---:|
 | #1 | #4 | Scenes (dzieci + dorośli) | `scene-28` – `scene-37` | 10 | 128 (+23 extras) |
 | #2 | #5 | Keyframes | `keyframe-01` – `keyframe-10` | 10 | 161 |
-| #3 | 2026-12-06 | Keyframes | `keyframe-11` – `keyframe-20` | 10 | 171 |
-| #4 | 2026-12-06 | Keyframes (sekwencja otwarcia / Metro nocą → Scena 01) | `keyframe-21` – `keyframe-25` | 5 | 176 |
+| #3 | #8 | Keyframes | `keyframe-11` – `keyframe-20` | 10 | 171 |
+| #4 | #8 | Keyframes (sekwencja otwarcia / Metro nocą → Scena 01) | `keyframe-21` – `keyframe-25` | 5 | 176 |
+| #5 | 2026-12-06 | Auto-media Odc. 1 · Akt I (`ep01-sc01-tram-chase` + `ep01-sc13-kitchen-table`) | `a01-e01-s01-01..05`, `a01-e01-s13-01..05` | 10 | 176 (+27 media aktów/scen) |
+| #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..03` | 7 | 176 (+34 media aktów/scen) |
