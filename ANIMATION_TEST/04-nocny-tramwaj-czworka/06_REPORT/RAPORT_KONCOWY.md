@@ -48,7 +48,8 @@
 
 ## 3. Ile grafik przeanalizowano i co wykryto
 
-- **Całe repozytorium:** **751 plików mediów** w momencie audytu (`750` graficznych + `1` wideo z Testu 02), w tym **221 masterów** (PNG + referencyjne JPG; **+43** względem Testu 01) i **528** pochodnych WebP.
+- **Aktualizacja repo w trakcie produkcji:** podczas renderu i pakietowania do `main` wszedł równoległy **PR #24** z **7 nowymi kadrami wnętrza „czwórki” z 1948 r.** (`a01-e01-s01-06`, `-08`, `-09`, `-11`, `-13`, `-14`, `-15`) oraz **PR #25** (casting postaci). Ponieważ PR #24 zajął numer `s01-06`, kopia filmu w katalogu otrzymała dedykowany, bezkolizyjny slot **`a01-e01-s01-90-nocny-tramwaj-czworka`** (poza sekwencyjną numeracją grafik `01..15`). Nowe 7 plansz powstało już po zakończeniu separacji warstw Testu 04 i stanowi materiał na kolejny wariant wnętrza (§8).
+- **Całe repozytorium (migawka audytu na starcie testu):** **751 plików mediów** w momencie audytu (`750` graficznych + `1` wideo z Testu 02), w tym **221 masterów** (PNG + referencyjne JPG; **+43** względem Testu 01) i **528** pochodnych WebP.
 - **Klaster tramwajowy `LOC-04`:** **15 plików** (14 plansz `1600×672` + 1 plansza pojazdu `1408×768`) opisanych na **2 planszach kontaktowych** (`02_CONTACT_SHEETS/`).
 - **Wykryte duplikaty i relacje:**
   - **1 dokładny duplikat bajtowy:** `act1-e01-s01-05-the-unmapped-bridge.png` == `ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png` (SHA-256 identyczny, dHash = 0, SIFT 1352/1352).
@@ -170,4 +171,4 @@ Wszystkie poniższe asercje wykonuje `04_WORKING_FILES/package_deliverables.py` 
 1. **Test 05 — `LOC-03` Dachy Pragi i panorama Warszawy (zmierzch → noc → świt, odc. 4 / 12)** albo **`LOC-05` Warsztat Kuby i kuchnia na Pradze (odc. 1–2)**: oba klastry mają duże pokrycie nowymi planszami Aktu I i naturalny łuk świetlny (wygaszanie okien miasta w `act2-ep04-street-goes-dark` → panorama → świt nad PKiN w `act3-ep12-rooftop-dawn`).
 2. **Zwiększenie liczby sztywnych puppetów wielostawowych** tam, gdzie źródło ma wyraźnie odseparowane kończyny (np. gest wskazywania na antenie na dachu, podnoszenie latarki) — z tym samym buforem `extra_guard` i automatycznym testem maksymalnego kąta w 100% skali.
 3. **Dwuwarstwowe odbicia w szybach:** osobna warstwa jasnych odbić latarni przesuwana szybciej niż ciemne masy budynków w masce szkła — większa iluzja prędkości bez inpaintingu tła za oknem.
-4. **Ujęcie przygotowane pod publikację:** jeśli powstanie spójny kolorystycznie master „czwórki” na moście, ponowne uruchomienie `--render` + `package_deliverables.py` + `build_media.py` zajmie < 5 minut dzięki pełnej automatyzacji pipeline’u.
+4. **Wariant wnętrza z nowych 7 plansz PR #24:** `a01-e01-s01-06-the-five-aboard`, `-08-night-window-passing`, `-09-five-reflections`, `-11-river-below`, `-13-empty-car`, `-14-zosia-draws`, `-15-all-quiet` pozwalają zbudować dłuższy ciąg wnętrza „czwórki” z 1948 r. (odbicia w szybach, rzeka pod wagonem, pusty wagon); po ewentualnym dodaniu spójnego kolorystycznie mastera mostu ponowne uruchomienie `--render` + `package_deliverables.py` + `build_media.py` zajmie < 5 minut.

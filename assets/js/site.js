@@ -130,6 +130,13 @@ const UI = {
     "logos.singlesLabel": "Standalone files & transparent RGBA PNGs (1376×768)",
     "logos.cat": "Logo proposals",
     "logos.dlRgba": "Download PNG · RGBA ↓",
+    "chars.eyebrow": "Final character selection · Round 1 · 5 heroes × 2 unified styles",
+    "chars.title": "Character casting sheets: The Five (#01–#10)",
+    "chars.sub": "Two cohesive visual directions locking Zosia, Kuba, Mila, Antek, and Nina into one shared world (eliminating the earlier photorealistic vs Pixar drift): Style A — Painterly Ink 2D/2.5D (#01–#05, 5/5 locked) and Style B — Stylized Cinema 3D (#06–#10; Mila, Antek & Nina pure 3D, Kuba #07 flagged for pure-3D regen in Round 2). Click any frame to inspect full-screen.",
+    "chars.openSlider": "Open casting in slider →",
+    "chars.boardsLabel": "Comparison sheets",
+    "chars.singlesLabel": "Standalone character portraits (896×1200 PNG)",
+    "chars.cat": "Character casting",
     "hero.posterAria": "Season one poster",
     "hero.posterTag": "Season 01 · Poster",
     "hero.pieces": "pieces of art",
@@ -341,6 +348,13 @@ const UI = {
     "logos.singlesLabel": "Pojedyncze pliki i wersje przezroczyste RGBA (1376×768)",
     "logos.cat": "Propozycje logo",
     "logos.dlRgba": "Pobierz PNG · RGBA ↓",
+    "chars.eyebrow": "Wybór ostatecznych postaci · Runda 1 · 5 bohaterów × 2 spójne style",
+    "chars.title": "Casting postaci: Główna Piątka (#01–#10)",
+    "chars.sub": "Dwa spójne kierunki wizualne ujednolicające Zosię, Kubę, Milę, Antka i Ninę w jednym świecie (koniec z rozjazdem fotorealizm vs Pixar): Wariant A — Malarski tusz 2D/2.5D (#01–#05, spójność 5/5) oraz Wariant B — Kinowe 3D painterly (#06–#10; Mila, Antek i Nina czyste 3D, Kuba #07 oznaczony do regeneracji w Rundzie 2). Kliknij dowolną grafikę, aby powiększyć.",
+    "chars.openSlider": "Otwórz casting w sliderze →",
+    "chars.boardsLabel": "Plansze porównawcze",
+    "chars.singlesLabel": "Pojedyncze portrety kandydatów (896×1200 PNG)",
+    "chars.cat": "Casting postaci",
     "hero.posterAria": "Plakat pierwszego sezonu",
     "hero.posterTag": "Sezon 01 · Plakat",
     "hero.pieces": "dzieł sztuki",
@@ -1158,6 +1172,92 @@ function renderLogoBoards() {
             <figcaption class="logo-card-cap">
               <strong>${esc(pickTxt(im, 'title'))}</strong>
               ${im.transparent ? `<a class="logo-dl-pill" href="${esc(im.src)}" download>${esc(t('logos.dlRgba'))}</a>` : ''}
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
+}
+
+function renderCharBoards() {
+  const block = $('#charBoardsBlock');
+  if (!block) return;
+  const list = Array.isArray(MEDIA?.characters) ? MEDIA.characters : [];
+  if (!list.length) {
+    block.innerHTML = '';
+    block.hidden = true;
+    return;
+  }
+  block.hidden = false;
+  const pickTxt = (im, field) => (LANG === 'pl' ? (im[field + '_pl'] || im[field] || '') : (im[field] || im[field + '_pl'] || ''));
+  const boards = list
+    .map((im, idx) => ({ im, idx }))
+    .filter((x) => x.im.isBoard)
+    .sort((a, b) => (b.im.added || '').localeCompare(a.im.added || '') || a.im.src.localeCompare(b.im.src));
+  const singles = list
+    .map((im, idx) => ({ im, idx }))
+    .filter((x) => !x.im.isBoard)
+    .sort((a, b) => {
+      const cmpDate = (b.im.added || '').localeCompare(a.im.added || '');
+      if (cmpDate) return cmpDate;
+      const cmpVar = (a.im.variant || '').localeCompare(b.im.variant || '');
+      return cmpVar || a.im.src.localeCompare(b.im.src);
+    });
+  const heroBoard = boards[0];
+  const moreBoards = boards.slice(1);
+
+  block.innerHTML = `
+    <div class="logo-boards-head">
+      <div>
+        <p class="eyebrow">${esc(t('chars.eyebrow'))}</p>
+        <h3 class="logo-boards-title">${esc(t('chars.title'))}</h3>
+        <p class="logo-boards-sub">${esc(t('chars.sub'))}</p>
+      </div>
+      <a class="btn btn-primary" href="catalog.html?source=characters&amp;deck=characters">${esc(t('chars.openSlider'))}</a>
+    </div>
+    ${heroBoard ? `
+      <figure class="logo-hero-card reveal">
+        <div class="logo-card-frame" data-art="char:${heroBoard.idx}" tabindex="0" role="button"
+          aria-label="${esc(t('alt.viewFull', { name: pickTxt(heroBoard.im, 'title') }))}">
+          <img src="${esc(heroBoard.im.src)}" alt="${esc(pickTxt(heroBoard.im, 'title'))}"
+            width="${heroBoard.im.width || 3000}" height="${heroBoard.im.height || 2010}" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="logo-card-cap">
+          <strong>${esc(pickTxt(heroBoard.im, 'title'))}</strong>
+          <span>${esc(pickTxt(heroBoard.im, 'note'))}</span>
+        </figcaption>
+      </figure>
+    ` : ''}
+    ${moreBoards.length ? `
+      <p class="logo-strip-label">${esc(t('chars.boardsLabel'))} (${boards.length})</p>
+      <div class="logo-boards-row">
+        ${moreBoards.map(({ im, idx }) => `
+          <figure class="logo-mini-card reveal">
+            <div class="logo-card-frame" data-art="char:${idx}" tabindex="0" role="button"
+              aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
+              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 2640}" height="${im.height || 2120}" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="logo-card-cap">
+              <strong>${esc(pickTxt(im, 'title'))}</strong>
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>
+    ` : ''}
+    ${singles.length ? `
+      <p class="logo-strip-label">${esc(t('chars.singlesLabel'))} (${singles.length})</p>
+      <div class="logo-singles-grid">
+        ${singles.map(({ im, idx }) => `
+          <figure class="logo-mini-card reveal">
+            <div class="logo-card-frame" data-art="char:${idx}" tabindex="0" role="button"
+              aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
+              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 896}" height="${im.height || 1200}" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="logo-card-cap">
+              <strong>${esc(pickTxt(im, 'title'))}</strong>
             </figcaption>
           </figure>
         `).join('')}
@@ -2031,6 +2131,14 @@ function collectionFor(token) {
       return { items, index: idx };
     }
   }
+  if (kind === 'char') {
+    const list = Array.isArray(MEDIA?.characters) ? MEDIA.characters : [];
+    if (list.length) {
+      const items = list.map((im) => mediaToEntry(im, t('chars.cat'), 'Characters'));
+      const idx = Math.max(0, Math.min(Number(id) || 0, items.length - 1));
+      return { items, index: idx };
+    }
+  }
   if (kind === 'concept' && ca) {
     const items = DATA.conceptArt.filter((x) => !x.pending).map((x) => entry(x.file || 'concept-art/' + x.id + '.png', x.title, x.note, 'Concept art'));
     return { items, index: items.findIndex((_, i) => DATA.conceptArt.filter((x) => !x.pending)[i] === ca) };
@@ -2279,6 +2387,7 @@ function renderAll() {
   renderDuo('#conceptGrid', DATA.conceptArt, '', 'concept', t('cat.Concept art'));
   renderReference();
   renderLogoBoards();
+  renderCharBoards();
   renderProcess();
   renderGallery();
   wireReveals();

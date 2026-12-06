@@ -53,6 +53,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ACTS_ROOT = ROOT / "assets" / "media" / "acts"
 SCENES_ROOT = ROOT / "assets" / "media" / "scenes"
 LOGOS_ROOT = ROOT / "assets" / "media" / "logos"
+CHARS_ROOT = ROOT / "assets" / "media" / "characters"
 PROJECT_JSON = ROOT / "assets" / "data" / "project.json"
 OUT = ROOT / "assets" / "data" / "media-manifest.json"
 
@@ -130,6 +131,11 @@ def load_existing_added() -> dict[str, str]:
                 if isinstance(src, str) and isinstance(added, str) and added:
                     out[src] = added
     for it in prev.get("logos") or []:
+        src = it.get("src")
+        added = it.get("added")
+        if isinstance(src, str) and isinstance(added, str) and added and src not in out:
+            out[src] = added
+    for it in prev.get("characters") or []:
         src = it.get("src")
         added = it.get("added")
         if isinstance(src, str) and isinstance(added, str) and added and src not in out:
@@ -583,25 +589,81 @@ def main() -> int:
                 item["added"] = added_ts
             logos_out.append(item)
 
-    combined_images = all_images + logos_out
+    # Optional character casting explorations & comparison boards in assets/media/characters/
+    characters_out: list[dict] = []
+    if CHARS_ROOT.is_dir():
+        char_files = sorted(
+            (
+                p
+                for p in CHARS_ROOT.rglob("*")
+                if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in IMAGE_EXTS
+            ),
+            key=lambda p: (
+                0 if p.name.lower().startswith("board-") else 1,
+                natural_key(rel(p)),
+            ),
+        )
+        char_fallback_ts = (
+            max((file_mtime_iso(p) for p in char_files), default="")
+            if char_files
+            else ""
+        )
+        for p in char_files:
+            rp = rel(p)
+            caps = load_captions(p.parent, captions_cache)
+            cap = caps.get(p.name) or caps.get(p.stem) or {}
+            added_ts = cap.get("added") or prev_added.get(rp) or git_added.get(rp) or char_fallback_ts
+            is_board = (cap.get("group") == "board") or p.name.lower().startswith("board-")
+            item = {
+                "src": rp,
+                "title": cap.get("title") or title_from_name(p, strip_code=False),
+                "category": "character",
+                "isBoard": is_board,
+            }
+            if cap.get("title_pl"):
+                item["title_pl"] = cap["title_pl"]
+            if cap.get("note"):
+                item["note"] = cap["note"]
+            if cap.get("note_pl"):
+                item["note_pl"] = cap["note_pl"]
+            if cap.get("variant"):
+                item["variant"] = cap["variant"]
+            if cap.get("character"):
+                item["character"] = cap["character"]
+            if cap.get("group"):
+                item["group"] = cap["group"]
+            dims = read_image_size(p)
+            if dims:
+                item["width"], item["height"] = dims
+            if added_ts:
+                item["added"] = added_ts
+            characters_out.append(item)
+
+    combined_images = all_images + logos_out + characters_out
 
     # Newest-first feed powering catalog.html slider & "Latest graphics" shelf
     def latest_sort_key(it: dict):
         added = it.get("added") or ""
-        is_logo_board = 2 if (it.get("category") == "logo" and it.get("isBoard")) else (1 if it.get("category") == "logo" else 0)
+        cat = it.get("category") or ""
+        is_special_board = 2 if (cat in ("logo", "character") and it.get("isBoard")) else (1 if cat in ("logo", "character") else 0)
         has_scene = 1 if it.get("scene") else 0
         act = int(it.get("act") or 0)
         ep = int(it.get("episode") or 0)
         sc_ord = scene_order.get(it.get("scene") or "", -1)
         shot = int(it["shot"]) if str(it.get("shot") or "").isdigit() else 0
-        # For logos/boards sharing the same batch timestamp, keep ascending filename order (board-01 first)
-        logo_rank = 0
-        if it.get("category") == "logo":
+        # For logos/characters sharing the same batch timestamp, keep ascending order (board-01 first)
+        group_rank = 0
+        if cat == "logo":
             try:
-                logo_rank = len(logos_out) - logos_out.index(it)
+                group_rank = len(logos_out) - logos_out.index(it)
             except ValueError:
-                logo_rank = 0
-        return (added, is_logo_board, logo_rank, has_scene, act, ep, sc_ord, shot, it.get("src") or "")
+                group_rank = 0
+        elif cat == "character":
+            try:
+                group_rank = len(characters_out) - characters_out.index(it)
+            except ValueError:
+                group_rank = 0
+        return (added, is_special_board, group_rank, has_scene, act, ep, sc_ord, shot, it.get("src") or "")
 
     latest_images = sorted(combined_images, key=latest_sort_key, reverse=True)
     last_added = max((it.get("added") or "" for it in combined_images), default="")
@@ -614,6 +676,8 @@ def main() -> int:
         "linkedVideos": sum(len(v["videos"]) for v in linked_scenes.values()),
         "logos": len(logos_out),
         "logoBoards": sum(1 for x in logos_out if x.get("isBoard")),
+        "characters": len(characters_out),
+        "characterBoards": sum(1 for x in characters_out if x.get("isBoard")),
         "byAct": {k: len(acts_out[k]["images"]) for k in sorted(acts_out, key=lambda x: int(x))},
     }
 
@@ -624,13 +688,15 @@ def main() -> int:
         "counts": counts,
         "note": (
             "Generated by tools/build_media.py — do not edit by hand; drop files into "
-            "assets/media/acts/act-<n>/ (or subfolder ep<EE>-sc<SS>-<scene-id>/) or "
-            "assets/media/logos/ and regenerate (the Pages workflow does this on every deploy)."
+            "assets/media/acts/act-<n>/ (or subfolder ep<EE>-sc<SS>-<scene-id>/), "
+            "assets/media/logos/, or assets/media/characters/ and regenerate "
+            "(the Pages workflow does this on every deploy)."
         ),
         "acts": {k: acts_out[k] for k in sorted(acts_out, key=lambda x: int(x))},
         "episodes": sorted_episodes,
         "scenes": linked_scenes,
         "logos": logos_out,
+        "characters": characters_out,
         "latest": latest_images,
     }
 
@@ -645,6 +711,7 @@ def main() -> int:
         f"({counts['linkedImages']} image(s), {counts['linkedVideos']} video(s))"
     )
     print(f"logos: {counts['logos']} image(s) ({counts['logoBoards']} board(s))")
+    print(f"characters: {counts['characters']} image(s) ({counts['characterBoards']} board(s))")
     print(f"latest feed: {len(latest_images)} image(s) (newest: {last_added or 'n/a'})")
     print(f"wrote {rel(OUT)}")
     return 0
