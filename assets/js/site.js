@@ -222,6 +222,7 @@ const UI = {
     "scene.pendingAria": "{title} — illustration in production",
     "scene.word": "Scene",
     "scene.viewFrame": "View the illustration {title} full size",
+    "scene.open": "Open scene",
     "duo.inProductionAria": "{title} — in production",
     "plate.seamless": "Seamless reuse",
     "prop.storyObject": "Story object",
@@ -404,6 +405,7 @@ const UI = {
     "scene.pendingAria": "{title} — ilustracja w produkcji",
     "scene.word": "Scena",
     "scene.viewFrame": "Zobacz ilustrację {title} w pełnym rozmiarze",
+    "scene.open": "Otwórz scenę",
     "duo.inProductionAria": "{title} — w produkcji",
     "plate.seamless": "Wielorazowe użycie",
     "prop.storyObject": "Obiekt fabularny",
@@ -1093,6 +1095,7 @@ function renderLibrary() {
           <blockquote class="library-teaser">${esc(s.teaser || '')}</blockquote>
           ${chips ? `<div class="library-cast" aria-label="${esc(t('library.cast'))}">${chips}</div>` : ''}
           ${s.script ? `<details class="scene-full"><summary>${t('scene.readFull')}</summary>${scriptHtml(s)}</details>` : ''}
+          <button type="button" class="scene-open" data-art="scene:${esc(s.id)}">${t('scene.open')}</button>
           <p class="scene-doclink"><a class="text-link" href="${LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md'}" data-scenario-doc>${t('scene.fullScenario')}</a></p>
         </div>
       </article>`;
@@ -1291,8 +1294,12 @@ function buildIndex() {
     if (c.sheets && c.sheets.poses) push(c.sheets.poses.file, c.name + ' — ' + t('gal.poseSheet'), t('gal.posesCaption', { note: c.sheets.poses.note }), 'Characters');
     if (c.sheets && c.sheets.expressions) push(c.sheets.expressions.file, c.name + ' — ' + t('gal.exprSheet'), t('gal.exprsCaption', { note: c.sheets.expressions.note }), 'Characters');
   });
-  DATA.locations.forEach((l) => push(l.file, l.name, l.district + ' · ' + l.role, 'Locations'));
-  DATA.scenes.filter((s) => !s.pending).forEach((s) => push(s.file, s.title, s.act + ' · ' + s.caption, 'Scenes'));
+  DATA.locations.forEach((l) => push(l.file, l.name, l.district + ' · ' + l.role + (l.text ? ' — ' + l.text : ''), 'Locations'));
+  DATA.scenes.filter((s) => !s.pending).forEach((s) => {
+    const e = entry(s.file, s.title, s.act + ' · ' + s.caption, 'Scenes');
+    e.sceneId = s.id;
+    out.push(e);
+  });
   (DATA.backgrounds || []).forEach((i) => push(i.file, i.title, i.note, 'Backgrounds'));
   (DATA.keyframes || []).forEach((i) => push(i.file, i.title, i.note, 'Keyframes'));
   (DATA.styles || []).forEach((i) => push(i.file || 'styles/' + i.id + '.png', i.title, i.note, 'Styles'));
@@ -1369,6 +1376,7 @@ const LB = {
   open: false,
   index: 0,
   items: /** @type {any[]} */ ([]),
+  info: /** @type {string|null} */ (null),
   lastFocus: /** @type {HTMLElement|null} */ (null),
 };
 
@@ -1440,12 +1448,28 @@ function lbShow(i) {
     download.href = item.webp;
     download.download = item.webp.split('/').pop() || 'image.webp';
   }
+
+  // Optional side dossier (scenes): stays put while stepping through the pack.
+  const info = document.getElementById('lbInfo');
+  const boxNow = lbEls().box;
+  if (info) {
+    if (LB.info) {
+      info.innerHTML = LB.info;
+      info.hidden = false;
+      boxNow?.classList.add('has-info');
+    } else {
+      info.innerHTML = '';
+      info.hidden = true;
+      boxNow?.classList.remove('has-info');
+    }
+  }
 }
 
-function lbOpen(items, index) {
+function lbOpen(items, index, info) {
   const { box } = lbEls();
   if (!box) return;
   LB.items = items;
+  LB.info = info || null;
   LB.lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   box.hidden = false;
   document.body.classList.add('is-locked');
@@ -1459,6 +1483,13 @@ function lbClose() {
   const { box } = lbEls();
   if (!box || !LB.open) return;
   LB.open = false;
+  LB.info = null;
+  const infoEl = document.getElementById('lbInfo');
+  if (infoEl) {
+    infoEl.innerHTML = '';
+    infoEl.hidden = true;
+  }
+  box.classList.remove('has-info');
   box.classList.remove('is-open');
   document.body.classList.remove('is-locked');
   const done = () => {
@@ -1473,6 +1504,36 @@ function lbClose() {
 function lbStep(dir) {
   if (LB.items.length < 2) return;
   lbShow(LB.index + dir);
+}
+
+/** Graphics segmented to one scene: the scene still plus portraits of its cast. */
+function scenePack(s) {
+  const byId = {};
+  [...DATA.characters, ...(DATA.supporting || [])].forEach((c) => { byId[c.id] = c; });
+  const still = entry(s.file, s.title, s.act + ' · ' + (s.location || ''), 'Scenes');
+  const cast = (s.characters || [])
+    .map((id) => byId[id])
+    .filter(Boolean)
+    .map((c) => entry(
+      'characters/portraits/' + (c.slug || c.id) + '-portrait.png',
+      c.name + ' — ' + t('char.portraitTag'),
+      c.role + (c.epithet ? ' · ' + c.epithet : ''),
+      'Scenes'
+    ));
+  return [still, ...cast];
+}
+
+/** The scene dossier rendered in the lightbox side panel. */
+function sceneInfo(s) {
+  const chips = castChips(s);
+  return `
+    <p class="lb-info-meta">${actLink(s)} · ${t('library.episode')} ${esc(s.episode ?? '')}${s.location ? ' · ' + esc(s.location) : ''}</p>
+    <p class="lb-info-synopsis">${esc(s.synopsis || s.caption || '')}</p>
+    ${beatsHtml(s, 'lb-info-beats')}
+    ${s.teaser ? `<blockquote class="lb-info-teaser">${esc(s.teaser)}</blockquote>` : ''}
+    ${chips ? `<div class="lb-info-cast" aria-label="${esc(t('library.cast'))}">${chips}</div>` : ''}
+    ${s.script ? `<details class="lb-info-script"><summary>${t('scene.readFull')}</summary>${scriptHtml(s)}</details>` : ''}
+    <p class="lb-info-doc"><a class="text-link" href="${LANG === 'pl' ? 'SCENARIUSZ.md' : 'SCENARIO.md'}" data-scenario-doc>${t('scene.fullScenario')}</a></p>`;
 }
 
 /** Resolve a data-art token ("portrait:zosia") to { items, index, title }. */
@@ -1562,12 +1623,11 @@ function collectionFor(token) {
     return { items, index: DATA.supporting.indexOf(sp) };
   }
   if (kind === 'location' && loc) {
-    const items = DATA.locations.map((x) => entry(x.file, x.name, x.district + ' · ' + x.role, 'Locations'));
+    const items = DATA.locations.map((x) => entry(x.file, x.name, x.district + ' · ' + x.role + (x.text ? ' — ' + x.text : ''), 'Locations'));
     return { items, index: DATA.locations.indexOf(loc) };
   }
   if (kind === 'scene' && sc) {
-    const items = DATA.scenes.filter((x) => !x.pending).map((x) => entry(x.file, x.title, x.act + ' · ' + x.caption, 'Scenes'));
-    return { items, index: items.findIndex((_, i) => DATA.scenes.filter((x) => !x.pending)[i] === sc) };
+    return { items: scenePack(sc), index: 0, info: sceneInfo(sc) };
   }
   if (kind === 'concept' && ca) {
     const items = DATA.conceptArt.filter((x) => !x.pending).map((x) => entry(x.file || 'concept-art/' + x.id + '.png', x.title, x.note, 'Concept art'));
@@ -1599,10 +1659,18 @@ function wireLightbox() {
     const target = /** @type {HTMLElement} */ (e.target);
 
     const tile = target.closest('.tile');
-    if (tile) {
-      e.preventDefault();
-      const i = Number(tile.dataset.index);
-      const visible = INDEX.filter((item) => {
+  if (tile) {
+    e.preventDefault();
+    const i = Number(tile.dataset.index);
+    const sceneEntry = INDEX[i];
+    if (sceneEntry && sceneEntry.sceneId) {
+      const sc2 = DATA.scenes.find((x) => x.id === sceneEntry.sceneId);
+      if (sc2) {
+        lbOpen(scenePack(sc2), 0, sceneInfo(sc2));
+        return;
+      }
+    }
+    const visible = INDEX.filter((item) => {
         const cat = tile.getAttribute('data-cat');
         const pressed = $('.filter-btn[aria-pressed="true"]');
         const active = pressed?.dataset.cat || 'All';
@@ -1613,13 +1681,13 @@ function wireLightbox() {
       return;
     }
 
-    const artEl = target.closest('[data-art]');
-    if (artEl) {
-      e.preventDefault();
-      const { items, index } = collectionFor(artEl.dataset.art || '');
-      if (items.length) lbOpen(items, index);
-      return;
-    }
+  const artEl = target.closest('[data-art]');
+  if (artEl) {
+    e.preventDefault();
+    const { items, index, info } = collectionFor(artEl.dataset.art || '');
+    if (items.length) lbOpen(items, index, info);
+    return;
+  }
 
     if (target.closest('#lbClose') || target.id === 'lightbox') {
       lbClose();
@@ -1693,8 +1761,8 @@ function wireLightbox() {
     const el = document.activeElement;
     if (el && el.matches('[data-art]')) {
       e.preventDefault();
-      const { items, index } = collectionFor(/** @type {HTMLElement} */ (el).dataset.art || '');
-      if (items.length) lbOpen(items, index);
+      const { items, index, info } = collectionFor(/** @type {HTMLElement} */ (el).dataset.art || '');
+      if (items.length) lbOpen(items, index, info);
     }
   });
 }

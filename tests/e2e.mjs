@@ -228,6 +228,28 @@ check('portrait viewer has 2 images', document.querySelector('#lbFoot').textCont
 document.querySelector('#lbClose').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 await new Promise((r) => setTimeout(r, 320));
 
+/* --------------------- scene dossier (lightbox panel) -------------------- */
+const sceneBtns = document.querySelectorAll('.scene-open');
+check('every library card offers Open scene', sceneBtns.length === data.scenes.length, String(sceneBtns.length));
+sceneBtns[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('scene dossier opens', document.querySelector('#lightbox').hidden === false);
+check('scene dossier panel is filled',
+  (document.querySelector('#lbInfo').textContent || '').length > 150,
+  String((document.querySelector('#lbInfo').textContent || '').length));
+check('lightbox switches to dossier layout', document.querySelector('#lightbox').classList.contains('has-info'));
+check('scene pack steps through scene graphics',
+  /^1 \/ \d+ · Scenes$/.test(document.querySelector('#lbFoot').textContent),
+  document.querySelector('#lbFoot').textContent);
+const sceneNext = document.querySelector('#lbNext');
+sceneNext.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('scene pack advances to the cast', document.querySelector('#lbFoot').textContent.startsWith('2 /'),
+  document.querySelector('#lbFoot').textContent);
+check('dossier stays while stepping', document.querySelector('#lbInfo').textContent.length > 150);
+document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+await new Promise((r) => setTimeout(r, 320));
+check('escape closes the dossier', document.querySelector('#lightbox').hidden === true);
+check('dossier layout class cleared', !document.querySelector('#lightbox').classList.contains('has-info'));
+
 /* --------------------------------- nav ---------------------------------- */
 check('12 nav links', document.querySelectorAll('#siteNav a').length === 12, String(document.querySelectorAll('#siteNav a').length));
 check('nav toggle exists', !!document.querySelector('#navToggle'));
