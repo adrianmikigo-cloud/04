@@ -1,0 +1,101 @@
+{
+  "board-ink3d-01-main-five-final.jpg": {
+    "title": "FINAL LOCK · Main Five Master Board — Unified Ink-3D (\"Tusz 3D\") + Team Lineup",
+    "title_pl": "FINAL LOCK · Ostateczna plansza Głównej Piątki — ujednolicony „Tusz 3D” + skala wzrostu",
+    "note": "Official locked character rendering equation for WARSAW FIVE: lush sculpted 3D animated volume, tactile knit/denim/fleece/fur micro-textures, warm amber rim glow, and delicate thin dark-espresso hand-inked contours (anchored to Zosia #06). Top: all 5 locked 3:4 master portraits (5/5 PASS). Bottom: panoramic height-scaled team lineup (151–176 cm) with approved WARSZAWA MAPA Style #02 RGBA spire logo and shader spec card.",
+    "note_pl": "Oficjalny, zablokowany styl postaci dla WARSAW FIVE: aksamitny wolumen 3D, wyczuwalne faktury tkanin (dzianina, dżins, kożuszek, futro), ciepła kontra bursztynowa oraz cienki, organiczny kontur espresso (wzorzec: Zosia #06). Góra: 5 ostatecznych portretów master 3:4 (5/5 PASS). Dół: wspólna plansza drużynowa z realną skalą wzrostu (151–176 cm), logo WARSZAWA MAPA (Styl #02 RGBA) i kartą specyfikacji shadera.",
+    "group": "board",
+    "variant": "ink3d",
+    "character": "all"
+  },
+  "board-ink3d-02-before-after-unify.jpg": {
+    "title": "Unification Proof (5×3) — Style A (2D Ink) vs Style B (Uneven 3D) vs FINAL Ink-3D",
+    "title_pl": "Dowód ujednolicenia PRZED / PO (5×3) — Styl A (2D) vs Styl B (3D) vs FINAL „Tusz 3D”",
+    "note": "Side-by-side comparison proving how every member of the five moved from either flatter 2D ink (Row 1) or uneven lineless 3D (Row 2) into one cohesive gold-framed Ink-3D shader (Row 3, 5/5 PASS). Includes clean regeneration of Antek without 2D cross-hatching.",
+    "note_pl": "Porównanie 5×3 pokazujące ujednolicenie całej piątki z płaskiego tuszu 2D (Rząd 1) i nierównego 3D bez konturu (Rząd 2) do jednego, spójnego wariantu „Tusz 3D” (Rząd 3, złota ramka, 5/5 PASS) — w tym czysta regeneracja Antka bez kreskowania (cross-hatchingu).",
+    "group": "board",
+    "variant": "ink3d",
+    "character": "all"
+  },
+  "board-ink3d-03-zosia-production-bible.jpg": {
+    "title": "Production Bible #01 · Zosia Wiśniewska (15) — Full-Body, Multi-Angle & Expressions (Ink-3D)",
+    "title_pl": "Biblia produkcyjna #01 · Zosia Wiśniewska (15) — pełna sylwetka, kąty i mimika („Tusz 3D”)",
+    "note": "First complete studio production sheet in the locked Ink-3D style: head-to-toe full-body costume lock (cuffed paint-splattered jeans + brown leather lace-up boots), matched 3-angle turnaround strip (Front 3/4 Master · True 90° Side Profile · Rear 3/4 Back View), costume & HEX palette lock dossier, and 3 tight facial expression close-ups (Neutral · Genuine Laughter ★ · Thoughtful Profile) plus next-batch emotion queue.",
+    "note_pl": "Pierwsza kompletna karta produkcyjna w zablokowanym stylu „Tusz 3D”: pełna sylwetka od stóp do głów (podwinięte dżinsy z farbą + skórzane trapery), wyrównana 3-widokowa obrotówka (Przód 3/4 · Profil 90° · Tył 3/4), specyfikacja kostiumu i paleta HEX oraz 3 duże zbliżenia mimiki (Neutralna · Szczery śmiech ★ · Zamyślony profil) + kolejka emocji na kolejną paczkę.",
+    "group": "board",
+    "variant": "ink3d",
+    "character": "zosia"
+  },
+  "ink3d-01-zosia-view-fullbody.jpg": {
+    "title": "LOCK #01 · Zosia Wiśniewska — Full-Body Standing Lock (Ink-3D)",
+    "title_pl": "LOCK #01 · Zosia Wiśniewska — pełna sylwetka od stóp do głów (Tusz 3D)",
+    "note": "QC PASS. Complete head-to-toe Ink-3D costume reference anchored to Zosia #06: knitted mustard ribbed beanie with wooden pencil, copper curls, crescent necklace, striped tee, paint-flecked denim jacket with 3 enamel pins, tan canvas satchel, spiral sketchbook, cuffed paint-splattered slate jeans, mustard socks, and scuffed brown lace-up ankle boots on grounded studio floor.",
+    "note_pl": "QC PASS. Kompletna referencja kostiumu od stóp do głów w stylu „Tusz 3D” (spójna z Zosią #06): dziana musztardowa czapka z ołówkiem, rude loki, półksiężyc, paski, katana z 3 przypinkami, płócienna torba, szkicownik, podwinięte dżinsy z plamkami farby, musztardowe skarpety i brązowe wiązane botki z miękkim cieniem.",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "zosia"
+  },
+  "ink3d-01-zosia-view-profile.jpg": {
+    "title": "LOCK #01 · Zosia Wiśniewska — True 90° Side Profile (Ink-3D)",
+    "title_pl": "LOCK #01 · Zosia Wiśniewska — profil 90° prawy (Tusz 3D)",
+    "note": "QC PASS. True 90-degree right side profile locked strictly to Zosia #06: upturned nose bridge, freckles and teal/crimson cheek smudges, amber-brown eye, small silver stud earring, wooden pencil tucked neatly under beanie cuff, slouchy knit silhouette, cascading copper curls, palette pin, canvas satchel, and kraft spiral sketchbook.",
+    "note_pl": "QC PASS. Czysty, prawy profil 90° dokładnie dopasowany do Zosi #06: kształt nosa, piegi i smugi turkusowo-czerwonej farby na policzku, mały srebrny kolczyk, żółty ołówek pod mankietem czapki, spadające rude loki, przypinka paleta, płócienna torba i szkicownik.",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "zosia"
+  },
+  "ink3d-01-zosia-view-back3q.jpg": {
+    "title": "LOCK #01 · Zosia Wiśniewska — Rear Three-Quarter Back View (Ink-3D)",
+    "title_pl": "LOCK #01 · Zosia Wiśniewska — widok od tyłu 3/4 / rewers (Tusz 3D)",
+    "note": "QC PASS. Rear 3/4 turnaround view showing knitted crown of mustard beanie, dimensional copper curls draping across denim jacket yoke, vertical back seams, brass waist adjustment tabs, diagonal canvas satchel strap to hip bag, paint flecks, and left cheek sliver.",
+    "note_pl": "QC PASS. Widok od tyłu 3/4 do modelowania i animacji: szczyt dzianej czapki, kaskada rudych loków na karczku katany, szwy pionowe, mosiężne guziki regulacji w pasie, pasek torby na skos, drobne plamki farby i zarys lewego policzka.",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "zosia"
+  },
+  "ink3d-01-zosia-expr-laugh.jpg": {
+    "title": "LOCK #01 · Zosia Wiśniewska — Expression: Genuine Joyful Laughter (Ink-3D)",
+    "title_pl": "LOCK #01 · Zosia Wiśniewska — mimika: szczery śmiech / radość (Tusz 3D)",
+    "note": "QC PASS ★. Tight head-and-shoulders acting study capturing Zosia mid-laugh: crinkled warm eyes with glowing amber irises, lifted rosy freckled cheeks with teal/red paint smudges intact, natural open-mouth smile, tilting copper curls, and full Ink-3D knit/denim fidelity.",
+    "note_pl": "QC PASS ★. Zbliżenie aktorskie Zosi w trakcie szczerego, spontanicznego śmiechu: przymrużone roześmiane oczy z bursztynową tęczówką, uniesione piegowate policzki z plamkami farby, naturalny uśmiech, ruch rudych loków i pełna faktura dzianiny 3D z subtelnym tuszem.",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "zosia"
+  },
+  "ink3d-02-kuba-portrait.jpg": {
+    "title": "LOCK #02 · Kuba Nowak (16) — Unified Final Portrait (Ink-3D)",
+    "title_pl": "LOCK #02 · Kuba Nowak (16) — ostateczny portret (Tusz 3D)",
+    "note": "QC PASS. Unified Ink-3D master lock for Kuba Nowak (16, Praga-Północ, The Tinkerer, 176 cm): sculpted 3D skin and olive bomber jacket folds, plush brown shearling collar, brushed leather/brass aviator goggles, battered headphones, dark grease smudge, steel wrench, balanced espresso ink contours.",
+    "note_pl": "QC PASS. Ujednolicony portret master w stylu „Tusz 3D” dla Kuby Nowaka (16 lat, Praga-Północ, Majsterkowicz, 176 cm): rzeźbiarska twarz i fałdy oliwkowego bombera, kożuszek, mosiężne gogle, słuchawki na szyi, ślad smaru, klucz płaski i kontur espresso.",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "kuba"
+  },
+  "ink3d-03-mila-portrait.jpg": {
+    "title": "LOCK #03 · Mila Kowalczyk (15) — Unified Final Portrait (Ink-3D ★)",
+    "title_pl": "LOCK #03 · Mila Kowalczyk (15) — ostateczny portret (Tusz 3D ★)",
+    "note": "QC PASS ★. Exact shader match to Zosia #06: sculpted woven cream-and-crimson track suit fabric, soft subsurface blush with light freckles and dimples, dimensional twin boxer braids, brushed silver whistle, matte fingerless gloves, vintage stopwatch, and delicate thin dark-espresso hand-inked contours (2 clean 5-finger hands).",
+    "note_pl": "QC PASS ★. Idealne dopasowanie shadera do Zosi #06: wyczuwalny splot kremowo-karmazynowego dresu, miękki rumieniec 3D z piegami i dołeczkami, plastyczne dwa warkocze bokserskie, szczotkowany gwizdek, rękawiczki, stoper i cienki kontur espresso (2 czyste dłonie).",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "mila"
+  },
+  "ink3d-04-antek-portrait.jpg": {
+    "title": "LOCK #04 · Antek Zieliński (13) — Unified Final Portrait (Ink-3D ★)",
+    "title_pl": "LOCK #04 · Antek Zieliński (13) — ostateczny portret (Tusz 3D ★)",
+    "note": "QC PASS ★ (regenerated after rejecting heavy 2D cross-hatching on first pass). Exact velvety Ink-3D match to Zosia #06 and Mila: soft peach subsurface skin, gentle freckles, fluffy 3D cream sherpa hood, ribbed forest-green knit, oversized navy parka, rolled map tubes, yellow pencil behind ear, clean hands holding antique Warsaw street plan (zero gibberish text).",
+    "note_pl": "QC PASS ★ (zregenerowany po odrzuceniu pierwszej próby ze zbyt gęstym kreskowaniem 2D). Idealne dopasowanie do Zosi #06 i Mili: aksamitna skóra 3D, delikatne piegi, puszysty kożuszek w kapturze, prążkowany zielony sweter, za duża granatowa parka, tuby map, ołówek za uchem i rozłożony plan miasta bez losowych napisów.",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "antek"
+  },
+  "ink3d-05-nina-portrait.jpg": {
+    "title": "LOCK #05 · Nina Sokołowska (16) — Unified Final Portrait (Ink-3D ★)",
+    "title_pl": "LOCK #05 · Nina Sokołowska (16) — ostateczny portret (Tusz 3D ★)",
+    "note": "QC PASS ★. Exact velvety Ink-3D match to Zosia #06: individually coiled natural afro with two tiny silver hairpin clips, gold hoops, luminous warm brown skin with amber rim glow, plush leopard faux-fur coat with sculpted collar, black turtleneck, ribbed ochre corduroy trousers, orange retro headphones, silver portable cassette recorder, delicate thin espresso ink lines.",
+    "note_pl": "QC PASS ★. Idealne dopasowanie do Zosi #06: przestrzenne loki afro z dwiema srebrnymi spinkami, złote kółka, świetlista skóra z bursztynową kontrą, pluszowy płaszcz w panterkę z miękkim kołnierzem, czarny golf, prążkowany sztruks w kolorze ochry, pomarańczowe słuchawki, magnetofon kasetowy i cienki kontur espresso.",
+    "group": "ink3d",
+    "variant": "ink3d",
+    "character": "nina"
+  }
+}
