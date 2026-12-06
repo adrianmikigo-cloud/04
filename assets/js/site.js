@@ -122,13 +122,14 @@ const UI = {
     "header.catalog": "Catalog",
     "library.catalogBtn": "Open slider & visual catalog →",
     "footer.catalog": "Catalog & slider",
-    "logos.eyebrow": "Series title explorations · 10 styles × EN / PL",
-    "logos.title": "Logo proposals: WARSAW MAP / WARSZAWA MAPA",
-    "logos.sub": "Presentation boards collecting all twenty proposals (10× English, 10× Polish — Round 1 & Round 2) locked to the series palette, plus every standalone full-resolution PNG. Click any frame to inspect full-screen.",
+    "logos.eyebrow": "Series title identity · Selected Style #02 (RGBA) + 10 styles × EN / PL",
+    "logos.title": "Logo proposals & selected pack: WARSAW MAP / WARSZAWA MAPA",
+    "logos.sub": "Selected Style #02 refined without the outer border in both languages — full dark cartography cards plus true 32-bit RGBA transparent PNGs (classic compass 02b & PKiN spire 02c, clean and map-halo cutouts) — alongside all 20 earlier proposals (Round 1 & Round 2). Click any frame to zoom, or use PNG · RGBA ↓ to download directly.",
     "logos.openSlider": "Open all in slider →",
-    "logos.boardsLabel": "Comparison boards",
-    "logos.singlesLabel": "Standalone proposals (1376×768 PNG)",
+    "logos.boardsLabel": "Comparison & verification boards",
+    "logos.singlesLabel": "Standalone files & transparent RGBA PNGs (1376×768)",
     "logos.cat": "Logo proposals",
+    "logos.dlRgba": "Download PNG · RGBA ↓",
     "hero.posterAria": "Season one poster",
     "hero.posterTag": "Season 01 · Poster",
     "hero.pieces": "pieces of art",
@@ -332,13 +333,14 @@ const UI = {
     "header.catalog": "Katalog",
     "library.catalogBtn": "Otwórz slider i katalog grafik →",
     "footer.catalog": "Katalog i slider",
-    "logos.eyebrow": "Identyfikacja serii · 10 stylów × EN / PL",
-    "logos.title": "Propozycje logo: WARSAW MAP / WARSZAWA MAPA",
-    "logos.sub": "Plansze zbiorcze ze wszystkimi dwudziestoma propozycjami (10× EN, 10× PL — Runda 1 i Runda 2) w palecie serialu oraz każdy znak osobno w pełnej rozdzielczości. Kliknij dowolną grafikę, aby powiększyć.",
+    "logos.eyebrow": "Identyfikacja serii · Wybrany Styl #02 (RGBA) + 10 stylów × EN / PL",
+    "logos.title": "Logo serii i wybrany pakiet: WARSAW MAP / WARSZAWA MAPA",
+    "logos.sub": "Wybrany kierunek (Styl #02) dopracowany bez zewnętrznej ramki w dwóch językach — ciemne plansze z mapą oraz prawdziwe pliki PNG 32-bit RGBA na przezroczystym tle (02b klasyczny kompas i 02c z iglicą PKiN, czyste i z halo mapy) — wraz ze wszystkimi 20 wcześniejszymi propozycjami (Runda 1 i 2).",
     "logos.openSlider": "Otwórz w sliderze →",
-    "logos.boardsLabel": "Plansze zbiorcze",
-    "logos.singlesLabel": "Pojedyncze warianty (1376×768 PNG)",
+    "logos.boardsLabel": "Plansze zbiorcze i testowe",
+    "logos.singlesLabel": "Pojedyncze pliki i wersje przezroczyste RGBA (1376×768)",
     "logos.cat": "Propozycje logo",
+    "logos.dlRgba": "Pobierz PNG · RGBA ↓",
     "hero.posterAria": "Plakat pierwszego sezonu",
     "hero.posterTag": "Sezon 01 · Plakat",
     "hero.pieces": "dzieł sztuki",
@@ -1084,16 +1086,23 @@ function renderLogoBoards() {
     .map((im, idx) => ({ im, idx }))
     .filter((x) => x.im.isBoard)
     .sort((a, b) => {
+      const cmpDate = (b.im.added || '').localeCompare(a.im.added || '');
+      if (cmpDate) return cmpDate;
       const aMega = a.im.src.includes('mega') ? 1 : 0;
       const bMega = b.im.src.includes('mega') ? 1 : 0;
       if (bMega !== aMega) return bMega - aMega;
-      const cmpDate = (b.im.added || '').localeCompare(a.im.added || '');
-      return cmpDate || a.im.src.localeCompare(b.im.src);
+      return a.im.src.localeCompare(b.im.src);
     });
   const singles = list
     .map((im, idx) => ({ im, idx }))
     .filter((x) => !x.im.isBoard)
-    .sort((a, b) => (b.im.added || '').localeCompare(a.im.added || '') || a.idx - b.idx);
+    .sort((a, b) => {
+      const cmpDate = (b.im.added || '').localeCompare(a.im.added || '');
+      if (cmpDate) return cmpDate;
+      const rank = (im) => (im.transparent && !im.src.includes('-map-transparent') ? 0 : (im.transparent ? 1 : 2));
+      const cmpRank = rank(a.im) - rank(b.im);
+      return cmpRank || a.idx - b.idx;
+    });
   const heroBoard = boards[0];
   const moreBoards = boards.slice(1);
 
@@ -1141,13 +1150,14 @@ function renderLogoBoards() {
       <div class="logo-singles-grid">
         ${singles.map(({ im, idx }) => `
           <figure class="logo-mini-card reveal">
-            <div class="logo-card-frame" data-art="logo:${idx}" tabindex="0" role="button"
+            <div class="logo-card-frame${im.transparent ? ' is-transparent' : ''}" data-art="logo:${idx}" tabindex="0" role="button"
               aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
               <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
                 width="${im.width || 1376}" height="${im.height || 768}" loading="lazy" decoding="async" />
             </div>
             <figcaption class="logo-card-cap">
               <strong>${esc(pickTxt(im, 'title'))}</strong>
+              ${im.transparent ? `<a class="logo-dl-pill" href="${esc(im.src)}" download>${esc(t('logos.dlRgba'))}</a>` : ''}
             </figcaption>
           </figure>
         `).join('')}

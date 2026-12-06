@@ -574,6 +574,8 @@ def main() -> int:
                 item["lang"] = cap["lang"]
             if cap.get("style"):
                 item["style"] = cap["style"]
+            if cap.get("transparent") or "-transparent" in p.name.lower():
+                item["transparent"] = True
             dims = read_image_size(p)
             if dims:
                 item["width"], item["height"] = dims

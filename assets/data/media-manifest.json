@@ -1,15 +1,15 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-06T13:44:25Z",
+  "lastAdded": "2026-12-06T13:49:07Z",
   "counts": {
     "totalImages": 52,
     "totalVideos": 1,
     "linkedScenes": 6,
     "linkedImages": 35,
     "linkedVideos": 1,
-    "logos": 28,
-    "logoBoards": 8,
+    "logos": 41,
+    "logoBoards": 9,
     "byAct": {
       "1": 40,
       "2": 7,
@@ -155,7 +155,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "06",
-          "added": "2026-12-06T13:44:25Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-08-night-window-passing.png",
@@ -170,7 +170,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "08",
-          "added": "2026-12-06T13:42:26Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-09-five-reflections.png",
@@ -185,7 +185,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "09",
-          "added": "2026-12-06T13:43:00Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-11-river-below.png",
@@ -200,7 +200,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "11",
-          "added": "2026-12-06T13:43:18Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-13-empty-car.png",
@@ -215,7 +215,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "13",
-          "added": "2026-12-06T13:43:58Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-14-zosia-draws.png",
@@ -230,7 +230,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "14",
-          "added": "2026-12-06T13:44:21Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-15-all-quiet.png",
@@ -245,7 +245,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "15",
-          "added": "2026-12-06T13:44:19Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
@@ -829,7 +829,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "06",
-          "added": "2026-12-06T13:44:25Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-08-night-window-passing.png",
@@ -844,7 +844,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "08",
-          "added": "2026-12-06T13:42:26Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-09-five-reflections.png",
@@ -859,7 +859,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "09",
-          "added": "2026-12-06T13:43:00Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-11-river-below.png",
@@ -874,7 +874,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "11",
-          "added": "2026-12-06T13:43:18Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-13-empty-car.png",
@@ -889,7 +889,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "13",
-          "added": "2026-12-06T13:43:58Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-14-zosia-draws.png",
@@ -904,7 +904,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "14",
-          "added": "2026-12-06T13:44:21Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-15-all-quiet.png",
@@ -919,7 +919,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "15",
-          "added": "2026-12-06T13:44:19Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
@@ -1540,7 +1540,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "06",
-          "added": "2026-12-06T13:44:25Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-08-night-window-passing.png",
@@ -1555,7 +1555,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "08",
-          "added": "2026-12-06T13:42:26Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-09-five-reflections.png",
@@ -1570,7 +1570,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "09",
-          "added": "2026-12-06T13:43:00Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-11-river-below.png",
@@ -1585,7 +1585,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "11",
-          "added": "2026-12-06T13:43:18Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-13-empty-car.png",
@@ -1600,7 +1600,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "13",
-          "added": "2026-12-06T13:43:58Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-14-zosia-draws.png",
@@ -1615,7 +1615,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "14",
-          "added": "2026-12-06T13:44:21Z"
+          "added": "2026-12-06T13:49:07Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-15-all-quiet.png",
@@ -1630,7 +1630,7 @@
           "scene": "tram-chase",
           "sceneNumber": "01",
           "shot": "15",
-          "added": "2026-12-06T13:44:19Z"
+          "added": "2026-12-06T13:49:07Z"
         }
       ],
       "videos": [
@@ -2134,6 +2134,20 @@
       "added": "2026-12-06T13:11:42Z"
     },
     {
+      "src": "assets/media/logos/board-09-style02-frameless-pack.png",
+      "title": "SELECTED DIRECTION · Style #02 Frameless Pack + True RGBA Transparency",
+      "category": "logo",
+      "isBoard": true,
+      "title_pl": "WYBRANY KIERUNEK · Pakiet Styl #02 bez ramki + prawdziwa przezroczystość RGBA",
+      "note": "Master verification & presentation sheet for the chosen Style #02 cartography logo without the rectangular outer border: Row 1 shows dark frameless EN/PL title cards (02b classic compass & 02c PKiN spire); Row 2 renders the true 32-bit RGBA transparent PNGs over a live checkerboard; Row 3 shows real-world composites directly over key-art-warsaw-dusk.png, the Season 01 poster, and a petrol-teal gradient with etched map halo.",
+      "note_pl": "Plansza prezentacyjno-kontrolna wybranego stylu #02 (kartografia archiwalna) bez zewnętrznej ramki: rząd 1 to ciemne plansze EN/PL (02b klasyczna róża wiatrów i 02c z iglicą PKiN), rząd 2 to prawdziwe przezroczyste pliki PNG 32-bit RGBA na szachownicy, a rząd 3 to testy na żywo nałożone na key art, plakat sezonu 01 i gradient petrol-teal z halo mapy.",
+      "lang": "both",
+      "style": "02",
+      "width": 3200,
+      "height": 1920,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
       "src": "assets/media/logos/logo-en-01-brass-skyline.png",
       "title": "#01 EN · WARSAW MAP — Architectural Brass & Skyline",
       "category": "logo",
@@ -2160,6 +2174,94 @@
       "width": 1376,
       "height": 768,
       "added": "2026-12-06T12:58:18Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02b-frameless-dark.png",
+      "title": "★ 02b EN · WARSAW MAP — Frameless Dark Cartography Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b EN · WARSAW MAP — Bez ramki (ciemna plansza z mapą)",
+      "note": "Clean full-bleed dark slate-navy 16:9 title card refined from Style #02 with the rectangular outer border removed: faint dusty-teal & antique-ochre Warsaw street plan fading smoothly to deep navy edges.",
+      "note_pl": "Czysta plansza tytułowa 16:9 rozwinięta ze Stylu #02, bez prostokątnej ramki: głęboki granat i delikatnie zanikający plan ulic Warszawy w odcieniach petrol-teal i ochry.",
+      "lang": "en",
+      "style": "02b",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02b-map-transparent.png",
+      "title": "★ 02b EN · WARSAW MAP — Transparent PNG + Etched Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b EN · WARSAW MAP — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "True 32-bit RGBA transparent PNG retaining a soft elliptically faded halo of the dusty-teal and antique-ochre etched Warsaw street-map linework around the frameless WARSAW MAP emblem.",
+      "note_pl": "Przezroczysty plik PNG 32-bit RGBA zachowujący miękko zanikającą poświatę grawerowanej siatki ulic Warszawy (petrol-teal i ochra) wokół znaku WARSAW MAP bez ramki.",
+      "lang": "en",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02b-transparent.png",
+      "title": "★ 02b EN · WARSAW MAP — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b EN · WARSAW MAP — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "True 32-bit RGBA transparent cutout (alpha=0 background, no border frame): engraved cream-parchment WARSAW MAP serif, antique brushed-brass compass rose, and dashed crimson archival ink trail with diamond pin. Ready to drop over posters, trailers, video timelines, and thumbnails.",
+      "note_pl": "Prawdziwy plik PNG 32-bit RGBA z kanałem alfa (przezroczyste tło, bez ramki): kremowy szeryf WARSAW MAP, mosiężna róża wiatrów i przerywana czerwona trasa tuszu z pinezką. Gotowe do nakładania na plakaty, zwiastuny, wideo i miniatury.",
+      "lang": "en",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02c-spire-dark.png",
+      "title": "★ 02c EN · WARSAW MAP (PKiN Spire) — Frameless Dark Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c EN · WARSAW MAP (iglica PKiN) — Bez ramki (ciemna plansza)",
+      "note": "Elevated frameless dark slate-navy 16:9 title card embedding the engraved Palace of Culture & Science clocktower spire directly as the compass north needle.",
+      "note_pl": "Rozszerzona plansza tytułowa 16:9 bez ramki, w której północną igłę mosiężnej róży wiatrów tworzy grawerowana wieża zegarowa Pałacu Kultury i Nauki.",
+      "lang": "en",
+      "style": "02c",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02c-spire-map-transparent.png",
+      "title": "★ 02c EN · WARSAW MAP (PKiN) — Transparent PNG + Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c EN · WARSAW MAP (PKiN) — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "32-bit RGBA transparent PNG combining the PKiN clocktower spire edition of WARSAW MAP with a softly feathered etched Warsaw city-map halo.",
+      "note_pl": "Przezroczysty plik PNG 32-bit RGBA łączący wariant z iglicą PKiN (WARSAW MAP) z delikatnie zanikającym halo grawerowanego planu Warszawy.",
+      "lang": "en",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02c-spire-transparent.png",
+      "title": "★ 02c EN · WARSAW MAP (PKiN Spire) — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c EN · WARSAW MAP (iglica PKiN) — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "Elevated Warsaw-signature edition on true 32-bit RGBA transparent background (no border frame): integrates the engraved Palace of Culture & Science clocktower spire directly as the compass north needle behind cream WARSAW MAP.",
+      "note_pl": "Warszawski wariant specjalny na prawdziwie przezroczystym tle PNG 32-bit RGBA (bez ramki): grawerowana iglica Pałacu Kultury i Nauki z zegarem pełni rolę północnej igły kompasu za napisem WARSAW MAP.",
+      "lang": "en",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
     },
     {
       "src": "assets/media/logos/logo-en-03-warsaw-neon.png",
@@ -2302,6 +2404,94 @@
       "added": "2026-12-06T12:58:18Z"
     },
     {
+      "src": "assets/media/logos/logo-pl-02b-frameless-dark.png",
+      "title": "★ 02b PL · WARSZAWA MAPA — Frameless Dark Cartography Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b PL · WARSZAWA MAPA — Bez ramki (ciemna plansza z mapą)",
+      "note": "Polish full-bleed dark slate-navy 16:9 title card without outer border: classic brass compass rose with fleur-de-lis north pointer, cream serif WARSZAWA MAPA, and dashed crimson ink trail.",
+      "note_pl": "Polska plansza tytułowa 16:9 bez zewnętrznej ramki: klasyczna mosiężna róża wiatrów z lilią północy, kremowy szeryf WARSZAWA MAPA i czerwona przerywana trasa tuszu.",
+      "lang": "pl",
+      "style": "02b",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02b-map-transparent.png",
+      "title": "★ 02b PL · WARSZAWA MAPA — Transparent PNG + Etched Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b PL · WARSZAWA MAPA — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "Polish 32-bit RGBA transparent PNG retaining the delicately faded etched Warsaw street-map linework halo around the frameless WARSZAWA MAPA emblem.",
+      "note_pl": "Polski przezroczysty plik PNG 32-bit RGBA z miękko wygaszanym halo grawerowanych ulic Warszawy wokół znaku WARSZAWA MAPA bez ramki.",
+      "lang": "pl",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02b-transparent.png",
+      "title": "★ 02b PL · WARSZAWA MAPA — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b PL · WARSZAWA MAPA — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "Polish twin with true 32-bit RGBA transparency (alpha=0 background, no border frame): crisp warm-cream WARSZAWA MAPA over antique brushed-brass compass rose with fleur-de-lis north pointer and crimson dashed route + diamond pin.",
+      "note_pl": "Polska wersja z prawdziwym kanałem alfa PNG 32-bit RGBA (bez ramki i bez tła): jednolity kremowy napis WARSZAWA MAPA, mosiężna róża wiatrów z lilią północy oraz przerywana czerwona trasa tuszu z pinezką.",
+      "lang": "pl",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02c-spire-dark.png",
+      "title": "★ 02c PL · WARSZAWA MAPA (PKiN Spire) — Frameless Dark Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c PL · WARSZAWA MAPA (iglica PKiN) — Bez ramki (ciemna plansza)",
+      "note": "Polish elevated frameless dark slate-navy 16:9 title card featuring WARSZAWA MAPA, brass compass rose with Palace of Culture spire & fleur-de-lis, and feathered Warsaw street-map etching.",
+      "note_pl": "Polska plansza tytułowa 16:9 bez ramki z napisem WARSZAWA MAPA, różą wiatrów z iglicą PKiN i lilią północy oraz zanikającym planem ulic Warszawy.",
+      "lang": "pl",
+      "style": "02c",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02c-spire-map-transparent.png",
+      "title": "★ 02c PL · WARSZAWA MAPA (PKiN) — Transparent PNG + Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c PL · WARSZAWA MAPA (PKiN) — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "Polish 32-bit RGBA transparent PNG combining the PKiN clocktower spire edition of WARSZAWA MAPA with a softly feathered etched Warsaw city-map halo.",
+      "note_pl": "Polski przezroczysty plik PNG 32-bit RGBA łączący wariant z iglicą PKiN (WARSZAWA MAPA) z miękko wygaszanym halo grawerowanego planu Warszawy.",
+      "lang": "pl",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02c-spire-transparent.png",
+      "title": "★ 02c PL · WARSZAWA MAPA (PKiN Spire) — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c PL · WARSZAWA MAPA (iglica PKiN) — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "Polish twin with engraved Palace of Culture clocktower spire crowned by a brass fleur-de-lis on true 32-bit RGBA transparency (alpha=0 background, no border frame).",
+      "note_pl": "Polski wariant specjalny z grawerowaną wieżą zegarową PKiN zwieńczoną mosiężną lilią północy, na prawdziwie przezroczystym tle PNG 32-bit RGBA (bez ramki).",
+      "lang": "pl",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
       "src": "assets/media/logos/logo-pl-03-warsaw-neon.png",
       "title": "#08 PL · WARSZAWA MAPA — Warsaw Vintage Neon Dusk",
       "category": "logo",
@@ -2416,19 +2606,19 @@
   ],
   "latest": [
     {
-      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-06-the-five-aboard.png",
-      "title": "Five Aboard the Last 4",
-      "title_pl": "Pięcioro na ostatniej czwórce",
-      "note": "The whole first-scene cast scattered through the empty 1948 tram — the rest of the seats belong to the wooden slats and the warm light.",
-      "note_pl": "Cała obsada pierwszej sceny rozproszona po pustym wagonie z 1948 roku — pozostałe miejsca należą do drewnianych ławek i ciepłego światła.",
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-15-all-quiet.png",
+      "title": "All Quiet at the Front",
+      "title_pl": "Cisza na przedzie",
+      "note": "The five stand at the front glass as the unmapped bridge surfaces from the fog — the held breath before everything changes.",
+      "note_pl": "Piątka stoi przy szybie czołowej, gdy niewidziany na mapach most wynurza się z mgły — wstrzymany oddech przed zmianą wszystkiego.",
       "width": 1600,
       "height": 672,
       "act": 1,
       "episode": 1,
       "scene": "tram-chase",
       "sceneNumber": "01",
-      "shot": "06",
-      "added": "2026-12-06T13:44:25Z"
+      "shot": "15",
+      "added": "2026-12-06T13:49:07Z"
     },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-14-zosia-draws.png",
@@ -2443,22 +2633,7 @@
       "scene": "tram-chase",
       "sceneNumber": "01",
       "shot": "14",
-      "added": "2026-12-06T13:44:21Z"
-    },
-    {
-      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-15-all-quiet.png",
-      "title": "All Quiet at the Front",
-      "title_pl": "Cisza na przedzie",
-      "note": "The five stand at the front glass as the unmapped bridge surfaces from the fog — the held breath before everything changes.",
-      "note_pl": "Piątka stoi przy szybie czołowej, gdy niewidziany na mapach most wynurza się z mgły — wstrzymany oddech przed zmianą wszystkiego.",
-      "width": 1600,
-      "height": 672,
-      "act": 1,
-      "episode": 1,
-      "scene": "tram-chase",
-      "sceneNumber": "01",
-      "shot": "15",
-      "added": "2026-12-06T13:44:19Z"
+      "added": "2026-12-06T13:49:07Z"
     },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-13-empty-car.png",
@@ -2473,7 +2648,7 @@
       "scene": "tram-chase",
       "sceneNumber": "01",
       "shot": "13",
-      "added": "2026-12-06T13:43:58Z"
+      "added": "2026-12-06T13:49:07Z"
     },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-11-river-below.png",
@@ -2488,7 +2663,7 @@
       "scene": "tram-chase",
       "sceneNumber": "01",
       "shot": "11",
-      "added": "2026-12-06T13:43:18Z"
+      "added": "2026-12-06T13:49:07Z"
     },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-09-five-reflections.png",
@@ -2503,7 +2678,7 @@
       "scene": "tram-chase",
       "sceneNumber": "01",
       "shot": "09",
-      "added": "2026-12-06T13:43:00Z"
+      "added": "2026-12-06T13:49:07Z"
     },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-08-night-window-passing.png",
@@ -2518,7 +2693,212 @@
       "scene": "tram-chase",
       "sceneNumber": "01",
       "shot": "08",
-      "added": "2026-12-06T13:42:26Z"
+      "added": "2026-12-06T13:49:07Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-06-the-five-aboard.png",
+      "title": "Five Aboard the Last 4",
+      "title_pl": "Pięcioro na ostatniej czwórce",
+      "note": "The whole first-scene cast scattered through the empty 1948 tram — the rest of the seats belong to the wooden slats and the warm light.",
+      "note_pl": "Cała obsada pierwszej sceny rozproszona po pustym wagonie z 1948 roku — pozostałe miejsca należą do drewnianych ławek i ciepłego światła.",
+      "width": 1600,
+      "height": 672,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "06",
+      "added": "2026-12-06T13:49:07Z"
+    },
+    {
+      "src": "assets/media/logos/board-09-style02-frameless-pack.png",
+      "title": "SELECTED DIRECTION · Style #02 Frameless Pack + True RGBA Transparency",
+      "category": "logo",
+      "isBoard": true,
+      "title_pl": "WYBRANY KIERUNEK · Pakiet Styl #02 bez ramki + prawdziwa przezroczystość RGBA",
+      "note": "Master verification & presentation sheet for the chosen Style #02 cartography logo without the rectangular outer border: Row 1 shows dark frameless EN/PL title cards (02b classic compass & 02c PKiN spire); Row 2 renders the true 32-bit RGBA transparent PNGs over a live checkerboard; Row 3 shows real-world composites directly over key-art-warsaw-dusk.png, the Season 01 poster, and a petrol-teal gradient with etched map halo.",
+      "note_pl": "Plansza prezentacyjno-kontrolna wybranego stylu #02 (kartografia archiwalna) bez zewnętrznej ramki: rząd 1 to ciemne plansze EN/PL (02b klasyczna róża wiatrów i 02c z iglicą PKiN), rząd 2 to prawdziwe przezroczyste pliki PNG 32-bit RGBA na szachownicy, a rząd 3 to testy na żywo nałożone na key art, plakat sezonu 01 i gradient petrol-teal z halo mapy.",
+      "lang": "both",
+      "style": "02",
+      "width": 3200,
+      "height": 1920,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02b-frameless-dark.png",
+      "title": "★ 02b EN · WARSAW MAP — Frameless Dark Cartography Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b EN · WARSAW MAP — Bez ramki (ciemna plansza z mapą)",
+      "note": "Clean full-bleed dark slate-navy 16:9 title card refined from Style #02 with the rectangular outer border removed: faint dusty-teal & antique-ochre Warsaw street plan fading smoothly to deep navy edges.",
+      "note_pl": "Czysta plansza tytułowa 16:9 rozwinięta ze Stylu #02, bez prostokątnej ramki: głęboki granat i delikatnie zanikający plan ulic Warszawy w odcieniach petrol-teal i ochry.",
+      "lang": "en",
+      "style": "02b",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02b-map-transparent.png",
+      "title": "★ 02b EN · WARSAW MAP — Transparent PNG + Etched Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b EN · WARSAW MAP — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "True 32-bit RGBA transparent PNG retaining a soft elliptically faded halo of the dusty-teal and antique-ochre etched Warsaw street-map linework around the frameless WARSAW MAP emblem.",
+      "note_pl": "Przezroczysty plik PNG 32-bit RGBA zachowujący miękko zanikającą poświatę grawerowanej siatki ulic Warszawy (petrol-teal i ochra) wokół znaku WARSAW MAP bez ramki.",
+      "lang": "en",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02b-transparent.png",
+      "title": "★ 02b EN · WARSAW MAP — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b EN · WARSAW MAP — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "True 32-bit RGBA transparent cutout (alpha=0 background, no border frame): engraved cream-parchment WARSAW MAP serif, antique brushed-brass compass rose, and dashed crimson archival ink trail with diamond pin. Ready to drop over posters, trailers, video timelines, and thumbnails.",
+      "note_pl": "Prawdziwy plik PNG 32-bit RGBA z kanałem alfa (przezroczyste tło, bez ramki): kremowy szeryf WARSAW MAP, mosiężna róża wiatrów i przerywana czerwona trasa tuszu z pinezką. Gotowe do nakładania na plakaty, zwiastuny, wideo i miniatury.",
+      "lang": "en",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02c-spire-dark.png",
+      "title": "★ 02c EN · WARSAW MAP (PKiN Spire) — Frameless Dark Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c EN · WARSAW MAP (iglica PKiN) — Bez ramki (ciemna plansza)",
+      "note": "Elevated frameless dark slate-navy 16:9 title card embedding the engraved Palace of Culture & Science clocktower spire directly as the compass north needle.",
+      "note_pl": "Rozszerzona plansza tytułowa 16:9 bez ramki, w której północną igłę mosiężnej róży wiatrów tworzy grawerowana wieża zegarowa Pałacu Kultury i Nauki.",
+      "lang": "en",
+      "style": "02c",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02c-spire-map-transparent.png",
+      "title": "★ 02c EN · WARSAW MAP (PKiN) — Transparent PNG + Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c EN · WARSAW MAP (PKiN) — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "32-bit RGBA transparent PNG combining the PKiN clocktower spire edition of WARSAW MAP with a softly feathered etched Warsaw city-map halo.",
+      "note_pl": "Przezroczysty plik PNG 32-bit RGBA łączący wariant z iglicą PKiN (WARSAW MAP) z delikatnie zanikającym halo grawerowanego planu Warszawy.",
+      "lang": "en",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-en-02c-spire-transparent.png",
+      "title": "★ 02c EN · WARSAW MAP (PKiN Spire) — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c EN · WARSAW MAP (iglica PKiN) — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "Elevated Warsaw-signature edition on true 32-bit RGBA transparent background (no border frame): integrates the engraved Palace of Culture & Science clocktower spire directly as the compass north needle behind cream WARSAW MAP.",
+      "note_pl": "Warszawski wariant specjalny na prawdziwie przezroczystym tle PNG 32-bit RGBA (bez ramki): grawerowana iglica Pałacu Kultury i Nauki z zegarem pełni rolę północnej igły kompasu za napisem WARSAW MAP.",
+      "lang": "en",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02b-frameless-dark.png",
+      "title": "★ 02b PL · WARSZAWA MAPA — Frameless Dark Cartography Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b PL · WARSZAWA MAPA — Bez ramki (ciemna plansza z mapą)",
+      "note": "Polish full-bleed dark slate-navy 16:9 title card without outer border: classic brass compass rose with fleur-de-lis north pointer, cream serif WARSZAWA MAPA, and dashed crimson ink trail.",
+      "note_pl": "Polska plansza tytułowa 16:9 bez zewnętrznej ramki: klasyczna mosiężna róża wiatrów z lilią północy, kremowy szeryf WARSZAWA MAPA i czerwona przerywana trasa tuszu.",
+      "lang": "pl",
+      "style": "02b",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02b-map-transparent.png",
+      "title": "★ 02b PL · WARSZAWA MAPA — Transparent PNG + Etched Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b PL · WARSZAWA MAPA — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "Polish 32-bit RGBA transparent PNG retaining the delicately faded etched Warsaw street-map linework halo around the frameless WARSZAWA MAPA emblem.",
+      "note_pl": "Polski przezroczysty plik PNG 32-bit RGBA z miękko wygaszanym halo grawerowanych ulic Warszawy wokół znaku WARSZAWA MAPA bez ramki.",
+      "lang": "pl",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02b-transparent.png",
+      "title": "★ 02b PL · WARSZAWA MAPA — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02b PL · WARSZAWA MAPA — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "Polish twin with true 32-bit RGBA transparency (alpha=0 background, no border frame): crisp warm-cream WARSZAWA MAPA over antique brushed-brass compass rose with fleur-de-lis north pointer and crimson dashed route + diamond pin.",
+      "note_pl": "Polska wersja z prawdziwym kanałem alfa PNG 32-bit RGBA (bez ramki i bez tła): jednolity kremowy napis WARSZAWA MAPA, mosiężna róża wiatrów z lilią północy oraz przerywana czerwona trasa tuszu z pinezką.",
+      "lang": "pl",
+      "style": "02b",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02c-spire-dark.png",
+      "title": "★ 02c PL · WARSZAWA MAPA (PKiN Spire) — Frameless Dark Card",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c PL · WARSZAWA MAPA (iglica PKiN) — Bez ramki (ciemna plansza)",
+      "note": "Polish elevated frameless dark slate-navy 16:9 title card featuring WARSZAWA MAPA, brass compass rose with Palace of Culture spire & fleur-de-lis, and feathered Warsaw street-map etching.",
+      "note_pl": "Polska plansza tytułowa 16:9 bez ramki z napisem WARSZAWA MAPA, różą wiatrów z iglicą PKiN i lilią północy oraz zanikającym planem ulic Warszawy.",
+      "lang": "pl",
+      "style": "02c",
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02c-spire-map-transparent.png",
+      "title": "★ 02c PL · WARSZAWA MAPA (PKiN) — Transparent PNG + Map Halo (RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c PL · WARSZAWA MAPA (PKiN) — Przezroczyste PNG + halo mapy (RGBA)",
+      "note": "Polish 32-bit RGBA transparent PNG combining the PKiN clocktower spire edition of WARSZAWA MAPA with a softly feathered etched Warsaw city-map halo.",
+      "note_pl": "Polski przezroczysty plik PNG 32-bit RGBA łączący wariant z iglicą PKiN (WARSZAWA MAPA) z miękko wygaszanym halo grawerowanego planu Warszawy.",
+      "lang": "pl",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
+    },
+    {
+      "src": "assets/media/logos/logo-pl-02c-spire-transparent.png",
+      "title": "★ 02c PL · WARSZAWA MAPA (PKiN Spire) — Transparent PNG (32-bit RGBA)",
+      "category": "logo",
+      "isBoard": false,
+      "title_pl": "★ 02c PL · WARSZAWA MAPA (iglica PKiN) — Przezroczyste tło PNG (32-bit RGBA)",
+      "note": "Polish twin with engraved Palace of Culture clocktower spire crowned by a brass fleur-de-lis on true 32-bit RGBA transparency (alpha=0 background, no border frame).",
+      "note_pl": "Polski wariant specjalny z grawerowaną wieżą zegarową PKiN zwieńczoną mosiężną lilią północy, na prawdziwie przezroczystym tle PNG 32-bit RGBA (bez ramki).",
+      "lang": "pl",
+      "style": "02c",
+      "transparent": true,
+      "width": 1376,
+      "height": 768,
+      "added": "2026-12-06T13:28:08Z"
     },
     {
       "src": "assets/media/logos/board-08-mega-all-20-proposals.png",
