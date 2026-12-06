@@ -385,7 +385,7 @@ const missingFull = Object.values(manifest).filter((m) => !existsSync(path.join(
 check('every lightbox master exists', missingFull.length === 0, String(missingFull.length));
 
 /* --------------------------- required project files --------------------- */
-for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json', 'assets/data/media-manifest.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py', 'tools/build_media.py']) {
+for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/css/themes.css', 'assets/js/site.js', 'assets/js/switcher.js', 'assets/data/project.json', 'assets/data/media-manifest.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py', 'tools/build_media.py']) {
   check('file present: ' + f, existsSync(path.join(ROOT, f)) && statSync(path.join(ROOT, f)).size > 0);
 }
 
@@ -505,6 +505,31 @@ check('the viewer loads the full original, not a thumbnail',
 check('the viewer has no cropped srcset', !document.querySelector('#lbImage').hasAttribute('srcset'));
 tap(document.querySelector('#lbClose'));
 await new Promise((r) => setTimeout(r, 260));
+
+/* -------------------- appearance switcher (layouts × themes) ------------ */
+const swFetch = await fetch(BASE + 'assets/js/switcher.js');
+check('switcher.js is served', swFetch.ok, String(swFetch.status));
+const swSrc = await swFetch.text();
+writeFileSync('/tmp/wf-switcher.mjs', swSrc);
+await import('file:///tmp/wf-switcher.mjs?x=' + Date.now());
+check('appearance dock injected', !!document.querySelector('.wf-switch__fab'));
+check('8 theme chips rendered', document.querySelectorAll('.wf-chip[data-kind="theme"]').length === 8);
+check('8 layout chips rendered', document.querySelectorAll('.wf-chip[data-kind="layout"]').length === 8);
+document.querySelector('.wf-switch__fab').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('appearance panel opens on fab click', document.querySelector('.wf-panel')?.getAttribute('data-open') === 'true');
+const chip = (kind, id) => document.querySelector(`.wf-chip[data-kind="${kind}"][data-id="${id}"]`);
+chip('theme', 'synth').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+chip('layout', 'wide').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('theme applied to <html>', document.documentElement.getAttribute('data-theme') === 'synth');
+check('layout applied to <html>', document.documentElement.getAttribute('data-layout') === 'wide');
+check('theme persisted to localStorage', window.localStorage.getItem('wf-theme') === 'synth');
+check('layout persisted to localStorage', window.localStorage.getItem('wf-layout') === 'wide');
+check('pressed state tracks the choice', chip('theme', 'synth').getAttribute('aria-pressed') === 'true' && chip('layout', 'wide').getAttribute('aria-pressed') === 'true');
+chip('theme', 'noir').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+chip('layout', 'classic').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('defaults restored to noir / classic', document.documentElement.getAttribute('data-theme') === 'noir' && document.documentElement.getAttribute('data-layout') === 'classic');
+document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+check('Escape closes the panel', document.querySelector('.wf-panel')?.getAttribute('data-open') === 'false');
 
 /* ------------------------------- summary -------------------------------- */
 

@@ -13,7 +13,21 @@
     <link rel="alternate" hreflang="pl" href="https://adrianmikigo-cloud.github.io/04/catalog.html?lang=pl" />
     <link rel="alternate" hreflang="en" href="https://adrianmikigo-cloud.github.io/04/catalog.html?lang=en" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/catalog.css?v=202612069" />
+    <link rel="stylesheet" href="assets/css/catalog.css?v=2026120612" />
+    <script>
+      /* appearance bootstrap — applied before first paint to avoid a flash */
+      (function () {
+        try {
+          var d = document.documentElement;
+          d.setAttribute('data-theme', localStorage.getItem('wf-theme') || 'noir');
+          d.setAttribute('data-layout', localStorage.getItem('wf-layout') || 'classic');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'noir');
+          document.documentElement.setAttribute('data-layout', 'classic');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/themes.css?v=2026120612" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Przejdź do treści</a>
@@ -341,5 +355,6 @@
     </div>
 
     <script type="module" src="assets/js/catalog.js?v=2026120612"></script>
+    <script src="assets/js/switcher.js?v=2026120612"></script>
   </body>
 </html>

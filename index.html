@@ -24,7 +24,21 @@
     <meta property="og:image:height" content="672" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/site.css?v=202612069" />
+    <link rel="stylesheet" href="assets/css/site.css?v=2026120612" />
+    <script>
+      /* appearance bootstrap — applied before first paint to avoid a flash */
+      (function () {
+        try {
+          var d = document.documentElement;
+          d.setAttribute('data-theme', localStorage.getItem('wf-theme') || 'noir');
+          d.setAttribute('data-layout', localStorage.getItem('wf-layout') || 'classic');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'noir');
+          document.documentElement.setAttribute('data-layout', 'classic');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/themes.css?v=2026120612" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -470,5 +484,6 @@
     </div>
 
     <script type="module" src="assets/js/site.js?v=2026120613"></script>
+    <script src="assets/js/switcher.js?v=2026120612"></script>
   </body>
 </html>
