@@ -13,7 +13,7 @@
 
 ### A. Narzędzia GOTOWE — przetestowane i użyte w produkcji
 
-| Narzędzie | Wersja / środowisko | Rola w Teście 02 |
+| Narzędzie | Wersja / środowisko | Rola w Teście 03 |
 |---|---|---|
 | Python + izolowane `.venv/` | Python 3.11, `.venv/` w `.git/info/exclude` | Cały pipeline produkcyjny (systemowy `pip` zablokowany przez PEP 668 — obejście z Testu 01) |
 | `opencv-python-headless` | 5.1.0 (z modułem SIFT) | SIFT+RANSAC kontroli shared-plate, GrabCut masek sylwetek, morfologia/floodFill, `warpAffine`, pełne dekodowanie OpenCV |
@@ -38,7 +38,7 @@
 ## 2. Dostępne możliwości animacyjne w tym środowisku (co realnie działa)
 
 1. **Kamera multiplane 2.5D na pojedynczych i wielowarstwowych planszach:** płynne push-in, pull-back, crane i boczny dolly z niezależnymi płaszczyznami głębi `p ∈ [0,88; 1,00]`.
-2. **Separacja „fringe-cel nad oryginalną planszą” (nowa, szybsza metoda w Teście 02):** zamiast inpaintowania dużych obszarów pod postaciami każdy cel zachowuje oryginalne RGB całej planszy i nieprzezroczysty pas ochronny wyliczony z **dokładnego maksymalnego przesuwu różnicowego** między `p_fg` a `p_bg`. Daje to **bitową zgodność w spoczynku (`MAE = 0,0000/255`, `max = 0,00/255` na wszystkich 7 ujęciach warstwowych)** i brak duchów w skrajnej paralaksie.
+2. **Separacja „fringe-cel nad oryginalną planszą” (nowa, szybsza metoda w Teście 03):** zamiast inpaintowania dużych obszarów pod postaciami każdy cel zachowuje oryginalne RGB całej planszy i nieprzezroczysty pas ochronny wyliczony z **dokładnego maksymalnego przesuwu różnicowego** między `p_fg` a `p_bg`. Daje to **bitową zgodność w spoczynku (`MAE = 0,0000/255`, `max = 0,00/255` na wszystkich 7 ujęciach warstwowych)** i brak duchów w skrajnej paralaksie.
 3. **Sztywny 2D puppet na odseparowanym fragmencie:** ramię Wiktora z latarką w S6 obraca się o `±1,0°` wokół barku `(305, 24)`; snop światła i poświata soczewki są warpowane **tą samą macierzą z rotacją**, więc wiązka nie odrywa się od latarki, a statyczny tułów/nogi nie odchodzą od krawędzi kadru.
 4. **Mikro-oddechy postaci `≤ 0,50 px`** w skali mastera (S2, S3, S5: `0,35 px`; S7, S8: `0,50 px`), z różnymi fazami; w S4 i S6 celowo `0 px`, aby dłonie oparte o balustradę i mapę nie ślizgały się po podporze.
 5. **Proceduralne FX 2D osadzone w malowaniu:** fala świetlna biało-czerwonej fasady (modulowana luminancją oryginału — ciemne maszty nie jaśnieją), migotanie okien miasta z polem fazowym, muszla odbić na Wiśle, fale na mokrym betonie, drobiny kurzu/iskier z głębią, rozbłyski łuku i miski, błysk pióra biegnący po splajnie Catmull-Rom wzdłuż namalowanej linii mapy, fala energii wzdłuż złoto-błękitnych ulic na posadzce (LUT fazowa), wskaźnik PLAY przy dłoniach Niny, jaśniejący horyzont świtu i wygaszanie świateł okien.
@@ -64,7 +64,7 @@ Audyt wykonano ponownie od zera skryptem `build_stadium_audit.py` na **całym ka
   - 1 studium referencyjne splotu fasady `1408×768` i 1 fotografia referencyjna z lotu ptaka `1920×803`.
 - **Duplikaty:** **0** grup dokładnych duplikatów SHA-256 i **0** par near-duplicate (`dHash256 ≤ 32`).
 - **Wspólne plansze (shared plate):** **0 par**. Prefiltr HSV + SIFT oraz **kontrolny pełny skan SIFT+RANSAC bez prefiltra** na 9 głównych kandydatach nie potwierdził żadnej pary o wspólnym tle. Najwyższy wynik (`scene-10` ↔ `act3-ep10-second-map-floor`: 51/107 inlierów) odrzucono, bo dopasowanie na powtarzalnych filarach miało anizotropową skalę `1,134 × 1,295` — czyli fałszywą homografię na powtarzalnej architekturze.
-- **Decyzja montażowa wynikająca z audytu:** w przeciwieństwie do Testu 01 (gdzie para `scene-06` ↔ `act2-group-map-room` miała 74/74 inliery) w Teście 02 **nie wolno było robić morfingu/dissolve’u SIFT między planszami**. Zastąpiono go 5 rozpuszczeniami motywowanymi światłem na wspólnej osi kompozycyjnej.
+- **Decyzja montażowa wynikająca z audytu:** w przeciwieństwie do Testu 01 (gdzie para `scene-06` ↔ `act2-group-map-room` miała 74/74 inliery) w Teście 03 **nie wolno było robić morfingu/dissolve’u SIFT między planszami**. Zastąpiono go 5 rozpuszczeniami motywowanymi światłem na wspólnej osi kompozycyjnej.
 - Wygenerowano i obejrzono wizualnie **2 opisane contact sheets** klastra (`02_CONTACT_SHEETS/contact_sheet_01_stadion_plansze_glowne.jpg` — 10 plansz głównych; `contact_sheet_02_stadion_dach_koncept_rekwizyty_ref.jpg` — 9 plansz dachu, konceptu, rekwizytów i referencji).
 
 ---
