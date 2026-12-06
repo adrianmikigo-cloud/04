@@ -2,6 +2,7 @@
 
 **Tytuł sekwencji:** *Nocny tramwaj „Czwórka”* — **odc. 1, sc. 01** (klaster `LOC-04`, z jawnie ujawnionym establishingiem z odc. 4, sc. 16)  
 **Data (UTC):** 2026-12-06  
+**Pull request:** [#26](https://github.com/adrianmikigo-cloud/04/pull/26)  
 **Czas trwania:** **28,000 s** (672 klatki @ 24 fps)  
 **Odtwarzacz PL/EN:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/  
 **Bezpośredni MP4:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4  

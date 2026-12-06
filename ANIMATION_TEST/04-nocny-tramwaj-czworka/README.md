@@ -3,7 +3,7 @@
 28-sekundowy test animacji 2D/2.5D wykonany **wyłącznie z 8 istniejących masterów `1600×672`** klastra `LOC-04` — bez nowych ilustracji AI, bez AI I2V i bez modyfikacji oryginałów w `assets/**`.
 
 > Wykonany wg playbooka: [`../../ANIMATION_WORKFLOW.md`](../../ANIMATION_WORKFLOW.md) oraz reguł publikacji wideo [`../../WORKFLOW.md`](../../WORKFLOW.md#8a-nowe-multimedia-wideo-mp4--identyczny-%C5%82a%C5%84cuch-publikacji-pages--portfolio--katalog) (§8a).  
-> Hub wszystkich testów: [`../`](../index.html).
+> Hub wszystkich testów: [`../`](../index.html). Pull request: [#26](https://github.com/adrianmikigo-cloud/04/pull/26).
 
 ## ★ Gotowy, zweryfikowany film
 
