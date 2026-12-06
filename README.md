@@ -336,7 +336,7 @@ A single static page with hash navigation — no routing server needed, works on
 | Backgrounds | `#backgrounds` | Two reusable interior/backdrop plates |
 | Scenes | `#scenes` | Thirty-seven alternating large-frame scene illustrations with act labels |
 | Teasers | `#teasers` | Six Season 01 teaser cards — one key frame and one hook line each |
-| Scenario library | `#library` | All 37 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line |
+| Scenario library | `#library` | All 37 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line — **Open scene** launches a full-screen dossier (synopsis, beats, teaser, cast, screenplay) beside the scene's graphics |
 | Acts | `#acts` | Three act cards; entering an act opens its story arc, episode list and auto-growing multimedia gallery |
 | Props | `#props` | Four hero objects on the neutral studio ground |
 | Vehicles | `#vehicles` | Two vehicle design sheets |
