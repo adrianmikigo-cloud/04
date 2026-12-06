@@ -3,7 +3,8 @@
 **Tytuł realizacji:** *WARSAW FIVE — Pokój map (Animation Test 01)*  
 **Data wykonania:** 2026-12-06 (UTC)  
 **Status:** **UKOŃCZONY I ZWERYFIKOWANY** — wyrenderowano 28,00 s filmu (672 klatki @ 24 fps, 1920×1080, H.264 + AAC) wyłącznie z 6 istniejących plansz projektu; plik końcowy został w całości zdekodowany i sprawdzony klatka po klatce.  
-**Główny plik wynikowy:** `ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4`
+**Główny plik wynikowy:** `ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4`  
+**Publikacja online (GitHub Pages):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/ · bezpośredni MP4: https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4
 
 ---
 
@@ -177,6 +178,7 @@ Wszystko znajduje się w katalogu **`ANIMATION_TEST/`** (oryginały projektu poz
 
 ```text
 ANIMATION_TEST/
+├── index.html                                 # Strona GitHub Pages z odtwarzaczem PL/EN, rozdziałami i linkami
 ├── README.md                                  # Indeks całego testu + komendy odtworzenia
 ├── 01_SOURCE_SELECTION/
 │   ├── full_inventory_audit.json / full_inventory.csv # Audyt wszystkich 178 masterów (SHA-256, dHash, wymiary, duplikaty)

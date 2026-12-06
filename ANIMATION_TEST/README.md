@@ -4,7 +4,9 @@ Autonomiczny test animacji wykonany **wyłącznie z istniejących ilustracji pro
 
 ## ★ Gotowy film (zweryfikowany)
 
-- **Z dźwiękiem:** [`05_RENDER/warsaw_five_pokoj_map_1080p24.mp4`](05_RENDER/warsaw_five_pokoj_map_1080p24.mp4) — **28,00 s**, 1920×1080 @ 24 fps, H.264 High CRF 16 (yuv420p, BT.709) + AAC 48 kHz stereo 256 kb/s, bez znaku wodnego.
+- **Online (GitHub Pages, odtwarzacz PL/EN + storyboard + raport):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/
+- **Bezpośredni link do MP4 na Pages:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4
+- **W repo — z dźwiękiem:** [`05_RENDER/warsaw_five_pokoj_map_1080p24.mp4`](05_RENDER/warsaw_five_pokoj_map_1080p24.mp4) — **28,00 s**, 1920×1080 @ 24 fps, H.264 High CRF 16 (yuv420p, BT.709) + AAC 48 kHz stereo 256 kb/s, bez znaku wodnego.
 - **Niemą kopię wideo:** [`05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4`](05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4)
 - **Raport końcowy (8 punktów):** [`06_REPORT/RAPORT_KONCOWY.md`](06_REPORT/RAPORT_KONCOWY.md)
 - **Plansza storyboardu z renderu:** [`03_STORYBOARD/storyboard_sheet.jpg`](03_STORYBOARD/storyboard_sheet.jpg)
