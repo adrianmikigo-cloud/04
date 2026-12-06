@@ -40,6 +40,9 @@ Wg ANIMATION_WORKFLOW.md: Test 02 — wybierz najlepszy ciąg 20–30 s z istnie
 
 # Sama publikacja zmian na GitHub Pages
 commit, PR, merge i deploy na pages + link
+
+# Publikacja gotowego MP4 do katalogu + Pages (sekcja 8a)
+Wg WORKFLOW.md: nowy MP4 do catalog.html — skopiuj do assets/media/acts/act-<A>/<stem-poster>.png + .mp4, build_media, PR + Pages.
 ```
 
 ---
@@ -260,6 +263,22 @@ gh run watch "$(gh run list --branch main --limit 1 --json databaseId --jq '.[0]
 
 ---
 
+## 8a. Nowe multimedia wideo (MP4) — identyczny łańcuch publikacji (Pages + portfolio + katalog)
+
+WORKFLOW.md pozostaje schematem **grafik**, ale łańcuch publikacji jest wspólny — to ten sam obowiązkowy proces co paczka grafik, tylko we/wy to wideo. Produkcję filmów prowadzi [`ANIMATION_WORKFLOW.md`](ANIMATION_WORKFLOW.md); ten rozdział opisuje wyłącznie **publikację gotowego MP4 na stronę i do katalogu**.
+
+1. **Drop-zone (auto-media):** gotowy MP4 (np. z Testu animacji) skopiuj do `assets/media/acts/act-<A>/` pod nazwą `a<AA>-e<EE>-s<SS>-<KK>-<slug>.mp4`, a obok **identyczny stem `.png`** (lub `.jpg`) jako poster — zwykle ten sam master, z którego renderowano film. Uruchom `python3 tools/build_media.py`:
+   - MP4 trafia do `assets/data/media-manifest.json` w `acts.<A>.videos[]` (pole `poster` = stem-poster),
+   - manifest (`counts`, `latest[]`, daty `added`) regeneruje się automatycznie; poster = stem-named image.
+2. **Katalog / slider (`catalog.html`):** `assets/js/catalog.js` wczytuje `acts[*].videos[]` i renderuje je jako karty **FILM** (plakietka + data); odtwarzanie **inline** w sliderze i w lightboxie (element `<video>` obok `<img>`, muted + `playsinline`); poster z manifestu; źródło pliku = pełny MP4; karta linkuje do sceny (`#library-<sceneId>`) i do pobrania MP4.
+3. **Cache-bust** `?v=YYYYMMDDn` w `index.html` i `catalog.html` przy każdej zmianie CSS/JS.
+4. **Walidacja i publikacja** — identyczna jak sekcje 6 i 8: `node tools/check_assets.mjs` → commit → push → PR do `main` → `gh pr merge <nr> --merge` → `gh run watch <run-id> --exit-status` do `success` → `fetch_page` na żywym URL → podaj linki: portfolio, katalog, odtwarzacz (jeśli film pochodzi z testu animacji: `…/ANIMATION_TEST/<NN>-<slug>/`) oraz bezpośredni MP4.
+5. **Awaria deployu Pages („Deployment failed, try again later”):** build i upload artefaktu mogą zakończyć się sukcesem, a krok deploy odpaść po stronie GitHuba — to nie blokada paczki. **Nie zgłaszaj „gotowe”** bez zweryfikowanego żywego URL; ponów (`gh run rerun <run-id> --failed`), sprawdź ponownie przez `fetch_page`; po kilku nieudanych próbach raportuj uczciwie i pozostaw re-run użytkownikowi / administratorowi repo.
+
+**MP4 w katalogu ≠ zamiennik odtwarzacza testu:** pełna strona odtwarzacza (rozdziały, raport, weryfikacja) zostaje w `ANIMATION_TEST/<NN>-<slug>/` — katalog pokazuje ten sam film inline jako kartę auto-media.
+
+---
+
 ## 9. Dziennik paczek (historia generacji)
 
 | Paczka | PR | Kategoria | Zakres | Liczba nowych | Suma w galerii |
@@ -271,3 +290,4 @@ gh run watch "$(gh run list --branch main --limit 1 --json databaseId --jq '.[0]
 | #5 | 2026-12-06 | Auto-media Odc. 1 · Akt I (`ep01-sc01-tram-chase` + `ep01-sc13-kitchen-table`) | `a01-e01-s01-01..05`, `a01-e01-s13-01..05` | 10 | 176 (+27 media aktów/scen) |
 | #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..04` | 8 | 176 (+35 media aktów/scen) |
 | #7 | 2026-12-06 | Auto-media Odc. 3 · Akt I (**komplet Aktu I!** `ep03-sc08-scene-08` + `ep03-sc15-record-room`) | `a01-e03-s08-01..05`, `a01-e03-s15-01..04` | 9 | 176 (+44 media aktów/scen = **220** łącznie) |
+| #8 | 2026-12-06 | Auto-media wideo (Test 02) + dokumentacja łańcucha Pages/catalog dla MP4 | `a01-e01-s01-05-the-unmapped-bridge.mp4` (+ poster PNG) + sekcja 8a / krok 8 w `ANIMATION_WORKFLOW.md` | 1 film | 220 (+1 video) |
