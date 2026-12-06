@@ -379,9 +379,9 @@ A single static page with hash navigation — no routing server needed, works on
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
 | **Total (`assets/img/`)** | **182** | |
-| Auto-linked act & scene media | 45 (+1 MP4) | `assets/media/acts/act-1…3/` (`33` + 1 MP4 / `7` / `5`; incl. `28` scene-linked Act I shots + 1 MP4 across Ep 1–3) |
+| Auto-linked act & scene media | 52 (+1 MP4) | `assets/media/acts/act-1…3/` (`40` + 1 MP4 / `7` / `5`; incl. `35` scene-linked Act I shots + 1 MP4 across Ep 1–3) |
 | Series logo proposals & boards | 28 | `assets/media/logos/` (10× `WARSAW MAP` + 10× `WARSZAWA MAPA` `1376×768` PNG + 8 composed boards incl. Mega 20) |
-| **Combined portfolio frames** | **255** (+1 MP4) | All full-resolution originals (`256` items in `catalog.html`) |
+| **Combined portfolio frames** | **262** (+1 MP4) | All full-resolution originals (`263` items in `catalog.html`) |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
