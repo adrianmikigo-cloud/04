@@ -360,14 +360,14 @@ A single static page with hash navigation — no routing server needed, works on
 | Locations | 20 | `locations/` |
 | Background plates | 3 | `backgrounds/` |
 | Character extras (solo + group) | 23 | `characters/extras/` |
-| Keyframes | 10 | `keyframes/` |
+| Keyframes | 25 | `keyframes/` |
 | Scene illustrations | 37 | `scenes/` |
 | Style studies | 10 | `styles/` |
 | Concept art | 3 | `concept-art/` |
 | Behind the scenes | 2 | `behind-the-scenes/` |
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
-| **Total** | **161** | |
+| **Total** | **176** | |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
