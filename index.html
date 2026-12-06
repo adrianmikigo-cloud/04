@@ -24,7 +24,7 @@
     <meta property="og:image:height" content="672" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/site.css?v=202612064" />
+    <link rel="stylesheet" href="assets/css/site.css?v=202612066" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -49,6 +49,7 @@
           <a href="#development" data-i18n="nav.development">Development</a>
           <a href="#process" data-i18n="nav.process">Process</a>
         </nav>
+        <a class="header-catalog-btn" href="catalog.html" data-i18n="header.catalog">Catalog &amp; slider</a>
         <div class="lang-toggle" role="group" aria-label="Language / Język">
           <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
@@ -98,6 +99,7 @@
               <span data-i18n="hero.meet">Meet the five</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
+            <a class="btn btn-ghost" href="catalog.html" data-i18n="hero.catalog">Slider &amp; new art</a>
             <a class="btn btn-ghost" href="#gallery" data-scroll data-i18n="hero.browse">Browse the gallery</a>
           </div>
         </div>
@@ -172,6 +174,13 @@
             </p>
           </header>
           <div class="teaser-grid" id="teaserGrid"></div>
+          <p class="section-doclink" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
+            <a class="btn btn-primary" href="ANIMATION_TEST/">
+              <span data-i18n="teasers.animTestCta">Watch the 2D animation test — The Map Room (28 s)</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <span style="color:var(--ink-mute);font-size:0.9rem" data-i18n="teasers.animTestNote">1080p · 24 fps · H.264 + original score &amp; foley · animated from 6 existing plates</span>
+          </p>
         </div>
       </section>
 
@@ -265,8 +274,13 @@
               and turning point — plus the teaser line that sells it.
             </p>
           </header>
+          <div class="library-filters" id="libraryFilters" role="group" aria-label="Filter scenario library" data-i18n-aria="library.filterAria"></div>
           <div class="library-list" id="libraryList"></div>
-          <p class="section-doclink"><a class="btn btn-ghost" href="SCENARIO.md" data-scenario-doc>Full screenplay (Markdown)</a></p>
+          <p class="gallery-empty" id="libraryEmpty" hidden data-i18n="library.empty">No scenes match this filter.</p>
+          <p class="section-doclink section-doclink-row">
+            <a class="btn btn-primary" href="catalog.html" data-i18n="library.catalogBtn">Open slider &amp; visual catalog →</a>
+            <a class="btn btn-ghost" href="SCENARIO.md" data-scenario-doc>Full screenplay (Markdown)</a>
+          </p>
         </div>
       </section>
 
@@ -403,6 +417,7 @@
           <a href="#vehicles" data-i18n="nav.vehicles">Vehicles</a>
           <a href="#styles" data-i18n="footer.styles">Styles</a>
           <a href="#gallery" data-i18n="footer.gallery">Gallery</a>
+          <a href="catalog.html" data-i18n="footer.catalog">Catalog &amp; slider</a>
         </nav>
         <p class="footer-legal">
           © <span id="year2">2026</span> <span data-i18n="footer.legal">Adrian Miki Studio. All artwork original to this project.</span>
@@ -437,6 +452,6 @@
       <aside class="lightbox-info" id="lbInfo" hidden></aside>
     </div>
 
-    <script type="module" src="assets/js/site.js?v=202612064"></script>
+    <script type="module" src="assets/js/site.js?v=202612066"></script>
   </body>
 </html>

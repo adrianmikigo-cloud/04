@@ -12,6 +12,7 @@ history — and that someone has been erasing parts of it for seventy years.
 | What | URL |
 |---|---|
 | Portfolio (GitHub Pages) | https://adrianmikigo-cloud.github.io/04/ |
+| Visual catalog & slider (new graphics) | https://adrianmikigo-cloud.github.io/04/catalog.html |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -23,6 +24,10 @@ repository.
 ```
 WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
+├── catalog.html                  # auto-synced slider with descriptions, latest art & 4-mode visual catalog
+├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
+├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
+├── ANIMATION_TEST/               # Animation Test 01 — The Map Room (28s, 1080p24) + PL/EN Pages player
 ├── README.md                     # this file
 ├── assets/
 │   ├── css/site.css              # dark cinematic design system, responsive
@@ -367,7 +372,9 @@ A single static page with hash navigation — no routing server needed, works on
 | Behind the scenes | 2 | `behind-the-scenes/` |
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
-| **Total** | **176** | |
+| **Total (`assets/img/`)** | **176** | |
+| Auto-linked act & scene media | 44 | `assets/media/acts/act-1…3/` (`32` / `7` / `5`; incl. `27` scene-linked Act I shots across Ep 1–3) |
+| **Combined portfolio frames** | **220** | All full-resolution originals |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
@@ -433,11 +440,14 @@ refreshes `assets/js/image-manifest.json`. Every derivative keeps the source asp
 build crops nothing. (Character art used to be forced into a 4:5 frame, which cut the background out of wide
 compositions; that is gone, and the check suite now rejects it.)
 
-### Adding media to an act
+### Adding media to an act or scene
 
-Drop files into `assets/media/acts/act-1/` (episodes 1–3), `act-2/` (4–9) or `act-3/` (10–12) —
-subfolders are fine — and push. The Pages workflow regenerates the manifest on deploy, so the new
-frames/clips appear in that act's gallery automatically. To refresh locally:
+Drop files into `assets/media/acts/act-<A>/ep<EE>-sc<SS>-<scene-id>/` using the naming convention
+`a<AA>-e<EE>-s<SS>-<KK>-<slug>.png` (with an optional bilingual `captions.json`) and push — see
+`assets/media/acts/README.md` and `WORKFLOW.md`. The Pages workflow runs pure-stdlib
+`python3 tools/build_media.py` on deploy, automatically attaching new frames/clips to the act
+gallery, the matching Scenario Library card filmstrip (`#library`), and the Scene Dossier viewer.
+To refresh locally:
 
 ```bash
 python3 tools/build_media.py

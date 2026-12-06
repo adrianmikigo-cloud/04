@@ -3,7 +3,44 @@
 Powtarzalny przewodnik produkcyjny dla kolejnych paczek grafik do portfolio **WARSAW FIVE**.
 Trzyma spójny styl wizualny, rozpoznawalność postaci, dokładne formaty plików i pełną synchronizację ze stroną.
 
-> **Preferowany tryb pracy (domyślny):** **paczki 5–10 grafik bez wybierania wariantów** (`offer_options: false`), następnie szybki przegląd jakości (QC) i regeneracja wyłącznie wskazanych kadrów. Jeśli w danej sesji użytkownik poprosi o warianty, przełączamy na 2 kandydatów na kadr.
+> **Dokument bliźniaczy — animacja:** testy animacji 2D/2.5D z istniejących plansz (kamera multiplane, separacja warstw, montaż, dźwięk, weryfikacja MP4 i publikacja odtwarzacza) prowadzimy według [`ANIMATION_WORKFLOW.md`](ANIMATION_WORKFLOW.md). Postacie, paleta i geografia miasta poniżej (sekcje 3–4) obowiązują w obu dokumentach.
+
+> **Preferowany tryb pracy (domyślny):** **paczki 5–9 grafik na turę bez wybierania wariantów** (`offer_options: false`), następnie szybki przegląd jakości (QC) i regeneracja wyłącznie wskazanych kadrów. Limit generatora to **10 wywołań na jedną turę** — przy paczce 10 grafik poprawki QC przesuwają 1–2 ostatnie kadry do kolejnej wiadomości. Jeśli użytkownik poprosi o warianty, przełączamy na 2 kandydatów na kadr.
+
+> **OBOWIĄZKOWA REGUŁA KOŃCOWA (zawsze na końcu każdej paczki grafik):**
+> 1. **Załaduj nowe zdjęcia na stronę** — zapisz pliki w docelowym folderze (`assets/media/acts/act-<A>/ep<EE>-sc<SS>-<scene-id>/` + dwujęzyczny `captions.json` lub `assets/img/<kategoria>/` + `assets/data/project.json`), przebuduj manifesty (`python3 tools/build_media.py`, a dla `assets/img/` także `python3 tools/build_assets.py`), sprawdź wymiary (`tools/fit_frame.py --check`), zaktualizuj log paczek w `WORKFLOW.md` i liczniki w `README.md`. Nowe zdjęcia **automatycznie** pojawiają się w:
+>    - **`index.html`** — Biblioteka scenariusza (`#library`, pasek miniatur + badge + dossier sceny) i widok Aktu (`#acts`),
+>    - **`catalog.html`** — podstrona **Slider z opisem · Najnowsze grafiki · Katalog wizualny** (karmiona automatycznie z `assets/data/media-manifest.json` → `latest[]`, `scenes`, `acts` oraz `assets/data/project.json`).
+> 2. **Zawsze opublikuj na GitHub Pages** — przejdź walidację (`node tools/check_assets.mjs` i testy E2E), zrób **commit** na aktywną gałąź, **push**, otwórz **PR do `main`**, wykonaj **merge** (`gh pr merge <nr> --merge`), poczekaj aż workflow **`Deploy static content to Pages`** zakończy się statusem **`success`** i zwróć użytkownikowi oba linki:
+>    - Portfolio: `https://adrianmikigo-cloud.github.io/04/`
+>    - Katalog & slider nowych grafik: `https://adrianmikigo-cloud.github.io/04/catalog.html`
+
+---
+
+## 0. Gotowe komendy do czatu (szybkie wywołanie)
+
+```text
+# Kolejny odcinek (auto-media do #library, #acts i catalog.html + Pages)
+Wg WORKFLOW.md: Odcinek 4, 10 grafik (batch bez wariantów), QC, build_media, testy i deploy na GitHub Pages.
+
+# Bezpieczna paczka z zapasem 1–2 slotów na poprawki QC w tej samej turze
+Wg WORKFLOW.md: Odcinek 4, 8 grafik z zapasem na QC, build_media, testy i pages.
+
+# Jedna konkretna scena
+Wg WORKFLOW.md: scena 03 rooftop-argument, 5 grafik, captions PL/EN, build_media i pages.
+
+# Nowe keyframes do głównej galerii
+Wg WORKFLOW.md: keyframe-26 do keyframe-33 (8 grafik, batch bez wariantów), motyw: <opis>, zintegruj i wrzuć na pages.
+
+# Poprawka konkretnego kadru (opcjonalnie dopisz „pokaż warianty”)
+Popraw <nazwa-pliku.png> — <co zmienić>, reszta bez zmian, wrzuć na pages.
+
+# Test animacji 2D/2.5D z istniejących plansz (patrz ANIMATION_WORKFLOW.md)
+Wg ANIMATION_WORKFLOW.md: Test 02 — wybierz najlepszy ciąg 20–30 s z istniejących plansz, zanimuj, QC, zweryfikuj i opublikuj na Pages + link.
+
+# Sama publikacja zmian na GitHub Pages
+commit, PR, merge i deploy na pages + link
+```
 
 ---
 
@@ -22,18 +59,17 @@ Trzyma spójny styl wizualny, rozpoznawalność postaci, dokładne formaty plik�
    - Przytnij/zeskaluj surowy PNG do dokładnego rozmiaru kategorii przez `tools/fit_frame.py`.
    - Obejrzyj **każdy** wygenerowany obraz i sprawdź listę QC (sekcja 6).
    - Słabsze lub błędne kadry (artefakty, złe stroje, losowe „krzaczki” zamiast tekstu) od razu popraw/wygeneruj ponownie.
-5. **Integracja z repozytorium**
-   - Zapisz oryginał PNG w `assets/img/<kategoria>/...` (nigdy nie nadpisuj istniejących plików bez powodu).
-   - Dopisz wpisy **EN + `_pl`** do `assets/data/project.json`.
-   - Przebuduj pochodne WebP i manifest: `python3 tools/build_assets.py`.
-   - Przy nowych mediach w aktach: `python3 tools/build_media.py`.
-   - Przy nowych/zmienionych scenach: `python3 tools/build_scenario.py`.
-   - Zaktualizuj liczniki w `README.md` (tabela *Contents at a glance*).
-   - Podbij cache-bust `?v=YYYYMMDDn` przy `site.css` i `site.js` w `index.html`.
-6. **Weryfikacja i publikacja**
+5. **Integracja i ładowanie nowych zdjęć na stronę (zawsze obowiązkowe)**
+   - **Auto-media scen / aktów (domyślnie dla odcinków):** zapisz PNG w `assets/media/acts/act-<A>/ep<EE>-sc<SS>-<scene-id>/a<AA>-e<EE>-s<SS>-<KK>-<slug>.png`, dopisz tytuły i opisy **PL/EN** w `captions.json` i uruchom `python3 tools/build_media.py`. Nowe ujęcia automatycznie pojawią się w `#library`, `#acts`, dossier sceny **oraz** na podstronie **`catalog.html`** (slider z opisem + sekcja „Najnowsze grafiki” z prawdziwą datą `added` + katalog wizualny).
+   - **Główna galeria (`assets/img/`):** zapisz oryginał PNG w `assets/img/<kategoria>/...` (nigdy nie nadpisuj istniejących plików bez powodu), dopisz wpisy **EN + `_pl`** do `assets/data/project.json` i uruchom `python3 tools/build_assets.py`.
+   - Przy nowych/zmienionych scenach w `project.json`: `python3 tools/build_scenario.py`.
+   - Dopisz paczkę do tabeli w sekcji 9 `WORKFLOW.md` i zaktualizuj liczniki w `README.md` (tabela *Contents at a glance*).
+   - Przy zmianach w CSS/JS podbij cache-bust `?v=YYYYMMDDn` w `index.html` i `catalog.html`.
+6. **Weryfikacja i obowiązkowa publikacja na GitHub Pages (zawsze na końcu)**
    - `node tools/check_assets.mjs` → musi zwrócić `N/N declared images complete` i zero sierot.
-   - `node tests/e2e.mjs http://127.0.0.1:8000/` → wszystkie testy zielone.
-   - Commit na aktywną gałąź, push i PR do `main` (GitHub Pages deployuje automatycznie po merge).
+   - `node tests/e2e.mjs http://127.0.0.1:8000/` → wszystkie testy zielone (oraz weryfikacja `catalog.html`, jeśli zmieniano UI/manifest).
+   - **Zawsze** na końcu każdej zakończonej paczki: `git add` → `git commit` na aktywną gałąź → `git push origin <bieżąca-gałąź>` → `gh pr create --base main` → `gh pr merge <nr> --merge`.
+   - Obserwuj workflow **`Deploy static content to Pages`** (`gh run watch <run-id> --exit-status`) aż do statusu **`success`** i zwróć użytkownikowi oba linki: portfolio (`https://adrianmikigo-cloud.github.io/04/`) oraz katalog ze sliderem (`https://adrianmikigo-cloud.github.io/04/catalog.html`).
 
 ---
 
@@ -142,7 +178,7 @@ Przed dodaniem pliku do `project.json` sprawdź każdy obraz:
 - [ ] **Jeden kadr** (brak ramek, czarnych pasów letterbox w samym PNG, kolaży, podpisów).
 - [ ] **Styl i paleta:** spójny półrealistyczny 3D z fakturą; kontrast *petrol teal ↔ amber* bez przypadkowego fioletu/cukierkowego neonu (chyba że fabularnie uzasadniony).
 - [ ] **Postacie on-model:** jeśli bohaterowie są rozpoznawalni, zgadzają się fryzury, kolor skóry, wzrost (Antek najniższy!), stroje i rekwizyty (gogle Kuby, gwizdek Mili, czapka Zosi, okulary Antka, spinki i magnetofon Niny).
-- [ ] **Napisy i szyldy:** brak losowych „krzaczków” AI; polskie napisy poprawne ortograficznie.
+- [ ] **Napisy i szyldy:** brak losowych „krzaczków” AI; polskie napisy poprawne ortograficznie. *(Wskazówka do promptów: zamiast dosłownego słowa `zero brand text` przy obiektach typu puszka/etykieta pisz `blank unadorned surface, plain embossed pattern, no letters`, bo generator potrafi dosłownie wytłoczyć słowo „zero”.)*
 - [ ] **Anatomia i detale:** dłonie, rowery, szyny tramwajowe, pantografy, odbicia w kałużach.
 - [ ] **Dokładny rozmiar:** `python3 tools/fit_frame.py <preset> --check ...` zwraca `OK`.
 
@@ -159,7 +195,18 @@ Przed dodaniem pliku do `project.json` sprawdź każdy obraz:
 | Props | `props/prop-slug.png` | `props[]` |
 | Vehicles | `vehicles/vehicle-slug.png` | `vehicles[]` |
 | Supporting full-body | `characters/full-body/<slug>-full-body.png` | `supporting[]` |
-| Akty (auto-media) | `assets/media/acts/act-<1\|2\|3>/slug.png` | automatycznie → `tools/build_media.py` |
+| **Kadry sceny i aktu (auto-media)** | `assets/media/acts/act-<A>/ep<EE>-sc<SS>-<scene-id>/a<AA>-e<EE>-s<SS>-<KK>-<opis>.png` | **automatycznie** → `tools/build_media.py` (przypina się do `#acts`, `#library` i dossier sceny!) |
+| Media ogólne aktu (auto-media) | `assets/media/acts/act-<1\|2\|3>/act<A>-ep<EE>-<opis>.png` | automatycznie → `tools/build_media.py` |
+
+### Standard nazewnictwa auto-kadrów sceny (Odcinki 1–12)
+Format pliku: **`a{ACT:02d}-e{EP:02d}-s{SCENE:02d}-{SHOT:02d}-{slug}.png`**
+- `a01` = Akt I, `e01` = Odcinek 1, `s01` = Scena 01, `01` = numer ujęcia w scenie, `slug` = krótki angielski opis.
+- **Odcinek 1 (Akt I):**
+  - Scena 01 (*Nocny tramwaj*, `tram-chase`): `assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-slug.png`
+  - Scena 13 (*Stół w kuchni*, `kitchen-table`): `assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-slug.png`
+- Opcjonalny plik **`captions.json`** w tym samym folderze dodaje własne tytuły i opisy **PL/EN** (`title`, `title_pl`, `note`, `note_pl`). Bez niego tytuł powstaje sam z nazwy pliku (po odcięciu prefiksu `a01-e01-s01-01-`).
+- Dokładna ścieżka dla **każdej z 37 scen** jest też widoczna bezpośrednio na jej karcie w **Bibliotece scenariusza (`#library`)**.
+- Uwaga: `tools/build_media.py` używa wyłącznie biblioteki standardowej Pythona (bez Pillow), bo GitHub Actions uruchamia go przy każdym wdrożeniu na Pages.
 
 Przykładowy wpis w `assets/data/project.json` → `keyframes[]`:
 ```json
@@ -184,20 +231,32 @@ python3 tools/fit_frame.py wide assets/img/keyframes/keyframe-11-*.png
 # 2. Przebudowa miniatur (720px, 1400px @2x), pełnych WebP i image-manifest.json
 python3 tools/build_assets.py
 
-# 3. Jeśli dodano pliki w assets/media/acts/
+# 3. Jeśli dodano pliki w assets/media/acts/ (karmi index.html ORAZ catalog.html — zachowuje daty `added` i buduje `latest[]`)
 python3 tools/build_media.py
 
 # 4. Jeśli dodano/zmieniono sceny w project.json
 python3 tools/build_scenario.py
 
-# 5. Podbij ?v=YYYYMMDDn w index.html (site.css + site.js) i liczniki w README.md
+# 5. Przy zmianach CSS/JS podbij ?v=YYYYMMDDn w index.html i catalog.html; zaktualizuj liczniki w README.md
 
 # 6. Walidacja kompletności assetów (0 braków, 0 sierot)
 node tools/check_assets.mjs
 
 # 7. Testy E2E (wymaga działającego lokalnego serwera HTTP, np. na porcie 8000)
 node tests/e2e.mjs http://127.0.0.1:8000/
+
+# 8. OBOWIĄZKOWA publikacja na GitHub Pages na końcu każdej paczki
+git add <zmienione-pliki>
+git commit -m "Opis paczki (+N grafik)"
+git push origin <bieżąca-gałąź>
+gh pr create --base main --head <bieżąca-gałąź> --title "..." --body "..."
+gh pr merge <numer-PR> --merge
+gh run watch "$(gh run list --branch main --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status
 ```
+
+> **Live po deployu:**
+> - Portfolio: `https://adrianmikigo-cloud.github.io/04/`
+> - Podstrona **Slider + Najnowsze + Katalog**: `https://adrianmikigo-cloud.github.io/04/catalog.html`
 
 ---
 
@@ -207,5 +266,8 @@ node tests/e2e.mjs http://127.0.0.1:8000/
 |---|---|---|---|---:|---:|
 | #1 | #4 | Scenes (dzieci + dorośli) | `scene-28` – `scene-37` | 10 | 128 (+23 extras) |
 | #2 | #5 | Keyframes | `keyframe-01` – `keyframe-10` | 10 | 161 |
-| #3 | 2026-12-06 | Keyframes | `keyframe-11` – `keyframe-20` | 10 | 171 |
-| #4 | 2026-12-06 | Keyframes (sekwencja otwarcia / Metro nocą → Scena 01) | `keyframe-21` – `keyframe-25` | 5 | 176 |
+| #3 | #8 | Keyframes | `keyframe-11` – `keyframe-20` | 10 | 171 |
+| #4 | #8 | Keyframes (sekwencja otwarcia / Metro nocą → Scena 01) | `keyframe-21` – `keyframe-25` | 5 | 176 |
+| #5 | 2026-12-06 | Auto-media Odc. 1 · Akt I (`ep01-sc01-tram-chase` + `ep01-sc13-kitchen-table`) | `a01-e01-s01-01..05`, `a01-e01-s13-01..05` | 10 | 176 (+27 media aktów/scen) |
+| #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..04` | 8 | 176 (+35 media aktów/scen) |
+| #7 | 2026-12-06 | Auto-media Odc. 3 · Akt I (**komplet Aktu I!** `ep03-sc08-scene-08` + `ep03-sc15-record-room`) | `a01-e03-s08-01..05`, `a01-e03-s15-01..04` | 9 | 176 (+44 media aktów/scen = **220** łącznie) |
