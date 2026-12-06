@@ -368,7 +368,7 @@ function codeFor(item) {
   if (parts.length) return parts.join('·');
   if (item.isCharBoard) return 'BOARD';
   if (item.isChar) {
-    const map = { v01: 'A·2D', v02: 'B·3D', v03: 'C·ARC', v04: 'D·ANI' };
+    const map = { ink3d: 'TUSZ·3D', v01: 'A·2D', v02: 'B·3D', v03: 'C·ARC', v04: 'D·ANI' };
     return map[item.charVariant] || String(item.charVariant || 'CHAR').toUpperCase();
   }
   if (item.isLogoBoard) return 'BOARD';
