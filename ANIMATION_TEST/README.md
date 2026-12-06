@@ -2,6 +2,8 @@
 
 Autonomiczny test animacji wykonany **wyłącznie z istniejących ilustracji projektu** — bez generowania nowych plansz, postaci lub teł przez AI i bez modyfikowania oryginałów w `assets/**`.
 
+> **Playbook kolejnych testów (gotowe komendy i pełny prompt startowy):** [`../ANIMATION_WORKFLOW.md`](../ANIMATION_WORKFLOW.md) — dokument bliźniaczy do `WORKFLOW.md` dla grafik.
+
 ## ★ Gotowy film (zweryfikowany)
 
 - **Online (GitHub Pages, odtwarzacz PL/EN + storyboard + raport):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/

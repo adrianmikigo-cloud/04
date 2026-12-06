@@ -3,6 +3,8 @@
 Powtarzalny przewodnik produkcyjny dla kolejnych paczek grafik do portfolio **WARSAW FIVE**.
 Trzyma spójny styl wizualny, rozpoznawalność postaci, dokładne formaty plików i pełną synchronizację ze stroną.
 
+> **Dokument bliźniaczy — animacja:** testy animacji 2D/2.5D z istniejących plansz (kamera multiplane, separacja warstw, montaż, dźwięk, weryfikacja MP4 i publikacja odtwarzacza) prowadzimy według [`ANIMATION_WORKFLOW.md`](ANIMATION_WORKFLOW.md). Postacie, paleta i geografia miasta poniżej (sekcje 3–4) obowiązują w obu dokumentach.
+
 > **Preferowany tryb pracy (domyślny):** **paczki 5–9 grafik na turę bez wybierania wariantów** (`offer_options: false`), następnie szybki przegląd jakości (QC) i regeneracja wyłącznie wskazanych kadrów. Limit generatora to **10 wywołań na jedną turę** — przy paczce 10 grafik poprawki QC przesuwają 1–2 ostatnie kadry do kolejnej wiadomości. Jeśli użytkownik poprosi o warianty, przełączamy na 2 kandydatów na kadr.
 
 > **OBOWIĄZKOWA REGUŁA KOŃCOWA (zawsze na końcu każdej paczki grafik):**
@@ -32,6 +34,9 @@ Wg WORKFLOW.md: keyframe-26 do keyframe-33 (8 grafik, batch bez wariantów), mot
 
 # Poprawka konkretnego kadru (opcjonalnie dopisz „pokaż warianty”)
 Popraw <nazwa-pliku.png> — <co zmienić>, reszta bez zmian, wrzuć na pages.
+
+# Test animacji 2D/2.5D z istniejących plansz (patrz ANIMATION_WORKFLOW.md)
+Wg ANIMATION_WORKFLOW.md: Test 02 — wybierz najlepszy ciąg 20–30 s z istniejących plansz, zanimuj, QC, zweryfikuj i opublikuj na Pages + link.
 
 # Sama publikacja zmian na GitHub Pages
 commit, PR, merge i deploy na pages + link
