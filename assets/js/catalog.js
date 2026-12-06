@@ -443,6 +443,7 @@ function buildDataset() {
       isAuto: true,
       isLogo,
       isLogoBoard,
+      isTransparent: Boolean(im.transparent),
       logoLang: im.lang || '',
       logoStyle: im.style || '',
       isSceneMedia: Boolean(im.scene),
@@ -932,6 +933,7 @@ function renderSlider(animate = false) {
       img.height = it.height;
       img.alt = title + (note ? ' — ' + note : '');
     }
+    frame.classList.toggle('is-transparent', Boolean(it.isTransparent));
     frame.classList.remove('is-swapping');
   };
 
@@ -1139,7 +1141,7 @@ function renderLatest() {
       const note = itemNote(it);
       const code = codeFor(it);
       return `<article class="spot-card">
-        <div class="spot-media" data-open-lb="${esc(it.uid)}" data-lb-scope="latest" tabindex="0" role="button" aria-label="${esc(title)}">
+        <div class="spot-media${it.isTransparent ? ' is-transparent' : ''}" data-open-lb="${esc(it.uid)}" data-lb-scope="latest" tabindex="0" role="button" aria-label="${esc(title)}">
           <img src="${esc(it.thumb2x)}" alt="${esc(title)}" width="${it.width}" height="${it.height}" loading="lazy" decoding="async" />
         </div>
         <div class="spot-body">
@@ -1285,10 +1287,11 @@ function artCardHtml(it, scope = 'catalog', extraContext = false) {
     : it.thumb;
 
   return `<article class="art-card">
-    <div class="art-card-media" data-open-lb="${esc(it.uid)}" data-lb-scope="${esc(scope)}" tabindex="0" role="button" aria-label="${esc(title)}">
+    <div class="art-card-media${it.isTransparent ? ' is-transparent' : ''}" data-open-lb="${esc(it.uid)}" data-lb-scope="${esc(scope)}" tabindex="0" role="button" aria-label="${esc(title)}">
       <img src="${esc(imgSrc)}" alt="${esc(title)}" width="${it.width}" height="${it.height}" loading="lazy" decoding="async" />
-      ${(it.isNew || code || it.video) ? `<div class="art-card-overlay-badge">
+      ${(it.isNew || code || it.video || it.isTransparent) ? `<div class="art-card-overlay-badge">
         ${it.video ? `<span class="pill pill-video">▶ ${esc(t('badge.video'))}</span>` : ''}
+        ${it.isTransparent ? `<span class="pill pill-alpha">RGBA</span>` : ''}
         ${it.isNew ? `<span class="pill pill-new">${esc(t('badge.new'))}</span>` : ''}
         ${code ? `<span class="pill pill-code">${esc(code)}</span>` : ''}
       </div>` : ''}
@@ -1443,6 +1446,7 @@ function lbShow(idx) {
     img.width = it.width;
     img.height = it.height;
     img.alt = title;
+    img.classList.toggle('is-transparent', Boolean(it.isTransparent));
   }
 
   $('#lbCounter').textContent = `${LB.index + 1} / ${LB.items.length}`;

@@ -1980,6 +1980,23 @@ code {
   font-weight: 800;
 }
 
+.pill-alpha {
+  background: #4e9d95;
+  color: #071314;
+  font-weight: 800;
+}
+
+.is-transparent {
+  background-color: #202630 !important;
+  background-image:
+    linear-gradient(45deg, #2d3542 25%, transparent 25%),
+    linear-gradient(-45deg, #2d3542 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2d3542 75%),
+    linear-gradient(-45deg, transparent 75%, #2d3542 75%) !important;
+  background-size: 16px 16px !important;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0 !important;
+}
+
 @media (max-width: 640px) {
   .lb-stage video {
     max-height: 58vh;
