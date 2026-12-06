@@ -26,6 +26,8 @@ WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
 ├── catalog.html                  # auto-synced slider with descriptions, latest art & 4-mode visual catalog
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
+├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
+├── ANIMATION_TEST/               # Animation Test 01 — The Map Room (28s, 1080p24) + PL/EN Pages player
 ├── README.md                     # this file
 ├── assets/
 │   ├── css/site.css              # dark cinematic design system, responsive
@@ -372,9 +374,9 @@ A single static page with hash navigation — no routing server needed, works on
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
 | **Total (`assets/img/`)** | **176** | |
-| Auto-linked act & scene media | 44 | `assets/media/acts/act-1…3/` (`32` / `7` / `5`; incl. `27` scene-linked Act I shots across Ep 1–3) |
+| Auto-linked act & scene media | 45 (+1 MP4) | `assets/media/acts/act-1…3/` (`33` + 1 MP4 / `7` / `5`; incl. `28` scene-linked Act I shots + 1 MP4 across Ep 1–3) |
 | Series logo proposals & boards | 14 | `assets/media/logos/` (5× `WARSAW MAP` + 5× `WARSZAWA MAPA` `1376×768` PNG + 4 composed boards) |
-| **Combined portfolio frames** | **234** | All full-resolution originals |
+| **Combined portfolio frames** | **235** (+1 MP4) | All full-resolution originals |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful

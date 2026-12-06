@@ -3,6 +3,8 @@
 Powtarzalny przewodnik produkcyjny dla kolejnych paczek grafik do portfolio **WARSAW FIVE**.
 Trzyma spójny styl wizualny, rozpoznawalność postaci, dokładne formaty plików i pełną synchronizację ze stroną.
 
+> **Dokument bliźniaczy — animacja:** testy animacji 2D/2.5D z istniejących plansz (kamera multiplane, separacja warstw, montaż, dźwięk, weryfikacja MP4 i publikacja odtwarzacza) prowadzimy według [`ANIMATION_WORKFLOW.md`](ANIMATION_WORKFLOW.md). Postacie, paleta i geografia miasta poniżej (sekcje 3–4) obowiązują w obu dokumentach.
+
 > **Preferowany tryb pracy (domyślny):** **paczki 5–9 grafik na turę bez wybierania wariantów** (`offer_options: false`), następnie szybki przegląd jakości (QC) i regeneracja wyłącznie wskazanych kadrów. Limit generatora to **10 wywołań na jedną turę** — przy paczce 10 grafik poprawki QC przesuwają 1–2 ostatnie kadry do kolejnej wiadomości. Jeśli użytkownik poprosi o warianty, przełączamy na 2 kandydatów na kadr.
 
 > **OBOWIĄZKOWA REGUŁA KOŃCOWA (zawsze na końcu każdej paczki grafik):**
@@ -33,8 +35,14 @@ Wg WORKFLOW.md: keyframe-26 do keyframe-33 (8 grafik, batch bez wariantów), mot
 # Poprawka konkretnego kadru (opcjonalnie dopisz „pokaż warianty”)
 Popraw <nazwa-pliku.png> — <co zmienić>, reszta bez zmian, wrzuć na pages.
 
+# Test animacji 2D/2.5D z istniejących plansz (patrz ANIMATION_WORKFLOW.md)
+Wg ANIMATION_WORKFLOW.md: Test 02 — wybierz najlepszy ciąg 20–30 s z istniejących plansz, zanimuj, QC, zweryfikuj i opublikuj na Pages + link.
+
 # Sama publikacja zmian na GitHub Pages
 commit, PR, merge i deploy na pages + link
+
+# Publikacja gotowego MP4 do katalogu + Pages (sekcja 8a)
+Wg WORKFLOW.md: nowy MP4 do catalog.html — skopiuj do assets/media/acts/act-<A>/<stem-poster>.png + .mp4, build_media, PR + Pages.
 ```
 
 ---
@@ -255,6 +263,22 @@ gh run watch "$(gh run list --branch main --limit 1 --json databaseId --jq '.[0]
 
 ---
 
+## 8a. Nowe multimedia wideo (MP4) — identyczny łańcuch publikacji (Pages + portfolio + katalog)
+
+WORKFLOW.md pozostaje schematem **grafik**, ale łańcuch publikacji jest wspólny — to ten sam obowiązkowy proces co paczka grafik, tylko we/wy to wideo. Produkcję filmów prowadzi [`ANIMATION_WORKFLOW.md`](ANIMATION_WORKFLOW.md); ten rozdział opisuje wyłącznie **publikację gotowego MP4 na stronę i do katalogu**.
+
+1. **Drop-zone (auto-media):** gotowy MP4 (np. z Testu animacji) skopiuj do `assets/media/acts/act-<A>/` pod nazwą `a<AA>-e<EE>-s<SS>-<KK>-<slug>.mp4`, a obok **identyczny stem `.png`** (lub `.jpg`) jako poster — zwykle ten sam master, z którego renderowano film. Uruchom `python3 tools/build_media.py`:
+   - MP4 trafia do `assets/data/media-manifest.json` w `acts.<A>.videos[]` (pole `poster` = stem-poster),
+   - manifest (`counts`, `latest[]`, daty `added`) regeneruje się automatycznie; poster = stem-named image.
+2. **Katalog / slider (`catalog.html`):** `assets/js/catalog.js` wczytuje `acts[*].videos[]` i renderuje je jako karty **FILM** (plakietka + data); odtwarzanie **inline** w sliderze i w lightboxie (element `<video>` obok `<img>`, muted + `playsinline`); poster z manifestu; źródło pliku = pełny MP4; karta linkuje do sceny (`#library-<sceneId>`) i do pobrania MP4.
+3. **Cache-bust** `?v=YYYYMMDDn` w `index.html` i `catalog.html` przy każdej zmianie CSS/JS.
+4. **Walidacja i publikacja** — identyczna jak sekcje 6 i 8: `node tools/check_assets.mjs` → commit → push → PR do `main` → `gh pr merge <nr> --merge` → `gh run watch <run-id> --exit-status` do `success` → `fetch_page` na żywym URL → podaj linki: portfolio, katalog, odtwarzacz (jeśli film pochodzi z testu animacji: `…/ANIMATION_TEST/<NN>-<slug>/`) oraz bezpośredni MP4.
+5. **Awaria deployu Pages („Deployment failed, try again later”):** build i upload artefaktu mogą zakończyć się sukcesem, a krok deploy odpaść po stronie GitHuba — to nie blokada paczki. **Nie zgłaszaj „gotowe”** bez zweryfikowanego żywego URL; ponów (`gh run rerun <run-id> --failed`), sprawdź ponownie przez `fetch_page`; po kilku nieudanych próbach raportuj uczciwie i pozostaw re-run użytkownikowi / administratorowi repo.
+
+**MP4 w katalogu ≠ zamiennik odtwarzacza testu:** pełna strona odtwarzacza (rozdziały, raport, weryfikacja) zostaje w `ANIMATION_TEST/<NN>-<slug>/` — katalog pokazuje ten sam film inline jako kartę auto-media.
+
+---
+
 ## 9. Dziennik paczek (historia generacji)
 
 | Paczka | PR | Kategoria | Zakres | Liczba nowych | Suma w galerii |
@@ -266,4 +290,5 @@ gh run watch "$(gh run list --branch main --limit 1 --json databaseId --jq '.[0]
 | #5 | 2026-12-06 | Auto-media Odc. 1 · Akt I (`ep01-sc01-tram-chase` + `ep01-sc13-kitchen-table`) | `a01-e01-s01-01..05`, `a01-e01-s13-01..05` | 10 | 176 (+27 media aktów/scen) |
 | #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..04` | 8 | 176 (+35 media aktów/scen) |
 | #7 | #12 | Auto-media Odc. 3 · Akt I (**komplet Aktu I!** `ep03-sc08-scene-08` + `ep03-sc15-record-room`) | `a01-e03-s08-01..05`, `a01-e03-s15-01..04` | 9 | 176 (+44 media aktów/scen = **220** łącznie) |
-| #8 | 2026-12-06 | Logo serii (`assets/media/logos/` + `tools/build_logo_boards.py`) | 10 logo (`WARSAW MAP` #01–#05 + `WARSZAWA MAPA` #06–#10) + 4 plansze zbiorcze (`board-01..04`) | 14 (10 gen + 4 plansze) | 176 + 44 + 14 = **234** łącznie |
+| #8 | #19 | Auto-media wideo (Test 02) + dokumentacja łańcucha Pages/catalog dla MP4 | `act1-e01-s01-05-the-unmapped-bridge.mp4` (+ poster PNG) + sekcja 8a / krok 8 w `ANIMATION_WORKFLOW.md` | 1 film + 1 poster | 176 + 45 + 1 video = **221** (+1 video) |
+| #9 | #20 | Logo serii (`assets/media/logos/` + `tools/build_logo_boards.py`) | 10 logo (`WARSAW MAP` #01–#05 + `WARSZAWA MAPA` #06–#10) + 4 plansze zbiorcze (`board-01..04`) | 14 (10 gen + 4 plansze) | 176 + 45 + 14 = **235** (+1 video) |
