@@ -122,9 +122,9 @@ const UI = {
     "header.catalog": "Catalog",
     "library.catalogBtn": "Open slider & visual catalog →",
     "footer.catalog": "Catalog & slider",
-    "logos.eyebrow": "Series title explorations · 5 styles × EN / PL",
+    "logos.eyebrow": "Series title explorations · 10 styles × EN / PL",
     "logos.title": "Logo proposals: WARSAW MAP / WARSZAWA MAPA",
-    "logos.sub": "Presentation boards collecting all ten proposals (five English, five Polish) locked to the series palette, plus every standalone full-resolution PNG. Click any frame to inspect full-screen.",
+    "logos.sub": "Presentation boards collecting all twenty proposals (10× English, 10× Polish — Round 1 & Round 2) locked to the series palette, plus every standalone full-resolution PNG. Click any frame to inspect full-screen.",
     "logos.openSlider": "Open all in slider →",
     "logos.boardsLabel": "Comparison boards",
     "logos.singlesLabel": "Standalone proposals (1376×768 PNG)",
@@ -332,9 +332,9 @@ const UI = {
     "header.catalog": "Katalog",
     "library.catalogBtn": "Otwórz slider i katalog grafik →",
     "footer.catalog": "Katalog i slider",
-    "logos.eyebrow": "Identyfikacja serii · 5 stylów × EN / PL",
+    "logos.eyebrow": "Identyfikacja serii · 10 stylów × EN / PL",
     "logos.title": "Propozycje logo: WARSAW MAP / WARSZAWA MAPA",
-    "logos.sub": "Plansze zbiorcze ze wszystkimi dziesięcioma propozycjami (5× EN, 5× PL) w palecie serialu oraz każdy znak osobno w pełnej rozdzielczości. Kliknij dowolną grafikę, aby powiększyć.",
+    "logos.sub": "Plansze zbiorcze ze wszystkimi dwudziestoma propozycjami (10× EN, 10× PL — Runda 1 i Runda 2) w palecie serialu oraz każdy znak osobno w pełnej rozdzielczości. Kliknij dowolną grafikę, aby powiększyć.",
     "logos.openSlider": "Otwórz w sliderze →",
     "logos.boardsLabel": "Plansze zbiorcze",
     "logos.singlesLabel": "Pojedyncze warianty (1376×768 PNG)",
@@ -1080,8 +1080,20 @@ function renderLogoBoards() {
   }
   block.hidden = false;
   const pickTxt = (im, field) => (LANG === 'pl' ? (im[field + '_pl'] || im[field] || '') : (im[field] || im[field + '_pl'] || ''));
-  const boards = list.map((im, idx) => ({ im, idx })).filter((x) => x.im.isBoard);
-  const singles = list.map((im, idx) => ({ im, idx })).filter((x) => !x.im.isBoard);
+  const boards = list
+    .map((im, idx) => ({ im, idx }))
+    .filter((x) => x.im.isBoard)
+    .sort((a, b) => {
+      const aMega = a.im.src.includes('mega') ? 1 : 0;
+      const bMega = b.im.src.includes('mega') ? 1 : 0;
+      if (bMega !== aMega) return bMega - aMega;
+      const cmpDate = (b.im.added || '').localeCompare(a.im.added || '');
+      return cmpDate || a.im.src.localeCompare(b.im.src);
+    });
+  const singles = list
+    .map((im, idx) => ({ im, idx }))
+    .filter((x) => !x.im.isBoard)
+    .sort((a, b) => (b.im.added || '').localeCompare(a.im.added || '') || a.idx - b.idx);
   const heroBoard = boards[0];
   const moreBoards = boards.slice(1);
 
