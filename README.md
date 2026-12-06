@@ -36,6 +36,7 @@ WARSAW-FIVE/
 │   │   └── image-manifest.json   # generated: real pixel size + derivative paths for every image
 │   ├── data/project.json         # single source of truth: characters, locations, scenes, acts, copy
 │   ├── media/acts/act-1…3/       # drop act frames/clips here — they publish automatically (see below)
+│   ├── media/logos/              # series logo proposals (WARSAW MAP / WARSZAWA MAPA) & presentation boards
 │   ├── favicon.svg
 │   ├── img/                      # ORIGINAL full-quality PNGs (never modified)
 │   │   ├── cover/                # main key art
@@ -377,9 +378,10 @@ A single static page with hash navigation — no routing server needed, works on
 | Behind the scenes | 2 | `behind-the-scenes/` |
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
-| **Total (`assets/img/`)** | **176** | |
-| Auto-linked act & scene media | 44 | `assets/media/acts/act-1…3/` (`32` / `7` / `5`; incl. `27` scene-linked Act I shots across Ep 1–3) |
-| **Combined portfolio frames** | **220** | All full-resolution originals |
+| **Total (`assets/img/`)** | **182** | |
+| Auto-linked act & scene media | 45 (+1 MP4) | `assets/media/acts/act-1…3/` (`33` + 1 MP4 / `7` / `5`; incl. `28` scene-linked Act I shots + 1 MP4 across Ep 1–3) |
+| Series logo proposals & boards | 28 | `assets/media/logos/` (10× `WARSAW MAP` + 10× `WARSZAWA MAPA` `1376×768` PNG + 8 composed boards incl. Mega 20) |
+| **Combined portfolio frames** | **255** (+1 MP4) | All full-resolution originals (`256` items in `catalog.html`) |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
