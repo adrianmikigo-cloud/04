@@ -385,7 +385,7 @@ const missingFull = Object.values(manifest).filter((m) => !existsSync(path.join(
 check('every lightbox master exists', missingFull.length === 0, String(missingFull.length));
 
 /* --------------------------- required project files --------------------- */
-for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/js/site.js', 'assets/data/project.json', 'assets/data/media-manifest.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py', 'tools/build_media.py']) {
+for (const f of ['index.html', 'README.md', 'assets/css/site.css', 'assets/css/themes.css', 'assets/js/site.js', 'assets/js/switcher.js', 'assets/data/project.json', 'assets/data/media-manifest.json', 'SCENARIUSZ.md', 'SCENARIO.md', 'tools/build_scenario.py', 'tools/build_media.py']) {
   check('file present: ' + f, existsSync(path.join(ROOT, f)) && statSync(path.join(ROOT, f)).size > 0);
 }
 
@@ -505,6 +505,90 @@ check('the viewer loads the full original, not a thumbnail',
 check('the viewer has no cropped srcset', !document.querySelector('#lbImage').hasAttribute('srcset'));
 tap(document.querySelector('#lbClose'));
 await new Promise((r) => setTimeout(r, 260));
+
+/* -------------------- appearance switcher (layouts × themes) ------------ */
+const swFetch = await fetch(BASE + 'assets/js/switcher.js');
+check('switcher.js is served', swFetch.ok, String(swFetch.status));
+const swSrc = await swFetch.text();
+writeFileSync('/tmp/wf-switcher.mjs', swSrc);
+await import('file:///tmp/wf-switcher.mjs?x=' + Date.now());
+check('appearance dock injected', !!document.querySelector('.wf-switch__fab'));
+check('8 theme chips rendered', document.querySelectorAll('.wf-chip[data-kind="theme"]').length === 8);
+check('8 layout chips rendered', document.querySelectorAll('.wf-chip[data-kind="layout"]').length === 8);
+document.querySelector('.wf-switch__fab').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('appearance panel opens on fab click', document.querySelector('.wf-panel')?.getAttribute('data-open') === 'true');
+const chip = (kind, id) => document.querySelector(`.wf-chip[data-kind="${kind}"][data-id="${id}"]`);
+chip('theme', 'synth').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+chip('layout', 'wide').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('theme applied to <html>', document.documentElement.getAttribute('data-theme') === 'synth');
+check('layout applied to <html>', document.documentElement.getAttribute('data-layout') === 'wide');
+check('theme persisted to localStorage', window.localStorage.getItem('wf-theme') === 'synth');
+check('layout persisted to localStorage', window.localStorage.getItem('wf-layout') === 'wide');
+check('pressed state tracks the choice', chip('theme', 'synth').getAttribute('aria-pressed') === 'true' && chip('layout', 'wide').getAttribute('aria-pressed') === 'true');
+chip('theme', 'noir').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+chip('layout', 'classic').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+check('defaults restored to noir / classic', document.documentElement.getAttribute('data-theme') === 'noir' && document.documentElement.getAttribute('data-layout') === 'classic');
+document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+check('Escape closes the panel', document.querySelector('.wf-panel')?.getAttribute('data-open') === 'false');
+
+/* ------------------------------- catalog page --------------------------- */
+const catHtml = await (await fetch(BASE + 'catalog.html')).text();
+const dom2 = new JSDOM(catHtml.replace(/<script[^>]*src="assets\/js\/catalog\.js[^"]*"[^>]*><\/script>/, ''), {
+  url: BASE + 'catalog.html',
+  pretendToBeVisual: true,
+});
+const win2 = dom2.window;
+const doc2 = win2.document;
+globalThis.window = win2;
+globalThis.document = doc2;
+Object.defineProperty(globalThis, 'navigator', { value: win2.navigator, configurable: true });
+globalThis.HTMLElement = win2.HTMLElement;
+globalThis.Node = win2.Node;
+globalThis.Element = win2.Element;
+globalThis.Event = win2.Event;
+globalThis.MouseEvent = win2.MouseEvent;
+globalThis.KeyboardEvent = win2.KeyboardEvent;
+try { globalThis.location = win2.location; } catch (e) { /* read-only location is fine */ }
+globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(0), 0);
+win2.requestAnimationFrame = globalThis.requestAnimationFrame;
+win2.matchMedia =
+  win2.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+win2.fetch = (u, o) => realFetch(new URL(String(u), BASE), o);
+globalThis.fetch = win2.fetch;
+
+const errorsBeforeCatalog = errors.length;
+const catSrc = await (await fetch(BASE + 'assets/js/catalog.js')).text();
+writeFileSync('/tmp/wf-catalog.mjs', catSrc);
+await import('file:///tmp/wf-catalog.mjs?x=' + Date.now());
+await new Promise((r) => setTimeout(r, 600));
+
+const mediaManifestCat = JSON.parse(readFileSync(path.join(ROOT, 'assets/data/media-manifest.json'), 'utf8'));
+const videoCount = Object.values(mediaManifestCat.acts || {}).reduce((n, g) => n + (g.videos ? g.videos.length : 0), 0);
+check('catalog videos section exists', !!doc2.querySelector('#videos'));
+const videoCards = doc2.querySelectorAll('#videoGrid .video-card');
+check('all manifest videos render as cards', videoCards.length === videoCount, `${videoCards.length} cards vs ${videoCount} manifest videos`);
+check(
+  'every video card poster exists on disk',
+  [...videoCards].every((c) => {
+    const img = c.querySelector('.video-media img');
+    return !!img && existsSync(path.join(ROOT, img.getAttribute('src')));
+  })
+);
+check(
+  'video cards map 1:1 to the manifest videos',
+  (() => {
+    const uids = [...doc2.querySelectorAll('#videoGrid .video-card .video-media')].map((b) => b.getAttribute('data-open-lb'));
+    const srcs = Object.values(mediaManifestCat.acts || {}).flatMap((g) => (g.videos || []).map((v) => v.src));
+    return uids.length === srcs.length && srcs.every((s) => uids.includes(s));
+  })()
+);
+const catErrorsBefore = errors.length;
+const firstVideoMedia = doc2.querySelector('#videoGrid .video-card .video-media');
+if (firstVideoMedia) firstVideoMedia.dispatchEvent(new win2.MouseEvent('click', { bubbles: true }));
+await new Promise((r) => setTimeout(r, 120));
+check('clicking a video card opens the lightbox with the video',
+  doc2.querySelector('#catLightbox')?.hidden === false && doc2.querySelector('#lbVideo')?.hidden === false);
+check('no catalog runtime errors', errors.length === errorsBeforeCatalog, errors.slice(errorsBeforeCatalog).join(' | '));
 
 /* ------------------------------- summary -------------------------------- */
 

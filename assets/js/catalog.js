@@ -15,6 +15,13 @@ const UI = {
     'nav.catalog': 'Katalog',
     'nav.library': 'Biblioteka scen',
     'nav.portfolio': '← Portfolio',
+    'nav.videos': 'Wideo',
+    'videos.eyebrow': 'Odtwórz · Sezon 01',
+    'videos.title': 'Wideo',
+    'videos.sub': 'Wszystkie filmy i testy animacji z repo — kliknij plakat, aby odtworzyć w podglądzie kinowym.',
+    'videos.count': '{count} filmów w kolekcji · od najstarszego do najnowszego',
+    'videos.play': 'Odtwórz',
+    'videos.playAria': 'Odtwórz film: {title}',
     'header.count': '{total} elementów katalogowych · {auto} auto-mediów',
     'hero.eyebrow': 'Sala projekcyjna · automatyczny podgląd',
     'hero.title': 'Slider & katalog nowych grafik',
@@ -146,6 +153,13 @@ const UI = {
     'nav.catalog': 'Catalog',
     'nav.library': 'Scenario library',
     'nav.portfolio': '← Portfolio',
+    'nav.videos': 'Videos',
+    'videos.eyebrow': 'Play · Season 01',
+    'videos.title': 'Videos',
+    'videos.sub': 'Every video and animation test in the repository — press a poster to play it in the cinema viewer.',
+    'videos.count': '{count} videos in the collection · oldest first',
+    'videos.play': 'Play',
+    'videos.playAria': 'Play video: {title}',
     'header.count': '{total} catalog assets · {auto} auto-media',
     'hero.eyebrow': 'Screening room · auto-synced viewer',
     'hero.title': 'Slider & new graphics catalog',
@@ -1398,6 +1412,42 @@ function artCardHtml(it, scope = 'catalog', extraContext = false) {
   </article>`;
 }
 
+function videoCardHtml(it) {
+  const title = itemTitle(it);
+  const note = itemNote(it);
+  return `<article class="video-card">
+    <button type="button" class="video-media" data-open-lb="${esc(it.uid)}" data-lb-scope="videos" aria-label="${esc(t('videos.playAria', { title }))}">
+      <img src="${esc(it.poster)}" alt="${esc(title)}" width="1600" height="672" loading="lazy" decoding="async" />
+      <span class="video-badge pill pill-video">▶ ${esc(t('badge.video'))}</span>
+      <span class="video-play" aria-hidden="true"><span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M9.2 7.4v9.2a.8.8 0 0 0 1.22.68l7.3-4.6a.8.8 0 0 0 0-1.34l-7.3-4.6a.8.8 0 0 0-1.22.66Z" fill="currentColor"/></svg></span></span>
+    </button>
+    <div class="video-body">
+      <div class="card-tag-row">
+        <span class="card-meta-line">${esc(itemEyebrow(it))}</span>
+        ${it.added ? `<span class="card-date">${esc(formatDay(it.added))}</span>` : ''}
+      </div>
+      <h3 class="video-title">${esc(title)}</h3>
+      ${note ? `<p class="video-note">${esc(note)}</p>` : ''}
+      <p class="video-spec">MP4 · H.264</p>
+      <div class="card-actions">
+        <button type="button" class="mini-btn mini-btn-accent" data-open-lb="${esc(it.uid)}" data-lb-scope="videos">${esc(t('videos.play'))}</button>
+        <a class="mini-btn" href="${esc(it.src)}" download>${esc(t('action.download'))}</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderVideos() {
+  const grid = $('#videoGrid');
+  if (!grid) return;
+  const vids = AUTO_LATEST.filter((x) => x.video)
+    .slice()
+    .sort((a, b) => String(a.added).localeCompare(String(b.added)) || String(a.uid).localeCompare(String(b.uid)));
+  const summary = $('#videosSummary');
+  if (summary) summary.textContent = t('videos.count', { count: vids.length });
+  grid.innerHTML = vids.map(videoCardHtml).join('');
+}
+
 function renderStoryboard(items) {
   const groups = new Map();
   const ordered = [...items].sort((a, b) =>
@@ -1521,7 +1571,10 @@ function lbShow(idx) {
     if (vid.getAttribute('src') !== it.src) vid.src = it.src;
     if (vid.poster !== it.poster) vid.poster = it.poster;
     vid.currentTime = 0;
-    vid.play().catch(() => {});
+    // play() returns a Promise in browsers (can reject under autoplay policy) and
+    // undefined where media is unavailable (e.g. jsdom) — guard both.
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
   } else {
     if (vid) {
       vid.pause();
@@ -1641,6 +1694,7 @@ function lbClose() {
 /* --- Scope Lookup -------------------------------------------------------- */
 function itemsForScope(scope) {
   if (scope === 'latest') return AUTO_LATEST;
+  if (scope === 'videos') return AUTO_LATEST.filter((x) => x.video);
   if (scope === 'slider') return getSliderDeck();
   return filteredItems();
 }
@@ -1947,6 +2001,7 @@ function renderAll() {
   renderSlider(false);
   updateAutoUi();
   renderLatest();
+  renderVideos();
   renderSeasonProgress();
   renderToolbar();
   renderCatalog();
