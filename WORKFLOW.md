@@ -289,5 +289,6 @@ WORKFLOW.md pozostaje schematem **grafik**, ale łańcuch publikacji jest wspól
 | #4 | #8 | Keyframes (sekwencja otwarcia / Metro nocą → Scena 01) | `keyframe-21` – `keyframe-25` | 5 | 176 |
 | #5 | 2026-12-06 | Auto-media Odc. 1 · Akt I (`ep01-sc01-tram-chase` + `ep01-sc13-kitchen-table`) | `a01-e01-s01-01..05`, `a01-e01-s13-01..05` | 10 | 176 (+27 media aktów/scen) |
 | #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..04` | 8 | 176 (+35 media aktów/scen) |
-| #7 | 2026-12-06 | Auto-media Odc. 3 · Akt I (**komplet Aktu I!** `ep03-sc08-scene-08` + `ep03-sc15-record-room`) | `a01-e03-s08-01..05`, `a01-e03-s15-01..04` | 9 | 176 (+44 media aktów/scen = **220** łącznie) |
-| #8 | 2026-12-06 | Auto-media wideo (Test 02) + dokumentacja łańcucha Pages/catalog dla MP4 | `a01-e01-s01-05-the-unmapped-bridge.mp4` (+ poster PNG) + sekcja 8a / krok 8 w `ANIMATION_WORKFLOW.md` | 1 film | 220 (+1 video) |
+| #7 | #12 | Auto-media Odc. 3 · Akt I (**komplet Aktu I!** `ep03-sc08-scene-08` + `ep03-sc15-record-room`) | `a01-e03-s08-01..05`, `a01-e03-s15-01..04` | 9 | 176 (+44 media aktów/scen = **220** łącznie) |
+| #8 | #19 | Auto-media wideo (Test 02) + dokumentacja łańcucha Pages/catalog dla MP4 | `act1-e01-s01-05-the-unmapped-bridge.mp4` (+ poster PNG) + sekcja 8a / krok 8 w `ANIMATION_WORKFLOW.md` | 1 film + 1 poster | 176 + 45 + 1 video = **221** (+1 video) |
+| #9 | #20 | Logo serii (`assets/media/logos/` + `tools/build_logo_boards.py`) | 10 logo (`WARSAW MAP` #01–#05 + `WARSZAWA MAPA` #06–#10) + 4 plansze zbiorcze (`board-01..04`) | 14 (10 gen + 4 plansze) | 176 + 45 + 14 = **235** (+1 video) |
