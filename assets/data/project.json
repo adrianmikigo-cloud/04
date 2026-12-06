@@ -792,6 +792,58 @@
       "name_pl": "Kładka na dachu stadionu",
       "role_pl": "Nad dachem, wśród masztów i lin, gdzie mapę w końcu czyta się na głos",
       "text_pl": "Wąska stalowa kładka na szczycie stadionu, z całym miastem przed sobą i niczym pod spodem. Najwyżej, jak piątka kiedykolwiek staje."
+    },
+    {
+      "id": "map-room",
+      "name": "The Map Room",
+      "district": "Śródmieście",
+      "time": "night",
+      "image": "locations/location-map-room-night.png",
+      "role": "The room above the shop where the season's map is kept — the wall is the argument",
+      "text": "A wall-sized hand-drawn map of Warsaw with one district left conspicuously blank, a low desk of rolled charts, a loupe and a single tungsten bulb. Every page of the finale is argued out in this room.",
+      "file": "locations/location-map-room-night.png",
+      "name_pl": "Pokój map",
+      "role_pl": "Pokój nad sklepem, w którym mieszka mapa sezonu — ściana jest tu argumentem",
+      "text_pl": "Ściana wymalowana odręczną mapą Warszawy z jedną dzielnicą umyślnie pustą; niski stół z zrolowanymi mapami, lupa i jedna wolframowa żarówka. Każda strona finału jest tu wywalczona."
+    },
+    {
+      "id": "rakowiecka",
+      "name": "Rakowiecka Street",
+      "district": "Mokotów",
+      "time": "night · rain",
+      "image": "locations/location-rakowiecka-night.png",
+      "role": "The key street — on every old plan of the city, on none of the new ones",
+      "text": "Pre-war tenements leaning over wet cobblestones, tram wires vanishing into fog, the road ending at a construction fence lit by a single work lamp. The street that the map politely deleted.",
+      "file": "locations/location-rakowiecka-night.png",
+      "name_pl": "Ulica Rakowiecka",
+      "role_pl": "Kluczowa ulica — na każdym starym planie miasta, na żadnym nowym",
+      "text_pl": "Przedwojenne kamienice pochylone nad mokrym brukiem, przewody tramwajowe znikające we mgle, ulica kończąca się na ogrodzeniu budowlanym w świetle jednej lampy. Ulica, którą mapa grzecznie usunęła."
+    },
+    {
+      "id": "survey-archive",
+      "name": "The Survey Archive",
+      "district": "Praga",
+      "time": "night",
+      "image": "locations/location-archive-map-wall.png",
+      "role": "The wall where the city's four versions of itself are filed side by side",
+      "text": "Framed surveys from four centuries on one Praga wall, a brass step-ladder and a card-catalogue of streets that no longer exist. The archive does not say which version is true; it just shows them all.",
+      "file": "locations/location-archive-map-wall.png",
+      "name_pl": "Archiwum pomiarów",
+      "role_pl": "Ściana, na której miasto trzyma obok siebie swoje cztery wersje",
+      "text_pl": "Cztery stulecia planów Warszawy w jednej ścianie na Pradze, mosiężna drabina jezdza i kartoteka ulic, które przestały istnieć. Archiwum nie mówi, która wersja jest prawdziwa; pokazuje po prostu wszystkie."
+    },
+    {
+      "id": "construction-wall",
+      "name": "The Construction Wall",
+      "district": "Wola",
+      "time": "dusk · rain",
+      "image": "locations/location-construction-wall-map.png",
+      "role": "Where a street is officially not allowed to continue",
+      "text": "A stalled building site swallowing the end of the street; a torn district map taped to the plywood hoarding, its lower corner missing. The wall is not hiding the new street — it is waiting for someone to ask about the old one.",
+      "file": "locations/location-construction-wall-map.png",
+      "name_pl": "Ściana z mapą",
+      "role_pl": "Tam, gdzie ulica oficjalnie nie ma prawa się kończyć",
+      "text_pl": "Zamrożona budowa połykająca koniec ulicy; podarta mapa dzielnicy przyklejona taśmą do sklejki, bez dolnego rogu. Mur nie ukrywa nowej ulicy — czeka, aż ktoś zapyta o starą."
     }
   ],
   "backgrounds": [
@@ -821,6 +873,24 @@
       "note": "The rooftop at night in heavy rain, painted deliberately empty so any dialogue scene can be staged on it. Puddles carry the skyline, which means the plate can be re-graded without a repaint.",
       "title_pl": "Dach w deszczu",
       "note_pl": "Dach nocą w ulewnym deszczu, namalowany celowo pusty, żeby każda scena dialogowa mogła się na nim odbyć. Kałuże niosą panoramę, więc planszę można przekolorować bez przemalowywania."
+    },
+    {
+      "id": "map-table",
+      "title": "The Map Table",
+      "note": "Reusable master plate: the kitchen table with the hand-drawn map, a brass compass, enamel mugs, tea and one pencil. Every long scene where the five read the map plays on this plate — the compass always points nowhere useful.",
+      "file": "backgrounds/background-map-table-plate.png",
+      "image": "backgrounds/background-map-table-plate.png",
+      "title_pl": "Stół z mapą",
+      "note_pl": "Wielorazowa plansza główna: kuchenny stół z odręczną mapą, mosiężnym kompasem, emaliowanymi kubkami, herbatą i jednym ołówkiem. Każda dłuższa scena, w której piątka czyta mapę, gra na tej planszy — kompas zawsze wskazuje w nieprzydatne miejsce."
+    },
+    {
+      "id": "tram-stop-map",
+      "title": "The Night Stop — Route Board",
+      "note": "Reusable plate: the night tram stop with its illuminated route board. The board glows amber over an empty bench while the last tram of the night approaches through the mist — the perfect stage for any 'waiting for line 4' scene.",
+      "file": "backgrounds/background-tram-stop-map-night.png",
+      "image": "backgrounds/background-tram-stop-map-night.png",
+      "title_pl": "Przystanek nocny — tablica linii",
+      "note_pl": "Wielorazowa plansza: nocny przystanek z podświetlaną tablicą linii. Tablica świeci bursztynem nad pustą ławką, gdy ostatni tramwaj nocy zbliża się we mgle — idealna sceneria pod każdą scenę 'czekania na czwórkę'."
     }
   ],
   "keyframes": [

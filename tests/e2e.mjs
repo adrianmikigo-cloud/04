@@ -139,7 +139,7 @@ check('the stadium photograph also appears in the gallery', !!document.querySele
 
 /* ------------------------------- locations ------------------------------- */
 const locs = document.querySelectorAll('#locationGrid .location-card');
-check('20 location cards', locs.length === 20, String(locs.length));
+check('24 location cards', locs.length === 24, String(locs.length));
 check('every location has a name + role', [...locs].every((l) => l.querySelector('.location-name')?.textContent && l.querySelector('.location-role')?.textContent));
 
 /* --------------------------------- scenes -------------------------------- */
@@ -164,7 +164,7 @@ check('scene dialogue is marked up in scenes + library',
   String(document.querySelectorAll('.script-dialogue').length));
 
 /* ----------------------------- development ------------------------------- */
-check('3 background plates', document.querySelectorAll('#backgroundGrid .plate-card').length === 3);
+check('5 background plates', document.querySelectorAll('#backgroundGrid .plate-card').length === 5);
 const styleCards = document.querySelectorAll('#styleGrid .style-card');
 check('10 style studies', styleCards.length === 10, String(styleCards.length));
 check(
