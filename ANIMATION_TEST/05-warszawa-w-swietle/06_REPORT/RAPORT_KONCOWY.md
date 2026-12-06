@@ -133,7 +133,7 @@ Finiszer: delikatna winieta (`≤ 9 %` w narożach), subtelne ziarno `0,95/255`,
   - `06_REPORT/RAPORT_KONCOWY.md` — niniejszy raport.
 - **Katalog:** `assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.{mp4,jpg}`, dopisany klucz w `act-1/captions.json`, zregenerowany `assets/data/media-manifest.json`.
 
-**Budżet paczki Git:** pierwszy render w CRF 17 dawał `119,05 MB` (> 115 MB dziesiętnie z powodu trzech kopii strumienia wideo i 10 masterów), dlatego wideo przeliczono do **CRF 18**. Finalna paczka wynosi dokładnie **106 807 016 B (106,81 MB / 101,86 MiB)** (poniżej progu **115 MB**).
+**Budżet paczki Git:** pierwszy render w CRF 17 dawał `119,05 MB` (> 115 MB dziesiętnie z powodu trzech kopii strumienia wideo i 10 masterów), dlatego wideo przeliczono do **CRF 18**. Finalna paczka wynosi dokładnie **106 871 181 B (106,87 MB / 101,92 MiB)** (poniżej progu **115 MB**).
 
 ## 8. Ograniczenia i co ulepszyć w kolejnym teście
 
