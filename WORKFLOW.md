@@ -221,4 +221,5 @@ node tests/e2e.mjs http://127.0.0.1:8000/
 | #3 | #8 | Keyframes | `keyframe-11` – `keyframe-20` | 10 | 171 |
 | #4 | #8 | Keyframes (sekwencja otwarcia / Metro nocą → Scena 01) | `keyframe-21` – `keyframe-25` | 5 | 176 |
 | #5 | 2026-12-06 | Auto-media Odc. 1 · Akt I (`ep01-sc01-tram-chase` + `ep01-sc13-kitchen-table`) | `a01-e01-s01-01..05`, `a01-e01-s13-01..05` | 10 | 176 (+27 media aktów/scen) |
-| #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..03` | 7 | 176 (+34 media aktów/scen) |
+| #6 | 2026-12-06 | Auto-media Odc. 2 · Akt I (`ep02-sc02-workshop-discovery` + `ep02-sc14-old-photograph`) | `a01-e02-s02-01..04`, `a01-e02-s14-01..04` | 8 | 176 (+35 media aktów/scen) |
+| #7 | 2026-12-06 | Auto-media Odc. 3 · Akt I (**komplet Aktu I!** `ep03-sc08-scene-08` + `ep03-sc15-record-room`) | `a01-e03-s08-01..05`, `a01-e03-s15-01..04` | 9 | 176 (+44 media aktów/scen = **220** łącznie) |
