@@ -26,6 +26,8 @@ WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
 ├── catalog.html                  # auto-synced slider with descriptions, latest art & 4-mode visual catalog
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
+├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
+├── ANIMATION_TEST/               # Animation Test 01 — The Map Room (28s, 1080p24) + PL/EN Pages player
 ├── README.md                     # this file
 ├── assets/
 │   ├── css/site.css              # dark cinematic design system, responsive
