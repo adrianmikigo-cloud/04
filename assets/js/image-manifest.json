@@ -1,4 +1,12 @@
 {
+  "backgrounds/background-map-table-plate.png": {
+    "src": "assets/img/backgrounds/background-map-table-plate.png",
+    "thumb": "assets/thumbs/backgrounds/background-map-table-plate.webp",
+    "thumb2x": "assets/thumbs/backgrounds/background-map-table-plate@2x.webp",
+    "webp": "assets/img-webp/backgrounds/background-map-table-plate.webp",
+    "width": 1600,
+    "height": 672
+  },
   "backgrounds/background-rooftop-parapet-plate.png": {
     "src": "assets/img/backgrounds/background-rooftop-parapet-plate.png",
     "thumb": "assets/thumbs/backgrounds/background-rooftop-parapet-plate.webp",
@@ -12,6 +20,14 @@
     "thumb": "assets/thumbs/backgrounds/background-rooftop-rain-night.webp",
     "thumb2x": "assets/thumbs/backgrounds/background-rooftop-rain-night@2x.webp",
     "webp": "assets/img-webp/backgrounds/background-rooftop-rain-night.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "backgrounds/background-tram-stop-map-night.png": {
+    "src": "assets/img/backgrounds/background-tram-stop-map-night.png",
+    "thumb": "assets/thumbs/backgrounds/background-tram-stop-map-night.webp",
+    "thumb2x": "assets/thumbs/backgrounds/background-tram-stop-map-night@2x.webp",
+    "webp": "assets/img-webp/backgrounds/background-tram-stop-map-night.webp",
     "width": 1600,
     "height": 672
   },
@@ -759,6 +775,14 @@
     "width": 1600,
     "height": 672
   },
+  "locations/location-archive-map-wall.png": {
+    "src": "assets/img/locations/location-archive-map-wall.png",
+    "thumb": "assets/thumbs/locations/location-archive-map-wall.webp",
+    "thumb2x": "assets/thumbs/locations/location-archive-map-wall@2x.webp",
+    "webp": "assets/img-webp/locations/location-archive-map-wall.webp",
+    "width": 1600,
+    "height": 672
+  },
   "locations/location-bakery-interior-dawn.png": {
     "src": "assets/img/locations/location-bakery-interior-dawn.png",
     "thumb": "assets/thumbs/locations/location-bakery-interior-dawn.webp",
@@ -772,6 +796,14 @@
     "thumb": "assets/thumbs/locations/location-centrum-metro-station-night.webp",
     "thumb2x": "assets/thumbs/locations/location-centrum-metro-station-night@2x.webp",
     "webp": "assets/img-webp/locations/location-centrum-metro-station-night.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "locations/location-construction-wall-map.png": {
+    "src": "assets/img/locations/location-construction-wall-map.png",
+    "thumb": "assets/thumbs/locations/location-construction-wall-map.webp",
+    "thumb2x": "assets/thumbs/locations/location-construction-wall-map@2x.webp",
+    "webp": "assets/img-webp/locations/location-construction-wall-map.webp",
     "width": 1600,
     "height": 672
   },
@@ -796,6 +828,14 @@
     "thumb": "assets/thumbs/locations/location-library-rooftop-garden.webp",
     "thumb2x": "assets/thumbs/locations/location-library-rooftop-garden@2x.webp",
     "webp": "assets/img-webp/locations/location-library-rooftop-garden.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "locations/location-map-room-night.png": {
+    "src": "assets/img/locations/location-map-room-night.png",
+    "thumb": "assets/thumbs/locations/location-map-room-night.webp",
+    "thumb2x": "assets/thumbs/locations/location-map-room-night@2x.webp",
+    "webp": "assets/img-webp/locations/location-map-room-night.webp",
     "width": 1600,
     "height": 672
   },
@@ -852,6 +892,14 @@
     "thumb": "assets/thumbs/locations/location-praga-rooftops-night.webp",
     "thumb2x": "assets/thumbs/locations/location-praga-rooftops-night@2x.webp",
     "webp": "assets/img-webp/locations/location-praga-rooftops-night.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "locations/location-rakowiecka-night.png": {
+    "src": "assets/img/locations/location-rakowiecka-night.png",
+    "thumb": "assets/thumbs/locations/location-rakowiecka-night.webp",
+    "thumb2x": "assets/thumbs/locations/location-rakowiecka-night@2x.webp",
+    "webp": "assets/img-webp/locations/location-rakowiecka-night.webp",
     "width": 1600,
     "height": 672
   },

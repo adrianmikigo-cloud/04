@@ -157,9 +157,10 @@ keyframe and all three scenes — is measured against the supplied photograph, n
 | Ochota Athletics Track | Ochota | Mila's territory and the season's emotional barometer |
 | Śródmieście Courtyard | Śródmieście | The buried centre of the mystery |
 
-…plus fourteen more plates in `assets/img/locations/` covering the Old Town, Łazienki, the stadium
+…plus eighteen more plates in `assets/img/locations/` covering the Old Town, Łazienki, the stadium
 (establishing, concourse, roof catwalk), the tram depot, the bakery, the slide lot, the river beach,
-the library rooftop, the Palace foyer, the neon courtyard, the observation deck and Kuba's workshop.
+the library rooftop, the Palace foyer, the neon courtyard, the observation deck, Kuba's workshop,
+the map room, Rakowiecka Street, the survey archive and the construction wall.
 
 ## Scenes
 
@@ -308,6 +309,10 @@ keyframe and all three scenes — is measured against the supplied photograph, n
 | `locations/location-national-stadium-night.png` | National Stadium, night | The building nobody has ever mapped from the inside |
 | `locations/location-stadium-concourse-night.png` | Stadium Concourse | Empty concrete ring, one hour after everyone has gone |
 | `locations/location-stadium-roof-catwalk.png` | Roof Catwalk, dusk | Above the masts, where the map is finally read out loud |
+| `locations/location-map-room-night.png` | The Map Room, night | The wall-sized map where the finale is argued out |
+| `locations/location-rakowiecka-night.png` | Rakowiecka Street, night · rain | The key street — on every old plan, on none of the new ones |
+| `locations/location-archive-map-wall.png` | The Survey Archive, Praga, night | Four centuries of maps filed side by side |
+| `locations/location-construction-wall-map.png` | The Construction Wall, Wola, dusk | The street the city officially refuses to have |
 
 ## Concept art
 
@@ -337,8 +342,8 @@ A single static page with hash navigation — no routing server needed, works on
 | Overview | `#overview` | Project description, fact table, contents index |
 | Characters | `#characters` | Five-card strip + five full profiles (portrait, full body, bio, traits, palette, expression study, four-view model sheet) |
 | Supporting cast | `#support` | Eight adults outside the group, each with a logline and a role |
-| Locations | `#locations` | Editorial grid of twenty Warsaw plates, first one featured |
-| Backgrounds | `#backgrounds` | Two reusable interior/backdrop plates |
+| Locations | `#locations` | Editorial grid of twenty-four Warsaw plates, first one featured |
+| Backgrounds | `#backgrounds` | Five reusable interior/backdrop plates |
 | Scenes | `#scenes` | Thirty-seven alternating large-frame scene illustrations with act labels |
 | Teasers | `#teasers` | Six Season 01 teaser cards — one key frame and one hook line each |
 | Scenario library | `#library` | All 37 key scenes as screenplay entries: episode, location, cast, goal, conflict, turning point and teaser line — **Open scene** launches a full-screen dossier (synopsis, beats, teaser, cast, screenplay) beside the scene's graphics |
@@ -362,8 +367,8 @@ A single static page with hash navigation — no routing server needed, works on
 | Supporting cast | 8 | `characters/portraits/` |
 | Props & hero objects | 7 | `props/` |
 | Vehicle designs | 3 | `vehicles/` |
-| Locations | 20 | `locations/` |
-| Background plates | 3 | `backgrounds/` |
+| Locations | 24 | `locations/` |
+| Background plates | 5 | `backgrounds/` |
 | Character extras (solo + group) | 23 | `characters/extras/` |
 | Keyframes | 25 | `keyframes/` |
 | Scene illustrations | 37 | `scenes/` |
