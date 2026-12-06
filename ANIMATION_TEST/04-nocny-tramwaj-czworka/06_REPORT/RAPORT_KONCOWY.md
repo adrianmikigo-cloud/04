@@ -6,7 +6,7 @@
 **Czas trwania:** **28,000 s** (672 klatki @ 24 fps)  
 **Odtwarzacz PL/EN:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/  
 **Bezpośredni MP4:** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4  
-**Karta FILM w katalogu:** https://adrianmikigo-cloud.github.io/04/catalog.html (`a01-e01-s01-06-nocny-tramwaj-czworka.mp4`)  
+**Karta FILM w katalogu:** https://adrianmikigo-cloud.github.io/04/catalog.html (`a01-e01-s01-90-nocny-tramwaj-czworka.mp4`)  
 **SHA-256 finalnego MP4 (i identycznej kopii w katalogu):** `91b04cfb67d760000a8d8bcbe919196b4f729401a41e63369e3d6da05766ac8d`
 
 ---
@@ -107,7 +107,7 @@ Pełne uzasadnienie i tabela wykluczonych plików: [`01_SOURCE_SELECTION/UZASADN
 | Rozmiar | **24 187 850 B** (23,07 MiB) |
 | SHA-256 | `91b04cfb67d760000a8d8bcbe919196b4f729401a41e63369e3d6da05766ac8d` |
 | Wersja niema | `05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4` — **23 278 293 B**, SHA-256 `4c53904e3e2db24623db118d1c863630bea084b0b0e15f68c3a396c6485de920` |
-| Kopia katalogowa (`WORKFLOW.md` §8a) | `assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.mp4` + `.jpg` — **SHA-256 identyczny z masterem testu** |
+| Kopia katalogowa (`WORKFLOW.md` §8a) | `assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4` + `.jpg` — **SHA-256 identyczny z masterem testu** |
 | Rozdzielczość / klatkaż | **1920×1080 @ 24,000 fps**, aktywny obraz `1920×806` + letterbox `137 px` góra/dół |
 | Kodek wideo | H.264 / AVC **High@L4.1**, `yuv420p` (limited range), `libx264` CRF **17**, preset `slow`, GOP 48, `6648 kb/s` |
 | Kolor | **BT.709 zapisany w SPS VUI bitstreamu (`1/1/1`) oraz w kontenerze MP4 (`tv, bt709`)** |
@@ -153,7 +153,7 @@ Wszystkie poniższe asercje wykonuje `04_WORKING_FILES/package_deliverables.py` 
 | `04_WORKING_FILES/` | `build_tram_audit.py`, `prepare_layers_tram.py`, `build_soundtrack.py`, `render_animation.py`, `package_deliverables.py`, `.gitignore` (wyklucza `layers/`, `previews/`, `audio/*.wav`) |
 | `05_RENDER/` | Finalny MP4 + niemy MP4 + poster JPG + `used_masters/` (8 kopii SHA-256) + `verification.json` + `PROVENANCE.json` + `PROVENANCE.md` |
 | `06_REPORT/RAPORT_KONCOWY.md` | Niniejszy raport końcowy |
-| `assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.{mp4,jpg}` + `captions.json` + `assets/data/media-manifest.json` | Publikacja filmu i postera w katalogu `catalog.html` wg `WORKFLOW.md` §8a |
+| `assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.{mp4,jpg}` + `captions.json` + `assets/data/media-manifest.json` | Publikacja filmu i postera w katalogu `catalog.html` wg `WORKFLOW.md` §8a |
 
 **Budżet paczki Git:** suma wszystkich nowych i zmienionych plików w PR Testu 04 (łącznie z obiema kopiami MP4: test i katalog, wersją niemą oraz 8 kopiami masterów) wynosi dokładnie **103 051 083 B (103,05 MB / 98,28 MiB)** — poniżej progu **115 MB** z playbooka.
 

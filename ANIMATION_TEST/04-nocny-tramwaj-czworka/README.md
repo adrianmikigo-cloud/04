@@ -9,7 +9,7 @@
 
 - **Odtwarzacz online (GitHub Pages, PL/EN, rozdziały):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/
 - **Bezpośredni MP4 (z muzyką i foley):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4
-- **Karta FILM w katalogu:** https://adrianmikigo-cloud.github.io/04/catalog.html (`assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.mp4`)
+- **Karta FILM w katalogu:** https://adrianmikigo-cloud.github.io/04/catalog.html (`assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4`)
 - **Wersja niema:** [`05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4`](05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4)
 - **Raport końcowy (8 punktów, PL):** [`06_REPORT/RAPORT_KONCOWY.md`](06_REPORT/RAPORT_KONCOWY.md)
 - **Uzasadnienie wyboru plansz i ujawnienia continuity:** [`01_SOURCE_SELECTION/UZASADNIENIE_WYBORU.md`](01_SOURCE_SELECTION/UZASADNIENIE_WYBORU.md)
@@ -45,7 +45,7 @@ T=ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES
 
 # 5. Publikacja do katalogu wg WORKFLOW.md §8a (kopia MP4 + identyczny stem postera + captions.json)
 R=ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER
-S=assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka
+S=assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka
 cp "$R/warsaw_five_nocny_tramwaj_1080p24.mp4" "$S.mp4"
 cp "$R/poster_nocny_tramwaj.jpg" "$S.jpg"
 python3 tools/build_media.py

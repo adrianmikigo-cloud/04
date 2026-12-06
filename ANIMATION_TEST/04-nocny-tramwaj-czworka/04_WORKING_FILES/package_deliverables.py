@@ -36,7 +36,7 @@ USED_DIR = RENDER_DIR / "used_masters"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
-CATALOG_STEM = "a01-e01-s01-06-nocny-tramwaj-czworka"
+CATALOG_STEM = "a01-e01-s01-90-nocny-tramwaj-czworka"
 ALLOWED_NEW_ASSETS = {
     f"assets/media/acts/act-1/{CATALOG_STEM}.mp4",
     f"assets/media/acts/act-1/{CATALOG_STEM}.jpg",
