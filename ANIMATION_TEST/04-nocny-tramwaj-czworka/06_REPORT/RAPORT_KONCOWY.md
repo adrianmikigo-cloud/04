@@ -156,7 +156,7 @@ Wszystkie poniższe asercje wykonuje `04_WORKING_FILES/package_deliverables.py` 
 | `06_REPORT/RAPORT_KONCOWY.md` | Niniejszy raport końcowy |
 | `assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.{mp4,jpg}` + `captions.json` + `assets/data/media-manifest.json` | Publikacja filmu i postera w katalogu `catalog.html` wg `WORKFLOW.md` §8a |
 
-**Budżet paczki Git:** suma wszystkich nowych i zmienionych plików w PR Testu 04 (łącznie z obiema kopiami MP4: test i katalog, wersją niemą oraz 8 kopiami masterów) wynosi dokładnie **103 051 083 B (103,05 MB / 98,28 MiB)** — poniżej progu **115 MB** z playbooka.
+**Budżet paczki Git:** suma wszystkich nowych i zmienionych plików w PR Testu 04 (łącznie z obiema kopiami MP4: test i katalog, wersją niemą oraz 8 kopiami masterów) wynosi dokładnie **103 098 649 B (103,10 MB / 98,32 MiB)** — poniżej progu **115 MB** z playbooka.
 
 ## 8. Ograniczenia i co ulepszyć w kolejnym teście
 
