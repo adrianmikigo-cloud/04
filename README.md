@@ -379,9 +379,9 @@ A single static page with hash navigation — no routing server needed, works on
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
 | **Total (`assets/img/`)** | **182** | |
-| Auto-linked act & scene media | 45 (+1 MP4) | `assets/media/acts/act-1…3/` (`33` + 1 MP4 / `7` / `5`; incl. `28` scene-linked Act I shots + 1 MP4 across Ep 1–3) |
+| Auto-linked act & scene media | 52 (+1 MP4) | `assets/media/acts/act-1…3/` (`40` + 1 MP4 / `7` / `5`; incl. `35` scene-linked Act I shots + 1 MP4 across Ep 1–3) |
 | Series logo proposals & boards | 41 | `assets/media/logos/` (selected Style #02 frameless pack: 4 dark + 8 true 32-bit RGBA transparent PNGs + 20 R1/R2 proposals + 9 composed boards incl. `board-09` RGBA showcase & Mega 20) |
-| **Combined portfolio frames** | **268** (+1 MP4) | All full-resolution originals (`269` items in `catalog.html`) |
+| **Combined portfolio frames** | **275** (+1 MP4) | All full-resolution originals (`276` items in `catalog.html`) |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
