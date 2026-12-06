@@ -36,11 +36,7 @@
     "letterbox_macroblock_edge_max_pixel_value_0_255": 51,
     "letterbox_note": "Przed enkodowaniem wszystkie 137 wierszy góra/dół mają wartość 0. Ponieważ 137 nie jest wielokrotnością 16, brzegowe wiersze 136 i 943 współdzielą makroblok H.264 z aktywnym obrazem (deblocking). Pasy zewnętrzne oddalone o >16 px od krawędzi obrazu mają max ≤ 1 (czern Y=16 limited range).",
     "existing_assets_modified_or_deleted": [],
-    "new_assets_files_only_allowed_dropzone": [
-      "assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.jpg",
-      "assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.mp4",
-      "assets/media/acts/act-1/captions.json"
-    ],
+    "new_assets_files_only_allowed_dropzone": [],
     "consecutive_frame_mae_0_255": {
       "min": 0.0,
       "median": 2.1899,
@@ -92,7 +88,7 @@
       "lra_lu": 6.5,
       "target": "I ≈ -16..-14 LUFS (cel -15 LUFS), TP ≤ -1.5 dBTP, LRA 5–8 LU"
     },
-    "audio_ebur128_summary": "Summary:\n\n  Integrated loudness:\n    I:         -15.0 LUFS\n    Threshold: -25.1 LUFS\n\n  Loudness range:\n    LRA:         6.5 LU\n    Threshold: -34.9 LUFS\n    LRA low:   -18.5 LUFS\n    LRA high:  -12.0 LUFS\n\n  True peak:\n    Peak:       -1.9 dBFS\n[out#0/null @ 0x5635b15ba680] video:0KiB audio:5250KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:28.00 bitrate=N/A speed= 183x elapsed=0:00:00.15",
+    "audio_ebur128_summary": "Summary:\n\n  Integrated loudness:\n    I:         -15.0 LUFS\n    Threshold: -25.1 LUFS\n\n  Loudness range:\n    LRA:         6.5 LU\n    Threshold: -34.9 LUFS\n    LRA low:   -18.5 LUFS\n    LRA high:  -12.0 LUFS\n\n  True peak:\n    Peak:       -1.9 dBFS\n[out#0/null @ 0x5568f4f0a680] video:0KiB audio:5250KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:28.00 bitrate=N/A speed= 191x elapsed=0:00:00.14",
     "source_containment": "Wszystkie 672 klatki sprawdzone asercją tx±800/z ⊆ [0,1600], ty±336/z ⊆ [0,672] dla p=1,0 (16/16 kluczy kamery dodatkowo w prepare_layers_tram.py).",
     "rest_composite_error_0_255": {
       "S1": {
@@ -139,8 +135,8 @@
     "note": "Ten sam strumień H.264 co w finalnym MP4 (bez rekompresji, z VUI BT.709), bez ścieżki audio."
   },
   "catalog_copy": {
-    "path": "assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.mp4",
-    "poster": "assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.jpg",
+    "path": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+    "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
     "sha256_identical_to_test_master": true,
     "bytes": 24187850
   },

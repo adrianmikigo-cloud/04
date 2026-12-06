@@ -19,7 +19,7 @@
 - S4 pokazuje Zosię i Kubę, S5 Milę i Antka, S6 wyłącznie Wandę — pozostali bohaterowie znajdują się poza kadrem tych kątów wagonu.
 - S3 i S4/S5 to różne kąty tego samego wnętrza (audyt SIFT odrzucił wspólną płaszczyznę S4↔S5); zastosowano wycieracze światłem latarni zamiast fałszywego morfingu.
 
-- **Kopia katalogowa (`WORKFLOW.md` §8a):** `assets/media/acts/act-1/a01-e01-s01-06-nocny-tramwaj-czworka.mp4` — SHA-256 identyczny z masterem testu.
+- **Kopia katalogowa (`WORKFLOW.md` §8a):** `assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4` — SHA-256 identyczny z masterem testu.
 
 ## Użyte mastery (8 / 8 zweryfikowane SHA-256)
 
@@ -40,4 +40,4 @@
 - `ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/prepare_layers_tram.py` — `8dcb057c6d15aedc0e5dc98e4468a53b86306d47fe14428e86697bc4a9d4b888`
 - `ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/build_soundtrack.py` — `7fb77f074e6b919a3e645e04a5646771530e76f054275c489fd795bb85be2407`
 - `ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/render_animation.py` — `bf3999234d70ff926ad1fa9f8be51243beabc2915ac2f9b847e9db7df2630d14`
-- `ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/package_deliverables.py` — `9e60e90d10c3e1998f68fedde527228b1f0cd39ec9c4e73bc4928db956704e8f`
+- `ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/package_deliverables.py` — `81c8e77d48e31dede69c467fee5e8a0634ebcfb8c04e1b647815dcd77dbf5073`
