@@ -700,6 +700,71 @@ def main() -> int:
         "latest": latest_images,
     }
 
+    # Enrich videos & attach branch-wide films outside assets/media/acts/ (no MP4 duplication)
+    from build_video_manifest import build_manifest as build_video_manifest
+    vm = build_video_manifest()
+
+    v_by_src = {f["src"]: f for f in vm.get("films", [])}
+    v_by_src.update({e["src"]: e for e in vm.get("additionalFiles", [])})
+    for it in all_videos:
+        vinfo = v_by_src.get(it["src"])
+        if not vinfo:
+            continue
+        it.update({
+            "videoId": v_by_src.get(vinfo["canonicalSrc"], vinfo)["id"],
+            "videoCategory": vinfo["category"],
+            "canonicalSrc": vinfo["canonicalSrc"],
+            "videoWidth": vinfo["width"],
+            "videoHeight": vinfo["height"],
+            "fps": vinfo["fps"],
+            "duration": vinfo["duration"],
+            "bytes": vinfo["bytes"],
+            "sha256": vinfo["sha256"],
+            "colorSpace": vinfo.get("colorSpace") or "",
+            "hasAudioTrack": vinfo.get("hasAudioTrack", False),
+            "loudness": vinfo.get("loudness") or {},
+            "playerUrl": vinfo.get("playerUrl") or "",
+            "reportUrl": vinfo.get("reportUrl") or "",
+        })
+
+    branch_videos = []
+    for f in vm.get("films", []):
+        # Skip films already represented in the catalog by their drop-zone copy (Tests 02, 04, 05)
+        if f.get("inActDropzone") or f.get("catalogSrc"):
+            continue
+        branch_videos.append({
+            "src": f["src"],
+            "poster": f["poster"],
+            "title": f["title"],
+            "title_pl": f["title_pl"],
+            "note": f["note"],
+            "note_pl": f["note_pl"],
+            "act": f.get("act"),
+            "episode": f.get("episode"),
+            "scene": f.get("scene"),
+            "added": f.get("added") or "",
+            "videoId": f["id"],
+            "videoCategory": f["category"],
+            "canonicalSrc": f["src"],
+            "videoWidth": f["width"],
+            "videoHeight": f["height"],
+            "fps": f["fps"],
+            "duration": f["duration"],
+            "bytes": f["bytes"],
+            "sha256": f["sha256"],
+            "colorSpace": f.get("colorSpace") or "",
+            "hasAudioTrack": f.get("hasAudioTrack", False),
+            "loudness": f.get("loudness") or {},
+            "playerUrl": f.get("playerUrl") or "",
+            "reportUrl": f.get("reportUrl") or "",
+            "catalogSrc": f.get("catalogSrc") or "",
+        })
+    manifest["branchVideos"] = branch_videos
+    manifest["videoSummary"] = vm.get("counts", {})
+    counts["branchVideos"] = len(branch_videos)
+    counts["allPrimaryFilms"] = vm.get("counts", {}).get("primaryFilms", 0)
+    counts["allVideoFiles"] = vm.get("counts", {}).get("totalFiles", 0)
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -713,6 +778,10 @@ def main() -> int:
     print(f"logos: {counts['logos']} image(s) ({counts['logoBoards']} board(s))")
     print(f"characters: {counts['characters']} image(s) ({counts['characterBoards']} board(s))")
     print(f"latest feed: {len(latest_images)} image(s) (newest: {last_added or 'n/a'})")
+    print(
+        f"video: {len(all_videos)} drop-zone clip(s) + {len(branch_videos)} branch film(s) by reference "
+        f"= {counts['allPrimaryFilms']} primary films / {counts['allVideoFiles']} MP4 files in branch"
+    )
     print(f"wrote {rel(OUT)}")
     return 0
 

@@ -2,6 +2,7 @@
 
 Powtarzalny przewodnik produkcyjny dla kolejnych testów i wycinków animacji z **istniejących** plansz projektu **WARSAW FIVE**.
 Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma spójność postaci i lokacji, chroni oryginalne rysunki przed deformacją, wymusza realny render + dekodowanie weryfikacyjne oraz końcową publikację na GitHub Pages.  
+**Moduł filmów:** [`video.html`](video.html) — biblioteka wszystkich filmów i wersji alternatywnych, indeksowana podczas publikacji przez `tools/build_media.py`.  
 **Rejestr wszystkich ważnych promptów:** [`PROMPTY.md`](PROMPTY.md) — gotowe komendy do czatu (fabularne 2.5D, pokaz zoomów i przejść bez fabuły, hybryda, poprawki, warunkowe I2V, sam deploy) + pułapki promptowe z QC. **Każdy nowy ważny prompt lub trwałą korektę użytkownika dopisuj do `PROMPTY.md` przed zamknięciem PR.**
 
 > **Preferowany tryb pracy (domyślny):** **1 spójna sekwencja 20–30 s z 5–10 istniejących plansz tego samego miejsca/ciągu**, autonomiczny wybór ujęć, deterministyczna animacja 2D/2.5D (kamera multiplane + warstwy + pose-safe puppet + FX środowiska + montaż + dźwięk), obowiązkowe klatki QA przed pełnym renderem i pełne dekodowanie gotowego MP4 przed oddaniem linku. **Nigdy** nie oddajemy samego planu, storyboardu albo niewykonanego kodu zamiast filmu.
