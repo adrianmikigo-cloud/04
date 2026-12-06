@@ -29,7 +29,7 @@ Wynik smoke testu (2026-12-06): `/tmp/warsaw-five-smoke.mp4` — 331 KB, 2,35 s 
 
 ## Jakie to daje możliwości (w skrócie, na naszych assetach)
 
-- **Motion-comics**: push-in/pull-out/pan po 176 plate’ach (crop ≤12%, deterministyczny seed)
+- **Motion-comics**: push-in/pull-out/pan po 182 plate’ach (crop ≤12%, deterministyczny seed)
 - **Pseudo-parallax 2 plany**: płyta scene/location + cząsteczki (deszcz Canvas/Pixi) + vignette/flicker
 - **Cut-iny anime**: ujęcia akcji Mili (sprint/hurdle/vault — `extras/mila-kowalczyk/`) jako 0,5–0,9 s „genga”
 - **Expression swap**: 5 twarzy × crossfade 80–120 ms (neutral ↔ determination/fear/laughter/exhaustion/resolve)

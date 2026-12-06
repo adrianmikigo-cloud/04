@@ -1,0 +1,371 @@
+{
+  "board-09-style02-frameless-pack.png": {
+    "title": "SELECTED DIRECTION · Style #02 Frameless Pack + True RGBA Transparency",
+    "title_pl": "WYBRANY KIERUNEK · Pakiet Styl #02 bez ramki + prawdziwa przezroczystość RGBA",
+    "note": "Master verification & presentation sheet for the chosen Style #02 cartography logo without the rectangular outer border: Row 1 shows dark frameless EN/PL title cards (02b classic compass & 02c PKiN spire); Row 2 renders the true 32-bit RGBA transparent PNGs over a live checkerboard; Row 3 shows real-world composites directly over key-art-warsaw-dusk.png, the Season 01 poster, and a petrol-teal gradient with etched map halo.",
+    "note_pl": "Plansza prezentacyjno-kontrolna wybranego stylu #02 (kartografia archiwalna) bez zewnętrznej ramki: rząd 1 to ciemne plansze EN/PL (02b klasyczna róża wiatrów i 02c z iglicą PKiN), rząd 2 to prawdziwe przezroczyste pliki PNG 32-bit RGBA na szachownicy, a rząd 3 to testy na żywo nałożone na key art, plakat sezonu 01 i gradient petrol-teal z halo mapy.",
+    "group": "board",
+    "lang": "both",
+    "style": "02"
+  },
+  "logo-en-02b-transparent.png": {
+    "title": "★ 02b EN · WARSAW MAP — Transparent PNG (32-bit RGBA)",
+    "title_pl": "★ 02b EN · WARSAW MAP — Przezroczyste tło PNG (32-bit RGBA)",
+    "note": "True 32-bit RGBA transparent cutout (alpha=0 background, no border frame): engraved cream-parchment WARSAW MAP serif, antique brushed-brass compass rose, and dashed crimson archival ink trail with diamond pin. Ready to drop over posters, trailers, video timelines, and thumbnails.",
+    "note_pl": "Prawdziwy plik PNG 32-bit RGBA z kanałem alfa (przezroczyste tło, bez ramki): kremowy szeryf WARSAW MAP, mosiężna róża wiatrów i przerywana czerwona trasa tuszu z pinezką. Gotowe do nakładania na plakaty, zwiastuny, wideo i miniatury.",
+    "group": "en",
+    "lang": "en",
+    "style": "02b",
+    "transparent": true
+  },
+  "logo-pl-02b-transparent.png": {
+    "title": "★ 02b PL · WARSZAWA MAPA — Transparent PNG (32-bit RGBA)",
+    "title_pl": "★ 02b PL · WARSZAWA MAPA — Przezroczyste tło PNG (32-bit RGBA)",
+    "note": "Polish twin with true 32-bit RGBA transparency (alpha=0 background, no border frame): crisp warm-cream WARSZAWA MAPA over antique brushed-brass compass rose with fleur-de-lis north pointer and crimson dashed route + diamond pin.",
+    "note_pl": "Polska wersja z prawdziwym kanałem alfa PNG 32-bit RGBA (bez ramki i bez tła): jednolity kremowy napis WARSZAWA MAPA, mosiężna róża wiatrów z lilią północy oraz przerywana czerwona trasa tuszu z pinezką.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "02b",
+    "transparent": true
+  },
+  "logo-en-02c-spire-transparent.png": {
+    "title": "★ 02c EN · WARSAW MAP (PKiN Spire) — Transparent PNG (32-bit RGBA)",
+    "title_pl": "★ 02c EN · WARSAW MAP (iglica PKiN) — Przezroczyste tło PNG (32-bit RGBA)",
+    "note": "Elevated Warsaw-signature edition on true 32-bit RGBA transparent background (no border frame): integrates the engraved Palace of Culture & Science clocktower spire directly as the compass north needle behind cream WARSAW MAP.",
+    "note_pl": "Warszawski wariant specjalny na prawdziwie przezroczystym tle PNG 32-bit RGBA (bez ramki): grawerowana iglica Pałacu Kultury i Nauki z zegarem pełni rolę północnej igły kompasu za napisem WARSAW MAP.",
+    "group": "en",
+    "lang": "en",
+    "style": "02c",
+    "transparent": true
+  },
+  "logo-pl-02c-spire-transparent.png": {
+    "title": "★ 02c PL · WARSZAWA MAPA (PKiN Spire) — Transparent PNG (32-bit RGBA)",
+    "title_pl": "★ 02c PL · WARSZAWA MAPA (iglica PKiN) — Przezroczyste tło PNG (32-bit RGBA)",
+    "note": "Polish twin with engraved Palace of Culture clocktower spire crowned by a brass fleur-de-lis on true 32-bit RGBA transparency (alpha=0 background, no border frame).",
+    "note_pl": "Polski wariant specjalny z grawerowaną wieżą zegarową PKiN zwieńczoną mosiężną lilią północy, na prawdziwie przezroczystym tle PNG 32-bit RGBA (bez ramki).",
+    "group": "pl",
+    "lang": "pl",
+    "style": "02c",
+    "transparent": true
+  },
+  "logo-en-02b-map-transparent.png": {
+    "title": "★ 02b EN · WARSAW MAP — Transparent PNG + Etched Map Halo (RGBA)",
+    "title_pl": "★ 02b EN · WARSAW MAP — Przezroczyste PNG + halo mapy (RGBA)",
+    "note": "True 32-bit RGBA transparent PNG retaining a soft elliptically faded halo of the dusty-teal and antique-ochre etched Warsaw street-map linework around the frameless WARSAW MAP emblem.",
+    "note_pl": "Przezroczysty plik PNG 32-bit RGBA zachowujący miękko zanikającą poświatę grawerowanej siatki ulic Warszawy (petrol-teal i ochra) wokół znaku WARSAW MAP bez ramki.",
+    "group": "en",
+    "lang": "en",
+    "style": "02b",
+    "transparent": true
+  },
+  "logo-pl-02b-map-transparent.png": {
+    "title": "★ 02b PL · WARSZAWA MAPA — Transparent PNG + Etched Map Halo (RGBA)",
+    "title_pl": "★ 02b PL · WARSZAWA MAPA — Przezroczyste PNG + halo mapy (RGBA)",
+    "note": "Polish 32-bit RGBA transparent PNG retaining the delicately faded etched Warsaw street-map linework halo around the frameless WARSZAWA MAPA emblem.",
+    "note_pl": "Polski przezroczysty plik PNG 32-bit RGBA z miękko wygaszanym halo grawerowanych ulic Warszawy wokół znaku WARSZAWA MAPA bez ramki.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "02b",
+    "transparent": true
+  },
+  "logo-en-02c-spire-map-transparent.png": {
+    "title": "★ 02c EN · WARSAW MAP (PKiN) — Transparent PNG + Map Halo (RGBA)",
+    "title_pl": "★ 02c EN · WARSAW MAP (PKiN) — Przezroczyste PNG + halo mapy (RGBA)",
+    "note": "32-bit RGBA transparent PNG combining the PKiN clocktower spire edition of WARSAW MAP with a softly feathered etched Warsaw city-map halo.",
+    "note_pl": "Przezroczysty plik PNG 32-bit RGBA łączący wariant z iglicą PKiN (WARSAW MAP) z delikatnie zanikającym halo grawerowanego planu Warszawy.",
+    "group": "en",
+    "lang": "en",
+    "style": "02c",
+    "transparent": true
+  },
+  "logo-pl-02c-spire-map-transparent.png": {
+    "title": "★ 02c PL · WARSZAWA MAPA (PKiN) — Transparent PNG + Map Halo (RGBA)",
+    "title_pl": "★ 02c PL · WARSZAWA MAPA (PKiN) — Przezroczyste PNG + halo mapy (RGBA)",
+    "note": "Polish 32-bit RGBA transparent PNG combining the PKiN clocktower spire edition of WARSZAWA MAPA with a softly feathered etched Warsaw city-map halo.",
+    "note_pl": "Polski przezroczysty plik PNG 32-bit RGBA łączący wariant z iglicą PKiN (WARSZAWA MAPA) z miękko wygaszanym halo grawerowanego planu Warszawy.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "02c",
+    "transparent": true
+  },
+  "logo-en-02b-frameless-dark.png": {
+    "title": "★ 02b EN · WARSAW MAP — Frameless Dark Cartography Card",
+    "title_pl": "★ 02b EN · WARSAW MAP — Bez ramki (ciemna plansza z mapą)",
+    "note": "Clean full-bleed dark slate-navy 16:9 title card refined from Style #02 with the rectangular outer border removed: faint dusty-teal & antique-ochre Warsaw street plan fading smoothly to deep navy edges.",
+    "note_pl": "Czysta plansza tytułowa 16:9 rozwinięta ze Stylu #02, bez prostokątnej ramki: głęboki granat i delikatnie zanikający plan ulic Warszawy w odcieniach petrol-teal i ochry.",
+    "group": "en",
+    "lang": "en",
+    "style": "02b"
+  },
+  "logo-pl-02b-frameless-dark.png": {
+    "title": "★ 02b PL · WARSZAWA MAPA — Frameless Dark Cartography Card",
+    "title_pl": "★ 02b PL · WARSZAWA MAPA — Bez ramki (ciemna plansza z mapą)",
+    "note": "Polish full-bleed dark slate-navy 16:9 title card without outer border: classic brass compass rose with fleur-de-lis north pointer, cream serif WARSZAWA MAPA, and dashed crimson ink trail.",
+    "note_pl": "Polska plansza tytułowa 16:9 bez zewnętrznej ramki: klasyczna mosiężna róża wiatrów z lilią północy, kremowy szeryf WARSZAWA MAPA i czerwona przerywana trasa tuszu.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "02b"
+  },
+  "logo-en-02c-spire-dark.png": {
+    "title": "★ 02c EN · WARSAW MAP (PKiN Spire) — Frameless Dark Card",
+    "title_pl": "★ 02c EN · WARSAW MAP (iglica PKiN) — Bez ramki (ciemna plansza)",
+    "note": "Elevated frameless dark slate-navy 16:9 title card embedding the engraved Palace of Culture & Science clocktower spire directly as the compass north needle.",
+    "note_pl": "Rozszerzona plansza tytułowa 16:9 bez ramki, w której północną igłę mosiężnej róży wiatrów tworzy grawerowana wieża zegarowa Pałacu Kultury i Nauki.",
+    "group": "en",
+    "lang": "en",
+    "style": "02c"
+  },
+  "logo-pl-02c-spire-dark.png": {
+    "title": "★ 02c PL · WARSZAWA MAPA (PKiN Spire) — Frameless Dark Card",
+    "title_pl": "★ 02c PL · WARSZAWA MAPA (iglica PKiN) — Bez ramki (ciemna plansza)",
+    "note": "Polish elevated frameless dark slate-navy 16:9 title card featuring WARSZAWA MAPA, brass compass rose with Palace of Culture spire & fleur-de-lis, and feathered Warsaw street-map etching.",
+    "note_pl": "Polska plansza tytułowa 16:9 bez ramki z napisem WARSZAWA MAPA, różą wiatrów z iglicą PKiN i lilią północy oraz zanikającym planem ulic Warszawy.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "02c"
+  },
+  "board-05-round2-10-proposals.png": {
+    "title": "Round 2 Master Board — 10 New Logo Proposals (#11–#20)",
+    "title_pl": "Plansza zbiorcza Runda 2 — 10 nowych propozycji logo (#11–#20)",
+    "note": "Five completely new creative directions: Warsaw enamel street plaque, layered paper-cut 3D relief, Zosia's watercolor sketchbook, metro transit diagram with missing station, and light cream-parchment archive wax seal.",
+    "note_pl": "Pięć zupełnie nowych kierunków na jednej planszy 5×2: emaliowana tablica uliczna, warstwowa wycinanka 3D z papieru, szkicownik z akwarelą, schemat metra z brakującą stacją oraz jasna teczka archiwalna z pieczęcią lakową.",
+    "group": "board",
+    "lang": "both"
+  },
+  "board-08-mega-all-20-proposals.png": {
+    "title": "MEGA Board — All 20 Logo Proposals (10 Styles × EN / PL)",
+    "title_pl": "MEGA-plansza — wszystkie 20 propozycji logo (10 stylów × EN / PL)",
+    "note": "Complete side-by-side overview combining Round 2 (#11–#20, top) and Round 1 (#01–#10, bottom) on one high-resolution archival sheet for instant comparison across every style.",
+    "note_pl": "Pełne zestawienie wszystkich 20 wariantów na jednej planszy wysokiej rozdzielczości: na górze nowe propozycje z Rundy 2 (#11–#20), poniżej Runda 1 (#01–#10).",
+    "group": "board",
+    "lang": "both"
+  },
+  "board-06-round2-warsaw-map-en.png": {
+    "title": "Round 2 EN Board — WARSAW MAP (5 New Proposals #11–#15)",
+    "title_pl": "Plansza EN Runda 2 — WARSAW MAP (5 nowych propozycji #11–#15)",
+    "note": "Large-format English showcase for styles #06–#10: enamel street plaque, paper-cut relief diorama, watercolor sketchbook, transit map diagram, and light parchment archive stamp.",
+    "note_pl": "Duża plansza prezentacyjna z pięcioma nowymi angielskimi wariantami WARSAW MAP (#11–#15), opisami i rekomendacjami użycia.",
+    "group": "board",
+    "lang": "en"
+  },
+  "board-07-round2-warszawa-mapa-pl.png": {
+    "title": "Round 2 PL Board — WARSZAWA MAPA (5 New Proposals #16–#20)",
+    "title_pl": "Plansza PL Runda 2 — WARSZAWA MAPA (5 nowych propozycji #16–#20)",
+    "note": "Large-format Polish showcase for styles #06–#10: enamel street plaque, paper-cut relief diorama, watercolor sketchbook, transit map diagram, and light parchment archive stamp.",
+    "note_pl": "Duża plansza prezentacyjna z pięcioma nowymi polskimi wariantami WARSZAWA MAPA (#16–#20), opisami i rekomendacjami użycia.",
+    "group": "board",
+    "lang": "pl"
+  },
+  "logo-en-06-enamel-street-sign.png": {
+    "title": "#11 EN · WARSAW MAP — Warsaw Enamel Street Plaque",
+    "title_pl": "#11 EN · WARSAW MAP — Emaliowana tablica uliczna / tramwaj",
+    "note": "Iconic convex porcelain-enamel Warsaw street plaque with raised lettering, brass corner rivets, subtle edge patina, glossy dusk highlight, and the yellow-and-crimson Warsaw tram livery stripe.",
+    "note_pl": "Wypukła, emaliowana tablica w duchu warszawskich szyldów ulicznych: tłoczone litery, mosiężne nity, subtelna patyna na rantach i charakterystyczny żółto-czerwony pas tramwajowy.",
+    "group": "en",
+    "lang": "en",
+    "style": "06"
+  },
+  "logo-pl-06-enamel-street-sign.png": {
+    "title": "#16 PL · WARSZAWA MAPA — Warsaw Enamel Street Plaque",
+    "title_pl": "#16 PL · WARSZAWA MAPA — Emaliowana tablica uliczna / tramwaj",
+    "note": "Polish twin of style #06: glossy dark petrol-navy & crimson porcelain-enamel street plaque carrying WARSZAWA MAPA framed by cream trim and brass rivets.",
+    "note_pl": "Polski odpowiednik stylu #06: połyskująca emaliowana tablica petrol-navy i karmazyn z napisem WARSZAWA MAPA, kremową ramką i mosiężnymi nitami.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "06"
+  },
+  "logo-en-07-papercut-relief.png": {
+    "title": "#12 EN · WARSAW MAP — Layered Paper-Cut Relief Map",
+    "title_pl": "#12 EN · WARSAW MAP — Warstwowa wycinanka 3D / Relief",
+    "note": "Handcrafted backlit stacked-paper topographic diorama with golden-amber interior glow, petrol-teal and terracotta elevation contours, raised ivory lettering, and a miniature cut-paper skyline & bridge.",
+    "note_pl": "Podświetlany teatr cieni z warstw grubego papieru: bursztynowa poświata z głębi, warstwice w kolorach petrol-teal i terakoty, wypukłe litery oraz wycięta panorama z mostem.",
+    "group": "en",
+    "lang": "en",
+    "style": "07"
+  },
+  "logo-pl-07-papercut-relief.png": {
+    "title": "#17 PL · WARSZAWA MAPA — Layered Paper-Cut Relief Map",
+    "title_pl": "#17 PL · WARSZAWA MAPA — Warstwowa wycinanka 3D / Relief",
+    "note": "Polish twin of style #07: sculptural layered paper-cut relief diorama framing a recessed miniature Palace of Culture, Złota 44, and Świętokrzyski bridge between WARSZAWA and MAPA.",
+    "note_pl": "Polski odpowiednik stylu #07: rzeźbiarska wycinanka z papieru mieszcząca między WARSZAWA i MAPA miniaturową panoramę z PKiN, Złotą 44 i mostem Świętokrzyskim.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "07"
+  },
+  "logo-en-08-sketchbook-ink.png": {
+    "title": "#13 EN · WARSAW MAP — Zosia's Sketchbook & Watercolor",
+    "title_pl": "#13 EN · WARSAW MAP — Szkicownik Zosi (tusz i akwarela)",
+    "note": "Expressive hand-inked brush lettering inspired by Zosia's sketchbook over an amber-and-teal watercolor wash on dark espresso paper, with fine gold drafting-pen tenement roofs and a crimson red-pencil underline.",
+    "note_pl": "Ekspresyjne ręczne liternictwo pędzlem inspirowane szkicownikiem Zosi na plamie akwareli (bursztyn i petrol-teal), cienkopisowe szkice kamienic i czerwona kreska kredką.",
+    "group": "en",
+    "lang": "en",
+    "style": "08"
+  },
+  "logo-pl-08-sketchbook-ink.png": {
+    "title": "#18 PL · WARSZAWA MAPA — Zosia's Sketchbook & Watercolor",
+    "title_pl": "#18 PL · WARSZAWA MAPA — Szkicownik Zosi (tusz i akwarela)",
+    "note": "Polish twin of style #08: dynamic hand-lettered WARSZAWA MAPA across warm watercolor bloom, loose gold rooftop & tram-wire sketches, compass rosette, and crimson crayon swoop.",
+    "note_pl": "Polski odpowiednik stylu #08: dynamiczne ręczne WARSZAWA MAPA na akwarelowej plamie, złote szkice dachów i trakcji tramwajowej, mały kompas i czerwone podkreślenie.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "08"
+  },
+  "logo-en-09-transit-nodes.png": {
+    "title": "#14 EN · WARSAW MAP — Transit Map & Missing Station",
+    "title_pl": "#14 EN · WARSAW MAP — Schemat metra i brakująca stacja",
+    "note": "Ultra-clean modern geometric title threaded by amber, crimson, and petrol-teal 45° transit diagram lines, glowing interchange nodes, and one hollow dashed circle representing an erased station.",
+    "note_pl": "Minimalistyczny, nowoczesny znak z liniami metra/tramwaju (bursztyn, karmazyn, petrol-teal), świecącymi węzłami przesiadkowymi i jednym pustym, przerywanym kółkiem „wymazanej stacji”.",
+    "group": "en",
+    "lang": "en",
+    "style": "09"
+  },
+  "logo-pl-09-transit-nodes.png": {
+    "title": "#19 PL · WARSZAWA MAPA — Transit Map & Missing Station",
+    "title_pl": "#19 PL · WARSZAWA MAPA — Schemat metra i brakująca stacja",
+    "note": "Polish twin of style #09: razor-sharp modernist WARSZAWA MAPA enclosed by glowing amber, crimson, and teal metro lines with a mysterious dashed ghost station beside MAPA.",
+    "note_pl": "Polski odpowiednik stylu #09: ostre, modernistyczne WARSZAWA MAPA ujęte w świecące linie metra i tramwaju z tajemniczą przerywaną stacją-widmem obok MAPA.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "09"
+  },
+  "logo-en-10-archive-stamp.png": {
+    "title": "#15 EN · WARSAW MAP — Light Archive Stamp & Wax Seal",
+    "title_pl": "#15 EN · WARSAW MAP — Jasna teczka archiwalna i lak",
+    "note": "Light-background print & pitch-bible variant on warm aged cream parchment (#efe5cc): distressed 1970s municipal archive ink stamp paired with a glossy crimson wax seal embossed with the Palace of Culture spire.",
+    "note_pl": "Wersja na jasne tło (druk, pitch bible, okładka) na ciepłym pergaminie: postarzany stempel z archiwum lat 70. i połyskująca czerwona pieczęć lakowa z wytłoczoną iglicą PKiN.",
+    "group": "en",
+    "lang": "en",
+    "style": "10"
+  },
+  "logo-pl-10-archive-stamp.png": {
+    "title": "#20 PL · WARSZAWA MAPA — Light Archive Stamp & Wax Seal",
+    "title_pl": "#20 PL · WARSZAWA MAPA — Jasna teczka archiwalna i lak",
+    "note": "Polish twin of style #10: warm parchment archival dossier cover featuring stamped WARSZAWA, petrol-teal slab-serif MAPA, brass hairline double rules, and crimson Palace-spire wax seal.",
+    "note_pl": "Polski odpowiednik stylu #10: jasna teczka archiwalna ze stemplowanym WARSZAWA, szeryfowym MAPA w kolorze petrol-teal, mosiężnymi liniami i czerwoną pieczęcią lakową z PKiN.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "10"
+  },
+  "board-01-all-10-proposals.png": {
+    "title": "Round 1 Master Board — All 10 Logo Proposals (#01–#10)",
+    "title_pl": "Plansza zbiorcza Runda 1 — 10 propozycji logo (#01–#10)",
+    "note": "Panoramic 5×2 comparison sheet putting Round 1 styles (#01–#05) side by side: top row English WARSAW MAP (#01–#05), bottom row Polish WARSZAWA MAPA (#06–#10).",
+    "note_pl": "Panoramiczna plansza 5×2 z Rundą 1 (style #01–#05): górny rząd EN WARSAW MAP (#01–#05), dolny rząd PL WARSZAWA MAPA (#06–#10).",
+    "group": "board",
+    "lang": "both"
+  },
+  "board-02-warsaw-map-en.png": {
+    "title": "Round 1 EN Board — WARSAW MAP (5 Proposals #01–#05)",
+    "title_pl": "Plansza EN Runda 1 — WARSAW MAP (5 propozycji #01–#05)",
+    "note": "Large-format presentation board showcasing Round 1 English WARSAW MAP directions (#01–#05) with style descriptions and recommended production uses.",
+    "note_pl": "Duża plansza prezentacyjna z pięcioma angielskimi wariantami WARSAW MAP z Rundy 1 (#01–#05).",
+    "group": "board",
+    "lang": "en"
+  },
+  "board-03-warszawa-mapa-pl.png": {
+    "title": "Round 1 PL Board — WARSZAWA MAPA (5 Proposals #06–#10)",
+    "title_pl": "Plansza PL Runda 1 — WARSZAWA MAPA (5 propozycji #06–#10)",
+    "note": "Large-format presentation board showcasing Round 1 Polish WARSZAWA MAPA directions (#06–#10) with style descriptions and recommended production uses.",
+    "note_pl": "Duża plansza prezentacyjna z pięcioma polskimi wariantami WARSZAWA MAPA z Rundy 1 (#06–#10).",
+    "group": "board",
+    "lang": "pl"
+  },
+  "board-04-paired-comparison.png": {
+    "title": "Round 1 Paired Sheet — 1:1 EN vs PL (Styles #01–#05)",
+    "title_pl": "Arkusz porównawczy Runda 1 — 1:1 EN obok PL (style #01–#05)",
+    "note": "High-resolution vertical review sheet stacking Round 1 styles as large side-by-side pairs (WARSAW MAP left, WARSZAWA MAPA right) for detailed typographic inspection.",
+    "note_pl": "Pionowy arkusz wysokiej rozdzielczości (2200×3666) ustawiający każdą parę EN/PL z Rundy 1 w dużym formacie obok siebie.",
+    "group": "board",
+    "lang": "both"
+  },
+  "logo-en-01-brass-skyline.png": {
+    "title": "#01 EN · WARSAW MAP — Architectural Brass & Skyline",
+    "title_pl": "#01 EN · WARSAW MAP — Architektoniczny mosiądz i PKiN",
+    "note": "Sculpted 3D brushed antique brass lettering with warm golden-hour rim light, petrol-teal shadows, engraved radial street grid, and the Palace of Culture clocktower spire. Best for main title card & trailer.",
+    "note_pl": "Kinowe liternictwo 3D ze szczotkowanego mosiądzu, złote światło krawędziowe, cienie petrol-teal, grawerowana siatka ulic i iglica PKiN. Najlepsze do czołówki, zwiastuna i key artu.",
+    "group": "en",
+    "lang": "en",
+    "style": "01"
+  },
+  "logo-pl-01-brass-skyline.png": {
+    "title": "#06 PL · WARSZAWA MAPA — Architectural Brass & Skyline",
+    "title_pl": "#06 PL · WARSZAWA MAPA — Architektoniczny mosiądz i PKiN",
+    "note": "Polish twin of style #01: beveled antique brass WARSZAWA above glowing amber-cream MAPA with the Palace of Culture spire and faint street-map geometry.",
+    "note_pl": "Polski odpowiednik stylu #01: fazowany mosiężny napis WARSZAWA nad rozświetlonym MAPA, z iglicą Pałacu Kultury i delikatną geometrią planu miasta.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "01"
+  },
+  "logo-en-02-cartography-ink.png": {
+    "title": "#02 EN · WARSAW MAP — Archival Cartography & Red Ink",
+    "title_pl": "#02 EN · WARSAW MAP — Kartografia archiwalna i czerwony tusz",
+    "note": "Engraved cream-parchment serif wordmark over a dark navy Warsaw city plan, framed in brass double-line borders, compass rose, and a crimson red-ink dashed 'erased street' route.",
+    "note_pl": "Grawerowany kremowy szeryf na tle granatowo-grafitowego planu Warszawy, mosiężna ramka, róża wiatrów i ręcznie rysowana przerywana trasa „wymazanej ulicy” czerwonym tuszem.",
+    "group": "en",
+    "lang": "en",
+    "style": "02"
+  },
+  "logo-pl-02-cartography-ink.png": {
+    "title": "#07 PL · WARSZAWA MAPA — Archival Cartography & Red Ink",
+    "title_pl": "#07 PL · WARSZAWA MAPA — Kartografia archiwalna i czerwony tusz",
+    "note": "Polish twin of style #02: tall archival serif WARSZAWA MAPA with compass fleur-de-lis, vintage street grid, brass border frame, and dashed crimson archival ink trail.",
+    "note_pl": "Polski odpowiednik stylu #02: smukły szeryf archiwalny WARSZAWA MAPA z różą wiatrów, siatką dawnych ulic, mosiężną ramką i czerwonym szlakiem tuszu.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "02"
+  },
+  "logo-en-03-warsaw-neon.png": {
+    "title": "#03 EN · WARSAW MAP — Warsaw Vintage Neon Dusk",
+    "title_pl": "#03 EN · WARSAW MAP — Warszawski neon o zmierzchu",
+    "note": "1960s/70s Warsaw modernist bent-glass neon sign against damp petrol-blue dusk concrete: warm amber WARSAW, crimson-coral MAP, and a glowing teal Vistula river curve with map pin.",
+    "note_pl": "Modernistyczny warszawski neon z lat 60./70. na wilgotnym betonie o zmierzchu: bursztynowe WARSAW, koralowo-czerwone MAP oraz turkusowa linia Wisły z pinezką.",
+    "group": "en",
+    "lang": "en",
+    "style": "03"
+  },
+  "logo-pl-03-warsaw-neon.png": {
+    "title": "#08 PL · WARSZAWA MAPA — Warsaw Vintage Neon Dusk",
+    "title_pl": "#08 PL · WARSZAWA MAPA — Warszawski neon o zmierzchu",
+    "note": "Polish twin of style #03: authentic modernist Warsaw glass neon tubing spelling WARSZAWA MAPA in amber and coral-red with double-line teal Vistula river loop.",
+    "note_pl": "Polski odpowiednik stylu #03: modernistyczne rurki neonowe WARSZAWA MAPA w ciepłym bursztynie i koralowej czerwieni z podwójną turkusową linią Wisły i pinezką.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "03"
+  },
+  "logo-en-04-polish-poster.png": {
+    "title": "#04 EN · WARSAW MAP — Polish School of Posters",
+    "title_pl": "#04 EN · WARSAW MAP — Polska szkoła plakatu",
+    "note": "Bold graphic-novel & Polish poster modernist emblem with gouache texture: three-panel folded accordion map ribbon in terracotta, ochre, and petrol teal, paired with Świętokrzyski bridge cables and compass needle.",
+    "note_pl": "Oszczędny, wyrazisty znak w duchu polskiej szkoły plakatu z fakturą gwaszu: trzypanelowa składana mapa (terakota, ochra, petrol-teal), liny mostu Świętokrzyskiego i igła kompasu.",
+    "group": "en",
+    "lang": "en",
+    "style": "04"
+  },
+  "logo-pl-04-polish-poster.png": {
+    "title": "#09 PL · WARSZAWA MAPA — Polish School of Posters",
+    "title_pl": "#09 PL · WARSZAWA MAPA — Polska szkoła plakatu",
+    "note": "Polish twin of style #04: four-panel folded accordion map carrying M-A-P-A beneath cream WARSZAWA, accented by crimson Świętokrzyski bridge cables & compass needle. Crisp even at icon scale.",
+    "note_pl": "Polski odpowiednik stylu #04: czteropanelowa harmonijkowa mapa M-A-P-A pod kremowym WARSZAWA, spięta czerwonym mostem Świętokrzyskim i igłą kompasu. Idealnie czytelne nawet jako mała ikona.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "04"
+  },
+  "logo-en-05-compass-emblem.png": {
+    "title": "#05 EN · WARSAW MAP — Brass Compass & Map Scroll 3D",
+    "title_pl": "#05 EN · WARSAW MAP — Złoty medalion i zwój mapy 3D",
+    "note": "Stylized 3D animated adventure emblem matching Antek's map tube prop: hammered antique brass gear-compass medallion, unfurled parchment map with glowing amber street veins, and stitched leather ribbon with crimson enamel MAP.",
+    "note_pl": "Stylizowany emblemat przygodowy 3D nawiązujący wprost do tuby z mapą Antka: kuty mosiężny medalion-kompas, rozłożony pergamin z żarzącymi się ulicami i skórzana wstęga z emaliowanym MAP.",
+    "group": "en",
+    "lang": "en",
+    "style": "05"
+  },
+  "logo-pl-05-compass-emblem.png": {
+    "title": "#10 PL · WARSZAWA MAPA — Brass Compass & Map Scroll 3D",
+    "title_pl": "#10 PL · WARSZAWA MAPA — Złoty medalion i zwój mapy 3D",
+    "note": "Polish twin of style #05: arched 3D cream-and-brass WARSZAWA with crimson enamel MAPA across a stitched dark-leather banner over an illuminated Warsaw map scroll.",
+    "note_pl": "Polski odpowiednik stylu #05: łukowe litery 3D WARSZAWA w kremie i mosiądzu oraz czerwona emalia MAPA na szytej skórzanej wstędze nad rozświetlonym zwojem planu Warszawy.",
+    "group": "pl",
+    "lang": "pl",
+    "style": "05"
+  }
+}

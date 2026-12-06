@@ -122,13 +122,21 @@ const UI = {
     "header.catalog": "Catalog",
     "library.catalogBtn": "Open slider & visual catalog →",
     "footer.catalog": "Catalog & slider",
+    "logos.eyebrow": "Series title identity · Selected Style #02 (RGBA) + 10 styles × EN / PL",
+    "logos.title": "Logo proposals & selected pack: WARSAW MAP / WARSZAWA MAPA",
+    "logos.sub": "Selected Style #02 refined without the outer border in both languages — full dark cartography cards plus true 32-bit RGBA transparent PNGs (classic compass 02b & PKiN spire 02c, clean and map-halo cutouts) — alongside all 20 earlier proposals (Round 1 & Round 2). Click any frame to zoom, or use PNG · RGBA ↓ to download directly.",
+    "logos.openSlider": "Open all in slider →",
+    "logos.boardsLabel": "Comparison & verification boards",
+    "logos.singlesLabel": "Standalone files & transparent RGBA PNGs (1376×768)",
+    "logos.cat": "Logo proposals",
+    "logos.dlRgba": "Download PNG · RGBA ↓",
     "hero.posterAria": "Season one poster",
     "hero.posterTag": "Season 01 · Poster",
     "hero.pieces": "pieces of art",
     "overview.eyebrow": "The project",
     "overview.title": "A city that keeps a map of itself — and someone has been erasing it.",
     "overview.p1": "<strong>WARSAW FIVE</strong> follows five teenagers from five different Warsaw districts who discover that the city is drawing a map of its own history. Every street they can name is on it; every street that was demolished is missing.",
-    "overview.p2": "This package is the complete visual development for the first season: five character designs with portraits and full-body turnaround poses, twenty painted locations, thirty-seven key scene illustrations — one for every key beat of the season — style explorations, concept art and a documented production process.",
+    "overview.p2": "This package is the complete visual development for the first season: five character designs with portraits and full-body turnaround poses, twenty-four painted locations, thirty-seven key scene illustrations — one for every key beat of the season — style explorations, concept art and a documented production process.",
     "fact.format": "Format",
     "fact.audience": "Audience",
     "fact.setting": "Setting",
@@ -145,7 +153,7 @@ const UI = {
     "support.sub": "Eight faces outside the group — the keeper, the clerk, the heir, the fighter, the hooligan, the doctor, the plumber and the driver. Nobody here is a villain: they are people with their own version of the city, and one of those versions erases someone.",
     "locations.eyebrow": "Locations & environment",
     "locations.title": "Warsaw, painted",
-    "locations.sub": "Twenty locations that carry the season. Each one is built from the same photographic reference plate so the city stays consistent from episode to episode.",
+    "locations.sub": "Twenty-four locations that carry the season. Each one is built from the same photographic reference plate so the city stays consistent from episode to episode.",
     "scenes.eyebrow": "Scene illustrations",
     "scenes.title": "Season 01, frame by frame",
     "scenes.sub": "Key moments painted as finished frames — now expanded with episode, cast, beats and the full scene text for every shot.",
@@ -325,13 +333,21 @@ const UI = {
     "header.catalog": "Katalog",
     "library.catalogBtn": "Otwórz slider i katalog grafik →",
     "footer.catalog": "Katalog i slider",
+    "logos.eyebrow": "Identyfikacja serii · Wybrany Styl #02 (RGBA) + 10 stylów × EN / PL",
+    "logos.title": "Logo serii i wybrany pakiet: WARSAW MAP / WARSZAWA MAPA",
+    "logos.sub": "Wybrany kierunek (Styl #02) dopracowany bez zewnętrznej ramki w dwóch językach — ciemne plansze z mapą oraz prawdziwe pliki PNG 32-bit RGBA na przezroczystym tle (02b klasyczny kompas i 02c z iglicą PKiN, czyste i z halo mapy) — wraz ze wszystkimi 20 wcześniejszymi propozycjami (Runda 1 i 2).",
+    "logos.openSlider": "Otwórz w sliderze →",
+    "logos.boardsLabel": "Plansze zbiorcze i testowe",
+    "logos.singlesLabel": "Pojedyncze pliki i wersje przezroczyste RGBA (1376×768)",
+    "logos.cat": "Propozycje logo",
+    "logos.dlRgba": "Pobierz PNG · RGBA ↓",
     "hero.posterAria": "Plakat pierwszego sezonu",
     "hero.posterTag": "Sezon 01 · Plakat",
     "hero.pieces": "dzieł sztuki",
     "overview.eyebrow": "Projekt",
     "overview.title": "Miasto, które trzyma własną mapę — a ktoś ją wymazuje.",
     "overview.p1": "<strong>WARSAW FIVE</strong> opowiada o pięciorgu nastolatków z pięciu różnych dzielnic Warszawy, którzy odkrywają, że miasto rysuje mapę własnej historii. Każda ulica, którą potrafią nazwać, na niej jest; każdej ulicy, którą zburzono, na niej brakuje.",
-    "overview.p2": "Ten pakiet to kompletny rozwój wizualny pierwszego sezonu: projekty pięciorga postaci z portretami i pozami obrotowymi całego ciała, dwadzieścia namalowanych lokacji, trzydzieści siedem kluczowych ilustracji scen — po jednej na każdy kluczowy beat sezonu — studia stylu, sztuka koncepcyjna i udokumentowany proces produkcji.",
+    "overview.p2": "Ten pakiet to kompletny rozwój wizualny pierwszego sezonu: projekty pięciorga postaci z portretami i pozami obrotowymi całego ciała, dwadzieścia cztery namalowane lokacje, trzydzieści siedem kluczowych ilustracji scen — po jednej na każdy kluczowy beat sezonu — studia stylu, sztuka koncepcyjna i udokumentowany proces produkcji.",
     "fact.format": "Format",
     "fact.audience": "Widownia",
     "fact.setting": "Miejsce akcji",
@@ -348,7 +364,7 @@ const UI = {
     "support.sub": "Osiem twarzy spoza grupy — opiekunka, urzędniczka, spadkobierca, zawodnik, kibic, lekarka, hydraulik i motornicza. Nikt tu nie jest złoczyńcą: to ludzie z własną wersją miasta, a jedna z tych wersji kogoś wymazuje.",
     "locations.eyebrow": "Lokacje i otoczenie",
     "locations.title": "Warszawa malowana",
-    "locations.sub": "Dwadzieścia lokacji, które niosą sezon. Każda zbudowana z tej samej planszy fotograficznej, żeby miasto było spójne z odcinka na odcinek.",
+    "locations.sub": "Dwadzieścia cztery lokacje, które niosą sezon. Każda zbudowana z tej samej planszy fotograficznej, żeby miasto było spójne z odcinka na odcinek.",
     "scenes.eyebrow": "Ilustracje scen",
     "scenes.title": "Sezon 01, kadr po kadrze",
     "scenes.sub": "Kluczowe momenty namalowane jako gotowe kadry — teraz rozwinięte o odcinek, obsadę, beaty i pełny tekst każdej sceny.",
@@ -1053,6 +1069,101 @@ function renderReference() {
       </div>`;
     })
     .join('');
+}
+
+function renderLogoBoards() {
+  const block = $('#logoBoardsBlock');
+  if (!block) return;
+  const list = Array.isArray(MEDIA?.logos) ? MEDIA.logos : [];
+  if (!list.length) {
+    block.innerHTML = '';
+    block.hidden = true;
+    return;
+  }
+  block.hidden = false;
+  const pickTxt = (im, field) => (LANG === 'pl' ? (im[field + '_pl'] || im[field] || '') : (im[field] || im[field + '_pl'] || ''));
+  const boards = list
+    .map((im, idx) => ({ im, idx }))
+    .filter((x) => x.im.isBoard)
+    .sort((a, b) => {
+      const cmpDate = (b.im.added || '').localeCompare(a.im.added || '');
+      if (cmpDate) return cmpDate;
+      const aMega = a.im.src.includes('mega') ? 1 : 0;
+      const bMega = b.im.src.includes('mega') ? 1 : 0;
+      if (bMega !== aMega) return bMega - aMega;
+      return a.im.src.localeCompare(b.im.src);
+    });
+  const singles = list
+    .map((im, idx) => ({ im, idx }))
+    .filter((x) => !x.im.isBoard)
+    .sort((a, b) => {
+      const cmpDate = (b.im.added || '').localeCompare(a.im.added || '');
+      if (cmpDate) return cmpDate;
+      const rank = (im) => (im.transparent && !im.src.includes('-map-transparent') ? 0 : (im.transparent ? 1 : 2));
+      const cmpRank = rank(a.im) - rank(b.im);
+      return cmpRank || a.idx - b.idx;
+    });
+  const heroBoard = boards[0];
+  const moreBoards = boards.slice(1);
+
+  block.innerHTML = `
+    <div class="logo-boards-head">
+      <div>
+        <p class="eyebrow">${esc(t('logos.eyebrow'))}</p>
+        <h3 class="logo-boards-title">${esc(t('logos.title'))}</h3>
+        <p class="logo-boards-sub">${esc(t('logos.sub'))}</p>
+      </div>
+      <a class="btn btn-primary" href="catalog.html?source=logos&amp;deck=logos">${esc(t('logos.openSlider'))}</a>
+    </div>
+    ${heroBoard ? `
+      <figure class="logo-hero-card reveal">
+        <div class="logo-card-frame" data-art="logo:${heroBoard.idx}" tabindex="0" role="button"
+          aria-label="${esc(t('alt.viewFull', { name: pickTxt(heroBoard.im, 'title') }))}">
+          <img src="${esc(heroBoard.im.src)}" alt="${esc(pickTxt(heroBoard.im, 'title'))}"
+            width="${heroBoard.im.width || 3200}" height="${heroBoard.im.height || 1420}" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="logo-card-cap">
+          <strong>${esc(pickTxt(heroBoard.im, 'title'))}</strong>
+          <span>${esc(pickTxt(heroBoard.im, 'note'))}</span>
+        </figcaption>
+      </figure>
+    ` : ''}
+    ${moreBoards.length ? `
+      <p class="logo-strip-label">${esc(t('logos.boardsLabel'))} (${boards.length})</p>
+      <div class="logo-boards-row">
+        ${moreBoards.map(({ im, idx }) => `
+          <figure class="logo-mini-card reveal">
+            <div class="logo-card-frame" data-art="logo:${idx}" tabindex="0" role="button"
+              aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
+              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 2560}" height="${im.height || 1620}" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="logo-card-cap">
+              <strong>${esc(pickTxt(im, 'title'))}</strong>
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>
+    ` : ''}
+    ${singles.length ? `
+      <p class="logo-strip-label">${esc(t('logos.singlesLabel'))} (${singles.length})</p>
+      <div class="logo-singles-grid">
+        ${singles.map(({ im, idx }) => `
+          <figure class="logo-mini-card reveal">
+            <div class="logo-card-frame${im.transparent ? ' is-transparent' : ''}" data-art="logo:${idx}" tabindex="0" role="button"
+              aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
+              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 1376}" height="${im.height || 768}" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="logo-card-cap">
+              <strong>${esc(pickTxt(im, 'title'))}</strong>
+              ${im.transparent ? `<a class="logo-dl-pill" href="${esc(im.src)}" download>${esc(t('logos.dlRgba'))}</a>` : ''}
+            </figcaption>
+          </figure>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
 }
 
 function renderProcess() {
@@ -1912,6 +2023,14 @@ function collectionFor(token) {
       return { items, index: idx };
     }
   }
+  if (kind === 'logo') {
+    const list = Array.isArray(MEDIA?.logos) ? MEDIA.logos : [];
+    if (list.length) {
+      const items = list.map((im) => mediaToEntry(im, t('logos.cat'), 'Concept art'));
+      const idx = Math.max(0, Math.min(Number(id) || 0, items.length - 1));
+      return { items, index: idx };
+    }
+  }
   if (kind === 'concept' && ca) {
     const items = DATA.conceptArt.filter((x) => !x.pending).map((x) => entry(x.file || 'concept-art/' + x.id + '.png', x.title, x.note, 'Concept art'));
     return { items, index: items.findIndex((_, i) => DATA.conceptArt.filter((x) => !x.pending)[i] === ca) };
@@ -2159,6 +2278,7 @@ function renderAll() {
   renderStyles();
   renderDuo('#conceptGrid', DATA.conceptArt, '', 'concept', t('cat.Concept art'));
   renderReference();
+  renderLogoBoards();
   renderProcess();
   renderGallery();
   wireReveals();

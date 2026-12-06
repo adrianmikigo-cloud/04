@@ -31,6 +31,7 @@ const UI = {
     'slider.next': 'Następny kadr',
     'slider.turnLabel': 'Zwrot sceny:',
     'deck.latest': 'Najnowsze',
+    'deck.logos': 'Logo i plansze',
     'deck.scenes': 'Kadry scen',
     'deck.acts': 'Wszystkie media aktów',
     'deck.keyframes': 'Keyframes',
@@ -66,7 +67,8 @@ const UI = {
     'catalog.reset': 'Resetuj filtry',
     'catalog.empty': 'Brak grafik pasujących do wybranych filtrów.',
     'catalog.status': 'Wyświetlono {shown} z {pool} grafik w tym widoku (łącznie w portfolio: {all}).',
-    'source.fresh': 'Nowe: kadry i keyframes',
+    'source.fresh': 'Nowe: kadry, logo i keyframes',
+    'source.logos': 'Logo i plansze',
     'source.scenes': 'Kadry scen',
     'source.acts': 'Media aktów',
     'source.keyframes': 'Keyframes',
@@ -88,6 +90,8 @@ const UI = {
     'view.storyboard': 'Storyboard',
     'kind.sceneMedia': 'Kadr sceny (auto-media)',
     'kind.actMedia': 'Media aktu (auto-media)',
+    'kind.logoBoard': 'Plansza zbiorcza logo',
+    'kind.logo': 'Propozycja logo serii',
     'kind.video': 'Film (auto-media)',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Główny kadr sceny',
@@ -104,6 +108,7 @@ const UI = {
     'kind.extra': 'Dodatkowy kadr',
     'kind.keyArt': 'Key art / Plakat',
     'sb.unlinked': 'Pozostałe grafiki w tym filtrze',
+    'sb.logos': 'Propozycje logo — WARSAW MAP / WARSZAWA MAPA',
     'sb.keyframes': 'Keyframes · kluczowe kadry sezonu',
     'sb.shotsCount': '{n} kadrów',
     'sb.playScene': 'Slider tej grupy',
@@ -145,6 +150,7 @@ const UI = {
     'slider.next': 'Next frame',
     'slider.turnLabel': 'Scene turn:',
     'deck.latest': 'Latest',
+    'deck.logos': 'Logos & boards',
     'deck.scenes': 'Scene shots',
     'deck.acts': 'All act media',
     'deck.keyframes': 'Keyframes',
@@ -180,7 +186,8 @@ const UI = {
     'catalog.reset': 'Reset filters',
     'catalog.empty': 'No artworks match the current filters.',
     'catalog.status': 'Showing {shown} of {pool} frames in this view (full portfolio: {all}).',
-    'source.fresh': 'New: shots & keyframes',
+    'source.fresh': 'New: shots, logos & keyframes',
+    'source.logos': 'Logos & boards',
     'source.scenes': 'Scene shots',
     'source.acts': 'Act media',
     'source.keyframes': 'Keyframes',
@@ -202,6 +209,8 @@ const UI = {
     'view.storyboard': 'Storyboard',
     'kind.sceneMedia': 'Scene shot (auto-media)',
     'kind.actMedia': 'Act media (auto-media)',
+    'kind.logoBoard': 'Logo presentation board',
+    'kind.logo': 'Series logo proposal',
     'kind.video': 'Video (auto-media)',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Hero scene still',
@@ -218,6 +227,7 @@ const UI = {
     'kind.extra': 'Character extra',
     'kind.keyArt': 'Key art / Poster',
     'sb.unlinked': 'Other frames in this filter',
+    'sb.logos': 'Logo proposals — WARSAW MAP / WARSZAWA MAPA',
     'sb.keyframes': 'Keyframes · season hero beats',
     'sb.shotsCount': '{n} frames',
     'sb.playScene': 'Slide this group',
@@ -346,6 +356,8 @@ function codeFor(item) {
   if (item.sceneNumber) parts.push('S' + pad2(item.sceneNumber));
   if (item.shot) parts.push(pad2(item.shot));
   if (parts.length) return parts.join('·');
+  if (item.isLogoBoard) return 'BOARD';
+  if (item.isLogo) return `${String(item.logoLang || 'LOGO').toUpperCase()}${item.logoStyle ? '·' + item.logoStyle : ''}`;
   if (item.kfNum != null) return 'KF·' + pad2(item.kfNum);
   return '';
 }
@@ -403,6 +415,8 @@ function buildDataset() {
   rawLatest.forEach((im, idx) => {
     if (!im?.src || seen.has(im.src)) return;
     seen.add(im.src);
+    const isLogo = im.category === 'logo' || im.src.startsWith('assets/media/logos/');
+    const isLogoBoard = Boolean(isLogo && (im.isBoard || im.src.split('/').pop()?.startsWith('board-')));
     const sc = im.scene ? SCENE_MAP.get(im.scene) : null;
     const isNew = Boolean(LATEST_BATCH_TS && im.added && im.added === LATEST_BATCH_TS);
     const rec = {
@@ -422,11 +436,16 @@ function buildDataset() {
       episode: im.episode != null ? Number(im.episode) : (sc ? sc._epNum : null),
       sceneId: im.scene || null,
       sceneNumber: im.sceneNumber || (sc ? sc.number : null),
-      sceneOrder: sc ? sc._order : 999,
+      sceneOrder: isLogo ? -100 + idx : (sc ? sc._order : 999),
       shot: im.shot ? Number(im.shot) : 0,
-      kindKey: im.scene ? 'kind.sceneMedia' : 'kind.actMedia',
-      group: im.scene ? 'scenes' : 'acts',
+      kindKey: isLogoBoard ? 'kind.logoBoard' : (isLogo ? 'kind.logo' : (im.scene ? 'kind.sceneMedia' : 'kind.actMedia')),
+      group: isLogo ? 'logos' : (im.scene ? 'scenes' : 'acts'),
       isAuto: true,
+      isLogo,
+      isLogoBoard,
+      isTransparent: Boolean(im.transparent),
+      logoLang: im.lang || '',
+      logoStyle: im.style || '',
       isSceneMedia: Boolean(im.scene),
       isKeyframe: false,
       isNew,
@@ -685,10 +704,12 @@ function castNames(ids) {
 
 function sourcePool(source = STATE.source) {
   switch (source) {
+    case 'logos':
+      return ALL_ITEMS.filter((x) => x.isLogo);
     case 'scenes':
       return ALL_ITEMS.filter((x) => x.isSceneMedia);
     case 'acts':
-      return ALL_ITEMS.filter((x) => x.isAuto);
+      return ALL_ITEMS.filter((x) => x.isAuto && !x.isLogo);
     case 'keyframes':
       return ALL_ITEMS.filter((x) => x.isKeyframe);
     case 'all':
@@ -745,18 +766,26 @@ function filteredItems() {
   return out;
 }
 
+function latestDeckSize() {
+  const freshNew = AUTO_LATEST.filter((x) => x.isNew).length;
+  return Math.min(AUTO_LATEST.length, Math.max(12, Math.min(20, freshNew || 12)));
+}
+
 function getSliderDeck() {
   if (STATE.deck === 'custom' && STATE.customDeck.length) return STATE.customDeck;
   if (STATE.deck === 'filtered') {
     const f = filteredItems();
-    return f.length ? f : AUTO_LATEST.slice(0, 12);
+    return f.length ? f : AUTO_LATEST.slice(0, latestDeckSize());
+  }
+  if (STATE.deck === 'logos') {
+    return ALL_ITEMS.filter((x) => x.isLogo);
   }
   if (STATE.deck === 'scenes') {
     return ALL_ITEMS
       .filter((x) => x.isSceneMedia)
       .sort((a, b) => a.episode - b.episode || a.sceneOrder - b.sceneOrder || a.shot - b.shot);
   }
-  if (STATE.deck === 'acts') return AUTO_LATEST;
+  if (STATE.deck === 'acts') return AUTO_LATEST.filter((x) => !x.isLogo);
   if (STATE.deck === 'keyframes') {
     return ALL_ITEMS.filter((x) => x.isKeyframe).sort((a, b) => (b.kfNum || 0) - (a.kfNum || 0));
   }
@@ -767,8 +796,8 @@ function getSliderDeck() {
       .filter((x) => x.isAuto && x.episode === ep)
       .sort((a, b) => (a.isSceneMedia ? 0 : 1) - (b.isSceneMedia ? 0 : 1) || a.sceneOrder - b.sceneOrder || a.shot - b.shot);
   }
-  // default: latest (newest 12 auto-media frames)
-  return AUTO_LATEST.slice(0, 12);
+  // default: latest batch (at least 12, up to 20 if latest batch is larger)
+  return AUTO_LATEST.slice(0, latestDeckSize());
 }
 
 /* --- i18n Static Texts --------------------------------------------------- */
@@ -820,11 +849,14 @@ function renderDeckBar() {
     .filter(([, cnt]) => cnt >= 2)
     .sort((a, b) => a[0] - b[0]);
 
+  const logoCount = ALL_ITEMS.filter((x) => x.isLogo).length;
+  const actMediaCount = AUTO_LATEST.filter((x) => !x.isLogo).length;
   const decks = [
-    { id: 'latest', label: t('deck.latest'), count: Math.min(12, AUTO_LATEST.length) },
+    { id: 'latest', label: t('deck.latest'), count: latestDeckSize() },
+    ...(logoCount ? [{ id: 'logos', label: t('deck.logos'), count: logoCount }] : []),
     { id: 'scenes', label: t('deck.scenes'), count: sceneCount },
     ...richEps.map(([ep, cnt]) => ({ id: `ep:${ep}`, label: `${t('ep.short')} ${ep}`, count: cnt })),
-    { id: 'acts', label: t('deck.acts'), count: AUTO_LATEST.length },
+    { id: 'acts', label: t('deck.acts'), count: actMediaCount },
     { id: 'keyframes', label: t('deck.keyframes'), count: kfCount },
   ];
   if (STATE.deck === 'filtered') {
@@ -901,6 +933,7 @@ function renderSlider(animate = false) {
       img.height = it.height;
       img.alt = title + (note ? ' — ' + note : '');
     }
+    frame.classList.toggle('is-transparent', Boolean(it.isTransparent));
     frame.classList.remove('is-swapping');
   };
 
@@ -1032,7 +1065,7 @@ function loadItemInSlider(uid, deckItems = null, scroll = true) {
     } else {
       const found = ALL_ITEMS.find((x) => x.uid === uid);
       if (!found) return;
-      STATE.deck = found.isKeyframe ? 'keyframes' : (found.isAuto ? 'acts' : 'custom');
+      STATE.deck = found.isLogo ? 'logos' : (found.isKeyframe ? 'keyframes' : (found.isAuto ? 'acts' : 'custom'));
       if (STATE.deck === 'custom') STATE.customDeck = filteredItems();
       const nd = getSliderDeck();
       const idx = nd.findIndex((x) => x.uid === uid);
@@ -1108,7 +1141,7 @@ function renderLatest() {
       const note = itemNote(it);
       const code = codeFor(it);
       return `<article class="spot-card">
-        <div class="spot-media" data-open-lb="${esc(it.uid)}" data-lb-scope="latest" tabindex="0" role="button" aria-label="${esc(title)}">
+        <div class="spot-media${it.isTransparent ? ' is-transparent' : ''}" data-open-lb="${esc(it.uid)}" data-lb-scope="latest" tabindex="0" role="button" aria-label="${esc(title)}">
           <img src="${esc(it.thumb2x)}" alt="${esc(title)}" width="${it.width}" height="${it.height}" loading="lazy" decoding="async" />
         </div>
         <div class="spot-body">
@@ -1175,8 +1208,10 @@ function renderSeasonProgress() {
 
 /* --- Catalog Toolbar & Cards --------------------------------------------- */
 function renderToolbar() {
+  const logoTotal = sourcePool('logos').length;
   const tabs = [
     { id: 'fresh', label: t('source.fresh'), count: sourcePool('fresh').length },
+    ...(logoTotal ? [{ id: 'logos', label: t('source.logos'), count: logoTotal }] : []),
     { id: 'scenes', label: t('source.scenes'), count: sourcePool('scenes').length },
     { id: 'acts', label: t('source.acts'), count: sourcePool('acts').length },
     { id: 'keyframes', label: t('source.keyframes'), count: sourcePool('keyframes').length },
@@ -1252,10 +1287,11 @@ function artCardHtml(it, scope = 'catalog', extraContext = false) {
     : it.thumb;
 
   return `<article class="art-card">
-    <div class="art-card-media" data-open-lb="${esc(it.uid)}" data-lb-scope="${esc(scope)}" tabindex="0" role="button" aria-label="${esc(title)}">
+    <div class="art-card-media${it.isTransparent ? ' is-transparent' : ''}" data-open-lb="${esc(it.uid)}" data-lb-scope="${esc(scope)}" tabindex="0" role="button" aria-label="${esc(title)}">
       <img src="${esc(imgSrc)}" alt="${esc(title)}" width="${it.width}" height="${it.height}" loading="lazy" decoding="async" />
-      ${(it.isNew || code || it.video) ? `<div class="art-card-overlay-badge">
+      ${(it.isNew || code || it.video || it.isTransparent) ? `<div class="art-card-overlay-badge">
         ${it.video ? `<span class="pill pill-video">▶ ${esc(t('badge.video'))}</span>` : ''}
+        ${it.isTransparent ? `<span class="pill pill-alpha">RGBA</span>` : ''}
         ${it.isNew ? `<span class="pill pill-new">${esc(t('badge.new'))}</span>` : ''}
         ${code ? `<span class="pill pill-code">${esc(code)}</span>` : ''}
       </div>` : ''}
@@ -1289,7 +1325,8 @@ function renderStoryboard(items) {
 
   ordered.forEach((it) => {
     let key;
-    if (it.sceneId) key = 'scene:' + it.sceneId;
+    if (it.isLogo) key = 'logos';
+    else if (it.sceneId) key = 'scene:' + it.sceneId;
     else if (it.isKeyframe) key = 'keyframes';
     else key = 'other:' + (it.act || 0);
     if (!groups.has(key)) groups.set(key, []);
@@ -1303,7 +1340,10 @@ function renderStoryboard(items) {
       let syn = '';
       let sceneHref = '';
 
-      if (key.startsWith('scene:')) {
+      if (key === 'logos') {
+        eyebrow = 'BRAND IDENTITY · LOGO';
+        title = t('sb.logos');
+      } else if (key.startsWith('scene:')) {
         const sid = key.slice(6);
         const sc = SCENE_MAP.get(sid);
         if (sc) {
@@ -1406,6 +1446,7 @@ function lbShow(idx) {
     img.width = it.width;
     img.height = it.height;
     img.alt = title;
+    img.classList.toggle('is-transparent', Boolean(it.isTransparent));
   }
 
   $('#lbCounter').textContent = `${LB.index + 1} / ${LB.items.length}`;
@@ -1767,7 +1808,7 @@ function applyUrlParams() {
     const view = p.get('view');
     if (['grid', 'editorial', 'cinema', 'storyboard'].includes(view)) STATE.view = view;
     const srcTab = p.get('source');
-    if (['fresh', 'scenes', 'acts', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
+    if (['fresh', 'logos', 'scenes', 'acts', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
     const act = p.get('act');
     if (['1', '2', '3'].includes(act)) STATE.act = act;
     const ep = p.get('ep');
