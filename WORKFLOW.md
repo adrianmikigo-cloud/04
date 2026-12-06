@@ -151,6 +151,8 @@ python3 tools/fit_frame.py wide --check assets/img/keyframes/*.png
 
 ## 5. Szablony promptów (gotowe do użycia)
 
+> **Rejestr wszystkich ważnych promptów projektu:** [`PROMPTY.md`](PROMPTY.md) — pełne prompty czatowe do animacji (fabularne 2.5D, pokaz zoomów i przejść bez fabuły, hybryda, poprawki, deploy), rdzeń stylu Final Lock „Tusz 3D” oraz spis pułapek promptowych z QC (m.in. poza „A or B” → 3 dłonie w Mili `#18`, `zero brand text` → wytłoczone słowo ZERO, obcy pasażerowie w tramwaju). Każdy nowy ważny prompt dopisuj do `PROMPTY.md` przed zamknięciem PR.
+
 ### A. Keyframe / szeroki kadr klimatyczny (`wide`, `1600×672`)
 ```text
 Single standalone widescreen 2.39:1 cinematic keyframe illustration for the animated series "WARSAW FIVE", matching the exact style, tactile painterly 3D textures, and color palette of the reference images. Semi-realistic stylized 3D animated feature film look (not flat anime, not stock photography, not glossy plastic CGI).
