@@ -5,6 +5,38 @@ Trzyma spójny styl wizualny, rozpoznawalność postaci, dokładne formaty plik�
 
 > **Preferowany tryb pracy (domyślny):** **paczki 5–9 grafik na turę bez wybierania wariantów** (`offer_options: false`), następnie szybki przegląd jakości (QC) i regeneracja wyłącznie wskazanych kadrów. Limit generatora to **10 wywołań na jedną turę** — przy paczce 10 grafik poprawki QC przesuwają 1–2 ostatnie kadry do kolejnej wiadomości. Jeśli użytkownik poprosi o warianty, przełączamy na 2 kandydatów na kadr.
 
+> **OBOWIĄZKOWA REGUŁA KOŃCOWA (zawsze na końcu każdej paczki grafik):**
+> 1. **Załaduj nowe zdjęcia na stronę** — zapisz pliki w docelowym folderze (`assets/media/acts/act-<A>/ep<EE>-sc<SS>-<scene-id>/` + dwujęzyczny `captions.json` lub `assets/img/<kategoria>/` + `assets/data/project.json`), przebuduj manifesty (`python3 tools/build_media.py`, a dla `assets/img/` także `python3 tools/build_assets.py`), sprawdź wymiary (`tools/fit_frame.py --check`), zaktualizuj log paczek w `WORKFLOW.md` i liczniki w `README.md`. Nowe zdjęcia **automatycznie** pojawiają się w:
+>    - **`index.html`** — Biblioteka scenariusza (`#library`, pasek miniatur + badge + dossier sceny) i widok Aktu (`#acts`),
+>    - **`catalog.html`** — podstrona **Slider z opisem · Najnowsze grafiki · Katalog wizualny** (karmiona automatycznie z `assets/data/media-manifest.json` → `latest[]`, `scenes`, `acts` oraz `assets/data/project.json`).
+> 2. **Zawsze opublikuj na GitHub Pages** — przejdź walidację (`node tools/check_assets.mjs` i testy E2E), zrób **commit** na aktywną gałąź, **push**, otwórz **PR do `main`**, wykonaj **merge** (`gh pr merge <nr> --merge`), poczekaj aż workflow **`Deploy static content to Pages`** zakończy się statusem **`success`** i zwróć użytkownikowi oba linki:
+>    - Portfolio: `https://adrianmikigo-cloud.github.io/04/`
+>    - Katalog & slider nowych grafik: `https://adrianmikigo-cloud.github.io/04/catalog.html`
+
+---
+
+## 0. Gotowe komendy do czatu (szybkie wywołanie)
+
+```text
+# Kolejny odcinek (auto-media do #library, #acts i catalog.html + Pages)
+Wg WORKFLOW.md: Odcinek 4, 10 grafik (batch bez wariantów), QC, build_media, testy i deploy na GitHub Pages.
+
+# Bezpieczna paczka z zapasem 1–2 slotów na poprawki QC w tej samej turze
+Wg WORKFLOW.md: Odcinek 4, 8 grafik z zapasem na QC, build_media, testy i pages.
+
+# Jedna konkretna scena
+Wg WORKFLOW.md: scena 03 rooftop-argument, 5 grafik, captions PL/EN, build_media i pages.
+
+# Nowe keyframes do głównej galerii
+Wg WORKFLOW.md: keyframe-26 do keyframe-33 (8 grafik, batch bez wariantów), motyw: <opis>, zintegruj i wrzuć na pages.
+
+# Poprawka konkretnego kadru (opcjonalnie dopisz „pokaż warianty”)
+Popraw <nazwa-pliku.png> — <co zmienić>, reszta bez zmian, wrzuć na pages.
+
+# Sama publikacja zmian na GitHub Pages
+commit, PR, merge i deploy na pages + link
+```
+
 ---
 
 ## 1. Schemat 6 kroków na każdą paczkę
@@ -22,18 +54,17 @@ Trzyma spójny styl wizualny, rozpoznawalność postaci, dokładne formaty plik�
    - Przytnij/zeskaluj surowy PNG do dokładnego rozmiaru kategorii przez `tools/fit_frame.py`.
    - Obejrzyj **każdy** wygenerowany obraz i sprawdź listę QC (sekcja 6).
    - Słabsze lub błędne kadry (artefakty, złe stroje, losowe „krzaczki” zamiast tekstu) od razu popraw/wygeneruj ponownie.
-5. **Integracja z repozytorium**
-   - Zapisz oryginał PNG w `assets/img/<kategoria>/...` (nigdy nie nadpisuj istniejących plików bez powodu).
-   - Dopisz wpisy **EN + `_pl`** do `assets/data/project.json`.
-   - Przebuduj pochodne WebP i manifest: `python3 tools/build_assets.py`.
-   - Przy nowych mediach w aktach: `python3 tools/build_media.py`.
-   - Przy nowych/zmienionych scenach: `python3 tools/build_scenario.py`.
-   - Zaktualizuj liczniki w `README.md` (tabela *Contents at a glance*).
-   - Podbij cache-bust `?v=YYYYMMDDn` przy `site.css` i `site.js` w `index.html`.
-6. **Weryfikacja i publikacja**
+5. **Integracja i ładowanie nowych zdjęć na stronę (zawsze obowiązkowe)**
+   - **Auto-media scen / aktów (domyślnie dla odcinków):** zapisz PNG w `assets/media/acts/act-<A>/ep<EE>-sc<SS>-<scene-id>/a<AA>-e<EE>-s<SS>-<KK>-<slug>.png`, dopisz tytuły i opisy **PL/EN** w `captions.json` i uruchom `python3 tools/build_media.py`. Nowe ujęcia automatycznie pojawią się w `#library`, `#acts`, dossier sceny **oraz** na podstronie **`catalog.html`** (slider z opisem + sekcja „Najnowsze grafiki” z prawdziwą datą `added` + katalog wizualny).
+   - **Główna galeria (`assets/img/`):** zapisz oryginał PNG w `assets/img/<kategoria>/...` (nigdy nie nadpisuj istniejących plików bez powodu), dopisz wpisy **EN + `_pl`** do `assets/data/project.json` i uruchom `python3 tools/build_assets.py`.
+   - Przy nowych/zmienionych scenach w `project.json`: `python3 tools/build_scenario.py`.
+   - Dopisz paczkę do tabeli w sekcji 9 `WORKFLOW.md` i zaktualizuj liczniki w `README.md` (tabela *Contents at a glance*).
+   - Przy zmianach w CSS/JS podbij cache-bust `?v=YYYYMMDDn` w `index.html` i `catalog.html`.
+6. **Weryfikacja i obowiązkowa publikacja na GitHub Pages (zawsze na końcu)**
    - `node tools/check_assets.mjs` → musi zwrócić `N/N declared images complete` i zero sierot.
-   - `node tests/e2e.mjs http://127.0.0.1:8000/` → wszystkie testy zielone.
-   - Commit na aktywną gałąź, push i PR do `main` (GitHub Pages deployuje automatycznie po merge).
+   - `node tests/e2e.mjs http://127.0.0.1:8000/` → wszystkie testy zielone (oraz weryfikacja `catalog.html`, jeśli zmieniano UI/manifest).
+   - **Zawsze** na końcu każdej zakończonej paczki: `git add` → `git commit` na aktywną gałąź → `git push origin <bieżąca-gałąź>` → `gh pr create --base main` → `gh pr merge <nr> --merge`.
+   - Obserwuj workflow **`Deploy static content to Pages`** (`gh run watch <run-id> --exit-status`) aż do statusu **`success`** i zwróć użytkownikowi oba linki: portfolio (`https://adrianmikigo-cloud.github.io/04/`) oraz katalog ze sliderem (`https://adrianmikigo-cloud.github.io/04/catalog.html`).
 
 ---
 
@@ -142,7 +173,7 @@ Przed dodaniem pliku do `project.json` sprawdź każdy obraz:
 - [ ] **Jeden kadr** (brak ramek, czarnych pasów letterbox w samym PNG, kolaży, podpisów).
 - [ ] **Styl i paleta:** spójny półrealistyczny 3D z fakturą; kontrast *petrol teal ↔ amber* bez przypadkowego fioletu/cukierkowego neonu (chyba że fabularnie uzasadniony).
 - [ ] **Postacie on-model:** jeśli bohaterowie są rozpoznawalni, zgadzają się fryzury, kolor skóry, wzrost (Antek najniższy!), stroje i rekwizyty (gogle Kuby, gwizdek Mili, czapka Zosi, okulary Antka, spinki i magnetofon Niny).
-- [ ] **Napisy i szyldy:** brak losowych „krzaczków” AI; polskie napisy poprawne ortograficznie.
+- [ ] **Napisy i szyldy:** brak losowych „krzaczków” AI; polskie napisy poprawne ortograficznie. *(Wskazówka do promptów: zamiast dosłownego słowa `zero brand text` przy obiektach typu puszka/etykieta pisz `blank unadorned surface, plain embossed pattern, no letters`, bo generator potrafi dosłownie wytłoczyć słowo „zero”.)*
 - [ ] **Anatomia i detale:** dłonie, rowery, szyny tramwajowe, pantografy, odbicia w kałużach.
 - [ ] **Dokładny rozmiar:** `python3 tools/fit_frame.py <preset> --check ...` zwraca `OK`.
 
@@ -195,20 +226,32 @@ python3 tools/fit_frame.py wide assets/img/keyframes/keyframe-11-*.png
 # 2. Przebudowa miniatur (720px, 1400px @2x), pełnych WebP i image-manifest.json
 python3 tools/build_assets.py
 
-# 3. Jeśli dodano pliki w assets/media/acts/
+# 3. Jeśli dodano pliki w assets/media/acts/ (karmi index.html ORAZ catalog.html — zachowuje daty `added` i buduje `latest[]`)
 python3 tools/build_media.py
 
 # 4. Jeśli dodano/zmieniono sceny w project.json
 python3 tools/build_scenario.py
 
-# 5. Podbij ?v=YYYYMMDDn w index.html (site.css + site.js) i liczniki w README.md
+# 5. Przy zmianach CSS/JS podbij ?v=YYYYMMDDn w index.html i catalog.html; zaktualizuj liczniki w README.md
 
 # 6. Walidacja kompletności assetów (0 braków, 0 sierot)
 node tools/check_assets.mjs
 
 # 7. Testy E2E (wymaga działającego lokalnego serwera HTTP, np. na porcie 8000)
 node tests/e2e.mjs http://127.0.0.1:8000/
+
+# 8. OBOWIĄZKOWA publikacja na GitHub Pages na końcu każdej paczki
+git add <zmienione-pliki>
+git commit -m "Opis paczki (+N grafik)"
+git push origin <bieżąca-gałąź>
+gh pr create --base main --head <bieżąca-gałąź> --title "..." --body "..."
+gh pr merge <numer-PR> --merge
+gh run watch "$(gh run list --branch main --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status
 ```
+
+> **Live po deployu:**
+> - Portfolio: `https://adrianmikigo-cloud.github.io/04/`
+> - Podstrona **Slider + Najnowsze + Katalog**: `https://adrianmikigo-cloud.github.io/04/catalog.html`
 
 ---
 

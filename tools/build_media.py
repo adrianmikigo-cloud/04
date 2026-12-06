@@ -31,19 +31,23 @@ same folder:
     }
   }
 
-A video poster is taken from an image with the same stem next to it (for
-example `a01-e01-s01-01-clip.mp4` + `a01-e01-s01-01-clip.png`), falling back
-to the first image in the same folder.
+Preserves each file's `added` ISO-8601 UTC timestamp from the existing manifest
+(so shallow CI clones on GitHub Pages keep authentic chronological order) and
+resolves first-added timestamps for brand-new files from git history (falling
+back to filesystem mtime). Outputs `acts`, `episodes`, `scenes`, `counts`, and
+a newest-first `latest` array that powers both index.html and catalog.html.
 
 Output: assets/data/media-manifest.json
 Usage:  python3 tools/build_media.py
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import pathlib
 import re
 import struct
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ACTS_ROOT = ROOT / "assets" / "media" / "acts"
@@ -91,6 +95,87 @@ def title_from_name(path: pathlib.Path, strip_code: bool = True) -> str:
             stem = cleaned
     words = re.sub(r"[-_]+", " ", stem).strip()
     return words[:1].upper() + words[1:] if words else path.stem
+
+
+def to_utc_iso(raw: str) -> str | None:
+    text = raw.strip()
+    if not text:
+        return None
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_existing_added() -> dict[str, str]:
+    """Read previously recorded `added` timestamps from media-manifest.json."""
+    if not OUT.is_file():
+        return {}
+    try:
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out: dict[str, str] = {}
+    for bucket_group in (prev.get("acts") or {}).values():
+        for kind in ("images", "videos"):
+            for it in bucket_group.get(kind) or []:
+                src = it.get("src")
+                added = it.get("added")
+                if isinstance(src, str) and isinstance(added, str) and added:
+                    out[src] = added
+    for it in prev.get("latest") or []:
+        src = it.get("src")
+        added = it.get("added")
+        if isinstance(src, str) and isinstance(added, str) and added and src not in out:
+            out[src] = added
+    return out
+
+
+def load_git_added_map() -> dict[str, str]:
+    """Collect first-added commit UTC timestamps for assets/media via git log."""
+    try:
+        res = subprocess.run(
+            [
+                "git",
+                "log",
+                "--diff-filter=A",
+                "--format=__COMMIT__%cI",
+                "--name-only",
+                "--",
+                "assets/media",
+            ],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    if res.returncode != 0 or not res.stdout:
+        return {}
+    added: dict[str, str] = {}
+    cur_ts: str | None = None
+    for line in res.stdout.splitlines():
+        if line.startswith("__COMMIT__"):
+            cur_ts = to_utc_iso(line[len("__COMMIT__") :])
+        elif line.strip() and cur_ts:
+            # git log walks newest->oldest, so overwriting leaves earliest 'A' date
+            added[line.strip()] = cur_ts
+    return added
+
+
+def file_mtime_iso(path: pathlib.Path) -> str:
+    try:
+        ts = path.stat().st_mtime
+        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except OSError:
+        return datetime.now(tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def read_image_size(path: pathlib.Path) -> tuple[int, int] | None:
@@ -166,7 +251,7 @@ def load_scene_index() -> tuple[list[dict], dict[int, int]]:
             ep_to_act[int(ep)] = anum
 
     scenes: list[dict] = []
-    for s in data.get("scenes") or []:
+    for order_idx, s in enumerate(data.get("scenes") or []):
         ep = int(s["episode"]) if s.get("episode") is not None else None
         act_tok = str(s.get("act") or "").strip().split()
         act_fallback = ROMAN_MAP.get(act_tok[-1], 1) if act_tok else 1
@@ -179,6 +264,7 @@ def load_scene_index() -> tuple[list[dict], dict[int, int]]:
         scenes.append(
             {
                 "id": sid,
+                "order": order_idx,
                 "number": num_pad,
                 "number_int": num_int,
                 "episode": ep,
@@ -217,7 +303,6 @@ def resolve_meta(
 ) -> dict:
     stem = path.stem
     parents = [p.name for p in path.parents if p not in (ROOT, ACTS_ROOT, SCENES_ROOT) and ROOT in p.parents]
-    # Check nearest folder first, then filename
     haystack_parts = [stem] + parents
 
     act = default_act
@@ -256,7 +341,6 @@ def resolve_meta(
 
     # 3. Match exact scene id in nearest parent folder name (e.g. ep01-sc01-tram-chase or tram-chase)
     if matched_scene is None:
-        # Sort longest id first so more specific ids win
         ids_desc = sorted(by_id.keys(), key=len, reverse=True)
         for part in parents:
             low = part.lower()
@@ -302,6 +386,7 @@ def resolve_meta(
 def main() -> int:
     scenes, ep_to_act = load_scene_index()
     by_id = {s["id"].lower(): s for s in scenes if s["id"]}
+    scene_order = {s["id"]: s["order"] for s in scenes if s["id"]}
     by_ep_num: dict[tuple[int, int], dict] = {}
     num_counts: dict[int, list[dict]] = {}
     for s in scenes:
@@ -310,6 +395,9 @@ def main() -> int:
         if s["number_int"] is not None:
             num_counts.setdefault(s["number_int"], []).append(s)
     by_num_unique = {k: v[0] for k, v in num_counts.items() if len(v) == 1}
+
+    prev_added = load_existing_added()
+    git_added = load_git_added_map()
 
     act_numbers = set(KNOWN_ACTS)
     if ACTS_ROOT.is_dir():
@@ -374,18 +462,23 @@ def main() -> int:
         for s in scenes
     }
 
+    all_images: list[dict] = []
+    all_videos: list[dict] = []
     captions_cache: dict[pathlib.Path, dict] = {}
 
     for p, default_act in found:
         ext = p.suffix.lower()
         is_img = ext in IMAGE_EXTS
+        rp = rel(p)
         meta = resolve_meta(p, default_act, scenes, by_id, by_ep_num, by_num_unique, ep_to_act)
         has_structured = bool(meta.get("scene"))
         caps = load_captions(p.parent, captions_cache)
         cap = caps.get(p.name) or caps.get(p.stem) or {}
 
+        added_ts = cap.get("added") or prev_added.get(rp) or git_added.get(rp) or file_mtime_iso(p)
+
         item: dict = {
-            "src": rel(p),
+            "src": rp,
             "title": cap.get("title") or title_from_name(p, strip_code=has_structured),
         }
         if cap.get("title_pl"):
@@ -408,7 +501,11 @@ def main() -> int:
             item["poster"] = rel(poster) if poster else ""
 
         item.update(meta)
+        if added_ts:
+            item["added"] = added_ts
+
         bucket = "images" if is_img else "videos"
+        (all_images if is_img else all_videos).append(item)
 
         act_num = meta.get("act")
         if act_num is not None:
@@ -426,13 +523,36 @@ def main() -> int:
         if scene_id and scene_id in scenes_out:
             scenes_out[scene_id][bucket].append(item)
 
-    # Sort episodes numerically; keep only non-empty scenes in output or keep folder map clean
     sorted_episodes = {k: episodes_out[k] for k in sorted(episodes_out, key=lambda x: int(x))}
     linked_scenes = {sid: v for sid, v in scenes_out.items() if v["images"] or v["videos"]}
+
+    # Newest-first feed powering catalog.html slider & "Latest graphics" shelf
+    def latest_sort_key(it: dict):
+        added = it.get("added") or ""
+        has_scene = 1 if it.get("scene") else 0
+        act = int(it.get("act") or 0)
+        ep = int(it.get("episode") or 0)
+        sc_ord = scene_order.get(it.get("scene") or "", -1)
+        shot = int(it["shot"]) if str(it.get("shot") or "").isdigit() else 0
+        return (added, has_scene, act, ep, sc_ord, shot, it.get("src") or "")
+
+    latest_images = sorted(all_images, key=latest_sort_key, reverse=True)
+    last_added = max((it.get("added") or "" for it in all_images), default="")
+
+    counts = {
+        "totalImages": len(all_images),
+        "totalVideos": len(all_videos),
+        "linkedScenes": len(linked_scenes),
+        "linkedImages": sum(len(v["images"]) for v in linked_scenes.values()),
+        "linkedVideos": sum(len(v["videos"]) for v in linked_scenes.values()),
+        "byAct": {k: len(acts_out[k]["images"]) for k in sorted(acts_out, key=lambda x: int(x))},
+    }
 
     manifest = {
         "source": "assets/media/acts",
         "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
+        "lastAdded": last_added,
+        "counts": counts,
         "note": (
             "Generated by tools/build_media.py — do not edit by hand; drop files into "
             "assets/media/acts/act-<n>/ (or subfolder ep<EE>-sc<SS>-<scene-id>/) and regenerate "
@@ -441,6 +561,7 @@ def main() -> int:
         "acts": {k: acts_out[k] for k in sorted(acts_out, key=lambda x: int(x))},
         "episodes": sorted_episodes,
         "scenes": linked_scenes,
+        "latest": latest_images,
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -449,7 +570,11 @@ def main() -> int:
     for k in manifest["acts"]:
         a = manifest["acts"][k]
         print(f"act-{k}: {len(a['images'])} image(s), {len(a['videos'])} video(s)")
-    print(f"linked scenes: {len(linked_scenes)} ({sum(len(v['images']) for v in linked_scenes.values())} image(s), {sum(len(v['videos']) for v in linked_scenes.values())} video(s))")
+    print(
+        f"linked scenes: {counts['linkedScenes']} "
+        f"({counts['linkedImages']} image(s), {counts['linkedVideos']} video(s))"
+    )
+    print(f"latest feed: {len(latest_images)} image(s) (newest: {last_added or 'n/a'})")
     print(f"wrote {rel(OUT)}")
     return 0
 
