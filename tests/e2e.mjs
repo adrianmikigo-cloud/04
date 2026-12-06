@@ -563,7 +563,7 @@ await import('file:///tmp/wf-catalog.mjs?x=' + Date.now());
 await new Promise((r) => setTimeout(r, 600));
 
 const mediaManifestCat = JSON.parse(readFileSync(path.join(ROOT, 'assets/data/media-manifest.json'), 'utf8'));
-const videoCount = Object.values(mediaManifestCat.acts || {}).reduce((n, g) => n + (g.videos ? g.videos.length : 0), 0);
+const videoCount = Object.values(mediaManifestCat.acts || {}).reduce((n, g) => n + (g.videos ? g.videos.length : 0), 0) + (mediaManifestCat.branchVideos || []).length;
 check('catalog videos section exists', !!doc2.querySelector('#videos'));
 const videoCards = doc2.querySelectorAll('#videoGrid .video-card');
 check('all manifest videos render as cards', videoCards.length === videoCount, `${videoCards.length} cards vs ${videoCount} manifest videos`);
@@ -578,7 +578,7 @@ check(
   'video cards map 1:1 to the manifest videos',
   (() => {
     const uids = [...doc2.querySelectorAll('#videoGrid .video-card .video-media')].map((b) => b.getAttribute('data-open-lb'));
-    const srcs = Object.values(mediaManifestCat.acts || {}).flatMap((g) => (g.videos || []).map((v) => v.src));
+    const srcs = [...Object.values(mediaManifestCat.acts || {}).flatMap((g) => (g.videos || []).map((v) => v.src)), ...(mediaManifestCat.branchVideos || []).map(v => v.src)];
     return uids.length === srcs.length && srcs.every((s) => uids.includes(s));
   })()
 );

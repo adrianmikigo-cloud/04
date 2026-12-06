@@ -3,7 +3,7 @@
 
 Runs locally and in .github/workflows/pages.yml (via tools/build_media.py) with zero
 third-party dependencies. Parses ISO BMFF (MP4/MOV) boxes directly to read real width,
-height, duration, fps, H.264 profile/level, BT.709 VUI color flags and audio track info.
+height, duration, fps, H.264 profile/level, MP4 container color flags and audio track info.
 
 - Discovers every tracked *.mp4 / *.webm / *.mov / *.m4v in the branch (git ls-files,
   with os.walk fallback outside git).
