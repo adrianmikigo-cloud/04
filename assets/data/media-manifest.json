@@ -3,17 +3,17 @@
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
   "lastAdded": "2026-12-06T14:11:16Z",
   "counts": {
-    "totalImages": 52,
-    "totalVideos": 1,
+    "totalImages": 53,
+    "totalVideos": 2,
     "linkedScenes": 6,
-    "linkedImages": 35,
-    "linkedVideos": 1,
+    "linkedImages": 36,
+    "linkedVideos": 2,
     "logos": 41,
     "logoBoards": 9,
     "characters": 13,
     "characterBoards": 3,
     "byAct": {
-      "1": 40,
+      "1": 41,
       "2": 7,
       "3": 5
     }
@@ -22,6 +22,21 @@
   "acts": {
     "1": {
       "images": [
+        {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "width": 1920,
+          "height": 1080,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
@@ -590,6 +605,20 @@
       ],
       "videos": [
         {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
@@ -722,6 +751,21 @@
     "1": {
       "act": 1,
       "images": [
+        {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "width": 1920,
+          "height": 1080,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
@@ -1000,6 +1044,20 @@
         }
       ],
       "videos": [
+        {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
@@ -1443,6 +1501,21 @@
       "pattern": "a01-e01-s01-01-slug.png",
       "images": [
         {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "width": 1920,
+          "height": 1080,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "width": 1600,
@@ -1636,6 +1709,20 @@
         }
       ],
       "videos": [
+        {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
@@ -2998,6 +3085,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-06T14:11:16Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+      "title": "Night Tram Four — Animation Test 04 (28 s)",
+      "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+      "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+      "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+      "width": 1920,
+      "height": 1080,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "90",
+      "added": "2026-12-06T13:55:00Z"
     },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-15-all-quiet.png",
