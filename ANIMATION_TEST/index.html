@@ -152,7 +152,10 @@
     <div role="navigation" aria-label="Testy animacji / Animation tests" style="background:#14181d;border-bottom:1px solid rgba(255,255,255,.09);padding:.45rem 0">
       <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;font:500 .82rem ui-monospace,Menlo,Consolas,monospace;color:#c9c4bb">
         <span>Test 01 — Pokój map (ta strona)</span>
-        <a style="color:#e5a340;text-decoration:none;border:1px solid rgba(229,163,64,.4);border-radius:8px;padding:.32rem .7rem" href="02-unmapped-bridge/">Test 02 — The Unmapped Bridge · 6,0 s · nocny tramwaj →</a>
+        <span style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <a style="color:#e5a340;text-decoration:none;border:1px solid rgba(229,163,64,.4);border-radius:8px;padding:.32rem .7rem" href="02-unmapped-bridge/">Test 02 — The Unmapped Bridge · 6,0 s →</a>
+          <a style="color:#e5a340;text-decoration:none;border:1px solid rgba(229,163,64,.4);border-radius:8px;padding:.32rem .7rem" href="03-stadion-druga-mapa/">Test 03 — Stadion Narodowy / Druga mapa · 28,0 s →</a>
+        </span>
       </div>
     </div>
 
@@ -197,6 +200,15 @@
         </div>
       </div>
 
+      <aside class="card" style="margin-top:1.2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.9rem;border-color:rgba(229,163,64,0.30)">
+        <div>
+          <p class="eyebrow" style="margin:0 0 0.25rem" data-i18n="t03Eyebrow">Test 03 · Odc. 5, 8–10 (Akt 3)</p>
+          <strong data-i18n="t03BannerTitle">Stadion Narodowy / Druga mapa — 28 s (1080p24)</strong>
+          <div style="color:var(--ink-mute);font-size:0.86rem" data-i18n="t03BannerSub">Lot nad Wisłą → Brama 7 → tunel → miska → ślad 41 → druga mapa → świt · 8 plansz · muzyka + foley</div>
+        </div>
+        <a class="btn btn-primary" href="03-stadion-druga-mapa/" data-i18n="t03BannerBtn">Odtwórz Test 03 →</a>
+      </aside>
+
       <div class="grid">
         <section class="card" aria-labelledby="shotsH">
           <h2 id="shotsH" data-i18n="shotsTitle">Montaż — kliknij ujęcie, aby przewinąć</h2>
@@ -228,6 +240,8 @@
             <li><a href="02_CONTACT_SHEETS/contact_sheet_01_locations_backgrounds.jpg" data-i18n="dContact">Plansze kontaktowe (01 — lokacje i tła)</a></li>
             <li><a href="05_RENDER/PROVENANCE.md" data-i18n="dProv">Pochodzenie materiału (Provenance)</a></li>
             <li><a href="05_RENDER/verification.json" data-i18n="dVer">Surowe wyniki weryfikacji (JSON)</a></li>
+            <li><a href="02-unmapped-bridge/" data-i18n="dTest03">Test 02 — The Unmapped Bridge (odc. 1, 6,0 s)</a></li>
+            <li><a href="03-stadion-druga-mapa/" data-i18n="dTest03">Test 03 — Stadion Narodowy / Druga mapa (odc. 5, 8–10)</a></li>
             <li><a href="../ANIMATION_WORKFLOW.md" data-i18n="dPlaybook">Playbook kolejnych animacji (ANIMATION_WORKFLOW.md)</a></li>
           </ul>
         </section>
@@ -252,6 +266,11 @@
       (function () {
         const STR = {
           pl: {
+            t03Eyebrow: "Test 03 · Odc. 5, 8–10 (Akt 3)",
+            t03BannerTitle: "Stadion Narodowy / Druga mapa — 28 s (1080p24)",
+            t03BannerSub: "Lot nad Wisłą → Brama 7 → tunel → miska → ślad 41 → druga mapa → świt · 8 plansz · muzyka + foley",
+            t03BannerBtn: "Odtwórz Test 03 →",
+            dTest03: "Test 02 — Stadion Narodowy / Druga mapa (odc. 5, 8–10)",
             back: "← Strona projektu",
             eyebrow: "Test animacji 2D / 2.5D · Odcinek 6–7",
             title: "Pokój map — 28 sekund z serialu",
@@ -289,6 +308,11 @@
             footer: "WARSAW FIVE · Animation Test 01 · 2026-12-06 · Oryginalne ilustracje w assets/** pozostały niezmienione."
           },
           en: {
+            t03Eyebrow: "Test 03 · Ep. 5, 8–10 (Act 3)",
+            t03BannerTitle: "National Stadium / The Second Map — 28 s (1080p24)",
+            t03BannerSub: "Vistula night flight → Gate 7 → tunnel → bowl → track 41 → second map → dawn · 8 plates · score + foley",
+            t03BannerBtn: "Play Test 03 →",
+            dTest03: "Test 02 — National Stadium / The Second Map (Ep. 5, 8–10)",
             back: "← Project site",
             eyebrow: "2D / 2.5D Animation Test · Episodes 6–7",
             title: "The Map Room — 28 seconds from the series",
