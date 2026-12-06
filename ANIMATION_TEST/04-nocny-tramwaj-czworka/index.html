@@ -413,7 +413,8 @@
         shotBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
             video.currentTime = parseFloat(btn.dataset.t) + 0.02;
-            video.play().catch(() => {});
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
             video.scrollIntoView({ behavior: "smooth", block: "center" });
           });
         });
