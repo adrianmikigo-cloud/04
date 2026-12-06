@@ -106,5 +106,17 @@
     "title_pl": "Pociąg nad mostem — karta końcowa (poster)",
     "note": "Stem poster for the end-card variant — frame grabbed just before the cut.",
     "note_pl": "Poster stem dla wariantu karty końcowej — klatka tuż przed cięciem."
+  },
+  "a01-e01-s01-19-train-bridge-logo-sting.mp4": {
+    "title": "WARSAW MAP — Train on the Bridge · Logo Sting",
+    "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo",
+    "note": "12.7 s animated brand sting: the WARSAW MAP spire emblem fades in over black (fade + slow zoom settle + glow pulse), cuts to the user-supplied “Train moving on bridge” clip already carrying the corner bug, then fades to the emblem end card. Simple overlay/fade animation, no AI frames. 1280×720 24 fps H.264+AAC.",
+    "note_pl": "12,7-sekundowa animowana sygnaturka marki: emblemat iglicy WARSAW MAP przenika z czerni (fade + powolne osiadanie zoomu + puls blasku), przechodzi w klip „Train moving on bridge” z wkomponowanym znakiem wodnym, a kończy kartą z emblematem. Prosta animacja overlay/fade, zero klatek AI. 1280×720 24 kl/s H.264+AAC."
+  },
+  "a01-e01-s01-19-train-bridge-logo-sting.png": {
+    "title": "WARSAW MAP — Train on the Bridge · Logo Sting (poster)",
+    "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo (poster)",
+    "note": "Stem poster — end-card frame with the spire emblem at full bloom.",
+    "note_pl": "Poster stem — klatka karty końcowej z emblematem iglicy w pełni rozświetlonym."
   }
 }

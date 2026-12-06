@@ -1,19 +1,19 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-06T15:05:13Z",
+  "lastAdded": "2026-12-06T15:09:47Z",
   "counts": {
-    "totalImages": 56,
-    "totalVideos": 5,
+    "totalImages": 57,
+    "totalVideos": 6,
     "linkedScenes": 6,
-    "linkedImages": 39,
-    "linkedVideos": 5,
+    "linkedImages": 40,
+    "linkedVideos": 6,
     "logos": 41,
     "logoBoards": 9,
     "characters": 38,
     "characterBoards": 10,
     "byAct": {
-      "1": 44,
+      "1": 45,
       "2": 7,
       "3": 5
     }
@@ -308,6 +308,21 @@
           "sceneNumber": "01",
           "shot": "18",
           "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.png",
+          "title": "WARSAW MAP — Train on the Bridge · Logo Sting (poster)",
+          "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo (poster)",
+          "note": "Stem poster — end-card frame with the spire emblem at full bloom.",
+          "note_pl": "Poster stem — klatka karty końcowej z emblematem iglicy w pełni rozświetlonym.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "19",
+          "added": "2026-12-06T14:56:25Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
@@ -715,6 +730,20 @@
           "sceneNumber": "01",
           "shot": "18",
           "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.mp4",
+          "title": "WARSAW MAP — Train on the Bridge · Logo Sting",
+          "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo",
+          "note": "12.7 s animated brand sting: the WARSAW MAP spire emblem fades in over black (fade + slow zoom settle + glow pulse), cuts to the user-supplied “Train moving on bridge” clip already carrying the corner bug, then fades to the emblem end card. Simple overlay/fade animation, no AI frames. 1280×720 24 fps H.264+AAC.",
+          "note_pl": "12,7-sekundowa animowana sygnaturka marki: emblemat iglicy WARSAW MAP przenika z czerni (fade + powolne osiadanie zoomu + puls blasku), przechodzi w klip „Train moving on bridge” z wkomponowanym znakiem wodnym, a kończy kartą z emblematem. Prosta animacja overlay/fade, zero klatek AI. 1280×720 24 kl/s H.264+AAC.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "19",
+          "added": "2026-12-06T14:56:25Z"
         }
       ]
     },
@@ -1100,6 +1129,21 @@
           "added": "2026-12-06T14:38:17Z"
         },
         {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.png",
+          "title": "WARSAW MAP — Train on the Bridge · Logo Sting (poster)",
+          "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo (poster)",
+          "note": "Stem poster — end-card frame with the spire emblem at full bloom.",
+          "note_pl": "Poster stem — klatka karty końcowej z emblematem iglicy w pełni rozświetlonym.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "19",
+          "added": "2026-12-06T14:56:25Z"
+        },
+        {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
           "title": "The Praga Stairwell Before Dawn",
           "title_pl": "Praska klatka przed świtem",
@@ -1242,6 +1286,20 @@
           "sceneNumber": "01",
           "shot": "18",
           "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.mp4",
+          "title": "WARSAW MAP — Train on the Bridge · Logo Sting",
+          "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo",
+          "note": "12.7 s animated brand sting: the WARSAW MAP spire emblem fades in over black (fade + slow zoom settle + glow pulse), cuts to the user-supplied “Train moving on bridge” clip already carrying the corner bug, then fades to the emblem end card. Simple overlay/fade animation, no AI frames. 1280×720 24 fps H.264+AAC.",
+          "note_pl": "12,7-sekundowa animowana sygnaturka marki: emblemat iglicy WARSAW MAP przenika z czerni (fade + powolne osiadanie zoomu + puls blasku), przechodzi w klip „Train moving on bridge” z wkomponowanym znakiem wodnym, a kończy kartą z emblematem. Prosta animacja overlay/fade, zero klatek AI. 1280×720 24 kl/s H.264+AAC.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "19",
+          "added": "2026-12-06T14:56:25Z"
         }
       ]
     },
@@ -1925,6 +1983,21 @@
           "sceneNumber": "01",
           "shot": "18",
           "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.png",
+          "title": "WARSAW MAP — Train on the Bridge · Logo Sting (poster)",
+          "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo (poster)",
+          "note": "Stem poster — end-card frame with the spire emblem at full bloom.",
+          "note_pl": "Poster stem — klatka karty końcowej z emblematem iglicy w pełni rozświetlonym.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "19",
+          "added": "2026-12-06T14:56:25Z"
         }
       ],
       "videos": [
@@ -1994,6 +2067,20 @@
           "sceneNumber": "01",
           "shot": "18",
           "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.mp4",
+          "title": "WARSAW MAP — Train on the Bridge · Logo Sting",
+          "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo",
+          "note": "12.7 s animated brand sting: the WARSAW MAP spire emblem fades in over black (fade + slow zoom settle + glow pulse), cuts to the user-supplied “Train moving on bridge” clip already carrying the corner bug, then fades to the emblem end card. Simple overlay/fade animation, no AI frames. 1280×720 24 fps H.264+AAC.",
+          "note_pl": "12,7-sekundowa animowana sygnaturka marki: emblemat iglicy WARSAW MAP przenika z czerni (fade + powolne osiadanie zoomu + puls blasku), przechodzi w klip „Train moving on bridge” z wkomponowanym znakiem wodnym, a kończy kartą z emblematem. Prosta animacja overlay/fade, zero klatek AI. 1280×720 24 kl/s H.264+AAC.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "19",
+          "added": "2026-12-06T14:56:25Z"
         }
       ]
     },
@@ -3073,7 +3160,7 @@
       "group": "board",
       "width": 3000,
       "height": 2120,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/board-ink3d-02-before-after-unify.jpg",
@@ -3088,7 +3175,7 @@
       "group": "board",
       "width": 2800,
       "height": 2140,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/board-ink3d-03-zosia-production-bible.jpg",
@@ -3103,7 +3190,7 @@
       "group": "board",
       "width": 3000,
       "height": 2060,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/char-01-zosia-v01-painterly-ink.png",
@@ -3418,7 +3505,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-01-zosia-view-back3q.jpg",
@@ -3433,7 +3520,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-01-zosia-view-fullbody.jpg",
@@ -3448,7 +3535,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-01-zosia-view-profile.jpg",
@@ -3463,7 +3550,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-02-kuba-portrait.jpg",
@@ -3478,7 +3565,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-03-mila-portrait.jpg",
@@ -3493,7 +3580,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-04-antek-portrait.jpg",
@@ -3508,7 +3595,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-05-nina-portrait.jpg",
@@ -3523,7 +3610,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     }
   ],
   "latest": [
@@ -3540,7 +3627,7 @@
       "group": "board",
       "width": 3000,
       "height": 2120,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/board-ink3d-02-before-after-unify.jpg",
@@ -3555,7 +3642,7 @@
       "group": "board",
       "width": 2800,
       "height": 2140,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/board-ink3d-03-zosia-production-bible.jpg",
@@ -3570,7 +3657,7 @@
       "group": "board",
       "width": 3000,
       "height": 2060,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-01-zosia-expr-laugh.jpg",
@@ -3585,7 +3672,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-01-zosia-view-back3q.jpg",
@@ -3600,7 +3687,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-01-zosia-view-fullbody.jpg",
@@ -3615,7 +3702,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-01-zosia-view-profile.jpg",
@@ -3630,7 +3717,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-02-kuba-portrait.jpg",
@@ -3645,7 +3732,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-03-mila-portrait.jpg",
@@ -3660,7 +3747,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-04-antek-portrait.jpg",
@@ -3675,7 +3762,7 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
     },
     {
       "src": "assets/media/characters/ink3d/ink3d-05-nina-portrait.jpg",
@@ -3690,7 +3777,22 @@
       "group": "ink3d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T15:05:13Z"
+      "added": "2026-12-06T15:09:47Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-19-train-bridge-logo-sting.png",
+      "title": "WARSAW MAP — Train on the Bridge · Logo Sting (poster)",
+      "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo (poster)",
+      "note": "Stem poster — end-card frame with the spire emblem at full bloom.",
+      "note_pl": "Poster stem — klatka karty końcowej z emblematem iglicy w pełni rozświetlonym.",
+      "width": 1280,
+      "height": 720,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "19",
+      "added": "2026-12-06T14:56:25Z"
     },
     {
       "src": "assets/media/characters/board-char-04-round2-cd-lineup.jpg",
