@@ -388,6 +388,16 @@ A single static page with hash navigation — no routing server needed, works on
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful
 transitions and disabled entirely under `prefers-reduced-motion`.
 
+**Appearance (8 layouts × 8 palettes)** — a floating dock, bottom-right on both pages (`index.html`
+and `catalog.html`), switches between **8 page layouts** (Classic, Editorial, Compact, Gallery wide,
+Brutalist, Soft round, Screening room, Poster) and **8 color palettes** (Cinematic Noir, Paper
+Editorial, Sepia Archive, Midnight Petrol, Propaganda Oxblood, Forest Brass, Neon Dusk, Mono Slate).
+Layouts re-rhythm the page (measure, gutters, section spacing, radii, display type, header chrome);
+palettes redefine the whole surface/ink/accent ramp. Selections persist in `localStorage`
+(`wf-layout` / `wf-theme`), apply before first paint (no flash) and follow the PL/EN chrome language.
+Implementation: `assets/css/themes.css` + `assets/js/switcher.js` on top of the base stylesheets,
+which default to Classic + Noir.
+
 **Behaviour**
 - Lightbox viewer: full-size WebP, title, caption, position counter, download, `←`/`→`/`Esc` keys,
   focus returned to the trigger on close.

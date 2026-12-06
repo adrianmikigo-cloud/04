@@ -1,0 +1,582 @@
+/* ==========================================================================
+   WARSAW FIVE — appearance themes (color palettes) & page layouts
+   Shared by index.html and catalog.html. Renders are driven by two data
+   attributes on <html>, set by a tiny inline head script from localStorage
+   (wf-theme / wf-layout) and managed by assets/js/switcher.js:
+     <html data-theme="noir|paper|sepia|midnight|propaganda|forest|synth|mono"
+           data-layout="classic|editorial|compact|wide|brutal|soft|app|poster">
+   The base stylesheet (site.css / catalog.css) is the "noir" palette and the
+   "classic" layout — attributes only add overrides on top of it.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Color palettes (8)
+   Every theme redefines the same contract: surfaces, ink ramp, accent pair,
+   and the derived line/glow tints auto-track the ink & accent via color-mix,
+   so hairlines and washes stay correct on light palettes as well.
+   -------------------------------------------------------------------------- */
+
+html[data-theme="noir"] {
+  color-scheme: dark;
+  --bg: #0a0c0f;
+  --bg-soft: #0f1216;
+  --surface: #14181d;
+  --surface-2: #1a1f26;
+  --surface-3: #202731;
+  --ink: #f2efe9;
+  --ink-soft: #c9c4bb;
+  --ink-mute: #8e8981;
+  --ink-faint: #615d57;
+  --amber: #e5a340;
+  --rust: #c4552f;
+  --teal: #4e9d95;
+  --teal-deep: #1f4a48;
+  --line: color-mix(in srgb, var(--ink) 9%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f3eee3;
+  --bg-soft: #e9e4d6;
+  --surface: #fbf8ec;
+  --surface-2: #ece7d9;
+  --surface-3: #ddd6c6;
+  --ink: #23201a;
+  --ink-soft: #4c483e;
+  --ink-mute: #6f6a5b;
+  --ink-faint: #a09a89;
+  --amber: #a85e14;
+  --rust: #b0491f;
+  --teal: #2c6e68;
+  --teal-deep: #1d403c;
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 26%, transparent);
+  --amber-bright: color-mix(in srgb, var(--amber) 75%, var(--ink));
+}
+
+html[data-theme="sepia"] {
+  color-scheme: dark;
+  --bg: #171008;
+  --bg-soft: #1f1610;
+  --surface: #251a11;
+  --surface-2: #2d2117;
+  --surface-3: #36291d;
+  --ink: #eadcc3;
+  --ink-soft: #c6b69b;
+  --ink-mute: #94866f;
+  --ink-faint: #605548;
+  --amber: #d98841;
+  --rust: #a5502a;
+  --teal: #849258;
+  --teal-deep: #3a422c;
+  --line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+html[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg: #060f16;
+  --bg-soft: #0b1921;
+  --surface: #101f29;
+  --surface-2: #162833;
+  --surface-3: #1d3140;
+  --ink: #e9f2f3;
+  --ink-soft: #b4c6ca;
+  --ink-mute: #7c9298;
+  --ink-faint: #4c5d63;
+  --amber: #d9b04c;
+  --rust: #b0552f;
+  --teal: #45c0b4;
+  --teal-deep: #123c3a;
+  --line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 19%, transparent);
+}
+
+html[data-theme="propaganda"] {
+  color-scheme: dark;
+  --bg: #160a09;
+  --bg-soft: #1f100f;
+  --surface: #281413;
+  --surface-2: #311a18;
+  --surface-3: #3c211f;
+  --ink: #f4e7d2;
+  --ink-soft: #ccb19d;
+  --ink-mute: #957a6a;
+  --ink-faint: #604d43;
+  --amber: #e0b23f;
+  --rust: #d8432a;
+  --teal: #56705e;
+  --teal-deep: #26332b;
+  --line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 21%, transparent);
+}
+
+html[data-theme="forest"] {
+  color-scheme: dark;
+  --bg: #0b1310;
+  --bg-soft: #111b17;
+  --surface: #16231d;
+  --surface-2: #1d2c26;
+  --surface-3: #25352d;
+  --ink: #eae7d3;
+  --ink-soft: #c0c1a9;
+  --ink-mute: #878872;
+  --ink-faint: #565743;
+  --amber: #c29a3b;
+  --rust: #a5572f;
+  --teal: #6f9a72;
+  --teal-deep: #2c402e;
+  --line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+html[data-theme="synth"] {
+  color-scheme: dark;
+  --bg: #100722;
+  --bg-soft: #170c30;
+  --surface: #1d113b;
+  --surface-2: #251547;
+  --surface-3: #2e1c55;
+  --ink: #f0eaff;
+  --ink-soft: #c8bbe8;
+  --ink-mute: #8f82b8;
+  --ink-faint: #584a73;
+  --amber: #ff5fa8;
+  --rust: #ff8a3d;
+  --teal: #33e0ff;
+  --teal-deep: #143c4a;
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+  --amber-bright: color-mix(in srgb, var(--amber) 72%, #ffffff);
+}
+
+html[data-theme="mono"] {
+  color-scheme: dark;
+  --bg: #0f1011;
+  --bg-soft: #161719;
+  --surface: #1c1d20;
+  --surface-2: #232428;
+  --surface-3: #2b2c31;
+  --ink: #edecea;
+  --ink-soft: #bdbdba;
+  --ink-mute: #8a8a86;
+  --ink-faint: #575755;
+  --amber: #e8e8e6;
+  --rust: #b8b8b5;
+  --teal: #acaca8;
+  --teal-deep: #333331;
+  --line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+/* Shared derived tokens, recomputed per theme via the palette above */
+html[data-theme] {
+  --amber-soft: color-mix(in srgb, var(--amber) 14%, transparent);
+  --amber-glow: color-mix(in srgb, var(--amber) 34%, transparent);
+  --teal-soft: color-mix(in srgb, var(--teal) 15%, transparent);
+}
+
+/* Paper is a light page: soften the heavy drop shadows used elsewhere */
+html[data-theme="paper"] .wf-panel,
+html[data-theme="paper"] .lightbox,
+html[data-theme="paper"] .wf-switch__fab {
+  box-shadow: 0 18px 45px rgba(35, 32, 26, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   Page layouts (8)
+   classic = the base stylesheet unchanged. The others re-rhythm the page:
+   measure, gutters, section spacing, radii, header behavior, display type.
+   -------------------------------------------------------------------------- */
+
+/* 1 — Classic: the original cinematic layout (explicit no-op for the dock) */
+html[data-layout="classic"] {}
+
+/* 2 — Editorial: magazine measure, graceful serif display, tight leading */
+html[data-layout="editorial"] {
+  --wrap: 1060px;
+  --gutter: clamp(1.15rem, 4vw, 2.75rem);
+  --section-y: clamp(3.5rem, 7vw, 6.25rem);
+  --radius: 6px;
+  --radius-lg: 10px;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, "Times New Roman", serif;
+}
+html[data-layout="editorial"] .section-title {
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+}
+html[data-layout="editorial"] .brand-text {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+html[data-layout="editorial"] .lede {
+  font-weight: 400;
+}
+html[data-layout="editorial"] .text-link {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  border-bottom-width: 1px;
+}
+
+/* 3 — Compact: dense control-room rhythm — more content per screen */
+html[data-layout="compact"] {
+  --wrap: 1200px;
+  --gutter: clamp(0.95rem, 3vw, 2rem);
+  --section-y: clamp(2.5rem, 5vw, 4rem);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+html[data-layout="compact"] body {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+html[data-layout="compact"] .header-inner {
+  padding-block: 0.55rem;
+  gap: 1rem;
+}
+html[data-layout="compact"] .site-nav a {
+  padding: 0.32rem 0.55rem;
+  font-size: 0.72rem;
+}
+html[data-layout="compact"] .hero {
+  min-height: clamp(430px, 66svh, 660px);
+}
+html[data-layout="compact"] .section-head {
+  margin-bottom: 1.6rem;
+}
+html[data-layout="compact"] .section-title {
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+}
+
+/* 4 — Gallery wide: ultrawide measure for big artwork, generous spacing */
+html[data-layout="wide"] {
+  --wrap: 1620px;
+  --gutter: clamp(1.5rem, 4.5vw, 4rem);
+  --section-y: clamp(5.5rem, 10vw, 9.5rem);
+}
+html[data-layout="wide"] .hero {
+  min-height: clamp(620px, 94svh, 980px);
+}
+html[data-layout="wide"] .section-title {
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+}
+html[data-layout="wide"] .section-head {
+  max-width: 76ch;
+}
+
+/* 5 — Brutalist: hard edges, heavy rules, offset solid shadows */
+html[data-layout="brutal"] {
+  --wrap: 1280px;
+  --radius: 0px;
+  --radius-lg: 0px;
+}
+html[data-layout="brutal"] * {
+  border-radius: 0 !important;
+}
+html[data-layout="brutal"] .section-head {
+  border-left: 6px solid var(--amber);
+  padding-left: 1.25rem;
+  max-width: none;
+}
+html[data-layout="brutal"] .eyebrow {
+  letter-spacing: 0.3em;
+}
+html[data-layout="brutal"] [class$="-card"] {
+  border: 2px solid var(--line-strong);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--ink) 16%, transparent);
+}
+html[data-layout="brutal"] .site-header.is-stuck {
+  border-bottom: 2px solid var(--line-strong);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-layout="brutal"] .text-link {
+  border-bottom-width: 3px;
+}
+
+/* 6 — Soft: generous radii, airy padding, calmer contrast */
+html[data-layout="soft"] {
+  --wrap: 1180px;
+  --section-y: clamp(5rem, 9vw, 8rem);
+  --radius: 22px;
+  --radius-lg: 34px;
+}
+html[data-layout="soft"] [class$="-card"] {
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+html[data-layout="soft"] .site-nav a,
+html[data-layout="soft"] .header-catalog-btn,
+html[data-layout="soft"] .lang-btn {
+  border-radius: 999px;
+}
+html[data-layout="soft"] .hero {
+  min-height: clamp(540px, 88svh, 860px);
+}
+
+/* 7 — Screening Room: always-on compact app chrome, shorter hero, tighter sections */
+html[data-layout="app"] {
+  --wrap: 1340px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --section-y: clamp(2.25rem, 4.5vw, 3.5rem);
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+html[data-layout="app"] .site-header {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(150%) blur(16px);
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+html[data-layout="app"] .header-inner {
+  padding-block: 0.5rem;
+  gap: 1rem;
+}
+html[data-layout="app"] .brand-text {
+  font-size: 1.25rem;
+}
+html[data-layout="app"] .site-nav a {
+  font-size: 0.72rem;
+  padding: 0.35rem 0.6rem;
+}
+html[data-layout="app"] .hero {
+  min-height: clamp(380px, 56svh, 620px);
+  padding-block: 6.5rem 2.5rem;
+}
+html[data-layout="app"] .section-head {
+  margin-bottom: 1.75rem;
+}
+html[data-layout="app"] .section-title {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+}
+
+/* 8 — Poster: oversized display type, amber rule over every section head */
+html[data-layout="poster"] {
+  --wrap: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(5rem, 9.5vw, 9rem);
+  --radius: 4px;
+  --radius-lg: 6px;
+}
+html[data-layout="poster"] .hero {
+  min-height: clamp(600px, 96svh, 940px);
+}
+html[data-layout="poster"] .hero-title {
+  font-size: clamp(4.25rem, 16vw, 12rem);
+  line-height: 0.86;
+}
+html[data-layout="poster"] .section-head {
+  max-width: none;
+  border-top: 3px solid var(--amber);
+  padding-top: 1.4rem;
+}
+html[data-layout="poster"] .section-title {
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+  letter-spacing: 0.005em;
+}
+
+/* ==========================================================================
+   Appearance dock — floating action button + panel (assets/js/switcher.js)
+   ========================================================================== */
+
+.wf-switch {
+  position: fixed;
+  right: clamp(0.9rem, 2vw, 1.5rem);
+  bottom: clamp(0.9rem, 2vw, 1.5rem);
+  z-index: 85;
+  font-family: var(--font-body);
+}
+
+.wf-switch__fab {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 0;
+}
+
+.wf-switch__fab:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.wf-switch__fab:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.wf-switch__fab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.wf-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: min(348px, calc(100vw - 2rem));
+  max-height: min(520px, 72vh);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  padding: 0.85rem 0.85rem 0.75rem;
+  display: none;
+}
+
+.wf-panel[data-open="true"] {
+  display: block;
+  animation: wf-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wf-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wf-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.15rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.6rem;
+}
+
+.wf-panel__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.wf-panel__hint {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.wf-group + .wf-group {
+  margin-top: 0.7rem;
+}
+
+.wf-group__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.wf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.wf-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.7 + 2px);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.wf-chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.wf-chip:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.wf-chip[aria-pressed="true"] {
+  border-color: var(--amber);
+  color: var(--amber-bright, var(--amber));
+  background: var(--amber-soft);
+}
+
+.wf-chip[aria-pressed="true"] .wf-chip__name {
+  color: var(--amber-bright, var(--amber));
+}
+
+.wf-swatch {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(135deg, var(--sw-bg) 0 50%, var(--sw-ac) 50% 100%);
+}
+
+.wf-glyph {
+  flex: none;
+  width: 22px;
+  height: 16px;
+  color: var(--ink-mute);
+}
+
+.wf-chip[aria-pressed="true"] .wf-glyph {
+  color: var(--amber-bright, var(--amber));
+}
+
+.wf-chip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .wf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-panel[data-open="true"] {
+    animation: none;
+  }
+  .wf-switch__fab,
+  .wf-chip {
+    transition: none;
+  }
+}
