@@ -1,0 +1,119 @@
+{
+  "board-char-01-all-10-lineup.jpg": {
+    "title": "Character Casting Round 1 — All 10 Proposals (5×2: Style A vs Style B)",
+    "title_pl": "Casting postaci Runda 1 — 10 propozycji (5×2: Wariant A vs Wariant B)",
+    "note": "Master lineup sheet putting all five main characters side by side in two unified directions: top row (#01–#05) Style A Painterly Ink 2D/2.5D; bottom row (#06–#10) Style B Stylized Cinema 3D. Complete with ages, roles, and color-lock swatches.",
+    "note_pl": "Główna plansza zbiorcza 5×2 zestawiająca całą piątkę w dwóch spójnych kierunkach: górny rząd (#01–#05) Wariant A — Malarski tusz 2D/2.5D (5/5 spójny); dolny rząd (#06–#10) Wariant B — Kinowe 3D painterly (Mila, Antek, Nina: czyste 3D; Kuba #07 do regeneracji w Rundzie 2).",
+    "group": "board",
+    "variant": "both",
+    "character": "all"
+  },
+  "board-char-02-before-after-3row.jpg": {
+    "title": "Before & After Consistency Sheet (5×3: Baseline vs Style A vs Style B)",
+    "title_pl": "Plansza spójności PRZED / PO (5×3: Baza vs Wariant A vs Wariant B)",
+    "note": "Side-by-side comparison proving how the new Round 1 locks resolve the earlier style drift across the baseline portraits (where Mila leaned photorealistic and Nina leaned smooth Pixar).",
+    "note_pl": "Porównanie 5×3 pokazujące ujednolicenie obsady względem dotychczasowych portretów bazowych (w których Mila była fotorealistyczna, a Nina lalkowo-Pixarowa).",
+    "group": "board",
+    "variant": "both",
+    "character": "all"
+  },
+  "board-char-03-side-by-side-pairs.jpg": {
+    "title": "1:1 Character Casting Cards — Individual Bio, Palette & A/B Close-ups",
+    "title_pl": "Arkusz castingowy 1:1 — postać po postaci (Baza / A / B + paleta HEX)",
+    "note": "High-resolution vertical review sheet dedicating one full row per hero (Zosia, Kuba, Mila, Antek, Nina) with signature visual locks, exact HEX palette chips, and large Baseline / A / B portraits.",
+    "note_pl": "Pionowy arkusz decyzyjny wysokiej rozdzielczości: po jednym wierszu na każdego bohatera (cechy charakterystyczne, próbki kolorów HEX oraz duże porównanie Baza · Wariant A · Wariant B).",
+    "group": "board",
+    "variant": "both",
+    "character": "all"
+  },
+  "char-01-zosia-v01-painterly-ink.png": {
+    "title": "#01 · Zosia Wiśniewska (15) — Style A: Painterly Ink 2D/2.5D",
+    "title_pl": "#01 · Zosia Wiśniewska (15) — Wariant A: Malarski tusz 2D/2.5D",
+    "note": "Unified hand-inked & gouache-shaded 3:4 character lock matching recent Act I scenes. Copper-red curls, mustard ribbed beanie, pencil behind ear, faint paint smudges, enamel pins, silver crescent necklace, spiral sketchbook.",
+    "note_pl": "Spójny portret castingowy 3:4 z subtelnym konturem tuszem i malarskim cieniowaniem gwaszem (jak kadry Aktu I). Rude loki, musztardowa czapka, ołówek za uchem, delikatne plamki farby, przypinki, srebrny półksiężyc i szkicownik.",
+    "group": "style-a",
+    "variant": "v01",
+    "character": "zosia"
+  },
+  "char-02-kuba-v01-painterly-ink.png": {
+    "title": "#02 · Kuba Nowak (16) — Style A: Painterly Ink 2D/2.5D",
+    "title_pl": "#02 · Kuba Nowak (16) — Wariant A: Malarski tusz 2D/2.5D",
+    "note": "Unified hand-inked & gouache-shaded 3:4 character lock. Dark buzzcut, right-eyebrow scar nick, brass aviator goggles on forehead, olive shearling-collar bomber over charcoal hoodie, battered headphones, grease-smudged knuckle, steel wrench.",
+    "note_pl": "Spójny portret castingowy 3:4 w stylu malarskiego tuszu 2D. Krótkie ciemne włosy, blizna na prawej brwi, mosiężne gogle na czole, oliwkowy bomber z kożuszkiem, słuchawki na szyi, smar na dłoni i klucz płaski.",
+    "group": "style-a",
+    "variant": "v01",
+    "character": "kuba"
+  },
+  "char-03-mila-v01-painterly-ink.png": {
+    "title": "#03 · Mila Kowalczyk (15) — Style A: Painterly Ink 2D/2.5D",
+    "title_pl": "#03 · Mila Kowalczyk (15) — Wariant A: Malarski tusz 2D/2.5D",
+    "note": "Resolves the photorealistic drift of the original portrait — now 100% locked to the same animated universe as Zosia, Kuba, Antek, and Nina. Twin boxer braids, unlabelled cream-and-crimson track jacket, silver whistle, fingerless gloves, vintage stopwatch.",
+    "note_pl": "Rozwiązuje problem fotorealizmu z pierwotnego portretu — Mila w 100% należy teraz do tego samego świata animacji co reszta piątki. Dwa warkocze bokserskie, kremowo-karmazynowy dres bez logo, srebrny gwizdek, rękawiczki i stoper.",
+    "group": "style-a",
+    "variant": "v01",
+    "character": "mila"
+  },
+  "char-04-antek-v01-painterly-ink.png": {
+    "title": "#04 · Antek Zieliński (13) — Style A: Painterly Ink 2D/2.5D",
+    "title_pl": "#04 · Antek Zieliński (13) — Wariant A: Malarski tusz 2D/2.5D",
+    "note": "Authentic younger 13-year-old proportions. Tousled sandy hair, yellow wooden pencil behind ear, round thin-wire glasses, oversized navy sherpa-lined parka over forest-green sweater, oversized olive backpack with rolled maps, holding antique city plan.",
+    "note_pl": "Wyraźnie młodsze, autentyczne proporcje 13-latka. Rozczochrane jasnobrązowe włosy, żółty ołówek za uchem, okrągłe okulary, za duża granatowa parka z kożuszkiem, plecak z dwoma zwojami map i rozłożony plan miasta w dłoniach.",
+    "group": "style-a",
+    "variant": "v01",
+    "character": "antek"
+  },
+  "char-05-nina-v01-painterly-ink.png": {
+    "title": "#05 · Nina Sokołowska (16) — Style A: Painterly Ink 2D/2.5D",
+    "title_pl": "#05 · Nina Sokołowska (16) — Wariant A: Malarski tusz 2D/2.5D",
+    "note": "Refined mature 16-year-old proportions with sharp skeptical smirk. Textured natural afro with two tiny silver clips, gold hoop earrings, vintage faux-fur leopard coat, black turtleneck, ochre corduroy trousers, orange headphones, portable cassette recorder.",
+    "note_pl": "Dojrzalsze, spójne proporcje 16-latki z inteligentnym, sceptycznym półuśmiechem. Naturalne afro z dwiema srebrnymi spinkami, złote kółka, płaszcz w panterkę, czarny golf, sztruksowe spodnie w kolorze ochry, pomarańczowe słuchawki i magnetofon kasetowy.",
+    "group": "style-a",
+    "variant": "v01",
+    "character": "nina"
+  },
+  "char-01-zosia-v02-cinema-3d.png": {
+    "title": "#06 · Zosia Wiśniewska (15) — Style B: Cinema 3D Painterly (2.5D hybrid)",
+    "title_pl": "#06 · Zosia Wiśniewska (15) — Wariant B: Kinowe 3D (hybryda 2.5D)",
+    "note": "Volumetric knitted beanie fibers, soft painted denim weave, and sculpted subsurface cheeks. QC note: kept subtle painterly contour on sleeves/hands (2.5D Arcane-like hybrid); can be re-rendered in pure lineless 3D alongside Kuba #07 if Style B is selected.",
+    "note_pl": "Plastyczna dzianina czapki, miękka faktura dżinsu i rzeźbiarskie cieniowanie twarzy. Uwaga QC: zachowany delikatny kontur na rękawach i dłoniach (hybryda 2.5D w duchu Arcane) — przy wyborze Wariantu B można dogenerować wersję całkowicie bez konturu.",
+    "group": "style-b",
+    "variant": "v02",
+    "character": "zosia"
+  },
+  "char-02-kuba-v02-cinema-3d.png": {
+    "title": "#07 · Kuba Nowak (16) — Style B: Cinema 3D [QC: regenerate without ink]",
+    "title_pl": "#07 · Kuba Nowak (16) — Wariant B: Kinowe 3D [QC: do regeneracji bez konturu]",
+    "note": "QC flag: kept the ink contour from Style A #02 because v01 was passed as a pose anchor. Marked openly for clean pure-3D regeneration in Round 2 (matching Mila #08, Antek #09, and Nina #10) if Style B is selected.",
+    "note_pl": "Flaga QC: model utrzymał ciemny kontur z Wariantu A (#02), ponieważ v01 było referencją pozy. Oznaczony jawnie do regeneracji w czystym 3D w Rundzie 2 (do poziomu Mili #08, Antka #09 i Niny #10), jeśli wybierzesz Wariant B.",
+    "group": "style-b",
+    "variant": "v02",
+    "character": "kuba"
+  },
+  "char-03-mila-v02-cinema-3d.png": {
+    "title": "#08 · Mila Kowalczyk (15) — Style B: Stylized Cinema 3D",
+    "title_pl": "#08 · Mila Kowalczyk (15) — Wariant B: Kinowe 3D painterly",
+    "note": "Pure lineless stylized 3D feature-film lock: woven fabric micro-texture, sculpted boxer braids, brushed-silver whistle, matte fingerless gloves, and expressive animated eyes (completely eliminating earlier photorealism).",
+    "note_pl": "Czyste, rzeźbiarskie 3D bez czarnego konturu: wyraźna faktura dzianiny dresu, plastyczne warkocze, szczotkowany gwizdek, matowe rękawiczki i spójne animowane rysy twarzy (koniec z fotorealizmem z bazy).",
+    "group": "style-b",
+    "variant": "v02",
+    "character": "mila"
+  },
+  "char-04-antek-v02-cinema-3d.png": {
+    "title": "#09 · Antek Zieliński (13) — Style B: Stylized Cinema 3D",
+    "title_pl": "#09 · Antek Zieliński (13) — Wariant B: Kinowe 3D painterly",
+    "note": "Pure lineless stylized 3D feature-film lock: fluffy sculpted sherpa fleece collar, chunky ribbed knit sweater, layered sandy hair, thin dark-metal round glasses, crinkled parchment map.",
+    "note_pl": "Czyste, rzeźbiarskie 3D bez konturu: puszysty kożuszek w kapturze, gruby sweter w prążek, plastyczne kosmyki włosów, cienkie okrągłe okulary i pognieciona pergaminowa mapa.",
+    "group": "style-b",
+    "variant": "v02",
+    "character": "antek"
+  },
+  "char-05-nina-v02-cinema-3d.png": {
+    "title": "#10 · Nina Sokołowska (16) — Style B: Stylized Cinema 3D",
+    "title_pl": "#10 · Nina Sokołowska (16) — Wariant B: Kinowe 3D painterly",
+    "note": "Pure lineless stylized 3D feature-film lock: individually coiled afro curls catching amber rim light, plush faux-fur leopard coat, ribbed ochre corduroy, orange foam headphones, brushed-metal cassette deck, poised 16-year-old proportions.",
+    "note_pl": "Czyste, rzeźbiarskie 3D bez konturu: przestrzenne loki afro z bursztynową kontrą, pluszowy płaszcz w panterkę, prążkowany sztruks, pomarańczowe gąbki słuchawek, szczotkowany magnetofon i dojrzałe proporcje 16-latki.",
+    "group": "style-b",
+    "variant": "v02",
+    "character": "nina"
+  }
+}
