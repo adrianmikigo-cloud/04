@@ -13,6 +13,7 @@ history — and that someone has been erasing parts of it for seventy years.
 |---|---|
 | Portfolio (GitHub Pages) | https://adrianmikigo-cloud.github.io/04/ |
 | Visual catalog & slider (new graphics) | https://adrianmikigo-cloud.github.io/04/catalog.html |
+| Interactive illustrated book (PL, 42 spreads / 84 pages) | https://adrianmikigo-cloud.github.io/04/book/ |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -25,9 +26,11 @@ repository.
 WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
 ├── catalog.html                  # auto-synced slider with descriptions, latest art & 4-mode visual catalog
+├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
-├── ANIMATION_TEST/               # Animation Tests 01–04 (Map Room, Unmapped Bridge, Stadium, Night Tram Four) + PL/EN Pages players
+├── PROMPTY.md                    # central registry of all important prompts (chat animation prompts, image/casting pitfalls, brief history)
+├── ANIMATION_TEST/               # Animation Tests 01–05 (Map Room, Bridge, Stadium, Night Tram, Warsaw in Light zoom/transition reel) + PL/EN Pages players
 ├── README.md                     # this file
 ├── assets/
 │   ├── css/site.css              # dark cinematic design system, responsive
@@ -379,10 +382,10 @@ A single static page with hash navigation — no routing server needed, works on
 | Reference plates | 3 | `reference/` |
 | Key art | 1 | `cover/` |
 | **Total (`assets/img/`)** | **182** | |
-| Auto-linked act & scene media | 57 (+6 MP4) | `assets/media/acts/act-1…3/` (`45` + 6 MP4 / `7` / `5`; incl. `40` scene-linked Act I shots + 6 MP4 across Ep 1–3) |
+| Auto-linked act & scene media | 58 (+7 MP4) | `assets/media/acts/act-1…3/` (`46` + 7 MP4 / `7` / `5`; incl. `40` scene-linked Act I shots + 7 MP4 across Ep 1–3) |
 | Series logo proposals & boards | 41 | `assets/media/logos/` (selected Style #02 frameless pack: 4 dark + 8 true 32-bit RGBA transparent PNGs + 20 R1/R2 proposals + 9 composed boards incl. `board-09` RGBA showcase & Mega 20) |
-| Character casting sheets (Rounds 1 & 2) | 27 | `assets/media/characters/` (5 main heroes × 4 unified style candidates `896×1200` PNG: A `v01-painterly-ink`, B `v02-cinema-3d`, C `v03-arcane-painted`, D `v04-anime-europa` + 7 comparison & team lineup boards `board-char-01..07.jpg`) |
-| **Combined portfolio frames** | **307** (+6 MP4) | All full-resolution originals (`313` items in `catalog.html`) |
+| Character lock & casting (`Tusz 3D` + R1/R2) | 38 | `assets/media/characters/` (`ink3d/`: locked final **Tusz 3D** master portraits for Kuba/Mila/Antek/Nina matching Zosia `#06` + Zosia full-body, 90° profile, rear 3/4, laughter close-up + 3 production boards `board-ink3d-01..03.jpg`; plus R1/R2 archive of 20 `896×1200` PNGs & `board-char-01..07.jpg`) |
+| **Combined portfolio frames** | **319** (+7 MP4) | All full-resolution originals (`326` items in `catalog.html`) |
 
 **Design** — near-black surface (`#0a0c0f`), warm amber accent (`#e5a340`), teal secondary
 (`#4e9d95`), condensed display type over a neutral body face. Motion is limited to short, purposeful

@@ -1,13 +1,14 @@
 # WARSAW FIVE — Schemat animacji 2D/2.5D i publikacji wideo (`ANIMATION_WORKFLOW.md`)
 
 Powtarzalny przewodnik produkcyjny dla kolejnych testów i wycinków animacji z **istniejących** plansz projektu **WARSAW FIVE**.
-Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma spójność postaci i lokacji, chroni oryginalne rysunki przed deformacją, wymusza realny render + dekodowanie weryfikacyjne oraz końcową publikację na GitHub Pages.
+Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma spójność postaci i lokacji, chroni oryginalne rysunki przed deformacją, wymusza realny render + dekodowanie weryfikacyjne oraz końcową publikację na GitHub Pages.  
+**Rejestr wszystkich ważnych promptów:** [`PROMPTY.md`](PROMPTY.md) — gotowe komendy do czatu (fabularne 2.5D, pokaz zoomów i przejść bez fabuły, hybryda, poprawki, warunkowe I2V, sam deploy) + pułapki promptowe z QC. **Każdy nowy ważny prompt lub trwałą korektę użytkownika dopisuj do `PROMPTY.md` przed zamknięciem PR.**
 
 > **Preferowany tryb pracy (domyślny):** **1 spójna sekwencja 20–30 s z 5–10 istniejących plansz tego samego miejsca/ciągu**, autonomiczny wybór ujęć, deterministyczna animacja 2D/2.5D (kamera multiplane + warstwy + pose-safe puppet + FX środowiska + montaż + dźwięk), obowiązkowe klatki QA przed pełnym renderem i pełne dekodowanie gotowego MP4 przed oddaniem linku. **Nigdy** nie oddajemy samego planu, storyboardu albo niewykonanego kodu zamiast filmu.
 
 > **OBOWIĄZKOWA REGUŁA KOŃCOWA (zawsze na końcu każdego testu animacji):**
 > 1. **Wyrenderuj i zweryfikuj wideo** — finalny MP4 (1920×1080, 24 fps, H.264 + AAC, bez znaku wodnego) musi istnieć, przejść pełne dekodowanie FFmpeg (`-f null -`, exit 0) i OpenCV (`N/N` klatek), mieć pomierzony dźwięk (`ebur128`) oraz zapisane `verification.json` i `PROVENANCE` (kopie użytych masterów z identycznym SHA-256).
-> 2. **Załaduj animację na stronę** — dodaj stronę odtwarzacza PL/EN w folderze testu (dla Testu 02+: `ANIMATION_TEST/<NN>-<slug>/index.html`, z rozdziałami ujęć, storyboardem i linkami do raportu), dopisz test do hubu `ANIMATION_TEST/README.md` / `ANIMATION_TEST/index.html` (i ewentualnie przycisk w `#teasers` lub `#development` na `index.html`), zaktualizuj dziennik testów w sekcji 9 tego pliku. Upewnij się, że śledzona paczka Git mieści się **poniżej ~115 MB** (ciężkie bufory `layers/`, `previews/`, `audio/*.wav` wyklucz przez `.gitignore`).
+> 2. **Załaduj animację na stronę** — dodaj stronę odtwarzacza PL/EN w folderze testu (dla Testu 02+: `ANIMATION_TEST/<NN>-<slug>/index.html`, z rozdziałami ujęć, storyboardem i linkami do raportu), dopisz test do hubu `ANIMATION_TEST/README.md` / `ANIMATION_TEST/index.html` (i ewentualnie przycisk w `#teasers` lub `#development` na `index.html`), zaktualizuj dziennik testów w sekcji 9 tego pliku **oraz dopisz nowe ważne prompty / korekty briefu do [`PROMPTY.md`](PROMPTY.md)**. Upewnij się, że śledzona paczka Git mieści się **poniżej ~115 MB** (ciężkie bufory `layers/`, `previews/`, `audio/*.wav` wyklucz przez `.gitignore`).
 > 3. **Zawsze opublikuj na GitHub Pages** — zsynchronizuj gałąź z `origin/main` (`git merge origin/main`), przejdź walidację (`node tools/check_assets.mjs`, testy E2E jeśli dostępne, sprawdzenie wszystkich linków względnych), zrób **commit** na aktywną gałąź, **push**, otwórz **PR do `main`**, wykonaj **merge** (`gh pr merge <nr> --merge`), poczekaj aż workflow **`Deploy static content to Pages`** zakończy się statusem **`success`** (`gh run watch <run-id> --exit-status`), zweryfikuj żywy URL (`fetch_page`) i zwróć użytkownikowi linki:
 >    - Odtwarzacz testu: `https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/` (lub `.../ANIMATION_TEST/<NN>-<slug>/`)
 >    - Bezpośredni MP4: `https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/<ścieżka-do-mp4>`
@@ -18,18 +19,20 @@ Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma sp�
 
 ## 0. Gotowe komendy do czatu (szybkie wywołanie)
 
+Poniżej skróty do szybkiego wklejenia; **pełne, rozbudowane wersje promptów (A1–A9) wraz z indeksem szablonów graficznych i historią briefów są w [`PROMPTY.md`](PROMPTY.md)**.
+
 ```text
-# Nowy test — autonomiczny wybór najlepszej spójnej sekwencji (jak Test 01 i 03)
-Wg ANIMATION_WORKFLOW.md: Test 05 — wybierz najlepszy ciąg 20–30 s z istniejących plansz, zanimuj, QC, zweryfikuj i opublikuj na Pages + katalog + link.
+# Nowy test — autonomiczny wybór najlepszej spójnej sekwencji (jak Test 01, 03 i 04)
+Wg ANIMATION_WORKFLOW.md: Test 06 — wybierz najlepszy ciąg 20–30 s z istniejących plansz, zanimuj, QC, zweryfikuj i opublikuj na Pages + katalog + link.
 
-# Konkretna lokacja / odcinki (rekomendowane klastry: dachy Pragi, warsztat Kuby, piekarnia Jadwigi)
-Wg ANIMATION_WORKFLOW.md: Test 05 — dachy Pragi (odc. 4, 12), 25–30 s, muzyka + foley, QC, weryfikacja i deploy na Pages + katalog.
+# Pokaz czysto wizualny bez fabuły — same zoomy i przejścia (jak Test 05)
+Wg ANIMATION_WORKFLOW.md: Test 06 — podobny pokaz 28 s, same efekty zoom i przejścia, wybierz najciekawsze wizualnie nieużywane jeszcze plansze, fabuła nieważna; muzyka w rytmie przejść, QC, katalog i Pages.
 
-# Konkretne sceny / pliki wejściowe
-Wg ANIMATION_WORKFLOW.md: Test 05 — warsztat Kuby i kuchnia (location-kuba-workshop-praga-night → act1-ep02-ledger-drawer → scene-14-the-old-photograph → scene-13-the-kitchen-table), 28 s, spójne kostiumy, pages + katalog.
+# Konkretna lokacja / odcinki (rekomendowane klastry: dachy Pragi, warsztat Kuby, wnętrza „czwórki” z PR #24)
+Wg ANIMATION_WORKFLOW.md: Test 06 — warsztat Kuby i kuchnia (location-kuba-workshop-praga-night → act1-ep02-ledger-drawer → scene-14-the-old-photograph → scene-13-the-kitchen-table), 28 s, spójne kostiumy, pages + katalog.
 
 # Test z użyciem AI Image-to-Video WYŁĄCZNIE jeśli narzędzie/API jest realnie dostępne
-Wg ANIMATION_WORKFLOW.md: Test 06 — dachy Pragi (zmierzch → świt), 25 s; I2V tylko na ujęciach bez twarzy / dalekich sylwetkach i tylko jeśli nie deformuje stylu; reszta kamera + warstwy; pages + katalog.
+Wg ANIMATION_WORKFLOW.md: Test 07 — dachy Pragi (zmierzch → świt), 25 s; I2V tylko na ujęciach bez twarzy / dalekich sylwetkach i tylko jeśli nie deformuje stylu; reszta kamera + warstwy; pages + katalog.
 
 # Poprawka istniejącego testu (bez ruszania oryginałów w assets/**)
 Wg ANIMATION_WORKFLOW.md: popraw Test 01 — <co zmienić: timing / przejście / miks / kadr>, prerenderuj, zweryfikuj i wrzuć na pages.
@@ -275,3 +278,4 @@ Pełna mapa 10 klastrów: `ANIMATION_TEST/01_SOURCE_SELECTION/location_clusters.
 | **02 — The Unmapped Bridge** | #11, #16 | Odc. 1, sc. 01.05 — nocny tramwaj na moście ku widzowi (`a01-e01-s01-05`) | **6,00 s** (144 kl.) | 1 × 1600×672 | 1080p24 H.264 + AAC, zamrożona kamera, ruch tła/rekwizytów z pojedynczego kadru autora, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-unmapped-bridge/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1080p24.mp4) |
 | **03 — Stadion Narodowy / Druga mapa** | #17 | `LOC-02` Wisła → Brama 7 → tunel → balustrada → trybuny (ślad 41) → druga mapa → siatka ulic → świt (odc. 5, 8–10) | **28,00 s** (672 kl.) | 8 × 1600×672 | 1080p24 H.264 High BT.709 (VUI + kontener) + AAC 256k, **−15,3 LUFS / −1,8 dBTP / LRA 7,4 LU**, 34 cele fringe-RGBA (spoczynek MAE = 0/255), 5 przejść świetlnych (0 par SIFT), puppet latarki, MAE koloru 1,92/255, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/03-stadion-druga-mapa/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24.mp4) · [Raport](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/03-stadion-druga-mapa/06_REPORT/RAPORT_KONCOWY.md) |
 | **04 — Nocny tramwaj „Czwórka”** | #26 | `LOC-04` Miodowa (establishing) → wsiadanie → mapa → linka → 3 zakręty → kabina Wandy → most nad Wisłą → wiata-widmo (odc. 1, sc. 01) | **28,00 s** (672 kl.) | 8 × 1600×672 | 1080p24 H.264 High CRF 17 BT.709 (**SPS VUI 1/1/1** `trace_headers` + kontener) + AAC 256k, **−15,0 LUFS / −1,9 dBTP / LRA 6,5 LU**, 27 celów fringe-RGBA (spoczynek MAE = 0/255), 1 cut + 6 przejść świetlnych, puppet ramienia Kuby, deszcz w głębi, MAE koloru **1,97/255** (8 PNG), karta FILM w katalogu, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4) · [Raport](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/06_REPORT/RAPORT_KONCOWY.md) |
+| **05 — Warszawa w świetle (pokaz zoomów i przejść)** | #32 | Przekrojowy pokaz **bez fabuły**: metro 00:47 → schody → „Patelnia” → zegar PKiN → neon Pragi → piekarnia → śnieg → mgła Wisły → las anten → świt na dachu (0 plansz z Testów 01–04) | **28,00 s** (672 kl.) | 10 × 1600×672 | 1080p24 H.264 High **CRF 18** BT.709 (**SPS VUI 1/1/1**) + AAC 256k, **−15,2 LUFS / −1,9 dBTP / LRA 5,0 LU**, **90 BPM** (16 kl. = 1 beat), same zoomy `smootherstep` + **9 przejść** (zoom-through radial blur, luma-wipe, `anchor_glide` match-zoom PKiN/neon/mapa/słońce, whip-pan z overscanem, mgła, horyzont), MAE **2,29/255** (10 PNG), brzegi przejść **153/153 PASS**, karta FILM w katalogu, 0 AI | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4) · [Raport](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/06_REPORT/RAPORT_KONCOWY.md) |
