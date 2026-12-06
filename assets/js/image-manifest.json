@@ -639,6 +639,126 @@
     "width": 1600,
     "height": 672
   },
+  "keyframes/keyframe-11-the-fog-on-the-vistula.png": {
+    "src": "assets/img/keyframes/keyframe-11-the-fog-on-the-vistula.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-11-the-fog-on-the-vistula.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-11-the-fog-on-the-vistula@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-11-the-fog-on-the-vistula.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-12-the-midnight-bakery.png": {
+    "src": "assets/img/keyframes/keyframe-12-the-midnight-bakery.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-12-the-midnight-bakery.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-12-the-midnight-bakery@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-12-the-midnight-bakery.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-13-the-underpass-echo.png": {
+    "src": "assets/img/keyframes/keyframe-13-the-underpass-echo.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-13-the-underpass-echo.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-13-the-underpass-echo@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-13-the-underpass-echo.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-14-the-ghost-stop.png": {
+    "src": "assets/img/keyframes/keyframe-14-the-ghost-stop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-14-the-ghost-stop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-14-the-ghost-stop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-14-the-ghost-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-15-laps-before-six.png": {
+    "src": "assets/img/keyframes/keyframe-15-laps-before-six.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-15-laps-before-six.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-15-laps-before-six@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-15-laps-before-six.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-16-the-archive-ladders.png": {
+    "src": "assets/img/keyframes/keyframe-16-the-archive-ladders.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-16-the-archive-ladders.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-16-the-archive-ladders@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-16-the-archive-ladders.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-17-the-greenhouse-roof.png": {
+    "src": "assets/img/keyframes/keyframe-17-the-greenhouse-roof.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-17-the-greenhouse-roof.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-17-the-greenhouse-roof@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-17-the-greenhouse-roof.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-18-the-bricked-archway.png": {
+    "src": "assets/img/keyframes/keyframe-18-the-bricked-archway.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-18-the-bricked-archway.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-18-the-bricked-archway@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-18-the-bricked-archway.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-19-the-winter-peacock.png": {
+    "src": "assets/img/keyframes/keyframe-19-the-winter-peacock.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-19-the-winter-peacock.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-19-the-winter-peacock@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-19-the-winter-peacock.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-20-the-catwalk-above-the-city.png": {
+    "src": "assets/img/keyframes/keyframe-20-the-catwalk-above-the-city.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-20-the-catwalk-above-the-city.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-20-the-catwalk-above-the-city@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-20-the-catwalk-above-the-city.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-21-metro-last-train-gone.png": {
+    "src": "assets/img/keyframes/keyframe-21-metro-last-train-gone.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-21-metro-last-train-gone.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-21-metro-last-train-gone@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-21-metro-last-train-gone.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-22-the-extra-station.png": {
+    "src": "assets/img/keyframes/keyframe-22-the-extra-station.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-22-the-extra-station.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-22-the-extra-station@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-22-the-extra-station.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-23-gates-closing-at-centrum.png": {
+    "src": "assets/img/keyframes/keyframe-23-gates-closing-at-centrum.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-23-gates-closing-at-centrum.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-23-gates-closing-at-centrum@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-23-gates-closing-at-centrum.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-24-steps-into-the-patelnia.png": {
+    "src": "assets/img/keyframes/keyframe-24-steps-into-the-patelnia.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-24-steps-into-the-patelnia.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-24-steps-into-the-patelnia@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-24-steps-into-the-patelnia.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-25-the-pencil-moves-alone.png": {
+    "src": "assets/img/keyframes/keyframe-25-the-pencil-moves-alone.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-25-the-pencil-moves-alone.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-25-the-pencil-moves-alone@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-25-the-pencil-moves-alone.webp",
+    "width": 1600,
+    "height": 672
+  },
   "locations/location-bakery-interior-dawn.png": {
     "src": "assets/img/locations/location-bakery-interior-dawn.png",
     "thumb": "assets/thumbs/locations/location-bakery-interior-dawn.webp",
