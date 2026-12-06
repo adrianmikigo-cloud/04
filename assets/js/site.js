@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WARSAW FIVE — portfolio runtime
+   WARSAW MAP — portfolio runtime
    Vanilla ES module. Renders every section from assets/data/project.json and
    drives the navigation, filters and lightbox. No dependencies.
    ========================================================================== */
@@ -97,10 +97,10 @@ let RAW = null;
 
 const UI = {
   en: {
-    "meta.title": "WARSAW FIVE — Animated Series · Visual Development",
-    "meta.description": "WARSAW FIVE — an original animated series set in Warsaw. Character designs, location and environment art, scene illustrations and the full visual development package.",
+    "meta.title": "WARSAW MAP — Animated Series · Visual Development",
+    "meta.description": "WARSAW MAP — an original animated series set in Warsaw. Character designs, location and environment art, scene illustrations and the full visual development package.",
     "skip": "Skip to content",
-    "brand.aria": "WARSAW FIVE — home",
+    "brand.aria": "WARSAW MAP — home",
     "nav.aria": "Sections",
     "nav.menu": "Menu",
     "nav.characters": "Characters",
@@ -144,7 +144,7 @@ const UI = {
     "hero.pieces": "pieces of art",
     "overview.eyebrow": "The project",
     "overview.title": "A city that keeps a map of itself — and someone has been erasing it.",
-    "overview.p1": "<strong>WARSAW FIVE</strong> follows five teenagers from five different Warsaw districts who discover that the city is drawing a map of its own history. Every street they can name is on it; every street that was demolished is missing.",
+    "overview.p1": "<strong>WARSAW MAP</strong> follows five teenagers from five different Warsaw districts who discover that the city is drawing a map of its own history. Every street they can name is on it; every street that was demolished is missing.",
     "overview.p2": "This package is the complete visual development for the first season: five character designs with portraits and full-body turnaround poses, twenty-four painted locations, thirty-seven key scene illustrations — one for every key beat of the season — style explorations, concept art and a documented production process.",
     "fact.format": "Format",
     "fact.audience": "Audience",
@@ -317,10 +317,10 @@ const UI = {
     "act.sceneLink": "Ep {ep} · Sc. {sc}",
   },
   pl: {
-    "meta.title": "WARSAW FIVE — serial animowany · rozwój wizualny",
-    "meta.description": "WARSAW FIVE — oryginalny serial animowany osadzony w Warszawie. Projekty postaci, lokacje i scenografie, ilustracje scen oraz cały pakiet rozwoju wizualnego.",
+    "meta.title": "WARSAW MAP — serial animowany · rozwój wizualny",
+    "meta.description": "WARSAW MAP — oryginalny serial animowany osadzony w Warszawie. Projekty postaci, lokacje i scenografie, ilustracje scen oraz cały pakiet rozwoju wizualnego.",
     "skip": "Przejdź do treści",
-    "brand.aria": "WARSAW FIVE — strona główna",
+    "brand.aria": "WARSAW MAP — strona główna",
     "nav.aria": "Sekcje",
     "nav.menu": "Menu",
     "nav.characters": "Postacie",
@@ -364,7 +364,7 @@ const UI = {
     "hero.pieces": "dzieł sztuki",
     "overview.eyebrow": "Projekt",
     "overview.title": "Miasto, które trzyma własną mapę — a ktoś ją wymazuje.",
-    "overview.p1": "<strong>WARSAW FIVE</strong> opowiada o pięciorgu nastolatków z pięciu różnych dzielnic Warszawy, którzy odkrywają, że miasto rysuje mapę własnej historii. Każda ulica, którą potrafią nazwać, na niej jest; każdej ulicy, którą zburzono, na niej brakuje.",
+    "overview.p1": "<strong>WARSAW MAP</strong> opowiada o pięciorgu nastolatków z pięciu różnych dzielnic Warszawy, którzy odkrywają, że miasto rysuje mapę własnej historii. Każda ulica, którą potrafią nazwać, na niej jest; każdej ulicy, którą zburzono, na niej brakuje.",
     "overview.p2": "Ten pakiet to kompletny rozwój wizualny pierwszego sezonu: projekty pięciorga postaci z portretami i pozami obrotowymi całego ciała, dwadzieścia cztery namalowane lokacje, trzydzieści siedem kluczowych ilustracji scen — po jednej na każdy kluczowy beat sezonu — studia stylu, sztuka koncepcyjna i udokumentowany proces produkcji.",
     "fact.format": "Format",
     "fact.audience": "Widownia",
