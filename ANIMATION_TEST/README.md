@@ -4,6 +4,15 @@ Autonomiczny test animacji wykonany **wyłącznie z istniejących ilustracji pro
 
 > **Playbook kolejnych testów (gotowe komendy i pełny prompt startowy):** [`../ANIMATION_WORKFLOW.md`](../ANIMATION_WORKFLOW.md) — dokument bliźniaczy do `WORKFLOW.md` dla grafik.
 
+## Indeks testów animacji
+
+| Test | Lokacja / odcinki | Czas | Plansze | Odtwarzacz online | Repo |
+|---|---|---|---:|---|---|
+| **01 — Pokój map** (PR #13) | `LOC-01` Podwórko Śródmieście → Pokój map (odc. 6–7) | 28,00 s | 6 | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4) | ten katalog |
+| **02 — Stadion Narodowy / Druga mapa** | `LOC-02` Brama 7 → miska → druga mapa → świt (odc. 5, 8–10) | 28,00 s | 8 | [Odtwarzacz](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-stadion-druga-mapa/) · [MP4](https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24.mp4) | [`02-stadion-druga-mapa/`](02-stadion-druga-mapa/README.md) |
+
+---
+
 ## ★ Gotowy film (zweryfikowany)
 
 - **Online (GitHub Pages, odtwarzacz PL/EN + storyboard + raport):** https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/
