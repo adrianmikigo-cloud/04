@@ -130,9 +130,9 @@ const UI = {
     "logos.singlesLabel": "Standalone files & transparent RGBA PNGs (1376×768)",
     "logos.cat": "Logo proposals",
     "logos.dlRgba": "Download PNG · RGBA ↓",
-    "chars.eyebrow": "Final character selection · Round 1 · 5 heroes × 2 unified styles",
-    "chars.title": "Character casting sheets: The Five (#01–#10)",
-    "chars.sub": "Two cohesive visual directions locking Zosia, Kuba, Mila, Antek, and Nina into one shared world (eliminating the earlier photorealistic vs Pixar drift): Style A — Painterly Ink 2D/2.5D (#01–#05, 5/5 locked) and Style B — Stylized Cinema 3D (#06–#10; Mila, Antek & Nina pure 3D, Kuba #07 flagged for pure-3D regen in Round 2). Click any frame to inspect full-screen.",
+    "chars.eyebrow": "LOCKED STYLE: INK-3D (\"Tusz 3D\") · Final main cast, angles, expressions & archive",
+    "chars.title": "Character lock sheets: The Five — Final „Tusz 3D” + Zosia Bible",
+    "chars.sub": "Approved final rendering direction locked to Zosia #06 (sculpted 3D volume + tactile fabric weave + fine espresso hand-inked contours): unified master portraits for all 5 main heroes (5/5 PASS), panoramic height-scaled team lineup, before/after unification proof, and Production Bible #01 for Zosia (full-body, 90° profile, rear 3/4, joyful laughter close-up) — plus full Round 1 & 2 archive (#01–#20).",
     "chars.openSlider": "Open casting in slider →",
     "chars.boardsLabel": "Comparison sheets",
     "chars.singlesLabel": "Standalone character portraits (896×1200 PNG)",
@@ -348,9 +348,9 @@ const UI = {
     "logos.singlesLabel": "Pojedyncze pliki i wersje przezroczyste RGBA (1376×768)",
     "logos.cat": "Propozycje logo",
     "logos.dlRgba": "Pobierz PNG · RGBA ↓",
-    "chars.eyebrow": "Wybór ostatecznych postaci · Runda 1 · 5 bohaterów × 2 spójne style",
-    "chars.title": "Casting postaci: Główna Piątka (#01–#10)",
-    "chars.sub": "Dwa spójne kierunki wizualne ujednolicające Zosię, Kubę, Milę, Antka i Ninę w jednym świecie (koniec z rozjazdem fotorealizm vs Pixar): Wariant A — Malarski tusz 2D/2.5D (#01–#05, spójność 5/5) oraz Wariant B — Kinowe 3D painterly (#06–#10; Mila, Antek i Nina czyste 3D, Kuba #07 oznaczony do regeneracji w Rundzie 2). Kliknij dowolną grafikę, aby powiększyć.",
+    "chars.eyebrow": "ZABLOKOWANY STYL: TUSZ 3D · Ostateczna piątka, kąty, mimika i archiwum castingu",
+    "chars.title": "Ostateczne postacie: Główna Piątka — „Tusz 3D” + Biblia Zosi",
+    "chars.sub": "Wybrany kierunek ostateczny oparty na wzorcu Zosi #06 (aksamitny wolumen 3D + mikrofaktury tkanin + cienki kontur espresso): ujednolicone portrety master całej piątki (5/5 PASS), wspólna plansza ze skalą wzrostu, dowód ujednolicenia PRZED/PO oraz Biblia produkcyjna #01 dla Zosi (pełna sylwetka, profil 90°, tył 3/4, szczery śmiech) — poniżej pełne archiwum Rund 1 i 2 (#01–#20).",
     "chars.openSlider": "Otwórz casting w sliderze →",
     "chars.boardsLabel": "Plansze porównawcze",
     "chars.singlesLabel": "Pojedyncze portrety kandydatów (896×1200 PNG)",
@@ -1191,10 +1191,27 @@ function renderCharBoards() {
   }
   block.hidden = false;
   const pickTxt = (im, field) => (LANG === 'pl' ? (im[field + '_pl'] || im[field] || '') : (im[field] || im[field + '_pl'] || ''));
+  const boardPriority = (src) => {
+    const fn = (src || '').split('/').pop() || '';
+    const order = [
+      'board-ink3d-01-main-five-final.jpg',
+      'board-ink3d-03-zosia-production-bible.jpg',
+      'board-ink3d-02-before-after-unify.jpg',
+      'board-char-05-mega-all-20-matrix.jpg',
+      'board-char-06-team-lineups-4styles.jpg',
+      'board-char-04-round2-cd-lineup.jpg',
+      'board-char-07-closeups-by-hero.jpg',
+      'board-char-01-all-10-lineup.jpg',
+      'board-char-02-before-after-3row.jpg',
+      'board-char-03-side-by-side-pairs.jpg',
+    ];
+    const i = order.indexOf(fn);
+    return i >= 0 ? i : 99;
+  };
   const boards = list
     .map((im, idx) => ({ im, idx }))
     .filter((x) => x.im.isBoard)
-    .sort((a, b) => (b.im.added || '').localeCompare(a.im.added || '') || a.im.src.localeCompare(b.im.src));
+    .sort((a, b) => boardPriority(a.im.src) - boardPriority(b.im.src) || a.im.src.localeCompare(b.im.src));
   const singles = list
     .map((im, idx) => ({ im, idx }))
     .filter((x) => !x.im.isBoard)
