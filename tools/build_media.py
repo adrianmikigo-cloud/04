@@ -541,7 +541,10 @@ def main() -> int:
                 for p in LOGOS_ROOT.rglob("*")
                 if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in IMAGE_EXTS
             ),
-            key=lambda p: (0 if p.name.lower().startswith("board-") else 1, natural_key(rel(p))),
+            key=lambda p: (
+                0 if "mega" in p.name.lower() else (1 if p.name.lower().startswith("board-") else 2),
+                natural_key(rel(p)),
+            ),
         )
         # Share one batch UTC timestamp across newly created files without git history yet
         batch_fallback_ts = (
