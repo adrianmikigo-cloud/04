@@ -25,7 +25,7 @@ repository.
 ```
 WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
-├── catalog.html                  # auto-synced slider with descriptions, latest art & 4-mode visual catalog
+├── catalog.html                  # auto-synced slider with descriptions, latest art, dedicated videos section & 4-mode visual catalog
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
