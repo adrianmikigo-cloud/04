@@ -84,7 +84,7 @@ check('no runtime errors', errors.length === 0, errors.join(' | '));
 
 const data = JSON.parse(readFileSync(path.join(ROOT, 'assets/data/project.json'), 'utf8'));
 
-check('project title bound', document.body.textContent.includes('WARSAW FIVE') || html.includes('Warsaw'));
+check('project title bound', document.querySelector('.hero-logo')?.getAttribute('alt') === 'WARSAW MAP');
 const boundTagline = document.querySelector('[data-bind="tagline"]').textContent.trim();
 check('tagline injected from data', boundTagline === data.project.tagline, boundTagline);
 check('logline injected', document.querySelector('[data-bind="logline"]').textContent.includes('Warsaw'));

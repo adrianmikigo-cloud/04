@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WARSAW FIVE — Nocny tramwaj „Czwórka” · Test animacji 04 (28 s)</title>
+    <title>WARSAW MAP — Nocny tramwaj „Czwórka” · Test animacji 04 (28 s)</title>
     <meta
       name="description"
-      content="Test 04 animacji 2D/2.5D WARSAW FIVE (28 s, odc. 1, sc. 01): deszczowa Miodowa, wsiadanie do „czwórki”, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. 1080p24 H.264 BT.709 + AAC z 8 istniejących plansz."
+      content="Test 04 animacji 2D/2.5D WARSAW MAP (28 s, odc. 1, sc. 01): deszczowa Miodowa, wsiadanie do „czwórki”, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. 1080p24 H.264 BT.709 + AAC z 8 istniejących plansz."
     />
     <meta name="theme-color" content="#0a0c0f" />
     <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/04-nocny-tramwaj-czworka/" />
     <meta property="og:type" content="video.other" />
-    <meta property="og:title" content="WARSAW FIVE — Nocny tramwaj „Czwórka” · Test animacji 04" />
+    <meta property="og:title" content="WARSAW MAP — Nocny tramwaj „Czwórka” · Test animacji 04" />
     <meta
       property="og:description"
       content="28 s · 1920×1080 · 24 fps · odc. 1, sc. 01. Miodowa → drzwi → mapa → linka → 3 zakręty → Wanda → most nad Wisłą → wiata-widmo. Animacja 2.5D z 8 oryginalnych plansz projektu, autorska muzyka i foley."
@@ -141,11 +141,12 @@
       .sb-cap { margin: 0.6rem 0 0; color: var(--ink-mute); font-size: 0.84rem; }
       footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; color: var(--ink-mute); font-size: 0.82rem; }
     </style>
-  </head>
+  <link rel="stylesheet" href="../../assets/css/brand.css?v=20261206">
+</head>
   <body>
     <header class="topbar">
       <div class="wrap topbar-inner">
-        <a class="brand" href="../../">WARSAW <span>FIVE</span></a>
+        <a class="brand" href="../../"><img class="brand-logo" src="../../assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP"></a>
         <div class="top-actions">
           <a class="back-link" href="../../video.html">▶ Kino wideo / Video</a>
           <a class="back-link" href="../" data-i18n="hub">← Wszystkie testy animacji</a>
@@ -265,7 +266,7 @@
 
     <footer>
       <div class="wrap" data-i18n="footer">
-        WARSAW FIVE · Animation Test 04 · 2026-12-06 · Oryginalne ilustracje w assets/** pozostały niezmienione.
+        WARSAW MAP · Animation Test 04 · 2026-12-06 · Oryginalne ilustracje w assets/** pozostały niezmienione.
       </div>
     </footer>
 
@@ -323,7 +324,7 @@
             dPlaybook: "Playbook kolejnych animacji (ANIMATION_WORKFLOW.md)",
             sbTitle: "Storyboard z faktycznego renderu (16 klatek)",
             sbCap: "Kliknij planszę, aby otworzyć w pełnej rozdzielczości. Pojedyncze klatki 1920×1080: 03_STORYBOARD/frames/.",
-            footer: "WARSAW FIVE · Animation Test 04 · 2026-12-06 · Oryginalne ilustracje w assets/** pozostały niezmienione."
+            footer: "WARSAW MAP · Animation Test 04 · 2026-12-06 · Oryginalne ilustracje w assets/** pozostały niezmienione."
           },
           en: {
             hub: "← All animation tests",
@@ -376,7 +377,7 @@
             dPlaybook: "Animation workflow playbook (ANIMATION_WORKFLOW.md)",
             sbTitle: "Storyboard from the actual render (16 frames)",
             sbCap: "Click to open full resolution. Individual 1920×1080 frames: 03_STORYBOARD/frames/.",
-            footer: "WARSAW FIVE · Animation Test 04 · 2026-12-06 · Original artwork in assets/** left untouched."
+            footer: "WARSAW MAP · Animation Test 04 · 2026-12-06 · Original artwork in assets/** left untouched."
           }
         };
         function detectLang() {
@@ -394,8 +395,8 @@
           try { localStorage.setItem("wf-lang", lang); } catch (_) {}
           document.documentElement.lang = lang;
           document.title = lang === "pl"
-            ? "WARSAW FIVE — Nocny tramwaj „Czwórka” · Test animacji 04 (28 s)"
-            : "WARSAW FIVE — Night Tram Four · Animation Test 04 (28 s)";
+            ? "WARSAW MAP — Nocny tramwaj „Czwórka” · Test animacji 04 (28 s)"
+            : "WARSAW MAP — Night Tram Four · Animation Test 04 (28 s)";
           document.querySelectorAll("[data-i18n]").forEach((el) => {
             const k = el.getAttribute("data-i18n");
             if (STR[lang][k]) el.textContent = STR[lang][k];

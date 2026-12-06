@@ -1,12 +1,12 @@
 /* ==========================================================================
-   WARSAW FIVE — Interactive Slider & Visual Art Catalog (catalog.js)
+   WARSAW MAP — Interactive Slider & Visual Art Catalog (catalog.js)
    Auto-fed from assets/data/media-manifest.json, assets/data/project.json,
    and assets/js/image-manifest.json. Vanilla ES module, zero dependencies.
    ========================================================================== */
 
 const UI = {
   pl: {
-    'doc.title': 'WARSAW FIVE — Katalog grafik i slider · Nowe kadry',
+    'doc.title': 'WARSAW MAP — Katalog grafik i slider · Nowe kadry',
     'skip': 'Przejdź do treści',
     'brand.sub': 'Katalog & Slider',
     'nav.aria': 'Nawigacja katalogu',
@@ -144,7 +144,7 @@ const UI = {
     'error.load': 'Nie udało się wczytać danych katalogu. Odśwież stronę lub uruchom lokalny serwer HTTP.',
   },
   en: {
-    'doc.title': 'WARSAW FIVE — Visual Art Catalog & Slider · New Frames',
+    'doc.title': 'WARSAW MAP — Visual Art Catalog & Slider · New Frames',
     'skip': 'Skip to content',
     'brand.sub': 'Catalog & Slider',
     'nav.aria': 'Catalog navigation',

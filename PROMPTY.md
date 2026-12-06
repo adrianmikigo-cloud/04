@@ -207,3 +207,9 @@ Krótki zapis poleceń, które ukształtowały obecne prompty (pełna dokumentac
 > „wszystko co jest w galezi umiesc na pages i na strone catalog, strone glowna , wszystkie strony uaktualnic, zrobic oddzielny modul do samego wideo”
 
 Przy kolejnych publikacjach sprawdź zawartość gałęzi, manifesty, katalog, stronę główną, nawigację modułów oraz `video.html`. Nie kopiuj dużych plików wideo bez potrzeby; wersje i kopie oznaczaj jawnie.
+
+### Zmiana nazwy i logo — 2026-12-06
+
+> „strona zmienia nazwe na warsaw map, wstawiaj logo glowne na przezorczu gdzie to mozliwe”
+
+Nazwa strony i projektu to **WARSAW MAP**. Używaj zatwierdzonego przezroczystego logo `assets/media/logos/logo-en-02c-spire-transparent.png`; nie zmieniaj historycznych filmów ani ilustracji z wcześniejszą nazwą.
