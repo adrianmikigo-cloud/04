@@ -375,6 +375,86 @@
     "width": 1600,
     "height": 672
   },
+  "keyframes/keyframe-01-the-depot-at-dawn.png": {
+    "src": "assets/img/keyframes/keyframe-01-the-depot-at-dawn.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-01-the-depot-at-dawn.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-01-the-depot-at-dawn@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-01-the-depot-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-02-the-erased-street.png": {
+    "src": "assets/img/keyframes/keyframe-02-the-erased-street.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-02-the-erased-street.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-02-the-erased-street@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-02-the-erased-street.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-03-bikes-on-the-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-03-bikes-on-the-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-03-bikes-on-the-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-03-bikes-on-the-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-03-bikes-on-the-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-04-the-clock-face.png": {
+    "src": "assets/img/keyframes/keyframe-04-the-clock-face.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-04-the-clock-face.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-04-the-clock-face@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-04-the-clock-face.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-05-the-courtyard-neon.png": {
+    "src": "assets/img/keyframes/keyframe-05-the-courtyard-neon.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-05-the-courtyard-neon.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-05-the-courtyard-neon@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-05-the-courtyard-neon.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-06-the-escalator.png": {
+    "src": "assets/img/keyframes/keyframe-06-the-escalator.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-06-the-escalator.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-06-the-escalator@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-06-the-escalator.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-07-the-first-snow.png": {
+    "src": "assets/img/keyframes/keyframe-07-the-first-snow.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-07-the-first-snow.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-07-the-first-snow@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-07-the-first-snow.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-08-the-kiosk-at-midnight.png": {
+    "src": "assets/img/keyframes/keyframe-08-the-kiosk-at-midnight.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-08-the-kiosk-at-midnight.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-08-the-kiosk-at-midnight@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-08-the-kiosk-at-midnight.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-09-the-antenna-forest.png": {
+    "src": "assets/img/keyframes/keyframe-09-the-antenna-forest.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-09-the-antenna-forest.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-09-the-antenna-forest@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-09-the-antenna-forest.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-10-the-old-town-at-two.png": {
+    "src": "assets/img/keyframes/keyframe-10-the-old-town-at-two.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-10-the-old-town-at-two.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-10-the-old-town-at-two@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-10-the-old-town-at-two.webp",
+    "width": 1600,
+    "height": 672
+  },
   "locations/location-bakery-interior-dawn.png": {
     "src": "assets/img/locations/location-bakery-interior-dawn.png",
     "thumb": "assets/thumbs/locations/location-bakery-interior-dawn.webp",

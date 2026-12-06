@@ -238,6 +238,7 @@ const UI = {
     "cat.Locations": "Locations",
     "cat.Scenes": "Scenes",
     "cat.Backgrounds": "Backgrounds",
+    "cat.Keyframes": "Keyframes",
     "cat.Styles": "Styles",
     "cat.Concept art": "Concept art",
     "cat.Process": "Process",
@@ -407,6 +408,7 @@ const UI = {
     "cat.Locations": "Lokacje",
     "cat.Scenes": "Sceny",
     "cat.Backgrounds": "Tła",
+    "cat.Keyframes": "Kadry",
     "cat.Styles": "Style",
     "cat.Concept art": "Sztuka koncepcyjna",
     "cat.Process": "Proces",
@@ -1068,6 +1070,7 @@ function buildIndex() {
   DATA.locations.forEach((l) => push(l.file, l.name, l.district + ' · ' + l.role, 'Locations'));
   DATA.scenes.filter((s) => !s.pending).forEach((s) => push(s.file, s.title, s.act + ' · ' + s.caption, 'Scenes'));
   (DATA.backgrounds || []).forEach((i) => push(i.file, i.title, i.note, 'Backgrounds'));
+  (DATA.keyframes || []).forEach((i) => push(i.file, i.title, i.note, 'Keyframes'));
   (DATA.styles || []).forEach((i) => push(i.file || 'styles/' + i.id + '.png', i.title, i.note, 'Styles'));
   DATA.conceptArt
     .filter((i) => !i.pending)
