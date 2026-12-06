@@ -1,19 +1,19 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-06T14:36:35Z",
+  "lastAdded": "2026-12-06T14:49:42Z",
   "counts": {
-    "totalImages": 52,
-    "totalVideos": 1,
+    "totalImages": 56,
+    "totalVideos": 5,
     "linkedScenes": 6,
-    "linkedImages": 35,
-    "linkedVideos": 1,
+    "linkedImages": 39,
+    "linkedVideos": 5,
     "logos": 41,
     "logoBoards": 9,
     "characters": 27,
     "characterBoards": 7,
     "byAct": {
-      "1": 40,
+      "1": 44,
       "2": 7,
       "3": 5
     }
@@ -22,6 +22,21 @@
   "acts": {
     "1": {
       "images": [
+        {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "width": 1920,
+          "height": 1080,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
@@ -248,6 +263,51 @@
           "sceneNumber": "01",
           "shot": "15",
           "added": "2026-12-06T13:49:07Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.png",
+          "title": "Train on the Bridge — Watermark (poster)",
+          "title_pl": "Pociąg nad mostem — znak wodny (poster)",
+          "note": "Stem poster for the watermark variant — frame grabbed at logo-full visibility.",
+          "note_pl": "Poster stem dla wariantu ze znakiem wodnym — klatka ze stempla z pełną widocznością logo.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "16",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.png",
+          "title": "Train on the Bridge — Title Reveal (poster)",
+          "title_pl": "Pociąg nad mostem — napis tytułowy (poster)",
+          "note": "Stem poster for the title-reveal variant — frame grabbed at logo-full visibility.",
+          "note_pl": "Poster stem dla wariantu tytułowego — klatka z pełną widocznością logo.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "17",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
+          "title": "Train on the Bridge — End Card (poster)",
+          "title_pl": "Pociąg nad mostem — karta końcowa (poster)",
+          "note": "Stem poster for the end-card variant — frame grabbed just before the cut.",
+          "note_pl": "Poster stem dla wariantu karty końcowej — klatka tuż przed cięciem.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "18",
+          "added": "2026-12-06T14:38:17Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
@@ -590,6 +650,20 @@
       ],
       "videos": [
         {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
@@ -599,6 +673,48 @@
           "sceneNumber": "01",
           "shot": "05",
           "added": "2026-12-06T11:16:48Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.mp4",
+          "title": "Train on the Bridge — Watermark",
+          "title_pl": "Pociąg nad mostem — znak wodny",
+          "note": "User-supplied clip composited with the WARSAW MAP spire emblem (Style #02c, transparent RGBA) as a lower-third watermark with a soft shadow. Fade in 0.8 s, fade out before the end.",
+          "note_pl": "Klip dostarczony przez użytkownika, złożony z emblematem iglicy WARSAW MAP (styl #02c, przezroczysty RGBA) jako znak wodny w dolnym rogu — miękki cień, fade-in od 0,8 s, wyjście przed końcem.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "16",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.mp4",
+          "title": "Train on the Bridge — Title Reveal",
+          "title_pl": "Pociąg nad mostem — napis tytułowy",
+          "note": "User-supplied clip with the WARSAW MAP spire logo fading in centred over the tram as it crosses the unmapped bridge — the title-reveal cut.",
+          "note_pl": "Klip dostarczony przez użytkownika — logo WARSAW MAP przenika się pośrodku kadru, gdy tramwaj przejeżdża przez most-widmo; wersja tytułowa.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "17",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.mp4",
+          "title": "Train on the Bridge — End Card",
+          "title_pl": "Pociąg nad mostem — karta końcowa",
+          "note": "User-supplied clip that fades to black; the WARSAW MAP spire emblem blooms as the closing end card.",
+          "note_pl": "Klip dostarczony przez użytkownika ściemnia się do czerni; emblemat iglicy WARSAW MAP rozkwita jako zamykająca karta końcowa.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "18",
+          "added": "2026-12-06T14:38:17Z"
         }
       ]
     },
@@ -722,6 +838,21 @@
     "1": {
       "act": 1,
       "images": [
+        {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "width": 1920,
+          "height": 1080,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
@@ -924,6 +1055,51 @@
           "added": "2026-12-06T13:49:07Z"
         },
         {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.png",
+          "title": "Train on the Bridge — Watermark (poster)",
+          "title_pl": "Pociąg nad mostem — znak wodny (poster)",
+          "note": "Stem poster for the watermark variant — frame grabbed at logo-full visibility.",
+          "note_pl": "Poster stem dla wariantu ze znakiem wodnym — klatka ze stempla z pełną widocznością logo.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "16",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.png",
+          "title": "Train on the Bridge — Title Reveal (poster)",
+          "title_pl": "Pociąg nad mostem — napis tytułowy (poster)",
+          "note": "Stem poster for the title-reveal variant — frame grabbed at logo-full visibility.",
+          "note_pl": "Poster stem dla wariantu tytułowego — klatka z pełną widocznością logo.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "17",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
+          "title": "Train on the Bridge — End Card (poster)",
+          "title_pl": "Pociąg nad mostem — karta końcowa (poster)",
+          "note": "Stem poster for the end-card variant — frame grabbed just before the cut.",
+          "note_pl": "Poster stem dla wariantu karty końcowej — klatka tuż przed cięciem.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "18",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
           "title": "The Praga Stairwell Before Dawn",
           "title_pl": "Praska klatka przed świtem",
@@ -1001,6 +1177,20 @@
       ],
       "videos": [
         {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "poster": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
@@ -1010,6 +1200,48 @@
           "sceneNumber": "01",
           "shot": "05",
           "added": "2026-12-06T11:16:48Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.mp4",
+          "title": "Train on the Bridge — Watermark",
+          "title_pl": "Pociąg nad mostem — znak wodny",
+          "note": "User-supplied clip composited with the WARSAW MAP spire emblem (Style #02c, transparent RGBA) as a lower-third watermark with a soft shadow. Fade in 0.8 s, fade out before the end.",
+          "note_pl": "Klip dostarczony przez użytkownika, złożony z emblematem iglicy WARSAW MAP (styl #02c, przezroczysty RGBA) jako znak wodny w dolnym rogu — miękki cień, fade-in od 0,8 s, wyjście przed końcem.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "16",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.mp4",
+          "title": "Train on the Bridge — Title Reveal",
+          "title_pl": "Pociąg nad mostem — napis tytułowy",
+          "note": "User-supplied clip with the WARSAW MAP spire logo fading in centred over the tram as it crosses the unmapped bridge — the title-reveal cut.",
+          "note_pl": "Klip dostarczony przez użytkownika — logo WARSAW MAP przenika się pośrodku kadru, gdy tramwaj przejeżdża przez most-widmo; wersja tytułowa.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "17",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.mp4",
+          "title": "Train on the Bridge — End Card",
+          "title_pl": "Pociąg nad mostem — karta końcowa",
+          "note": "User-supplied clip that fades to black; the WARSAW MAP spire emblem blooms as the closing end card.",
+          "note_pl": "Klip dostarczony przez użytkownika ściemnia się do czerni; emblemat iglicy WARSAW MAP rozkwita jako zamykająca karta końcowa.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "18",
+          "added": "2026-12-06T14:38:17Z"
         }
       ]
     },
@@ -1443,6 +1675,21 @@
       "pattern": "a01-e01-s01-01-slug.png",
       "images": [
         {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "width": 1920,
+          "height": 1080,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
           "title": "Act1 e01 s01 05 the unmapped bridge",
           "width": 1600,
@@ -1633,9 +1880,68 @@
           "sceneNumber": "01",
           "shot": "15",
           "added": "2026-12-06T13:49:07Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.png",
+          "title": "Train on the Bridge — Watermark (poster)",
+          "title_pl": "Pociąg nad mostem — znak wodny (poster)",
+          "note": "Stem poster for the watermark variant — frame grabbed at logo-full visibility.",
+          "note_pl": "Poster stem dla wariantu ze znakiem wodnym — klatka ze stempla z pełną widocznością logo.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "16",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.png",
+          "title": "Train on the Bridge — Title Reveal (poster)",
+          "title_pl": "Pociąg nad mostem — napis tytułowy (poster)",
+          "note": "Stem poster for the title-reveal variant — frame grabbed at logo-full visibility.",
+          "note_pl": "Poster stem dla wariantu tytułowego — klatka z pełną widocznością logo.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "17",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
+          "title": "Train on the Bridge — End Card (poster)",
+          "title_pl": "Pociąg nad mostem — karta końcowa (poster)",
+          "note": "Stem poster for the end-card variant — frame grabbed just before the cut.",
+          "note_pl": "Poster stem dla wariantu karty końcowej — klatka tuż przed cięciem.",
+          "width": 1280,
+          "height": 720,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "18",
+          "added": "2026-12-06T14:38:17Z"
         }
       ],
       "videos": [
+        {
+          "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+          "title": "Night Tram Four — Animation Test 04 (28 s)",
+          "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+          "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+          "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+          "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "90",
+          "added": "2026-12-06T13:55:00Z"
+        },
         {
           "src": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4",
           "title": "Act1 e01 s01 05 the unmapped bridge",
@@ -1646,6 +1952,48 @@
           "sceneNumber": "01",
           "shot": "05",
           "added": "2026-12-06T11:16:48Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.mp4",
+          "title": "Train on the Bridge — Watermark",
+          "title_pl": "Pociąg nad mostem — znak wodny",
+          "note": "User-supplied clip composited with the WARSAW MAP spire emblem (Style #02c, transparent RGBA) as a lower-third watermark with a soft shadow. Fade in 0.8 s, fade out before the end.",
+          "note_pl": "Klip dostarczony przez użytkownika, złożony z emblematem iglicy WARSAW MAP (styl #02c, przezroczysty RGBA) jako znak wodny w dolnym rogu — miękki cień, fade-in od 0,8 s, wyjście przed końcem.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "16",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.mp4",
+          "title": "Train on the Bridge — Title Reveal",
+          "title_pl": "Pociąg nad mostem — napis tytułowy",
+          "note": "User-supplied clip with the WARSAW MAP spire logo fading in centred over the tram as it crosses the unmapped bridge — the title-reveal cut.",
+          "note_pl": "Klip dostarczony przez użytkownika — logo WARSAW MAP przenika się pośrodku kadru, gdy tramwaj przejeżdża przez most-widmo; wersja tytułowa.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "17",
+          "added": "2026-12-06T14:38:17Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.mp4",
+          "title": "Train on the Bridge — End Card",
+          "title_pl": "Pociąg nad mostem — karta końcowa",
+          "note": "User-supplied clip that fades to black; the WARSAW MAP spire emblem blooms as the closing end card.",
+          "note_pl": "Klip dostarczony przez użytkownika ściemnia się do czerni; emblemat iglicy WARSAW MAP rozkwita jako zamykająca karta końcowa.",
+          "poster": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "18",
+          "added": "2026-12-06T14:38:17Z"
         }
       ]
     },
@@ -2665,7 +3013,7 @@
       "group": "board",
       "width": 3000,
       "height": 2010,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/board-char-05-mega-all-20-matrix.jpg",
@@ -2680,7 +3028,7 @@
       "group": "board",
       "width": 3000,
       "height": 2940,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/board-char-06-team-lineups-4styles.jpg",
@@ -2695,7 +3043,7 @@
       "group": "board",
       "width": 3000,
       "height": 1940,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/board-char-07-closeups-by-hero.jpg",
@@ -2710,7 +3058,7 @@
       "group": "board",
       "width": 2420,
       "height": 3140,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-01-zosia-v01-painterly-ink.png",
@@ -2755,7 +3103,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-01-zosia-v04-anime-europa.png",
@@ -2770,7 +3118,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-02-kuba-v01-painterly-ink.png",
@@ -2815,7 +3163,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-02-kuba-v04-anime-europa.png",
@@ -2830,7 +3178,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-03-mila-v01-painterly-ink.png",
@@ -2875,7 +3223,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-03-mila-v04-anime-europa.png",
@@ -2890,7 +3238,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-04-antek-v01-painterly-ink.png",
@@ -2935,7 +3283,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-04-antek-v04-anime-europa.png",
@@ -2950,7 +3298,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-05-nina-v01-painterly-ink.png",
@@ -2995,7 +3343,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-05-nina-v04-anime-europa.png",
@@ -3010,7 +3358,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     }
   ],
   "latest": [
@@ -3027,7 +3375,7 @@
       "group": "board",
       "width": 3000,
       "height": 2010,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/board-char-05-mega-all-20-matrix.jpg",
@@ -3042,7 +3390,7 @@
       "group": "board",
       "width": 3000,
       "height": 2940,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/board-char-06-team-lineups-4styles.jpg",
@@ -3057,7 +3405,7 @@
       "group": "board",
       "width": 3000,
       "height": 1940,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/board-char-07-closeups-by-hero.jpg",
@@ -3072,7 +3420,7 @@
       "group": "board",
       "width": 2420,
       "height": 3140,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-01-zosia-v03-arcane-painted.png",
@@ -3087,7 +3435,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-01-zosia-v04-anime-europa.png",
@@ -3102,7 +3450,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-02-kuba-v03-arcane-painted.png",
@@ -3117,7 +3465,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-02-kuba-v04-anime-europa.png",
@@ -3132,7 +3480,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-03-mila-v03-arcane-painted.png",
@@ -3147,7 +3495,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-03-mila-v04-anime-europa.png",
@@ -3162,7 +3510,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-04-antek-v03-arcane-painted.png",
@@ -3177,7 +3525,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-04-antek-v04-anime-europa.png",
@@ -3192,7 +3540,7 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-05-nina-v03-arcane-painted.png",
@@ -3207,7 +3555,7 @@
       "group": "style-c",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
     },
     {
       "src": "assets/media/characters/char-05-nina-v04-anime-europa.png",
@@ -3222,7 +3570,52 @@
       "group": "style-d",
       "width": 896,
       "height": 1200,
-      "added": "2026-12-06T14:36:35Z"
+      "added": "2026-12-06T14:49:42Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-18-train-bridge-endcard.png",
+      "title": "Train on the Bridge — End Card (poster)",
+      "title_pl": "Pociąg nad mostem — karta końcowa (poster)",
+      "note": "Stem poster for the end-card variant — frame grabbed just before the cut.",
+      "note_pl": "Poster stem dla wariantu karty końcowej — klatka tuż przed cięciem.",
+      "width": 1280,
+      "height": 720,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "18",
+      "added": "2026-12-06T14:38:17Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-17-train-bridge-reveal.png",
+      "title": "Train on the Bridge — Title Reveal (poster)",
+      "title_pl": "Pociąg nad mostem — napis tytułowy (poster)",
+      "note": "Stem poster for the title-reveal variant — frame grabbed at logo-full visibility.",
+      "note_pl": "Poster stem dla wariantu tytułowego — klatka z pełną widocznością logo.",
+      "width": 1280,
+      "height": 720,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "17",
+      "added": "2026-12-06T14:38:17Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-16-train-bridge-bug.png",
+      "title": "Train on the Bridge — Watermark (poster)",
+      "title_pl": "Pociąg nad mostem — znak wodny (poster)",
+      "note": "Stem poster for the watermark variant — frame grabbed at logo-full visibility.",
+      "note_pl": "Poster stem dla wariantu ze znakiem wodnym — klatka ze stempla z pełną widocznością logo.",
+      "width": 1280,
+      "height": 720,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "16",
+      "added": "2026-12-06T14:38:17Z"
     },
     {
       "src": "assets/media/characters/board-char-01-all-10-lineup.jpg",
@@ -3418,6 +3811,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-06T14:11:16Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+      "title": "Night Tram Four — Animation Test 04 (28 s)",
+      "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s)",
+      "note": "28-second multi-angle 2.5D sequence from 8 existing plates (Ep. 1, Sc. 01): rainy stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop. Original procedural score & foley, zero AI frames.",
+      "note_pl": "28-sekundowa, wieloplanowa sekwencja 2.5D z 8 istniejących plansz (odc. 1, sc. 01): deszczowy przystanek, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most nad Wisłą i przystanek widmo. Autorska muzyka i foley proceduralne, 0 klatek AI.",
+      "width": 1920,
+      "height": 1080,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "90",
+      "added": "2026-12-06T13:55:00Z"
     },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-15-all-quiet.png",

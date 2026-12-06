@@ -70,5 +70,41 @@
     "title_pl": "Cisza na przedzie",
     "note": "The five stand at the front glass as the unmapped bridge surfaces from the fog — the held breath before everything changes.",
     "note_pl": "Piątka stoi przy szybie czołowej, gdy niewidziany na mapach most wynurza się z mgły — wstrzymany oddech przed zmianą wszystkiego."
+  },
+  "a01-e01-s01-16-train-bridge-bug.mp4": {
+    "title": "Train on the Bridge — Watermark",
+    "title_pl": "Pociąg nad mostem — znak wodny",
+    "note": "User-supplied clip composited with the WARSAW MAP spire emblem (Style #02c, transparent RGBA) as a lower-third watermark with a soft shadow. Fade in 0.8 s, fade out before the end.",
+    "note_pl": "Klip dostarczony przez użytkownika, złożony z emblematem iglicy WARSAW MAP (styl #02c, przezroczysty RGBA) jako znak wodny w dolnym rogu — miękki cień, fade-in od 0,8 s, wyjście przed końcem."
+  },
+  "a01-e01-s01-17-train-bridge-reveal.mp4": {
+    "title": "Train on the Bridge — Title Reveal",
+    "title_pl": "Pociąg nad mostem — napis tytułowy",
+    "note": "User-supplied clip with the WARSAW MAP spire logo fading in centred over the tram as it crosses the unmapped bridge — the title-reveal cut.",
+    "note_pl": "Klip dostarczony przez użytkownika — logo WARSAW MAP przenika się pośrodku kadru, gdy tramwaj przejeżdża przez most-widmo; wersja tytułowa."
+  },
+  "a01-e01-s01-18-train-bridge-endcard.mp4": {
+    "title": "Train on the Bridge — End Card",
+    "title_pl": "Pociąg nad mostem — karta końcowa",
+    "note": "User-supplied clip that fades to black; the WARSAW MAP spire emblem blooms as the closing end card.",
+    "note_pl": "Klip dostarczony przez użytkownika ściemnia się do czerni; emblemat iglicy WARSAW MAP rozkwita jako zamykająca karta końcowa."
+  },
+  "a01-e01-s01-16-train-bridge-bug.png": {
+    "title": "Train on the Bridge — Watermark (poster)",
+    "title_pl": "Pociąg nad mostem — znak wodny (poster)",
+    "note": "Stem poster for the watermark variant — frame grabbed at logo-full visibility.",
+    "note_pl": "Poster stem dla wariantu ze znakiem wodnym — klatka ze stempla z pełną widocznością logo."
+  },
+  "a01-e01-s01-17-train-bridge-reveal.png": {
+    "title": "Train on the Bridge — Title Reveal (poster)",
+    "title_pl": "Pociąg nad mostem — napis tytułowy (poster)",
+    "note": "Stem poster for the title-reveal variant — frame grabbed at logo-full visibility.",
+    "note_pl": "Poster stem dla wariantu tytułowego — klatka z pełną widocznością logo."
+  },
+  "a01-e01-s01-18-train-bridge-endcard.png": {
+    "title": "Train on the Bridge — End Card (poster)",
+    "title_pl": "Pociąg nad mostem — karta końcowa (poster)",
+    "note": "Stem poster for the end-card variant — frame grabbed just before the cut.",
+    "note_pl": "Poster stem dla wariantu karty końcowej — klatka tuż przed cięciem."
   }
 }
