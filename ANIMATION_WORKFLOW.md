@@ -1,13 +1,14 @@
 # WARSAW FIVE — Schemat animacji 2D/2.5D i publikacji wideo (`ANIMATION_WORKFLOW.md`)
 
 Powtarzalny przewodnik produkcyjny dla kolejnych testów i wycinków animacji z **istniejących** plansz projektu **WARSAW FIVE**.
-Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma spójność postaci i lokacji, chroni oryginalne rysunki przed deformacją, wymusza realny render + dekodowanie weryfikacyjne oraz końcową publikację na GitHub Pages.
+Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma spójność postaci i lokacji, chroni oryginalne rysunki przed deformacją, wymusza realny render + dekodowanie weryfikacyjne oraz końcową publikację na GitHub Pages.  
+**Rejestr wszystkich ważnych promptów:** [`PROMPTY.md`](PROMPTY.md) — gotowe komendy do czatu (fabularne 2.5D, pokaz zoomów i przejść bez fabuły, hybryda, poprawki, warunkowe I2V, sam deploy) + pułapki promptowe z QC. **Każdy nowy ważny prompt lub trwałą korektę użytkownika dopisuj do `PROMPTY.md` przed zamknięciem PR.**
 
 > **Preferowany tryb pracy (domyślny):** **1 spójna sekwencja 20–30 s z 5–10 istniejących plansz tego samego miejsca/ciągu**, autonomiczny wybór ujęć, deterministyczna animacja 2D/2.5D (kamera multiplane + warstwy + pose-safe puppet + FX środowiska + montaż + dźwięk), obowiązkowe klatki QA przed pełnym renderem i pełne dekodowanie gotowego MP4 przed oddaniem linku. **Nigdy** nie oddajemy samego planu, storyboardu albo niewykonanego kodu zamiast filmu.
 
 > **OBOWIĄZKOWA REGUŁA KOŃCOWA (zawsze na końcu każdego testu animacji):**
 > 1. **Wyrenderuj i zweryfikuj wideo** — finalny MP4 (1920×1080, 24 fps, H.264 + AAC, bez znaku wodnego) musi istnieć, przejść pełne dekodowanie FFmpeg (`-f null -`, exit 0) i OpenCV (`N/N` klatek), mieć pomierzony dźwięk (`ebur128`) oraz zapisane `verification.json` i `PROVENANCE` (kopie użytych masterów z identycznym SHA-256).
-> 2. **Załaduj animację na stronę** — dodaj stronę odtwarzacza PL/EN w folderze testu (dla Testu 02+: `ANIMATION_TEST/<NN>-<slug>/index.html`, z rozdziałami ujęć, storyboardem i linkami do raportu), dopisz test do hubu `ANIMATION_TEST/README.md` / `ANIMATION_TEST/index.html` (i ewentualnie przycisk w `#teasers` lub `#development` na `index.html`), zaktualizuj dziennik testów w sekcji 9 tego pliku. Upewnij się, że śledzona paczka Git mieści się **poniżej ~115 MB** (ciężkie bufory `layers/`, `previews/`, `audio/*.wav` wyklucz przez `.gitignore`).
+> 2. **Załaduj animację na stronę** — dodaj stronę odtwarzacza PL/EN w folderze testu (dla Testu 02+: `ANIMATION_TEST/<NN>-<slug>/index.html`, z rozdziałami ujęć, storyboardem i linkami do raportu), dopisz test do hubu `ANIMATION_TEST/README.md` / `ANIMATION_TEST/index.html` (i ewentualnie przycisk w `#teasers` lub `#development` na `index.html`), zaktualizuj dziennik testów w sekcji 9 tego pliku **oraz dopisz nowe ważne prompty / korekty briefu do [`PROMPTY.md`](PROMPTY.md)**. Upewnij się, że śledzona paczka Git mieści się **poniżej ~115 MB** (ciężkie bufory `layers/`, `previews/`, `audio/*.wav` wyklucz przez `.gitignore`).
 > 3. **Zawsze opublikuj na GitHub Pages** — zsynchronizuj gałąź z `origin/main` (`git merge origin/main`), przejdź walidację (`node tools/check_assets.mjs`, testy E2E jeśli dostępne, sprawdzenie wszystkich linków względnych), zrób **commit** na aktywną gałąź, **push**, otwórz **PR do `main`**, wykonaj **merge** (`gh pr merge <nr> --merge`), poczekaj aż workflow **`Deploy static content to Pages`** zakończy się statusem **`success`** (`gh run watch <run-id> --exit-status`), zweryfikuj żywy URL (`fetch_page`) i zwróć użytkownikowi linki:
 >    - Odtwarzacz testu: `https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/` (lub `.../ANIMATION_TEST/<NN>-<slug>/`)
 >    - Bezpośredni MP4: `https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/<ścieżka-do-mp4>`
@@ -17,6 +18,8 @@ Bliźniaczy dokument do [`WORKFLOW.md`](WORKFLOW.md) (paczki grafik): trzyma sp�
 ---
 
 ## 0. Gotowe komendy do czatu (szybkie wywołanie)
+
+Poniżej skróty do szybkiego wklejenia; **pełne, rozbudowane wersje promptów (A1–A9) wraz z indeksem szablonów graficznych i historią briefów są w [`PROMPTY.md`](PROMPTY.md)**.
 
 ```text
 # Nowy test — autonomiczny wybór najlepszej spójnej sekwencji (jak Test 01, 03 i 04)
