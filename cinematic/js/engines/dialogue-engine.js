@@ -1,11 +1,7 @@
+import { matchesRelationshipConditions } from './relationship-engine.js?v=2';
 function matches(when, state) {
   for (const [key, value] of Object.entries(when?.flags || {})) if (state.flags[key] !== value) return false;
-  for (const [id, bound] of Object.entries(when?.relationships || {})) {
-    const current=state.relationships[id]||0;
-    if(bound.min!==undefined&&current<bound.min)return false;
-    if(bound.max!==undefined&&current>bound.max)return false;
-    if(bound.equals!==undefined&&current!==bound.equals)return false;
-  }
+  if(!matchesRelationshipConditions(when?.relationships,state))return false;
   return true;
 }
 export function resolveDialogue(scene,state) {

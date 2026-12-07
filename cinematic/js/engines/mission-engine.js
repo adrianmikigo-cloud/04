@@ -1,4 +1,5 @@
 import { objectiveProgress } from './state-engine.js?v=2';
+import { meetsRelationship } from './relationship-engine.js?v=2';
 export function isMissionUnlocked(missionId, world, state) {
   if (state.unlockedMissions.includes(missionId)) return true;
   const mission = world.missions[missionId], gate = mission?.unlockWhen;

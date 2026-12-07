@@ -70,6 +70,37 @@ test('dialogue reacts to deductions and a solved board unlocks the evidence-base
   assert.equal(canChoose(special,state,world),false);state.flags.deduction_timing=true;
   assert.equal(canChoose(special,state,world),true);
 });
+test('side objectives track relationship thresholds and evidence choices', () => {
+  const state=createInitialState();state.missionId='archive';state.relationships.halina=1;state.flags.archive_evidence='map';
+  const archive=world.missions.archive;
+  assert.equal(getObjectives(archive,state).find(item=>item.id==='archive-trust').done,false);
+  state.relationships.halina=2;
+  assert.equal(getObjectives(archive,state).find(item=>item.id==='archive-trust').done,true);
+  assert.equal(getObjectives(archive,state).find(item=>item.id==='archive-copy').done,true);
+});
+test('relationship side objectives unlock alternate finales that record real outcomes', () => {
+  const state=createInitialState();state.missionId='dawn';state.sceneIndex=1;state.flags={route:'archive',archive_evidence:'map',future_date:true};state.relationships.halina=1;
+  const engine=new StoryEngine(world,state),choices=world.missions.dawn.scenes[1].choices;
+  const archiveChoice=choices.find(choice=>choice.id==='archive-record');
+  assert.equal(canChoose(archiveChoice,engine.state,world),false);
+  engine.state.relationships.halina=2;
+  assert.equal(canChoose(archiveChoice,engine.state,world),true);
+  assert.equal(engine.choose(archiveChoice),true);
+  assert.equal(engine.state.flags.final_choice,'archive-record');
+  assert.ok(engine.state.completedMissions.includes('dawn'));
+  assert.ok(engine.state.inventory.includes('Ujawniony rejestr'));
+
+  const depotState=createInitialState();depotState.missionId='dawn';depotState.sceneIndex=1;depotState.flags={route:'depot',token_on_tracks:true};depotState.relationships.kuba=2;
+  const depotEngine=new StoryEngine(world,depotState),workshop=choices.find(choice=>choice.id==='workshop-ledger');
+  assert.equal(canChoose(workshop,depotEngine.state,world),true);
+  depotEngine.choose(workshop);assert.equal(depotEngine.state.flags.final_choice,'workshop-ledger');
+  assert.ok(depotEngine.state.inventory.includes('Księga warsztatowa'));
+});
+test('final dialogue reacts to the relationship earned through optional tasks', () => {
+  const scene=world.missions.dawn.scenes[1],state=createInitialState();
+  state.flags={route:'archive',archive_evidence:'map',future_date:true};state.relationships.halina=2;
+  assert.match(resolveDialogue(scene,state).text,/oryginalny rejestr/);
+});
 test('save is versioned, reloadable, and migrates the previous game key', () => {
   const memory = new Map();
   globalThis.localStorage = { getItem:key=>memory.get(key)||null, setItem:(key,value)=>memory.set(key,value), removeItem:key=>memory.delete(key) };
