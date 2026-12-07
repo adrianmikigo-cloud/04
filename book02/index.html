@@ -27,6 +27,7 @@
     />
 
     <link rel="stylesheet" href="css/book.css?v=202612061" />
+    <link rel="stylesheet" href="css/game.css?v=20261207" />
   <link rel="stylesheet" href="../assets/css/brand.css?v=20261206">
 </head>
   <body>
@@ -59,6 +60,9 @@
       </div>
 
       <div class="topbar-right">
+        <button class="tool-btn game-launch-btn" id="btnGame" aria-haspopup="dialog" title="Uruchom interaktywną opowieść">
+          <span aria-hidden="true">✦</span><span class="tool-lbl">Gra</span>
+        </button>
         <button class="tool-btn" id="btnToc" aria-expanded="false" aria-controls="tocDrawer" title="Spis treści (T)">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h12M3 9h9M3 13.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <span class="tool-lbl">Spis</span>
@@ -211,6 +215,32 @@
         <a href="../catalog.html?source=characters&deck=characters">Katalog &amp; Tusz 3D →</a>
       </div>
     </aside>
+
+    <!-- ================= INTERACTIVE STORY GAME ================= -->
+    <section class="story-game" id="storyGame" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-describedby="gameText" hidden>
+      <div class="story-game-backdrop" data-game-close></div>
+      <article class="story-game-panel">
+        <header class="story-game-header">
+          <div><p class="story-game-kicker">WARSAW MAP · OPOWIEŚĆ INTERAKTYWNA</p><h2 id="gameTitle">Ulica, której nie ma</h2></div>
+          <button class="story-game-close" id="gameClose" type="button" aria-label="Zamknij grę">×</button>
+        </header>
+        <div class="story-game-progress" aria-label="Postęp opowieści"><span id="gameProgress"></span></div>
+        <p class="story-game-scene" id="gameScene"></p>
+        <div class="story-game-copy" id="gameText" aria-live="polite"></div>
+        <div class="story-game-audio">
+          <span class="story-game-audio-label">GŁOS OPOWIEŚCI</span>
+          <audio id="gameAudio" controls preload="none"></audio>
+          <label for="gameRate">Tempo / ton</label>
+          <select id="gameRate" aria-label="Tempo i wysokość głosu">
+            <option value="0.82">Niski, wolniejszy</option>
+            <option value="0.9" selected>Niski, spokojny</option>
+            <option value="1">Naturalny</option>
+          </select>
+        </div>
+        <div class="story-game-choices" id="gameChoices"></div>
+        <footer class="story-game-footer"><span id="gameStatus">Twoje wybory zmienią bieg opowieści.</span><button type="button" id="gameRestart">Zacznij od początku</button></footer>
+      </article>
+    </section>
 
     <!-- ================= HOTSPOT NOTE POPOVER ================= -->
     <div class="note-popover" id="notePopover" role="dialog" aria-live="polite" hidden>
