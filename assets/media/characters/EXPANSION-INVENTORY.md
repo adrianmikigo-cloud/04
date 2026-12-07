@@ -404,6 +404,23 @@ Stan arcane poz: Zosia/Kuba/Mila po 16/22, Antek/Nina 15/22. Następne: retry An
 
 Stan arcane poz: Zosia/Kuba/Mila po 18/22, Antek/Nina 17/22 (88/110). Następne: arm-extended Antek+Nina, pointing-direction ×5, holding-object ×3.
 
+#### Batch 17 (2026-12-07) — poses ARCANE: arm-extended Antek+Nina + pointing-direction (×5) + holding-object (×3) = 20/postać (Antek/Nina 19)
+
+| Plik | QC |
+|---|---|
+| Antek arm-extended arcane | ✅ PASS |
+| Nina arm-extended arcane | ✅ PASS |
+| Zosia pointing-direction arcane | ✅ PASS |
+| Kuba pointing-direction arcane | ✅ PASS |
+| Mila pointing-direction arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek pointing-direction arcane | ✅ PASS |
+| Nina pointing-direction arcane | ✅ PASS |
+| Zosia holding-object arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa + torba |
+| Kuba holding-object arcane | ✅ PASS |
+| Mila holding-object arcane | ✅ PASS |
+
+Stan arcane poz: Zosia/Kuba/Mila po 20/22, Antek/Nina 19/22 (98/110). Następne: holding-object Antek+Nina, lifting-object ×5, asymmetrical-pose ×3.
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
