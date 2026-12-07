@@ -43,8 +43,10 @@
   }
   function select(label, path, value, options) {
     const opts = options.map(o => {
-      const v = typeof o === 'string' ? o : o.value;
-      const l = typeof o === 'string' ? o : o.label;
+      let v, l;
+      if (typeof o === 'string') { v = o; l = o; }
+      else if (typeof o === 'number') { v = o; l = String(o); }
+      else { v = o.value; l = o.label; }
       return `<option value="${esc(v)}"${v == value ? ' selected' : ''}>${esc(l)}</option>`;
     }).join('');
     return `<div class="field">
@@ -150,6 +152,13 @@
         ${color('Text', key, 'textColor', m.textColor)}
         ${color('Active item', key, 'activeColor', m.activeColor)}
       </div>
+      <div class="sub-head">Menu behavior</div>
+      ${select('Display mode', key + '.display', m.display, UWM.DISPLAY_MODES)}
+      <div class="bg-toggles">
+        ${checkbox('Collapsible (fold/unfold)', key + '.collapsible', m.collapsible)}
+        ${checkbox('Auto-hide', key + '.autoHide', m.autoHide)}
+        ${checkbox('Slide-out on click', key + '.slideOut', m.slideOut)}
+      </div>
       <div class="bg-toggles">
         ${checkbox('Hover effects', key + '.hover', m.hover)}
         ${checkbox('Borders', key + '.borders', m.borders)}
@@ -178,8 +187,12 @@
 
     /* ---- 1. Main layout ---- */
     const ml = c.mainLayout;
-    html += section('layout', '② Main layout', 'Structural grid and spacing for the main content area.',
-      range('Number of columns', 'mainLayout.columns', ml.columns, 1, 12, 1, 'cols') +
+    html += section('layout', '② Main layout', 'Multi-column grid and spacing. Column counts are set independently for desktop, tablet and mobile.',
+      select('Columns — desktop', 'mainLayout.columns', ml.columns, UWM.COLUMN_OPTIONS) +
+      select('Columns — tablet', 'mainLayout.columnsTablet', ml.columnsTablet, UWM.COLUMN_OPTIONS) +
+      select('Columns — mobile', 'mainLayout.columnsMobile', ml.columnsMobile, UWM.COLUMN_OPTIONS) +
+      select('Column ratio', 'mainLayout.columnRatio', ml.columnRatio, UWM.COLUMN_RATIOS) +
+      number('Column gap', 'mainLayout.columnGap', ml.columnGap, 0, 80, 2, 'px') +
       select('Main content width', 'mainLayout.mainContentWidth', ml.mainContentWidth, ['container','wide','full']) +
       number('Maximum content width', 'mainLayout.maxContentWidth', ml.maxContentWidth, 400, 2400, 10, 'px') +
       select('Sidebar position', 'mainLayout.sidebarPosition', ml.sidebarPosition, ['left','right','both','none']) +
@@ -212,7 +225,7 @@
 
     /* ---- 4. Sidebars ---- */
     const sb = c.sidebars;
-    html += section('sidebars', '⑤ Sidebars', 'Left and right sidebar configuration.',
+    html += section('sidebars', '⑤ Sidebars', 'Edge-positioned sidebar menus with fold, icon-only, auto-hide and slide-out behaviors.',
       `<div class="bg-editor"><div class="bg-head"><strong>Left sidebar</strong>
         <label class="check-row inline"><input type="checkbox" class="ctrl-check" data-sidebar="left" data-spprop="enabled" ${sb.left.enabled ? 'checked' : ''}/><span>Enabled</span></label>
       </div>
@@ -220,9 +233,15 @@
         ${number('Width', 'sidebars.left.width', sb.left.width, 120, 600, 10, 'px')}
         ${number('Sections', 'sidebars.left.sections', sb.left.sections, 0, 20)}
         ${select('Position', 'sidebars.left.position', sb.left.position, ['left','right'])}
+        ${select('Display mode', 'sidebars.left.display', sb.left.display, UWM.DISPLAY_MODES)}
       </div>
       ${backgroundEditor('Left background', 'left', sb.left.background)}
-      ${checkbox('Sticky', 'sidebars.left.sticky', sb.left.sticky)}
+      <div class="bg-toggles">
+        ${checkbox('Collapsible (fold/unfold)', 'sidebars.left.collapsible', sb.left.collapsible)}
+        ${checkbox('Auto-hide', 'sidebars.left.autoHide', sb.left.autoHide)}
+        ${checkbox('Slide-out on click', 'sidebars.left.slideOut', sb.left.slideOut)}
+        ${checkbox('Sticky', 'sidebars.left.sticky', sb.left.sticky)}
+      </div>
       </div>
       <div class="bg-editor"><div class="bg-head"><strong>Right sidebar</strong>
         <label class="check-row inline"><input type="checkbox" class="ctrl-check" data-sidebar="right" data-spprop="enabled" ${sb.right.enabled ? 'checked' : ''}/><span>Enabled</span></label>
@@ -231,9 +250,15 @@
         ${number('Width', 'sidebars.right.width', sb.right.width, 120, 600, 10, 'px')}
         ${number('Sections', 'sidebars.right.sections', sb.right.sections, 0, 20)}
         ${select('Position', 'sidebars.right.position', sb.right.position, ['left','right'])}
+        ${select('Display mode', 'sidebars.right.display', sb.right.display, UWM.DISPLAY_MODES)}
       </div>
       ${backgroundEditor('Right background', 'right', sb.right.background)}
-      ${checkbox('Sticky', 'sidebars.right.sticky', sb.right.sticky)}
+      <div class="bg-toggles">
+        ${checkbox('Collapsible (fold/unfold)', 'sidebars.right.collapsible', sb.right.collapsible)}
+        ${checkbox('Auto-hide', 'sidebars.right.autoHide', sb.right.autoHide)}
+        ${checkbox('Slide-out on click', 'sidebars.right.slideOut', sb.right.slideOut)}
+        ${checkbox('Sticky', 'sidebars.right.sticky', sb.right.sticky)}
+      </div>
       </div>`, false);
 
     /* ---- 5. Footer ---- */
@@ -353,6 +378,42 @@
       checkbox('MODE 3 — Full modification', 'mode.fullModification', md.fullModification, 'Apply both structural and visual modifications.') +
       `<p class="note" id="modeSummary"></p>`, true);
 
+    /* ---- 11. Layout Editor (consolidated admin panel) ---- */
+    html += section('editor', '⑫ Layout Editor', 'Consolidated control panel for the whole page structure: menu visibility, panel widths, header, columns, container and spacing.',
+      `<div class="sub-head">Menu visibility</div>
+      <div class="bg-toggles">
+        ${checkbox('Top menu', 'menus.topHorizontal.enabled', c.menus.topHorizontal.enabled)}
+        ${checkbox('Left menu', 'menus.leftVertical.enabled', c.menus.leftVertical.enabled)}
+        ${checkbox('Right menu', 'menus.rightVertical.enabled', c.menus.rightVertical.enabled)}
+        ${checkbox('Bottom menu', 'menus.bottomFixed.enabled', c.menus.bottomFixed.enabled)}
+        ${checkbox('Footer', 'footer.enabled', c.footer.enabled)}
+      </div>
+      <div class="sub-head">Panel widths & header</div>
+      <div class="bg-grid">
+        ${number('Left sidebar width', 'sidebars.left.width', c.sidebars.left.width, 120, 600, 10, 'px')}
+        ${number('Right sidebar width', 'sidebars.right.width', c.sidebars.right.width, 120, 600, 10, 'px')}
+        ${number('Header height', 'header.height', c.header.height, 40, 200, 2, 'px')}
+        ${number('Footer height', 'footer.height', c.footer.height, 80, 600, 4, 'px')}
+      </div>
+      <div class="sub-head">Columns & container</div>
+      <div class="bg-grid">
+        ${select('Columns — desktop', 'mainLayout.columns', c.mainLayout.columns, UWM.COLUMN_OPTIONS)}
+        ${select('Columns — tablet', 'mainLayout.columnsTablet', c.mainLayout.columnsTablet, UWM.COLUMN_OPTIONS)}
+        ${select('Columns — mobile', 'mainLayout.columnsMobile', c.mainLayout.columnsMobile, UWM.COLUMN_OPTIONS)}
+        ${select('Column ratio', 'mainLayout.columnRatio', c.mainLayout.columnRatio, UWM.COLUMN_RATIOS)}
+        ${number('Column gap', 'mainLayout.columnGap', c.mainLayout.columnGap, 0, 80, 2, 'px')}
+        ${select('Container width', 'mainLayout.mainContentWidth', c.mainLayout.mainContentWidth, ['container','wide','full'])}
+        ${number('Max content width', 'mainLayout.maxContentWidth', c.mainLayout.maxContentWidth, 400, 2400, 10, 'px')}
+        ${select('Content alignment', 'mainLayout.mainContentAlignment', c.mainLayout.mainContentAlignment, ['start','center','end','stretch'])}
+      </div>
+      <div class="sub-head">Spacing & visibility</div>
+      <div class="bg-grid">
+        ${number('Container spacing', 'mainLayout.containerSpacing', c.mainLayout.containerSpacing, 0, 80, 2, 'px')}
+        ${number('Internal spacing', 'mainLayout.internalSpacing', c.mainLayout.internalSpacing, 0, 80, 2, 'px')}
+        ${number('External spacing', 'mainLayout.externalSpacing', c.mainLayout.externalSpacing, 0, 120, 2, 'px')}
+        ${select('Sidebar position', 'mainLayout.sidebarPosition', c.mainLayout.sidebarPosition, ['left','right','both','none'])}
+      </div>`, true);
+
     container.innerHTML = html;
     updateModeSummary();
   }
@@ -396,6 +457,7 @@
       let val;
       if (t.type === 'checkbox') val = t.checked;
       else if (t.type === 'number' || t.type === 'range') val = t.value === '' ? 0 : Number(t.value);
+      else if (t.tagName === 'SELECT' && /^\d+$/.test(t.value)) val = Number(t.value);
       else val = t.value;
       setByPath(c, path, val);
       // sync range label

@@ -68,7 +68,8 @@ check('config loaded', !!UWM.config && !!UWM.config.mainLayout);
 
 /* ---- sections ---- */
 const sections = doc.querySelectorAll('#configPanel .cfg-section');
-check('11 config sections rendered', sections.length === 11, 'got ' + sections.length);
+check('12 config sections rendered', sections.length === 12, 'got ' + sections.length);
+check('Layout Editor section present', !!doc.getElementById('cfg-editor'));
 
 /* ---- presets ---- */
 const layoutChips = doc.querySelectorAll('#layoutChips .chip');
@@ -98,10 +99,22 @@ check('prompt mentions repository', prompt0.includes('adrianmikigo-cloud/adrianm
 /* ---- control binding: change columns and verify prompt updates ---- */
 const colsInput = doc.querySelector('[data-bind="mainLayout.columns"]');
 check('columns control exists', !!colsInput);
-colsInput.value = '7';
-colsInput.dispatchEvent(new window.Event('input', { bubbles: true }));
-check('columns updated in config', UWM.config.mainLayout.columns === 7, 'got ' + UWM.config.mainLayout.columns);
-check('prompt reflects new columns', doc.getElementById('promptText').value.includes('Number of columns: 7'));
+colsInput.value = '8';
+colsInput.dispatchEvent(new window.Event('change', { bubbles: true }));
+check('columns updated in config', UWM.config.mainLayout.columns === 8, 'got ' + UWM.config.mainLayout.columns);
+check('prompt reflects new columns', doc.getElementById('promptText').value.includes('Columns — desktop: 8'));
+
+/* ---- per-breakpoint columns ---- */
+const tabCols = doc.querySelector('[data-bind="mainLayout.columnsTablet"]');
+tabCols.value = '4';
+tabCols.dispatchEvent(new window.Event('change', { bubbles: true }));
+check('tablet columns updated', UWM.config.mainLayout.columnsTablet === 4);
+check('prompt reflects tablet columns', doc.getElementById('promptText').value.includes('tablet: 4'));
+
+/* ---- Layout Editor consolidated controls ---- */
+check('Layout Editor has menu toggles', doc.querySelectorAll('#cfg-editor [data-bind^="menus."][data-bind$=".enabled"]').length >= 4);
+check('Layout Editor has footer toggle', !!doc.querySelector('#cfg-editor [data-bind="footer.enabled"]'));
+check('Layout Editor has column selects', doc.querySelectorAll('#cfg-editor [data-bind^="mainLayout.columns"]').length >= 3);
 
 /* ---- layout chip selection ---- */
 const magazineChip = [...layoutChips].find(c => c.dataset.layout === 'magazine');
@@ -182,6 +195,34 @@ for (const t of UWM.COLOR_THEMES) {
   } catch (e) { presetOk = false; fails.push('theme ' + t.id + ' threw: ' + e.message); }
 }
 check('all 8 layouts render', presetOk);
+
+/* ---- new advanced layout variant IDs ---- */
+const expectedLayouts = ['classic','leftSidebar','rightSidebar','dualSidebar','wideContent','dashboard','magazine','minimal'];
+check('8 layout variants are the advanced set', JSON.stringify(UWM.LAYOUT_VARIANTS.map(v => v.id)) === JSON.stringify(expectedLayouts));
+check('COLUMN_OPTIONS present', JSON.stringify(UWM.COLUMN_OPTIONS) === JSON.stringify([1,2,3,4,5,6,8,12]));
+
+/* ---- menu & sidebar behaviors exist and reach prompt ---- */
+UWM.config.menus.leftVertical.collapsible = true;
+UWM.config.menus.leftVertical.display = 'icons';
+UWM.config.menus.leftVertical.autoHide = true;
+UWM.config.menus.leftVertical.slideOut = true;
+UWM.config.sidebars.left.display = 'icons-labels';
+UWM.config.sidebars.left.slideOut = true;
+UWM.config.design.layoutVariant = 'dualSidebar';
+UWM.refresh();
+const promptBeh = doc.getElementById('promptText').value;
+check('prompt mentions collapsible', promptBeh.includes('collapsible'));
+check('prompt mentions display mode', promptBeh.includes('display mode: icons'));
+check('prompt mentions auto-hide', promptBeh.includes('auto-hide'));
+check('prompt mentions slide-out', promptBeh.includes('slide-out'));
+check('prompt mentions sidebar edge menus', promptBeh.includes('Left sidebar menu') && promptBeh.includes('Right sidebar menu'));
+check('prompt mentions 8 layout variants', promptBeh.includes('Layout variant: Dual Sidebar'));
+
+/* ---- per-breakpoint column defaults (from a fresh default config) ---- */
+const def = UWM.defaultConfig();
+check('tablet columns default 6', def.mainLayout.columnsTablet === 6);
+check('mobile columns default 1', def.mainLayout.columnsMobile === 1);
+check('column ratio default', def.mainLayout.columnRatio === 'equal');
 
 /* ---- save / load / reset config ---- */
 UWM.config.mainLayout.columns = 9;

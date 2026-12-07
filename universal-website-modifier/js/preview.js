@@ -29,9 +29,21 @@
     ].join(';');
 
     const ml = c.mainLayout;
-    const cols = Math.max(1, Math.min(12, c.mainLayout.columns));
-    const showLeft = c.sidebars.left.enabled && ml.sidebarPosition !== 'none' && ml.sidebarPosition !== 'right' || (c.sidebars.left.enabled && ml.sidebarPosition === 'both');
-    const showRight = c.sidebars.right.enabled && ml.sidebarPosition !== 'none' && ml.sidebarPosition !== 'left' || (c.sidebars.right.enabled && ml.sidebarPosition === 'both');
+    // per-breakpoint column count driven by the active device
+    const colsByDevice = { desktop: ml.columns, tablet: ml.columnsTablet, mobile: ml.columnsMobile };
+    const cols = Math.max(1, Math.min(12, colsByDevice[device] || ml.columns));
+    // column ratio -> grid template
+    const ratioGrid = (() => {
+      const r = ml.columnRatio || 'equal';
+      if (r === 'equal' || r === 'sidebar') return `repeat(${cols}, 1fr)`;
+      const [a, b] = r.split('-').map(Number);
+      return `repeat(${a}, ${100 / (a + b)}%) repeat(${b}, ${100 * b / (a + b)}%)`;
+    })();
+    const layout = UWM.getLayout(c.design.layoutVariant);
+    const showLeft = c.sidebars.left.enabled && (ml.sidebarPosition !== 'none' && ml.sidebarPosition !== 'right' || ml.sidebarPosition === 'both')
+      || (layout.structure === 'leftSidebar' || layout.structure === 'dualSidebar');
+    const showRight = c.sidebars.right.enabled && (ml.sidebarPosition !== 'none' && ml.sidebarPosition !== 'left' || ml.sidebarPosition === 'both')
+      || (layout.structure === 'rightSidebar' || layout.structure === 'dualSidebar');
 
     // header
     const header = c.header;
@@ -65,12 +77,23 @@
       mobileBar = `<div class="pv-mobilebar" style="height:${c.menus.mobile.height}px;background:${UWM.resolveBackground(c.menus.mobile.bgColor)}">☰ <span style="color:${c.menus.mobile.textColor}">Mobile menu</span></div>`;
     }
 
-    // sidebars
+    // sidebars — respect display mode, collapsible, slide-out
     function sidebarHtml(side) {
       const s = c.sidebars[side];
       const bg = UWM.resolveBackground(s.background);
-      const sections = Array.from({ length: Math.min(s.sections, 6) }, (_, i) => `<div class="pv-side-sec">Section ${i + 1}</div>`).join('');
-      return `<aside class="pv-sidebar pv-sidebar-${side}" style="width:${s.width}px;background:${bg}">${sections || '<div class="pv-side-sec">Empty</div>'}</aside>`;
+      const showLabel = s.display !== 'icons';
+      const showIcon = s.display !== 'full';
+      const collapsed = s.collapsible && device !== 'desktop';
+      const slideOut = s.slideOut && device !== 'desktop';
+      const secs = Array.from({ length: Math.min(s.sections, 6) }, (_, i) => {
+        const icon = showIcon ? `<span class="pv-ico">◆</span>` : '';
+        const lbl = showLabel ? `<span class="pv-slabel">${'Item ' + (i + 1)}</span>` : '';
+        return `<div class="pv-side-sec ${collapsed ? 'pv-collapsed' : ''}">${icon}${lbl}</div>`;
+      }).join('');
+      const width = collapsed ? Math.min(s.width, 56) : s.width;
+      const style = `width:${width}px;background:${bg}${slideOut ? ';position:absolute;top:0;' + (side === 'left' ? 'left:-' + width + 'px;' : 'right:-' + width + 'px;') : ''}`;
+      const hint = slideOut ? `<div class="pv-slide-hint">‹ slide out ›</div>` : '';
+      return `<aside class="pv-sidebar pv-sidebar-${side} ${slideOut ? 'pv-slideout' : ''}" style="${style}">${secs || '<div class="pv-side-sec">Empty</div>'}${hint}</aside>`;
     }
 
     // main content grid
@@ -86,18 +109,22 @@
     const maxW = ml.mainContentWidth === 'full' ? 'none' : (ml.mainContentWidth === 'wide' ? ml.maxContentWidth * 1.25 + 'px' : ml.maxContentWidth + 'px');
 
     let mainInner = '';
-    const variant = UWM.getLayout(c.design.layoutVariant).structure;
-    if (variant === 'fullwidth' || variant === 'editorial') {
-      mainInner = `<div class="pv-hero" style="background:${UWM.resolveBackground(c.backgrounds.section)}">Hero / full-width band</div>` +
-        `<div class="pv-grid" style="grid-template-columns:repeat(${cols},1fr)">${gridCells}</div>`;
+    const variant = layout.structure;
+    const cardBg = UWM.resolveBackground(c.backgrounds.card);
+    const secBg = UWM.resolveBackground(c.backgrounds.section);
+    if (variant === 'wideContent') {
+      mainInner = `<div class="pv-hero" style="background:${secBg}">Full-width hero band</div>` +
+        `<div class="pv-grid" style="grid-template-columns:${ratioGrid};gap:${ml.columnGap}px">${gridCells}</div>`;
     } else if (variant === 'dashboard') {
-      mainInner = `<div class="pv-stats">3 stat cards</div><div class="pv-grid" style="grid-template-columns:repeat(${cols},1fr)">${gridCells}</div>`;
+      mainInner = `<div class="pv-stats">3 stat cards</div>` +
+        `<div class="pv-grid" style="grid-template-columns:${ratioGrid};gap:${ml.columnGap}px">${gridCells}</div>`;
     } else if (variant === 'magazine') {
-      mainInner = `<div class="pv-magazine"><div class="pv-mag-main" style="background:${UWM.resolveBackground(c.backgrounds.section)}">Featured article</div><div class="pv-mag-side">Side articles</div></div>`;
+      mainInner = `<div class="pv-magazine"><div class="pv-mag-main" style="background:${secBg}">Featured article</div><div class="pv-mag-side">${gridCells.slice(0, 4)}</div></div>`;
     } else if (variant === 'minimal') {
-      mainInner = `<div class="pv-minimal">${gridCells.slice(0, 3)}</div>`;
+      mainInner = `<div class="pv-minimal">${gridCells.slice(0, Math.min(cols, 3))}</div>`;
     } else {
-      mainInner = `<div class="pv-grid" style="grid-template-columns:repeat(${cols},1fr)">${gridCells}</div>`;
+      // classic, leftSidebar, rightSidebar, dualSidebar — standard content grid
+      mainInner = `<div class="pv-grid" style="grid-template-columns:${ratioGrid};gap:${ml.columnGap}px">${gridCells}</div>`;
     }
 
     const main = `<main class="pv-main" style="background:${contentBg}">

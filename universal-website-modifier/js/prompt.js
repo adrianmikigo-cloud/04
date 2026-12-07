@@ -27,6 +27,10 @@
     parts.push(`items: ${m.items}, width: ${m.width}, height: ${m.height}px`);
     parts.push(`background: ${m.bgColor}, text: ${m.textColor}, active item: ${m.activeColor}`);
     parts.push(`font size: ${m.fontSize}px, border radius: ${m.radius}px`);
+    parts.push(`display mode: ${m.display}`);
+    if (m.collapsible) parts.push('collapsible (fold/unfold)');
+    if (m.autoHide) parts.push('auto-hide');
+    if (m.slideOut) parts.push('slide-out on click');
     if (m.hover) parts.push('hover effects: yes');
     if (m.borders) parts.push('borders: yes');
     return parts.join(', ');
@@ -34,7 +38,11 @@
 
   function fmtSidebar(label, s) {
     if (!s || !s.enabled) return null;
-    return `${label}: ENABLED, width ${s.width}px, ${s.sections} sections, position ${s.position}, ${s.sticky ? 'sticky' : 'non-sticky'}, background ${UWM.resolveBackground(s.background)}`;
+    const parts = [`${label}: ENABLED, width ${s.width}px, ${s.sections} sections, position ${s.position}, ${s.sticky ? 'sticky' : 'non-sticky'}, display: ${s.display}, background ${UWM.resolveBackground(s.background)}`];
+    if (s.collapsible) parts.push('collapsible (fold/unfold)');
+    if (s.autoHide) parts.push('auto-hide');
+    if (s.slideOut) parts.push('slide-out on click');
+    return parts.join(', ');
   }
 
   function generate() {
@@ -103,16 +111,26 @@
     if (doStructure) {
       P.push('## 3. REQUESTED STRUCTURAL CHANGES');
       const ml = c.mainLayout;
-      P.push(`### 3.1 Main layout`);
-      P.push(`- Number of columns: ${ml.columns} (grid must support ${ml.columns} columns).`);
-      P.push(`- Main content width: ${ml.mainContentWidth}.`);
-      P.push(`- Maximum content width: ${ml.maxContentWidth}px.`);
-      P.push(`- Sidebar position: ${ml.sidebarPosition}.`);
-      P.push(`- Sidebar width: ${ml.sidebarWidth}px.`);
-      P.push(`- Main content alignment: ${ml.mainContentAlignment}.`);
-      P.push(`- Grid layout system: ${ml.gridLayout}.`);
+      const lv = UWM.getLayout(c.design.layoutVariant);
+      P.push(`### 3.1 Layout system`);
+      P.push(`- Layout variant: ${lv.name} (${lv.id}). Implement this exact page structure.`);
+      P.push(`- Columns — desktop: ${ml.columns}; tablet: ${ml.columnsTablet}; mobile: ${ml.columnsMobile}. The grid must support these counts per breakpoint.`);
+      P.push(`- Column ratio: ${ml.columnRatio}. Column gap: ${ml.columnGap}px.`);
+      P.push(`- Main content width: ${ml.mainContentWidth}. Maximum content width: ${ml.maxContentWidth}px.`);
+      P.push(`- Sidebar position: ${ml.sidebarPosition}. Sidebar width: ${ml.sidebarWidth}px.`);
+      P.push(`- Main content alignment: ${ml.mainContentAlignment}. Grid layout system: ${ml.gridLayout}.`);
       P.push(`- Responsive layout: ${ml.responsiveLayout ? 'required' : 'not required'}.`);
       P.push(`- Container spacing: ${ml.containerSpacing}px, internal spacing: ${ml.internalSpacing}px, external spacing: ${ml.externalSpacing}px.`);
+      P.push('');
+
+      P.push(`### 3.1b Menu & navigation system`);
+      P.push('Build a flexible navigation system with these menus, each independently configurable:');
+      P.push('- Top main navigation (Top Navigation).');
+      P.push('- Left sidebar menu (Left Sidebar) — positioned at the left screen edge.');
+      P.push('- Right sidebar menu (Right Sidebar) — positioned at the right screen edge.');
+      P.push('- Bottom navigation (Bottom Navigation).');
+      P.push('- Footer navigation (Footer Navigation).');
+      P.push('Sidebar menus must sit at the screen edges and support: fold/unfold (collapsible), icon-only display, icons with labels, adjustable width, positioning (fixed/sticky/static), auto-hide, slide-out on click, and independent enable/disable of the left and right panels.');
       P.push('');
 
       const menus = [];
@@ -210,10 +228,14 @@
     const sectionNum = doStructure && doVisual ? 5 : (doStructure ? 4 : 4);
     P.push(`## ${sectionNum}. RESPONSIVE REQUIREMENTS`);
     const ad = c.additional;
+    const ml = c.mainLayout;
     P.push(`- Breakpoints: ${ad.responsive.breakpoints}.`);
-    P.push(`- Mobile navigation: ${ad.responsive.mobileNav ? 'required' : 'not required'}.`);
-    P.push(`- Desktop navigation: ${ad.responsive.desktopNav ? 'required' : 'not required'}.`);
-    P.push(`- The layout must remain fully responsive across desktop, tablet and mobile. Respect the configured column count and collapse sidebars/menus appropriately on small screens.`);
+    P.push(`- Column counts per breakpoint — desktop: ${ml.columns}, tablet: ${ml.columnsTablet}, mobile: ${ml.columnsMobile}. Reduce columns automatically on smaller screens.`);
+    P.push(`- Desktop: show both left and right sidebars simultaneously, use the full available width, auto-fit columns.`);
+    P.push(`- Tablet: sidebars may become slide-out panels that appear on demand; reduce the column count.`);
+    P.push(`- Mobile: sidebars hidden by default and slide out from the screen edge on tap; optional bottom navigation; content must be readable with no horizontal scrolling.`);
+    P.push(`- Mobile navigation: ${ad.responsive.mobileNav ? 'required' : 'not required'}. Desktop navigation: ${ad.responsive.desktopNav ? 'required' : 'not required'}.`);
+    P.push(`- The layout must remain fully responsive across desktop, tablet and mobile. Respect the configured column counts and collapse sidebars/menus appropriately on small screens.`);
     P.push('');
 
     /* ---------- additional instructions ---------- */
@@ -244,9 +266,12 @@
     /* ---------- quality control ---------- */
     P.push(`## ${sectionNum + 3}. QUALITY CONTROL REQUIREMENTS`);
     P.push('- Test the result in a local preview before considering the task done.');
+    P.push('- Test all 8 layout variants and every column-count option (1, 2, 3, 4, 5, 6, 8, 12).');
     P.push('- Check mobile responsiveness on at least phone and tablet widths.');
+    P.push('- Check for conflicts between menus, panel height/width issues, scrolling problems and overlapping elements.');
     P.push('- Check the browser console for errors and fix any that you introduced.');
     P.push('- Verify that all existing functionality still works (navigation, links, interactions, forms).');
+    P.push('- Verify that all toggles actually work and no dead buttons exist.');
     P.push('- Verify that existing content is preserved and nothing was lost or duplicated.');
     P.push('- Confirm the final layout matches the requested column count, sidebars, menus, header and footer.');
     P.push('');

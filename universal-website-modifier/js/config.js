@@ -14,17 +14,26 @@
   const TOKEN_KEY = 'uwm.ghtoken.v1';
   const REPO_KEY = 'uwm.repo.v1';
 
-  /* ---- 8 layout variants ------------------------------------------------- */
+  /* ---- 8 layout variants (advanced responsive menu system) ------------ */
   const LAYOUT_VARIANTS = [
-    { id: 'classic',      name: 'Classic website',          columns: 12, structure: 'classic' },
-    { id: 'modern',       name: 'Modern grid',              columns: 12, structure: 'grid' },
-    { id: 'magazine',     name: 'Magazine layout',          columns: 12, structure: 'magazine' },
-    { id: 'dashboard',    name: 'Dashboard layout',         columns: 12, structure: 'dashboard' },
-    { id: 'minimal',      name: 'Minimalist layout',        columns: 6,  structure: 'minimal' },
-    { id: 'sidebar',      name: 'Sidebar-focused layout',   columns: 12, structure: 'sidebar' },
-    { id: 'fullwidth',    name: 'Full-width layout',        columns: 12, structure: 'fullwidth' },
-    { id: 'editorial',    name: 'Asymmetric editorial',     columns: 12, structure: 'editorial' },
+    { id: 'classic',      name: 'Classic',          columns: 12, structure: 'classic' },
+    { id: 'leftSidebar',  name: 'Left Sidebar',     columns: 12, structure: 'leftSidebar' },
+    { id: 'rightSidebar', name: 'Right Sidebar',    columns: 12, structure: 'rightSidebar' },
+    { id: 'dualSidebar',  name: 'Dual Sidebar',     columns: 12, structure: 'dualSidebar' },
+    { id: 'wideContent',  name: 'Wide Content',     columns: 12, structure: 'wideContent' },
+    { id: 'dashboard',    name: 'Dashboard',        columns: 12, structure: 'dashboard' },
+    { id: 'magazine',     name: 'Magazine',         columns: 12, structure: 'magazine' },
+    { id: 'minimal',      name: 'Minimal',          columns: 1,  structure: 'minimal' },
   ];
+
+  /* ---- allowed column-count options ------------------------------------- */
+  const COLUMN_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 12];
+
+  /* ---- column ratio presets --------------------------------------------- */
+  const COLUMN_RATIOS = ['equal','2-1','1-2','3-1','1-3','1-4','4-1','sidebar'];
+
+  /* ---- menu display modes ---------------------------------------------- */
+  const DISPLAY_MODES = ['full','icons','icons-labels'];
 
   /* ---- 8 color themes (palettes drive the live preview) ------------------ */
   const COLOR_THEMES = [
@@ -73,6 +82,11 @@
       borders: true,
       radius: 8,
       positioning: 'static',   // static | sticky | fixed
+      // advanced responsive menu behaviors
+      collapsible: true,       // rozwijalne / zwijane
+      display: 'full',         // full | icons | icons-labels
+      autoHide: false,         // automatyczne ukrywanie
+      slideOut: false,         // wysuwanie po kliknięciu
     };
     return Object.assign(m, over || {});
   }
@@ -97,7 +111,11 @@
       },
       /* ---- 1. main layout ---- */
       mainLayout: {
-        columns: 12,
+        columns: 12,                  // desktop column count (kept for backward compat)
+        columnsTablet: 6,             // tablet column count
+        columnsMobile: 1,             // mobile column count
+        columnGap: 24,                // spacing between columns
+        columnRatio: 'equal',         // equal | 2-1 | 1-2 | 3-1 | 1-3 | 1-4 | 4-1 | sidebar
         mainContentWidth: 'container',   // container | wide | full
         maxContentWidth: 1200,
         sidebarPosition: 'right',        // left | right | both | none
@@ -132,8 +150,10 @@
       },
       /* ---- 4. sidebars ---- */
       sidebars: {
-        left:  { enabled:true,  width:280, sections:4, background:bg('#171a21'), position:'left',  sticky:true },
-        right: { enabled:true,  width:300, sections:3, background:bg('#171a21'), position:'right', sticky:false },
+        left:  { enabled:true,  width:280, sections:4, background:bg('#171a21'), position:'left',  sticky:true,
+                collapsible:true, display:'full', autoHide:false, slideOut:false },
+        right: { enabled:true,  width:300, sections:3, background:bg('#171a21'), position:'right', sticky:false,
+                collapsible:true, display:'icons-labels', autoHide:false, slideOut:false },
       },
       /* ---- 5. footer ---- */
       footer: {
@@ -270,6 +290,9 @@
 
   UWM.LAYOUT_VARIANTS = LAYOUT_VARIANTS;
   UWM.COLOR_THEMES = COLOR_THEMES;
+  UWM.COLUMN_OPTIONS = COLUMN_OPTIONS;
+  UWM.COLUMN_RATIOS = COLUMN_RATIOS;
+  UWM.DISPLAY_MODES = DISPLAY_MODES;
   UWM.defaultConfig = defaultConfig;
   UWM.clone = clone;
   UWM.resolveBackground = resolveBackground;
