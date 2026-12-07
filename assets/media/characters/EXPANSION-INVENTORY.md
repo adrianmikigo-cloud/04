@@ -284,6 +284,24 @@ Stan arcane poz: po 2/22 dla każdej postaci. Następne: arms-crossed + hands-in
 
 Stan tuszu: poses 64/110 (Zosia/Kuba/Mila/Antek po 13, Nina 12); pending ink 626. Następne: turning-around Antek+Nina + looking-over-shoulder ×5 + leaning-wall ×3.
 
+#### Scenerie 1 (2026-12-07) — kamienice Warszawy + Praga + bohaterowie = 10 ujęć (linia SCENERIE)
+
+| Plik | QC |
+|---|---|
+| scenery-01 Praga kamienice golden hour | ✅ PASS |
+| scenery-02 piątka przed kamienicami | ✅ PASS |
+| scenery-03 Zosia szkicuje fasadę | ✅ PASS |
+| scenery-04 Kuba przy tramwaju | ⚠️ PASS Z UWAGĄ — koło tramwaju |
+| scenery-05 Mila na podwórku (piłka) | ✅ PASS |
+| scenery-06 Antek pod portalem kamienicy | ✅ PASS |
+| scenery-07 Nina o zmierzchu na Pradze | ✅ PASS |
+| scenery-08 piątka i nocny tramwaj | ✅ PASS |
+| scenery-09 Zosia+Kuba na dachu o zachodzie | ✅ PASS |
+| scenery-10 Nina+Antek podwórko z muralem | ⚠️ PASS Z UWAGĄ — buty Niny |
+
+Pliki: `assets/media/scenery/` (+ `captions.json`). Wymiary: panoramy 1584×672 (01, 09) i 1376×768 (02, 08), reszta 896×1200. Linia poza licznikiem pending tuszu (626). Kolejne scenerie: nowe pomysły użytkownika.
+
+
 
 ---
 
