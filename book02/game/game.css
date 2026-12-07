@@ -7,3 +7,8 @@
 .ambience-control{display:flex;align-items:center;gap:10px;margin:10px 0;color:#efe5ccaa;font:10px 'JetBrains Mono',monospace}
 .ambience-control select{max-width:220px;padding:7px 9px;border:1px solid #e5a34055;border-radius:3px;color:#efe5cc;background:#101719;font:10px 'JetBrains Mono',monospace}
 @media(max-width:600px){.story p{font-size:clamp(48px,14vw,70px);line-height:.95}.bottom-dock{gap:8px;padding-left:10px;padding-right:10px}.shot-toggle{font-size:12px;padding:7px 8px;margin-bottom:7px}.journal summary{gap:5px}.journal summary span{font-size:7px}.ambience-control{align-items:flex-start;flex-direction:column;gap:5px}.ambience-control select{max-width:100%;width:100%}}
+.journal .audio-controls{position:relative;inset:auto;z-index:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;opacity:1}
+.journal .audio-controls label{display:inline;color:#efe5ccaa;font:10px 'JetBrains Mono',monospace}
+.journal .audio-controls select{max-width:160px}
+.journal .audio-controls button{padding:6px 9px}
+@media(max-width:600px){.journal .audio-controls{top:auto;right:auto;gap:6px}.journal .audio-controls label{display:inline}.journal .audio-controls select{max-width:140px}}
