@@ -1777,6 +1777,65 @@
     photo: 'audio/ending-photo.mp3', map: 'audio/ending-map.mp3',
     bell: 'audio/ending-bell.mp3', token: 'audio/ending-token.mp3',
   };
+  const GAME_CAPTION_TRACKS = {
+    'audio/game-intro.mp3': [
+      'Jest pierwsza siedemnaście.',
+      'W starym szkicowniku Zosi pojawia się nowa linia, choć nikt nie dotykał ołówka.',
+      'Prowadzi od nieczynnego przystanku wprost pod zamkniętą bramę dawnej zajezdni.',
+      'Z kieszeni wypada mosiężny żeton. Na odwrocie ktoś wyrył: „Nie szukaj ulicy. Zapytaj tych, którzy ją pamiętają”.',
+      'Zosia słyszy za sobą kroki. To Antek i Nina. Macie tylko kilka minut, zanim mgła zasłoni ślad. Co robicie?',
+    ],
+    'audio/game-archive.mp3': [
+      'Wybieracie archiwum. W czytelni pachnie kurzem i mokrym papierem.',
+      'Starszy archiwista rozpoznaje żeton, ale nie chce powiedzieć skąd.',
+      'Dopiero gdy Nina nuci melodię zapisaną na starej kasecie, mężczyzna otwiera szufladę.',
+      'W środku leży plan zaginionej ulicy i fotografia pięciorga dzieci.',
+      'Jedno z nich ma twarz archiwisty. Na odwrocie zdjęcia widnieje data: jutro.',
+      'Zosia rozumie, że mapa nie pokazuje przeszłości. Ostrzega przed tym, co dopiero nadejdzie.',
+    ],
+    'audio/game-depot.mp3': [
+      'Wybieracie zajezdnię. Brama ustępuje pod naciskiem, choć od lat nie ma tu prądu.',
+      'W środku stoi tramwaj z mokrymi liśćmi na dachu.',
+      'Kuba znajduje na pulpicie świeży odcisk dłoni.',
+      'Antek uruchamia dzwonek, a z tunelu odpowiadają trzy uderzenia.',
+      'Zosia rysuje tory, które rozchodzą się w pięć stron. Każda prowadzi do domu jednego z was.',
+      'Miasto nie chce, żebyście odnaleźli jedną ulicę. Chce, żebyście zdecydowali, komu najpierw zaufać.',
+    ],
+    'audio/game-puzzle.mp3': [
+      'W bębnie tramwaju ktoś wystukał tajny rytm: trzy uderzenia, pauza, dwa uderzenia, pauza i cztery.',
+      'To ten sam znak, który Zosia znalazła na planie.',
+      'W tunelu odpowiadają jednak tylko dwa razy.',
+      'Jak powtórzycie sygnał, żeby otworzyć przejście?',
+    ],
+    'audio/game-ending.mp3': [
+      'Wkładacie żeton na środku mapy. Tusz rozlewa się jak światło pod skórą papieru.',
+      'Dwie drogi łączą się w jedną, a pod nimi pojawia się nowa nazwa: Ulica Pięciu Głosów.',
+      'Zosia zamyka szkicownik. Tym razem linia nie znika.',
+      'Nad ranem Warszawa wygląda zupełnie zwyczajnie, ale każde z was pamięta tę samą rzecz:',
+      'Miasto odpowiedziało dopiero wtedy, gdy zaczęliście słuchać siebie nawzajem.',
+      'Historia na dziś się kończy. Mapa jeszcze nie.',
+    ],
+    'audio/ending-photo.mp3': [
+      'Zosia odwraca fotografię ku światłu. Na odwrocie pojawia się piąte nazwisko — jej własne, zapisane atramentem sprzed siedemdziesięciu lat.',
+      'Zdjęcie nie pokazuje, kto zniknie jutro.',
+      'Pokazuje, kogo musicie odnaleźć dziś.',
+    ],
+    'audio/ending-map.mp3': [
+      'Przepisany plan rozkładacie na pięć części. Każda wskazuje inne przejście, lecz tylko razem tworzą drogę do domu.',
+      'Warszawa nie zgubiła ulicy.',
+      'Czekała, aż ktoś odtworzy ją z pamięci wszystkich mieszkańców.',
+    ],
+    'audio/ending-bell.mp3': [
+      'Trzy sygnały odbijają się w tunelu. Odpowiada im dzwonek, potem głos motorniczego: „Wsiadajcie, zanim miasto zmieni zdanie”.',
+      'Na tablicy zapala się numer cztery.',
+      'Tramwaj rusza trasą, której nie ma na mapie.',
+    ],
+    'audio/ending-token.mp3': [
+      'Żeton wpada między szyny, a tory rozświetlają się bursztynową linią.',
+      'Pod brukiem otwiera się wąskie zejście. Z głębi dochodzi szelest ołówka.',
+      'Ktoś rysuje dalszy ciąg drogi, czekając na wasz następny krok.',
+    ],
+  };
   const NEW_GAME_STATE = { node: 'intro', result: '', history: [], time: 6, clues: 0, trust: 1, inventory: ['Mosiężny żeton'], puzzleSolved: null, foundShots: [] };
   let gameState = { ...NEW_GAME_STATE, inventory: [...NEW_GAME_STATE.inventory], foundShots: [] };
   try {
@@ -1818,7 +1877,8 @@
   }
   let currentGameShots = [];
   let currentGameShotIndex = 0;
-  let gameShotsTimer = null;
+  let currentCaptionLines = [];
+  let currentCaptionIndex = -1;
   function renderGameHud() {
     gameTime.textContent = String(gameState.time).padStart(2, '0');
     gameClues.textContent = String(gameState.clues);
@@ -1846,17 +1906,7 @@
     const found = gameState.foundShots.includes(shot.clueId);
     gameShotInspect.textContent = found ? '✓ Kadr zbadany' : '⌕ Zbadaj kadr';
   }
-  function startGameShotsTimer() {
-    window.clearInterval(gameShotsTimer);
-    if (currentGameShots.length < 2) return;
-    gameShotsTimer = window.setInterval(() => {
-      if (storyGame.hidden || document.hidden) return;
-      currentGameShotIndex = (currentGameShotIndex + 1) % currentGameShots.length;
-      renderGameShot();
-    }, 5200);
-  }
   function buildGameShots(scene) {
-    window.clearInterval(gameShotsTimer);
     currentGameShots = scene.shots || [];
     currentGameShotIndex = 0;
     gameShotStrip.replaceChildren();
@@ -1874,16 +1924,56 @@
       button.addEventListener('click', () => {
         currentGameShotIndex = index;
         renderGameShot();
-        startGameShotsTimer();
       });
       gameShotStrip.appendChild(button);
     });
     gameShotsPanel.hidden = true;
     if (currentGameShots.length) renderGameShot();
     else setGameBackdrop(scene.art);
-    startGameShotsTimer();
   }
-  function playGameScene(audioPath) {
+  function setGameCaption(index) {
+    if (!currentCaptionLines.length) return;
+    const nextIndex = Math.max(0, Math.min(currentCaptionLines.length - 1, index));
+    if (nextIndex === currentCaptionIndex) return;
+    currentCaptionIndex = nextIndex;
+    gameText.classList.remove('is-entering');
+    gameText.classList.add('is-exiting');
+    gameText.replaceChildren();
+    const caption = document.createElement('p');
+    caption.textContent = currentCaptionLines[nextIndex];
+    gameText.appendChild(caption);
+    window.requestAnimationFrame(() => {
+      gameText.classList.remove('is-exiting');
+      gameText.classList.add('is-entering');
+      window.setTimeout(() => gameText.classList.remove('is-entering'), 820);
+    });
+    if (currentGameShots.length) {
+      const frameIndex = Math.min(currentGameShots.length - 1, Math.floor(nextIndex * currentGameShots.length / currentCaptionLines.length));
+      if (frameIndex !== currentGameShotIndex) {
+        currentGameShotIndex = frameIndex;
+        renderGameShot({ clearFeedback: false });
+      }
+    }
+  }
+  function syncGameCaptionToAudio() {
+    if (!currentCaptionLines.length || !Number.isFinite(gameAudio.duration) || gameAudio.duration <= 0) return;
+    const weight = (line) => line.trim().split(/\s+/).length + (line.match(/[,.!?;:—]/g) || []).length * 0.22;
+    const weights = currentCaptionLines.map(weight);
+    const total = weights.reduce((sum, value) => sum + value, 0);
+    let marker = (gameAudio.currentTime / gameAudio.duration) * total;
+    let index = weights.length - 1;
+    for (let i = 0; i < weights.length; i += 1) {
+      if (marker < weights[i]) { index = i; break; }
+      marker -= weights[i];
+    }
+    setGameCaption(index);
+  }
+  gameAudio.addEventListener('loadedmetadata', syncGameCaptionToAudio);
+  gameAudio.addEventListener('timeupdate', syncGameCaptionToAudio);
+  gameAudio.addEventListener('seeked', syncGameCaptionToAudio);
+  function playGameScene(audioPath, fallbackCaptions = []) {
+    currentCaptionLines = GAME_CAPTION_TRACKS[audioPath] || fallbackCaptions;
+    currentCaptionIndex = -1;
     gameAudio.pause();
     gameAudio.src = audioPath;
     gameAudio.load();
@@ -1891,7 +1981,8 @@
     gameAudio.preservesPitch = false;
     gameAudio.mozPreservesPitch = false;
     gameAudio.webkitPreservesPitch = false;
-    gameAudio.play().catch(() => { gameStatus.textContent = 'Naciśnij ▶ na odtwarzaczu, aby usłyszeć narrację.'; });
+    setGameCaption(0);
+    gameAudio.play().catch(() => { gameStatus.textContent = 'Narracja gotowa — sprawdź ustawienia dźwięku urządzenia.'; });
   }
   function renderGameScene({ autoplay = true, direction = 'next' } = {}) {
     const scene = GAME_SCENES[gameState.node] || GAME_SCENES.intro;
@@ -1911,23 +2002,6 @@
     gameText.classList.remove('is-entering');
     gameText.classList.add('is-exiting');
     gameText.replaceChildren();
-    scene.paragraphs.forEach((line) => {
-      const p = document.createElement('p');
-      const puzzleEnding = gameState.puzzleSolved === true
-        ? 'Rozszyfrowany rytm otwiera przejście — zdążyliście przed świtem.'
-        : gameState.puzzleSolved === false
-          ? 'Błędny sygnał zabiera cenne minuty; drzwi otwierają się dopiero po drugiej próbie.'
-          : '';
-      p.textContent = line
-        .replace('{outcome}', GAME_OUTCOMES[gameState.result] || 'wspólna decyzja pozwala połączyć obie wersje mapy.')
-        .replace('{puzzle}', puzzleEnding);
-      gameText.appendChild(p);
-    });
-    window.requestAnimationFrame(() => {
-      gameText.classList.remove('is-exiting');
-      gameText.classList.add('is-entering');
-      window.setTimeout(() => gameText.classList.remove('is-entering'), 520);
-    });
     gameChoices.replaceChildren();
     scene.choices.forEach((choice) => {
       const button = document.createElement('button');
@@ -1956,10 +2030,13 @@
       ? `Zakończenie zapisane · ${gameState.clues} wskazówki · ${gameState.inventory.length} przedmioty.`
       : `Wskazówki ${gameState.clues} · postęp zapisywany automatycznie.`;
     const audioPath = gameState.node === 'ending' ? (GAME_ENDING_AUDIO[gameState.result] || scene.audio) : scene.audio;
-    if (autoplay) playGameScene(audioPath);
+    if (autoplay) playGameScene(audioPath, scene.paragraphs);
     else {
+      currentCaptionLines = GAME_CAPTION_TRACKS[audioPath] || scene.paragraphs;
+      currentCaptionIndex = -1;
       gameAudio.src = audioPath;
       gameAudio.load();
+      setGameCaption(0);
     }
   }
   function goBackInStory() {
@@ -1975,7 +2052,6 @@
     if (!currentGameShots.length) return;
     currentGameShotIndex = (currentGameShotIndex + step + currentGameShots.length) % currentGameShots.length;
     renderGameShot();
-    startGameShotsTimer();
     SoundFX.playFlip(0.12);
   };
   gameShotPrev.addEventListener('click', () => moveGameShot(-1));
@@ -2001,7 +2077,6 @@
     }
     renderGameShot({ clearFeedback: false });
     gameShotFeedback.textContent = `${shot.clue}${shot.item ? ` · Znaleziono: ${shot.item}.` : ''}`;
-    startGameShotsTimer();
   });
   gameReadSpread.addEventListener('click', () => {
     const linkedSpread = GAME_SCENES[gameState.node]?.spread;
@@ -2036,7 +2111,6 @@ gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inve
     storyGame.hidden = true;
     document.body.classList.remove('story-game-open');
     gameAudio.pause();
-    window.clearInterval(gameShotsTimer);
     btnGame.focus();
   }
   btnGame.addEventListener('click', openStoryGame);
