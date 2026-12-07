@@ -92,9 +92,11 @@ body.story-game-open { overflow: hidden !important; }
 .story-game-audio select { max-width:160px; border:1px solid rgba(229,163,64,.4); border-radius:4px; padding:7px 9px; color:#efe5cc; background:#11191b; font:11px var(--font-mono,monospace); }
 .story-game-audio button { justify-self:start; border:1px solid rgba(119,193,183,.35); border-radius:99px; padding:7px 12px; color:#9ed8d0; background:rgba(78,157,149,.1); font:11px var(--font-mono,monospace); cursor:pointer; }
 .story-game-audio button[aria-pressed='true'] { color:#f7d894; border-color:rgba(229,163,64,.45); background:rgba(229,163,64,.1); }
-.story-game-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
-.story-game-choice { min-height:66px; padding:10px 16px; border:1px solid rgba(247,216,148,.5); border-radius:4px; color:#fff0ca; background:linear-gradient(145deg,rgba(8,12,14,.68),rgba(8,12,14,.42)); text-align:left; font:600 clamp(23px,2.6vw,32px)/1 'Caveat',cursive; text-shadow:0 2px 12px rgba(0,0,0,.75); cursor:pointer; transition:transform .2s,border-color .2s,background .2s; }
-.story-game-choice:hover, .story-game-choice:focus-visible { transform:translateY(-2px); border-color:#e5a340; background:rgba(229,163,64,.17); outline:none; }
+.story-game-choices[hidden] { display:none !important; }
+.story-game-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
+.story-game-choice { min-height:42px; padding:8px 12px; border:1px solid rgba(247,216,148,.27); border-radius:3px; color:rgba(255,240,202,.88); background:rgba(8,12,14,.42); text-align:left; font:500 clamp(17px,1.7vw,21px)/1.12 'Caveat',cursive; text-shadow:0 2px 10px rgba(0,0,0,.75); cursor:pointer; transition:transform .2s,border-color .2s,background .2s; }
+.story-game-choice:hover, .story-game-choice:focus-visible { transform:translateY(-1px); border-color:rgba(229,163,64,.72); background:rgba(229,163,64,.1); outline:none; }
+.story-game-choice:disabled { opacity:.45; cursor:wait; }
 .story-game-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; padding-top:16px; border-top:1px solid rgba(239,229,204,.18); color:rgba(239,229,204,.72); font:11px/1.4 var(--font-mono,monospace); }
 .story-game-footer-actions { display:flex; align-items:center; gap:20px; }
 .story-game-footer button { border:0; padding:7px 0; color:#77c1b7; background:transparent; font:inherit; text-decoration:underline; cursor:pointer; }

@@ -1971,6 +1971,13 @@
   gameAudio.addEventListener('loadedmetadata', syncGameCaptionToAudio);
   gameAudio.addEventListener('timeupdate', syncGameCaptionToAudio);
   gameAudio.addEventListener('seeked', syncGameCaptionToAudio);
+  function revealGameChoices() {
+    gameChoices.hidden = false;
+    gameChoices.classList.remove('is-waiting');
+    gameChoices.querySelectorAll('button').forEach((button) => { button.disabled = false; });
+  }
+  gameAudio.addEventListener('ended', revealGameChoices);
+  gameAudio.addEventListener('error', revealGameChoices);
   function playGameScene(audioPath, fallbackCaptions = []) {
     currentCaptionLines = GAME_CAPTION_TRACKS[audioPath] || fallbackCaptions;
     currentCaptionIndex = -1;
@@ -1982,7 +1989,7 @@
     gameAudio.mozPreservesPitch = false;
     gameAudio.webkitPreservesPitch = false;
     setGameCaption(0);
-    gameAudio.play().catch(() => { gameStatus.textContent = 'Narracja gotowa — sprawdź ustawienia dźwięku urządzenia.'; });
+    gameAudio.play().catch(() => { gameStatus.textContent = 'Narracja gotowa — sprawdź ustawienia dźwięku urządzenia.'; revealGameChoices(); });
   }
   function renderGameScene({ autoplay = true, direction = 'next' } = {}) {
     const scene = GAME_SCENES[gameState.node] || GAME_SCENES.intro;
@@ -2003,10 +2010,13 @@
     gameText.classList.add('is-exiting');
     gameText.replaceChildren();
     gameChoices.replaceChildren();
+    gameChoices.hidden = autoplay;
+    gameChoices.classList.toggle('is-waiting', autoplay);
     scene.choices.forEach((choice) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'story-game-choice';
+      button.disabled = autoplay;
       button.textContent = choice.label;
       button.addEventListener('click', () => {
         if (choice.restart) { gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inventory], foundShots: [] }; saveGameState(); renderGameScene(); return; }
