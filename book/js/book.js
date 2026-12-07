@@ -1328,12 +1328,26 @@
     closeNotePopover();
 
     // If currently in scroll mode, jump straight to that spread card
-    if (html.getAttribute('data-mode') === 'scroll') {
+    const mode = html.getAttribute('data-mode');
+    if (mode === 'scroll' || mode === 'slider') {
+      const previousIdx = currentIdx;
       currentIdx = idx;
       syncChrome(idx);
       const card = scrollBook.querySelector(`[data-scroll-idx="${idx}"]`);
-      if (card && card.scrollIntoView) {
-        card.scrollIntoView({ behavior: animate && !prefersReduced ? 'smooth' : 'auto', block: 'start' });
+      if (mode === 'scroll') {
+        card?.scrollIntoView({ behavior: animate && !prefersReduced ? 'smooth' : 'auto', block: 'start' });
+      } else if (card) {
+        const direction = idx >= previousIdx ? 'next' : 'prev';
+        scrollBook.querySelectorAll('.scroll-spread-card').forEach((el) => {
+          const active = el === card;
+          el.classList.remove('enter-next', 'enter-prev');
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-hidden', String(!active));
+        });
+        if (animate && !prefersReduced) {
+          card.classList.add(direction === 'next' ? 'enter-next' : 'enter-prev');
+          window.setTimeout(() => card.classList.remove('enter-next', 'enter-prev'), 650);
+        }
       }
       return;
     }
@@ -1458,9 +1472,7 @@
       );
   }
 
-  /* ================= SCROLL / EDITORIAL MODE ================= */
-  let scrollObserver = null;
-
+  /* ================= CINEMATIC SLIDER MODE ================= */
   function buildScrollBook() {
     if (isScrollBuilt) return;
     isScrollBuilt = true;
@@ -1470,45 +1482,37 @@
       const isBleed = s.type === 'fullbleed' || s.type === 'act-divider' || s.type === 'motion-plate';
       wrap.className = `scroll-spread-card${isBleed ? ' is-bleed-card' : ''}${s.type === 'cover' ? ' is-cover-card' : ''}`;
       wrap.dataset.scrollIdx = String(idx);
+      wrap.setAttribute('aria-hidden', String(idx !== currentIdx));
+      if (idx === currentIdx) wrap.classList.add('is-active');
       wrap.innerHTML = renderSpreadHTML(s, idx) + (s.type !== 'cover' && !isBleed ? '<div class="spine-mini" aria-hidden="true"></div>' : '');
       bindSpread(wrap);
       frag.appendChild(wrap);
     });
     scrollBook.appendChild(frag);
 
-    if (typeof window.IntersectionObserver === 'function') {
-      scrollObserver = new window.IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && html.getAttribute('data-mode') === 'scroll') {
-              const i = Number(entry.target.dataset.scrollIdx);
-              if (!Number.isNaN(i)) {
-                currentIdx = i;
-                syncChrome(i);
-              }
-            }
-          });
-        },
-        { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 }
-      );
-      scrollBook.querySelectorAll('[data-scroll-idx]').forEach((el) => scrollObserver.observe(el));
-    }
   }
 
   function toggleMode() {
-    const isBook = html.getAttribute('data-mode') === 'book';
-    const nextMode = isBook ? 'scroll' : 'book';
+    const modes = ['book', 'scroll', 'slider'];
+    const currentMode = html.getAttribute('data-mode') || 'book';
+    const nextMode = modes[(modes.indexOf(currentMode) + 1) % modes.length];
     html.setAttribute('data-mode', nextMode);
-    scrollBook.hidden = nextMode !== 'scroll';
-    lblMode.textContent = nextMode === 'book' ? 'Księga 3D' : 'Przewijanie';
+    scrollBook.hidden = nextMode === 'book';
+    lblMode.textContent = nextMode === 'book' ? 'Księga 3D' : nextMode === 'scroll' ? 'Przewijanie' : 'Slider';
 
-    if (nextMode === 'scroll') {
+    if (nextMode === 'scroll' || nextMode === 'slider') {
       buildScrollBook();
       requestAnimationFrame(() => {
-        const card = scrollBook.querySelector(`[data-scroll-idx="${currentIdx}"]`);
-        card?.scrollIntoView({ behavior: 'auto', block: 'start' });
+        scrollBook.querySelectorAll('.scroll-spread-card').forEach((card) => {
+          const active = Number(card.dataset.scrollIdx) === currentIdx;
+          card.classList.toggle('is-active', active);
+          card.setAttribute('aria-hidden', nextMode === 'slider' ? String(!active) : 'false');
+        });
+        if (nextMode === 'scroll') {
+          scrollBook.querySelector(`[data-scroll-idx="${currentIdx}"]`)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
       });
-      showToast('Tryb przewijania (cała księga pionowo)');
+      showToast(nextMode === 'scroll' ? 'Tryb przewijania · cała księga pionowo' : 'Tryb kinowego slidera · strzałki lub gest przesunięcia');
     } else {
       window.scrollTo(0, 0);
       finishMount(currentIdx);
@@ -1705,6 +1709,19 @@
   tocBackdrop.addEventListener('click', closeToc);
 
   btnMode.addEventListener('click', toggleMode);
+
+  let sliderPointerX = null;
+  scrollBook.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    sliderPointerX = ev.clientX;
+  });
+  scrollBook.addEventListener('pointerup', (ev) => {
+    if (sliderPointerX === null) return;
+    const delta = ev.clientX - sliderPointerX;
+    sliderPointerX = null;
+    if (Math.abs(delta) > 55) goTo(currentIdx + (delta < 0 ? 1 : -1), { animate: true });
+  });
+  scrollBook.addEventListener('pointercancel', () => { sliderPointerX = null; });
   btnTheme.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') === 'night' ? 'paper' : 'night', true));
   btnFont.addEventListener('click', () => {
     const cur = html.getAttribute('data-font') || 'md';
