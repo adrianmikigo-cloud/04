@@ -129,7 +129,7 @@ Arkusze złożone z powyższych (montaż, bez nowej grafiki — z podpisami FRON
 | 20 | `char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg` | ✅ PASS |
 
 Nowe plansze turnaround (montaż): Mila 4/4 (zastępuje częściową 2/4), Antek 4/4, Nina 4/4.
-Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 692 plików (po batchach 2 i 2b)
+Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 682 plików (po batchu 3)
 (widoki dodatkowe → pozy → ruchy → emocje → gesty → sekwencje), patrz `expansion-backlog.json`.
 
 #### Batch 2 (2026-12-07) — widoki dodatkowe, QC
@@ -159,7 +159,24 @@ Plansza: `char-01-zosia_extraviews-4_board.jpg`.
 | Nina 3q-left | ✅ PASS |
 | Nina 3q-right | ⚠️ PASS Z UWAGĄ — brązowe, fakturowane buty zamiast ciemnych |
 
-Plansze extraviews-4: Kuba, Mila, Antek. Pozostaje tylko Nina top/bottom-slight, potem pozy (110).
+Plansze extraviews-4: Kuba, Mila, Antek. Nina top/bottom-slight wykonane w batchu 3 (ponizej); jej plansza extraviews-4 domyka widoki dodatkowe calej piatki.
+
+#### Batch 3 (2026-12-07) — Nina domyka widoki dodatkowe + start poses (Zosia x8)
+
+| Plik | QC |
+|---|---|
+| Nina top-slight | ⚠️ PASS Z UWAGĄ — proporcje lekko skompresowane |
+| Nina bottom-slight | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ramię; brązowe buty |
+| Zosia pose-neutral-standing | ⚠️ PASS Z UWAGĄ — szkicownik przy piersi zamiast rąk wzdłuż ciała |
+| Zosia pose-hands-on-hips | ✅ PASS |
+| Zosia pose-arms-crossed | ✅ PASS |
+| Zosia pose-hands-in-pockets | ✅ PASS |
+| Zosia pose-hands-raised | ✅ PASS |
+| Zosia pose-hands-behind-head | ✅ PASS |
+| Zosia pose-sitting-chair | ✅ PASS |
+| Zosia pose-sitting-floor | ⚠️ PASS Z UWAGĄ — rysuje w szkicowniku (dodatkowa akcja) |
+
+Plansza `char-05-nina_extraviews-4_board.jpg` — widoki dodatkowe kompletne dla całej piątki (8 widoków/postać). Kategoria poses: 8/110.
 
 ---
 

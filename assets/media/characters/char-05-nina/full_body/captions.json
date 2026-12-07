@@ -61,5 +61,32 @@
     "group": "expansion-fullbody",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_view-top-slight_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: SLIGHTLY FROM ABOVE (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: LEKKO Z GORY (rozbudowa)",
+    "note": "Front view from a gentle high angle, complete silhouette. QC PASS WITH NOTE 2026-12-07: proportions slightly compressed (shorter legs, larger head) versus the other views.",
+    "note_pl": "Widok front z lagodnego gornego kata, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: proporcje lekko skompresowane (krotsze nogi, wieksza glowa) wzgledem innych widokow.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_view-bottom-slight_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: SLIGHTLY FROM BELOW (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: LEKKO Z DOLU (rozbudowa)",
+    "note": "Front view from a gentle low angle, complete silhouette. QC PASS WITH NOTE 2026-12-07: cassette player hangs on a crossbody strap instead of the belt; brown boots.",
+    "note_pl": "Widok front z lagodnego dolnego kata, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: magnetofon na pasku przez ramie zamiast przy pasku; brazowe buty.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_extraviews-4_board.jpg": {
+    "title": "Nina Sokolowska - Extra Views Board (Expansion)",
+    "title_pl": "Nina Sokolowska - plansza widokow dodatkowych (rozbudowa)",
+    "note": "Contact board assembled 2026-12-07 from the four extra views. Assembly only.",
+    "note_pl": "Plansza zlozona 2026-12-07 z czterech widokow dodatkowych. Wylacznie zlozenie.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
   }
 }

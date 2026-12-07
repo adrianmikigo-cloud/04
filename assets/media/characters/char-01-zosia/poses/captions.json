@@ -1,0 +1,74 @@
+{
+  "char-01-zosia_pose-neutral-standing.jpg": {
+    "title": "Zosia Wisniewska - Pose: Neutral Standing (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: stanie neutralne (rozbudowa)",
+    "note": "Relaxed neutral standing pose, complete silhouette. QC PASS WITH NOTE 2026-12-07: sketchbook held against her chest instead of arms hanging fully at her sides.",
+    "note_pl": "Swobodne stanie neutralne, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: szkicownik trzymany przy piersi zamiast rak w pelni opuszczonych wzdluz ciala.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-hands-on-hips.jpg": {
+    "title": "Zosia Wisniewska - Pose: Hands on Hips (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: rece na biodrach (rozbudowa)",
+    "note": "Standing with both hands on hips, elbows out, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z obiema rekami na biodrach, lokcie na zewnatrz, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-arms-crossed.jpg": {
+    "title": "Zosia Wisniewska - Pose: Arms Crossed (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: rece skrzyzowane (rozbudowa)",
+    "note": "Standing with arms crossed over chest, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z rekami skrzyzowanymi na piersi, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-hands-in-pockets.jpg": {
+    "title": "Zosia Wisniewska - Pose: Hands in Pockets (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: rece w kieszeniach (rozbudowa)",
+    "note": "Relaxed standing with both hands in jeans pockets, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie z obiema rekami w kieszeniach jeansow, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-hands-raised.jpg": {
+    "title": "Zosia Wisniewska - Pose: Hands Raised (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: rece uniesione (rozbudowa)",
+    "note": "Standing with both hands raised in the air, palms open, complete silhouette incl. hands. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z obiema rekami uniesionymi w gore, otwarte dloni, pelna sylwetka wlacznie z dlonmi. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-hands-behind-head.jpg": {
+    "title": "Zosia Wisniewska - Pose: Hands Behind Head (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: rece za glowa (rozbudowa)",
+    "note": "Relaxed standing with both hands behind head, elbows wide, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie z obiema rekami za glowa, lokcie szeroko, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-sitting-chair.jpg": {
+    "title": "Zosia Wisniewska - Pose: Sitting on a Chair (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: siedzenie na krzesle (rozbudowa)",
+    "note": "Sitting upright on a simple wooden chair, feet flat, hands on knees, full figure and chair in frame. QC PASS 2026-12-07.",
+    "note_pl": "Siedzenie prosto na prostym drewnianym krzesle, stopy na podlodze, rece na kolanach, pelna postac i krzeslo w kadrze. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-sitting-floor.jpg": {
+    "title": "Zosia Wisniewska - Pose: Sitting on the Floor (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: siedzenie na podlodze (rozbudowa)",
+    "note": "Sitting on the floor cross-legged, complete figure. QC PASS WITH NOTE 2026-12-07: open sketchbook on her lap with a pencil in hand (adds a drawing action to the sitting pose).",
+    "note_pl": "Siedzenie na podlodze po turecku, pelna postac. QC PASS Z UWAGA 2026-12-07: otwarty szkicownik na kolanach i olowek w dloni (dodaje akcje rysowania do pozy siedzacej).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  }
+}
