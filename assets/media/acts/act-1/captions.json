@@ -12,5 +12,12 @@
     "note": "Plot-free visual reel from 10 plates never used in Tests 01–04: pure smootherstep camera zooms and 9 choreographed transitions (tunnel zoom-through, luma-wipe, PKiN match-zoom, overscanned whip-pan, counter-zoom, mist veil, map-to-water match, horizon flare, sunset-to-sunrise) locked to a 90 BPM original score.",
     "note_pl": "Przekrojowy pokaz wizualny bez fabuły z 10 plansz nieużywanych w Testach 01–04: czyste najazdy i cofnięcia kamery (smootherstep) oraz 9 przejść (zoom-through tunelem, luma-wipe, match-zoom PKiN, whip-pan z overscanem, counter-zoom, zasłona mgły, mapa→woda, pas horyzontu, zachód→świt) w rytmie autorskiej muzyki 90 BPM.",
     "added": "2026-12-06T15:31:30Z"
+  },
+  "act1-anim06-keyframe-cinema": {
+    "title": "Keyframe Cinema — Zoom, Lateral Moves & Handwritten Text · Test 06 (47 s)",
+    "title_pl": "Keyframe Cinema — zoom, przejścia boczne i tekst pisany · Test 06 (47 s)",
+    "note": "Cinematic effect built from 10 existing character keyframes (Arcane/Fortiche, keyframe-46..55): each shot carries a signature camera move — zoom-in, zoom-out or a lateral pan — and the shot title rises in as handwritten text (Kalam font) with fade-in and slide-up. 1280x540, 24 fps, H.264 + silent AAC, no watermark, zero new AI frames.",
+    "note_pl": "Efekt filmowy zbudowany z 10 istniejących keyframe'ów postaci (Arcane/Fortiche, keyframe-46..55): w każdym kadrze kamera wykonuje charakterystyczny ruch — zoom-in, zoom-out lub przesunięcie boczne — a tytuł kadru wchodzi pisanym tekstem (czcionka Kalam) z fade-in i slide-up. 1280×540, 24 fps, H.264 + bezgłośny AAC, bez znaku wodnego, 0 nowych klatek AI.",
+    "added": "2026-12-07T00:00:00Z"
   }
 }
