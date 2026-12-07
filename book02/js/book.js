@@ -1948,7 +1948,7 @@
       window.setTimeout(() => gameText.classList.remove('is-entering'), 820);
     });
     if (currentGameShots.length) {
-      const frameIndex = Math.min(currentGameShots.length - 1, Math.floor(nextIndex * currentGameShots.length / currentCaptionLines.length));
+      const frameIndex = nextIndex % currentGameShots.length;
       if (frameIndex !== currentGameShotIndex) {
         currentGameShotIndex = frameIndex;
         renderGameShot({ clearFeedback: false });
