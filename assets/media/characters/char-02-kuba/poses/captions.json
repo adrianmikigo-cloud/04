@@ -1,0 +1,74 @@
+{
+  "char-02-kuba_pose-neutral-standing.jpg": {
+    "title": "Kuba Nowak - Pose: Neutral Standing (Expansion)",
+    "title_pl": "Kuba Nowak - poza: stanie neutralne (rozbudowa)",
+    "note": "Relaxed neutral standing, single wrench held loosely at his side, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie neutralne, jeden klucz trzymany luźno przy boku, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-hands-on-hips.jpg": {
+    "title": "Kuba Nowak - Pose: Hands on Hips (Expansion)",
+    "title_pl": "Kuba Nowak - poza: rece na biodrach (rozbudowa)",
+    "note": "Standing with both hands on hips, elbows out, grease on hands visible, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z obiema rekami na biodrach, lokcie na zewnatrz, widoczny smar na dloniach, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-arms-crossed.jpg": {
+    "title": "Kuba Nowak - Pose: Arms Crossed (Expansion)",
+    "title_pl": "Kuba Nowak - poza: rece skrzyzowane (rozbudowa)",
+    "note": "Standing with arms crossed over chest, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z rekami skrzyzowanymi na piersi, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-hands-in-pockets.jpg": {
+    "title": "Kuba Nowak - Pose: Hands in Pockets (Expansion)",
+    "title_pl": "Kuba Nowak - poza: rece w kieszeniach (rozbudowa)",
+    "note": "Relaxed standing with both hands in cargo pockets, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie z obiema rekami w kieszeniach bojowek, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-hands-raised.jpg": {
+    "title": "Kuba Nowak - Pose: Hands Raised (Expansion)",
+    "title_pl": "Kuba Nowak - poza: rece uniesione (rozbudowa)",
+    "note": "Standing with both hands raised, palms open with grease visible, complete silhouette incl. hands. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z obiema rekami uniesionymi, otwarte dloni z widocznym smarem, pelna sylwetka wlacznie z dlonmi. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-hands-behind-head.jpg": {
+    "title": "Kuba Nowak - Pose: Hands Behind Head (Expansion)",
+    "title_pl": "Kuba Nowak - poza: rece za glowa (rozbudowa)",
+    "note": "Relaxed standing with both hands behind head, elbows wide, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie z obiema rekami za glowa, lokcie szeroko, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-sitting-chair.jpg": {
+    "title": "Kuba Nowak - Pose: Sitting on a Chair (Expansion)",
+    "title_pl": "Kuba Nowak - poza: siedzenie na krzesle (rozbudowa)",
+    "note": "Sitting upright on a simple wooden chair, hands resting on knees, full figure and chair in frame. QC PASS 2026-12-07.",
+    "note_pl": "Siedzenie prosto na prostym drewnianym krzesle, rece na kolanach, pelna postac i krzeslo w kadrze. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-sitting-floor.jpg": {
+    "title": "Kuba Nowak - Pose: Sitting on the Floor (Expansion)",
+    "title_pl": "Kuba Nowak - poza: siedzenie na podlodze (rozbudowa)",
+    "note": "Sitting on the floor, legs stretched toward the camera, hands supporting behind him. QC PASS WITH NOTE 2026-12-07: closer crop - the far boot leaves the right edge of the frame and a wrench lies on the floor beside him (character prop).",
+    "note_pl": "Siedzenie na podlodze, nogi wyciagniete w strone kamery, rece podpieraja z tylu. QC PASS Z UWAGA 2026-12-07: blizszy kadr - daleki but wychodzi poza prawy brzeg kadru, a obok lezy klucz (rekwizyt postaci).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  }
+}

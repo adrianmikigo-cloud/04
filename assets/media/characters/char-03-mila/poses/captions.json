@@ -1,0 +1,20 @@
+{
+  "char-03-mila_pose-neutral-standing.jpg": {
+    "title": "Mila Kowalczyk - Pose: Neutral Standing (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: stanie neutralne (rozbudowa)",
+    "note": "Relaxed neutral standing, arms at sides, stopwatch dangling from her hand, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie neutralne, rece wzdluz ciala, stoper zwisajacy z dloni, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-hands-on-hips.jpg": {
+    "title": "Mila Kowalczyk - Pose: Hands on Hips (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: rece na biodrach (rozbudowa)",
+    "note": "Standing with both hands on hips, elbows out, confident stance, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z obiema rekami na biodrach, lokcie na zewnatrz, pewna postawa, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  }
+}
