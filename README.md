@@ -14,6 +14,7 @@ history — and that someone has been erasing parts of it for seventy years.
 | Portfolio (GitHub Pages) | https://adrianmikigo-cloud.github.io/04/ |
 | Visual catalog & slider (new graphics) | https://adrianmikigo-cloud.github.io/04/catalog.html |
 | Interactive illustrated book (PL, 42 spreads / 84 pages) | https://adrianmikigo-cloud.github.io/04/book/ |
+| FLOW — Cinematic Trailer Showcase (fullscreen, 8 themes × 8 layouts) | https://adrianmikigo-cloud.github.io/04/flow/ |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -28,6 +29,7 @@ WARSAW-FIVE/
 ├── catalog.html                  # auto-synced slider, dedicated videos section & visual catalog
 ├── video.html                    # dedicated video library and player (all branch videos)
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
+├── flow/                         # standalone fullscreen trailer showcase (23 cuts, 8 themes × 8 layouts, fullscreen player; rebuilt by tools/build_flow_manifest.py)
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
 ├── PROMPTY.md                    # central registry of all important prompts (chat animation prompts, image/casting pitfalls, brief history)
