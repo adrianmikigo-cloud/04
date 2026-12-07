@@ -3,7 +3,7 @@ import { createInitialState, objectiveProgress } from './engines/state-engine.js
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
 import { StoryEngine } from './engines/story-engine.js?v=2';
 import { SliderEngine } from './engines/slider-engine.js?v=3';
-import { AudioEngine } from './engines/audio-engine.js?v=2';
+import { AudioEngine } from './engines/audio-engine.js?v=3';
 import { presentDialogue } from './engines/dialogue-engine.js?v=2';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
 import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=2';
@@ -18,6 +18,7 @@ const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
 let engine;
 let paused = false;
+let narrationAuto = false;
 let activeDrawer = null;
 let toastTimer = 0;
 let selectedEvidence = [];
@@ -137,6 +138,7 @@ function render() {
     if(activeDrawer==='missionDrawer') renderMissionDrawer();
     const audioPath=mission.audio;
     if(audioEngine.currentPath && audioEngine.currentPath!==audioPath) audioEngine.stop();
+    if(narrationAuto&&!paused) audioEngine.play(audioPath).then(enabled=>{el.audioButton.setAttribute('aria-pressed',String(enabled));el.audioButton.classList.toggle('is-on',enabled);});
     el.audioButton.setAttribute('aria-pressed',String(audioEngine.enabled));
     el.audioButton.classList.toggle('is-on',audioEngine.enabled);
     slider.setAuto(engine.state.preferences.autoPlay && !paused && !choices.length, Number(engine.state.preferences.autoSpeed));
@@ -145,17 +147,18 @@ function render() {
 }
 function begin(continueRun=false) {
   if(!continueRun){engine.restart();engine.start();}
+  narrationAuto=true;
   if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
   el.introScreen.hidden=true; el.storyScreen.hidden=false; paused=false; render();
 }
 function advance() {
   if(paused) return;
-  if(engine.advance()){audioEngine.pause();render();return;}
+  if(engine.advance()){render();return;}
   const scene=getScene(world,engine.state);
   if(scene?.choices?.length) announce('Wybierz, jak potoczy się dalsza historia.');
 }
 function selectChoice(choice) {
-  audioEngine.pause(); slider.stopAuto(); engine.choose(choice); render();
+  slider.stopAuto(); engine.choose(choice); render();
   if(engine.state.flags.story_complete) announce(engine.state.flags.ending==='shared'?'Mapa trafiła do mieszkańców. Twoja historia jest zapisana.':'Mapa pozostaje tajemnicą. Twoja historia jest zapisana.');
   else announce(`Decyzja zapisana: ${choice.label}`);
 }
@@ -178,14 +181,14 @@ function bind() {
   el.startButton.onclick=()=>begin(false);
   el.continueButton.onclick=()=>begin(true);
   el.continueButtonStory.onclick=advance;el.nextButton.onclick=advance;
-  el.previousButton.onclick=()=>{slider.stopAuto();if(engine.back()){audioEngine.pause();render();}};
+  el.previousButton.onclick=()=>{slider.stopAuto();if(engine.back())render();};
   el.inspectButton.onclick=inspect;
   el.openMission.onclick=()=>{openDrawer('missionDrawer');showMissionTab('journal');};el.openSettings.onclick=()=>openDrawer('settingsDrawer');
   el.journalTab.onclick=()=>showMissionTab('journal');el.evidenceTab.onclick=()=>showMissionTab('evidence');
   document.querySelectorAll('[data-close]').forEach(button=>button.onclick=closeDrawer);el.drawerBackdrop.onclick=closeDrawer;
   el.pauseButton.onclick=()=>togglePause();el.resumeButton.onclick=()=>togglePause(false);
   el.fullscreenButton.onclick=()=>{ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.(); };
-  el.audioButton.onclick=async()=>{const mission=getMission(world,engine.state);const enabled=await audioEngine.toggle(mission.audio);el.audioButton.setAttribute('aria-pressed',String(enabled));el.audioButton.classList.toggle('is-on',enabled);if(!enabled)announce('Narracja zatrzymana lub niedostępna.');};
+  el.audioButton.onclick=async()=>{const mission=getMission(world,engine.state);const enabled=await audioEngine.toggle(mission.audio);narrationAuto=enabled;el.audioButton.setAttribute('aria-pressed',String(enabled));el.audioButton.classList.toggle('is-on',enabled);if(!enabled)announce('Narracja zatrzymana lub niedostępna.');};
   el.captionsButton.onclick=()=>{engine.updatePreference('captions',!engine.state.preferences.captions);render();};
   el.autoButton.onclick=()=>{engine.updatePreference('autoPlay',!engine.state.preferences.autoPlay);render();announce(engine.state.preferences.autoPlay?'Automatyczne przewijanie włączone.':'Automatyczne przewijanie wyłączone.');};
   el.autoSetting.onchange=()=>{engine.updatePreference('autoPlay',el.autoSetting.checked);render();};
@@ -194,18 +197,18 @@ function bind() {
   el.paletteSelect.onchange=()=>{engine.updatePreference('palette',el.paletteSelect.value);render();};
   el.motionToggle.onchange=()=>{engine.updatePreference('reducedMotion',el.motionToggle.checked);render();};
   el.restartButton.onclick=()=>{if(confirm('Usunąć zapis i rozpocząć opowieść od początku?')){clearSave();audioEngine.stop();closeDrawer();engine.restart();render();announce('Nowa opowieść gotowa.');}};
-  el.replayButton.onclick=()=>{audioEngine.stop();engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
+  el.replayButton.onclick=()=>{audioEngine.stop();narrationAuto=false;engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'){if(activeDrawer)closeDrawer();else if(paused)togglePause(false);else if(!el.storyScreen.hidden)togglePause(true);return;}
     if(activeDrawer || paused || el.storyScreen.hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;
     if(event.key===' '&&event.target.closest('button,a'))return;
     if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();advance();}
-    if(event.key==='ArrowLeft'||event.key==='Backspace'){event.preventDefault();if(engine.back()){audioEngine.pause();render();}}
+    if(event.key==='ArrowLeft'||event.key==='Backspace'){event.preventDefault();if(engine.back())render();}
     if(event.key==='m'||event.key==='M')openDrawer('missionDrawer');
     if(event.key==='p'||event.key==='P')togglePause();
   });
-  slider.bindGestures(el.storyScreen,()=>{if(engine.back()){audioEngine.pause();render();}},advance);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){slider.stopAuto();audioEngine.pause();}});
+  slider.bindGestures(el.storyScreen,()=>{if(engine.back())render();},advance);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){slider.stopAuto();audioEngine.pause();}else if(narrationAuto&&!paused&&!el.storyScreen.hidden)render();});
   document.addEventListener('fullscreenchange',()=>{el.fullscreenButton.setAttribute('aria-pressed',String(Boolean(document.fullscreenElement)));});
 }
 
