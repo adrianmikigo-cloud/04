@@ -34,5 +34,41 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-hands-raised.jpg": {
+    "title": "Antek Zielinski - Pose: Hands Raised (Expansion)",
+    "title_pl": "Antek Zielinski - poza: rece uniesione (rozbudowa)",
+    "note": "Standing with both hands raised, palms open, complete silhouette incl. hands. QC PASS WITH NOTE 2026-12-07: surprised facial expression (open mouth) instead of neutral.",
+    "note_pl": "Stanie z obiema rekami uniesionymi, otwarte dloni, pelna sylwetka wlacznie z dlonmi. QC PASS Z UWAGA 2026-12-07: zaskoczona mimika (otwarte usta) zamiast neutralnej.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-hands-behind-head.jpg": {
+    "title": "Antek Zielinski - Pose: Hands Behind Head (Expansion)",
+    "title_pl": "Antek Zielinski - poza: rece za glowa (rozbudowa)",
+    "note": "Relaxed standing with both hands behind head, elbows wide, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie z obiema rekami za glowa, lokcie szeroko, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-sitting-chair.jpg": {
+    "title": "Antek Zielinski - Pose: Sitting on a Chair (Expansion)",
+    "title_pl": "Antek Zielinski - poza: siedzenie na krzesle (rozbudowa)",
+    "note": "Sitting upright on a simple wooden chair, hands on knees, full figure and chair in frame. QC PASS WITH NOTE 2026-12-07: backpack with map tubes stands on the floor beside the chair instead of being worn.",
+    "note_pl": "Siedzenie prosto na prostym drewnianym krzesle, rece na kolanach, pelna postac i krzeslo w kadrze. QC PASS Z UWAGA 2026-12-07: plecak z tubami stoi na podlodze obok krzesla zamiast byc zalozony.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-sitting-floor.jpg": {
+    "title": "Antek Zielinski - Pose: Sitting on the Floor (Expansion)",
+    "title_pl": "Antek Zielinski - poza: siedzenie na podlodze (rozbudowa)",
+    "note": "Sitting on the floor cross-legged, holding an unfolded city map, complete figure. QC PASS 2026-12-07.",
+    "note_pl": "Siedzenie na podlodze po turecku, trzyma rozlozona mape miasta, pelna postac. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "char-05-nina_pose-neutral-standing.jpg": {
+    "title": "Nina Sokolowska - Pose: Neutral Standing (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: stanie neutralne (rozbudowa)",
+    "note": "Relaxed neutral standing, arms at sides, complete silhouette. QC PASS WITH NOTE 2026-12-07: proportions lean younger (larger head, shorter legs) and the cassette player is oversized versus her other views.",
+    "note_pl": "Swobodne stanie neutralne, rece wzdluz ciala, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: proporcje mlodsze (wieksza glowa, krotsze nogi), a magnetofon przesadnie duzy wzgledem innych widokow.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-arms-crossed.jpg": {
+    "title": "Nina Sokolowska - Pose: Arms Crossed (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: rece skrzyzowane (rozbudowa)",
+    "note": "Standing with arms crossed over chest, complete silhouette. QC PASS WITH NOTE 2026-12-07: chunky lace-up boots instead of the usual dark ankle boots.",
+    "note_pl": "Stanie z rekami skrzyzowanymi na piersi, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: masywne sznurowane buty zamiast zwykle ciemnych botkow.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-hands-in-pockets.jpg": {
+    "title": "Nina Sokolowska - Pose: Hands in Pockets (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: rece w kieszeniach (rozbudowa)",
+    "note": "Relaxed standing with both hands in coat pockets, complete silhouette. QC PASS WITH NOTE 2026-12-07: proportions lean younger/chibi and the cassette player is mostly hidden behind the coat front.",
+    "note_pl": "Swobodne stanie z obiema rekami w kieszeniach plaszcza, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: proporcje mlodsze/chibi, a magnetofon w wiekszosci ukryty za frontem plaszcza.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-hands-raised.jpg": {
+    "title": "Nina Sokolowska - Pose: Hands Raised (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: rece uniesione (rozbudowa)",
+    "note": "Standing with both hands raised, palms open, complete silhouette incl. hands. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z obiema rekami uniesionymi, otwarte dloni, pelna sylwetka wlacznie z dlonmi. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-hands-behind-head.jpg": {
+    "title": "Nina Sokolowska - Pose: Hands Behind Head (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: rece za glowa (rozbudowa)",
+    "note": "Relaxed standing with both hands behind head, elbows wide, complete silhouette. QC PASS WITH NOTE 2026-12-07: cassette player hangs on a crossbody strap instead of the belt.",
+    "note_pl": "Swobodne stanie z obiema rekami za glowa, lokcie szeroko, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: magnetofon na pasku przez ramie zamiast przy pasku.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  }
+}
