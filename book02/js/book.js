@@ -1816,7 +1816,7 @@
     if (!shot) return;
     if (clearFeedback) gameShotFeedback.textContent = '';
     gameShotImage.src = shot.src;
-    storyGame.querySelector('.story-game-panel').style.setProperty('--game-art', `url("${shot.src}")`);
+    storyGame.querySelector('.story-game-panel').style.setProperty('--game-art', `url("${new URL(shot.src, document.baseURI).href}")`);
     gameShotImage.alt = shot.title;
     gameShotCaption.textContent = `${shot.title} — ${shot.caption}`;
     gameShotCounter.textContent = `KADR ${currentGameShotIndex + 1}/${currentGameShots.length}`;
@@ -1876,7 +1876,7 @@
     const scene = GAME_SCENES[gameState.node] || GAME_SCENES.intro;
     const panel = storyGame.querySelector('.story-game-panel');
     panel.classList.toggle('is-prev', direction === 'prev');
-    panel.style.setProperty('--game-art', `url("${scene.art}")`);
+    panel.style.setProperty('--game-art', `url("${new URL(scene.art, document.baseURI).href}")`);
     gameTitle.textContent = scene.title;
     gameScene.textContent = scene.scene;
     gameProgress.style.width = `${scene.progress}%`;
