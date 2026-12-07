@@ -5,7 +5,7 @@
    graphics/video/music/SFX needs, status, beats), linked characters,
    storyboard, reference media, director notes and completeness meter.
    ========================================================================== */
-import { $, $$, esc, html, icon, fmtClock, fmtRelative, fmtDateTime, uid, matches, clamp, debounce, countLabel, plural } from '../core/utils.js';
+import { $, $$, esc, html, icon, fmtClock, fmtRelative, fmtDateTime, uid, matches, clamp, debounce, countLabel, plural, posterFor } from '../core/utils.js';
 import { current, touch, logActivity, flushSave } from '../core/store.js';
 import {
   toast, confirmDialog, openModal, contextMenu, statusBadge, readForm, formDialog, promptDialog,
@@ -675,7 +675,7 @@ function renderDetail(root, ctx, proj, id) {
             <div class="card__body">
               ${sceneAssets.length ? html`<div class="refgallery">${sceneAssets.map((a) => html`
                 <figure class="refitem" data-asset="${a.id}" title="${esc(a.name)}">
-                  ${a.kind === 'image' && a.src ? html`<img src="${a.src}" alt="${esc(a.name)}" loading="lazy">` : a.kind === 'video' ? html`<img src="${a.src.replace(/\.mp4$/, '.png')}" alt="" loading="lazy" onerror="this.style.display='none'">` : html`<div style="display:grid;place-content:center;height:100%;color:var(--ink-faint)">${icon(a.kind === 'audio' ? 'audio' : 'film')}</div>`}
+                  ${a.kind === 'image' && a.src ? html`<img src="${a.src}" alt="${esc(a.name)}" loading="lazy">` : a.kind === 'video' ? (posterFor(a) ? html`<img src="${posterFor(a)}" alt="" loading="lazy" onerror="this.style.display='none'">` : html`<div style="display:grid;place-content:center;height:100%;color:var(--ink-faint)">${icon('film')}</div>`) : html`<div style="display:grid;place-content:center;height:100%;color:var(--ink-faint)">${icon(a.kind === 'audio' ? 'audio' : 'film')}</div>`}
                   <figcaption>${esc(a.name)}</figcaption>
                 </figure>`)}</div>` : html`<p class="small muted">Brak przypisanych materiałów.</p>`}
               <div class="row mt-sm"><button class="btn btn--sm btn--ghost" type="button" data-d="media">${icon('plus')} Przypisz materiały z biblioteki</button></div>

@@ -773,49 +773,11 @@
   .script-sheet .blk { color: #111; }
 }
 
-/* ============================ AUDIO TRANSPORT =========================== */
-.transport {
-  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
-  z-index: 120; display: flex; align-items: center; gap: 12px;
-  width: min(760px, calc(100vw - 28px));
-  background: color-mix(in srgb, var(--surface) 94%, black);
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
-  border-radius: 12px; padding: 8px 12px;
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .85);
-  backdrop-filter: blur(14px);
-}
+/* ============================ AUDIO TRANSPORT ===========================
+   The transport bar markup + its full style block live in js/core/audio.js
+   (injected once, so every module gets the same bar). Only the print rule
+   and the [hidden] guarantee are kept here. */
 .transport[hidden] { display: none; }
-.transport__play {
-  width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto;
-  background: var(--accent); color: var(--accent-ink); border: 0;
-  display: grid; place-items: center; cursor: pointer;
-}
-.transport__play svg { width: 14px; height: 14px; }
-.transport__art {
-  width: 34px; height: 34px; border-radius: 7px; flex: 0 0 auto;
-  background: var(--surface-3); color: var(--ink-faint);
-  display: grid; place-items: center;
-}
-.transport__art svg { width: 15px; height: 15px; }
-.transport__meta { min-width: 0; flex: 0 1 210px; display: flex; flex-direction: column; }
-.transport__meta strong { font: 600 11.5px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.transport__meta span { font: 400 9.5px var(--font-ui); color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.transport__mid { flex: 1; min-width: 90px; display: flex; align-items: center; gap: 9px; }
-.transport__scrub { flex: 1; cursor: pointer; padding: 7px 0; }
-.transport__track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 38%, transparent); overflow: hidden; }
-.transport__track i { display: block; height: 100%; width: 0; background: var(--accent); }
-.transport__time { font: 500 9.5px var(--font-mono); color: var(--ink-faint); white-space: nowrap; }
-.transport__controls { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
-.transport__vol { width: 62px; }
-.transport__err {
-  width: 17px; height: 17px; border-radius: 50%; background: var(--danger); color: #fff;
-  font: 700 10px var(--font-mono); display: grid; place-items: center;
-}
-@media (max-width: 700px) {
-  .transport__art, .transport__vol { display: none; }
-  .transport__meta { flex: 0 1 120px; }
-  .transport { gap: 8px; padding: 7px 9px; }
-}
 
 /* status chips used in the timeline / audio studio */
 .statuschip { font: 500 9.5px var(--font-ui); padding: 1px 6px; border-radius: 3px; background: var(--surface-3); color: var(--ink-mute); }

@@ -4,7 +4,7 @@
    sort, preview (lightbox + player), favourites, usage tracing in both
    directions (asset → scenes/characters, scene → assets) and own uploads.
    ========================================================================== */
-import { $, $$, esc, html, icon, debounce, fmtRelative, fmtBytes, fmtDate, uid, matches, plural, copyText, download } from '../core/utils.js';
+import { $, $$, esc, html, icon, debounce, fmtRelative, fmtBytes, fmtDate, uid, matches, plural, copyText, download, posterFor } from '../core/utils.js';
 import { current, touch, logActivity, usageBytes } from '../core/store.js';
 import {
   toast, confirmDialog, openModal, contextMenu, readForm, previewMedia, openInspector, pickFiles, readFileAsDataURL,
@@ -182,8 +182,8 @@ export function render(root, ctx) {
     let thumb = '';
     if (a.kind === 'image' && a.src) thumb = html`<img src="${a.src}" alt="${esc(a.name)}" loading="lazy">`;
     else if (a.kind === 'video') {
-      const poster = a.poster || a.src?.replace(/\.mp4$/i, '.png');
-      thumb = html`<div class="mediacard__video"><img src="${poster}" alt="" loading="lazy" onerror="this.remove()">${icon('play')}</div>`;
+      const poster = posterFor(a);
+      thumb = html`<div class="mediacard__video">${poster ? html`<img src="${poster}" alt="" loading="lazy" onerror="this.remove()">` : icon('film')}${icon('play')}</div>`;
     } else thumb = html`<div class="mediacard__audio">${icon('audio')}<div class="mediacard__wave">${waveformHTML(a.peaks, { count: 32 })}</div></div>`;
     return html`
       <article class="mediacard ${selection.has(a.id) ? 'is-selected' : ''}" data-asset="${a.id}" tabindex="0">

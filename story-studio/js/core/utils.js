@@ -2,6 +2,7 @@
    STORY STUDIO — utility kit
    DOM helpers, escaping, formatting, ids, events, tiny templating.
    ========================================================================== */
+import { VIDEO_POSTERS } from '../data/assets.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -115,6 +116,20 @@ export function fmtClock(seconds, withH = true) {
   const sec = s % 60;
   if (h && withH) return `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
   return `${h ? h * 60 + m : m}:${String(sec).padStart(2, '0')}`;
+}
+/**
+ * Resolve a poster for a media asset. The repository catalogue stores stills
+ * under their own extension (.jpg / .png), so the mapping comes from the
+ * generated VIDEO_POSTERS table rather than a blind extension swap. Returns ''
+ * when no still is known — views then render the film icon instead of a 404.
+ */
+export function posterFor(asset) {
+  if (!asset) return '';
+  if (asset.poster) return asset.poster;
+  const src = asset.src || '';
+  if (VIDEO_POSTERS[src]) return VIDEO_POSTERS[src];
+  if (asset.kind !== 'video' && !/\.(mp4|webm|mov)$/i.test(src)) return src;
+  return '';
 }
 export const fmtMinutes = (sec) => `${Math.floor((Number(sec) || 0) / 60)} min ${Math.round((Number(sec) || 0) % 60)} s`;
 
