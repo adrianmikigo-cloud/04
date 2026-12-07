@@ -34,10 +34,14 @@ jobs:
         run: python3 tools/build_media.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='_site/' --exclude='ANIMATION_TEST/' ./ _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
