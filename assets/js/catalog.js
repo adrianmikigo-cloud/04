@@ -16,6 +16,7 @@ const UI = {
     'nav.library': 'Biblioteka scen',
     'nav.portfolio': '← Portfolio',
     'nav.videos': 'Wideo',
+    'nav.flow': 'FLOW',
     'videos.eyebrow': 'Odtwórz · Sezon 01',
     'videos.title': 'Wideo',
     'videos.sub': 'Wszystkie filmy i testy animacji z repo — kliknij plakat, aby odtworzyć w podglądzie kinowym.',
@@ -43,6 +44,7 @@ const UI = {
     'deck.scenes': 'Kadry scen',
     'deck.acts': 'Wszystkie media aktów',
     'deck.keyframes': 'Keyframes',
+    'deck.flow': 'FLOW — klipy produkcyjne',
     'deck.filtered': 'Aktualny filtr',
     'badge.new': 'NOWE',
     'badge.batch': 'OSTATNIA PACZKA',
@@ -88,6 +90,7 @@ const UI = {
     'action.openPlayer': 'Pełny odtwarzacz + rozdziały →',
     'action.openCinema': 'Kino wideo →',
     'source.keyframes': 'Keyframes',
+    'source.flow': 'FLOW — klipy',
     'source.all': 'Całe portfolio',
     'act.all': 'Wszystkie akty',
     'act.word': 'Akt',
@@ -111,6 +114,7 @@ const UI = {
     'kind.charBoard': 'Plansza castingowa postaci',
     'kind.charCandidate': 'Kandydat postaci (casting)',
     'kind.video': 'Film (auto-media)',
+    'kind.flow': 'Klip FLOW (produkcja)',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Główny kadr sceny',
     'kind.location': 'Lokacja',
@@ -154,6 +158,7 @@ const UI = {
     'nav.library': 'Scenario library',
     'nav.portfolio': '← Portfolio',
     'nav.videos': 'Videos',
+    'nav.flow': 'FLOW',
     'videos.eyebrow': 'Play · Season 01',
     'videos.title': 'Videos',
     'videos.sub': 'Every video and animation test in the repository — press a poster to play it in the cinema viewer.',
@@ -181,6 +186,7 @@ const UI = {
     'deck.scenes': 'Scene shots',
     'deck.acts': 'All act media',
     'deck.keyframes': 'Keyframes',
+    'deck.flow': 'FLOW — production clips',
     'deck.filtered': 'Current filter',
     'badge.new': 'NEW',
     'badge.batch': 'LATEST DROP',
@@ -226,6 +232,7 @@ const UI = {
     'action.openPlayer': 'Full chapter player →',
     'action.openCinema': 'Video cinema →',
     'source.keyframes': 'Keyframes',
+    'source.flow': 'FLOW — clips',
     'source.all': 'Full portfolio',
     'act.all': 'All acts',
     'act.word': 'Act',
@@ -249,6 +256,7 @@ const UI = {
     'kind.charBoard': 'Character casting board',
     'kind.charCandidate': 'Character candidate',
     'kind.video': 'Video (auto-media)',
+    'kind.flow': 'FLOW production clip',
     'kind.keyframe': 'Keyframe',
     'kind.sceneStill': 'Hero scene still',
     'kind.location': 'Location plate',
@@ -589,12 +597,13 @@ function buildDataset() {
   [allVideoRecords].forEach((groupList) => {
     groupList.forEach((vd, vidx) => {
       if (!vd?.src || seen.has(vd.src)) return;
-      const vKey = vd.videoId || vd.canonicalSrc || vd.src;
+      const vKey = `${vd.videoCategory || ''}:${vd.videoId || vd.canonicalSrc || vd.src}`;
       if (seenVideoIds.has(vKey)) return;
       seenVideoIds.add(vKey);
       seen.add(vd.src);
       const sc = vd.scene ? SCENE_MAP.get(vd.scene) : null;
       const poster = vd.poster || vd.src.replace(/\.(mp4|webm|mov)$/i, '.jpg');
+      const isFlow = vd.videoCategory === 'flow' || String(vd.src || '').startsWith('flow/');
       const rec = {
         uid: vd.src,
         src: vd.src,
@@ -624,8 +633,9 @@ function buildDataset() {
         sceneNumber: vd.sceneNumber || (sc ? sc.number : null),
         sceneOrder: sc ? sc._order : 999,
         shot: vd.shot ? Number(vd.shot) : 0,
-        kindKey: 'kind.video',
-        group: vd.scene ? 'scenes' : 'acts',
+        kindKey: isFlow ? 'kind.flow' : 'kind.video',
+        group: isFlow ? 'flow' : (vd.scene ? 'scenes' : 'acts'),
+        isFlow,
         isAuto: true,
         isSceneMedia: Boolean(vd.scene),
         isKeyframe: false,
@@ -839,6 +849,8 @@ function sourcePool(source = STATE.source) {
       return ALL_ITEMS.filter((x) => x.isAuto && !x.isLogo && !x.isChar);
     case 'videos':
       return ALL_ITEMS.filter((x) => x.video);
+    case 'flow':
+      return ALL_ITEMS.filter((x) => x.isFlow);
     case 'keyframes':
       return ALL_ITEMS.filter((x) => x.isKeyframe);
     case 'all':
@@ -918,6 +930,7 @@ function getSliderDeck() {
       .sort((a, b) => a.episode - b.episode || a.sceneOrder - b.sceneOrder || a.shot - b.shot);
   }
   if (STATE.deck === 'videos') return ALL_ITEMS.filter((x) => x.video);
+  if (STATE.deck === 'flow') return ALL_ITEMS.filter((x) => x.isFlow);
   if (STATE.deck === 'acts') return AUTO_LATEST.filter((x) => !x.isLogo && !x.isChar);
   if (STATE.deck === 'keyframes') {
     return ALL_ITEMS.filter((x) => x.isKeyframe).sort((a, b) => (b.kfNum || 0) - (a.kfNum || 0));
@@ -986,9 +999,11 @@ function renderDeckBar() {
   const logoCount = ALL_ITEMS.filter((x) => x.isLogo).length;
   const actMediaCount = AUTO_LATEST.filter((x) => !x.isLogo && !x.isChar).length;
   const videoCount = ALL_ITEMS.filter((x) => x.video).length;
+  const flowCount = ALL_ITEMS.filter((x) => x.isFlow).length;
   const decks = [
     { id: 'latest', label: t('deck.latest'), count: latestDeckSize() },
     { id: 'videos', label: t('deck.videos'), count: videoCount },
+    ...(flowCount ? [{ id: 'flow', label: t('deck.flow'), count: flowCount }] : []),
     ...(charCount ? [{ id: 'characters', label: t('deck.characters'), count: charCount }] : []),
     ...(logoCount ? [{ id: 'logos', label: t('deck.logos'), count: logoCount }] : []),
     { id: 'scenes', label: t('deck.scenes'), count: sceneCount },
@@ -1374,6 +1389,7 @@ function renderToolbar() {
     { id: 'scenes', label: t('source.scenes'), count: sourcePool('scenes').length },
     { id: 'acts', label: t('source.acts'), count: sourcePool('acts').length },
     { id: 'videos', label: t('source.videos'), count: sourcePool('videos').length },
+    ...(sourcePool('flow').length ? [{ id: 'flow', label: t('source.flow'), count: sourcePool('flow').length }] : []),
     { id: 'keyframes', label: t('source.keyframes'), count: sourcePool('keyframes').length },
     { id: 'all', label: t('source.all'), count: sourcePool('all').length },
   ];
@@ -1408,7 +1424,7 @@ function renderToolbar() {
     if (it.episode != null) epCounts.set(it.episode, (epCounts.get(it.episode) || 0) + 1);
   });
   const epRow = $('#epPills');
-  if (STATE.source === 'keyframes') {
+  if (STATE.source === 'keyframes' || STATE.source === 'flow') {
     epRow.hidden = true;
     epRow.innerHTML = '';
   } else {
@@ -1480,7 +1496,7 @@ function videoCardHtml(it) {
   return `<article class="video-card">
     <button type="button" class="video-media" data-open-lb="${esc(it.uid)}" data-lb-scope="videos" aria-label="${esc(t('videos.playAria', { title }))}">
       <img src="${esc(it.poster)}" alt="${esc(title)}" width="1600" height="672" loading="lazy" decoding="async" />
-      <span class="video-badge pill pill-video">▶ ${esc(t('badge.video'))}</span>
+      <span class="video-badge pill ${it.isFlow ? 'pill-flow' : 'pill-video'}">${it.isFlow ? 'FLOW' : '▶ ' + esc(t('badge.video'))}</span>
       <span class="video-play" aria-hidden="true"><span class="video-play-circle"><svg viewBox="0 0 24 24"><path d="M9.2 7.4v9.2a.8.8 0 0 0 1.22.68l7.3-4.6a.8.8 0 0 0 0-1.34l-7.3-4.6a.8.8 0 0 0-1.22.66Z" fill="currentColor"/></svg></span></span>
     </button>
     <div class="video-body">
@@ -1490,7 +1506,7 @@ function videoCardHtml(it) {
       </div>
       <h3 class="video-title">${esc(title)}</h3>
       ${note ? `<p class="video-note">${esc(note)}</p>` : ''}
-      <p class="video-spec">MP4 · H.264</p>
+      <p class="video-spec">MP4 · H.264${it.videoWidth ? ` · ${it.videoWidth}×${it.videoHeight}` : ''}${it.fps ? ` · ${Math.round(it.fps)} fps` : ''}</p>
       <div class="card-actions">
         <button type="button" class="mini-btn mini-btn-accent" data-open-lb="${esc(it.uid)}" data-lb-scope="videos">${esc(t('videos.play'))}</button>
         <a class="mini-btn" href="${esc(it.src)}" download>${esc(t('action.download'))}</a>
@@ -2032,7 +2048,7 @@ function applyUrlParams() {
     const view = p.get('view');
     if (['grid', 'editorial', 'cinema', 'storyboard'].includes(view)) STATE.view = view;
     const srcTab = p.get('source');
-    if (['fresh', 'characters', 'logos', 'scenes', 'acts', 'videos', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
+    if (['fresh', 'characters', 'logos', 'scenes', 'acts', 'videos', 'flow', 'keyframes', 'all'].includes(srcTab)) STATE.source = srcTab;
     const act = p.get('act');
     if (['1', '2', '3'].includes(act)) STATE.act = act;
     const ep = p.get('ep');

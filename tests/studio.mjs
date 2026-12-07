@@ -65,8 +65,8 @@ await import(pathToFileURL(path.resolve('studio/js/app.js')).href);
 for (let i = 0; i < 60 && !document.querySelector('#stage').children.length; i++) await sleep(100);
 await sleep(120);
 
-check('boot: sidebar rendered with 8 nav entries', document.querySelectorAll('#catalogNav .side-item').length === 8, String(document.querySelectorAll('#catalogNav .side-item').length));
-check('boot: stat total shows 789', document.querySelector('#statTotalN')?.textContent === '789', document.querySelector('#statTotalN')?.textContent);
+check('boot: sidebar rendered with 9 nav entries (8 catalogs + ALL MEDIA)', document.querySelectorAll('#catalogNav .side-item').length === 9, String(document.querySelectorAll('#catalogNav .side-item').length));
+check('boot: stat total shows 799', document.querySelector('#statTotalN')?.textContent === '799', document.querySelector('#statTotalN')?.textContent);
 check('boot: stage renders cards/items', document.querySelectorAll('#stage [data-open], #stage .vw-card, #stage .dl').length > 10, String(document.querySelectorAll('#stage [data-open]').length));
 check('boot: layout menu has 11 options', document.querySelectorAll('#layoutMenu .layout-option').length === 11, String(document.querySelectorAll('#layoutMenu .layout-option').length));
 check('boot: no window errors', errors.length === 0, errors.join(' | '));
@@ -82,7 +82,7 @@ check('heroes: toolbar subfilter populated', document.querySelectorAll('#subFilt
 await setHash('#/keyframes');
 check('keyframes: count 179', document.querySelector('#stageCount')?.textContent === '179', document.querySelector('#stageCount')?.textContent);
 await setHash('#/video');
-check('video: count 23', document.querySelector('#stageCount')?.textContent === '23', document.querySelector('#stageCount')?.textContent);
+check('video: count 33', document.querySelector('#stageCount')?.textContent === '33', document.querySelector('#stageCount')?.textContent);
 await setHash('#/trailer');
 check('trailer: count 16', document.querySelector('#stageCount')?.textContent === '16', document.querySelector('#stageCount')?.textContent);
 await setHash('#/logos');
@@ -91,6 +91,13 @@ await setHash('#/scenerie');
 check('scenerie: count 59', document.querySelector('#stageCount')?.textContent === '59', document.querySelector('#stageCount')?.textContent);
 await setHash('#/cinematic');
 check('cinematic: count 67', document.querySelector('#stageCount')?.textContent === '67', document.querySelector('#stageCount')?.textContent);
+await setHash('#/flow');
+check('flow: count 10 clips', document.querySelector('#stageCount')?.textContent === '10', document.querySelector('#stageCount')?.textContent);
+check('flow: title set', document.querySelector('#stageTitle')?.textContent.includes('FLOW'), document.querySelector('#stageTitle')?.textContent);
+check('flow: gallery shows flow media', document.querySelectorAll('#stage [data-open]').length >= 10, String(document.querySelectorAll('#stage [data-open]').length));
+const flowSubs = [...document.querySelectorAll('#stage .card-sub')].map((el) => el.textContent);
+check('flow: 10 clip cards present', flowSubs.filter((s) => s === 'Klip FLOW').length === 10, flowSubs.join(','));
+await setHash('#/all');
 
 // layout switching — every layout renders something without errors
 const layouts = ['gallery', 'pgrid', 'editorial', 'strip', 'fslider', 'book', 'masonry', 'dashboard', 'timeline', 'wall', 'vwall'];
@@ -216,7 +223,7 @@ if (silentChip) { click(silentChip); await sleep(60); check('video wall silent f
 // settings view
 await setHash('#/settings');
 check('settings renders 8 theme swatches', document.querySelectorAll('#themeGrid .theme-swatch').length === 8);
-check('settings mapping table covers 7 catalogs', document.querySelectorAll('.mapping-table tbody tr').length === 7);
+check('settings mapping table covers 8 catalogs', document.querySelectorAll('.mapping-table tbody tr').length === 8);
 
 check('no window errors at end', errors.length === 0, errors.join(' | '));
 

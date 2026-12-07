@@ -14,6 +14,7 @@ the single source of truth consumed by /studio/.
   VIDEO      every video file in the repository (.mp4/.webm/.mov/.m4v/.ogv)
   TRAILER    the finished presentation cuts (cross-listing of VIDEO)
   LOGOS      assets/media/logos      (+ logo-sting animation clips, cross-listing)
+  FLOW       flow/                   (every production clip + its same-stem poster)
 
 Relations are computed from filename/path tokens with a TF-IDF weighting and
 from real manifests (media-manifest.json / video-manifest.json). No relations
@@ -77,6 +78,9 @@ CATALOG_DEFS = [
     ("logos", "LOGOS", "Logotypy",
      "Logotypy, warianty, przezroczyste RGBA i animacje",
      ["assets/media/logos"]),
+    ("flow", "FLOW", "Klipy produkcyjne",
+     "Klipy produkcyjne MP4 — przejścia kamery, trailer, tramwaj i most",
+     []),  # cross-list of VIDEO: every clip in flow/ (posters become thumbs)
 ]
 PRIMARY_IMAGE_CATALOG = {
     "assets/img/characters": "heroes", "assets/media/characters": "heroes", "assets/media/wallpapers": "heroes",
@@ -394,6 +398,8 @@ def main() -> int:
                 sub = "Animacja logo"
             elif man.get("category") == "source-upload":
                 sub = "Materiał źródłowy"
+            elif man.get("category") == "flow":
+                sub = "Klip FLOW"
             elif cat:
                 sub = prettify(cat)
             if "1600x672" in low:
@@ -474,6 +480,9 @@ def main() -> int:
         # logo sting / reveal / endcard / bug are logo animations -> LOGOS
         if "train-bridge" in low or cat == "logo-variant":
             catalogs.append("logos")
+        # flow/ holds the production-flow reel -> FLOW (clips + same-stem posters)
+        if path.startswith("flow/") or cat == "flow":
+            catalogs.append("flow")
         add_item(path, abs_path, "video", catalogs)
 
     # fill missing video metadata on silent / alt-resolution variants from their base film

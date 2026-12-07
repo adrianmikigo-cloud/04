@@ -21,6 +21,7 @@ const VIEW_META = {
   video: { kicker: 'KATALOG · 05', title: 'VIDEO', desc: 'Wszystkie materiały wideo — testy animacji, klipy aktów i pliki źródłowe.' },
   trailer: { kicker: 'KATALOG · 06', title: 'TRAILER', desc: 'Zwiastuny i gotowe sekwencje prezentacyjne — cięcia finalne.' },
   logos: { kicker: 'KATALOG · 07', title: 'LOGOS', desc: 'Logotypy — warianty EN/PL, przezroczyste RGBA, plansze i animacje.' },
+  flow: { kicker: 'KATALOG · 08', title: 'FLOW', desc: 'Klipy produkcyjne z folderu flow/ — przejścia kamery, cięcia trailera, tramwaj i most; MP4 + plakaty <stem>.jpg.' },
   collections: { kicker: 'ZBIORY', title: 'COLLECTIONS', desc: 'Kuratorskie kolekcje Smart-Collections — reguły na prawdziwych nazwach plików.' },
   favorites: { kicker: 'ZBIORY', title: 'FAVORITES', desc: 'Twoje zapisane materiały — lokalnie w tej przeglądarce.' },
   recent: { kicker: 'ZBIORY', title: 'RECENTLY VIEWED', desc: 'Ostatnio podglądane materiały (24 ostatnie).' },
@@ -36,6 +37,7 @@ const CATALOG_ICONS = {
   video: '<rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/>',
   trailer: '<path d="M4 10v4a1.5 1.5 0 0 0 1.5 1.5H8l5.5 4.5v-16L8 8.5H5.5A1.5 1.5 0 0 0 4 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.5 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
   logos: '<path d="M12 2.5 21 8v8l-9 5.5L3 16V8l9-5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  flow: '<path d="M3 7.5c2.6-2.6 5.4 2.6 8 0s5.4 2.6 8 0M3 12c2.6-2.6 5.4 2.6 8 0s5.4 2.6 8 0M3 16.5c2.6-2.6 5.4 2.6 8 0s5.4 2.6 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
 };
 
 const THEMES = [
@@ -178,9 +180,10 @@ const CATALOG_ROOTS = [
   ['keyframes', 'assets/img/keyframes · assets/media/keyframes · assets/media/acts (klatki)'],
   ['cinematic', 'assets/img/scenes · styles · cover · poster · concept-art · props · vehicles …'],
   ['scenerie', 'assets/img/locations · assets/img/backgrounds · assets/media/scenery'],
-  ['video', 'wszystkie pliki .mp4/.webm/.mov w repozytorium (23)'],
+  ['video', 'wszystkie pliki .mp4/.webm/.mov w repozytorium'],
   ['trailer', 'przekrojowe cięcia finalne (testy 1080p24, animacje logo, filmy lektor/ambient)'],
   ['logos', 'assets/media/logos + animacje logo (sting/reveal/endcard/bug)'],
+  ['flow', 'flow/ — wszystkie klipy .mp4 (10) + plakaty <stem>.jpg'],
 ];
 
 function renderSettingsView() {
@@ -474,7 +477,7 @@ function applyHash() {
   const raw = (window.location.hash || '#/all').replace(/^#\/?/, '');
   const [head, param] = raw.split('/');
   if (head === 'collection' && param && getCollection(param)) { setView('collection', { collectionId: param, updateHash: false }); return; }
-  const known = ['all', 'heroes', 'keyframes', 'cinematic', 'scenerie', 'video', 'trailer', 'logos', 'collections', 'favorites', 'recent', 'settings'];
+  const known = ['all', ...DB.catalogs.map((c) => c.id), 'collections', 'favorites', 'recent', 'settings'];
   setView(known.includes(head) ? head : 'all', { updateHash: false });
 }
 

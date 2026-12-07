@@ -22,11 +22,13 @@ repository.
 
 ## What is in this folder
 
-```
+```text
 WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
 ├── catalog.html                  # auto-synced slider, dedicated videos section & visual catalog
 ├── video.html                    # dedicated video library and player (all branch videos)
+├── flow/                         # FLOW clip reel: *.mp4 + same-stem *.jpg posters (10 clips, 1280×720 · 24 fps)
+│   └── index.html                # FLOW catalog page — inline player, PL/EN, search, downloads
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
@@ -71,6 +73,21 @@ WARSAW-FIVE/
 └── tests/
     └── e2e.mjs                   # jsdom end-to-end test of the published page
 ```
+
+### Catalog map — source of truth
+
+Each catalog on the site is fed straight from a real folder (katalog → foldery):
+
+| Catalog | Source of truth |
+|---|---|
+| **HEROES** | `assets/img/characters` · `assets/media/characters` · `assets/media/wallpapers` |
+| **KEYFRAMES** | `assets/img/keyframes` · `assets/media/keyframes` · `assets/media/acts` (frames) |
+| **CINEMATIC** | `assets/img/scenes` · `styles` · `cover` · `poster` · `concept-art` · `props` · `vehicles` |
+| **SCENERIE** | `assets/img/locations` · `assets/img/backgrounds` · `assets/media/scenery` |
+| **VIDEO** | every tracked `.mp4` / `.webm` / `.mov` in the repository |
+| **TRAILER** | cross-cutting final cuts (1080p24 tests, logo animations, lektor/ambient films) |
+| **LOGOS** | `assets/media/logos` + logo animations (sting / reveal / endcard / bug) |
+| **FLOW** | `flow/` — every MP4 clip + same-stem JPG poster, page at [`flow/`](flow/) |
 
 ### Naming convention
 
@@ -474,6 +491,23 @@ To refresh locally:
 ```bash
 python3 tools/build_media.py
 ```
+
+### Adding FLOW clips
+
+`flow/` is the source of truth for the FLOW reel — the production clips kept outside the act drop-zone
+(camera transitions, trailer cuts, tram and bridge motion references). Drop the `*.mp4` into `flow/`,
+add a poster with the **same stem** (`<name>.jpg`, a frame grab works fine) and run:
+
+```bash
+python3 tools/build_media.py
+```
+
+`tools/build_video_manifest.py` indexes every MP4 it finds in `flow/`, probes width/height/fps/duration
+from the MP4 boxes and marks it `category: "flow"`. The clip then appears in three places: the standalone
+[`flow/`](flow/) catalog page, the FLOW source tab and slider deck in [`catalog.html`](catalog.html), and
+the FLOW filter in [`video.html`](video.html). Bilingual titles and notes are curated in the
+`FLOW_CLIPS` table at the top of `tools/build_video_manifest.py`; a new file without an entry still
+works, using its filename as the title. Folder conventions live in [`flow/README.md`](flow/README.md).
 
 ### Tests
 

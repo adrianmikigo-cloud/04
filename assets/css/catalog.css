@@ -1987,6 +1987,13 @@ code {
   font-weight: 800;
 }
 
+.pill-flow {
+  background: var(--teal);
+  color: #06110f;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
 .is-transparent {
   background-color: #202630 !important;
   background-image:
