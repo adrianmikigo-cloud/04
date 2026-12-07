@@ -6468,13 +6468,13 @@
   "naming": "<char-id>_pose-<slug>_arcane.jpg in the same category folder; sources are the v03 arcane-painted portraits.",
   "order": "Arcane pose versions follow the ink pose order, 2 poses x 5 characters per batch, equal counts per character. Started 2026-12-07 batch 8 (neutral-standing + hands-on-hips for all five).",
   "pose_counts_arcane": {
-   "zosia": 16,
-   "kuba": 16,
-   "mila": 16,
-   "antek": 15,
-   "nina": 15
+   "zosia": 18,
+   "kuba": 18,
+   "mila": 18,
+   "antek": 17,
+   "nina": 17
   },
-  "next": "FIRST: retry Antek lying-down arcane (declined by content filter in batch 15; rephrase: resting on his back on a blanket studying a map) + Nina lying-down arcane. Then batch 16: propped-on-hands + arm-extended for all five, then remaining poses ['pointing-direction', 'holding-object', 'lifting-object', 'asymmetrical-pose']."
+  "next": "Batch 17: arm-extended Antek+Nina, pointing-direction x5, holding-object x3. Batch 18: holding-object x2, lifting-object x5, asymmetrical-pose x3. Batch 19: asymmetrical-pose x2 - completes arcane poses 22/22."
  },
  "generated_2026-12-07_batch9_arcane_poses": [
   {
@@ -6760,6 +6760,48 @@
   {
    "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-lying-down_arcane.jpg",
    "qc": "PASS"
+  }
+ ],
+ "generated_2026-12-07_batch16_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-lying-down_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_sitting_on_blanket_retry"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-lying-down_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-propped-on-hands_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-propped-on-hands_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_tools_at_edges"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-propped-on-hands_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-propped-on-hands_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-propped-on-hands_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-arm-extended_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_landscape_framing"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-arm-extended_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-arm-extended_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_caption_text_in_image"
   }
  ]
 }

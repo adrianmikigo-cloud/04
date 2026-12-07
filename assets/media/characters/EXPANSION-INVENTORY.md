@@ -387,6 +387,23 @@ Stan arcane poz: Zosia/Kuba/Mila/Antek po 14/22, Nina 13/22. Następne: Nina loo
 
 Stan arcane poz: Zosia/Kuba/Mila po 16/22, Antek/Nina 15/22. Następne: retry Antek lying-down + Nina lying-down, potem kolejne pozy wg backlogu.
 
+#### Batch 16 (2026-12-07) — poses ARCANE: retry Antek lying-down + Nina lying-down + propped-on-hands (×5) + arm-extended (×3) = 18/postać (Antek/Nina 17)
+
+| Plik | QC |
+|---|---|
+| Antek lying-down arcane (retry) | ⚠️ PASS Z UWAGĄ — siedzi na kocu z mapą (wariant) |
+| Nina lying-down arcane | ✅ PASS |
+| Zosia propped-on-hands arcane | ✅ PASS |
+| Kuba propped-on-hands arcane | ⚠️ PASS Z UWAGĄ — narzędzia przy krawędziach kadru |
+| Mila propped-on-hands arcane | ✅ PASS |
+| Antek propped-on-hands arcane | ✅ PASS |
+| Nina propped-on-hands arcane | ✅ PASS |
+| Zosia arm-extended arcane | ⚠️ PASS Z UWAGĄ — szeroki kadr panoramiczny |
+| Kuba arm-extended arcane | ✅ PASS |
+| Mila arm-extended arcane | ⚠️ PASS Z UWAGĄ — napis w rogu obrazu |
+
+Stan arcane poz: Zosia/Kuba/Mila po 18/22, Antek/Nina 17/22 (88/110). Następne: arm-extended Antek+Nina, pointing-direction ×5, holding-object ×3.
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
