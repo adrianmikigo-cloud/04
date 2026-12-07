@@ -268,5 +268,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-lifting-object_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Lifting Object (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: podnoszenie przedmiotu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: denim jacket with pins; crate stencilled Z. Wisniewska - Art Supplies.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kurtka jeansowa z przypinkami; skrzynia z napisem Z. Wisniewska - Art Supplies.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-asymmetrical-pose_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Asymmetrical Pose (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: pozycja asymetryczna (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: denim jacket with pins; holding a paint rag.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kurtka jeansowa z przypinkami; trzyma szmate do farby.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }
