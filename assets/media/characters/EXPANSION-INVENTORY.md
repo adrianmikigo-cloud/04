@@ -161,6 +161,24 @@ Plansza: `char-01-zosia_extraviews-4_board.jpg`.
 
 Plansze extraviews-4: Kuba, Mila, Antek. Pozostaje tylko Nina top/bottom-slight, potem pozy (110).
 
+#### Batch 21 (2026-12-07) — poses TUSZ: Nina bending-over + leaning-forward ×5 + turning-around ×4 = ink 13/13/13/13/12
+
+| Plik | QC |
+|---|---|
+| Nina bending-over ink | ✅ PASS |
+| Zosia leaning-forward ink | ✅ PASS |
+| Kuba leaning-forward ink | ✅ PASS |
+| Mila leaning-forward ink | ✅ PASS |
+| Antek leaning-forward ink | ⚠️ PASS Z UWAGĄ — paski na swetrze |
+| Nina leaning-forward ink | ✅ PASS |
+| Zosia turning-around ink | ⚠️ PASS Z UWAGĄ — torba na ramię |
+| Kuba turning-around ink | ✅ PASS |
+| Mila turning-around ink | ✅ PASS |
+| Antek turning-around ink | ✅ PASS |
+
+Stan tuszu: poses 64/110 (Zosia/Kuba/Mila/Antek po 13, Nina 12); pending ink 626. Następne: turning-around Antek+Nina + looking-over-shoulder ×5 + leaning-wall ×3.
+
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
