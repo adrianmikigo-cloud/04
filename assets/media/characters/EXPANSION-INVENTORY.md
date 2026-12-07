@@ -129,7 +129,7 @@ Arkusze złożone z powyższych (montaż, bez nowej grafiki — z podpisami FRON
 | 20 | `char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg` | ✅ PASS |
 
 Nowe plansze turnaround (montaż): Mila 4/4 (zastępuje częściową 2/4), Antek 4/4, Nina 4/4.
-Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 653 plików (po batchu 6; 1 odrzucona przez filtr wraca na początek kolejki)
+Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 644 plików (po batchu 7)
 (widoki dodatkowe → pozy → ruchy → emocje → gesty → sekwencje), patrz `expansion-backlog.json`.
 
 #### Batch 2 (2026-12-07) — widoki dodatkowe, QC
@@ -230,6 +230,23 @@ Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 8/22, Antek 4/22, Nina 0/22. Kol
 | Nina pose-hands-on-hips | ⏳ odrzucona przez filtr generacji — retry na początku następnej partii |
 
 Stan poz (tusz 2D): Zosia 8, Kuba 8, Mila 8, Antek 8, Nina 5 (z 22). Po Ninie hands-on-hips + sitting-chair + sitting-floor (wyrównanie do 8) przechodzimy na rotację po 2 pozy/postać.
+
+#### Batch 7 (2026-12-07) — poses: Nina komplet 8 (wyrównanie ✔), rotacja start
+
+| Plik | QC |
+|---|---|
+| Nina pose-hands-on-hips (retry) | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ramię |
+| Nina pose-sitting-chair | ✅ PASS |
+| Nina pose-sitting-floor | ✅ PASS |
+| Zosia pose-crouching | ⚠️ PASS Z UWAGĄ — szkicownik i ołówek na podłodze |
+| Zosia pose-kneeling | ✅ PASS |
+| Kuba pose-crouching | ⚠️ PASS Z UWAGĄ — klucz leżący na podłodze |
+| Kuba pose-kneeling | ✅ PASS |
+| Mila pose-crouching | ⚠️ PASS Z UWAGĄ — stoper w górze, ręka na biodrze |
+| Mila pose-kneeling | ⚠️ PASS Z UWAGĄ — stoper w górze, ręka na biodrze |
+| Antek pose-crouching | ⏳ błąd techniczny generatora — pierwsza w następnej partii |
+
+Wyrównanie zakończone: cała piątka po 8 poz. Rotacja (po 2/postać): Zosia 10, Kuba 10, Mila 10, Antek 8, Nina 8. Następne pozy rotacji: bending-over, leaning-forward.
 
 ---
 

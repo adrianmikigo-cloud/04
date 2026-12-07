@@ -70,5 +70,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_pose-crouching.jpg": {
+    "title": "Kuba Nowak - Pose: Crouching (Expansion)",
+    "title_pl": "Kuba Nowak - poza: kucanie (rozbudowa)",
+    "note": "Crouching low, knees bent deep, grease-marked hands over knees, complete figure. QC PASS WITH NOTE 2026-12-07: a wrench lies on the floor in front of him (character prop).",
+    "note_pl": "Kucanie nisko, gleboko ugiete kolana, rece ze smarem na kolanach, pelna postac. QC PASS Z UWAGA 2026-12-07: klucz lezy na podlodze przed nim (rekwizyt postaci).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-kneeling.jpg": {
+    "title": "Kuba Nowak - Pose: Kneeling (Expansion)",
+    "title_pl": "Kuba Nowak - poza: kleczenie (rozbudowa)",
+    "note": "Kneeling on both knees, sitting back on heels, grease-marked hands on thighs, complete figure. QC PASS 2026-12-07.",
+    "note_pl": "Klekanie na obu kolanach, siedzenie na pietach, rece ze smarem na udach, pelna postac. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }
