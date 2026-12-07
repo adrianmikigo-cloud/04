@@ -169,5 +169,32 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-bending-over_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Bending Over (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: schylanie sie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-turning-around_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Turning Around (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: obrot (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-looking-over-shoulder_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Looking Over Shoulder (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: patrzenie przez ramie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }

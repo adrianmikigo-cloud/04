@@ -196,5 +196,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-turning-around_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Turning Around (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: obrot (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: denim jacket with pins and messenger bag.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kurtka jeansowa z przypinkami i torba-listonoszka.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-looking-over-shoulder_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Looking Over Shoulder (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: patrzenie przez ramie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: artist signature in the bottom-right corner; messenger bag.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: sygnatura artysty w prawym dolnym rogu; torba-listonoszka.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }
