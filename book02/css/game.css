@@ -75,10 +75,14 @@ body.story-game-open { overflow: hidden !important; }
 @keyframes game-slide-copy-reverse { from{opacity:0;transform:translateX(-28px);filter:blur(4px)} to{opacity:1;transform:translateX(0);filter:blur(0)} }
 @media (max-width:600px) {
   .story-game { padding:8px; }
-  .story-game-panel { max-height:100dvh; padding:20px 17px; border-radius:0; }
-  .story-game-choices { grid-template-columns:1fr; gap:9px; }
-  .story-game-choice { min-height:52px; }
-  .story-game-copy { min-height:90px; }
+  .story-game-panel { max-height:100dvh; padding:12px 14px; border-radius:0; }
+  .story-game-header h2 { font-size:clamp(25px,8vw,34px); }
+  .story-game-progress { margin:12px 0 10px; }
+  .story-game-choices { grid-template-columns:1fr; gap:7px; margin-top:8px; }
+  .story-game-choice { min-height:46px; padding:10px 12px; }
+  .story-game-copy { min-height:60px; max-height:22dvh; overflow:auto; font-size:18px; line-height:1.42; }
+  .story-game-hud { gap:5px; margin-bottom:6px; }
+  .story-game-hud > span { padding:4px 8px; }
   .story-game-footer { align-items:flex-start; flex-direction:column; }
   .story-game-footer-actions { flex-wrap:wrap; gap:12px; }
   .story-game-audio { padding:12px; }
