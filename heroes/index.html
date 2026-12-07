@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bohaterowie — Piątka z projektu 04</title>
+<meta name="description" content="Nowoczesna prezentacja pięciu bohaterów: portrety w czterech stylach, widoki full-body, plansze turnaround i pozy w wersji Arcane.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b2226; --bg2:#0e2c31; --panel:#12353b; --line:rgba(255,255,255,.09);
+  --ink:#eef3ec; --muted:#9fb8b2; --amber:#e8a33d; --amber2:#f5c15c;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    radial-gradient(900px 500px at 85% -5%,rgba(232,163,61,.14),transparent 60%),
+    radial-gradient(800px 600px at -10% 30%,rgba(38,120,130,.25),transparent 60%),
+    radial-gradient(700px 500px at 110% 70%,rgba(232,163,61,.08),transparent 60%);}
+::selection{background:var(--amber);color:#231603}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(11,34,38,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo b{color:var(--amber)}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.navlinks a{text-decoration:none;transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a.cta{color:#231603;background:linear-gradient(135deg,var(--amber),var(--amber2));padding:8px 16px;border-radius:999px;font-weight:600}
+.navlinks a.cta:hover{filter:brightness(1.08)}
+@media(max-width:760px){.navlinks a:not(.cta){display:none}}
+
+/* ---------- HERO ---------- */
+header.hero{padding:150px 0 40px;text-align:center}
+.kicker{letter-spacing:.35em;font-size:12px;text-transform:uppercase;color:var(--amber);font-weight:600}
+h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(44px,9vw,104px);line-height:.98;margin:18px 0 10px;letter-spacing:-.01em}
+h1 .grad{background:linear-gradient(100deg,#fff 20%,var(--amber2) 55%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px}
+.hero-people{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:44px auto 8px;max-width:1060px}
+.hero-people figure{border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hero-people figure:hover{transform:translateY(-8px) scale(1.02)}
+.hero-people img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.hero-people figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;text-align:left;
+  background:linear-gradient(transparent,rgba(5,18,20,.85))}
+.hero-people figcaption small{display:block;font-family:'Inter',sans-serif;font-weight:500;color:var(--amber2);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){.hero-people{grid-template-columns:repeat(3,1fr)}}
+.marquee{margin:38px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:12px 0;color:var(--muted);font-family:'Sora',sans-serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+.marquee span{display:inline-block;padding-right:48px;animation:mq 30s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section.char{padding:90px 0 30px;scroll-margin-top:80px}
+.char-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.char-num{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(40px,6vw,72px);color:transparent;-webkit-text-stroke:1.5px var(--amber);line-height:1}
+.char h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(32px,5vw,56px);line-height:1.05}
+.agechip{font-size:13px;font-weight:600;color:#231603;background:linear-gradient(135deg,var(--amber),var(--amber2));padding:5px 14px;border-radius:999px}
+.tagline{color:var(--muted);font-size:17px;max-width:640px}
+.char-grid{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:34px;margin-top:30px;align-items:start}
+@media(max-width:920px){.char-grid{grid-template-columns:1fr}}
+.portrait-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:88px}
+@media(max-width:920px){.portrait-card{position:static}}
+.main-portrait{border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#08181b}
+.main-portrait img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.style-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.style-thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none;padding:0;transition:transform .2s,border-color .2s}
+.style-thumbs button:hover{transform:translateY(-3px)}
+.style-thumbs button.active{border-color:var(--amber)}
+.style-thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.style-thumbs span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:5px 2px 2px;font-weight:600}
+.style-thumbs button.active span{color:var(--amber2)}
+.panel{background:linear-gradient(180deg,var(--panel),rgba(18,53,59,.55));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h3{font-family:'Sora',sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber2);margin-bottom:14px}
+.traits{list-style:none}
+.traits li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:baseline}
+.traits li:last-child{border-bottom:none}
+.traits li::before{content:"✦";color:var(--amber);font-size:12px}
+.palette{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.swatch i{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-family:'Sora',sans-serif;font-size:24px;color:var(--amber2)}
+.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#08181b}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,18,20,.85))}
+@media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.board{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#08181b}
+.board img{width:100%;transition:transform .4s}
+.board:hover img{transform:scale(1.02)}
+.board figcaption{padding:10px 14px;font-size:12px;color:var(--muted);background:rgba(8,24,27,.6)}
+.pose-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.pose-strip::-webkit-scrollbar{height:8px}
+.pose-strip::-webkit-scrollbar-thumb{background:rgba(232,163,61,.45);border-radius:99px}
+.pose-strip figure{flex:0 0 168px;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#08181b}
+.pose-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .4s}
+.pose-strip figure:hover img{transform:scale(1.07)}
+.pose-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,18,20,.88))}
+.mt{margin-top:18px}
+.note{font-size:13px;color:var(--muted)}
+
+/* ---------- LINEUP / FOOTER ---------- */
+.lineup{padding:70px 0 20px}
+.lineup h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+.lineup .board{cursor:zoom-in}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--amber2);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* ---------- LIGHTBOX / REVEAL ---------- */
+#lightbox{position:fixed;inset:0;z-index:100;background:rgba(4,12,14,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lightbox .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--muted);font-size:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">04 <b>·</b> BOHATEROWIE</div>
+  <div class="navlinks">
+    <a href="#zosia">Zosia</a><a href="#kuba">Kuba</a><a href="#mila">Mila</a><a href="#antek">Antek</a><a href="#nina">Nina</a>
+    <a href="#lineup">Skład</a>
+    <a class="cta" href="../index.html">← Strona główna</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Projekt 04 · Prezentacja postaci</div>
+  <h1>PIĄTKA<br><span class="grad">BOHATERÓW</span></h1>
+  <p>Pięć charakterów, cztery style graficzne, dziesiątki poz i widoków. Portrety malarskie, sylwetki full-body, plansze turnaround oraz pełny zestaw poz w wersji Arcane — wszystko w jednym miejscu.</p>
+  <div class="hero-people" id="heroPeople"></div>
+</div>
+<div class="marquee" aria-hidden="true"><span id="marqueeText"></span></div>
+</header>
+
+<main id="chars"></main>
+
+<section class="lineup" id="lineup"><div class="wrap">
+  <h2>Cały skład <span style="color:var(--amber)">razem</span></h2>
+  <p class="note" style="margin-bottom:18px">Plansze zbiorcze: zestawienie wszystkich bohaterów w czterech stylach oraz pełna linia produkcyjna.</p>
+  <figure class="board reveal" data-cap="Skład drużyny — cztery style">
+    <img loading="lazy" src="../assets/media/characters/board-char-06-team-lineups-4styles.jpg" alt="Skład drużyny w czterech stylach">
+    <figcaption>Skład drużyny — style A · B · C · D</figcaption>
+  </figure>
+  <figure class="board reveal mt" data-cap="Wszyscy bohaterowie — linia produkcyjna">
+    <img loading="lazy" src="../assets/media/characters/board-char-01-all-10-lineup.jpg" alt="Wszyscy bohaterowie — plansza zbiorcza">
+    <figcaption>Pełna linia bohaterów</figcaption>
+  </figure>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Projekt <b style="color:var(--ink)">04</b> — prezentacja bohaterów · grafiki: <code>assets/media/characters/</code></div>
+  <a href="../index.html">← Wróć do strony głównej</a>
+</div></footer>
+
+<div id="lightbox" role="dialog" aria-label="Podgląd grafiki"><img alt=""><div class="cap"></div></div>
+
+<script>
+const MEDIA = "../assets/media/characters/";
+const STYLES = [
+  {key:"v01", file:"v01-painterly-ink.png",   label:"Tusz 2D"},
+  {key:"v03", file:"v03-arcane-painted.png",  label:"Arcane"},
+  {key:"v02", file:"v02-cinema-3d.png",       label:"Kinowe 3D"},
+  {key:"v04", file:"v04-anime-europa.png",    label:"Anime"}
+];
+const POSE_STRIP = ["neutral-standing","arms-crossed","hands-on-hips","hands-raised","sitting-chair","crouching","holding-object","looking-over-shoulder"];
+const POSE_PL = {"neutral-standing":"Stanie neutralne","arms-crossed":"Ręce skrzyżowane","hands-on-hips":"Ręce na biodrach","hands-raised":"Ręce uniesione","sitting-chair":"Na krześle","crouching":"Kucanie","holding-object":"Z przedmiotem","looking-over-shoulder":"Przez ramię"};
+
+const CHARS = [
+  {id:"char-01-zosia", slug:"zosia", num:"01", name:"Zosia Wiśniewska", age:15, role:"Artystka z farbą na dłoniach",
+   traits:["Rude loki i musztardowy beanie","Ołówek za uchem, piegi i plamki farby","Naszyjnik z półksiężyca","Pasiasty T-shirt i katana jeansowa z przypinkami","Jeansy z farbą, szkicownik zawsze pod ręką"],
+   palette:[["#C98A2B","Musztarda"],["#9C4A22","Rudość"],["#3E5C76","Denim"],["#E8DCC3","Krem"]], inkPoses:11},
+  {id:"char-02-kuba", slug:"kuba", num:"02", name:"Kuba Nowak", age:16, role:"Mechanik z warsztatu",
+   traits:["Buzzcut i blizna prawej brwi","Gogle na czole, słuchawki na szyi","Bomber z kożuszkiem i bluza z kapturem","Smar na dłoniach, klucz płaski przy pasie","Cargo i ciemne buty robocze"],
+   palette:[["#6B7048","Oliwka"],["#2B2F33","Grafit"],["#8A5A33","Kożuszek"],["#4A4238","Cargo"]], inkPoses:11},
+  {id:"char-03-mila", slug:"mila", num:"03", name:"Mila Kowalczyk", age:15, role:"Coach-asystentka drużyny",
+   traits:["Warkocze bokserskie z czerwonymi gumkami","Kremowo-karmazynowy dres z paskami","Gwizdek na szyi i stoper w dłoni","Rękawiczki bez palców","Biało-czerwone buty sportowe"],
+   palette:[["#EFE6D2","Krem"],["#A31621","Karmazyn"],["#5C3A21","Warkocze"],["#FFFFFF","Sport"]], inkPoses:11},
+  {id:"char-04-antek", slug:"antek", num:"04", name:"Antek Zieliński", age:13, role:"Kartograf i planista",
+   traits:["Okrągłe okulary i żółty ołówek za uchem","Granatowa parka z kożuszkiem","Zielony sweter, beżowe spodnie","Plecak z tubami map","Plan miasta zawsze przy sobie"],
+   palette:[["#22384F","Granat"],["#2E6B46","Zieleń"],["#C9B18A","Beż"],["#E8C33C","Ołówek"]], inkPoses:11},
+  {id:"char-05-nina", slug:"nina", num:"05", name:"Nina Sokołowska", age:16, role:"Melomanka z magnetofonem",
+   traits:["Afro ze srebrnymi spinkami, złote kółka","Pomarańczowe słuchawki, czarny golf","Długi płaszcz w panterkę z futrzanym kołnierzem","Musztardowe sztruksy","Magnetofon kasetowy na pasku"],
+   palette:[["#C68B4E","Panterka"],["#D9A441","Musztarda"],["#1B1B1B","Czerń"],["#E8710A","Pomarańcz"]], inkPoses:10}
+];
+
+const $ = s => document.querySelector(s);
+const cap = t => `data-cap="${t}"`;
+
+// Hero strip
+$("#heroPeople").innerHTML = CHARS.map(c=>`
+  <figure onclick="document.getElementById('${c.slug}').scrollIntoView({behavior:'smooth'})" title="${c.name}">
+    <img src="${MEDIA}${c.id}-v01-painterly-ink.png" alt="${c.name} — portret">
+    <figcaption><small>${c.num} · ${c.age} lat</small>${c.name.split(" ")[0]}</figcaption>
+  </figure>`).join("");
+const words = "Tusz 2D ✦ Kinowe 3D ✦ Arcane / Fortiche ✦ Full-body ✦ Turnaround ✦ 22 pozy ✦ Pięć charakterów ✦ ";
+$("#marqueeText").textContent = words + words + words + words;
+
+// Character sections
+$("#chars").innerHTML = CHARS.map(c=>{
+  const views = [
+    ["view-front_fullbody","Front"],["view-back_fullbody","Tył"],
+    ["view-left-profile_fullbody","Profil L"],["view-right-profile_fullbody","Profil P"]
+  ];
+  return `
+  <section class="char" id="${c.slug}"><div class="wrap">
+    <div class="char-head reveal">
+      <div class="char-num">${c.num}</div>
+      <h2>${c.name}</h2><span class="agechip">${c.age} lat</span>
+    </div>
+    <p class="tagline reveal">${c.role} — portret w czterech stylach, widoki full-body, plansze i pozy.</p>
+    <div class="char-grid">
+      <div class="portrait-card reveal">
+        <div class="main-portrait"><img id="main-${c.slug}" src="${MEDIA}${c.id}-v01-painterly-ink.png" alt="${c.name} — portret główny"></div>
+        <div class="style-thumbs">
+          ${STYLES.map((s,i)=>`
+            <button class="${i===0?'active':''}" onclick="setStyle('${c.slug}','${c.id}','${s.file}',this)" title="${s.label}">
+              <img loading="lazy" src="${MEDIA}${c.id}-${s.file}" alt="${c.name} — ${s.label}"><span>${s.label}</span>
+            </button>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="panel reveal">
+          <h3>Znaki rozpoznawcze</h3>
+          <ul class="traits">${c.traits.map(t=>`<li>${t}</li>`).join("")}</ul>
+          <h3 style="margin-top:20px">Paleta postaci</h3>
+          <div class="palette">${c.palette.map(p=>`<div class="swatch"><i style="background:${p[0]}"></i>${p[1]}</div>`).join("")}</div>
+          <div class="stats">
+            <div class="stat"><b>4</b><span>Style portretu</span></div>
+            <div class="stat"><b>22</b><span>Pozy Arcane</span></div>
+            <div class="stat"><b>${c.inkPoses}</b><span>Pozy tusz 2D</span></div>
+          </div>
+        </div>
+        <div class="panel reveal mt">
+          <h3>Widoki full-body</h3>
+          <div class="gallery">
+            ${views.map(v=>`<figure ${cap(`${c.name} — ${v[1]}`)}><img loading="lazy" src="${MEDIA}${c.id}/full_body/${c.id}_${v[0]}.jpg" alt="${c.name} widok ${v[1]}"><figcaption>${v[1]}</figcaption></figure>`).join("")}
+          </div>
+          <figure class="board" ${cap(`${c.name} — turnaround 4 widoków`)}><img loading="lazy" src="${MEDIA}${c.id}/full_body/${c.id}_turnaround-4views_board.jpg" alt="${c.name} — plansza turnaround"><figcaption>Turnaround — front · tył · profil lewy · profil prawy</figcaption></figure>
+          <figure class="board" ${cap(`${c.name} — widoki dodatkowe`)}><img loading="lazy" src="${MEDIA}${c.id}/full_body/${c.id}_extraviews-4_board.jpg" alt="${c.name} — widoki dodatkowe"><figcaption>Widoki dodatkowe — 3/4, lekko z góry i z dołu</figcaption></figure>
+        </div>
+        <div class="panel reveal mt">
+          <h3>Pozy — wersja Arcane (wybór)</h3>
+          <div class="pose-strip">
+            ${POSE_STRIP.map(p=>`<figure ${cap(`${c.name} — ${POSE_PL[p]} (Arcane)`)}><img loading="lazy" src="${MEDIA}${c.id}/poses/${c.id}_pose-${p}_arcane.jpg" alt="${c.name} poza ${POSE_PL[p]}"><figcaption>${POSE_PL[p]}</figcaption></figure>`).join("")}
+          </div>
+          <p class="note">Pełny zestaw: 22 pozy Arcane dla każdej postaci + pozy w tuszu 2D.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>`;
+}).join("");
+
+// Style switcher
+window.setStyle = function(slug, cid, file, btn){
+  const img = document.getElementById("main-"+slug);
+  img.style.opacity = 0;
+  setTimeout(()=>{ img.src = MEDIA + cid + "-" + file; img.onload = ()=> img.style.opacity = 1; setTimeout(()=>img.style.opacity=1, 350); }, 180);
+  btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+};
+
+// Lightbox
+const lb = $("#lightbox"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".cap");
+document.addEventListener("click", e=>{
+  const f = e.target.closest("figure[data-cap]");
+  if(f){ const img = f.querySelector("img"); lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = f.dataset.cap; lb.classList.add("open"); }
+});
+lb.addEventListener("click", ()=> lb.classList.remove("open"));
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") lb.classList.remove("open"); });
+
+// Reveal on scroll
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }), {threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
