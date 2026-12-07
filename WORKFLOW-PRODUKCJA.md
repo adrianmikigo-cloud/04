@@ -162,7 +162,7 @@ potem style v02, potem v03 dla wszystkiego (w tym retroaktywne +80 dla `full_bod
 - Sandbox nie ma sieci do `github.io` — publikację weryfikować przez `gh run`/`gh api`
   i lokalny serwer podglądu.
 
-## 9. Planowana linia: SCENERIE (pomysł użytkownika, 2026-12-07 — do realizacji)
+## 9. Linia SCENERIE (pomysł użytkownika, 2026-12-07; realizowana od 2026-12-07)
 
 Nowa linia „ostatnia wersja scenerii": **ładne i efektowne ujęcia kamienic Warszawy
 i Pragi z bohaterami** — uwzględnić **Pragę** w pomysłach; nowe pomysły mile widziane.
@@ -173,3 +173,4 @@ Mila trenująca na podwórku między kamienicami; Antek z planem miasta pod ozdo
 Nina z magnetofonem o zmierzchu przy neonach Pragi; nocna scena — mokry bruk, świecące okna,
 piątka idąca przy przejeżdżającym tramwaju; dachy kamienic o zachodzie (Zosia+Kuba);
 praskie podwórko z praniem i muralami (Nina+Antek).
+Pierwsza partia (10 ujęć) wyprodukowana 2026-12-07 — katalog `assets/media/scenery/`, sekcja „Scenerie 1” w inwentarzu oraz galeria na stronie bohaterów (`heroes/index.html`, kotwica `#scenery`).

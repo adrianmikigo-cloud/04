@@ -1,0 +1,92 @@
+{
+  "scenery-01-praga-kamienice-golden-hour.jpg": {
+    "title": "Praga kamienice at golden hour (Scenery)",
+    "title_pl": "Kamienice Pragi o zlotej godzinie (sceneria)",
+    "note": "Historic Praga-Polt street of ornate kamienice with tram tracks at sunset, empty street with tiny distant pedestrians. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Historyczna ulica Pragi-Polnoc z ozdobnymi kamienicami i torami tramwajowymi o zachodzie slonca, pusta ulica z drobnymi przechodniami w oddali. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "none"
+  },
+  "scenery-02-five-heroes-kamienice.jpg": {
+    "title": "Five heroes in front of Warsaw kamienice (Scenery)",
+    "title_pl": "Piatka bohaterow przed warszawskimi kamienicami (sceneria)",
+    "note": "All five heroes with identity locks standing on a sidewalk in front of colorful ornate kamienice, warm afternoon light. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Cala piatka bohaterow z lockami tozsamosci na chodniku przed kolorowymi ozdobnymi kamienicami, cieple popoludniowe swiatlo. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "all"
+  },
+  "scenery-03-zosia-sketching-brzeska.jpg": {
+    "title": "Zosia sketching a kamienice facade (Scenery)",
+    "title_pl": "Zosia szkicuje fasade kamienicy (sceneria)",
+    "note": "Zosia sitting on tenement steps sketching an ornate kamienice facade in her sketchbook, morning light. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Zosia siedzi na schodach kamienicy i szkicuje jej ozdobna fasade w szkicowniku, poranne swiatlo. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "scenery-04-kuba-tram-workshop.jpg": {
+    "title": "Kuba repairing a tram wheel (Scenery)",
+    "title_pl": "Kuba naprawia kolo tramwaju (sceneria)",
+    "note": "Kuba crouching at a vintage tram wheel with a wrench, grease-stained hand, kamienice behind. QC PASS WITH NOTE 2026-12-07 (scenery 1): tram wheel looks car-like.",
+    "note_pl": "Kuba kuca przy kole zabytkowego tramwaju z kluczem, smar na dloni, kamienice w tle. QC PASS Z UWAGA 2026-12-07 (scenerie 1): kolo tramwaju wyglada jak samochodowe.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "scenery-05-mila-courtyard-football.jpg": {
+    "title": "Mila coaching football in a tenement courtyard (Scenery)",
+    "title_pl": "Mila trenuje pilke na podworku kamienic (sceneria)",
+    "note": "Mila with a football under her foot in a sunny tenement courtyard with laundry lines, two small children playing in the background. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Mila z pilka pod stopa na slonecznym podworku kamienic ze sznurami z praniem, dwoje malych dzieci gra w tle. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "scenery-06-antek-map-portal.jpg": {
+    "title": "Antek with a map at an ornate kamienice portal (Scenery)",
+    "title_pl": "Antek z mapa pod ozdobnym portalem kamienicy (sceneria)",
+    "note": "Antek holding a large city map, looking up at a grand ornate kamienice portal archway, map tubes in backpack. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Antek trzyma duza mape miasta i patrzy w gore na ozdobny portal kamienicy, tuby map w plecaku. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "scenery-07-nina-dusk-neon.jpg": {
+    "title": "Nina walking Praga at dusk (Scenery)",
+    "title_pl": "Nina spaceruje po Pradze o zmierzchu (sceneria)",
+    "note": "Nina walking a wet Praga sidewalk at dusk past glowing kamienice windows, blurred neon glows without letters. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Nina idzie mokrym chodnikiem Pragi o zmierzchu miedzy swiecacymi oknami kamienic, rozmyte neony bez napisow. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "scenery-08-night-tram-five.jpg": {
+    "title": "Five heroes and a night tram in Praga (Scenery)",
+    "title_pl": "Piatka bohaterow i nocny tramwaj na Pradze (sceneria)",
+    "note": "All five heroes walking across wet cobblestones at night beside a lit vintage tram, reflections, glowing kamienice windows. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Cala piatka bohaterow idzie noca po mokrym bruku obok oswietlonego zabytkowego tramwaju, odbicia w wodzie, swiecace okna kamienic. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "all"
+  },
+  "scenery-09-rooftops-sunset.jpg": {
+    "title": "Zosia and Kuba on a kamienice rooftop at sunset (Scenery)",
+    "title_pl": "Zosia i Kuba na dachu kamienicy o zachodzie slonca (sceneria)",
+    "note": "Zosia with sketchbook and Kuba with wrench sitting on a kamienice rooftop edge overlooking a sea of tenement rooftops at sunset. QC PASS 2026-12-07 (scenery 1).",
+    "note_pl": "Zosia ze szkicownikiem i Kuba z kluczem siedza na krawedzi dachu kamienicy nad morzem dachow kamienic o zachodzie slonca. QC PASS 2026-12-07 (scenerie 1).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "zosia+kuba"
+  },
+  "scenery-10-praga-courtyard-mural.jpg": {
+    "title": "Nina and Antek in a Praga courtyard with a mural (Scenery)",
+    "title_pl": "Nina i Antek na praskim podworku z muralem (sceneria)",
+    "note": "Nina with cassette recorder and Antek with city map exploring a Praga courtyard with a colorful mural, laundry lines and bicycle. QC PASS WITH NOTE 2026-12-07 (scenery 1): Nina wears orange sneakers instead of dark boots.",
+    "note_pl": "Nina z magnetofonem i Antek z mapa miasta zwiedzaja praskie podworko z kolorowym muralem, sznurami z praniem i rowerem. QC PASS Z UWAGA 2026-12-07 (scenerie 1): Nina w pomaranczowych sportowych zamiast ciemnych botkow.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "nina+antek"
+  }
+}

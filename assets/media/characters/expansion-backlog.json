@@ -6976,5 +6976,48 @@
       "qc": "PASS"
     }
   ],
-  "generated_2026-12-07_batch21_ink_poses_note": "Ink poses after batch 21: zosia 13, kuba 13, mila 13, antek 13, nina 12."
+  "generated_2026-12-07_batch21_ink_poses_note": "Ink poses after batch 21: zosia 13, kuba 13, mila 13, antek 13, nina 12.",
+  "generated_2026-12-07_scenery1": [
+    {
+      "path": "assets/media/scenery/scenery-01-praga-kamienice-golden-hour.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-02-five-heroes-kamienice.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-03-zosia-sketching-brzeska.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-04-kuba-tram-workshop.jpg",
+      "qc": "PASS_WITH_NOTE_tram_wheel"
+    },
+    {
+      "path": "assets/media/scenery/scenery-05-mila-courtyard-football.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-06-antek-map-portal.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-07-nina-dusk-neon.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-08-night-tram-five.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-09-rooftops-sunset.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-10-praga-courtyard-mural.jpg",
+      "qc": "PASS_WITH_NOTE_shoes"
+    }
+  ],
+  "generated_2026-12-07_scenery1_note": "Scenery line started 2026-12-07 (user request): Warsaw kamienice + Praga with characters, painterly ink 2D. Files in assets/media/scenery/. Not counted in ink pending_count (626)."
 }
