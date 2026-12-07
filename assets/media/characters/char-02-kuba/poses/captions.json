@@ -106,5 +106,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_pose-arms-crossed_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Arms Crossed (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: rece skrzyzowane (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-hands-in-pockets_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Hands in Pockets (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: rece w kieszeniach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }
