@@ -8,8 +8,8 @@
   <title>Ulica, której nie ma — gra</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="game.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Tangerine:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css?v=6">
 </head>
 <body>
   <main class="game" id="game" aria-labelledby="title">
@@ -18,13 +18,12 @@
     <header class="top"><div><p class="eyebrow">WARSAW MAP · OPOWIEŚĆ INTERAKTYWNA</p><h1 id="title">Ulica, której nie ma</h1><p class="scene" id="scene"></p></div><button class="icon" id="fullscreen" aria-label="Pełny ekran">⛶</button></header>
     <section class="story" aria-live="polite"><p id="caption"></p></section>
     <section class="choices" id="choices" aria-label="Wybierz dalszy ciąg" hidden></section>
-    <button class="shot-toggle" id="shotToggle" type="button">⌕ Zbadaj ujęcie</button>
     <aside class="shot-card" id="shotCard" hidden><button class="shot-close" id="shotClose" aria-label="Zamknij">×</button><img id="shotImage" alt=""><h2 id="shotTitle"></h2><p id="shotCopy"></p><button id="inspect">Zbadaj wskazówkę</button><p id="feedback" role="status"></p><div id="thumbnails" class="thumbnails"></div></aside>
-    <details class="journal"><summary>Dziennik wyprawy <span>postęp · ekwipunek</span></summary><div class="journal-content"><div class="progress"><i id="progress"></i></div><div class="stats"><span><b id="time">06</b> min do świtu</span><span><b id="clues">0</b> wskazówki</span><span><b id="trust">1</b> więź drużyny</span></div><div id="inventory" class="inventory"></div><div class="journal-actions"><button id="back" type="button">← Cofnij wybór</button><button id="restart" type="button">Rozpocznij od nowa</button></div></div></details>
+    <div class="bottom-dock"><button class="shot-toggle" id="shotToggle" type="button">⌕ Zbadaj ujęcie</button><details class="journal"><summary>Dziennik wyprawy <span>postęp · ekwipunek</span></summary><div class="journal-content"><div class="progress"><i id="progress"></i></div><div class="stats"><span><b id="time">06</b> min do świtu</span><span><b id="clues">0</b> wskazówki</span><span><b id="trust">1</b> więź drużyny</span></div><div class="ambience-control"><label for="ambience">Dźwięki w tle</label><select id="ambience"><option value="off">Wyłączone</option><option value="piano">Spokojne pianino</option><option value="night">Odgłosy nocy</option><option value="both">Pianino i noc</option></select></div><div id="inventory" class="inventory"></div><div class="journal-actions"><button id="back" type="button">← Cofnij wybór</button><button id="restart" type="button">Rozpocznij od nowa</button></div></div></details></div>
     <audio id="audio" preload="auto"></audio>
     <div class="audio-controls"><label for="rate">Tempo narracji</label><select id="rate"><option value="0.82">Wolno</option><option value="0.9" selected>Spokojnie</option><option value="1">Naturalnie</option></select><button id="mute" aria-pressed="false">Wycisz</button></div>
     <span class="sr-only" id="status" role="status" aria-live="polite"></span>
   </main>
-  <script src="game.js?v=5"></script>
+  <script src="game.js?v=6"></script>
 </body>
 </html>
