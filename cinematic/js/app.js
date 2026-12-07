@@ -1,14 +1,14 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js';
-import { createInitialState, objectiveProgress } from './engines/state-engine.js';
-import { loadState, clearSave } from './engines/save-engine.js';
-import { StoryEngine } from './engines/story-engine.js';
-import { SliderEngine } from './engines/slider-engine.js';
-import { AudioEngine } from './engines/audio-engine.js';
-import { presentDialogue } from './engines/dialogue-engine.js';
-import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js';
-import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js';
-import { canChoose } from './engines/choice-engine.js';
-import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js';
+import { world, layouts, palettes, media, validateWorld } from './data.js?v=2';
+import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
+import { loadState, clearSave } from './engines/save-engine.js?v=2';
+import { StoryEngine } from './engines/story-engine.js?v=2';
+import { SliderEngine } from './engines/slider-engine.js?v=2';
+import { AudioEngine } from './engines/audio-engine.js?v=2';
+import { presentDialogue } from './engines/dialogue-engine.js?v=2';
+import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
+import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=2';
+import { canChoose } from './engines/choice-engine.js?v=2';
+import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
 const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo'].map(id => [id, $(id)]));

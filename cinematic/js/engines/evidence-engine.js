@@ -1,4 +1,4 @@
-import { snapshotState } from './state-engine.js';
+import { snapshotState } from './state-engine.js?v=2';
 
 export function getFoundEvidence(world, state) {
   return (world.evidence || []).filter(entry => Boolean(state.flags[entry.flag]));

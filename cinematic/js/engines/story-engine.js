@@ -1,8 +1,8 @@
-import { applyChoice, canChoose } from './choice-engine.js';
-import { getScene, getMission } from './scene-engine.js';
-import { snapshotState } from './state-engine.js';
-import { saveState } from './save-engine.js';
-import { applyDeduction, canDeduce } from './evidence-engine.js';
+import { applyChoice, canChoose } from './choice-engine.js?v=2';
+import { getScene, getMission } from './scene-engine.js?v=2';
+import { snapshotState } from './state-engine.js?v=2';
+import { saveState } from './save-engine.js?v=2';
+import { applyDeduction, canDeduce } from './evidence-engine.js?v=2';
 
 export class StoryEngine {
   constructor(world, state, onChange = () => {}) { this.world = world; this.state = state; this.onChange = onChange; }

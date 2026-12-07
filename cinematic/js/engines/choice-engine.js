@@ -1,4 +1,4 @@
-import { snapshotState } from './state-engine.js';
+import { snapshotState } from './state-engine.js?v=2';
 export function applyChoice(state, choice, currentMission) {
   const next = structuredClone(state);
   next.history.push(snapshotState(state));

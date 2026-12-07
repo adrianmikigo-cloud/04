@@ -1,4 +1,4 @@
-import { SAVE_KEY, SAVE_VERSION, createInitialState } from './state-engine.js';
+import { SAVE_KEY, SAVE_VERSION, createInitialState } from './state-engine.js?v=2';
 
 export function migrateSave(raw) {
   if (!raw || typeof raw !== 'object') return null;
