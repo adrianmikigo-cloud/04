@@ -173,4 +173,4 @@ Mila trenująca na podwórku między kamienicami; Antek z planem miasta pod ozdo
 Nina z magnetofonem o zmierzchu przy neonach Pragi; nocna scena — mokry bruk, świecące okna,
 piątka idąca przy przejeżdżającym tramwaju; dachy kamienic o zachodzie (Zosia+Kuba);
 praskie podwórko z praniem i muralami (Nina+Antek).
-Pierwsza partia (10 ujęć) wyprodukowana 2026-12-07 — katalog `assets/media/scenery/`, sekcja „Scenerie 1” w inwentarzu oraz galeria na stronie bohaterów (`heroes/index.html`, kotwica `#scenery`).
+Pierwsza partia (10 ujęć) wyprodukowana 2026-12-07 — katalog `assets/media/scenery/`, sekcja „Scenerie 1” w inwentarzu oraz galeria na stronie bohaterów (`heroes/index.html`, kotwica `#scenery`). Partia 2 (10 ujęć) wyprodukowana 2026-12-07 (Stare Miasto o świcie, bulwary wiślane, Ząbkowska, warsztat Kuby, klatka schodowa, Dworzec Wschodni, mural Chopina, bazar Różyckiego, mural Zosi, bieg Mili nad Wisłą); łącznie 20 ujęć scenerii.
