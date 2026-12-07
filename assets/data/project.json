@@ -1253,6 +1253,86 @@
       "note": "At first light, the five stand before the open stadium gates of Warsaw, a sense of arrival and resolve.",
       "title_pl": "Pięciu przed bramami stadionu",
       "note_pl": "O świcie pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi."
+    },
+    {
+      "id": "zosia-draws-the-bridge-at-dusk",
+      "title": "Zosia Draws the Bridge at Dusk",
+      "file": "keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.png",
+      "note": "At dusk Zosia draws the old bridge on her sketchbook as the tram crossing glows amber behind her.",
+      "title_pl": "Zosia rysuje most o zmroku",
+      "note_pl": "O zmroku Zosia rysuje most w swoim świetliku, za nią przebiegający w amber świetle tramwaj."
+    },
+    {
+      "id": "kuba-waits-under-the-streetlamp",
+      "title": "Kuba Waits Under the Streetlamp",
+      "file": "keyframes/keyframe-47-kuba-waits-under-the-streetlamp.png",
+      "note": "In rainy night, Kuba waits at the tram stop under a streetlamp with his map tube as the tram approaches.",
+      "title_pl": "Kuba czekający pod lampą",
+      "note_pl": "W deszczowa noc Kuba czekający na przystanku pod lampą z tubą mapy, podchodzi tramwaj."
+    },
+    {
+      "id": "mila-counts-the-rooftop-turns",
+      "title": "Mila Counts the Rooftop Turns",
+      "file": "keyframes/keyframe-48-mila-counts-the-rooftop-turns.png",
+      "note": "On a rooftop at twilight, Mila counts the city's rooftop turns on her fingers, the map-like rooftops behind.",
+      "title_pl": "Mila liczy zakręty na dachu",
+      "note_pl": "Na dachu o zmroku Mila liczy na palcach zakręty miasta, za nią dachy w kształtach mapy."
+    },
+    {
+      "id": "antek-records-the-river-night",
+      "title": "Antek Records the River Night",
+      "file": "keyframes/keyframe-49-antek-records-the-river-night.png",
+      "note": "By the Warsaw river at night, Antek records the crossing with his tape recorder, city lights reflecting on the water.",
+      "title_pl": "Antek nagrywa noc przy rzece",
+      "note_pl": "Przy rzece Warszawy w nocy Antek nagrywa przeprawę magnetofonem, na wodzie biją światła miasta."
+    },
+    {
+      "id": "nina-unfurls-the-map-hall",
+      "title": "Nina Unfurls the Map in the Hall",
+      "file": "keyframes/keyframe-50-nina-unfurls-the-map-hall.png",
+      "note": "In a Warsaw archive hall at dusk, Nina unfurls a glowing city map on the long table, warm lamp light on her face.",
+      "title_pl": "Nina rozwija mapę w sali",
+      "note_pl": "W archiwalnej sali o zmroku Nina rozwija na długiej szóstej świecącą mapę miasta, na twarzy ciepłe światło lampy."
+    },
+    {
+      "id": "five-the-courtyard-at-dusk",
+      "title": "Five in the Courtyard at Dusk",
+      "file": "keyframes/keyframe-51-five-the-courtyard-at-dusk.png",
+      "note": "At dusk the five gather around a chalk map drawn on the courtyard pavement, studying the city together.",
+      "title_pl": "Pięciu w podwórku o zmroku",
+      "note_pl": "O zmroku pięciu stoi wokół kredowej mapy na podwórkowym chodniku, wspólnie badając miasto."
+    },
+    {
+      "id": "zosia-kuba-the-bridge-at-dusk",
+      "title": "Zosia & Kuba on the Bridge at Dusk",
+      "file": "keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.png",
+      "note": "At dusk, Zosia and Kuba walk together along the old bridge, the amber city light behind them.",
+      "title_pl": "Zosia i Kuba na mostu o zmroku",
+      "note_pl": "O zmroku Zosia i Kuba spacerują wspólnie starym mostem, za nimi amber światło miasta."
+    },
+    {
+      "id": "mila-antek-the-night-tram",
+      "title": "Mila & Antek on the Night Tram",
+      "file": "keyframes/keyframe-53-mila-antek-the-night-tram.png",
+      "note": "Inside the night tram, Mila counts the turns while Antek records, the city sliding past in warm reflections.",
+      "title_pl": "Mila i Antek w nocnym tramwaju",
+      "note_pl": "Wewnątrz nocnego tramwaju Mila liczy zakręty, a Antek nagrywa, za oknami mija miasto w ciepłych odbicjach."
+    },
+    {
+      "id": "nina-zosia-the-dawn-rooftop",
+      "title": "Nina & Zosia on the Dawn Rooftop",
+      "file": "keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.png",
+      "note": "On a rooftop at dawn, Nina unfurls the map while Zosia sketches, the opening skyline glowing before them.",
+      "title_pl": "Nina i Zosia na dachu o świcie",
+      "note_pl": "Na dachu o świcie Nina rozwija mapę, a Zosia rysuje, przed nimi otwierając się panorama w amber świetle."
+    },
+    {
+      "id": "five-at-the-stadium-at-dusk",
+      "title": "Five at the Stadium at Dusk",
+      "file": "keyframes/keyframe-55-five-at-the-stadium-at-dusk.png",
+      "note": "At dusk the five stand before the open stadium gates of Warsaw, a sense of arrival and resolve.",
+      "title_pl": "Pięciu przy bramach stadionu o zmroku",
+      "note_pl": "O zmroku pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi."
     }
   ],
   "scenes": [

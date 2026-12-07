@@ -375,7 +375,7 @@ A single static page with hash navigation — no routing server needed, works on
 | Locations | 24 | `locations/` |
 | Background plates | 5 | `backgrounds/` |
 | Character extras (solo + group) | 23 | `characters/extras/` |
-| Keyframes | 45 | `keyframes/` |
+| Keyframes | 55 | `keyframes/` |
 | Scene illustrations | 37 | `scenes/` |
 | Style studies | 10 | `styles/` |
 | Concept art | 3 | `concept-art/` |
