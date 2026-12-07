@@ -129,7 +129,7 @@ Arkusze złożone z powyższych (montaż, bez nowej grafiki — z podpisami FRON
 | 20 | `char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg` | ✅ PASS |
 
 Nowe plansze turnaround (montaż): Mila 4/4 (zastępuje częściową 2/4), Antek 4/4, Nina 4/4.
-Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 672 plików (po batchu 4)
+Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 662 plików (po batchu 5)
 (widoki dodatkowe → pozy → ruchy → emocje → gesty → sekwencje), patrz `expansion-backlog.json`.
 
 #### Batch 2 (2026-12-07) — widoki dodatkowe, QC
@@ -196,6 +196,23 @@ Decyzje użytkownika (2026-12-07): (1) **style sekwencyjnie** — najpierw tusz 
 | Mila pose-hands-on-hips | ✅ PASS |
 
 Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 2/22, Antek 0/22, Nina 0/22. Kolejno: Mila +6, Antek x8, Nina x8, potem rotacja.
+
+#### Batch 5 (2026-12-07) — poses: Mila komplet 8, Antek start (4)
+
+| Plik | QC |
+|---|---|
+| Mila pose-arms-crossed | ⚠️ PASS Z UWAGĄ — proporcje chibi |
+| Mila pose-hands-in-pockets | ✅ PASS |
+| Mila pose-hands-raised | ✅ PASS |
+| Mila pose-hands-behind-head | ⚠️ PASS Z UWAGĄ — warkocze nienaturalnie długie |
+| Mila pose-sitting-chair | ⚠️ PASS Z UWAGĄ — proporcje chibi |
+| Mila pose-sitting-floor | ⚠️ PASS Z UWAGĄ — bliższy kadr; stoper na podłodze |
+| Antek pose-neutral-standing | ✅ PASS |
+| Antek pose-hands-on-hips | ⚠️ PASS Z UWAGĄ — tuby z mapami rozłożone przesadnie |
+| Antek pose-arms-crossed | ✅ PASS |
+| Antek pose-hands-in-pockets | ✅ PASS |
+
+Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 8/22, Antek 4/22, Nina 0/22. Kolejno: Antek +4 (komplet 8), Nina x8, potem rotacja po 2/postać.
 
 ---
 

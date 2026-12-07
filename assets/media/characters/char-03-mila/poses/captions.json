@@ -16,5 +16,59 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_pose-arms-crossed.jpg": {
+    "title": "Mila Kowalczyk - Pose: Arms Crossed (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: rece skrzyzowane (rozbudowa)",
+    "note": "Standing with arms crossed over chest, complete silhouette. QC PASS WITH NOTE 2026-12-07: proportions lean younger/chibi (larger head, shorter legs) versus her other views.",
+    "note_pl": "Stanie z rekami skrzyzowanymi na piersi, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: proporcje mlodsze/chibi (wieksza glowa, krotsze nogi) wzgledem innych widokow.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-hands-in-pockets.jpg": {
+    "title": "Mila Kowalczyk - Pose: Hands in Pockets (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: rece w kieszeniach (rozbudowa)",
+    "note": "Relaxed standing with both hands in tracksuit pockets, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie z obiema rekami w kieszeniach dresu, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-hands-raised.jpg": {
+    "title": "Mila Kowalczyk - Pose: Hands Raised (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: rece uniesione (rozbudowa)",
+    "note": "Standing with both hands raised, palms open in fingerless gloves, complete silhouette incl. hands. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z obiema rekami uniesionymi, otwarte dloni w rekawiczkach bez palcow, pelna sylwetka wlacznie z dlonmi. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-hands-behind-head.jpg": {
+    "title": "Mila Kowalczyk - Pose: Hands Behind Head (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: rece za glowa (rozbudowa)",
+    "note": "Relaxed standing with both hands behind head, elbows wide, complete silhouette. QC PASS WITH NOTE 2026-12-07: braids fall unusually long in front of her shoulders (to hip level).",
+    "note_pl": "Swobodne stanie z obiema rekami za glowa, lokcie szeroko, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: warkocze opadaja nienaturalnie dlugo przed ramionami (do bioder).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-sitting-chair.jpg": {
+    "title": "Mila Kowalczyk - Pose: Sitting on a Chair (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: siedzenie na krzesle (rozbudowa)",
+    "note": "Sitting upright on a simple wooden chair, hands on knees, stopwatch in hand, full figure and chair in frame. QC PASS WITH NOTE 2026-12-07: proportions lean younger/chibi versus her other views.",
+    "note_pl": "Siedzenie prosto na prostym drewnianym krzesle, rece na kolanach, stoper w dloni, pelna postac i krzeslo w kadrze. QC PASS Z UWAGA 2026-12-07: proporcje mlodsze/chibi wzgledem innych widokow.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-sitting-floor.jpg": {
+    "title": "Mila Kowalczyk - Pose: Sitting on the Floor (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: siedzenie na podlodze (rozbudowa)",
+    "note": "Sitting on the floor cross-legged, hands on knees, complete figure. QC PASS WITH NOTE 2026-12-07: closer crop (upper body dominant) and her stopwatch lies on the floor beside her.",
+    "note_pl": "Siedzenie na podlodze po turecku, rece na kolanach, pelna postac. QC PASS Z UWAGA 2026-12-07: blizszy kadr (gorna czesc ciala dominuje), a stoper lezy na podlodze obok niej.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
   }
 }
