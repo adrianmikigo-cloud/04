@@ -214,5 +214,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-leaning-wall_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Leaning Against a Wall (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: opieranie o sciane (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: long-sleeve striped shirt instead of the short-sleeve tee; bright wall panel behind her.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: bluzka w paski z dlugim rekawem zamiast T-shirtu z krotkim rekawem; jasny panel sciany za nia.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-lying-down_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Lying Down (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: lezenie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: denim jacket with pins; top-down camera view over a paint-splattered floor.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kurtka jeansowa z przypinkami; widok z gory na pobryzgana farba podloge.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }

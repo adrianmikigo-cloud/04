@@ -6468,13 +6468,13 @@
   "naming": "<char-id>_pose-<slug>_arcane.jpg in the same category folder; sources are the v03 arcane-painted portraits.",
   "order": "Arcane pose versions follow the ink pose order, 2 poses x 5 characters per batch, equal counts per character. Started 2026-12-07 batch 8 (neutral-standing + hands-on-hips for all five).",
   "pose_counts_arcane": {
-   "zosia": 14,
-   "kuba": 14,
-   "mila": 14,
-   "antek": 14,
-   "nina": 13
+   "zosia": 16,
+   "kuba": 16,
+   "mila": 16,
+   "antek": 15,
+   "nina": 15
   },
-  "next": "FIRST: Nina looking-over-shoulder arcane. Then batch 15: leaning-wall + lying-down for all five, then the remaining pose order from backlog categories (poses 17-22)."
+  "next": "FIRST: retry Antek lying-down arcane (declined by content filter in batch 15; rephrase: resting on his back on a blanket studying a map) + Nina lying-down arcane. Then batch 16: propped-on-hands + arm-extended for all five, then remaining poses ['pointing-direction', 'holding-object', 'lifting-object', 'asymmetrical-pose']."
  },
  "generated_2026-12-07_batch9_arcane_poses": [
   {
@@ -6722,6 +6722,44 @@
   {
    "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-bending-over_arcane.jpg",
    "qc": "PASS_retry_after_filter_decline"
+  }
+ ],
+ "generated_2026-12-07_batch15_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-looking-over-shoulder_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-leaning-wall_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_long_sleeve_bright_wall"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-leaning-wall_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-leaning-wall_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-leaning-wall_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-leaning-wall_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-lying-down_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_top_down_denim_jacket"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-lying-down_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_reclining_on_platform"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-lying-down_arcane.jpg",
+   "qc": "PASS"
   }
  ]
 }

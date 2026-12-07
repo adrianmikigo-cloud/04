@@ -369,6 +369,24 @@ Stan arcane poz: Zosia/Kuba/Mila/Nina po 12/22, Antek 11/22. Następne: retry An
 
 Stan arcane poz: Zosia/Kuba/Mila/Antek po 14/22, Nina 13/22. Następne: Nina looking-over-shoulder, potem leaning-wall + lying-down (×5).
 
+#### Batch 15 (2026-12-07) — poses ARCANE: Nina looking-over-shoulder + leaning-wall (×5) + lying-down (×3) = 16/postać (Antek/Nina 15)
+
+| Plik | QC |
+|---|---|
+| Nina looking-over-shoulder arcane | ✅ PASS |
+| Zosia leaning-wall arcane | ⚠️ PASS Z UWAGĄ — długi rękaw, jasna ściana |
+| Kuba leaning-wall arcane | ✅ PASS |
+| Mila leaning-wall arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek leaning-wall arcane | ✅ PASS |
+| Nina leaning-wall arcane | ✅ PASS |
+| Zosia lying-down arcane | ⚠️ PASS Z UWAGĄ — widok z góry, kurtka jeansowa |
+| Kuba lying-down arcane | ⚠️ PASS Z UWAGĄ — półleżenie na platformie |
+| Mila lying-down arcane | ✅ PASS |
+| Antek lying-down arcane | ⏳ ODRZUCONY przez filtr treści — retry następna tura |
+| Nina lying-down arcane | ⏳ następna partia |
+
+Stan arcane poz: Zosia/Kuba/Mila po 16/22, Antek/Nina 15/22. Następne: retry Antek lying-down + Nina lying-down, potem kolejne pozy wg backlogu.
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
