@@ -1573,6 +1573,78 @@
       "note": "Episode 5, 'The Stadium Gate' — National Stadium, Praga, night. The stadium has been empty for nine days, no match played, yet the gate stands open and the floodlights shine as Zosia, Mila, Antek and Nina walk in.",
       "title_pl": "Brama stadionu",
       "note_pl": "Odcinek 5, „Brama stadionu” — Stadion Narodowy, Praga, noc. Stadion jest pusty od dziewięciu dni, żaden mecz się nie odbywa, a mimo to brama stoi otwarta i świecą reflektory, gdy Zosia, Mila, Antek i Nina wchodzą do środka."
+    },
+    {
+      "id": "the-training-mitts",
+      "title": "The Training Mitts",
+      "file": "keyframes/keyframe-86-the-training-mitts.png",
+      "note": "Episode 5, 'Paws' — Kaczmarek's gym, Brzeska, Praga, 11 p.m. The hero objects are the coach's worn red training mitts, held close to camera; Mila strikes them until her hands shake while Kuba watches. 'You may stop before you finish. Nobody ever told her that.'",
+      "title_pl": "Łapy",
+      "note_pl": "Odcinek 5, „Łapy” — sala Kaczmarka, Brzeska, Praga, godz. 23:00. Bohaterem kadru są wyświechtane czerwone łapy treningowe trenera, trzymane blisko kamery; Mila uderza w nie, aż trzęsą się jej ręce, a Kuba patrzy. „Wolno ci przestać, zanim skończysz. Nikt jej tego nie powiedział.”"
+    },
+    {
+      "id": "the-door-under-the-courtyard",
+      "title": "The Door Under the Courtyard",
+      "file": "keyframes/keyframe-87-the-door-under-the-courtyard.png",
+      "note": "Episode 6, 'Under the Courtyard' — Śródmieście courtyard at night. Antek, Nina, Zosia and Mila dig under the tree and find the door that is on no plan, lit by a lantern in the foreground; something below answered their knocking in the rhythm of a tram route.",
+      "title_pl": "Drzwi pod podwórkiem",
+      "note_pl": "Odcinek 6, „Pod podwórkiem” — podwórko w Śródmieściu, noc. Antek, Nina, Zosia i Mila kopią pod drzewem i znajdują drzwi, których nie ma na żadnym planie, oświetlone latarnią na pierwszym planie; coś poniżej odpowiadało na pukanie w rytmie trasy tramwajowej."
+    },
+    {
+      "id": "the-printing-house",
+      "title": "The Printing House",
+      "file": "keyframes/keyframe-88-the-printing-house.png",
+      "note": "Episode 6, 'The Print Shop' — Wola print shop at night. The hero object is the vintage flatbed press and the fresh map sheet sliding out of it with one extra street that no form in the room could print; Antek, Nina and Zosia stare at the sheet.",
+      "title_pl": "Drukarnia",
+      "note_pl": "Odcinek 6, „Drukarnia” — drukarnia na Woli, noc. Bohaterem jest zabytkowa prasa płaska i świeży arkusz mapy wychodzący spod niej z jedną ulicą więcej, której nie wydrukuje żadna forma w tym pomieszczeniu; Antek, Nina i Zosia patrzą na arkusz."
+    },
+    {
+      "id": "the-map-room",
+      "title": "The Map Room",
+      "file": "keyframes/keyframe-89-the-map-room.png",
+      "note": "Episode 7, 'The Map Room' — beneath the courtyard. The hero objects are the walls themselves: every Warsaw ever drawn, pinned one layer over another — 1938 on 1970 on tomorrow — the topmost layer still wet. Antek reads the overlays like music; Zosia touches her own handwriting on a drawing dated before her birth.",
+      "title_pl": "Pokój map",
+      "note_pl": "Odcinek 7, „Pokój map” — pod podwórkiem. Bohaterem są same ściany: każda Warszawa, jaką kiedykolwiek narysowano, przypięta warstwa na warstwie — 1938 na 1970 na jutrze — a wierzchnia warstwa jest jeszcze mokra. Antek czyta nakładki jak nuty; Zosia dotyka własnego pisma na rysunku sprzed swoich narodzin."
+    },
+    {
+      "id": "the-old-intercom",
+      "title": "The Old Intercom",
+      "file": "keyframes/keyframe-90-the-old-intercom.png",
+      "note": "Episode 7, 'The Old Intercom' — staircase at Brzeska 24, an address absent from maps, at night. The hero object is the dead-since-1968 intercom panel with its brass buttons for a demolished building — one button glowing as Kuba's finger hovers over it, elderly Wiktor Baran watching from the stairs.",
+      "title_pl": "Stary domofon",
+      "note_pl": "Odcinek 7, „Stary domofon” — klatka schodowa Brzeska 24, adres nieobecny na mapach, noc. Bohaterem jest martwy od 1968 roku panel domofonu z mosiężnymi guzikami do zburzonego budynku — jeden guzik świeci, gdy palec Kuby zawisa nad nim, a starszy Wiktor Baran patrzy ze schodów."
+    },
+    {
+      "id": "the-empty-seats",
+      "title": "The Empty Seats",
+      "file": "keyframes/keyframe-91-the-empty-seats.png",
+      "note": "Episode 8, 'Empty Seats' — stadium stand at night. Nina and Antek sit alone in a whole sector of empty red seats; the hero object between them is the cassette recorder playing seventy years of courtyard recordings — one of them not from this city.",
+      "title_pl": "Puste miejsca",
+      "note_pl": "Odcinek 8, „Puste miejsca” — trybuna stadionu, noc. Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc; bohaterem między nimi jest magnetofon kasetowy odtwarzający siedemdziesiąt lat nagrań z podwórek — jedno nie pochodzi z tego miasta."
+    },
+    {
+      "id": "the-night-shift",
+      "title": "The Night Shift",
+      "file": "keyframes/keyframe-93-the-night-shift.png",
+      "note": "Episode 8, 'Night Shift' — hospital in Ochota at night. Dr Wolska stitches Zosia's cut brow without asking questions; the hero object in the foreground is the open shoebox holding thirty years of drawings of a street that no longer exists.",
+      "title_pl": "Nocna zmiana",
+      "note_pl": "Odcinek 8, „Nocna zmiana” — szpital na Ochocie, noc. Dr Wolska zszywa rozciętą brew Zosi i o nic nie pyta; bohaterem pierwszego planu jest otwarte pudełko po butach z trzydziestoma latami rysunków ulicy, której już nie ma w mieście."
+    },
+    {
+      "id": "the-basement-plans",
+      "title": "The Basement Plans",
+      "file": "keyframes/keyframe-94-the-basement-plans.png",
+      "note": "Episode 8, 'Plans in the Basement' — Wola tenement basement at night. The hero object is the unrolled 1944 survey plan of Wola on the table; Tomasz and Kuba lean over it while Antek holds the flashlight in his teeth to count the missing quarters with both hands.",
+      "title_pl": "Plany w piwnicy",
+      "note_pl": "Odcinek 8, „Plany w piwnicy” — piwnica kamienicy na Woli, noc. Bohaterem jest rozłożony na stole plan pomiarowy Woli z 1944 roku; Tomasz i Kuba pochylają się nad nim, a Antek trzyma latarkę w zębach, by policzyć brakujące kwartały obiema rękami."
+    },
+    {
+      "id": "beneath-the-stadium",
+      "title": "Beneath the Stadium",
+      "file": "keyframes/keyframe-95-beneath-the-stadium.png",
+      "note": "Episode 9, 'Beneath the Stadium' — National Stadium at night. All five stand at the balustrade over the empty floodlit pitch; the hero object on the railing is Zosia's open sketchbook, its drawn streets aligning into one line. The only building no map ever drew.",
+      "title_pl": "Pod stadionem",
+      "note_pl": "Odcinek 9, „Pod stadionem” — Stadion Narodowy, noc. Cała piątka stoi przy balustradzie nad pustą, oświetloną płytą; bohaterem na balustradzie jest otwarty szkicownik Zosi, którego ulice układają się w jedną linię. Jedyny budynek, którego mapa nigdy nie narysowała."
     }
   ],
   "scenes": [
