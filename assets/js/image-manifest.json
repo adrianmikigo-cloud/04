@@ -1454,5 +1454,85 @@
     "webp": "assets/img-webp/vehicles/vehicle-warsaw-tram-1948.webp",
     "width": 1408,
     "height": 768
+  },
+  "keyframes/keyframe-26-the-night-tram.png": {
+    "src": "assets/img/keyframes/keyframe-26-the-night-tram.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-26-the-night-tram.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-26-the-night-tram@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-26-the-night-tram.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-27-the-kitchen-table.png": {
+    "src": "assets/img/keyframes/keyframe-27-the-kitchen-table.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-27-the-kitchen-table.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-27-the-kitchen-table@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-27-the-kitchen-table.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-28-the-ledger.png": {
+    "src": "assets/img/keyframes/keyframe-28-the-ledger.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-28-the-ledger.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-28-the-ledger@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-28-the-ledger.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-29-the-old-photograph.png": {
+    "src": "assets/img/keyframes/keyframe-29-the-old-photograph.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-29-the-old-photograph.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-29-the-old-photograph@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-29-the-old-photograph.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-30-the-archive-drawer.png": {
+    "src": "assets/img/keyframes/keyframe-30-the-archive-drawer.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-30-the-archive-drawer.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-30-the-archive-drawer@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-30-the-archive-drawer.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-31-the-empty-drawer.png": {
+    "src": "assets/img/keyframes/keyframe-31-the-empty-drawer.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-31-the-empty-drawer.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-31-the-empty-drawer@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-31-the-empty-drawer.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-32-five-against-the-panorama.png": {
+    "src": "assets/img/keyframes/keyframe-32-five-against-the-panorama.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-32-five-against-the-panorama.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-32-five-against-the-panorama@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-32-five-against-the-panorama.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-33-the-rainy-tram-stop.png": {
+    "src": "assets/img/keyframes/keyframe-33-the-rainy-tram-stop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-33-the-rainy-tram-stop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-33-the-rainy-tram-stop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-33-the-rainy-tram-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-34-the-first-drawing.png": {
+    "src": "assets/img/keyframes/keyframe-34-the-first-drawing.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-34-the-first-drawing.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-34-the-first-drawing@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-34-the-first-drawing.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-35-the-stadium-gate.png": {
+    "src": "assets/img/keyframes/keyframe-35-the-stadium-gate.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-35-the-stadium-gate.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-35-the-stadium-gate@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-35-the-stadium-gate.webp",
+    "width": 1600,
+    "height": 672
   }
 }

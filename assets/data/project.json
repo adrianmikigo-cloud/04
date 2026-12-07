@@ -1093,6 +1093,86 @@
       "note": "Inside the 1:00 AM line 4 tram (Scene 01): Zosia lifts her hands in disbelief as her pencil draws a glowing golden arch bridge across her sketchbook while the other four watch the same bridge rush past the glass.",
       "title_pl": "Ołówek rysuje sam",
       "note_pl": "Wnętrze nocnej „czwórki” o 1:00 (Scena 01): Zosia unosi ręce w niedowierzaniu, gdy jej ołówek sam kreśli w szkicowniku świecący most łukowy, a pozostała czwórka widzi ten sam most za mokrą szybą."
+    },
+    {
+      "id": "the-night-tram",
+      "title": "The Night Tram",
+      "file": "keyframes/keyframe-26-the-night-tram.png",
+      "note": "Episode 1, 'The Night Tram' — Śródmieście → Powiśle, 1:00 a.m. Inside a tram that should not be running, five strangers who met tonight share one ride: Zosia draws streets that do not exist on printed maps while a bridge that is not on any map passes outside the glass.",
+      "title_pl": "Nocny tramwaj",
+      "note_pl": "Odcinek 1, „Nocny tramwaj” — Śródmieście → Powiśle, godz. 1:00. Wnętrze tramwaju, który nie powinien jeździć: pięcioro nieznajomych, którzy poznali się tej nocy. Zosia rysuje ulice nieistniejące na drukowanych mapach, a za szybą przejeżdża most, którego na mapach nie ma."
+    },
+    {
+      "id": "the-kitchen-table",
+      "title": "The Kitchen Table",
+      "file": "keyframes/keyframe-27-the-kitchen-table.png",
+      "note": "Episode 1, 'The Kitchen Table' — Kuba's kitchen in Praga at dawn. Zosia, Kuba and Antek stand over the page from the tram, still open on Jadwiga's kitchen table: the map existed before they met, and nobody admits to drawing the last line.",
+      "title_pl": "Stół w kuchni",
+      "note_pl": "Odcinek 1, „Stół w kuchni” — kuchnia Kuby na Pradze, świt. Zosia, Kuba i Antek pochylają się nad stroną z tramwaju, wciąż otwartą na kuchennym stole Jadwigi: mapa powstała, zanim się poznali, a ostatniej kreski nie przyznaje się nikt."
+    },
+    {
+      "id": "the-ledger",
+      "title": "The Ledger",
+      "file": "keyframes/keyframe-28-the-ledger.png",
+      "note": "Episode 2, 'The Ledger' — Kuba's workshop at night. Jadwiga opens her father's drawer: seventy years of Warsaw drawn by hand in one ledger, the last page dated next week, while Kuba and Zosia lean in with a flashlight.",
+      "title_pl": "Księga",
+      "note_pl": "Odcinek 2, „Księga” — warsztat Kuby, noc. Jadwiga otwiera szufladę dziadka: siedemdziesiąt lat Warszawy narysowanych ręcznie w jednym zeszycie, ostatnia strona datowana na przyszły tydzień. Kuba i Zosia pochylają się nad nią z latarką."
+    },
+    {
+      "id": "the-old-photograph",
+      "title": "The Old Photograph",
+      "file": "keyframes/keyframe-29-the-old-photograph.png",
+      "note": "Episode 2, 'The Old Photograph' — Kuba's workshop at night. From a cookie tin Jadwiga lifts a photograph of her childhood street, its tenement outlined in ink; on the 1956 plan beside it, the street is still there. Kuba and Zosia watch over her shoulders.",
+      "title_pl": "Stara fotografia",
+      "note_pl": "Odcinek 2, „Stara fotografia” — warsztat Kuby, noc. Z puszki po ciastkach Jadwiga wyjmuje fotografię swojej ulicy z dzieciństwa, kamienicę obwiedzioną jednym atramentem; na planie z 1956 roku obok ta ulica wciąż istnieje. Kuba i Zosia patrzą jej przez ramię."
+    },
+    {
+      "id": "the-archive-drawer",
+      "title": "The Archive Drawer",
+      "file": "keyframes/keyframe-30-the-archive-drawer.png",
+      "note": "Episode 3, 'The Archive' — municipal archive in Śródmieście, daytime. Halina pulls open a drawer that should be locked and finds the Nowak family file addressed to a street that no longer exists; Kuba and Jadwiga stand beside her among endless shelves.",
+      "title_pl": "Szuflada archiwum",
+      "note_pl": "Odcinek 3, „Archiwum” — archiwum akt w Śródmieściu, dzień. Halina otwiera szufladę, która nie powinna być odblokowana, i znajduje akta rodziny Nowaków z adresem przy ulicy, która już nie istnieje. Obok niej Kuba i Jadwiga, wśród niekończących się regałów."
+    },
+    {
+      "id": "the-empty-drawer",
+      "title": "The Empty Drawer",
+      "file": "keyframes/keyframe-31-the-empty-drawer.png",
+      "note": "Episode 3, 'The Archive Room' — city archive at night. The index is complete and the labelled drawer stands open — empty, dust disturbed: it was emptied this week. Halina, Antek with his map and Nina with her recorder stare into it.",
+      "title_pl": "Pusta szuflada",
+      "note_pl": "Odcinek 3, „Sala akt” — archiwum miasta, noc. Indeks jest kompletny, a szuflada z etykietą stoi otwarta — pusta, z naruszonym kurzem: opróżniono ją w tym tygodniu. Halina, Antek z mapą i Nina z magnetofonem patrzą do środka."
+    },
+    {
+      "id": "five-against-the-panorama",
+      "title": "Five Against the Panorama",
+      "file": "keyframes/keyframe-32-five-against-the-panorama.png",
+      "note": "Episode 4, 'Five Against the Panorama' — Praga rooftops at dusk. The first real argument: five versions of the same city on the workshop roof, while below them one lit street goes dark.",
+      "title_pl": "Pięcioro przeciw panoramie",
+      "note_pl": "Odcinek 4, „Pięcioro przeciw panoramie” — dachy Pragi, zmierzch. Pierwsza prawdziwa kłótnia na dachu warsztatu: pięć wersji tego samego miasta, a poniżej nich jedna oświetlona ulica gaśnie."
+    },
+    {
+      "id": "the-rainy-tram-stop",
+      "title": "The Rainy Tram Stop",
+      "file": "keyframes/keyframe-33-the-rainy-tram-stop.png",
+      "note": "Episode 4, 'The Rainy Stop' — Miodowa tram stop, Śródmieście, rainy night. Mila, Nina, Kuba and Antek watch a dark tram pass without stopping; on the wet cobblestones where its doors never opened lies a single brass key.",
+      "title_pl": "Deszczowy przystanek",
+      "note_pl": "Odcinek 4, „Deszczowy przystanek” — przystanek Miodowa, Śródmieście, deszczowa noc. Mila, Nina, Kuba i Antek patrzą, jak ciemny tramwaj przejeżdża bez zatrzymania; na mokrym bruku tam, gdzie jego drzwi się nie otworzyły, leży pojedynczy mosiężny klucz."
+    },
+    {
+      "id": "the-first-drawing",
+      "title": "The First Drawing",
+      "file": "keyframes/keyframe-34-the-first-drawing.png",
+      "note": "Episode 5, 'The First Drawing' — Zosia's room at night. Zosia draws a street that is not on any map while Mila watches over her shoulder; outside the window, between buildings seventy years old, the street is appearing in the city.",
+      "title_pl": "Pierwszy rysunek",
+      "note_pl": "Odcinek 5, „Pierwszy rysunek” — pokój Zosi, noc. Zosia rysuje ulicę, której nie ma na żadnej mapie, a Mila patrzy jej przez ramię; za oknem, między budynkami sprzed siedemdziesięciu lat, ulica zaczyna pojawiać się w mieście."
+    },
+    {
+      "id": "the-stadium-gate",
+      "title": "The Stadium Gate",
+      "file": "keyframes/keyframe-35-the-stadium-gate.png",
+      "note": "Episode 5, 'The Stadium Gate' — National Stadium, Praga, night. The stadium has been empty for nine days, no match played, yet the gate stands open and the floodlights shine as Zosia, Mila, Antek and Nina walk in.",
+      "title_pl": "Brama stadionu",
+      "note_pl": "Odcinek 5, „Brama stadionu” — Stadion Narodowy, Praga, noc. Stadion jest pusty od dziewięciu dni, żaden mecz się nie odbywa, a mimo to brama stoi otwarta i świecą reflektory, gdy Zosia, Mila, Antek i Nina wchodzą do środka."
     }
   ],
   "scenes": [
