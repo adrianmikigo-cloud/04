@@ -2123,7 +2123,7 @@ gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inve
     gameAudio.pause();
     btnGame.focus();
   }
-  btnGame.addEventListener('click', openStoryGame);
+  btnGame.addEventListener('click', () => { window.location.href = 'game/'; });
   const storyGamePanel = storyGame.querySelector('.story-game-panel');
   let gameSwipeX = null;
   storyGamePanel.addEventListener('pointerdown', (ev) => {
