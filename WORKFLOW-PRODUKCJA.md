@@ -174,3 +174,10 @@ Nina z magnetofonem o zmierzchu przy neonach Pragi; nocna scena — mokry bruk, 
 piątka idąca przy przejeżdżającym tramwaju; dachy kamienic o zachodzie (Zosia+Kuba);
 praskie podwórko z praniem i muralami (Nina+Antek).
 Pierwsza partia (10 ujęć) wyprodukowana 2026-12-07 — katalog `assets/media/scenery/`, sekcja „Scenerie 1” w inwentarzu oraz galeria na stronie bohaterów (`heroes/index.html`, kotwica `#scenery`). Partia 2 (10 ujęć) wyprodukowana 2026-12-07 (Stare Miasto o świcie, bulwary wiślane, Ząbkowska, warsztat Kuby, klatka schodowa, Dworzec Wschodni, mural Chopina, bazar Różyckiego, mural Zosi, bieg Mili nad Wisłą); łącznie 20 ujęć scenerii. Wersje Arcane/Fortiche partii 2 (te same ujęcia 11–20, sufiks `_arcane`, źródła v03) wyprodukowane 2026-12-07; łącznie 30 plików scenerii.
+
+## 10. Linia KEYFRAME'Y SCENARIUSZOWE (pomysł użytkownika, 2026-12-07)
+
+Osobna linia keyframe'ów do konkretnych scen wg `SCENARIUSZ.md` (37 scen, 12 odcinków) — obok 25 pierwotnych klatek strony `keyframes/`. Pliki `assets/img/keyframes/keyframe-NN-<slug-en>.png` 1600×672 (2,39:1), styl malarski kinowy jak klatki 01–25; postacie z referencji v01 (Painterly Ink). Metadane (EN/PL) w `assets/data/project.json` → `keyframes[]`; pochodne webp/thumbs + wpisy w `assets/js/image-manifest.json`; strona `keyframes/index.html` ma twardo zakodowane `DATA` — przy każdej partii dopisywać wpisy i aktualizować liczniki (meta, nagłówek, `FEATURED`).
+
+- Partia 1 (2026-12-07): keyframe-76…85 = sceny 1–10 (odc. 1–5): Nocny tramwaj, Stół w kuchni, Księga, Stara fotografia, Archiwum, Sala akt, Pięcioro przeciw panoramie, Deszczowy przystanek, Pierwszy rysunek, Brama stadionu. QC 10/10 PASS (numery 76–85, bo równoległa linia produkcyjna zajęła 26–75 na `main`; uwagi QC: 80 napisy na segregatorach; 83 światła przejeżdżającego tramwaju; 84 pseudo-teksty plakatów).
+- Dalej: partie po 10 — sceny 11–20, 21–30, 31–37.
