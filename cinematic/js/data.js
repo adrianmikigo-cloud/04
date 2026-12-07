@@ -1,0 +1,101 @@
+export const media = {
+  image: (path) => new URL(`../../assets/img-webp/${path}`, import.meta.url).href,
+  audio: (path) => new URL(`../../book02/audio/${path}`, import.meta.url).href,
+  video: (path) => new URL(`../../assets/media/acts/${path}`, import.meta.url).href,
+};
+
+export const palettes = {
+  nocturne: { label: '01 · Nocny bursztyn' }, amber: { label: '02 · Archiwum' }, ocean: { label: '03 · Wisła' }, moss: { label: '04 · Zielona czytelnia' }, plum: { label: '05 · Ametyst' }, rose: { label: '06 · Różany neon' }, ivory: { label: '07 · Pergamin' }, steel: { label: '08 · Stal i miedź' },
+};
+export const layouts = {
+  cinema: { label: '01 · Cinematic fullscreen' }, editorial: { label: '02 · Redakcyjny' }, left: { label: '03 · Narracja z lewej' }, right: { label: '04 · Narracja z prawej' }, lower: { label: '05 · Dolny pas' }, minimal: { label: '06 · Minimal' }, dossier: { label: '07 · Akta misji' }, dialogue: { label: '08 · Dialog' },
+};
+
+export const world = {
+  title: 'Ulica Pięciu Głosów',
+  startMission: 'prologue',
+  missionOrder: ['prologue', 'archive', 'depot', 'cipher', 'dawn'],
+  characters: {
+    zosia: { name: 'Zosia', image: 'characters/portraits/zosia-wisniewska-portrait.webp' },
+    kuba: { name: 'Kuba', image: 'characters/portraits/kuba-nowak-portrait.webp' },
+    antek: { name: 'Antek', image: 'characters/portraits/antek-zielinski-portrait.webp' },
+    nina: { name: 'Nina', image: 'characters/portraits/nina-sokolowska-portrait.webp' },
+    mila: { name: 'Mila', image: 'characters/portraits/mila-kowalczyk-portrait.webp' },
+    halina: { name: 'Halina', image: 'characters/portraits/halina-wroblewska-portrait.webp' },
+  },
+  missions: {
+    prologue: {
+      number: '01', title: 'Ulica, której nie ma', chapter: 'NOCNA LINIA', location: 'Śródmieście · 01:17', cast: ['zosia','antek','nina'], description: 'Na szkicowniku Zosi pojawia się nowa ulica. Mosiężny żeton wskazuje dwie drogi — archiwum albo starą zajezdnię.', audio: 'game-intro.mp3',
+      objectives: [{ id: 'clue-stop', text: 'Zbadaj przystanek widmo', optional: true, type: 'flag', key: 'found_stop' }, { id: 'choose-route', text: 'Wybierz trop na dalszą drogę', type: 'complete' }],
+      scenes: [
+        { id: 'intro-1', title: 'Przystanek widmo', kicker: 'PROLOG · 00:54', image: 'keyframes/keyframe-14-the-ghost-stop.webp', location: 'ŚRÓDMIEŚCIE · 00:54', text: 'Latarnie mrugają raz. Na mokrym przystanku, którego nie pokazuje żaden telefon, szyny drżą, zanim rozlegnie się dzwonek.', caption: 'Warszawa, która zniknęła z mapy.', inspect: { flag: 'found_stop', clue: 'Na słupku został bilet z numerem nieistniejącej linii.', item: 'Skasowany bilet' }, next: 'intro-2' },
+        { id: 'intro-2', title: 'Linia pod tuszem', kicker: 'SZKICOWNIK ZOSI', image: 'keyframes/keyframe-02-the-erased-street.webp', video: 'act-1/act1-e01-s01-05-the-unmapped-bridge.mp4', location: 'ŚRÓDMIEŚCIE · 01:17', text: 'W starym szkicowniku Zosi pojawia się nowa linia, choć nikt nie dotykał ołówka. Prowadzi od przystanku wprost pod zamkniętą bramę dawnej zajezdni.', dialogue: { speaker: 'ZOSIA', text: 'Nie rysowałam tego. Ale linia prowadzi dokładnie tam, gdzie wskazuje żeton.' }, inspect: { flag: 'found_map_line', clue: 'Pod warstwą tuszu widać nazwę ulicy: Ślepa 4.', item: 'Nazwa ulicy' }, next: 'intro-choice', audio: null },
+        { id: 'intro-choice', title: 'Dwie drogi', kicker: 'DECYZJA · PIERWSZY TROP', image: 'keyframes/keyframe-11-the-fog-on-the-vistula.webp', location: 'MOST NAD WISŁĄ · 01:17', text: 'Z kieszeni wypada mosiężny żeton. Na odwrocie ktoś wyrył: „Nie szukaj ulicy. Zapytaj tych, którzy ją pamiętają”. Mgła rozdziela się na dwie strony miasta.', dialogue: { speaker: 'ANTEK', text: 'Mamy kilka minut, zanim ślad zniknie. Gdzie idziemy?' }, choices: [
+          { id: 'trust-halina', label: 'Do archiwum. Zaufajmy Halinie.', nextMission: 'archive', set: { route: 'archive', trusted_halina: true }, relationships: { halina: 1, nina: -1 }, item: 'Mosiężny żeton' },
+          { id: 'follow-bell', label: 'Do zajezdni. Podążajmy za dzwonkiem.', nextMission: 'depot', set: { route: 'depot', followed_bell: true }, relationships: { kuba: 1, halina: -1 }, item: 'Mosiężny żeton' },
+        ] },
+      ],
+    },
+    archive: {
+      number: '02A', title: 'Archiwum, które nie śpi', chapter: 'CZYTELNIA PO GODZINACH', location: 'Miodowa · 01:42', cast: ['zosia','nina','halina'], description: 'Halina zna symbol z żetonu. Czy pokaże wam dokumenty, jeśli obdarzycie ją zaufaniem?', audio: 'game-archive.mp3', unlockWhen: { flag: 'route', equals: 'archive' },
+      objectives: [{ id: 'archive-drawer', text: 'Otwórz szufladę zaginionej ulicy', type: 'flag', key: 'archive_open' }, { id: 'archive-photo', text: 'Zdobądź fotografię lub kopię planu', type: 'itemAny', items: ['Stara fotografia','Kopia planu'] }, { id: 'archive-secret', text: 'Odkryj datę z przyszłości', optional: true, type: 'flag', key: 'future_date' }],
+      scenes: [
+        { id: 'archive-1', title: 'Czytelnia po godzinach', kicker: 'MISJA 02A · ARCHIWUM', image: 'scenes/scene-08-the-archive.webp', location: 'ULICA MIODOWA · 01:42', text: 'W czytelni pachnie kurzem i mokrym papierem. Starszy archiwista rozpoznaje żeton, ale przez chwilę nie odpowiada.', dialogue: { speaker: 'HALINA', text: 'Ten znak widziałam na kopii, którą ktoś wyniósł stąd w 1988 roku.' }, inspect: { flag: 'archive_open', clue: 'Na uchwycie szuflady zostało świeże włókno czerwonej wełny.', item: 'Włókno czerwonej wełny' }, next: 'archive-2' },
+        { id: 'archive-2', title: 'Fotografia sprzed siedemdziesięciu lat', kicker: 'DOWÓD · 1956', image: 'scenes/scene-14-the-old-photograph.webp', location: 'CZYTELNIA · CHWILĘ PÓŹNIEJ', text: 'W środku leży plan zaginionej ulicy i fotografia pięciorga dzieci. Jedno z nich ma twarz archiwistki. Na odwrocie widnieje data: jutro.', dialogue: { speaker: 'HALINA', text: 'Wybierzcie: zabierzecie zdjęcie, czy przepiszecie plan i zostawicie oryginał?' }, inspect: { flag: 'future_date', clue: 'Data na rewersie jest o jeden dzień późniejsza niż dzisiejsza.', item: 'Data z fotografii' }, choices: [
+          { id: 'take-photo', label: 'Zabrać fotografię — może ostrzega przed jutrem.', nextMission: 'cipher', set: { archive_evidence: 'photo', future_date: true }, relationships: { halina: -1, zosia: 1 }, item: 'Stara fotografia' },
+          { id: 'copy-map', label: 'Przepisać plan i zostawić zdjęcie.', nextMission: 'cipher', set: { archive_evidence: 'map', future_date: true }, relationships: { halina: 1, nina: 1 }, item: 'Kopia planu' },
+        ] },
+      ],
+    },
+    depot: {
+      number: '02B', title: 'Zajezdnia pod mgłą', chapter: 'DZWONEK W TUNELU', location: 'Stara zajezdnia · 02:06', cast: ['zosia','kuba','antek'], description: 'W zajezdni czeka tramwaj, który nie powinien już jeździć. Trop zależy od tego, jak odpowiecie na jego sygnał.', audio: 'game-depot.mp3', unlockWhen: { flag: 'route', equals: 'depot' },
+      objectives: [{ id: 'depot-gate', text: 'Znajdź ślad przy bramie', type: 'flag', key: 'depot_gate' }, { id: 'depot-rhythm', text: 'Odkryj rytm dzwonka', type: 'flag', key: 'bell_rhythm' }, { id: 'depot-mark', text: 'Zbadaj odcisk dłoni', optional: true, type: 'flag', key: 'handprint' }],
+      scenes: [
+        { id: 'depot-1', title: 'Brama zajezdni', kicker: 'MISJA 02B · ZAJEZDNIA', image: 'keyframes/keyframe-01-the-depot-at-dawn.webp', location: 'WOLA · 02:06', text: 'Brama ustępuje pod naciskiem, choć od lat nie ma tu prądu. W środku stoi tramwaj z mokrymi liśćmi na dachu.', dialogue: { speaker: 'KUBA', text: 'Ten dzwonek jest podłączony. Ale do czego, skoro tory urywają się w ścianie?' }, inspect: { flag: 'depot_gate', clue: 'Zamek bramy jest otwarty od środka.', item: 'Odprysk mosiądzu' }, next: 'depot-2' },
+        { id: 'depot-2', title: 'Rytm, który odpowiada', kicker: 'ŚLAD DŹWIĘKOWY', image: 'scenes/scene-27-the-last-tram.webp', location: 'HALA TRAMWAJOWA · 02:11', text: 'Antek uruchamia dzwonek. Z tunelu odpowiadają trzy uderzenia, pauza, dwa, pauza i cztery. Kuba dostrzega świeży odcisk na pulpicie.', dialogue: { speaker: 'ANTEK', text: 'Nie powtarzajmy tego w ciemno. Najpierw zapamiętajmy cały rytm.' }, inspect: { flag: 'bell_rhythm', clue: 'Rytm dzwonka to 3 — pauza — 2 — pauza — 4.', item: 'Rytm tramwaju' }, next: 'depot-choice' },
+        { id: 'depot-choice', title: 'Odpowiedź', kicker: 'DECYZJA · OSTATNI TRAMWAJ', image: 'keyframes/keyframe-13-the-underpass-echo.webp', location: 'WEJŚCIE DO TUNELU', text: 'Na pulpicie leży mosiężny żeton. Tunel czeka na odpowiedź. Możecie zagrać rytm albo położyć żeton na torach.', choices: [
+          { id: 'ring-bell', label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały.', nextMission: 'cipher', set: { depot_evidence: 'bell', bell_answered: true }, relationships: { antek: 1 }, item: 'Rytm tramwaju' },
+          { id: 'place-token', label: 'Położyć żeton na torach i zaczekać.', nextMission: 'cipher', set: { depot_evidence: 'token', token_on_tracks: true }, relationships: { kuba: 1 }, item: 'Ślad pod torami' },
+        ] },
+      ],
+    },
+    cipher: {
+      number: '03', title: 'Szyfr pod brukiem', chapter: 'RYTM STAREJ CZWÓRKI', location: 'Podziemny tunel · 03:24', cast: ['zosia','kuba','antek','nina'], description: 'Dwa tropy prowadzą do jednego zamkniętego przejścia. Zebrane wskazówki zmienią podpowiedź — i to, jak zespół zareaguje na pomyłkę.', audio: 'game-puzzle.mp3', unlockWhen: { anyFlag: ['archive_evidence','depot_evidence'] },
+      objectives: [{ id: 'cipher-clue', text: 'Odkryj kod 3 — 2 — 4', type: 'flag', key: 'cipher_hint' }, { id: 'cipher-solve', text: 'Wybierz sekwencję dla zamka', type: 'flag', key: 'cipher_solved' }, { id: 'cipher-detail', text: 'Zbadaj zegar na ścianie', optional: true, type: 'flag', key: 'clock_found' }],
+      scenes: [
+        { id: 'cipher-1', title: 'Tunel, który słucha', kicker: 'MISJA 03 · POD BRUKIEM', image: 'keyframes/keyframe-13-the-underpass-echo.webp', location: 'PODZIEMIA · 03:24', text: 'W bębnie tramwaju ktoś wystukał rytm. Z tunelu wraca echo, krótsze o jedno uderzenie. Na drzwiach widnieją cyfry, których nie ma na żadnym planie.', dialogue: { speaker: 'ZOSIA', text: 'Jeśli fotografia mówi prawdę, to nie zgadujemy przyszłości. Rozpoznajemy ślad, który już tu zostawili.' }, inspect: { flag: 'cipher_hint', clue: 'Rytm 3 — 2 — 4 powtarza numer ukrytej linii.', item: 'Kod z tunelu' }, next: 'cipher-choice' },
+        { id: 'cipher-choice', title: 'Otworzyć przejście', kicker: 'OSTATNIA DECYZJA', image: 'keyframes/keyframe-04-the-clock-face.webp', location: 'DRZWI W TUNELU', text: 'Zegar zatrzymał się na 3:24. Wskażcie kolejność. Jeśli znaleźliście rytm albo zapisaliście go wcześniej, Zosia podpowie wam właściwą sekwencję.', conditionText: { flag: 'bell_rhythm', true: 'W zeszycie Kuby macie zapisany rytm dzwonka: 3 — 2 — 4.', false: 'Na drzwiach widać 3, 2 i 4, lecz kolejność pozostaje niepewna.' }, inspect: { flag: 'clock_found', clue: 'Wskazówki zegara zatrzymały się dokładnie na 3:24.', item: 'Godzina 3:24' }, choices: [
+          { id: 'code-324', label: '3 — 2 — 4 · powtórzyć rytm z kasety Niny.', nextMission: 'dawn', set: { cipher_solved: true, ending: 'open' }, relationships: { nina: 1 }, item: 'Otwarty szyfr' },
+          { id: 'code-342', label: '3 — 4 — 2 · odwrócić kolejność uderzeń.', nextMission: 'dawn', set: { cipher_solved: false, ending: 'detour' }, relationships: { kuba: -1 }, item: 'Złamany rytm' },
+        ] },
+      ],
+    },
+    dawn: {
+      number: '04', title: 'Ulica Pięciu Głosów', chapter: 'PRZED ŚWITEM', location: 'Most nad Wisłą · 04:51', cast: ['zosia','kuba','antek','nina','mila'], description: 'Finał zależy od zebranych dowodów, relacji i decyzji przy szyfrze. Ulica zostanie odnaleziona — ale nie przez wszystkich w ten sam sposób.', audio: 'game-ending.mp3', unlockWhen: { anyFlag: ['ending'] },
+      objectives: [{ id: 'final-evidence', text: 'Doprowadź do finału ze znalezionym dowodem', type: 'itemAny', items: ['Stara fotografia','Kopia planu','Rytm tramwaju','Ślad pod torami'] }, { id: 'final-choice', text: 'Zdecyduj, jak zachować nową ulicę', type: 'complete' }],
+      scenes: [
+        { id: 'dawn-1', title: 'Most nad Wisłą', kicker: 'FINAŁ · PRZED ŚWITEM', image: 'scenes/scene-22-the-bridge-at-dawn.webp', location: 'POWIŚLE · 04:51', text: 'Żeton dotyka mapy. Tusz rozlewa się światłem, a dwie drogi łączą w Ulicę Pięciu Głosów.', conditionText: { flag: 'cipher_solved', true: 'Zamek ustępuje. Otwarta ulica łączy wasze mapy w jedną trasę.', false: 'Zły rytm nie otwiera drzwi — lecz znalezione wskazówki prowadzą do bocznego wyjścia.' }, dialogue: { speaker: 'ZOSIA', text: 'Tym razem linia nie zniknie. Zostawimy ją na mapie wszystkich.' }, next: 'dawn-choice' },
+        { id: 'dawn-choice', title: 'Co zostawimy po sobie?', kicker: 'ZAKOŃCZENIE · WYBÓR GRACZA', image: 'scenes/scene-12-the-second-map.webp', location: 'BRZEG WISŁY · PIERWSZE ŚWIATŁO', text: 'Warszawa wygląda zwyczajnie. Każde z was pamięta tę samą ulicę, ale jej przyszłość wciąż możecie wybrać.', conditionText: { flag: 'trusted_halina', true: 'Halina przekazuje wam kopię archiwum — miasto nie wymaże tej wersji historii.', false: 'Kuba odnajduje w warsztacie dziadka ślad, którego nie było w żadnym archiwum.' }, choices: [
+          { id: 'share-map', label: 'Opublikować mapę i oddać historię mieszkańcom.', nextMission: 'dawn', end: true, set: { final_choice: 'shared' }, missionComplete: true },
+          { id: 'keep-secret', label: 'Ukryć mapę, dopóki miasto nie będzie gotowe.', nextMission: 'dawn', end: true, set: { final_choice: 'hidden' }, relationships: { zosia: -1, antek: 1 }, missionComplete: true },
+        ] },
+      ],
+    },
+  },
+};
+
+export function validateWorld(data = world) {
+  const errors = [];
+  for (const [id, mission] of Object.entries(data.missions)) {
+    if (!mission.title || !mission.scenes?.length) errors.push(`${id}: missing title/scenes`);
+    const sceneIds = new Set(mission.scenes.map(scene => scene.id));
+    for (const scene of mission.scenes) {
+      if (!scene.image) errors.push(`${scene.id}: missing image`);
+      if (scene.next && !sceneIds.has(scene.next)) errors.push(`${scene.id}: invalid next ${scene.next}`);
+      for (const choice of scene.choices || []) {
+        if (!data.missions[choice.nextMission]) errors.push(`${scene.id}: invalid mission ${choice.nextMission}`);
+      }
+    }
+  }
+  return errors;
+}
