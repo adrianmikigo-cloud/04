@@ -142,5 +142,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-crouching_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Crouching (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: kucanie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-kneeling_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Kneeling (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: kleczenie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }

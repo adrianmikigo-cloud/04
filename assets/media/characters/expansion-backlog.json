@@ -6468,13 +6468,13 @@
   "naming": "<char-id>_pose-<slug>_arcane.jpg in the same category folder; sources are the v03 arcane-painted portraits.",
   "order": "Arcane pose versions follow the ink pose order, 2 poses x 5 characters per batch, equal counts per character. Started 2026-12-07 batch 8 (neutral-standing + hands-on-hips for all five).",
   "pose_counts_arcane": {
-   "zosia": 8,
-   "kuba": 8,
-   "mila": 8,
-   "antek": 8,
-   "nina": 8
+   "zosia": 10,
+   "kuba": 10,
+   "mila": 10,
+   "antek": 10,
+   "nina": 10
   },
-  "next": "crouching + kneeling for all five (batch 12), then bending-over + leaning-forward, etc., following ink pose order."
+  "next": "bending-over + leaning-forward for all five (batch 13), then the remaining ink pose order."
  },
  "generated_2026-12-07_batch9_arcane_poses": [
   {
@@ -6600,6 +6600,48 @@
   {
    "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-sitting-floor_arcane.jpg",
    "qc": "PASS_WITH_NOTE_black_boots"
+  }
+ ],
+ "generated_2026-12-07_batch12_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-crouching_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_denim_jacket_bag_on_floor"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-kneeling_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_one_knee_sketchbook_on_floor"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-crouching_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-kneeling_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-crouching_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-kneeling_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-crouching_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-kneeling_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-crouching_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-kneeling_arcane.jpg",
+   "qc": "PASS"
   }
  ]
 }
