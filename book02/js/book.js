@@ -74,6 +74,7 @@
   const gameStatus = $('gameStatus');
   const gameAudio = $('gameAudio');
   const gameRate = $('gameRate');
+  const gameBack = $('gameBack');
   const gameRestart = $('gameRestart');
 
   const btnToc = $('btnToc');
@@ -1695,22 +1696,22 @@
   const GAME_SAVE_KEY = 'wf-book02-story-game-v1';
   const GAME_SCENES = {
     intro: {
-      title: 'Ulica, której nie ma', scene: 'ROZDZIAŁ 1 · 01:17 · ŚRÓDMIEŚCIE', audio: 'audio/game-intro.mp3', progress: 12,
+      title: 'Ulica, której nie ma', scene: 'ROZDZIAŁ 1 · 01:17 · ŚRÓDMIEŚCIE', audio: 'audio/game-intro.mp3', art: '../assets/img/keyframes/keyframe-14-the-ghost-stop.png', progress: 12,
       paragraphs: ['Jest pierwsza siedemnaście. W szkicowniku Zosi pojawia się nowa linia. Prowadzi od nieczynnego przystanku pod bramę dawnej zajezdni. W kieszeni znajdujecie mosiężny żeton z napisem: „Zapytaj tych, którzy pamiętają”.', 'Mgła gęstnieje. Macie tylko kilka minut. Gdzie szukacie odpowiedzi?'],
       choices: [{ label: 'Iść do archiwum i sprawdzić żeton', next: 'archive' }, { label: 'Wejść do starej zajezdni', next: 'depot' }],
     },
     archive: {
-      title: 'Archiwum, które nie śpi', scene: 'ROZDZIAŁ 2A · CZYTELNIA NA Miodowej'.toLocaleUpperCase('pl'), audio: 'audio/game-archive.mp3', progress: 48,
+      title: 'Archiwum, które nie śpi', scene: 'ROZDZIAŁ 2A · CZYTELNIA NA Miodowej'.toLocaleUpperCase('pl'), audio: 'audio/game-archive.mp3', art: '../assets/img/keyframes/keyframe-16-the-archive-ladders.png', progress: 48,
       paragraphs: ['Archiwista rozpoznaje żeton. Gdy Nina nuci melodię ze starej kasety, otwiera szufladę. W środku leżą plan zaginionej ulicy i fotografia pięciorga dzieci. Jedno z nich wygląda dokładnie jak on.', 'Zdjęcie jest wilgotne, choć przeleżało w zamknięciu siedemdziesiąt lat. Co zabierzecie ze sobą?'],
       choices: [{ label: 'Zabrać fotografię — może ostrzega przed jutrem', result: 'photo' }, { label: 'Przepisać plan i zostawić zdjęcie', result: 'map' }],
     },
     depot: {
-      title: 'Zajezdnia pod mgłą', scene: 'ROZDZIAŁ 2B · ZA BRAMĄ STAREJ ZAJEZDNI', audio: 'audio/game-depot.mp3', progress: 48,
+      title: 'Zajezdnia pod mgłą', scene: 'ROZDZIAŁ 2B · ZA BRAMĄ STAREJ ZAJEZDNI', audio: 'audio/game-depot.mp3', art: '../assets/img/keyframes/keyframe-01-the-depot-at-dawn.png', progress: 48,
       paragraphs: ['W środku stoi tramwaj oblepiony mokrymi liśćmi. Na pulpicie ktoś zostawił świeży odcisk dłoni. Antek odnajduje dzwonek, a z tunelu odpowiadają trzy głuche uderzenia.', 'Na szkicowniku tory rozchodzą się w pięć stron, po jednej dla każdego z was. Co robicie?'],
       choices: [{ label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały', result: 'bell' }, { label: 'Położyć żeton na torach i zaczekać', result: 'token' }],
     },
     ending: {
-      title: 'Ulica Pięciu Głosów', scene: 'FINAŁ · PRZED ŚWITEM', audio: 'audio/game-ending.mp3', progress: 100,
+      title: 'Ulica Pięciu Głosów', scene: 'FINAŁ · PRZED ŚWITEM', audio: 'audio/game-ending.mp3', art: '../assets/img/poster/poster-warsaw-five-vertical.png', progress: 100,
       paragraphs: ['Wkładacie żeton na środku mapy. Tusz rozlewa się jak światło pod papierem. Dwie drogi łączą się w jedną: Ulicę Pięciu Głosów.', 'Wasz wybór zostawia ślad: {outcome} Nad ranem Warszawa wygląda zwyczajnie, ale odtąd każde z was wie, że miasto odpowiada tym, którzy potrafią słuchać siebie nawzajem.'],
       choices: [{ label: 'Zagraj jeszcze raz — wybierz inną drogę', restart: true }, { label: 'Wróć do księgi', close: true }],
     },
@@ -1721,10 +1722,12 @@
     bell: 'dzwonek budzi motorniczego, który pamięta prawdziwy przebieg trasy.',
     token: 'żeton wskazuje wejście do tunelu, którego nie ma na żadnym planie.',
   };
-  let gameState = { node: 'intro', result: '' };
+  let gameState = { node: 'intro', result: '', history: [] };
   try {
     const savedGame = JSON.parse(localStorage.getItem(GAME_SAVE_KEY) || 'null');
-    if (savedGame && GAME_SCENES[savedGame.node]) gameState = savedGame;
+    if (savedGame && GAME_SCENES[savedGame.node]) {
+      gameState = { node: savedGame.node, result: savedGame.result || '', history: Array.isArray(savedGame.history) ? savedGame.history : [] };
+    }
   } catch {}
 
   function saveGameState() {
@@ -1740,16 +1743,27 @@
     gameAudio.webkitPreservesPitch = false;
     gameAudio.play().catch(() => { gameStatus.textContent = 'Naciśnij ▶ na odtwarzaczu, aby usłyszeć narrację.'; });
   }
-  function renderGameScene({ autoplay = true } = {}) {
+  function renderGameScene({ autoplay = true, direction = 'next' } = {}) {
     const scene = GAME_SCENES[gameState.node] || GAME_SCENES.intro;
+    const panel = storyGame.querySelector('.story-game-panel');
+    panel.classList.toggle('is-prev', direction === 'prev');
+    panel.style.setProperty('--game-art', `url("${scene.art}")`);
     gameTitle.textContent = scene.title;
     gameScene.textContent = scene.scene;
     gameProgress.style.width = `${scene.progress}%`;
+    gameBack.disabled = !gameState.history.length;
+    gameText.classList.remove('is-entering');
+    gameText.classList.add('is-exiting');
     gameText.replaceChildren();
     scene.paragraphs.forEach((line) => {
       const p = document.createElement('p');
       p.textContent = line.replace('{outcome}', GAME_OUTCOMES[gameState.result] || 'wspólna decyzja pozwala połączyć obie wersje mapy.');
       gameText.appendChild(p);
+    });
+    window.requestAnimationFrame(() => {
+      gameText.classList.remove('is-exiting');
+      gameText.classList.add('is-entering');
+      window.setTimeout(() => gameText.classList.remove('is-entering'), 520);
     });
     gameChoices.replaceChildren();
     scene.choices.forEach((choice) => {
@@ -1758,12 +1772,13 @@
       button.className = 'story-game-choice';
       button.textContent = choice.label;
       button.addEventListener('click', () => {
-        if (choice.restart) { gameState = { node: 'intro', result: '' }; renderGameScene(); return; }
+        if (choice.restart) { gameState = { node: 'intro', result: '', history: [] }; saveGameState(); renderGameScene(); return; }
         if (choice.close) { closeStoryGame(); return; }
-        if (choice.next) gameState = { node: choice.next, result: '' };
-        if (choice.result) gameState = { node: 'ending', result: choice.result };
+        const history = [...gameState.history, { node: gameState.node, result: gameState.result }];
+        if (choice.next) gameState = { node: choice.next, result: '', history };
+        if (choice.result) gameState = { node: 'ending', result: choice.result, history };
         saveGameState();
-        renderGameScene();
+        renderGameScene({ direction: 'next' });
       });
       gameChoices.appendChild(button);
     });
@@ -1774,6 +1789,20 @@
       gameAudio.load();
     }
   }
+  function goBackInStory() {
+    if (!gameState.history.length) return;
+    const history = [...gameState.history];
+    const previous = history.pop();
+    gameState = { ...previous, history };
+    saveGameState();
+    renderGameScene({ direction: 'prev' });
+  }
+  gameBack.addEventListener('click', goBackInStory);
+  gameRestart.addEventListener('click', () => {
+    gameState = { node: 'intro', result: '', history: [] };
+    saveGameState();
+    renderGameScene({ direction: 'prev' });
+  });
   function openStoryGame() {
     storyGame.hidden = false;
     document.body.classList.add('story-game-open');
@@ -1787,13 +1816,21 @@
     btnGame.focus();
   }
   btnGame.addEventListener('click', openStoryGame);
+  const storyGamePanel = storyGame.querySelector('.story-game-panel');
+  let gameSwipeX = null;
+  storyGamePanel.addEventListener('pointerdown', (ev) => {
+    if (ev.target.closest('button, audio, select, input')) return;
+    gameSwipeX = ev.clientX;
+  });
+  storyGamePanel.addEventListener('pointerup', (ev) => {
+    if (gameSwipeX === null) return;
+    const delta = ev.clientX - gameSwipeX;
+    gameSwipeX = null;
+    if (delta > 70) goBackInStory();
+  });
+  storyGamePanel.addEventListener('pointercancel', () => { gameSwipeX = null; });
   gameClose.addEventListener('click', closeStoryGame);
   storyGame.querySelector('[data-game-close]').addEventListener('click', closeStoryGame);
-  gameRestart.addEventListener('click', () => {
-    gameState = { node: 'intro', result: '' };
-    saveGameState();
-    renderGameScene();
-  });
   gameRate.addEventListener('change', () => {
     gameAudio.playbackRate = Number(gameRate.value) || 0.9;
     gameAudio.preservesPitch = false;
@@ -1885,7 +1922,10 @@
       closeStoryGame();
       return;
     }
-    if (!storyGame.hidden) return;
+    if (!storyGame.hidden) {
+      if (ev.key === 'ArrowLeft' || ev.key === 'Backspace') { ev.preventDefault(); goBackInStory(); }
+      return;
+    }
     if (ev.key === 'Escape') {
       closeLightbox();
       closeToc();
