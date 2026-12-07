@@ -142,5 +142,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-sitting-chair_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Sitting on a Chair (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: siedzenie na krzesle (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-sitting-floor_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Sitting on the Floor (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: siedzenie na podlodze (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: wears the denim jacket with pins over the striped t-shirt (extra garment vs the chair version).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: ma na sobie kurtke jeansowa z przypinkami na pasiatym T-shircie (dodatkowy element garderoby wzgledem wersji na krzesle).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }

@@ -301,6 +301,23 @@ Stan arcane poz: po 4/22 dla każdej postaci. Następne: hands-raised + hands-be
 
 Stan arcane poz: po 6/22 dla każdej postaci. Następne: sitting-chair + sitting-floor (×5).
 
+#### Batch 11 (2026-12-07) — poses ARCANE: sitting-chair + sitting-floor (×5) = 8/postać
+
+| Plik | QC |
+|---|---|
+| Zosia sitting-chair arcane | ✅ PASS |
+| Zosia sitting-floor arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa z przypinkami |
+| Kuba sitting-chair arcane | ✅ PASS |
+| Kuba sitting-floor arcane | ✅ PASS |
+| Mila sitting-chair arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03), stoper przy krześle |
+| Mila sitting-floor arcane | ⚠️ PASS Z UWAGĄ — odwrócone kolory dresu (v03) |
+| Antek sitting-chair arcane | ✅ PASS |
+| Antek sitting-floor arcane | ✅ PASS |
+| Nina sitting-chair arcane | ✅ PASS |
+| Nina sitting-floor arcane | ⚠️ PASS Z UWAGĄ — czarne botki (tu) vs brązowe (krzesło) |
+
+Stan arcane poz: po 8/22 dla każdej postaci. Następne: crouching + kneeling (×5).
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
