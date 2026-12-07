@@ -110,14 +110,17 @@ const supportCards = document.querySelectorAll('#supportGrid .support-card');
 check(`${data.supporting.length} supporting cast cards`, supportCards.length === data.supporting.length, String(supportCards.length));
 check('supporting cast have bios', [...supportCards].every((c) => (c.querySelector('.support-bio')?.textContent || '').length > 80));
 check('5 four-view model sheets', document.querySelectorAll('.turnaround-block').length === 5);
-check('10 pose + expression sheets (2 per character)', document.querySelectorAll('.sheet-block').length === 10);
-check('every pose sheet is a distinct file',
-  new Set([...document.querySelectorAll('.sheet-media img')].map((i) => i.getAttribute('src'))).size === 10);
+// Unified character art (assets/media/characters/): pose/expression sheets have
+// no equivalent there yet, so none render — and none may fall back to assets/img/.
+check('no img pose/expression sheets render (unified art only)', document.querySelectorAll('.sheet-block').length === 0);
+check('no rendered image points at assets/img/characters/',
+  [...document.querySelectorAll('img')].every((i) => !(i.getAttribute('src') || '').includes('assets/img/characters/')));
 check('every model sheet image loads a distinct file',
   new Set([...document.querySelectorAll('.turnaround-media img')].map((i) => i.getAttribute('src'))).size === 5);
 
 /* --------------------- expressions, props, poster ------------------------ */
-check('every character has an expression study', document.querySelectorAll('#profiles .expression-block').length === 5);
+check('only Zosia has a unified expression study (Ink-3D laughter)', document.querySelectorAll('#profiles .expression-block').length === 1
+  && (document.querySelector('.expression-media img')?.getAttribute('src') || '').includes('ink3d-01-zosia-expr-laugh'));
 check('expression studies have their own art', [...document.querySelectorAll('.expression-media img')].every((i) => !!i.getAttribute('src')));
 const propCards = document.querySelectorAll('#propGrid .prop-card');
 check('7 prop cards', propCards.length === 7, String(propCards.length));
@@ -201,7 +204,8 @@ check('All filter active by default', filters[0].getAttribute('aria-pressed') ==
 const characterFilter = [...filters].find((f) => f.dataset.cat === 'Characters');
 characterFilter.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 const visibleTiles = [...tiles].filter((t) => !t.hidden);
-check('character filter shows 30 tiles', visibleTiles.length === 30, String(visibleTiles.length));
+// 5 chars x (portrait + front + back + left + right + turnaround board) + Zosia's unified expression = 31
+check('character filter shows 31 tiles', visibleTiles.length === 31, String(visibleTiles.length));
 filters[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 check('All restores every tile', [...tiles].every((t) => !t.hidden));
 
@@ -341,19 +345,16 @@ check('act detail switches back to English',
   document.querySelector('.act-detail-title')?.textContent.trim() === 'The Second Map');
 check('every character profile shows its extra frames',
   [...document.querySelectorAll('#profiles .profile')].every((p) => p.querySelectorAll('.extras-item').length >= 2));
-check('Mila profile shows 11 extra frames',
-  document.querySelectorAll('#character-mila .extras-item').length === 11,
+check('Mila profile shows 3 unified expansion views (back + profiles)',
+  document.querySelectorAll('#character-mila .extras-item').length === 3,
   String(document.querySelectorAll('#character-mila .extras-item').length));
 document.querySelector('.lang-btn[data-lang="pl"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-check('extras heading switches to Polish',
-  document.querySelector('.extras-title')?.textContent.trim() === 'Więcej kadrów');
+check('more-views heading switches to Polish',
+  document.querySelector('.extras-title')?.textContent.trim() === 'Więcej widoków');
 document.querySelector('.lang-btn[data-lang="en"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-const extrasFilter = document.querySelector('.filter-btn[data-cat="Extras"]');
-check('gallery has an Extras filter', !!extrasFilter);
-extrasFilter?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-check('Extras filter shows 23 frames',
-  [...document.querySelectorAll('#galleryGrid .tile')].filter((t) => !t.hidden).length === 23,
-  String([...document.querySelectorAll('#galleryGrid .tile')].filter((t) => !t.hidden).length));
+// Unified art policy: old img extras/group art are gone; expansion views live in Characters.
+check('no Extras filter (unified views are Characters tiles)',
+  !document.querySelector('.filter-btn[data-cat="Extras"]'));
 document.querySelector('.filter-btn[data-cat="All"]')?.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 const videoSrcs = [...document.querySelectorAll('video source')].map((v) => v.getAttribute('src'));
 const missingVideos = [];
@@ -436,7 +437,10 @@ for (const el of triggers) {
   tap(document.querySelector('#lbClose'));
   await new Promise((r) => setTimeout(r, 240));
 }
-check('most viewers step to a second image', steppedCount.length >= triggers.length - 3,
+// A few scene packs are legitimately single-frame under the unified-art policy:
+// adult-only cast scenes (e.g. stand-and-heir, rendered several times) have no
+// images in assets/media/characters/, so their viewer hides its arrows (above).
+check('most viewers step to a second image', steppedCount.length >= triggers.length - 6,
   steppedCount.length + ' of ' + triggers.length + ' stepped');
 
 // A one-frame collection must not offer arrows that do nothing.

@@ -1,0 +1,47 @@
+{
+  "char-03-mila_view-front_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: FRONT (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: FRONT (rozbudowa)",
+    "note": "New expansion front view in canonical v01 Painterly Ink 2D style, generated only from assets/media/characters/ references (char-03-mila-v01 + ink3d portrait). Twin boxer braids, cream-crimson tracksuit, whistle, fingerless gloves, stopwatch. Footwear completed conservatively (white-red trainers) because source crops below the knees. QC note: pose keeps source hand-on-hip instead of fully neutral - accepted as usable front view, candidate for neutral regeneration. QC PASS WITH NOTE 2026-12-06.",
+    "note_pl": "Nowy widok front rozbudowy w stylu v01 Malarski tusz 2D, tylko z referencji assets/media/characters/. Dwa warkocze bokserskie, kremowo-karmazynowy dres, gwizdek, rekawiczki, stoper. Obuwie uzupelnione zachowawczo (bialo-czerwone sportowe), bo zrodlo kadruje ponizej kolan. Uwaga QC: poza zachowuje reke na biodrze ze zrodla zamiast w pelni neutralnej - zaakceptowano jako uzyteczny widok front, kandydat do regeneracji neutralnej. QC PASS Z UWAGA 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_view-back_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: BACK (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: BACK / tyl (rozbudowa)",
+    "note": "Back view: twin boxer braids down the back, cream-crimson tracksuit back panels and red stripes, track trousers, trainers. QC PASS 2026-12-06.",
+    "note_pl": "Widok od tylu: dwa warkocze bokserskie na plecach, tyl kremowo-karmazynowego dresu i czerwone paski, spodnie dresowe, buty sportowe. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_view-left-profile_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: LEFT PROFILE (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: LEWY PROFIL (rozbudowa)",
+    "note": "Strict left profile (faces left edge of frame), complete silhouette to trainer soles. QC PASS 2026-12-07.",
+    "note_pl": "Scisly lewy profil (zwrocona do lewej krawedzi kadru), pelna sylwetka do podeszew butow sportowych. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_view-right-profile_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: RIGHT PROFILE (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: PRAWY PROFIL (rozbudowa)",
+    "note": "Strict right profile (faces right edge of frame). Generated in wide format; centre-cropped to a single portrait view without redrawing (576x768). QC PASS after crop 2026-12-07.",
+    "note_pl": "Scisly prawy profil (zwrocony do prawej krawedzi kadru). Wygenerowano w formacie panoramicznym; wykadrowano srodek do pojedynczego widoku portretowego bez przerysowywania (576x768). QC PASS po kadrowaniu 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_turnaround-4views_board.jpg": {
+    "title": "Mila Kowalczyk - Turnaround Board 4 Views (Expansion)",
+    "title_pl": "Mila Kowalczyk - plansza turnaround 4 widoki (rozbudowa)",
+    "note": "Complete contact board assembled 2026-12-07 from the four full-body views (front / back / left / right profile). Assembly only. Replaces the earlier partial 2-view board.",
+    "note_pl": "Kompletna plansza zlozona 2026-12-07 z czterech widokow pelnego ciala (front / tyl / lewy / prawy profil). Wylacznie zlozenie. Zastepuje wczesniejsza czesciowa plansze 2-widokowa.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  }
+}

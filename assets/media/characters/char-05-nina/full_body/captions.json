@@ -1,0 +1,47 @@
+{
+  "char-05-nina_view-front_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: FRONT (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: FRONT (rozbudowa)",
+    "note": "Front view: afro with silver clips, gold hoops, leopard coat over black turtleneck, ochre corduroys, orange headphones, cassette recorder, dark ankle boots (footwear completed conservatively - source crops below knees). QC PASS 2026-12-07.",
+    "note_pl": "Widok front: afro ze srebrnymi spinkami, zlote kola, plaszcz w panterke na czarnym golfie, ochrowe sztruksy, pomaranczowe sluchawki, magnetofon kasetowy, ciemne botki (obuwie uzupelnione zachowawczo - zrodlo kadruje ponizej kolan). QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_view-back_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: BACK (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: BACK / tyl (rozbudowa)",
+    "note": "Back view: afro from behind, fur collar, leopard coat back with diagonal recorder strap, ochre trousers, ankle boots. QC note: generator returned a wide triple-figure image; the centre figure was cropped to this single back view without redrawing (420x768). QC PASS after crop 2026-12-07.",
+    "note_pl": "Widok od tylu: afro od tylu, futrzany kolnierz, tyl plaszcza w panterke z paskiem magnetofonu na skos, ochrowe spodnie, botki. Uwaga QC: generator zwrocil panoramiczny obraz z trzema kopiami postaci; środkowa postac wykadrowano do tego pojedynczego widoku tylu bez przerysowywania (420x768). QC PASS po kadrowaniu 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_view-left-profile_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: LEFT PROFILE (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: LEWY PROFIL (rozbudowa)",
+    "note": "Strict left profile (faces left edge of frame). QC PASS 2026-12-07 (minor: boots render browner here than in front view).",
+    "note_pl": "Scisly lewy profil (zwrocona do lewej krawedzi kadru). QC PASS 2026-12-07 (drobiazg: buty tu brazowsze niz w widoku front).",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_view-right-profile_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: RIGHT PROFILE (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: PRAWY PROFIL (rozbudowa)",
+    "note": "Strict right profile (faces right edge of frame). QC PASS 2026-12-07.",
+    "note_pl": "Scisly prawy profil (zwrocona do prawej krawedzi kadru). QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_turnaround-4views_board.jpg": {
+    "title": "Nina Sokolowska - Turnaround Board 4 Views (Expansion)",
+    "title_pl": "Nina Sokolowska - plansza turnaround 4 widoki (rozbudowa)",
+    "note": "Contact board assembled 2026-12-07 from the four new full-body views. Assembly only - no new drawing.",
+    "note_pl": "Plansza zlozona 2026-12-07 z czterech nowych widokow pelnego ciala. Wylacznie zlozenie - bez nowej grafiki.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  }
+}
