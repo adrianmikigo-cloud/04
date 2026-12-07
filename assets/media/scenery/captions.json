@@ -88,5 +88,95 @@
     "group": "scenery",
     "variant": "expansion",
     "character": "nina+antek"
+  },
+  "scenery-11-stare-miasto-dawn.jpg": {
+    "title": "Warsaw Old Town at dawn (Scenery)",
+    "title_pl": "Stare Miasto o swicie (sceneria)",
+    "note": "Empty Old Town market square of colorful townhouses at sunrise, pigeons on cobblestones, church towers. QC PASS 2026-12-07 (scenery 2).",
+    "note_pl": "Puste Stare Miasto o wschodzie slonca, kolorowe kamienice wokol rynku, golebie na bruku, wieze kosciolow. QC PASS 2026-12-07 (scenerie 2).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "none"
+  },
+  "scenery-12-wisla-boulevards.jpg": {
+    "title": "Five heroes on the Vistula boulevards at sunset (Scenery)",
+    "title_pl": "Piatka na bulwarach nad Wisla o zachodzie (sceneria)",
+    "note": "All five heroes walking along the Vistula boulevards at sunset, Old Town skyline and bridge across the river. QC PASS WITH NOTE 2026-12-07 (scenery 2): Zosia wears orange sneakers instead of brown boots.",
+    "note_pl": "Cala piatka bohaterow idzie bulwarami nad Wisla o zachodzie, panorama Starego Miasta i most po drugiej stronie rzeki. QC PASS Z UWAGA 2026-12-07 (scenerie 2): Zosia w pomaranczowych sportowych zamiast brazowych butow.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "all"
+  },
+  "scenery-13-zabkowska-street.jpg": {
+    "title": "Nina and Antek strolling Zabkowska street (Scenery)",
+    "title_pl": "Nina i Antek na ulicy Zabkowskiej (sceneria)",
+    "note": "Nina and Antek strolling along renovated Zabkowska street in Praga-Poludnie past cafe tables and brick kamienice. QC PASS 2026-12-07 (scenery 2).",
+    "note_pl": "Nina i Antek spaceruja po odnowionej ulicy Zabkowskiej na Pradze-Poludniu miedzy kawiarenkami i ceglanymi kamienicami. QC PASS 2026-12-07 (scenerie 2).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "nina+antek"
+  },
+  "scenery-14-kuba-workshop-interior.jpg": {
+    "title": "Kuba workshop interior (Scenery)",
+    "title_pl": "Wnetrze warsztatu Kuby (sceneria)",
+    "note": "Kuba repairing a motor at a cluttered workshop bench, tools and tram parts around, kamienice view through the window. QC PASS 2026-12-07 (scenery 2).",
+    "note_pl": "Kuba naprawia silnik przy zawalonym narzedziami stole warsztatowym, czesci tramwajowe wokol, widok na kamienice przez okno. QC PASS 2026-12-07 (scenerie 2).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "scenery-15-kamienica-staircase.jpg": {
+    "title": "Zosia sketching a kamienica staircase (Scenery)",
+    "title_pl": "Zosia szkicuje klatke schodowa kamienicy (sceneria)",
+    "note": "Zosia sketching the ornate balustrade of a grand kamienica staircase with painted ceilings. QC PASS 2026-12-07 (scenery 2).",
+    "note_pl": "Zosia szkicuje ozdobna balustrade wielkiej klatki schodowej kamienicy z malowanymi sufitami. QC PASS 2026-12-07 (scenery 2).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "scenery-16-wschodnia-station.jpg": {
+    "title": "Antek and Nina at Warszawa Wschodnia station (Scenery)",
+    "title_pl": "Antek i Nina na Dworcu Wschodnim (sceneria)",
+    "note": "Antek with city map and Nina with cassette recorder on the platform of Warszawa Wschodnia station beside a train. QC PASS WITH NOTE 2026-12-07 (scenery 2): departure boards carry illegible scribble marks instead of clean blank boards.",
+    "note_pl": "Antek z mapa miasta i Nina z magnetofonem na peronie Dworca Wschodniego przy pociagu. QC PASS Z UWAGA 2026-12-07 (scenerie 2): tablice odjazdow maja nieczytelne bazgroly zamiast pustych tablic.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "antek+nina"
+  },
+  "scenery-17-chopin-mural.jpg": {
+    "title": "Five heroes before the Chopin mural (Scenery)",
+    "title_pl": "Piatka przed muralem Chopina (sceneria)",
+    "note": "The five heroes seen from behind, looking up at a huge colorful mural of Chopin at a grand piano on a kamienica facade. QC PASS 2026-12-07 (scenery 2).",
+    "note_pl": "Piatka bohaterow widziana od tylu, patrzaca na ogromny kolorowy mural Chopina przy fortepianie na fasadzie kamienicy. QC PASS 2026-12-07 (scenerie 2).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "all"
+  },
+  "scenery-18-rozycki-bazaar.jpg": {
+    "title": "Kuba and Antek at Rozycki Bazaar (Scenery)",
+    "title_pl": "Kuba i Antek na bazarze Rozyckiego (sceneria)",
+    "note": "Kuba inspecting gears at a spare-parts stall and Antek with a map at the Rozycki Bazaar, kamienice behind the stalls. QC PASS WITH NOTE 2026-12-07 (scenery 2): small handwritten price tags with illegible scribbles.",
+    "note_pl": "Kuba oglada kola zebate na stoisku z czesciami, Antek z mapa na bazarze Rozyckiego, kamienice za stoiskami. QC PASS Z UWAGA 2026-12-07 (scenerie 2): male reczne karteczki cenowe z nieczytelnymi bazgralami.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "kuba+antek"
+  },
+  "scenery-19-zosia-mural-praga.jpg": {
+    "title": "Zosia painting a floral mural in Praga (Scenery)",
+    "title_pl": "Zosia maluje kwiatowy mural na Pradze (sceneria)",
+    "note": "Zosia on a ladder painting a large colorful floral mural on a Praga tenement courtyard wall, paint cans beside her. QC PASS 2026-12-07 (scenery 2).",
+    "note_pl": "Zosia na drabinie maluje duzy kolorowy kwiatowy mural na scianie praskiego podworka, puszki farb obok. QC PASS 2026-12-07 (scenerie 2).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "scenery-20-mila-wisla-run.jpg": {
+    "title": "Mila morning run along the Vistula (Scenery)",
+    "title_pl": "Mila biegnie nad Wisla o swicie (sceneria)",
+    "note": "Mila on a sunrise run along the Vistula boulevards, National Stadium across the river in morning mist. QC PASS 2026-12-07 (scenery 2).",
+    "note_pl": "Mila biegnie o wschodzie slonca bulwarami nad Wisla, Stadion Narodowy po drugiej stronie rzeki we mgle. QC PASS 2026-12-07 (scenerie 2).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "mila"
   }
 }

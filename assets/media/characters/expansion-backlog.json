@@ -7019,5 +7019,48 @@
       "qc": "PASS_WITH_NOTE_shoes"
     }
   ],
-  "generated_2026-12-07_scenery1_note": "Scenery line started 2026-12-07 (user request): Warsaw kamienice + Praga with characters, painterly ink 2D. Files in assets/media/scenery/. Not counted in ink pending_count (626)."
+  "generated_2026-12-07_scenery1_note": "Scenery line started 2026-12-07 (user request): Warsaw kamienice + Praga with characters, painterly ink 2D. Files in assets/media/scenery/. Not counted in ink pending_count (626).",
+  "generated_2026-12-07_scenery2": [
+    {
+      "path": "assets/media/scenery/scenery-11-stare-miasto-dawn.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-12-wisla-boulevards.jpg",
+      "qc": "PASS_WITH_NOTE_shoes"
+    },
+    {
+      "path": "assets/media/scenery/scenery-13-zabkowska-street.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-14-kuba-workshop-interior.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-15-kamienica-staircase.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-16-wschodnia-station.jpg",
+      "qc": "PASS_WITH_NOTE_boards"
+    },
+    {
+      "path": "assets/media/scenery/scenery-17-chopin-mural.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-18-rozycki-bazaar.jpg",
+      "qc": "PASS_WITH_NOTE_price_tags"
+    },
+    {
+      "path": "assets/media/scenery/scenery-19-zosia-mural-praga.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-20-mila-wisla-run.jpg",
+      "qc": "PASS"
+    }
+  ],
+  "generated_2026-12-07_scenery2_note": "Scenery part 2 (2026-12-07): Old Town dawn, Vistula boulevards, Zabkowska, Kuba workshop, kamienica staircase, Warszawa Wschodnia, Chopin mural, Rozycki Bazaar, Zosia mural, Mila Vistula run. Not counted in ink pending_count (626)."
 }

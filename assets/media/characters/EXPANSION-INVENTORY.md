@@ -195,6 +195,24 @@ Stan tuszu: poses 64/110 (Zosia/Kuba/Mila/Antek po 13, Nina 12); pending ink 626
 
 Pliki: `assets/media/scenery/` (+ `captions.json`). Wymiary: panoramy 1584×672 (01, 09) i 1376×768 (02, 08), reszta 896×1200. Linia poza licznikiem pending tuszu (626). Kolejne scenerie: nowe pomysły użytkownika.
 
+#### Scenerie 2 (2026-12-07) — Stare Miasto, Wisła, Praga (kolejne 10 ujęć)
+
+| Plik | QC |
+|---|---|
+| scenery-11 Stare Miasto o świcie | ✅ PASS |
+| scenery-12 piątka nad Wisłą o zachodzie | ⚠️ PASS Z UWAGĄ — buty Zosi |
+| scenery-13 Nina+Antek na Ząbkowskiej | ✅ PASS |
+| scenery-14 warsztat Kuby od środka | ✅ PASS |
+| scenery-15 Zosia na klatce schodowej | ✅ PASS |
+| scenery-16 Antek+Nina Dworzec Wschodni | ⚠️ PASS Z UWAGĄ — tablice odjazdów |
+| scenery-17 piątka przed muralem Chopina | ✅ PASS |
+| scenery-18 Kuba+Antek bazar Różyckiego | ⚠️ PASS Z UWAGĄ — karteczki cenowe |
+| scenery-19 Zosia maluje mural | ✅ PASS |
+| scenery-20 Mila biegnie nad Wisłą | ✅ PASS |
+
+Pliki: `assets/media/scenery/` (scenery-11…20 + captions). Łącznie scenerie: 20 ujęć. Linia poza licznikiem pending tuszu (626).
+
+
 
 
 ---
