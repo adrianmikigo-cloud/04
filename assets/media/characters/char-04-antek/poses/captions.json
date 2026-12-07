@@ -1,0 +1,38 @@
+{
+  "char-04-antek_pose-neutral-standing.jpg": {
+    "title": "Antek Zielinski - Pose: Neutral Standing (Expansion)",
+    "title_pl": "Antek Zielinski - poza: stanie neutralne (rozbudowa)",
+    "note": "Relaxed neutral standing, arms at sides, map tubes in backpack, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie neutralne, rece wzdluz ciala, tuby z mapami w plecaku, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-hands-on-hips.jpg": {
+    "title": "Antek Zielinski - Pose: Hands on Hips (Expansion)",
+    "title_pl": "Antek Zielinski - poza: rece na biodrach (rozbudowa)",
+    "note": "Standing with both hands on hips, elbows out, complete silhouette. QC PASS WITH NOTE 2026-12-07: map tubes fan out exaggeratedly on both sides of the backpack (more than the usual two).",
+    "note_pl": "Stanie z obiema rekami na biodrach, lokcie na zewnatrz, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: tuby z mapami rozkladaja sie przesadnie po obu stronach plecaka (wiecej niz zwykle dwie).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-arms-crossed.jpg": {
+    "title": "Antek Zielinski - Pose: Arms Crossed (Expansion)",
+    "title_pl": "Antek Zielinski - poza: rece skrzyzowane (rozbudowa)",
+    "note": "Standing with arms crossed over chest, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Stanie z rekami skrzyzowanymi na piersi, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-hands-in-pockets.jpg": {
+    "title": "Antek Zielinski - Pose: Hands in Pockets (Expansion)",
+    "title_pl": "Antek Zielinski - poza: rece w kieszeniach (rozbudowa)",
+    "note": "Relaxed standing with both hands in coat pockets, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Swobodne stanie z obiema rekami w kieszeniach plaszcza, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  }
+}
