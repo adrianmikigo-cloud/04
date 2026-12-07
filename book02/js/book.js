@@ -75,6 +75,11 @@
   const gameAudio = $('gameAudio');
   const gameRate = $('gameRate');
   const gameBack = $('gameBack');
+  const gameReadSpread = $('gameReadSpread');
+  const gameTime = $('gameTime');
+  const gameClues = $('gameClues');
+  const gameTrust = $('gameTrust');
+  const gameInventory = $('gameInventory');
   const gameRestart = $('gameRestart');
 
   const btnToc = $('btnToc');
@@ -1696,42 +1701,55 @@
   const GAME_SAVE_KEY = 'wf-book02-story-game-v1';
   const GAME_SCENES = {
     intro: {
-      title: 'Ulica, której nie ma', scene: 'ROZDZIAŁ 1 · 01:17 · ŚRÓDMIEŚCIE', audio: 'audio/game-intro.mp3', art: '../assets/img/keyframes/keyframe-14-the-ghost-stop.png', progress: 12,
+      title: 'Ulica, której nie ma', scene: 'ROZDZIAŁ 1 · 01:17 · ŚRÓDMIEŚCIE', audio: 'audio/game-intro.mp3', art: '../assets/img/keyframes/keyframe-14-the-ghost-stop.png', spread: 'prolog-bleed', progress: 12,
       paragraphs: ['Jest pierwsza siedemnaście. W szkicowniku Zosi pojawia się nowa linia. Prowadzi od nieczynnego przystanku pod bramę dawnej zajezdni. W kieszeni znajdujecie mosiężny żeton z napisem: „Zapytaj tych, którzy pamiętają”.', 'Mgła gęstnieje. Macie tylko kilka minut. Gdzie szukacie odpowiedzi?'],
-      choices: [{ label: 'Iść do archiwum i sprawdzić żeton', next: 'archive' }, { label: 'Wejść do starej zajezdni', next: 'depot' }],
+      choices: [{ label: 'Iść do archiwum i sprawdzić żeton', next: 'archive', effects: { time: -1, clues: 1 } }, { label: 'Wejść do starej zajezdni', next: 'depot', effects: { time: -1, clues: 1 } }],
     },
     archive: {
-      title: 'Archiwum, które nie śpi', scene: 'ROZDZIAŁ 2A · CZYTELNIA NA Miodowej'.toLocaleUpperCase('pl'), audio: 'audio/game-archive.mp3', art: '../assets/img/keyframes/keyframe-16-the-archive-ladders.png', progress: 48,
+      title: 'Archiwum, które nie śpi', scene: 'ROZDZIAŁ 2A · CZYTELNIA NA Miodowej'.toLocaleUpperCase('pl'), audio: 'audio/game-archive.mp3', art: '../assets/img/keyframes/keyframe-16-the-archive-ladders.png', spread: 'ch04-archive', progress: 48,
       paragraphs: ['Archiwista rozpoznaje żeton. Gdy Nina nuci melodię ze starej kasety, otwiera szufladę. W środku leżą plan zaginionej ulicy i fotografia pięciorga dzieci. Jedno z nich wygląda dokładnie jak on.', 'Zdjęcie jest wilgotne, choć przeleżało w zamknięciu siedemdziesiąt lat. Co zabierzecie ze sobą?'],
-      choices: [{ label: 'Zabrać fotografię — może ostrzega przed jutrem', result: 'photo' }, { label: 'Przepisać plan i zostawić zdjęcie', result: 'map' }],
+      choices: [{ label: 'Zabrać fotografię — może ostrzega przed jutrem', result: 'photo', effects: { item: 'Stara fotografia', clues: 2, time: -1 } }, { label: 'Przepisać plan i zostawić zdjęcie', result: 'map', effects: { item: 'Kopia planu', clues: 1, trust: 1 } }],
     },
     depot: {
-      title: 'Zajezdnia pod mgłą', scene: 'ROZDZIAŁ 2B · ZA BRAMĄ STAREJ ZAJEZDNI', audio: 'audio/game-depot.mp3', art: '../assets/img/keyframes/keyframe-01-the-depot-at-dawn.png', progress: 48,
+      title: 'Zajezdnia pod mgłą', scene: 'ROZDZIAŁ 2B · ZA BRAMĄ STAREJ ZAJEZDNI', audio: 'audio/game-depot.mp3', art: '../assets/img/keyframes/keyframe-01-the-depot-at-dawn.png', spread: 'ch13-depot', progress: 48,
       paragraphs: ['W środku stoi tramwaj oblepiony mokrymi liśćmi. Na pulpicie ktoś zostawił świeży odcisk dłoni. Antek odnajduje dzwonek, a z tunelu odpowiadają trzy głuche uderzenia.', 'Na szkicowniku tory rozchodzą się w pięć stron, po jednej dla każdego z was. Co robicie?'],
-      choices: [{ label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały', result: 'bell' }, { label: 'Położyć żeton na torach i zaczekać', result: 'token' }],
+      choices: [{ label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały', result: 'bell', effects: { item: 'Rytm tramwaju', clues: 2, trust: 1 } }, { label: 'Położyć żeton na torach i zaczekać', result: 'token', effects: { item: 'Ślad pod torami', clues: 1, time: 1 } }],
     },
     ending: {
-      title: 'Ulica Pięciu Głosów', scene: 'FINAŁ · PRZED ŚWITEM', audio: 'audio/game-ending.mp3', art: '../assets/img/poster/poster-warsaw-five-vertical.png', progress: 100,
+      title: 'Ulica Pięciu Głosów', scene: 'FINAŁ · PRZED ŚWITEM', audio: 'audio/game-ending.mp3', art: '../assets/img/poster/poster-warsaw-five-vertical.png', spread: 'epilog-dawn', progress: 100,
       paragraphs: ['Wkładacie żeton na środku mapy. Tusz rozlewa się jak światło pod papierem. Dwie drogi łączą się w jedną: Ulicę Pięciu Głosów.', 'Wasz wybór zostawia ślad: {outcome} Nad ranem Warszawa wygląda zwyczajnie, ale odtąd każde z was wie, że miasto odpowiada tym, którzy potrafią słuchać siebie nawzajem.'],
       choices: [{ label: 'Zagraj jeszcze raz — wybierz inną drogę', restart: true }, { label: 'Wróć do księgi', close: true }],
     },
   };
   const GAME_OUTCOMES = {
-    photo: 'fotografia trafia do Zosi i ujawnia, kto zniknie jutro.',
+    photo: 'fotografia trafia do Zosi i ujawnia, kogo trzeba odnaleźć przed świtem.',
     map: 'przepisany plan pozwala odnaleźć pięć bezpiecznych przejść.',
-    bell: 'dzwonek budzi motorniczego, który pamięta prawdziwy przebieg trasy.',
-    token: 'żeton wskazuje wejście do tunelu, którego nie ma na żadnym planie.',
+    bell: 'odpowiedź dzwonka przywołuje motorniczego, który pamięta prawdziwy przebieg trasy.',
+    token: 'żeton odsłania zejście do tunelu, którego nie ma na żadnym planie.',
   };
-  let gameState = { node: 'intro', result: '', history: [] };
+  const GAME_ENDING_AUDIO = {
+    photo: 'audio/ending-photo.mp3', map: 'audio/ending-map.mp3',
+    bell: 'audio/ending-bell.mp3', token: 'audio/ending-token.mp3',
+  };
+  const NEW_GAME_STATE = { node: 'intro', result: '', history: [], time: 6, clues: 0, trust: 1, inventory: ['Mosiężny żeton'] };
+  let gameState = { ...NEW_GAME_STATE };
   try {
     const savedGame = JSON.parse(localStorage.getItem(GAME_SAVE_KEY) || 'null');
     if (savedGame && GAME_SCENES[savedGame.node]) {
-      gameState = { node: savedGame.node, result: savedGame.result || '', history: Array.isArray(savedGame.history) ? savedGame.history : [] };
+      gameState = {
+        ...NEW_GAME_STATE, ...savedGame,
+        history: Array.isArray(savedGame.history) ? savedGame.history : [],
+        inventory: Array.isArray(savedGame.inventory) ? savedGame.inventory : NEW_GAME_STATE.inventory,
+      };
     }
   } catch {}
 
   function saveGameState() {
     try { localStorage.setItem(GAME_SAVE_KEY, JSON.stringify(gameState)); } catch {}
+  }
+  function gameSnapshot() {
+    const { node, result, time, clues, trust, inventory } = gameState;
+    return { node, result, time, clues, trust, inventory: [...inventory] };
   }
   function playGameScene(audioPath) {
     gameAudio.pause();
@@ -1752,6 +1770,16 @@
     gameScene.textContent = scene.scene;
     gameProgress.style.width = `${scene.progress}%`;
     gameBack.disabled = !gameState.history.length;
+    gameTime.textContent = String(gameState.time).padStart(2, '0');
+    gameClues.textContent = String(gameState.clues);
+    gameTrust.textContent = String(gameState.trust);
+    gameInventory.replaceChildren();
+    gameState.inventory.forEach((item) => {
+      const badge = document.createElement('span');
+      badge.className = 'story-game-item';
+      badge.textContent = item;
+      gameInventory.appendChild(badge);
+    });
     gameText.classList.remove('is-entering');
     gameText.classList.add('is-exiting');
     gameText.replaceChildren();
@@ -1772,20 +1800,29 @@
       button.className = 'story-game-choice';
       button.textContent = choice.label;
       button.addEventListener('click', () => {
-        if (choice.restart) { gameState = { node: 'intro', result: '', history: [] }; saveGameState(); renderGameScene(); return; }
+        if (choice.restart) { gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inventory] }; saveGameState(); renderGameScene(); return; }
         if (choice.close) { closeStoryGame(); return; }
-        const history = [...gameState.history, { node: gameState.node, result: gameState.result }];
-        if (choice.next) gameState = { node: choice.next, result: '', history };
-        if (choice.result) gameState = { node: 'ending', result: choice.result, history };
+        SoundFX.playFlip(0.24);
+        const history = [...gameState.history, gameSnapshot()];
+        gameState = { ...gameState, node: choice.next || 'ending', result: choice.result || '', history };
+        if (choice.effects) {
+          gameState.time = Math.max(0, Math.min(6, gameState.time + (choice.effects.time || 0)));
+          gameState.clues += choice.effects.clues || 0;
+          gameState.trust += choice.effects.trust || 0;
+          if (choice.effects.item && !gameState.inventory.includes(choice.effects.item)) gameState.inventory.push(choice.effects.item);
+        }
         saveGameState();
         renderGameScene({ direction: 'next' });
       });
       gameChoices.appendChild(button);
     });
-    gameStatus.textContent = scene.progress === 100 ? 'Zakończenie zapisane w tej przeglądarce.' : 'Postęp zapisuje się automatycznie.';
-    if (autoplay) playGameScene(scene.audio);
+    gameStatus.textContent = scene.progress === 100
+      ? `Zakończenie zapisane · ${gameState.clues} wskazówki · ${gameState.inventory.length} przedmioty.`
+      : `Wskazówki ${gameState.clues}/5 · postęp zapisywany automatycznie.`;
+    const audioPath = gameState.node === 'ending' ? (GAME_ENDING_AUDIO[gameState.result] || scene.audio) : scene.audio;
+    if (autoplay) playGameScene(audioPath);
     else {
-      gameAudio.src = scene.audio;
+      gameAudio.src = audioPath;
       gameAudio.load();
     }
   }
@@ -1798,8 +1835,21 @@
     renderGameScene({ direction: 'prev' });
   }
   gameBack.addEventListener('click', goBackInStory);
+  gameReadSpread.addEventListener('click', () => {
+    const linkedSpread = GAME_SCENES[gameState.node]?.spread;
+    const idx = SPREADS.findIndex((spread) => spread.id === linkedSpread);
+    if (idx < 0) { gameStatus.textContent = 'Nie znaleziono rozkładówki dla tej sceny.'; return; }
+    closeStoryGame();
+    if (html.getAttribute('data-mode') !== 'slider') {
+      html.setAttribute('data-mode', 'slider');
+      scrollBook.hidden = false;
+      lblMode.textContent = 'Slider';
+      buildScrollBook();
+    }
+    goTo(idx, { animate: true, dir: idx >= currentIdx ? 'next' : 'prev' });
+  });
   gameRestart.addEventListener('click', () => {
-    gameState = { node: 'intro', result: '', history: [] };
+gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inventory] };
     saveGameState();
     renderGameScene({ direction: 'prev' });
   });
