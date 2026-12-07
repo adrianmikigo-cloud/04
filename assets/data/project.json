@@ -1095,9 +1095,409 @@
       "note_pl": "Wnętrze nocnej „czwórki” o 1:00 (Scena 01): Zosia unosi ręce w niedowierzaniu, gdy jej ołówek sam kreśli w szkicowniku świecący most łukowy, a pozostała czwórka widzi ten sam most za mokrą szybą."
     },
     {
+      "id": "the-second-map",
+      "title": "The Second Map",
+      "file": "keyframes/keyframe-26-the-second-map.png",
+      "note": "A vast old city map unfurling and glowing over Warsaw at dusk, its ink lines alive above the rooftops.",
+      "title_pl": "Druga mapa",
+      "note_pl": "Rozwijająca się i świecąca stara mapa Warszawy nad dachami, linie tuszu żyjące w tle."
+    },
+    {
+      "id": "the-missing-bridge-at-dawn",
+      "title": "The Missing Bridge at Dawn",
+      "file": "keyframes/keyframe-27-the-missing-bridge-at-dawn.png",
+      "note": "A historic tram crosses a river over an old bridge that should not exist, its windows glowing in the cold dawn.",
+      "title_pl": "Most, którego nie ma, o świcie",
+      "note_pl": "Zabytkowy tramwaj przekracza rzekę po mostu, którego nie ma, okna świcą w zimnym świetle świtania."
+    },
+    {
+      "id": "five-on-the-rooftop",
+      "title": "Five on the Rooftop",
+      "file": "keyframes/keyframe-28-five-on-the-rooftop.png",
+      "note": "Five teenagers stand as silhouettes on a Warsaw rooftop at first light, facing a vast skyline, one with a sketchbook.",
+      "title_pl": "Pięciu na dachu",
+      "note_pl": "Pięciu nastolatków stoi sylwetkami na dachu Warszawy o świcie, patrząc na wielki panoramę, jeden z szkicownikiem."
+    },
+    {
+      "id": "rain-street-tram-lights",
+      "title": "Rain Street, Tram Lights",
+      "file": "keyframes/keyframe-29-rain-street-tram-lights.png",
+      "note": "A rain-slicked Warsaw street at night, the wet pavement reflecting the warm glow of a passing tram.",
+      "title_pl": "Ulica po deszczu, światła tramwaju",
+      "note_pl": "Ocalona przez deszcz ulica Warszawy w nocy, mokre chodniki odzwierciedlają ciepłe światło przejeżdżającego tramwaju."
+    },
+    {
+      "id": "archive-floating-pages",
+      "title": "Archive, Floating Pages",
+      "file": "keyframes/keyframe-30-archive-floating-pages.png",
+      "note": "A vast archive hall at dusk, old map pages drifting in warm light beams through tall shelves.",
+      "title_pl": "Archiwum, unoszące się kartki",
+      "note_pl": "Ogromny zakład archiwalny o zmroku, stare kartki map unoszące się w ciepłych światłach między szafami."
+    },
+    {
+      "id": "stadium-gates-first-light",
+      "title": "Stadium Gates at First Light",
+      "file": "keyframes/keyframe-31-stadium-gates-first-light.png",
+      "note": "The great stadium gates of Warsaw swing open at first light, revealing the empty arena and dawn sky.",
+      "title_pl": "Bramy stadionu o świcie",
+      "note_pl": "Wielkie bramy stadionu Warszawy otwierają się o świcie, odsłaniając pustą arenę i niebo nad nią."
+    },
+    {
+      "id": "the-courtyard-map-drawn",
+      "title": "The Courtyard Map, Drawn",
+      "file": "keyframes/keyframe-32-the-courtyard-map-drawn.png",
+      "note": "A Warsaw courtyard at twilight where a map was drawn in chalk on the pavement, the lines glowing faintly.",
+      "title_pl": "Podwórze, na którym narysowano mapę",
+      "note_pl": "Podwórze Warszawy o zmroku, na którym kredowo narysowano mapę, linie lekko świecące."
+    },
+    {
+      "id": "the-river-carries-the-bridge",
+      "title": "The River Carries the Bridge",
+      "file": "keyframes/keyframe-33-the-river-carries-the-bridge.png",
+      "note": "At night the river carries away a drawn bridge, ink lines drifting and dissolving across dark water.",
+      "title_pl": "Rzeka zabiera most",
+      "note_pl": "W nocy rzeka zanosi narysowany most, linie tuszu unoszące się i rozpuszczające na ciemnej wodzie."
+    },
+    {
+      "id": "the-station-that-shouldnt-be",
+      "title": "The Station That Shouldn't Be",
+      "file": "keyframes/keyframe-34-the-station-that-shouldnt-be.png",
+      "note": "A Warsaw metro station that should not exist, empty and quiet, tiled walls curving into impossible depth.",
+      "title_pl": "Stacja, która nie powinna istnieć",
+      "note_pl": "Stacja metra Warszawy, która nie powinna istnieć, pusta i cicha, załamujące się tynkowane ściany."
+    },
+    {
+      "id": "walking-toward-the-horizon",
+      "title": "Walking Toward the Horizon",
+      "file": "keyframes/keyframe-35-walking-toward-the-horizon.png",
+      "note": "Five teenagers walk away toward the horizon of Warsaw at golden hour, a journey and resolve in the air.",
+      "title_pl": "Spacer ku horyzontu",
+      "note_pl": "Pięciu nastolatków zdąża ku horyzontowi Warszawy w złotym świetle, w powietrzu poczucie podróży i odwagi."
+    },
+    {
+      "id": "zosia-sketches-the-bridge",
+      "title": "Zosia Sketches the Bridge",
+      "file": "keyframes/keyframe-36-zosia-sketches-the-bridge.png",
+      "note": "At night Zosia sketches an old bridge that should not exist, the tram crossing as her pencil moves.",
+      "title_pl": "Zosia rysuje most",
+      "note_pl": "W nocy Zosia rysuje most, którego nie ma, przez który przejeżdża tramwaj, a jej ołówek się porusza."
+    },
+    {
+      "id": "kuba-at-the-tram-stop",
+      "title": "Kuba at the Tram Stop",
+      "file": "keyframes/keyframe-37-kuba-at-the-tram-stop.png",
+      "note": "Kuba waits at a Warsaw tram stop with his map tube as the night tram approaches, warm windows glowing.",
+      "title_pl": "Kuba na przystanku tramwajowym",
+      "note_pl": "Kuba czekający na przystanku z tubą mapy, podchodzi nocny tramwaj, świecące okna."
+    },
+    {
+      "id": "mila-counts-the-turns",
+      "title": "Mila Counts the Turns",
+      "file": "keyframes/keyframe-38-mila-counts-the-turns.png",
+      "note": "Inside the night tram, Mila counts the repeated turns on her fingers under the warm interior light.",
+      "title_pl": "Mila liczy zakręty",
+      "note_pl": "Wewnątrz nocnego tramwaju Mila liczy na palcach powtarzające się zakręty w ciepłym świetle."
+    },
+    {
+      "id": "antek-records-at-the-river",
+      "title": "Antek Records at the River",
+      "file": "keyframes/keyframe-39-antek-records-at-the-river.png",
+      "note": "By the Warsaw river at night, Antek records the crossing with his tape recorder, the bridge and city lights behind.",
+      "title_pl": "Antek nagrywa przy rzece",
+      "note_pl": "Przy rzece Warszawy w nocy Antek nagrywa przeprawę magnetofonem, za mostem i światłami miasta."
+    },
+    {
+      "id": "nina-unfurls-the-map",
+      "title": "Nina Unfurls the Map",
+      "file": "keyframes/keyframe-40-nina-unfurls-the-map.png",
+      "note": "On a rooftop at dawn, Nina unfurls a glowing city map across the parapet, the skyline behind her.",
+      "title_pl": "Nina rozwija mapę",
+      "note_pl": "Na dachu o świcie Nina rozwija świecącą mapę miasta na parapecie, za sobą panorama."
+    },
+    {
+      "id": "five-on-the-night-tram",
+      "title": "Five on the Night Tram",
+      "file": "keyframes/keyframe-41-five-on-the-night-tram.png",
+      "note": "The five teenagers sit together in the warm interior of the night tram, the city sliding past the windows.",
+      "title_pl": "Pięciu w nocnym tramwaju",
+      "note_pl": "Pięciu nastolatków siedzi razem w ciepłym wnętrzu nocnego tramwaju, miasto mija za oknami."
+    },
+    {
+      "id": "zosia-kuba-archive-map-table",
+      "title": "Zosia & Kuba at the Archive Map Table",
+      "file": "keyframes/keyframe-42-zosia-kuba-archive-map-table.png",
+      "note": "In a Warsaw archive at dusk, Zosia and Kuba study old city maps together under a warm lamp.",
+      "title_pl": "Zosia i Kuba przy stole map w archiwum",
+      "note_pl": "W archiwum Warszawy o zmroku Zosia i Kuba wspólnie badają stare mapy pod ciepłym lampą."
+    },
+    {
+      "id": "mila-antek-rooftop-dawn",
+      "title": "Mila & Antek on the Rooftop at Dawn",
+      "file": "keyframes/keyframe-43-mila-antek-rooftop-dawn.png",
+      "note": "On a rooftop at dawn, Mila and Antek face the opening skyline, counting and recording the moment.",
+      "title_pl": "Mila i Antek na dachu o świcie",
+      "note_pl": "Na dachu o świcie Mila i Antek patrzą na otwierającą się panorama, licząc i nagrywając moment."
+    },
+    {
+      "id": "nina-zosia-walk-the-map",
+      "title": "Nina & Zosia Walk the Map",
+      "file": "keyframes/keyframe-44-nina-zosia-walk-the-map.png",
+      "note": "At golden hour, Nina and Zosia walk a Warsaw street following a chalk-drawn map on the pavement.",
+      "title_pl": "Nina i Zosia spacerem po mapie",
+      "note_pl": "W złotym świetle Nina i Zosia spacerują ulicą, opierając się kredowej mapie na chodniku."
+    },
+    {
+      "id": "five-at-the-stadium-gates",
+      "title": "Five at the Stadium Gates",
+      "file": "keyframes/keyframe-45-five-at-the-stadium-gates.png",
+      "note": "At first light, the five stand before the open stadium gates of Warsaw, a sense of arrival and resolve.",
+      "title_pl": "Pięciu przed bramami stadionu",
+      "note_pl": "O świcie pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi."
+    },
+    {
+      "id": "zosia-draws-the-bridge-at-dusk",
+      "title": "Zosia Draws the Bridge at Dusk",
+      "file": "keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.png",
+      "note": "At dusk Zosia draws the old bridge on her sketchbook as the tram crossing glows amber behind her.",
+      "title_pl": "Zosia rysuje most o zmroku",
+      "note_pl": "O zmroku Zosia rysuje most w swoim świetliku, za nią przebiegający w amber świetle tramwaj."
+    },
+    {
+      "id": "kuba-waits-under-the-streetlamp",
+      "title": "Kuba Waits Under the Streetlamp",
+      "file": "keyframes/keyframe-47-kuba-waits-under-the-streetlamp.png",
+      "note": "In rainy night, Kuba waits at the tram stop under a streetlamp with his map tube as the tram approaches.",
+      "title_pl": "Kuba czekający pod lampą",
+      "note_pl": "W deszczowa noc Kuba czekający na przystanku pod lampą z tubą mapy, podchodzi tramwaj."
+    },
+    {
+      "id": "mila-counts-the-rooftop-turns",
+      "title": "Mila Counts the Rooftop Turns",
+      "file": "keyframes/keyframe-48-mila-counts-the-rooftop-turns.png",
+      "note": "On a rooftop at twilight, Mila counts the city's rooftop turns on her fingers, the map-like rooftops behind.",
+      "title_pl": "Mila liczy zakręty na dachu",
+      "note_pl": "Na dachu o zmroku Mila liczy na palcach zakręty miasta, za nią dachy w kształtach mapy."
+    },
+    {
+      "id": "antek-records-the-river-night",
+      "title": "Antek Records the River Night",
+      "file": "keyframes/keyframe-49-antek-records-the-river-night.png",
+      "note": "By the Warsaw river at night, Antek records the crossing with his tape recorder, city lights reflecting on the water.",
+      "title_pl": "Antek nagrywa noc przy rzece",
+      "note_pl": "Przy rzece Warszawy w nocy Antek nagrywa przeprawę magnetofonem, na wodzie biją światła miasta."
+    },
+    {
+      "id": "nina-unfurls-the-map-hall",
+      "title": "Nina Unfurls the Map in the Hall",
+      "file": "keyframes/keyframe-50-nina-unfurls-the-map-hall.png",
+      "note": "In a Warsaw archive hall at dusk, Nina unfurls a glowing city map on the long table, warm lamp light on her face.",
+      "title_pl": "Nina rozwija mapę w sali",
+      "note_pl": "W archiwalnej sali o zmroku Nina rozwija na długiej szóstej świecącą mapę miasta, na twarzy ciepłe światło lampy."
+    },
+    {
+      "id": "five-the-courtyard-at-dusk",
+      "title": "Five in the Courtyard at Dusk",
+      "file": "keyframes/keyframe-51-five-the-courtyard-at-dusk.png",
+      "note": "At dusk the five gather around a chalk map drawn on the courtyard pavement, studying the city together.",
+      "title_pl": "Pięciu w podwórku o zmroku",
+      "note_pl": "O zmroku pięciu stoi wokół kredowej mapy na podwórkowym chodniku, wspólnie badając miasto."
+    },
+    {
+      "id": "zosia-kuba-the-bridge-at-dusk",
+      "title": "Zosia & Kuba on the Bridge at Dusk",
+      "file": "keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.png",
+      "note": "At dusk, Zosia and Kuba walk together along the old bridge, the amber city light behind them.",
+      "title_pl": "Zosia i Kuba na mostu o zmroku",
+      "note_pl": "O zmroku Zosia i Kuba spacerują wspólnie starym mostem, za nimi amber światło miasta."
+    },
+    {
+      "id": "mila-antek-the-night-tram",
+      "title": "Mila & Antek on the Night Tram",
+      "file": "keyframes/keyframe-53-mila-antek-the-night-tram.png",
+      "note": "Inside the night tram, Mila counts the turns while Antek records, the city sliding past in warm reflections.",
+      "title_pl": "Mila i Antek w nocnym tramwaju",
+      "note_pl": "Wewnątrz nocnego tramwaju Mila liczy zakręty, a Antek nagrywa, za oknami mija miasto w ciepłych odbicjach."
+    },
+    {
+      "id": "nina-zosia-the-dawn-rooftop",
+      "title": "Nina & Zosia on the Dawn Rooftop",
+      "file": "keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.png",
+      "note": "On a rooftop at dawn, Nina unfurls the map while Zosia sketches, the opening skyline glowing before them.",
+      "title_pl": "Nina i Zosia na dachu o świcie",
+      "note_pl": "Na dachu o świcie Nina rozwija mapę, a Zosia rysuje, przed nimi otwierając się panorama w amber świetle."
+    },
+    {
+      "id": "five-at-the-stadium-at-dusk",
+      "title": "Five at the Stadium at Dusk",
+      "file": "keyframes/keyframe-55-five-at-the-stadium-at-dusk.png",
+      "note": "At dusk the five stand before the open stadium gates of Warsaw, a sense of arrival and resolve.",
+      "title_pl": "Pięciu przy bramach stadionu o zmroku",
+      "note_pl": "O zmroku pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi."
+    },
+    {
+      "id": "zosia-draws-the-night-bridge",
+      "title": "Zosia Draws the Night Bridge",
+      "file": "keyframes/keyframe-56-zosia-draws-the-night-bridge.png",
+      "note": "At night Zosia sketches the old bridge with amber lamps glowing along the crossing, the city mist behind her.",
+      "title_pl": "Zosia rysuje most w nocy",
+      "note_pl": "W nocy Zosia rysuje stary most z amber świetlistymi lampami na przejeździe, za nią mżawka miasta."
+    },
+    {
+      "id": "kuba-traces-the-map-at-the-crossing",
+      "title": "Kuba Traces the Map at the Crossing",
+      "file": "keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.png",
+      "note": "In the rainy night, Kuba traces the route on his map at a Warsaw crossing as the amber lamps paint the wet street.",
+      "title_pl": "Kuba przechodzi mapę na skrzyżowaniu",
+      "note_pl": "W deszczowa noc Kuba przechodzi trasę na mapie na skrzyżowaniu, amber lampy malowają mokrą ulicę."
+    },
+    {
+      "id": "mila-counts-the-stairs-of-the-house",
+      "title": "Mila Counts the Stairs of the House",
+      "file": "keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.png",
+      "note": "In the old Warsaw house, Mila counts the turns of the winding staircase, the steps glowing like the turns of a map.",
+      "title_pl": "Mila liczy klatki starego domu",
+      "note_pl": "W starym warszawskim domu Mila liczy zakręty krętych klatek, które świecą jak zakręty mapy."
+    },
+    {
+      "id": "antek-records-the-courtyard-echo",
+      "title": "Antek Records the Courtyard Echo",
+      "file": "keyframes/keyframe-59-antek-records-the-courtyard-echo.png",
+      "note": "In a quiet night courtyard with a chalk map on the wall, Antek records the echo of the courtyard with his tape recorder.",
+      "title_pl": "Antek nagrywa echo podwórka",
+      "note_pl": "W cichą nocną podwórkową podwórkowo z kredowej mapą na ścianie Antek nagrywa echo podwórka magnetofonem."
+    },
+    {
+      "id": "nina-reads-the-map-by-the-lamp",
+      "title": "Nina Reads the Map by the Lamp",
+      "file": "keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.png",
+      "note": "On a Warsaw bench at night, Nina reads a large city map under the warm glow of a streetlamp, the map lines glowing.",
+      "title_pl": "Nina czyta mapę pod lampą",
+      "note_pl": "Na warszawskim ławeczka w nocy Nina czyta dużą mapę miasta pod ciepłym światłem lampy, linie mapy świecą."
+    },
+    {
+      "id": "five-on-the-rooftop-under-the-stars",
+      "title": "Five on the Rooftop Under the Stars",
+      "file": "keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.png",
+      "note": "Under the night sky, the five gather on a rooftop looking out over the glowing city, the map of the rooftops below them.",
+      "title_pl": "Pięciu na dachu pod gwiazdami",
+      "note_pl": "Pod nocnym niebem pięciu zbiera się na dachu, patrząc na świecące miasto, poniżej mapę dachów."
+    },
+    {
+      "id": "zosia-mila-the-chalk-street",
+      "title": "Zosia & Mila on the Chalk Street",
+      "file": "keyframes/keyframe-62-zosia-mila-the-chalk-street.png",
+      "note": "At dusk, Zosia and Mila follow a chalk-drawn map across the pavement, Zosia sketching and Mila counting the turns.",
+      "title_pl": "Zosia i Mila ulicą kredowej mapy",
+      "note_pl": "O zmroku Zosia i Mila podążają kredowej mapy na chodniku, Zosia rysuje, a Mila liczy zakręty."
+    },
+    {
+      "id": "kuba-antek-the-night-bridge",
+      "title": "Kuba & Antek on the Night Bridge",
+      "file": "keyframes/keyframe-63-kuba-antek-the-night-bridge.png",
+      "note": "On the night bridge, Kuba points at his map while Antek records the crossing, the amber lamps glowing along the deck.",
+      "title_pl": "Kuba i Antek na mostu w nocy",
+      "note_pl": "Na mostu w nocy Kuba wskazuje mapę, a Antek nagrywa przeprawę, amber lampoświetlisty most."
+    },
+    {
+      "id": "nina-antek-the-archive-table",
+      "title": "Nina & Antek at the Archive Table",
+      "file": "keyframes/keyframe-64-nina-antek-the-archive-table.png",
+      "note": "In the archive hall at night, Nina and Antek study an unfurled city map together at the long table under the warm lamp.",
+      "title_pl": "Nina i Antek przy archiwalnym stole",
+      "note_pl": "W archiwalnej sali w nocy Nina i Antek badają razem rozwiązaną mapę miasta przy długiej szóstej pod ciepłym lampą."
+    },
+    {
+      "id": "five-the-night-street-walk",
+      "title": "Five on the Night Street Walk",
+      "file": "keyframes/keyframe-65-five-the-night-street-walk.png",
+      "note": "On a Warsaw night street, the five walk together into the warm pools of lamp light, the city map glowing on the walls.",
+      "title_pl": "Pięciu spaceruje nocną ulicą",
+      "note_pl": "Warszawską nocną ulicą pięciu spaceruje razem w ciepłych kałużach światła lamp, mapa miasta świeci na ścianach."
+    },
+    {
+      "id": "zosia-draws-the-missing-bridge",
+      "title": "Zosia Draws the Missing Bridge",
+      "file": "keyframes/keyframe-66-zosia-draws-the-missing-bridge.png",
+      "note": "On the night tram platform, Zosia sketches a bridge that should not exist on the paper in her hands, the amber lamps glowing behind.",
+      "title_pl": "Zosia rysuje most, którego nie ma",
+      "note_pl": "Na nocnym peronie tramwajowym Zosia rysuje na papierze most, którego nie ma, za nią świecące amber lampoświetlisty."
+    },
+    {
+      "id": "kuba-and-the-tram-number",
+      "title": "Kuba and the Tram Number",
+      "file": "keyframes/keyframe-67-kuba-and-the-tram-number.png",
+      "note": "At the night tram stop, Kuba waits for the approaching tram, its glowing number reflected in his eyes as he holds his map tube.",
+      "title_pl": "Kuba i numer tramwaju",
+      "note_pl": "Na przystanku nocnego tramwaju Kuba czekający na podchodzący tramwaj, numer świecący w jego oczach, trzyma tubę mapy."
+    },
+    {
+      "id": "mila-counts-the-street-turns",
+      "title": "Mila Counts the Street Turns",
+      "file": "keyframes/keyframe-68-mila-counts-the-street-turns.png",
+      "note": "At a Warsaw street corner at night, Mila counts the turns of the street on her fingers, the street corners glowing like a map.",
+      "title_pl": "Mila liczy zakręty ulic",
+      "note_pl": "Na warszawskim rogu w nocy Mila liczy na palcach zakręty ulic, krawędzie ulicy świecą jak mapa."
+    },
+    {
+      "id": "antek-records-the-tram-ride",
+      "title": "Antek Records the Tram Ride",
+      "file": "keyframes/keyframe-69-antek-records-the-tram-ride.png",
+      "note": "Inside the moving night tram, Antek records the ride with his tape recorder as the city slides past the window in amber streaks.",
+      "title_pl": "Antek nagrywa jazdę tramwajem",
+      "note_pl": "Wewnątrz jadącego nocnego tramwaju Antek nagrywa jazdę magnetofonem, za oknem mija miasto w paskach amber."
+    },
+    {
+      "id": "nina-pins-the-map-to-the-wall",
+      "title": "Nina Pins the Map to the Wall",
+      "file": "keyframes/keyframe-70-nina-pins-the-map-to-the-wall.png",
+      "note": "In a dim archive room at night, Nina pins the glowing city map to the brick wall, the map lines glowing in the warm lamp light.",
+      "title_pl": "Nina przypina mapę do ściany",
+      "note_pl": "W przygasłym pomieszczeniu archiwalnym w nocy Nina przypina świecącą mapę miasta do cegły, linie mapy świecą w ciepłym świetle lampy."
+    },
+    {
+      "id": "five-at-the-night-tram-stop",
+      "title": "Five at the Night Tram Stop",
+      "file": "keyframes/keyframe-71-five-at-the-night-tram-stop.png",
+      "note": "At the night tram stop, the five wait together for the approaching tram, the warm amber windows glowing in the dark.",
+      "title_pl": "Pięciu na przystanku nocnego tramwaju",
+      "note_pl": "Na przystanku nocnego tramwaju pięciu razem czekają na podchodzący tramwaj, ciepłe amber okna świecą w mroku."
+    },
+    {
+      "id": "zosia-antek-the-sketchbook-and-the-recorder",
+      "title": "Zosia & Antek: The Sketchbook and the Recorder",
+      "file": "keyframes/keyframe-72-zosia-antek-the-sketchbook-and-the-recorder.png",
+      "note": "On a quiet night bench, Zosia sketches in her sketchbook while Antek records beside her, the amber streetlamp glowing over both.",
+      "title_pl": "Zosia i Antek: świetlik i magnetofon",
+      "note_pl": "Na cichej nocnej ławeczce Zosia rysuje w świetliku, a Antek nagrywa obok, amber lampa świeci na oboje."
+    },
+    {
+      "id": "kuba-nina-the-map-and-the-pins",
+      "title": "Kuba & Nina: The Map and the Pins",
+      "file": "keyframes/keyframe-73-kuba-nina-the-map-and-the-pins.png",
+      "note": "At the archive table at night, Kuba points at the glowing map while Nina holds her pins ready, both studying the city together.",
+      "title_pl": "Kuba i Nina: mapa i spinki",
+      "note_pl": "Przy archiwalnym stole w nocy Kuba wskazuje świecącą mapę, a Nina przygotowuje spinki, oboje badając miasto."
+    },
+    {
+      "id": "mila-zosia-the-rooftop-count",
+      "title": "Mila & Zosia: The Rooftop Count",
+      "file": "keyframes/keyframe-74-mila-zosia-the-rooftop-count.png",
+      "note": "On the rooftop at twilight, Mila counts the turns while Zosia sketches the rooftops, the glowing city spread before them.",
+      "title_pl": "Mila i Zosia: liczenie na dachu",
+      "note_pl": "Na dachu o zmroku Mila liczy zakręty, a Zosia rysuje dachy, przed nimi rozłożone świecące miasto."
+    },
+    {
+      "id": "five-walking-to-the-bridge-at-night",
+      "title": "Five Walking to the Bridge at Night",
+      "file": "keyframes/keyframe-75-five-walking-to-the-bridge-at-night.png",
+      "note": "On a Warsaw night street, the five walk together toward the bridge in the distance, the amber lamps glowing along the way.",
+      "title_pl": "Pięciu idzie do mostu w nocy",
+      "note_pl": "Warszawską nocną ulicą pięciu idzie wspólnie ku mostu w dalu, amber lampoświetlisty na drodze."
+    },
+    {
       "id": "the-night-tram",
       "title": "The Night Tram",
-      "file": "keyframes/keyframe-26-the-night-tram.png",
+      "file": "keyframes/keyframe-76-the-night-tram.png",
       "note": "Episode 1, 'The Night Tram' — Śródmieście → Powiśle, 1:00 a.m. Inside a tram that should not be running, five strangers who met tonight share one ride: Zosia draws streets that do not exist on printed maps while a bridge that is not on any map passes outside the glass.",
       "title_pl": "Nocny tramwaj",
       "note_pl": "Odcinek 1, „Nocny tramwaj” — Śródmieście → Powiśle, godz. 1:00. Wnętrze tramwaju, który nie powinien jeździć: pięcioro nieznajomych, którzy poznali się tej nocy. Zosia rysuje ulice nieistniejące na drukowanych mapach, a za szybą przejeżdża most, którego na mapach nie ma."
@@ -1105,7 +1505,7 @@
     {
       "id": "the-kitchen-table",
       "title": "The Kitchen Table",
-      "file": "keyframes/keyframe-27-the-kitchen-table.png",
+      "file": "keyframes/keyframe-77-the-kitchen-table.png",
       "note": "Episode 1, 'The Kitchen Table' — Kuba's kitchen in Praga at dawn. Zosia, Kuba and Antek stand over the page from the tram, still open on Jadwiga's kitchen table: the map existed before they met, and nobody admits to drawing the last line.",
       "title_pl": "Stół w kuchni",
       "note_pl": "Odcinek 1, „Stół w kuchni” — kuchnia Kuby na Pradze, świt. Zosia, Kuba i Antek pochylają się nad stroną z tramwaju, wciąż otwartą na kuchennym stole Jadwigi: mapa powstała, zanim się poznali, a ostatniej kreski nie przyznaje się nikt."
@@ -1113,7 +1513,7 @@
     {
       "id": "the-ledger",
       "title": "The Ledger",
-      "file": "keyframes/keyframe-28-the-ledger.png",
+      "file": "keyframes/keyframe-78-the-ledger.png",
       "note": "Episode 2, 'The Ledger' — Kuba's workshop at night. Jadwiga opens her father's drawer: seventy years of Warsaw drawn by hand in one ledger, the last page dated next week, while Kuba and Zosia lean in with a flashlight.",
       "title_pl": "Księga",
       "note_pl": "Odcinek 2, „Księga” — warsztat Kuby, noc. Jadwiga otwiera szufladę dziadka: siedemdziesiąt lat Warszawy narysowanych ręcznie w jednym zeszycie, ostatnia strona datowana na przyszły tydzień. Kuba i Zosia pochylają się nad nią z latarką."
@@ -1121,7 +1521,7 @@
     {
       "id": "the-old-photograph",
       "title": "The Old Photograph",
-      "file": "keyframes/keyframe-29-the-old-photograph.png",
+      "file": "keyframes/keyframe-79-the-old-photograph.png",
       "note": "Episode 2, 'The Old Photograph' — Kuba's workshop at night. From a cookie tin Jadwiga lifts a photograph of her childhood street, its tenement outlined in ink; on the 1956 plan beside it, the street is still there. Kuba and Zosia watch over her shoulders.",
       "title_pl": "Stara fotografia",
       "note_pl": "Odcinek 2, „Stara fotografia” — warsztat Kuby, noc. Z puszki po ciastkach Jadwiga wyjmuje fotografię swojej ulicy z dzieciństwa, kamienicę obwiedzioną jednym atramentem; na planie z 1956 roku obok ta ulica wciąż istnieje. Kuba i Zosia patrzą jej przez ramię."
@@ -1129,7 +1529,7 @@
     {
       "id": "the-archive-drawer",
       "title": "The Archive Drawer",
-      "file": "keyframes/keyframe-30-the-archive-drawer.png",
+      "file": "keyframes/keyframe-80-the-archive-drawer.png",
       "note": "Episode 3, 'The Archive' — municipal archive in Śródmieście, daytime. Halina pulls open a drawer that should be locked and finds the Nowak family file addressed to a street that no longer exists; Kuba and Jadwiga stand beside her among endless shelves.",
       "title_pl": "Szuflada archiwum",
       "note_pl": "Odcinek 3, „Archiwum” — archiwum akt w Śródmieściu, dzień. Halina otwiera szufladę, która nie powinna być odblokowana, i znajduje akta rodziny Nowaków z adresem przy ulicy, która już nie istnieje. Obok niej Kuba i Jadwiga, wśród niekończących się regałów."
@@ -1137,7 +1537,7 @@
     {
       "id": "the-empty-drawer",
       "title": "The Empty Drawer",
-      "file": "keyframes/keyframe-31-the-empty-drawer.png",
+      "file": "keyframes/keyframe-81-the-empty-drawer.png",
       "note": "Episode 3, 'The Archive Room' — city archive at night. The index is complete and the labelled drawer stands open — empty, dust disturbed: it was emptied this week. Halina, Antek with his map and Nina with her recorder stare into it.",
       "title_pl": "Pusta szuflada",
       "note_pl": "Odcinek 3, „Sala akt” — archiwum miasta, noc. Indeks jest kompletny, a szuflada z etykietą stoi otwarta — pusta, z naruszonym kurzem: opróżniono ją w tym tygodniu. Halina, Antek z mapą i Nina z magnetofonem patrzą do środka."
@@ -1145,7 +1545,7 @@
     {
       "id": "five-against-the-panorama",
       "title": "Five Against the Panorama",
-      "file": "keyframes/keyframe-32-five-against-the-panorama.png",
+      "file": "keyframes/keyframe-82-five-against-the-panorama.png",
       "note": "Episode 4, 'Five Against the Panorama' — Praga rooftops at dusk. The first real argument: five versions of the same city on the workshop roof, while below them one lit street goes dark.",
       "title_pl": "Pięcioro przeciw panoramie",
       "note_pl": "Odcinek 4, „Pięcioro przeciw panoramie” — dachy Pragi, zmierzch. Pierwsza prawdziwa kłótnia na dachu warsztatu: pięć wersji tego samego miasta, a poniżej nich jedna oświetlona ulica gaśnie."
@@ -1153,7 +1553,7 @@
     {
       "id": "the-rainy-tram-stop",
       "title": "The Rainy Tram Stop",
-      "file": "keyframes/keyframe-33-the-rainy-tram-stop.png",
+      "file": "keyframes/keyframe-83-the-rainy-tram-stop.png",
       "note": "Episode 4, 'The Rainy Stop' — Miodowa tram stop, Śródmieście, rainy night. Mila, Nina, Kuba and Antek watch a dark tram pass without stopping; on the wet cobblestones where its doors never opened lies a single brass key.",
       "title_pl": "Deszczowy przystanek",
       "note_pl": "Odcinek 4, „Deszczowy przystanek” — przystanek Miodowa, Śródmieście, deszczowa noc. Mila, Nina, Kuba i Antek patrzą, jak ciemny tramwaj przejeżdża bez zatrzymania; na mokrym bruku tam, gdzie jego drzwi się nie otworzyły, leży pojedynczy mosiężny klucz."
@@ -1161,7 +1561,7 @@
     {
       "id": "the-first-drawing",
       "title": "The First Drawing",
-      "file": "keyframes/keyframe-34-the-first-drawing.png",
+      "file": "keyframes/keyframe-84-the-first-drawing.png",
       "note": "Episode 5, 'The First Drawing' — Zosia's room at night. Zosia draws a street that is not on any map while Mila watches over her shoulder; outside the window, between buildings seventy years old, the street is appearing in the city.",
       "title_pl": "Pierwszy rysunek",
       "note_pl": "Odcinek 5, „Pierwszy rysunek” — pokój Zosi, noc. Zosia rysuje ulicę, której nie ma na żadnej mapie, a Mila patrzy jej przez ramię; za oknem, między budynkami sprzed siedemdziesięciu lat, ulica zaczyna pojawiać się w mieście."
@@ -1169,7 +1569,7 @@
     {
       "id": "the-stadium-gate",
       "title": "The Stadium Gate",
-      "file": "keyframes/keyframe-35-the-stadium-gate.png",
+      "file": "keyframes/keyframe-85-the-stadium-gate.png",
       "note": "Episode 5, 'The Stadium Gate' — National Stadium, Praga, night. The stadium has been empty for nine days, no match played, yet the gate stands open and the floodlights shine as Zosia, Mila, Antek and Nina walk in.",
       "title_pl": "Brama stadionu",
       "note_pl": "Odcinek 5, „Brama stadionu” — Stadion Narodowy, Praga, noc. Stadion jest pusty od dziewięciu dni, żaden mecz się nie odbywa, a mimo to brama stoi otwarta i świecą reflektory, gdy Zosia, Mila, Antek i Nina wchodzą do środka."
