@@ -438,6 +438,30 @@ Stan arcane poz: Zosia/Kuba/Mila po 20/22, Antek/Nina 19/22 (98/110). Następne:
 
 Stan arcane poz: Zosia/Kuba/Mila KOMPLET 22/22, Antek/Nina 21/22 (108/110). Zostały 2 pliki: asymmetrical-pose Antek+Nina.
 
+#### Batch 19 (2026-12-07) — poses ARCANE FINAL: asymmetrical-pose Antek+Nina = KOMPLET 22/22 ×5 (110/110)
+
+| Plik | QC |
+|---|---|
+| Antek asymmetrical-pose arcane | ✅ PASS |
+| Nina asymmetrical-pose arcane | ✅ PASS |
+
+Audyt 2026-12-07 (wszystkie pozy ink+arcane, 164 pliki): nazewnictwo `<char-id>_pose-<slug>[_arcane].jpg` i katalogi — 0 naruszeń; pokrycie captions kompletne po dopisaniu batchy 19–20; wymiary poza standardem 896×1200: 7 plików (1 panoramiczny Zosia arm-extended arcane 1376×768; reszta 848×1264 / 768×1376).
+
+#### Batch 20 (2026-12-07) — poses TUSZ: catchup Antek/Nina crouching+kneeling + bending-over ×4 = ink 11/11/11/11/10
+
+| Plik | QC |
+|---|---|
+| Antek crouching ink | ✅ PASS |
+| Antek kneeling ink | ⚠️ PASS Z UWAGĄ — paski na swetrze |
+| Nina crouching ink | ✅ PASS |
+| Nina kneeling ink | ✅ PASS |
+| Zosia bending-over ink | ✅ PASS |
+| Kuba bending-over ink | ✅ PASS |
+| Mila bending-over ink | ✅ PASS |
+| Antek bending-over ink | ✅ PASS |
+
+Stan tuszu: poses 54/110 (Zosia/Kuba/Mila/Antek po 11, Nina 10); pending ink 636. Następne: Nina bending-over + leaning-forward ×5.
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
