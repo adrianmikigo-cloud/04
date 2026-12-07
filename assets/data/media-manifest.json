@@ -1,7 +1,7 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-07T09:47:34Z",
+  "lastAdded": "2026-12-07T09:56:39Z",
   "counts": {
     "totalImages": 58,
     "totalVideos": 7,
@@ -10,7 +10,7 @@
     "linkedVideos": 6,
     "logos": 41,
     "logoBoards": 9,
-    "characters": 184,
+    "characters": 193,
     "characterBoards": 10,
     "byAct": {
       "1": 46,
@@ -3739,6 +3739,21 @@
       "added": "2026-12-07T08:56:09Z"
     },
     {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-bending-over_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: denim jacket with pins and messenger bag; holding the sketchbook down low.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kurtka jeansowa z przypinkami i torba-listonoszka; trzyma szkicownik nisko w dol.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
       "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-crouching.jpg",
       "title": "Zosia Wisniewska - Pose: Crouching (Expansion)",
       "category": "character",
@@ -3917,6 +3932,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T09:47:34Z"
+    },
+    {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-leaning-forward_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
     },
     {
       "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-neutral-standing.jpg",
@@ -4249,6 +4279,21 @@
       "added": "2026-12-07T08:56:09Z"
     },
     {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-bending-over_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
       "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-crouching.jpg",
       "title": "Kuba Nowak - Pose: Crouching (Expansion)",
       "category": "character",
@@ -4427,6 +4472,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T09:47:34Z"
+    },
+    {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-leaning-forward_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: wrench tucked in the cargo pocket (extra prop).",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: klucz wpiety w kieszen cargo (dodatkowy rekwizyt).",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
     },
     {
       "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-neutral-standing.jpg",
@@ -4759,6 +4819,21 @@
       "added": "2026-12-07T08:56:09Z"
     },
     {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-bending-over_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: crimson tracksuit trousers instead of cream (v03 source trait).",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu karmazynowe zamiast kremowych (cecha zrodla v03).",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
       "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-crouching.jpg",
       "title": "Mila Kowalczyk - Pose: Crouching (Expansion)",
       "category": "character",
@@ -4937,6 +5012,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T09:47:34Z"
+    },
+    {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-leaning-forward_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: crimson tracksuit trousers instead of cream (v03 source trait); stopwatch in hand.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu karmazynowe zamiast kremowych (cecha zrodla v03); stoper w dloni.",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
     },
     {
       "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-neutral-standing.jpg",
@@ -5419,6 +5509,21 @@
       "added": "2026-12-07T09:47:34Z"
     },
     {
+      "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-leaning-forward_arcane.jpg",
+      "title": "Antek Zielinski - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Antek Zielinski - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "antek",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
       "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-neutral-standing.jpg",
       "title": "Antek Zielinski - Pose: Neutral Standing (Expansion)",
       "category": "character",
@@ -5749,6 +5854,21 @@
       "added": "2026-12-07T08:56:09Z"
     },
     {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-bending-over_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphones pushed up on the head in this bent pose.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: sluchawki przesuniete na gore glowy w tej pochylonej pozie.",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
       "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-crouching_arcane.jpg",
       "title": "Nina Sokolowska - Pose: Crouching (Arcane version)",
       "category": "character",
@@ -5897,6 +6017,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T09:47:34Z"
+    },
+    {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-leaning-forward_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
     },
     {
       "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-neutral-standing.jpg",
@@ -6110,6 +6245,141 @@
     }
   ],
   "latest": [
+    {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-bending-over_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: denim jacket with pins and messenger bag; holding the sketchbook down low.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kurtka jeansowa z przypinkami i torba-listonoszka; trzyma szkicownik nisko w dol.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-leaning-forward_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-bending-over_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-leaning-forward_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: wrench tucked in the cargo pocket (extra prop).",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: klucz wpiety w kieszen cargo (dodatkowy rekwizyt).",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-bending-over_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: crimson tracksuit trousers instead of cream (v03 source trait).",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu karmazynowe zamiast kremowych (cecha zrodla v03).",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-leaning-forward_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: crimson tracksuit trousers instead of cream (v03 source trait); stopwatch in hand.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu karmazynowe zamiast kremowych (cecha zrodla v03); stoper w dloni.",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-leaning-forward_arcane.jpg",
+      "title": "Antek Zielinski - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Antek Zielinski - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "antek",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-bending-over_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Bending Over (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: schylanie sie (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphones pushed up on the head in this bent pose.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: sluchawki przesuniete na gore glowy w tej pochylonej pozie.",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
+    {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-leaning-forward_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Leaning Forward (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: pochylanie do przodu (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T09:56:39Z"
+    },
     {
       "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-crouching_arcane.jpg",
       "title": "Zosia Wisniewska - Pose: Crouching (Arcane version)",

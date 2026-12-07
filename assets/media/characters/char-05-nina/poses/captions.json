@@ -160,5 +160,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_pose-bending-over_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Bending Over (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: schylanie sie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphones pushed up on the head in this bent pose.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: sluchawki przesuniete na gore glowy w tej pochylonej pozie.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-leaning-forward_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Leaning Forward (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: pochylanie do przodu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
   }
 }

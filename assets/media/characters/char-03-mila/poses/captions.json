@@ -178,5 +178,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_pose-bending-over_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Bending Over (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: schylanie sie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: crimson tracksuit trousers instead of cream (v03 source trait).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu karmazynowe zamiast kremowych (cecha zrodla v03).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-leaning-forward_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Leaning Forward (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: pochylanie do przodu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: crimson tracksuit trousers instead of cream (v03 source trait); stopwatch in hand.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu karmazynowe zamiast kremowych (cecha zrodla v03); stoper w dloni.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
   }
 }

@@ -178,5 +178,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_pose-bending-over_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Bending Over (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: schylanie sie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-leaning-forward_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Leaning Forward (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: pochylanie do przodu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: wrench tucked in the cargo pocket (extra prop).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: klucz wpiety w kieszen cargo (dodatkowy rekwizyt).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }
