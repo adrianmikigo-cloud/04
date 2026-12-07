@@ -35,13 +35,15 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare Pages artifact
-        run: |
-          mkdir -p _site
-          rsync -a --exclude='.git/' --exclude='_site/' --exclude='ANIMATION_TEST/' ./ _site/
+        # The repo is the archive (~1.4 GiB: every PNG master, every render
+        # variant, audit copies). Publishing all of it exceeds the 1 GiB Pages
+        # budget and made deploys time out. This trims to what the site serves;
+        # the allow-list is checked in at tools/pages-keep-png.txt.
+        run: python3 tools/build_pages_artifact.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "_site"
+          path: "./.pages-out"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
