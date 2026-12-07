@@ -43,5 +43,32 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_pose-hands-on-hips.jpg": {
+    "title": "Nina Sokolowska - Pose: Hands on Hips (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: rece na biodrach (rozbudowa)",
+    "note": "Standing with both hands on hips, elbows out, complete silhouette. QC PASS WITH NOTE 2026-12-07: cassette player hangs on a crossbody strap instead of the belt; proportions slightly younger. (Retry after a filter decline in batch 6.)",
+    "note_pl": "Stanie z obiema rekami na biodrach, lokcie na zewnatrz, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: magnetofon na pasku przez ramie zamiast przy pasku; proporcje lekko mlodsze. (Ponowienie po odrzuceniu przez filtr w batchu 6.)",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-sitting-chair.jpg": {
+    "title": "Nina Sokolowska - Pose: Sitting on a Chair (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: siedzenie na krzesle (rozbudowa)",
+    "note": "Sitting upright on a simple wooden chair, hands on knees, full figure and chair in frame. QC PASS 2026-12-07.",
+    "note_pl": "Siedzenie prosto na prostym drewnianym krzesle, rece na kolanach, pelna postac i krzeslo w kadrze. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-sitting-floor.jpg": {
+    "title": "Nina Sokolowska - Pose: Sitting on the Floor (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: siedzenie na podlodze (rozbudowa)",
+    "note": "Sitting on the floor cross-legged, hands on knees, coat hem spread on the floor, complete figure. QC PASS 2026-12-07.",
+    "note_pl": "Siedzenie na podlodze po turecku, rece na kolanach, rozpostarty dol plaszcza, pelna postac. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
   }
 }

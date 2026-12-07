@@ -70,5 +70,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-crouching.jpg": {
+    "title": "Zosia Wisniewska - Pose: Crouching (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: kucanie (rozbudowa)",
+    "note": "Crouching low on the balls of her feet, knees deeply bent, hands clasped over knees, complete figure. QC PASS WITH NOTE 2026-12-07: her sketchbook and a pencil lie on the floor beside her (character props).",
+    "note_pl": "Kucanie nisko na palcach stop, gleboko ugiete kolana, rece splecione na kolanach, pelna postac. QC PASS Z UWAGA 2026-12-07: szkicownik i olowek leza na podlodze obok niej (rekwizyty postaci).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-kneeling.jpg": {
+    "title": "Zosia Wisniewska - Pose: Kneeling (Expansion)",
+    "title_pl": "Zosia Wisniewska - poza: kleczenie (rozbudowa)",
+    "note": "Kneeling on both knees, sitting back on heels, hands on thighs, complete figure. QC PASS 2026-12-07.",
+    "note_pl": "Klekanie na obu kolanach, siedzenie na pietach, rece na udach, pelna postac. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }

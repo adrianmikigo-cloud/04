@@ -70,5 +70,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_pose-crouching.jpg": {
+    "title": "Mila Kowalczyk - Pose: Crouching (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: kucanie (rozbudowa)",
+    "note": "Crouching low on the balls of her feet, complete figure. QC PASS WITH NOTE 2026-12-07: one hand on hip and the other holding her stopwatch up instead of forearms on knees; a sandy floor strip at the bottom.",
+    "note_pl": "Kucanie nisko na palcach stop, pelna postac. QC PASS Z UWAGA 2026-12-07: jedna reka na biodrze, druga trzyma stoper w gorze zamiast przedramion na kolanach; piaszczysty pas podlogi na dole kadru.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-kneeling.jpg": {
+    "title": "Mila Kowalczyk - Pose: Kneeling (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: kleczenie (rozbudowa)",
+    "note": "Kneeling on both knees, sitting back on heels, complete figure. QC PASS WITH NOTE 2026-12-07: one hand on hip and the other holding her stopwatch up instead of both hands on thighs.",
+    "note_pl": "Klekanie na obu kolanach, siedzenie na pietach, pelna postac. QC PASS Z UWAGA 2026-12-07: jedna reka na biodrze, druga trzyma stoper w gorze zamiast obu rak na udach.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
   }
 }
