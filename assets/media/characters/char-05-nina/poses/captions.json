@@ -286,5 +286,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_pose-bending-over.jpg": {
+    "title": "Nina Sokolowska - Pose: Bending Over (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: sklon (rozbudowa)",
+    "note": "Bent over at the waist with rounded back, arms hanging loosely toward the floor, complete silhouette. QC PASS 2026-12-07 (batch 21).",
+    "note_pl": "Sklon w pasie z zaokraglonymi plecami, rece zwisaja luzno ku podlodze, pelna sylwetka. QC PASS 2026-12-07 (batch 21).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-leaning-forward.jpg": {
+    "title": "Nina Sokolowska - Pose: Leaning Forward (Expansion)",
+    "title_pl": "Nina Sokolowska - poza: pochylenie do przodu (rozbudowa)",
+    "note": "Leaning forward toward the viewer, one hand cupped at the ear, the other on a knee, complete silhouette. QC PASS 2026-12-07 (batch 21).",
+    "note_pl": "Pochylenie do przodu w strone widza, jedna reka przy uchu, druga na kolanie, pelna sylwetka. QC PASS 2026-12-07 (batch 21).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
   }
 }
