@@ -1798,6 +1798,7 @@
   }
   let currentGameShots = [];
   let currentGameShotIndex = 0;
+  let gameShotsTimer = null;
   function renderGameHud() {
     gameTime.textContent = String(gameState.time).padStart(2, '0');
     gameClues.textContent = String(gameState.clues);
@@ -1810,9 +1811,10 @@
       gameInventory.appendChild(badge);
     });
   }
-  function renderGameShot() {
+  function renderGameShot({ clearFeedback = true } = {}) {
     const shot = currentGameShots[currentGameShotIndex];
     if (!shot) return;
+    if (clearFeedback) gameShotFeedback.textContent = '';
     gameShotImage.src = shot.src;
     storyGame.querySelector('.story-game-panel').style.setProperty('--game-art', `url("${shot.src}")`);
     gameShotImage.alt = shot.title;
@@ -1824,7 +1826,17 @@
     const found = gameState.foundShots.includes(shot.clueId);
     gameShotInspect.textContent = found ? 'Wskazówka zebrana · pokaż ponownie' : 'Zbadaj kadr · znajdź wskazówkę';
   }
+  function startGameShotsTimer() {
+    window.clearInterval(gameShotsTimer);
+    if (currentGameShots.length < 2) return;
+    gameShotsTimer = window.setInterval(() => {
+      if (gameShotsPanel.hidden || storyGame.hidden || document.hidden) return;
+      currentGameShotIndex = (currentGameShotIndex + 1) % currentGameShots.length;
+      renderGameShot();
+    }, 5200);
+  }
   function buildGameShots(scene) {
+    window.clearInterval(gameShotsTimer);
     currentGameShots = scene.shots || [];
     currentGameShotIndex = 0;
     gameShotStrip.replaceChildren();
@@ -1842,12 +1854,15 @@
       button.addEventListener('click', () => {
         currentGameShotIndex = index;
         renderGameShot();
+        startGameShotsTimer();
       });
       gameShotStrip.appendChild(button);
     });
-    gameShotsPanel.hidden = true;
-    gameShotsToggle.setAttribute('aria-expanded', 'false');
+    gameShotsPanel.hidden = false;
+    gameShotsToggle.setAttribute('aria-expanded', 'true');
+    gameShotsToggle.textContent = '🎬 Ukryj kadry';
     renderGameShot();
+    startGameShotsTimer();
   }
   function playGameScene(audioPath) {
     gameAudio.pause();
@@ -1937,11 +1952,13 @@
     const expanded = gameShotsPanel.hidden;
     gameShotsPanel.hidden = !expanded;
     gameShotsToggle.setAttribute('aria-expanded', String(expanded));
+    gameShotsToggle.textContent = expanded ? '🎬 Ukryj kadry' : '🎬 Pokaż kadry';
   });
   const moveGameShot = (step) => {
     if (!currentGameShots.length) return;
     currentGameShotIndex = (currentGameShotIndex + step + currentGameShots.length) % currentGameShots.length;
     renderGameShot();
+    startGameShotsTimer();
     SoundFX.playFlip(0.12);
   };
   gameShotPrev.addEventListener('click', () => moveGameShot(-1));
@@ -1961,8 +1978,9 @@
       renderGameHud();
       SoundFX.playFlip(0.2);
     }
+    renderGameShot({ clearFeedback: false });
     gameShotFeedback.textContent = `${shot.clue}${shot.item ? ` · Znaleziono: ${shot.item}.` : ''}`;
-    renderGameShot();
+    startGameShotsTimer();
   });
   gameReadSpread.addEventListener('click', () => {
     const linkedSpread = GAME_SCENES[gameState.node]?.spread;
@@ -1997,6 +2015,7 @@ gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inve
     storyGame.hidden = true;
     document.body.classList.remove('story-game-open');
     gameAudio.pause();
+    window.clearInterval(gameShotsTimer);
     btnGame.focus();
   }
   btnGame.addEventListener('click', openStoryGame);
