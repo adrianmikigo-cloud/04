@@ -178,5 +178,95 @@
     "group": "scenery",
     "variant": "expansion",
     "character": "mila"
+  },
+  "scenery-11-stare-miasto-dawn_arcane.jpg": {
+    "title": "Warsaw Old Town at dawn - Arcane version (Scenery)",
+    "title_pl": "Stare Miasto o swicie - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: empty Old Town square at sunrise, colorful kamienice, pigeons. QC PASS 2026-12-07 (scenery 2 Arcane).",
+    "note_pl": "Wersja Arcane/Fortiche: puste Stare Miasto o wschodzie slonca, kolorowe kamienice, golebie. QC PASS 2026-12-07 (scenerie 2 Arcane).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "none"
+  },
+  "scenery-12-wisla-boulevards_arcane.jpg": {
+    "title": "Five heroes on the Vistula boulevards at sunset - Arcane version (Scenery)",
+    "title_pl": "Piatka na bulwarach nad Wisla o zachodzie - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: five heroes on the Vistula boulevards at sunset, bridge and Old Town skyline. QC PASS WITH NOTE 2026-12-07 (scenery 2 Arcane): Mila trousers teal instead of crimson (v03 source trait).",
+    "note_pl": "Wersja Arcane/Fortiche: piatka na bulwarach nad Wisla o zachodzie, most i panorama Starego Miasta. QC PASS Z UWAGA 2026-12-07 (scenerie 2 Arcane): spodnie Mili morskie zamiast karmazynowych (cecha zrodla v03).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "all"
+  },
+  "scenery-13-zabkowska-street_arcane.jpg": {
+    "title": "Nina and Antek strolling Zabkowska street - Arcane version (Scenery)",
+    "title_pl": "Nina i Antek na ulicy Zabkowskiej - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: Nina and Antek on Zabkowska street past cafe tables and kamienice. QC PASS WITH NOTE 2026-12-07 (scenery 2 Arcane): shop signs carry illegible pseudo-lettering.",
+    "note_pl": "Wersja Arcane/Fortiche: Nina i Antek na ulicy Zabkowskiej miedzy kawiarenkami i kamienicami. QC PASS Z UWAGA 2026-12-07 (scenerie 2 Arcane): szyldy sklepowe maja nieczytelne pseudo-napisy.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "nina+antek"
+  },
+  "scenery-14-kuba-workshop-interior_arcane.jpg": {
+    "title": "Kuba workshop interior - Arcane version (Scenery)",
+    "title_pl": "Wnetrze warsztatu Kuby - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: Kuba repairing a motor in a moody teal workshop, kamienice through the window. QC PASS 2026-12-07 (scenery 2 Arcane).",
+    "note_pl": "Wersja Arcane/Fortiche: Kuba naprawia silnik w nastrojowym morskim warsztacie, kamienice za oknem. QC PASS 2026-12-07 (scenerie 2 Arcane).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "scenery-15-kamienica-staircase_arcane.jpg": {
+    "title": "Zosia sketching a kamienica staircase - Arcane version (Scenery)",
+    "title_pl": "Zosia szkicuje klatke schodowa kamienicy - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: Zosia sketching the ornate balustrade of a grand kamienica staircase. QC PASS 2026-12-07 (scenery 2 Arcane).",
+    "note_pl": "Wersja Arcane/Fortiche: Zosia szkicuje ozdobna balustrade wielkiej klatki schodowej kamienicy. QC PASS 2026-12-07 (scenerie 2 Arcane).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "scenery-16-wschodnia-station_arcane.jpg": {
+    "title": "Antek and Nina at Warszawa Wschodnia station - Arcane version (Scenery)",
+    "title_pl": "Antek i Nina na Dworcu Wschodnim - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: Antek and Nina on the platform of Warszawa Wschodnia between two trains. QC PASS WITH NOTE 2026-12-07 (scenery 2 Arcane): departure boards carry illegible pseudo-lettering.",
+    "note_pl": "Wersja Arcane/Fortiche: Antek i Nina na peronie Dworca Wschodniego miedzy dwoma pociagami. QC PASS Z UWAGA 2026-12-07 (scenerie 2 Arcane): tablice odjazdow maja nieczytelne pseudo-napisy.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "antek+nina"
+  },
+  "scenery-17-chopin-mural_arcane.jpg": {
+    "title": "Five heroes before the Chopin mural - Arcane version (Scenery)",
+    "title_pl": "Piatka przed muralem Chopina - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: five heroes from behind before the huge colorful Chopin mural. QC PASS 2026-12-07 (scenery 2 Arcane).",
+    "note_pl": "Wersja Arcane/Fortiche: piatka od tylu przed ogromnym kolorowym muralem Chopina. QC PASS 2026-12-07 (scenerie 2 Arcane).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "all"
+  },
+  "scenery-18-rozycki-bazaar_arcane.jpg": {
+    "title": "Kuba and Antek at Rozycki Bazaar - Arcane version (Scenery)",
+    "title_pl": "Kuba i Antek na bazarze Rozyckiego - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: Kuba inspecting a gear and Antek with a map at a Rozycki Bazaar spare-parts stall. QC PASS 2026-12-07 (scenery 2 Arcane).",
+    "note_pl": "Wersja Arcane/Fortiche: Kuba oglada kolo zebate, Antek z mapa przy stoisku z czesciami na bazarze Rozyckiego. QC PASS 2026-12-07 (scenerie 2 Arcane).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "kuba+antek"
+  },
+  "scenery-19-zosia-mural-praga_arcane.jpg": {
+    "title": "Zosia painting a floral mural in Praga - Arcane version (Scenery)",
+    "title_pl": "Zosia maluje kwiatowy mural na Pradze - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: Zosia on a ladder painting a colorful floral mural in a Praga courtyard. QC PASS WITH NOTE 2026-12-07 (scenery 2 Arcane): sneakers instead of brown boots.",
+    "note_pl": "Wersja Arcane/Fortiche: Zosia na drabinie maluje kolorowy kwiatowy mural na praskim podworku. QC PASS Z UWAGA 2026-12-07 (scenerie 2 Arcane): sportowe buty zamiast brazowych botkow.",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "scenery-20-mila-wisla-run_arcane.jpg": {
+    "title": "Mila morning run along the Vistula - Arcane version (Scenery)",
+    "title_pl": "Mila biegnie nad Wisla o swicie - wersja Arcane (sceneria)",
+    "note": "Arcane/Fortiche oil-painted version: Mila on a sunrise run along the Vistula, National Stadium in mist across the river. QC PASS 2026-12-07 (scenery 2 Arcane).",
+    "note_pl": "Wersja Arcane/Fortiche: Mila biegnie o wschodzie slonca nad Wisla, Stadion Narodowy we mgle po drugiej stronie rzeki. QC PASS 2026-12-07 (scenerie 2 Arcane).",
+    "group": "scenery",
+    "variant": "expansion",
+    "character": "mila"
   }
 }
