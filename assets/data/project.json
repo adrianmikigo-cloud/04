@@ -1333,6 +1333,86 @@
       "note": "At dusk the five stand before the open stadium gates of Warsaw, a sense of arrival and resolve.",
       "title_pl": "Pięciu przy bramach stadionu o zmroku",
       "note_pl": "O zmroku pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi."
+    },
+    {
+      "id": "zosia-draws-the-night-bridge",
+      "title": "Zosia Draws the Night Bridge",
+      "file": "keyframes/keyframe-56-zosia-draws-the-night-bridge.png",
+      "note": "At night Zosia sketches the old bridge with amber lamps glowing along the crossing, the city mist behind her.",
+      "title_pl": "Zosia rysuje most w nocy",
+      "note_pl": "W nocy Zosia rysuje stary most z amber świetlistymi lampami na przejeździe, za nią mżawka miasta."
+    },
+    {
+      "id": "kuba-traces-the-map-at-the-crossing",
+      "title": "Kuba Traces the Map at the Crossing",
+      "file": "keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.png",
+      "note": "In the rainy night, Kuba traces the route on his map at a Warsaw crossing as the amber lamps paint the wet street.",
+      "title_pl": "Kuba przechodzi mapę na skrzyżowaniu",
+      "note_pl": "W deszczowa noc Kuba przechodzi trasę na mapie na skrzyżowaniu, amber lampy malowają mokrą ulicę."
+    },
+    {
+      "id": "mila-counts-the-stairs-of-the-house",
+      "title": "Mila Counts the Stairs of the House",
+      "file": "keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.png",
+      "note": "In the old Warsaw house, Mila counts the turns of the winding staircase, the steps glowing like the turns of a map.",
+      "title_pl": "Mila liczy klatki starego domu",
+      "note_pl": "W starym warszawskim domu Mila liczy zakręty krętych klatek, które świecą jak zakręty mapy."
+    },
+    {
+      "id": "antek-records-the-courtyard-echo",
+      "title": "Antek Records the Courtyard Echo",
+      "file": "keyframes/keyframe-59-antek-records-the-courtyard-echo.png",
+      "note": "In a quiet night courtyard with a chalk map on the wall, Antek records the echo of the courtyard with his tape recorder.",
+      "title_pl": "Antek nagrywa echo podwórka",
+      "note_pl": "W cichą nocną podwórkową podwórkowo z kredowej mapą na ścianie Antek nagrywa echo podwórka magnetofonem."
+    },
+    {
+      "id": "nina-reads-the-map-by-the-lamp",
+      "title": "Nina Reads the Map by the Lamp",
+      "file": "keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.png",
+      "note": "On a Warsaw bench at night, Nina reads a large city map under the warm glow of a streetlamp, the map lines glowing.",
+      "title_pl": "Nina czyta mapę pod lampą",
+      "note_pl": "Na warszawskim ławeczka w nocy Nina czyta dużą mapę miasta pod ciepłym światłem lampy, linie mapy świecą."
+    },
+    {
+      "id": "five-on-the-rooftop-under-the-stars",
+      "title": "Five on the Rooftop Under the Stars",
+      "file": "keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.png",
+      "note": "Under the night sky, the five gather on a rooftop looking out over the glowing city, the map of the rooftops below them.",
+      "title_pl": "Pięciu na dachu pod gwiazdami",
+      "note_pl": "Pod nocnym niebem pięciu zbiera się na dachu, patrząc na świecące miasto, poniżej mapę dachów."
+    },
+    {
+      "id": "zosia-mila-the-chalk-street",
+      "title": "Zosia & Mila on the Chalk Street",
+      "file": "keyframes/keyframe-62-zosia-mila-the-chalk-street.png",
+      "note": "At dusk, Zosia and Mila follow a chalk-drawn map across the pavement, Zosia sketching and Mila counting the turns.",
+      "title_pl": "Zosia i Mila ulicą kredowej mapy",
+      "note_pl": "O zmroku Zosia i Mila podążają kredowej mapy na chodniku, Zosia rysuje, a Mila liczy zakręty."
+    },
+    {
+      "id": "kuba-antek-the-night-bridge",
+      "title": "Kuba & Antek on the Night Bridge",
+      "file": "keyframes/keyframe-63-kuba-antek-the-night-bridge.png",
+      "note": "On the night bridge, Kuba points at his map while Antek records the crossing, the amber lamps glowing along the deck.",
+      "title_pl": "Kuba i Antek na mostu w nocy",
+      "note_pl": "Na mostu w nocy Kuba wskazuje mapę, a Antek nagrywa przeprawę, amber lampoświetlisty most."
+    },
+    {
+      "id": "nina-antek-the-archive-table",
+      "title": "Nina & Antek at the Archive Table",
+      "file": "keyframes/keyframe-64-nina-antek-the-archive-table.png",
+      "note": "In the archive hall at night, Nina and Antek study an unfurled city map together at the long table under the warm lamp.",
+      "title_pl": "Nina i Antek przy archiwalnym stole",
+      "note_pl": "W archiwalnej sali w nocy Nina i Antek badają razem rozwiązaną mapę miasta przy długiej szóstej pod ciepłym lampą."
+    },
+    {
+      "id": "five-the-night-street-walk",
+      "title": "Five on the Night Street Walk",
+      "file": "keyframes/keyframe-65-five-the-night-street-walk.png",
+      "note": "On a Warsaw night street, the five walk together into the warm pools of lamp light, the city map glowing on the walls.",
+      "title_pl": "Pięciu spaceruje nocną ulicą",
+      "note_pl": "Warszawską nocną ulicą pięciu spaceruje razem w ciepłych kałużach światła lamp, mapa miasta świeci na ścianach."
     }
   ],
   "scenes": [
