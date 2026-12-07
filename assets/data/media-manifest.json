@@ -1,7 +1,7 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-07T08:24:37Z",
+  "lastAdded": "2026-12-07T08:36:09Z",
   "counts": {
     "totalImages": 58,
     "totalVideos": 7,
@@ -10,7 +10,7 @@
     "linkedVideos": 6,
     "logos": 41,
     "logoBoards": 9,
-    "characters": 134,
+    "characters": 144,
     "characterBoards": 10,
     "byAct": {
       "1": 46,
@@ -3784,6 +3784,21 @@
       "added": "2026-12-07T07:32:01Z"
     },
     {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-hands-on-hips_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
       "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-hands-raised.jpg",
       "title": "Zosia Wisniewska - Pose: Hands Raised (Expansion)",
       "category": "character",
@@ -3827,6 +3842,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T07:32:01Z"
+    },
+    {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-neutral-standing_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, generated from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, wygenerowana z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
     },
     {
       "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-sitting-chair.jpg",
@@ -4144,6 +4174,21 @@
       "added": "2026-12-07T07:46:38Z"
     },
     {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-on-hips_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips, grease on hands. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach, smar na dloniach. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
       "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-raised.jpg",
       "title": "Kuba Nowak - Pose: Hands Raised (Expansion)",
       "category": "character",
@@ -4187,6 +4232,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T07:46:38Z"
+    },
+    {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-neutral-standing_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose with a single wrench, from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej z jednym kluczem, z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
     },
     {
       "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-sitting-chair.jpg",
@@ -4504,6 +4564,21 @@
       "added": "2026-12-07T07:46:38Z"
     },
     {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-on-hips_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips, cream tracksuit trousers with red side stripes. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach, kremowe spodnie dresu z czerwonymi paskami. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
       "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-raised.jpg",
       "title": "Mila Kowalczyk - Pose: Hands Raised (Expansion)",
       "category": "character",
@@ -4547,6 +4622,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T07:46:38Z"
+    },
+    {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-neutral-standing_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS WITH NOTE 2026-12-07: tracksuit trousers are fully crimson and braids extra long in this version (follows the v03 source; her hands-on-hips arcane keeps the cream trousers).",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu calkowicie karmazynowe, a warkocze bardzo dlugie (zgodnie ze zrodlem v03; wersja rece-na-biodrach zachowuje kremowe spodnie).",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
     },
     {
       "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-sitting-chair.jpg",
@@ -4849,6 +4939,21 @@
       "added": "2026-12-07T08:01:00Z"
     },
     {
+      "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-hands-on-hips_arcane.jpg",
+      "title": "Antek Zielinski - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Antek Zielinski - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "antek",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
       "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-hands-raised.jpg",
       "title": "Antek Zielinski - Pose: Hands Raised (Expansion)",
       "category": "character",
@@ -4877,6 +4982,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T08:01:00Z"
+    },
+    {
+      "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-neutral-standing_arcane.jpg",
+      "title": "Antek Zielinski - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Antek Zielinski - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07 (a shirt collar shows under the sweater, as in the v03 source).",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07 (kolnierz koszuli spod swetra, jak w zrodle v03).",
+      "variant": "expansion",
+      "character": "antek",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
     },
     {
       "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-sitting-chair.jpg",
@@ -5179,6 +5299,21 @@
       "added": "2026-12-07T08:24:37Z"
     },
     {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-hands-on-hips_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphone cord plugged into the cassette player (v03 source trait).",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kabel sluchawek wpiety w magnetofon (cecha zrodla v03).",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
       "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-hands-raised.jpg",
       "title": "Nina Sokolowska - Pose: Hands Raised (Expansion)",
       "category": "character",
@@ -5207,6 +5342,21 @@
       "width": 896,
       "height": 1200,
       "added": "2026-12-07T08:11:24Z"
+    },
+    {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-neutral-standing_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphone cord runs down to the cassette player and boots are lace-up in this version (v03 source traits).",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kabel sluchawek biegnie do magnetofonu, a buty sa sznurowane (cechy zrodla v03).",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 768,
+      "height": 1376,
+      "added": "2026-12-07T08:36:09Z"
     },
     {
       "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-sitting-chair.jpg",
@@ -5360,6 +5510,156 @@
     }
   ],
   "latest": [
+    {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-hands-on-hips_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-neutral-standing_arcane.jpg",
+      "title": "Zosia Wisniewska - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Zosia Wisniewska - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, generated from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, wygenerowana z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "zosia",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-on-hips_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips, grease on hands. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach, smar na dloniach. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-neutral-standing_arcane.jpg",
+      "title": "Kuba Nowak - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Kuba Nowak - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose with a single wrench, from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej z jednym kluczem, z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "kuba",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-on-hips_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips, cream tracksuit trousers with red side stripes. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach, kremowe spodnie dresu z czerwonymi paskami. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-neutral-standing_arcane.jpg",
+      "title": "Mila Kowalczyk - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Mila Kowalczyk - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS WITH NOTE 2026-12-07: tracksuit trousers are fully crimson and braids extra long in this version (follows the v03 source; her hands-on-hips arcane keeps the cream trousers).",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu calkowicie karmazynowe, a warkocze bardzo dlugie (zgodnie ze zrodlem v03; wersja rece-na-biodrach zachowuje kremowe spodnie).",
+      "variant": "expansion",
+      "character": "mila",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-hands-on-hips_arcane.jpg",
+      "title": "Antek Zielinski - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Antek Zielinski - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS 2026-12-07.",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS 2026-12-07.",
+      "variant": "expansion",
+      "character": "antek",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-neutral-standing_arcane.jpg",
+      "title": "Antek Zielinski - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Antek Zielinski - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07 (a shirt collar shows under the sweater, as in the v03 source).",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07 (kolnierz koszuli spod swetra, jak w zrodle v03).",
+      "variant": "expansion",
+      "character": "antek",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-hands-on-hips_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Hands on Hips (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: rece na biodrach (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphone cord plugged into the cassette player (v03 source trait).",
+      "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kabel sluchawek wpiety w magnetofon (cecha zrodla v03).",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 896,
+      "height": 1200,
+      "added": "2026-12-07T08:36:09Z"
+    },
+    {
+      "src": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-neutral-standing_arcane.jpg",
+      "title": "Nina Sokolowska - Pose: Neutral Standing (Arcane version)",
+      "category": "character",
+      "isBoard": false,
+      "title_pl": "Nina Sokolowska - poza: stanie neutralne (wersja arcane)",
+      "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphone cord runs down to the cassette player and boots are lace-up in this version (v03 source traits).",
+      "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kabel sluchawek biegnie do magnetofonu, a buty sa sznurowane (cechy zrodla v03).",
+      "variant": "expansion",
+      "character": "nina",
+      "group": "expansion-poses",
+      "width": 768,
+      "height": 1376,
+      "added": "2026-12-07T08:36:09Z"
+    },
     {
       "src": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-crouching.jpg",
       "title": "Zosia Wisniewska - Pose: Crouching (Expansion)",

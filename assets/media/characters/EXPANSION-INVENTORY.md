@@ -248,6 +248,25 @@ Stan poz (tusz 2D): Zosia 8, Kuba 8, Mila 8, Antek 8, Nina 5 (z 22). Po Ninie ha
 
 Wyrównanie zakończone: cała piątka po 8 poz. Rotacja (po 2/postać): Zosia 10, Kuba 10, Mila 10, Antek 8, Nina 8. Następne pozy rotacji: bending-over, leaning-forward.
 
+#### Batch 8 (2026-12-07) — poses: wersje ARCANE (dodatkowa wersja obok tuszu)
+
+Decyzja użytkownika: styl **Arcane / Fortiche Oil Painted (v03)** dokładamy jako **kolejną wersję** obok tuszu 2D (tusz kontynuujemy bez zmian). Źródła: portrety `*-v03-arcane-painted.png`. Nazwy: `..._pose-<slug>_arcane.jpg`. Kolejność jak w tuszu, po 2 pozy × 5 postaci na partię.
+
+| Plik | QC |
+|---|---|
+| Zosia neutral-standing arcane | ✅ PASS |
+| Kuba neutral-standing arcane | ✅ PASS |
+| Mila neutral-standing arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie, bardzo długie warkocze (cechy v03) |
+| Antek neutral-standing arcane | ✅ PASS |
+| Nina neutral-standing arcane | ⚠️ PASS Z UWAGĄ — kabel słuchawek, sznurowane buty (v03) |
+| Zosia hands-on-hips arcane | ✅ PASS |
+| Kuba hands-on-hips arcane | ✅ PASS |
+| Mila hands-on-hips arcane | ✅ PASS |
+| Antek hands-on-hips arcane | ✅ PASS |
+| Nina hands-on-hips arcane | ⚠️ PASS Z UWAGĄ — kabel wpięty w magnetofon (v03) |
+
+Stan arcane poz: po 2/22 dla każdej postaci. Następne: arms-crossed + hands-in-pockets (×5). Tusz bez zmian: 644 pending (Antek crouching pierwszy w kolejce tuszu).
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)

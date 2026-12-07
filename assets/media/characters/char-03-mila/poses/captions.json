@@ -88,5 +88,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_pose-neutral-standing_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Neutral Standing (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: stanie neutralne (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS WITH NOTE 2026-12-07: tracksuit trousers are fully crimson and braids extra long in this version (follows the v03 source; her hands-on-hips arcane keeps the cream trousers).",
+    "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu calkowicie karmazynowe, a warkocze bardzo dlugie (zgodnie ze zrodlem v03; wersja rece-na-biodrach zachowuje kremowe spodnie).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-hands-on-hips_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Hands on Hips (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: rece na biodrach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version, both hands on hips, cream tracksuit trousers with red side stripes. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach, kremowe spodnie dresu z czerwonymi paskami. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
   }
 }

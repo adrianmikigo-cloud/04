@@ -88,5 +88,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-neutral-standing_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Neutral Standing (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: stanie neutralne (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, generated from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, wygenerowana z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-hands-on-hips_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Hands on Hips (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: rece na biodrach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }

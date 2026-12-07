@@ -70,5 +70,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_pose-neutral-standing_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Neutral Standing (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: stanie neutralne (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphone cord runs down to the cassette player and boots are lace-up in this version (v03 source traits).",
+    "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kabel sluchawek biegnie do magnetofonu, a buty sa sznurowane (cechy zrodla v03).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-hands-on-hips_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Hands on Hips (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: rece na biodrach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphone cord plugged into the cassette player (v03 source trait).",
+    "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kabel sluchawek wpiety w magnetofon (cecha zrodla v03).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
   }
 }
