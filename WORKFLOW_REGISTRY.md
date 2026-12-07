@@ -13,6 +13,7 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | W-01 | Generowanie i publikacja grafik WARSAW FIVE | [`WORKFLOW.md`](WORKFLOW.md) | aktywny | Paczki grafik (akcje/lokalizacje/kadry), QC, build manifest, testy E2E, deploy Pages. |
 | W-02 | Testy animacji 2D/2.5D i publikacja odtwarzacza | [`ANIMATION_WORKFLOW.md`](ANIMATION_WORKFLOW.md) | aktywny | Kamera multiplane, separacja warstw, montaż, dźwięk, walidacja MP4, publikacja wideo. |
 | W-03 | Generowanie wallpaper Arcane / Fortiche | [`WALLPAPER_WORKFLOW.md`](WALLPAPER_WORKFLOW.md) | aktywny | Połączenie charactery × scenerie w stylu Arcane/Fortiche, nowe efekty atmosferyczne, upscale 1920px, logo, web-JPEG, galeria `wallpaper.html`, deploy Pages. |
+| W-04 | Generowanie ujec ze scenariusza | [`SCENARIO_SCENE_WORKFLOW.md`](SCENARIO_SCENE_WORKFLOW.md) | aktywny | Ujęcia scen z `SCENARIUSZ.md`/`SCENARIO.md` w identitety WARSAW FIVE (cinematic digital realism), rejestr w `project.json`, manifest, biblioteka `#library` i katalog, deploy Pages. |
 
 ---
 
@@ -30,6 +31,15 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 
 **Stan aktualny (W-03):** 70 kompozycji / 140 obrazów web w galerii `wallpaper.html`
 (master-PNG lokalnie w `praga-art/warsaw_map/wallpapers/`, nie w git).
+
+### W-04 — Ujęcia ze scenariusza
+
+| # | Data | Scena / odcinek | Liczba ujec | Wynik |
+|---|---|---|---|---|
+| 1 | 2026-12-07 | Bazowe ujęcia scen (Nocny tramwaj, Księga, Archiwum, Pięcioro przeciw panoramie, Pierwszy rysunek, Pod podwórkiem, Pokój map, …) | — | workflow utworzony i zarejestrowany; ujęcia generowane zgodnie z SCENARIUSZ.md |
+
+**Stan aktualny (W-04):** workflow aktywny, gotowy na serię ujec ze scenariusza. Ujęcia trafiają do `assets/img/scenes/` + `project.json` → biblioteka `#library` i katalog `catalog.html`.
+
 
 ---
 
