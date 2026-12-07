@@ -91,11 +91,11 @@
       ],
       "voice": "Fast, warm, apologises mid-sentence and then says the sharpest thing in the room.",
       "expression": {
-        "title": "Determination",
+        "title": "Laughter",
         "file": "characters/expressions/zosia-wisniewska-determination.png",
-        "note": "The set jaw she gets before she does something she has not told anyone about.",
-        "title_pl": "Determinacja",
-        "note_pl": "Zaciśnięta szczęka, którą ma na chwilę przed zrobieniem czegoś, o czym nikomu nie powiedziała."
+        "note": "Genuine joyful laughter — crinkled eyes, lifted freckled cheeks, paint smudges intact. Unified Ink-3D study from assets/media/characters/ink3d/.",
+        "title_pl": "Śmiech",
+        "note_pl": "Szczery, radosny śmiech — zmrużone oczy, uniesione piegowate policzki, plamki farby na miejscu. Ujednolicone studium Ink-3D z assets/media/characters/ink3d/."
       },
       "turnaround": {
         "title": "Four-view model sheet",

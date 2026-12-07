@@ -1,0 +1,47 @@
+{
+  "char-01-zosia_view-front_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: FRONT (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: FRONT (rozbudowa)",
+    "note": "New expansion turnaround in the canonical v01 Painterly Ink 2D style, generated only from assets/media/characters/ references (char-01-zosia-v01 + ink3d fullbody). Complete silhouette head to boots, neutral stance. QC PASS 2026-12-06.",
+    "note_pl": "Nowy turnaround rozbudowy w kanonicznym stylu v01 Malarski tusz 2D, wygenerowany wylacznie z referencji assets/media/characters/ (char-01-zosia-v01 + ink3d fullbody). Pelna sylwetka od czapki do butow, pozycja neutralna. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_view-back_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: BACK (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: BACK / tyl (rozbudowa)",
+    "note": "Back view: mustard beanie crown, copper curls over denim jacket back seams, diagonal satchel strap, sketchbook at side, paint jeans back pockets, brown boots. QC PASS 2026-12-06.",
+    "note_pl": "Widok od tylu: korona musztardowej czapki, rude loki na szwach katany, pasek torby na skos, szkicownik przy boku, tylne kieszenie jeansow, brazowe buty. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_view-left-profile_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: LEFT PROFILE (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: LEWY PROFIL (rozbudowa)",
+    "note": "Strict left profile (character faces left edge of frame), complete silhouette to boot soles. QC PASS 2026-12-06.",
+    "note_pl": "Scisly lewy profil (postac zwrocona do lewej krawedzi kadru), pelna sylwetka do podeszw butow. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_view-right-profile_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: RIGHT PROFILE (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: PRAWY PROFIL (rozbudowa)",
+    "note": "Strict right profile (character faces right edge of frame), complete silhouette to boot soles. QC PASS 2026-12-06.",
+    "note_pl": "Scisly prawy profil (postac zwrocona do prawej krawedzi kadru), pelna sylwetka do podeszw butow. QC PASS 2026-12-06.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_turnaround-4views_board.jpg": {
+    "title": "Zosia Wisniewska - Turnaround Board 4 Views (Expansion)",
+    "title_pl": "Zosia Wisniewska - plansza turnaround 4 widoki (rozbudowa)",
+    "note": "Contact board assembled 2026-12-06 from the four new full-body views above (front / back / left profile / right profile). Assembly only - no new drawing.",
+    "note_pl": "Plansza zlozona 2026-12-06 z czterech nowych widokow pelnego ciala powyzej (front / tyl / lewy profil / prawy profil). Wylacznie zlozenie - bez nowej grafiki.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  }
+}

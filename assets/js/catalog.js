@@ -405,7 +405,81 @@ function codeFor(item) {
   return '';
 }
 
+/* Unified character art — single source of truth: assets/media/characters/.
+   Main-five keys (portraits/full-body/turnarounds/expressions) resolve ONLY
+   there (v01 Painterly Ink portraits + expansion full-body views + boards),
+   never to assets/img/characters/. Sheets/extras keys without a unified
+   equivalent resolve to the unified portrait and are then de-duplicated
+   against the manifest-sourced character items (seen-set in buildDataset). */
+const CHAR_ART = {
+  'zosia-wisniewska': {
+    portrait: 'assets/media/characters/char-01-zosia-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_turnaround-4views_board.jpg',
+    expression: 'assets/media/characters/ink3d/ink3d-01-zosia-expr-laugh.jpg',
+  },
+  'kuba-nowak': {
+    portrait: 'assets/media/characters/char-02-kuba-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_turnaround-4views_board.jpg',
+  },
+  'mila-kowalczyk': {
+    portrait: 'assets/media/characters/char-03-mila-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-03-mila/full_body/char-03-mila_turnaround-4views_board.jpg',
+  },
+  'antek-zielinski': {
+    portrait: 'assets/media/characters/char-04-antek-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-04-antek/full_body/char-04-antek_turnaround-4views_board.jpg',
+  },
+  'nina-sokolowska': {
+    portrait: 'assets/media/characters/char-05-nina-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-05-nina/full_body/char-05-nina_turnaround-4views_board.jpg',
+  },
+};
+const CHAR_DIMS = {
+  portrait: [896, 1200], fullbody: [896, 1200], back: [896, 1200],
+  left: [896, 1200], right: [896, 1200], turnaround: [3084, 1070], expression: [896, 1200],
+};
+function unifiedCharPath(relFile) {
+  const m = /^characters\/(portraits|full-body|turnarounds|expressions|poses|expressions-sheets|extras|views)\/(.+)$/.exec(relFile);
+  if (!m) return null;
+  const slug = Object.keys(CHAR_ART).find((s) => m[2].startsWith(s));
+  if (!slug) return null;
+  const map = CHAR_ART[slug];
+  let kind = 'portrait';
+  if (m[1] === 'full-body') kind = 'fullbody';
+  else if (m[1] === 'turnarounds') kind = 'turnaround';
+  else if (m[1] === 'expressions' && map.expression) kind = 'expression';
+  else if (m[1] === 'views') {
+    if (m[2].endsWith('-back.png')) kind = 'back';
+    else if (m[2].endsWith('-left.png')) kind = 'left';
+    else if (m[2].endsWith('-right.png')) kind = 'right';
+  }
+  const dims = CHAR_DIMS[kind] || [896, 1200];
+  return { src: map[kind] || map.portrait, width: dims[0], height: dims[1] };
+}
+
 function imgPaths(relFile) {
+  const uni = unifiedCharPath(relFile);
+  if (uni) return { src: uni.src, display: uni.src, thumb: uni.src, thumb2x: uni.src, width: uni.width, height: uni.height };
   const m = IMG_MANIFEST[relFile] || {};
   const orig = 'assets/img/' + relFile;
   const webp = m.webp || orig;
@@ -682,30 +756,18 @@ function buildDataset() {
     pushCore(`characters/full-body/${slug}-full-body.png`, {
       title: `${c.name} — Full body`, title_pl: `${c.name} — Cała sylwetka`, note: c.epithet || c.role, note_pl: c.epithet_pl || c.role_pl, kindKey: 'kind.character', characters: [c.id],
     });
-    if (c.expression?.file) pushCore(c.expression.file, {
+    if (c.expression?.file && CHAR_ART[slug]?.expression) pushCore(c.expression.file, {
       title: `${c.name} — ${c.expression.title}`, title_pl: `${c.name} — ${c.expression.title_pl || c.expression.title}`, note: c.expression.note, note_pl: c.expression.note_pl, kindKey: 'kind.character', characters: [c.id],
     });
     if (c.turnaround?.file) pushCore(c.turnaround.file, {
       title: `${c.name} — Model sheet`, title_pl: `${c.name} — Arkusz obrotowy`, note: c.role, note_pl: c.role_pl, kindKey: 'kind.character', characters: [c.id],
     });
-    if (c.sheets?.poses?.file) pushCore(c.sheets.poses.file, {
-      title: `${c.name} — Pose sheet`, title_pl: `${c.name} — Arkusz póz`, note: c.sheets.poses.note, note_pl: c.sheets.poses.note_pl, kindKey: 'kind.character', characters: [c.id],
-    });
-    if (c.sheets?.expressions?.file) pushCore(c.sheets.expressions.file, {
-      title: `${c.name} — Expression sheet`, title_pl: `${c.name} — Arkusz min`, note: c.sheets.expressions.note, note_pl: c.sheets.expressions.note_pl, kindKey: 'kind.character', characters: [c.id],
-    });
-    (c.extras || []).forEach((ex) => pushCore(ex.file, {
-      title: `${c.name} — ${ex.title}`, title_pl: `${c.name} — ${ex.title_pl || ex.title}`, note: ex.title, note_pl: ex.title_pl || ex.title, kindKey: 'kind.extra', characters: [c.id],
-    }));
+    // Pose/expression sheets and img extras: no unified equivalent in
+    // assets/media/characters/ yet — omitted. The unified back/profile
+    // expansion views reach the catalog via media-manifest auto items.
   });
-  (PROJECT.groupArt || []).forEach((g) => pushCore(g.file, {
-    title: g.title || 'Group art', title_pl: g.title_pl || g.title || 'Kadr grupowy',
-    note: g.note || g.title || '', note_pl: g.note_pl || g.note || g.title_pl || g.title || '',
-    kindKey: 'kind.extra',
-  }));
-  (PROJECT.supporting || []).forEach((s) => pushCore(s.file, {
-    title: s.name, title_pl: s.name, note: `${s.role} · ${s.logline || ''}`, note_pl: `${s.role_pl || s.role} · ${s.logline_pl || s.logline || ''}`, kindKey: 'kind.support', characters: [s.id],
-  }));
+  // groupArt + supporting cast: no unified art in assets/media/characters/ — omitted
+  // from the image catalog (supporting names still appear as cast text via CHAR_MAP).
   (PROJECT.props || []).forEach((p) => pushCore(p.file, {
     title: p.title, title_pl: p.title_pl, note: p.note, note_pl: p.note_pl, kindKey: 'kind.prop',
   }));

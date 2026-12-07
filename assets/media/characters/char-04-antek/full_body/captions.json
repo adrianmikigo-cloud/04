@@ -1,0 +1,47 @@
+{
+  "char-04-antek_view-front_fullbody.jpg": {
+    "title": "Antek Zielinski - Full Body: FRONT (Expansion)",
+    "title_pl": "Antek Zielinski - pelna sylwetka: FRONT (rozbudowa)",
+    "note": "Front view, shorter younger proportions: round glasses, yellow pencil behind ear, navy sherpa parka over green sweater, olive backpack with map tubes, folded map at side. Footwear completed conservatively (brown shoes) because source crops below knees. QC PASS 2026-12-07.",
+    "note_pl": "Widok front, nizsze mlodsze proporcje: okragle okulary, zolty olowek za uchem, granatowa parka z kozuszkiem na zielonym swetrze, oliwkowy plecak z tubami map, zlozona mapa przy boku. Obuwie uzupelnione zachowawczo (brazowe buty), bo zrodlo kadruje ponizej kolan. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_view-back_fullbody.jpg": {
+    "title": "Antek Zielinski - Full Body: BACK (Expansion)",
+    "title_pl": "Antek Zielinski - pelna sylwetka: BACK / tyl (rozbudowa)",
+    "note": "Back view: sherpa-lined hood, oversized olive backpack with two rolled map tubes, parka back, tan trousers. QC PASS 2026-12-07 (minor: map held unfolded here vs folded in front view).",
+    "note_pl": "Widok od tylu: kaptur z kozuszkiem, duzy oliwkowy plecak z dwiema tubami map, tyl parki, beżowe spodnie. QC PASS 2026-12-07 (drobiazg: tu mapa rozlozona w dloni, we froncie zlozona).",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_view-left-profile_fullbody.jpg": {
+    "title": "Antek Zielinski - Full Body: LEFT PROFILE (Expansion)",
+    "title_pl": "Antek Zielinski - pelna sylwetka: LEWY PROFIL (rozbudowa)",
+    "note": "Strict left profile (faces left edge of frame), backpack and map tubes in silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Scisly lewy profil (zwrocony do lewej krawedzi kadru), plecak i tuby map w sylwetce. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_view-right-profile_fullbody.jpg": {
+    "title": "Antek Zielinski - Full Body: RIGHT PROFILE (Expansion)",
+    "title_pl": "Antek Zielinski - pelna sylwetka: PRAWY PROFIL (rozbudowa)",
+    "note": "Strict right profile (faces right edge of frame). QC PASS 2026-12-07.",
+    "note_pl": "Scisly prawy profil (zwrocony do prawej krawedzi kadru). QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_turnaround-4views_board.jpg": {
+    "title": "Antek Zielinski - Turnaround Board 4 Views (Expansion)",
+    "title_pl": "Antek Zielinski - plansza turnaround 4 widoki (rozbudowa)",
+    "note": "Contact board assembled 2026-12-07 from the four new full-body views. Assembly only - no new drawing.",
+    "note_pl": "Plansza zlozona 2026-12-07 z czterech nowych widokow pelnego ciala. Wylacznie zlozenie - bez nowej grafiki.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "antek"
+  }
+}

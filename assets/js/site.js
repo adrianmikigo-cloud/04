@@ -7,6 +7,83 @@
 const IMG = 'assets/img/';
 const THUMBS = 'assets/thumbs/';
 
+/* Unified character art — single source of truth: assets/media/characters/.
+   Main-five imagery (portrait, full body, back/profiles, turnaround board,
+   Zosia's expression) resolves ONLY there (v01 Painterly Ink portraits +
+   expansion full-body views), never to assets/img/characters/. Keys that
+   have no unified equivalent (pose/expression sheets, extras) fall back to
+   the unified portrait via unifiedCharArt(), and their blocks are hidden
+   in the renderers below. */
+const CHAR_ART = {
+  'zosia-wisniewska': {
+    portrait: 'assets/media/characters/char-01-zosia-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-01-zosia/full_body/char-01-zosia_turnaround-4views_board.jpg',
+    expression: 'assets/media/characters/ink3d/ink3d-01-zosia-expr-laugh.jpg',
+  },
+  'kuba-nowak': {
+    portrait: 'assets/media/characters/char-02-kuba-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-02-kuba/full_body/char-02-kuba_turnaround-4views_board.jpg',
+  },
+  'mila-kowalczyk': {
+    portrait: 'assets/media/characters/char-03-mila-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-03-mila/full_body/char-03-mila_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-03-mila/full_body/char-03-mila_turnaround-4views_board.jpg',
+  },
+  'antek-zielinski': {
+    portrait: 'assets/media/characters/char-04-antek-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-04-antek/full_body/char-04-antek_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-04-antek/full_body/char-04-antek_turnaround-4views_board.jpg',
+  },
+  'nina-sokolowska': {
+    portrait: 'assets/media/characters/char-05-nina-v01-painterly-ink.png',
+    fullbody: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-front_fullbody.jpg',
+    back: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-back_fullbody.jpg',
+    left: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-left-profile_fullbody.jpg',
+    right: 'assets/media/characters/char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg',
+    turnaround: 'assets/media/characters/char-05-nina/full_body/char-05-nina_turnaround-4views_board.jpg',
+  },
+};
+const CHAR_DIMS = {
+  portrait: [896, 1200], fullbody: [896, 1200], back: [896, 1200],
+  left: [896, 1200], right: [896, 1200], turnaround: [3084, 1070], expression: [896, 1200],
+};
+function unifiedFor(c) {
+  return (c && CHAR_ART[c.slug || c.id]) || null;
+}
+function unifiedCharArt(key) {
+  const m = /^characters\/(portraits|full-body|turnarounds|expressions|poses|expressions-sheets|extras|views)\/(.+)$/.exec(key);
+  if (!m) return null;
+  const slug = Object.keys(CHAR_ART).find((s) => m[2].startsWith(s));
+  if (!slug) return null;
+  const map = CHAR_ART[slug];
+  let kind = 'portrait';
+  if (m[1] === 'full-body') kind = 'fullbody';
+  else if (m[1] === 'turnarounds') kind = 'turnaround';
+  else if (m[1] === 'expressions' && map.expression) kind = 'expression';
+  else if (m[1] === 'views') {
+    if (m[2].endsWith('-back.png')) kind = 'back';
+    else if (m[2].endsWith('-left.png')) kind = 'left';
+    else if (m[2].endsWith('-right.png')) kind = 'right';
+  }
+  const src = map[kind] || map.portrait;
+  const dims = CHAR_DIMS[kind] || [896, 1200];
+  return { src, thumb: src, thumb2x: src, webp: src, width: dims[0], height: dims[1], direct: true };
+}
+
 /** @type {any} */
 let DATA = null;
 /** @type {Record<string, {thumb:string,thumb2x:string,webp:string,width:number,height:number}>} */
@@ -28,6 +105,8 @@ const esc = (value) =>
 /** Resolve an image key (e.g. "scenes/foo.png") to its derivatives. */
 function art(key) {
   const clean = String(key).replace(/^assets\/img\//, '');
+  const unified = unifiedCharArt(clean);
+  if (unified) return unified;
   const m = MANIFEST[clean];
   const base = clean.replace(/\.png$/i, '');
   const fallback = {
@@ -50,6 +129,9 @@ function art(key) {
  */
 function picture(key, { alt = '', sizes = '100vw', loading = 'lazy', cls = '', priority = false } = {}) {
   const a = art(key);
+  if (a.direct) {
+    return `<img src="${a.src}" width="${a.width || 896}" height="${a.height || 1200}" alt="${esc(alt)}" loading="${priority ? 'eager' : loading}" decoding="async"${cls ? ` class="${cls}"` : ''} data-full="${a.src}">`;
+  }
   const w = a.width || 1600;
   const h = a.height || 900;
   const srcset = `${a.thumb} 720w, ${a.thumb2x} 1400w`;
@@ -236,6 +318,10 @@ const UI = {
     "char.turnaroundAria": "View the {name} four-view model sheet full size",
     "char.sheetAria": "View {name} — {label} full size",
     "char.extras": "More frames",
+    "char.moreViews": "More views",
+    "char.viewBack": "Back view",
+    "char.viewLeft": "Left profile",
+    "char.viewRight": "Right profile",
     "alt.portraitOf": "Portrait of",
     "alt.characterPortrait": "Character portrait of",
     "alt.viewFull": "View {name} full size",
@@ -456,6 +542,10 @@ const UI = {
     "char.turnaroundAria": "Zobacz planszę modelu {name} (cztery widoki) w pełnym rozmiarze",
     "char.sheetAria": "Zobacz {name} — {label} w pełnym rozmiarze",
     "char.extras": "Więcej kadrów",
+    "char.moreViews": "Więcej widoków",
+    "char.viewBack": "Widok od tyłu",
+    "char.viewLeft": "Lewy profil",
+    "char.viewRight": "Prawy profil",
     "alt.portraitOf": "Portret",
     "alt.characterPortrait": "Portret postaci",
     "alt.viewFull": "Zobacz {name} w pełnym rozmiarze",
@@ -640,7 +730,7 @@ function renderOverview() {
     [t('ov.locations'), DATA.locations.length],
     [t('ov.scenes'), DATA.scenes.filter((s) => !s.pending).length],
     [t('ov.backgrounds'), DATA.backgrounds.length],
-    [t('ov.expressions'), DATA.characters.filter((c) => c.expression).length],
+    [t('ov.expressions'), DATA.characters.filter((c) => unifiedFor(c)?.expression).length],
     [t('ov.props'), (DATA.props || []).length],
     [t('ov.vehicles'), (DATA.vehicles || []).length],
     [t('ov.styles'), DATA.styles.length],
@@ -735,7 +825,7 @@ function renderCharacters() {
           <p class="profile-epithet">${esc(c.epithet)}</p>
           <p class="profile-bio">${esc(c.bio)}</p>
           ${
-            c.expression
+            c.expression && unifiedFor(c)?.expression
               ? `<div class="expression-block">
                    <div class="expression-media" data-art="expression:${esc(c.id)}" tabindex="0" role="button"
                      aria-label="${esc(t('alt.viewFull', { name: c.name + ' — ' + c.expression.title }))}">
@@ -767,35 +857,35 @@ function renderCharacters() {
 
 /** One wide sheet (poses / expression grid) as a clickable block. */
 function sheetBlock(c, kind, label) {
-  const sheet = c.sheets && c.sheets[kind];
-  if (!sheet) return '';
-  return `<div class="sheet-block">
-      <p class="sheet-label">${esc(label)}</p>
-      <div class="sheet-media" data-art="sheet:${esc(c.id)}:${kind}" tabindex="0" role="button"
-        aria-label="${esc(t('char.sheetAria', { name: c.name, label }))}">
-        ${fill(sheet.file, {
-          alt: c.name + ' — ' + label.toLowerCase(),
-          sizes: '(max-width: 900px) 92vw, 40vw',
-        })}
-      </div>
-      <p class="sheet-note">${esc(sheet.note)}</p>
-    </div>`;
+  // Unified character art only: pose/expression sheets have no equivalent in
+  // assets/media/characters/ yet, so nothing is rendered here (never fall
+  // back to assets/img/characters/). Sheets return once generated there.
+  void c; void kind; void label;
+  return '';
 }
 
 function extrasBlock(c) {
-  const extras = c.extras || [];
-  if (!extras.length) return '';
-  const items = extras
+  // Unified expansion views (assets/media/characters/<id>/full_body/) shown
+  // in place of the old assets/img extras, which have no unified equivalent.
+  const uni = unifiedFor(c);
+  if (!uni) return '';
+  const slug = c.slug || c.id;
+  const views = [
+    { key: `characters/views/${slug}-back.png`, label: t('char.viewBack') },
+    { key: `characters/views/${slug}-left.png`, label: t('char.viewLeft') },
+    { key: `characters/views/${slug}-right.png`, label: t('char.viewRight') },
+  ];
+  const items = views
     .map((x, i) => `<figure class="extras-item">
       <div class="extras-media" data-art="extra:${esc(c.id)}:${i}" tabindex="0" role="button"
-        aria-label="${esc(t('alt.viewFull', { name: c.name + ' — ' + x.title }))}">
-        ${fill(x.file, { alt: c.name + ' — ' + x.title, sizes: '(max-width: 720px) 45vw, 18vw' })}
+        aria-label="${esc(t('alt.viewFull', { name: c.name + ' — ' + x.label }))}">
+        ${fill(x.key, { alt: c.name + ' — ' + x.label, sizes: '(max-width: 720px) 45vw, 18vw' })}
       </div>
-      <figcaption>${esc(x.title)}</figcaption>
+      <figcaption>${esc(x.label)}</figcaption>
     </figure>`)
     .join('');
   return `<div class="extras-block">
-    <p class="extras-title">${t('char.extras')}</p>
+    <p class="extras-title">${t('char.moreViews')}</p>
     <div class="extras-grid">${items}</div>
   </div>`;
 }
@@ -805,13 +895,7 @@ function renderSupport() {
   if (!grid || !DATA.supporting) return;
   grid.innerHTML = DATA.supporting
     .map((c) => `<article class="support-card reveal">
-        <div class="support-media" data-art="support:${esc(c.id)}" tabindex="0" role="button"
-          aria-label="${esc(t('char.portraitAria', { name: c.name }))}">
-          ${fill(c.file, {
-            alt: t('alt.portraitOf') + ' ' + c.name,
-            sizes: '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw',
-          })}
-        </div>
+        <div class="support-media support-monogram" aria-hidden="true"><span>${esc(c.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span></div>
         <div class="support-body">
           <p class="support-index">${esc(c.district)} · ${esc(c.age)}</p>
           <h3 class="support-name">${esc(c.name)}</h3>
@@ -1789,10 +1873,9 @@ function buildIndex() {
   DATA.characters.forEach((c) => {
     push('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role + ' · ' + c.epithet, 'Characters');
     push('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters');
-    if (c.expression) push(c.expression.file, c.name + ' — ' + c.expression.title, t('gal.exprCaption', { note: c.expression.note }), 'Characters');
+    if (c.expression && unifiedFor(c)?.expression) push(c.expression.file, c.name + ' — ' + c.expression.title, t('gal.exprCaption', { note: c.expression.note }), 'Characters');
     if (c.turnaround) push(c.turnaround.file, c.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters');
-    if (c.sheets && c.sheets.poses) push(c.sheets.poses.file, c.name + ' — ' + t('gal.poseSheet'), t('gal.posesCaption', { note: c.sheets.poses.note }), 'Characters');
-    if (c.sheets && c.sheets.expressions) push(c.sheets.expressions.file, c.name + ' — ' + t('gal.exprSheet'), t('gal.exprsCaption', { note: c.sheets.expressions.note }), 'Characters');
+    // Pose/expression sheets: no unified equivalent in assets/media/characters/ yet — omitted.
   });
   DATA.locations.forEach((l) => push(l.file, l.name, l.district + ' · ' + l.role + (l.text ? ' — ' + l.text : ''), 'Locations'));
   DATA.scenes.filter((s) => !s.pending).forEach((s) => {
@@ -1810,9 +1893,12 @@ function buildIndex() {
   DATA.reference.forEach((i) => push(i.file || 'reference/' + i.id + '.png', i.title, i.source || i.note, 'Reference'));
   (DATA.props || []).forEach((i) => push(i.file, i.title, i.note, 'Props'));
   (DATA.vehicles || []).forEach((i) => push(i.file, i.title, i.role, 'Vehicles'));
-  (DATA.supporting || []).forEach((i) => push(i.file, i.name, i.role + ' · ' + i.logline, 'Cast'));
-  DATA.characters.forEach((c) => (c.extras || []).forEach((x) => push(x.file, c.name + ' — ' + x.title, x.title, 'Extras')));
-  (DATA.groupArt || []).forEach((x) => push(x.file, x.title, x.title, 'Extras'));
+  DATA.characters.forEach((c) => {
+    const slug = c.slug || c.id;
+    push(`characters/views/${slug}-back.png`, c.name + ' — ' + t('char.viewBack'), t('char.fullBodyTag'), 'Characters');
+    push(`characters/views/${slug}-left.png`, c.name + ' — ' + t('char.viewLeft'), t('char.fullBodyTag'), 'Characters');
+    push(`characters/views/${slug}-right.png`, c.name + ' — ' + t('char.viewRight'), t('char.fullBodyTag'), 'Characters');
+  });
   if (DATA.poster) push(DATA.poster.file, DATA.poster.title, DATA.poster.note, 'Cover');
   push('cover/key-art-warsaw-dusk.png', t('gal.keyArtTitle'), t('gal.keyArtCaption'), 'Cover');
   return out;
@@ -2017,6 +2103,7 @@ function scenePack(s) {
   const cast = (s.characters || [])
     .map((id) => byId[id])
     .filter(Boolean)
+    .filter((c) => DATA.characters.some((x) => x.id === c.id))
     .map((c) => entry(
       'characters/portraits/' + (c.slug || c.id) + '-portrait.png',
       c.name + ' — ' + t('char.portraitTag'),
@@ -2067,7 +2154,7 @@ function collectionFor(token) {
       index: 1,
     };
   }
-  if (kind === 'expression' && c && c.expression) {
+  if (kind === 'expression' && c && c.expression && unifiedFor(c)?.expression) {
     const items = [
       entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role, 'Characters'),
       entry(c.expression.file, c.name + ' — ' + c.expression.title, t('gal.exprCaption', { note: c.expression.note }), 'Characters'),
@@ -2090,16 +2177,27 @@ function collectionFor(token) {
       entry('characters/portraits/' + (c.slug || c.id) + '-portrait.png', c.name + ' — ' + t('char.portraitTag'), c.role, 'Characters'),
       entry('characters/full-body/' + (c.slug || c.id) + '-full-body.png', c.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
     ];
-    if (c.expression) items.push(entry(c.expression.file, c.name + ' — ' + c.expression.title, t('char.exprSheet'), 'Characters'));
+    if (c.expression && unifiedFor(c)?.expression) items.push(entry(c.expression.file, c.name + ' — ' + c.expression.title, t('char.exprSheet'), 'Characters'));
+    const uslug = c.slug || c.id;
+    items.push(entry(`characters/views/${uslug}-back.png`, c.name + ' — ' + t('char.viewBack'), t('char.fullBodyTag'), 'Characters'));
+    items.push(entry(`characters/views/${uslug}-left.png`, c.name + ' — ' + t('char.viewLeft'), t('char.fullBodyTag'), 'Characters'));
+    items.push(entry(`characters/views/${uslug}-right.png`, c.name + ' — ' + t('char.viewRight'), t('char.fullBodyTag'), 'Characters'));
     items.push(entry(c.turnaround.file, c.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters'));
     return { items, index: items.length - 1 };
   }
   const extraMatch = token.match(/^extra:([^:]+):(\d+)$/);
   if (extraMatch) {
     const ec = DATA.characters.find((x) => x.id === extraMatch[1]);
-    if (ec && ec.extras && ec.extras.length) {
-      const items = ec.extras.map((x) => entry(x.file, ec.name + ' — ' + x.title, x.title, 'Extras'));
-      return { items, index: Math.min(Number(extraMatch[2]) || 0, items.length - 1) };
+    if (ec && unifiedFor(ec)) {
+      const eslug = ec.slug || ec.id;
+      const items = [
+        entry('characters/portraits/' + eslug + '-portrait.png', ec.name + ' — ' + t('char.portraitTag'), ec.role, 'Characters'),
+        entry('characters/full-body/' + eslug + '-full-body.png', ec.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
+        entry(`characters/views/${eslug}-back.png`, ec.name + ' — ' + t('char.viewBack'), t('char.fullBodyTag'), 'Characters'),
+        entry(`characters/views/${eslug}-left.png`, ec.name + ' — ' + t('char.viewLeft'), t('char.fullBodyTag'), 'Characters'),
+        entry(`characters/views/${eslug}-right.png`, ec.name + ' — ' + t('char.viewRight'), t('char.fullBodyTag'), 'Characters'),
+      ];
+      return { items, index: Math.min(Number(extraMatch[2]) || 0, 2) + 2 };
     }
   }
   const sheetMatch = token.match(/^sheet:([^:]+):(poses|expressions)$/);
@@ -2111,7 +2209,7 @@ function collectionFor(token) {
         entry('characters/portraits/' + slug + '-portrait.png', sc2.name + ' — ' + t('char.portraitTag'), sc2.role, 'Characters'),
         entry('characters/full-body/' + slug + '-full-body.png', sc2.name + ' — ' + t('char.fullBodyTag'), t('gal.charCaption'), 'Characters'),
       ];
-      if (sc2.expression) items.push(entry(sc2.expression.file, sc2.name + ' — ' + sc2.expression.title, t('char.exprSheet'), 'Characters'));
+      if (sc2.expression && unifiedFor(sc2)?.expression) items.push(entry(sc2.expression.file, sc2.name + ' — ' + sc2.expression.title, t('char.exprSheet'), 'Characters'));
       if (sc2.turnaround) items.push(entry(sc2.turnaround.file, sc2.name + ' — ' + t('gal.modelSheet'), t('gal.turnaroundCaption'), 'Characters'));
       const wanted = sc2.sheets[sheetMatch[2]];
       items.push(entry(wanted.file, sc2.name + ' — ' + (sheetMatch[2] === 'poses' ? t('gal.poseSheet') : t('gal.exprSheet')), wanted.note, 'Characters'));
@@ -2121,10 +2219,10 @@ function collectionFor(token) {
   const sp = (DATA.supporting || []).find((x) => x.id === id);
   const bg = (DATA.backgrounds || []).find((x) => x.id === id);
   const st = (DATA.styles || []).find((x) => x.id === id);
-  if (kind === 'support' && sp) {
-    const items = DATA.supporting.map((x) => entry(x.file, x.name, x.role + ' · ' + x.logline, 'Cast'));
-    return { items, index: DATA.supporting.indexOf(sp) };
-  }
+  // 'support' tokens are no longer generated: supporting cast cards are
+  // text-only (monograms), because no unified art exists for them in
+  // assets/media/characters/. `sp` intentionally unused.
+  void sp;
   if (kind === 'location' && loc) {
     const items = DATA.locations.map((x) => entry(x.file, x.name, x.district + ' · ' + x.role + (x.text ? ' — ' + x.text : ''), 'Locations'));
     return { items, index: DATA.locations.indexOf(loc) };

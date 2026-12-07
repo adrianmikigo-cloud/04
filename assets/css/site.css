@@ -2716,6 +2716,18 @@ picture {
   transition: transform 0.7s var(--ease-out);
 }
 
+/* Text-only supporting cards: no unified art in assets/media/characters/ yet. */
+.support-monogram {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  cursor: default;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted, #9fb0bd);
+}
+
 .support-card:hover .support-media img {
   transform: scale(1.04);
 }
