@@ -190,6 +190,7 @@ Krótki zapis poleceń, które ukształtowały obecne prompty (pełna dokumentac
 | 2026-12-06 | Testy 01–04 | Autonomiczny wybór spójnych scen z istniejących plansz, animacja 2D/2.5D bez generowania nowych kadrów AI, muzyka + foley, pełny raport po polsku, strona z odtwarzaczem i publikacja na GitHub Pages | **A1, A3, A4, A5** + reguły końcowe w `ANIMATION_WORKFLOW.md` |
 | 2026-12-06 | Test 04 → publikacja w katalogu | Każdy gotowy test ma trafiać także jako film z posterem do katalogu (`assets/media/acts/`, manifest) | `WORKFLOW.md` §8a + krok katalogowy we wszystkich promptach A1–A6 |
 | 2026-12-06 | **Test 05 — „Warszawa w świetle”** (PR #32) | *„podobne film ale sam efekty zoom i przejscia, wybierz ciekawe zdjecia zeby byl dobry efekt wizualny, fabula nie warzna”* | **A2** (czysty pokaz zoomów i 9 przejść w rytmie 90 BPM) oraz **A6** (hybryda z głębią 2.5D) |
+| 2026-12-07 | **Test 06 — „Keyframe Cinema”** | *„zbuduj z key frame ciekawe przejscia z zoom i przejsciem bocznym, generalnie efekt filmowy i wchodzacy tekst z czcionka pisana”* | **A2** (kinematyczny pokaz z istniejących keyframe'ów postaci: Ken Burns zoom-in/out + pany boczne + wchodzący tekst pisany czcionką Kalam; twarde klatki zamiast xfade, który jest niewykonalny na 2 coreach sandboxa) |
 | 2026-12-06 | Rejestr promptów (PR #33) | *„zapisuj wszystkie wazne promnty w odzielnym pliku”* | Utworzenie **`PROMPTY.md`** i stała zasada dopisywania każdego ważnego promptu przed zamknięciem PR |
 
 ---
