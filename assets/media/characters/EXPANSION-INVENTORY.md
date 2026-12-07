@@ -318,6 +318,23 @@ Stan arcane poz: po 6/22 dla każdej postaci. Następne: sitting-chair + sitting
 
 Stan arcane poz: po 8/22 dla każdej postaci. Następne: crouching + kneeling (×5).
 
+#### Batch 12 (2026-12-07) — poses ARCANE: crouching + kneeling (×5) = 10/postać
+
+| Plik | QC |
+|---|---|
+| Zosia crouching arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa, torba na podłodze |
+| Zosia kneeling arcane | ⚠️ PASS Z UWAGĄ — jedno kolano, szkicownik na podłodze |
+| Kuba crouching arcane | ✅ PASS |
+| Kuba kneeling arcane | ✅ PASS |
+| Mila crouching arcane | ✅ PASS |
+| Mila kneeling arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek crouching arcane | ✅ PASS |
+| Antek kneeling arcane | ✅ PASS |
+| Nina crouching arcane | ✅ PASS |
+| Nina kneeling arcane | ✅ PASS |
+
+Stan arcane poz: po 10/22 dla każdej postaci. Następne: bending-over + leaning-forward (×5).
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)

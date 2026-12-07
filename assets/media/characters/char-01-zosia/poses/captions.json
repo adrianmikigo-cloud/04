@@ -160,5 +160,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-crouching_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Crouching (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: kucanie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: wears the denim jacket with pins; messenger bag rests on the ground beside her.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: ma kurtke jeansowa z przypinkami; torba-listonoszka lezy na podlodze obok niej.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-kneeling_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Kneeling (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: kleczenie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: one-knee kneel instead of both knees; sketchbook and pencil on the floor; denim jacket and messenger bag.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kleczenie na jednym kolanie zamiast na obu; szkicownik i ołówek na podlodze; kurtka jeansowa i torba-listonoszka.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }
