@@ -11,6 +11,7 @@ import { SAVE_KEY } from '../cinematic/js/engines/state-engine.js';
 import { canDeduce, getFoundEvidence } from '../cinematic/js/engines/evidence-engine.js';
 import { resolveDialogue } from '../cinematic/js/engines/dialogue-engine.js';
 import { canChoose } from '../cinematic/js/engines/choice-engine.js';
+import { AudioEngine } from '../cinematic/js/engines/audio-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -21,6 +22,18 @@ test('all referenced scene, portrait, and audio assets exist', () => {
     if (mission.audio) checkAudio(mission.audio);
     for (const scene of mission.scenes) { checkImage(scene.image); if(scene.video) assert.ok(fs.existsSync(path.join('assets/media/acts',scene.video)), `missing video ${scene.video}`); }
   }
+});
+test('narration playback starts, resumes without rewinding, and can be toggled off', async () => {
+  const audio={paused:true,currentTime:0,src:'',playCount:0,play(){this.paused=false;this.playCount++;return Promise.resolve();},pause(){this.paused=true;},removeAttribute(){this.src='';},load(){}};
+  const engine=new AudioEngine(audio);
+  assert.equal(await engine.play('game-intro.mp3'),true);
+  assert.equal(engine.enabled,true);
+  audio.currentTime=18;
+  await engine.play('game-intro.mp3');
+  assert.equal(audio.currentTime,18);
+  assert.equal(await engine.toggle('game-intro.mp3'),false);
+  assert.equal(audio.paused,true);
+  assert.equal(await engine.toggle('game-intro.mp3'),true);
 });
 test('all eight layout and palette presets are available', () => {
   assert.equal(Object.keys(layouts).length, 8);
