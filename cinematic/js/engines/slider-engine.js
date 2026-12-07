@@ -1,5 +1,5 @@
-import { getSceneImage } from './scene-engine.js';
-import { media } from '../data.js';
+import { getSceneImage } from './scene-engine.js?v=2';
+import { media } from '../data.js?v=2';
 export class SliderEngine {
   constructor(elements, onAdvance) { this.el = elements; this.onAdvance = onAdvance; this.active = 0; this.sequence = 0; this.autoTimer = 0; this.down = null; }
   setScene(scene, state, mission) {
