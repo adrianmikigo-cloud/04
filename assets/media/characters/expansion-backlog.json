@@ -554,7 +554,7 @@
   "assets/media/characters/char-01-zosia/full_body/char-01-zosia_turnaround-4views_board.jpg",
   "assets/media/characters/char-02-kuba/full_body/char-02-kuba_turnaround-4views_board.jpg"
  ],
- "pending_count": 682,
+ "pending_count": 672,
  "pending_batches_10": [
   {
    "batch": 1,
@@ -578,46 +578,31 @@
     "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-holding-object.jpg",
     "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-lifting-object.jpg",
     "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-asymmetrical-pose.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-neutral-standing.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-on-hips.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-arms-crossed.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-in-pockets.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-raised.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-behind-head.jpg"
-   ]
-  },
-  {
-   "batch": 3,
-   "files": [
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-sitting-chair.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-sitting-floor.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-crouching.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-kneeling.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-bending-over.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-leaning-forward.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-turning-around.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-looking-over-shoulder.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-leaning-wall.jpg",
-    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-lying-down.jpg"
+    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-looking-over-shoulder.jpg"
    ]
   },
   {
-   "batch": 4,
+   "batch": 3,
    "files": [
+    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-leaning-wall.jpg",
+    "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-lying-down.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-propped-on-hands.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-arm-extended.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-pointing-direction.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-holding-object.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-lifting-object.jpg",
     "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-asymmetrical-pose.jpg",
-    "assets/media/characters/char-03-mila/poses/char-03-mila_pose-neutral-standing.jpg",
-    "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-on-hips.jpg",
     "assets/media/characters/char-03-mila/poses/char-03-mila_pose-arms-crossed.jpg",
     "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-in-pockets.jpg"
    ]
   },
   {
-   "batch": 5,
+   "batch": 4,
    "files": [
     "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-raised.jpg",
     "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-behind-head.jpg",
@@ -632,7 +617,7 @@
    ]
   },
   {
-   "batch": 6,
+   "batch": 5,
    "files": [
     "assets/media/characters/char-03-mila/poses/char-03-mila_pose-leaning-wall.jpg",
     "assets/media/characters/char-03-mila/poses/char-03-mila_pose-lying-down.jpg",
@@ -647,7 +632,7 @@
    ]
   },
   {
-   "batch": 7,
+   "batch": 6,
    "files": [
     "assets/media/characters/char-04-antek/poses/char-04-antek_pose-arms-crossed.jpg",
     "assets/media/characters/char-04-antek/poses/char-04-antek_pose-hands-in-pockets.jpg",
@@ -662,7 +647,7 @@
    ]
   },
   {
-   "batch": 8,
+   "batch": 7,
    "files": [
     "assets/media/characters/char-04-antek/poses/char-04-antek_pose-turning-around.jpg",
     "assets/media/characters/char-04-antek/poses/char-04-antek_pose-looking-over-shoulder.jpg",
@@ -677,7 +662,7 @@
    ]
   },
   {
-   "batch": 9,
+   "batch": 8,
    "files": [
     "assets/media/characters/char-05-nina/poses/char-05-nina_pose-neutral-standing.jpg",
     "assets/media/characters/char-05-nina/poses/char-05-nina_pose-hands-on-hips.jpg",
@@ -692,7 +677,7 @@
    ]
   },
   {
-   "batch": 10,
+   "batch": 9,
    "files": [
     "assets/media/characters/char-05-nina/poses/char-05-nina_pose-bending-over.jpg",
     "assets/media/characters/char-05-nina/poses/char-05-nina_pose-leaning-forward.jpg",
@@ -707,7 +692,7 @@
    ]
   },
   {
-   "batch": 11,
+   "batch": 10,
    "files": [
     "assets/media/characters/char-05-nina/poses/char-05-nina_pose-lifting-object.jpg",
     "assets/media/characters/char-05-nina/poses/char-05-nina_pose-asymmetrical-pose.jpg",
@@ -722,7 +707,7 @@
    ]
   },
   {
-   "batch": 12,
+   "batch": 11,
    "files": [
     "assets/media/characters/char-01-zosia/motion/char-01-zosia_motion-turning-body.jpg",
     "assets/media/characters/char-01-zosia/motion/char-01-zosia_motion-sudden-stop.jpg",
@@ -737,7 +722,7 @@
    ]
   },
   {
-   "batch": 13,
+   "batch": 12,
    "files": [
     "assets/media/characters/char-01-zosia/motion/char-01-zosia_motion-surprised-reaction.jpg",
     "assets/media/characters/char-01-zosia/motion/char-01-zosia_motion-stepping-back.jpg",
@@ -752,7 +737,7 @@
    ]
   },
   {
-   "batch": 14,
+   "batch": 13,
    "files": [
     "assets/media/characters/char-02-kuba/motion/char-02-kuba_motion-jumping.jpg",
     "assets/media/characters/char-02-kuba/motion/char-02-kuba_motion-landing.jpg",
@@ -767,7 +752,7 @@
    ]
   },
   {
-   "batch": 15,
+   "batch": 14,
    "files": [
     "assets/media/characters/char-02-kuba/motion/char-02-kuba_motion-waving-both-hands.jpg",
     "assets/media/characters/char-02-kuba/motion/char-02-kuba_motion-gesturing-talking.jpg",
@@ -782,7 +767,7 @@
    ]
   },
   {
-   "batch": 16,
+   "batch": 15,
    "files": [
     "assets/media/characters/char-03-mila/motion/char-03-mila_motion-running.jpg",
     "assets/media/characters/char-03-mila/motion/char-03-mila_motion-sprinting.jpg",
@@ -797,7 +782,7 @@
    ]
   },
   {
-   "batch": 17,
+   "batch": 16,
    "files": [
     "assets/media/characters/char-03-mila/motion/char-03-mila_motion-falling.jpg",
     "assets/media/characters/char-03-mila/motion/char-03-mila_motion-getting-up.jpg",
@@ -812,7 +797,7 @@
    ]
   },
   {
-   "batch": 18,
+   "batch": 17,
    "files": [
     "assets/media/characters/char-04-antek/motion/char-04-antek_motion-walking-left.jpg",
     "assets/media/characters/char-04-antek/motion/char-04-antek_motion-walking-right.jpg",
@@ -827,7 +812,7 @@
    ]
   },
   {
-   "batch": 19,
+   "batch": 18,
    "files": [
     "assets/media/characters/char-04-antek/motion/char-04-antek_motion-stumbling.jpg",
     "assets/media/characters/char-04-antek/motion/char-04-antek_motion-losing-balance.jpg",
@@ -842,7 +827,7 @@
    ]
   },
   {
-   "batch": 20,
+   "batch": 19,
    "files": [
     "assets/media/characters/char-05-nina/motion/char-05-nina_motion-walking.jpg",
     "assets/media/characters/char-05-nina/motion/char-05-nina_motion-fast-walking.jpg",
@@ -857,7 +842,7 @@
    ]
   },
   {
-   "batch": 21,
+   "batch": 20,
    "files": [
     "assets/media/characters/char-05-nina/motion/char-05-nina_motion-bending-in-motion.jpg",
     "assets/media/characters/char-05-nina/motion/char-05-nina_motion-rising-up.jpg",
@@ -872,7 +857,7 @@
    ]
   },
   {
-   "batch": 22,
+   "batch": 21,
    "files": [
     "assets/media/characters/char-05-nina/motion/char-05-nina_motion-quick-head-turn.jpg",
     "assets/media/characters/char-05-nina/motion/char-05-nina_motion-energetic-gesturing.jpg",
@@ -887,7 +872,7 @@
    ]
   },
   {
-   "batch": 23,
+   "batch": 22,
    "files": [
     "assets/media/characters/char-01-zosia/emotions/char-01-zosia_emotion-surprise.jpg",
     "assets/media/characters/char-01-zosia/emotions/char-01-zosia_emotion-disbelief.jpg",
@@ -902,7 +887,7 @@
    ]
   },
   {
-   "batch": 24,
+   "batch": 23,
    "files": [
     "assets/media/characters/char-01-zosia/emotions/char-01-zosia_emotion-boredom.jpg",
     "assets/media/characters/char-01-zosia/emotions/char-01-zosia_emotion-excitement.jpg",
@@ -917,7 +902,7 @@
    ]
   },
   {
-   "batch": 25,
+   "batch": 24,
    "files": [
     "assets/media/characters/char-02-kuba/emotions/char-02-kuba_emotion-loud-laughter.jpg",
     "assets/media/characters/char-02-kuba/emotions/char-02-kuba_emotion-sadness.jpg",
@@ -932,7 +917,7 @@
    ]
   },
   {
-   "batch": 26,
+   "batch": 25,
    "files": [
     "assets/media/characters/char-02-kuba/emotions/char-02-kuba_emotion-irritation.jpg",
     "assets/media/characters/char-02-kuba/emotions/char-02-kuba_emotion-suspicion.jpg",
@@ -947,7 +932,7 @@
    ]
   },
   {
-   "batch": 27,
+   "batch": 26,
    "files": [
     "assets/media/characters/char-02-kuba/emotions/char-02-kuba_emotion-confidence.jpg",
     "assets/media/characters/char-02-kuba/emotions/char-02-kuba_emotion-relief.jpg",
@@ -962,7 +947,7 @@
    ]
   },
   {
-   "batch": 28,
+   "batch": 27,
    "files": [
     "assets/media/characters/char-03-mila/emotions/char-03-mila_emotion-fear.jpg",
     "assets/media/characters/char-03-mila/emotions/char-03-mila_emotion-panic.jpg",
@@ -977,7 +962,7 @@
    ]
   },
   {
-   "batch": 29,
+   "batch": 28,
    "files": [
     "assets/media/characters/char-03-mila/emotions/char-03-mila_emotion-awkwardness.jpg",
     "assets/media/characters/char-03-mila/emotions/char-03-mila_emotion-tiredness.jpg",
@@ -992,7 +977,7 @@
    ]
   },
   {
-   "batch": 30,
+   "batch": 29,
    "files": [
     "assets/media/characters/char-04-antek/emotions/char-04-antek_emotion-huge-joy.jpg",
     "assets/media/characters/char-04-antek/emotions/char-04-antek_emotion-subtle-smile.jpg",
@@ -1007,7 +992,7 @@
    ]
   },
   {
-   "batch": 31,
+   "batch": 30,
    "files": [
     "assets/media/characters/char-04-antek/emotions/char-04-antek_emotion-anger.jpg",
     "assets/media/characters/char-04-antek/emotions/char-04-antek_emotion-frustration.jpg",
@@ -1022,7 +1007,7 @@
    ]
   },
   {
-   "batch": 32,
+   "batch": 31,
    "files": [
     "assets/media/characters/char-04-antek/emotions/char-04-antek_emotion-curiosity.jpg",
     "assets/media/characters/char-04-antek/emotions/char-04-antek_emotion-determination.jpg",
@@ -1037,7 +1022,7 @@
    ]
   },
   {
-   "batch": 33,
+   "batch": 32,
    "files": [
     "assets/media/characters/char-05-nina/emotions/char-05-nina_emotion-dejection.jpg",
     "assets/media/characters/char-05-nina/emotions/char-05-nina_emotion-crying.jpg",
@@ -1052,7 +1037,7 @@
    ]
   },
   {
-   "batch": 34,
+   "batch": 33,
    "files": [
     "assets/media/characters/char-05-nina/emotions/char-05-nina_emotion-uncertainty.jpg",
     "assets/media/characters/char-05-nina/emotions/char-05-nina_emotion-embarrassment.jpg",
@@ -1067,7 +1052,7 @@
    ]
   },
   {
-   "batch": 35,
+   "batch": 34,
    "files": [
     "assets/media/characters/char-05-nina/emotions/char-05-nina_emotion-pensiveness.jpg",
     "assets/media/characters/char-05-nina/emotions/char-05-nina_emotion-wonder.jpg",
@@ -1082,7 +1067,7 @@
    ]
   },
   {
-   "batch": 36,
+   "batch": 35,
    "files": [
     "assets/media/characters/char-01-zosia/gestures/char-01-zosia_gesture-covering-face.jpg",
     "assets/media/characters/char-01-zosia/gestures/char-01-zosia_gesture-holding-head.jpg",
@@ -1097,7 +1082,7 @@
    ]
   },
   {
-   "batch": 37,
+   "batch": 36,
    "files": [
     "assets/media/characters/char-01-zosia/gestures/char-01-zosia_gesture-reaction-to-surprise.jpg",
     "assets/media/characters/char-02-kuba/gestures/char-02-kuba_gesture-wave-hello.jpg",
@@ -1112,7 +1097,7 @@
    ]
   },
   {
-   "batch": 38,
+   "batch": 37,
    "files": [
     "assets/media/characters/char-02-kuba/gestures/char-02-kuba_gesture-holding-head.jpg",
     "assets/media/characters/char-02-kuba/gestures/char-02-kuba_gesture-showing-something.jpg",
@@ -1127,7 +1112,7 @@
    ]
   },
   {
-   "batch": 39,
+   "batch": 38,
    "files": [
     "assets/media/characters/char-03-mila/gestures/char-03-mila_gesture-wave-hello.jpg",
     "assets/media/characters/char-03-mila/gestures/char-03-mila_gesture-wave-goodbye.jpg",
@@ -1142,7 +1127,7 @@
    ]
   },
   {
-   "batch": 40,
+   "batch": 39,
    "files": [
     "assets/media/characters/char-03-mila/gestures/char-03-mila_gesture-showing-something.jpg",
     "assets/media/characters/char-03-mila/gestures/char-03-mila_gesture-beckoning.jpg",
@@ -1157,7 +1142,7 @@
    ]
   },
   {
-   "batch": 41,
+   "batch": 40,
    "files": [
     "assets/media/characters/char-04-antek/gestures/char-04-antek_gesture-wave-goodbye.jpg",
     "assets/media/characters/char-04-antek/gestures/char-04-antek_gesture-pointing-finger.jpg",
@@ -1172,7 +1157,7 @@
    ]
   },
   {
-   "batch": 42,
+   "batch": 41,
    "files": [
     "assets/media/characters/char-04-antek/gestures/char-04-antek_gesture-beckoning.jpg",
     "assets/media/characters/char-04-antek/gestures/char-04-antek_gesture-hand-extended.jpg",
@@ -1187,7 +1172,7 @@
    ]
   },
   {
-   "batch": 43,
+   "batch": 42,
    "files": [
     "assets/media/characters/char-05-nina/gestures/char-05-nina_gesture-pointing-finger.jpg",
     "assets/media/characters/char-05-nina/gestures/char-05-nina_gesture-stop-gesture.jpg",
@@ -1202,7 +1187,7 @@
    ]
   },
   {
-   "batch": 44,
+   "batch": 43,
    "files": [
     "assets/media/characters/char-05-nina/gestures/char-05-nina_gesture-hand-extended.jpg",
     "assets/media/characters/char-05-nina/gestures/char-05-nina_gesture-both-hands-extended.jpg",
@@ -1217,7 +1202,7 @@
    ]
   },
   {
-   "batch": 45,
+   "batch": 44,
    "files": [
     "assets/media/characters/char-01-zosia/motion/sequences/walk-cycle/char-01-zosia_seq-walk-cycle_04-middle.jpg",
     "assets/media/characters/char-01-zosia/motion/sequences/walk-cycle/char-01-zosia_seq-walk-cycle_05-maximum.jpg",
@@ -1232,7 +1217,7 @@
    ]
   },
   {
-   "batch": 46,
+   "batch": 45,
    "files": [
     "assets/media/characters/char-01-zosia/motion/sequences/run-cycle/char-01-zosia_seq-run-cycle_07-final.jpg",
     "assets/media/characters/char-01-zosia/motion/sequences/jump-and-land/char-01-zosia_seq-jump-and-land_01-start.jpg",
@@ -1247,7 +1232,7 @@
    ]
   },
   {
-   "batch": 47,
+   "batch": 46,
    "files": [
     "assets/media/characters/char-01-zosia/motion/sequences/wave-hand/char-01-zosia_seq-wave-hand_03-initiation.jpg",
     "assets/media/characters/char-01-zosia/motion/sequences/wave-hand/char-01-zosia_seq-wave-hand_04-middle.jpg",
@@ -1262,7 +1247,7 @@
    ]
   },
   {
-   "batch": 48,
+   "batch": 47,
    "files": [
     "assets/media/characters/char-01-zosia/motion/sequences/turning-around/char-01-zosia_seq-turning-around_06-finishing.jpg",
     "assets/media/characters/char-01-zosia/motion/sequences/turning-around/char-01-zosia_seq-turning-around_07-final.jpg",
@@ -1277,7 +1262,7 @@
    ]
   },
   {
-   "batch": 49,
+   "batch": 48,
    "files": [
     "assets/media/characters/char-01-zosia/motion/sequences/emotional-reaction/char-01-zosia_seq-emotional-reaction_02-preparation.jpg",
     "assets/media/characters/char-01-zosia/motion/sequences/emotional-reaction/char-01-zosia_seq-emotional-reaction_03-initiation.jpg",
@@ -1292,7 +1277,7 @@
    ]
   },
   {
-   "batch": 50,
+   "batch": 49,
    "files": [
     "assets/media/characters/char-02-kuba/motion/sequences/walk-cycle/char-02-kuba_seq-walk-cycle_05-maximum.jpg",
     "assets/media/characters/char-02-kuba/motion/sequences/walk-cycle/char-02-kuba_seq-walk-cycle_06-finishing.jpg",
@@ -1307,7 +1292,7 @@
    ]
   },
   {
-   "batch": 51,
+   "batch": 50,
    "files": [
     "assets/media/characters/char-02-kuba/motion/sequences/jump-and-land/char-02-kuba_seq-jump-and-land_01-start.jpg",
     "assets/media/characters/char-02-kuba/motion/sequences/jump-and-land/char-02-kuba_seq-jump-and-land_02-preparation.jpg",
@@ -1322,7 +1307,7 @@
    ]
   },
   {
-   "batch": 52,
+   "batch": 51,
    "files": [
     "assets/media/characters/char-02-kuba/motion/sequences/wave-hand/char-02-kuba_seq-wave-hand_04-middle.jpg",
     "assets/media/characters/char-02-kuba/motion/sequences/wave-hand/char-02-kuba_seq-wave-hand_05-maximum.jpg",
@@ -1337,7 +1322,7 @@
    ]
   },
   {
-   "batch": 53,
+   "batch": 52,
    "files": [
     "assets/media/characters/char-02-kuba/motion/sequences/turning-around/char-02-kuba_seq-turning-around_07-final.jpg",
     "assets/media/characters/char-02-kuba/motion/sequences/sit-and-stand/char-02-kuba_seq-sit-and-stand_01-start.jpg",
@@ -1352,7 +1337,7 @@
    ]
   },
   {
-   "batch": 54,
+   "batch": 53,
    "files": [
     "assets/media/characters/char-02-kuba/motion/sequences/emotional-reaction/char-02-kuba_seq-emotional-reaction_03-initiation.jpg",
     "assets/media/characters/char-02-kuba/motion/sequences/emotional-reaction/char-02-kuba_seq-emotional-reaction_04-middle.jpg",
@@ -1367,7 +1352,7 @@
    ]
   },
   {
-   "batch": 55,
+   "batch": 54,
    "files": [
     "assets/media/characters/char-03-mila/motion/sequences/walk-cycle/char-03-mila_seq-walk-cycle_06-finishing.jpg",
     "assets/media/characters/char-03-mila/motion/sequences/walk-cycle/char-03-mila_seq-walk-cycle_07-final.jpg",
@@ -1382,7 +1367,7 @@
    ]
   },
   {
-   "batch": 56,
+   "batch": 55,
    "files": [
     "assets/media/characters/char-03-mila/motion/sequences/jump-and-land/char-03-mila_seq-jump-and-land_02-preparation.jpg",
     "assets/media/characters/char-03-mila/motion/sequences/jump-and-land/char-03-mila_seq-jump-and-land_03-initiation.jpg",
@@ -1397,7 +1382,7 @@
    ]
   },
   {
-   "batch": 57,
+   "batch": 56,
    "files": [
     "assets/media/characters/char-03-mila/motion/sequences/wave-hand/char-03-mila_seq-wave-hand_05-maximum.jpg",
     "assets/media/characters/char-03-mila/motion/sequences/wave-hand/char-03-mila_seq-wave-hand_06-finishing.jpg",
@@ -1412,7 +1397,7 @@
    ]
   },
   {
-   "batch": 58,
+   "batch": 57,
    "files": [
     "assets/media/characters/char-03-mila/motion/sequences/sit-and-stand/char-03-mila_seq-sit-and-stand_01-start.jpg",
     "assets/media/characters/char-03-mila/motion/sequences/sit-and-stand/char-03-mila_seq-sit-and-stand_02-preparation.jpg",
@@ -1427,7 +1412,7 @@
    ]
   },
   {
-   "batch": 59,
+   "batch": 58,
    "files": [
     "assets/media/characters/char-03-mila/motion/sequences/emotional-reaction/char-03-mila_seq-emotional-reaction_04-middle.jpg",
     "assets/media/characters/char-03-mila/motion/sequences/emotional-reaction/char-03-mila_seq-emotional-reaction_05-maximum.jpg",
@@ -1442,7 +1427,7 @@
    ]
   },
   {
-   "batch": 60,
+   "batch": 59,
    "files": [
     "assets/media/characters/char-04-antek/motion/sequences/walk-cycle/char-04-antek_seq-walk-cycle_07-final.jpg",
     "assets/media/characters/char-04-antek/motion/sequences/run-cycle/char-04-antek_seq-run-cycle_01-start.jpg",
@@ -1457,7 +1442,7 @@
    ]
   },
   {
-   "batch": 61,
+   "batch": 60,
    "files": [
     "assets/media/characters/char-04-antek/motion/sequences/jump-and-land/char-04-antek_seq-jump-and-land_03-initiation.jpg",
     "assets/media/characters/char-04-antek/motion/sequences/jump-and-land/char-04-antek_seq-jump-and-land_04-middle.jpg",
@@ -1472,7 +1457,7 @@
    ]
   },
   {
-   "batch": 62,
+   "batch": 61,
    "files": [
     "assets/media/characters/char-04-antek/motion/sequences/wave-hand/char-04-antek_seq-wave-hand_06-finishing.jpg",
     "assets/media/characters/char-04-antek/motion/sequences/wave-hand/char-04-antek_seq-wave-hand_07-final.jpg",
@@ -1487,7 +1472,7 @@
    ]
   },
   {
-   "batch": 63,
+   "batch": 62,
    "files": [
     "assets/media/characters/char-04-antek/motion/sequences/sit-and-stand/char-04-antek_seq-sit-and-stand_02-preparation.jpg",
     "assets/media/characters/char-04-antek/motion/sequences/sit-and-stand/char-04-antek_seq-sit-and-stand_03-initiation.jpg",
@@ -1502,7 +1487,7 @@
    ]
   },
   {
-   "batch": 64,
+   "batch": 63,
    "files": [
     "assets/media/characters/char-04-antek/motion/sequences/emotional-reaction/char-04-antek_seq-emotional-reaction_05-maximum.jpg",
     "assets/media/characters/char-04-antek/motion/sequences/emotional-reaction/char-04-antek_seq-emotional-reaction_06-finishing.jpg",
@@ -1517,7 +1502,7 @@
    ]
   },
   {
-   "batch": 65,
+   "batch": 64,
    "files": [
     "assets/media/characters/char-05-nina/motion/sequences/run-cycle/char-05-nina_seq-run-cycle_01-start.jpg",
     "assets/media/characters/char-05-nina/motion/sequences/run-cycle/char-05-nina_seq-run-cycle_02-preparation.jpg",
@@ -1532,7 +1517,7 @@
    ]
   },
   {
-   "batch": 66,
+   "batch": 65,
    "files": [
     "assets/media/characters/char-05-nina/motion/sequences/jump-and-land/char-05-nina_seq-jump-and-land_04-middle.jpg",
     "assets/media/characters/char-05-nina/motion/sequences/jump-and-land/char-05-nina_seq-jump-and-land_05-maximum.jpg",
@@ -1547,7 +1532,7 @@
    ]
   },
   {
-   "batch": 67,
+   "batch": 66,
    "files": [
     "assets/media/characters/char-05-nina/motion/sequences/wave-hand/char-05-nina_seq-wave-hand_07-final.jpg",
     "assets/media/characters/char-05-nina/motion/sequences/turning-around/char-05-nina_seq-turning-around_01-start.jpg",
@@ -1562,7 +1547,7 @@
    ]
   },
   {
-   "batch": 68,
+   "batch": 67,
    "files": [
     "assets/media/characters/char-05-nina/motion/sequences/sit-and-stand/char-05-nina_seq-sit-and-stand_03-initiation.jpg",
     "assets/media/characters/char-05-nina/motion/sequences/sit-and-stand/char-05-nina_seq-sit-and-stand_04-middle.jpg",
@@ -1577,7 +1562,7 @@
    ]
   },
   {
-   "batch": 69,
+   "batch": 68,
    "files": [
     "assets/media/characters/char-05-nina/motion/sequences/emotional-reaction/char-05-nina_seq-emotional-reaction_06-finishing.jpg",
     "assets/media/characters/char-05-nina/motion/sequences/emotional-reaction/char-05-nina_seq-emotional-reaction_07-final.jpg"
@@ -1686,62 +1671,6 @@
   {
    "character_id": "char-02-kuba",
    "category": "poses",
-   "item_id": "neutral-standing",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-neutral-standing.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
-   "item_id": "hands-on-hips",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-on-hips.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
-   "item_id": "arms-crossed",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-arms-crossed.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
-   "item_id": "hands-in-pockets",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-in-pockets.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
-   "item_id": "hands-raised",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-raised.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
-   "item_id": "hands-behind-head",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-behind-head.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
-   "item_id": "sitting-chair",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-sitting-chair.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
-   "item_id": "sitting-floor",
-   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-sitting-floor.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-02-kuba",
-   "category": "poses",
    "item_id": "crouching",
    "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-crouching.jpg",
    "status": "pending"
@@ -1835,20 +1764,6 @@
    "category": "poses",
    "item_id": "asymmetrical-pose",
    "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-asymmetrical-pose.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-03-mila",
-   "category": "poses",
-   "item_id": "neutral-standing",
-   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-neutral-standing.jpg",
-   "status": "pending"
-  },
-  {
-   "character_id": "char-03-mila",
-   "category": "poses",
-   "item_id": "hands-on-hips",
-   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-on-hips.jpg",
    "status": "pending"
   },
   {
@@ -6539,5 +6454,62 @@
    "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-sitting-floor.jpg",
    "qc": "PASS_WITH_NOTE_drawing_in_sketchbook"
   }
- ]
+ ],
+ "generated_2026-12-07_batch4_poses_catchup": [
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-neutral-standing.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-on-hips.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-arms-crossed.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-in-pockets.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-raised.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-behind-head.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-sitting-chair.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-sitting-floor.jpg",
+   "qc": "PASS_WITH_NOTE_far_boot_out_of_frame_wrench_prop"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-neutral-standing.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-on-hips.jpg",
+   "qc": "PASS"
+  },
+  {
+   "note": "Equal-poses catch-up started (user decision 2026-12-07): Kuba brought to 8 poses = Zosia level; Mila started (2/8). Next: Mila remaining 6, then Antek x8, Nina x8, then round-robin 2 per character per batch."
+  }
+ ],
+ "style_plan_2026-12-07": {
+  "decision": "Styles produced sequentially (user decision 2026-12-07): (1) ink 2D (v01) for all categories incl. poses - current backlog; (2) cinematic 3D (v02) versions of everything; (3) arcane/oil (v03) versions of everything. Anime (v04) excluded.",
+  "retroactive": "After poses are done in all styles, missing cinema-3d and arcane versions of full_body views (20 basic + 20 extra) will also be generated (+80 graphics).",
+  "equal_poses": "Equal number of pose photos per character. Catch-up first (Kuba/Mila/Antek/Nina to Zosia's 8), then round-robin 2 poses x 5 characters per batch of 10.",
+  "pose_counts_ink_2026-12-07_batch4": {
+   "zosia": 8,
+   "kuba": 8,
+   "mila": 2,
+   "antek": 0,
+   "nina": 0
+  }
+ }
 }

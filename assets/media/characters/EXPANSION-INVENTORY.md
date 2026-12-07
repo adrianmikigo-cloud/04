@@ -129,7 +129,7 @@ Arkusze złożone z powyższych (montaż, bez nowej grafiki — z podpisami FRON
 | 20 | `char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg` | ✅ PASS |
 
 Nowe plansze turnaround (montaż): Mila 4/4 (zastępuje częściową 2/4), Antek 4/4, Nina 4/4.
-Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 682 plików (po batchu 3)
+Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 672 plików (po batchu 4)
 (widoki dodatkowe → pozy → ruchy → emocje → gesty → sekwencje), patrz `expansion-backlog.json`.
 
 #### Batch 2 (2026-12-07) — widoki dodatkowe, QC
@@ -177,6 +177,25 @@ Plansze extraviews-4: Kuba, Mila, Antek. Nina top/bottom-slight wykonane w batch
 | Zosia pose-sitting-floor | ⚠️ PASS Z UWAGĄ — rysuje w szkicowniku (dodatkowa akcja) |
 
 Plansza `char-05-nina_extraviews-4_board.jpg` — widoki dodatkowe kompletne dla całej piątki (8 widoków/postać). Kategoria poses: 8/110.
+
+#### Batch 4 (2026-12-07) — poses: wyrównanie (Kuba x8, Mila x2)
+
+Decyzje użytkownika (2026-12-07): (1) **style sekwencyjnie** — najpierw tusz 2D dla wszystkich kategorii, potem kinowe 3D (v02), potem arcane/olej (v03); anime (v04) wykluczone; (2) po pozach uzupełnić też wersje 3D/arcane widoków full_body (+80 grafik); (3) **równa liczba poz dla każdego bohatera** — najpierw dogonić Zosię (8), potem rotacja po 2 pozy/postać na partię.
+
+| Plik | QC |
+|---|---|
+| Kuba pose-neutral-standing | ✅ PASS (klucz przy boku) |
+| Kuba pose-hands-on-hips | ✅ PASS (smar na dłoniach) |
+| Kuba pose-arms-crossed | ✅ PASS |
+| Kuba pose-hands-in-pockets | ✅ PASS |
+| Kuba pose-hands-raised | ✅ PASS (otwarte dłonie ze smarem) |
+| Kuba pose-hands-behind-head | ✅ PASS |
+| Kuba pose-sitting-chair | ✅ PASS |
+| Kuba pose-sitting-floor | ⚠️ PASS Z UWAGĄ — daleki but poza prawym brzegiem kadru; klucz leżący obok |
+| Mila pose-neutral-standing | ✅ PASS |
+| Mila pose-hands-on-hips | ✅ PASS |
+
+Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 2/22, Antek 0/22, Nina 0/22. Kolejno: Mila +6, Antek x8, Nina x8, potem rotacja.
 
 ---
 
