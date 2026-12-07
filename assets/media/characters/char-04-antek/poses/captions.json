@@ -241,5 +241,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-holding-object_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Holding Object (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: trzymanie przedmiotu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-lifting-object_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Lifting Object (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: podnoszenie przedmiotu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: garbled lettering stencilled on the crate (Mapy i ch...).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: znieksztalcony napis na skrzyni (Mapy i ch...).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }

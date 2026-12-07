@@ -268,5 +268,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_pose-lifting-object_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Lifting Object (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: podnoszenie przedmiotu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-asymmetrical-pose_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Asymmetrical Pose (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: pozycja asymetryczna (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: holding a wrench in the lowered hand.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: trzyma klucz w opuszczonej dloni.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }

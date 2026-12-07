@@ -421,6 +421,23 @@ Stan arcane poz: Zosia/Kuba/Mila po 18/22, Antek/Nina 17/22 (88/110). Następne:
 
 Stan arcane poz: Zosia/Kuba/Mila po 20/22, Antek/Nina 19/22 (98/110). Następne: holding-object Antek+Nina, lifting-object ×5, asymmetrical-pose ×3.
 
+#### Batch 18 (2026-12-07) — poses ARCANE: holding-object Antek+Nina + lifting-object (×5) + asymmetrical-pose (×3) = 22/22 Zosia/Kuba/Mila, 21 Antek/Nina
+
+| Plik | QC |
+|---|---|
+| Antek holding-object arcane | ✅ PASS |
+| Nina holding-object arcane | ✅ PASS |
+| Zosia lifting-object arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa, napis na skrzyni |
+| Kuba lifting-object arcane | ✅ PASS |
+| Mila lifting-object arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek lifting-object arcane | ⚠️ PASS Z UWAGĄ — zniekształcony napis na skrzyni |
+| Nina lifting-object arcane | ✅ PASS |
+| Zosia asymmetrical-pose arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa |
+| Kuba asymmetrical-pose arcane | ⚠️ PASS Z UWAGĄ — klucz w dłoni |
+| Mila asymmetrical-pose arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+
+Stan arcane poz: Zosia/Kuba/Mila KOMPLET 22/22, Antek/Nina 21/22 (108/110). Zostały 2 pliki: asymmetrical-pose Antek+Nina.
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)

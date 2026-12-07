@@ -6468,13 +6468,13 @@
   "naming": "<char-id>_pose-<slug>_arcane.jpg in the same category folder; sources are the v03 arcane-painted portraits.",
   "order": "Arcane pose versions follow the ink pose order, 2 poses x 5 characters per batch, equal counts per character. Started 2026-12-07 batch 8 (neutral-standing + hands-on-hips for all five).",
   "pose_counts_arcane": {
-   "zosia": 20,
-   "kuba": 20,
-   "mila": 20,
-   "antek": 19,
-   "nina": 19
+   "zosia": 22,
+   "kuba": 22,
+   "mila": 22,
+   "antek": 21,
+   "nina": 21
   },
-  "next": "Batch 18: holding-object Antek+Nina, lifting-object x5, asymmetrical-pose x3. Batch 19: asymmetrical-pose x2 - completes arcane poses 22/22 per character."
+  "next": "Batch 19 (final arcane poses): asymmetrical-pose Antek+Nina (2 files) - completes arcane poses 22/22 for all five. Then ink queue resumes (pending 644; first: Antek pose-crouching ink)."
  },
  "generated_2026-12-07_batch9_arcane_poses": [
   {
@@ -6844,6 +6844,48 @@
   {
    "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-holding-object_arcane.jpg",
    "qc": "PASS"
+  }
+ ],
+ "generated_2026-12-07_batch18_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-holding-object_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-holding-object_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-lifting-object_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_denim_jacket_stencilled_crate"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-lifting-object_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-lifting-object_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-lifting-object_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_garbled_crate_text"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-lifting-object_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-asymmetrical-pose_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_denim_jacket"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-asymmetrical-pose_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_wrench_in_hand"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-asymmetrical-pose_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
   }
  ]
 }
