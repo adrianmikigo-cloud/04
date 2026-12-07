@@ -191,5 +191,5 @@ Pakiety z PyPI: `numpy`, `scipy`, `moviepy`, `imageio-ffmpeg` (binarka ffmpeg be
 
 - `tools/synth_sfx.py` — syntetyczne SFX WAV (mono 22050 Hz) do `assets/audio/sfx/`: `rain`, `tram-bell`, `knocking`, `lamp-buzz`, `city-night` (proceduralnie numpy/scipy; jakosc podstawowa).
 - `tools/make_keyframe_film.py` — montaz MP4 z klatek (Ken Burns push/pull 24 fps, fade in/out) przez pipe do ffmpeg; opcjonalnie petla ambient (np. `book02/audio/*.mp3`, glosnosc regulowana) + lektor WAV z opoznieniem; miks AAC.
-- Demo: `assets/media/films/keyframes-scenes-01-10-lektor.mp4` (30 s, sceny 1-10 = kf-76..85, ambient `game-intro` + lektor PL `assets/audio/narration/scenes-01-10-lektor.wav`). Wersje robocze w `demo/` (niecommitowane).
+- Demo: `assets/media/films/keyframes-scenes-01-10-lektor.mp4` (strona prezentacji: `demo/index.html` — filmy + lektor + SFX + ambienty gry/Story Studio, filtry kategorii, odtwarzanie w przegladarce) (30 s, sceny 1-10 = kf-76..85, ambient `game-intro` + lektor PL `assets/audio/narration/scenes-01-10-lektor.wav`). Wersje robocze w `demo/` (niecommitowane).
 - Brak: generatora muzyki, bibliotek SFX (siec tylko github/npm/pypi), systemowego ffmpeg/sox (zastepuje je imageio-ffmpeg), DaVinci/Audacity/Blender.
