@@ -184,3 +184,12 @@ Osobna linia keyframe'ów do konkretnych scen wg `SCENARIUSZ.md` (37 scen, 12 od
 - Partia 3 (2026-12-07): keyframe-96–105 = sceny 21–30 (odc. 9–11), NOWE UJĘCIE: mapa na cały ekran, spójny styl kartografii jak w grze (referencje: `background-map-table-plate.png`, `scene-12-the-second-map.png` — kremowy papier, tuszowe ulice, musztardowe kwartały, szaro-morska Wisła; bez postaci, mapa czytelna na całej grafice). QC 10/10 PASS (drobne pseudo-napisy jak w referencjach).
 - Partia 4 (2026-12-07): retry kf-92 (scena 17, ujęcie przedmiotowe) + kf-106–112 = sceny 31–37 jako mapy pełnoekranowe (Ep. 11–12, finał). NOWY DOM plików: `assets/media/keyframes/` (oryginały PNG + `captions.json` jak scenerie; `media-manifest.json` celowo bez keyframes — jak scenerie); pochodne w `assets/img-webp/media/keyframes/` i `assets/thumbs/media/keyframes/`; `check_assets.mjs` obsługuje klucze `media/…` (oryginał spod `assets/`, nie `assets/img/`). Klatki 01–91 i 93–105 zostają w `assets/img/keyframes/`. Przy okazji wygenerowano ponownie kf-95 (poprzednio 6 sylwetek, teraz dokładnie 5). QC 9/9 PASS.
 - Stan: wszystkie 37 scen pokryte klatkami. Dalej wg potrzeb (np. migracja starszych klatek do `assets/media/`).
+
+## 11. Pipeline audio/wideo (2026-12-07)
+
+Pakiety z PyPI: `numpy`, `scipy`, `moviepy`, `imageio-ffmpeg` (binarka ffmpeg bez systemowego). Głos lektora: audycja `add_voice` (PL, narration) -> `voice-00`; nagrania przez `generate_speech` (tylko mowa, bez muzyki/spiewu).
+
+- `tools/synth_sfx.py` — syntetyczne SFX WAV (mono 22050 Hz) do `assets/audio/sfx/`: `rain`, `tram-bell`, `knocking`, `lamp-buzz`, `city-night` (proceduralnie numpy/scipy; jakosc podstawowa).
+- `tools/make_keyframe_film.py` — montaz MP4 z klatek (Ken Burns push/pull 24 fps, fade in/out) przez pipe do ffmpeg; opcjonalnie petla ambient (np. `book02/audio/*.mp3`, glosnosc regulowana) + lektor WAV z opoznieniem; miks AAC.
+- Demo: `assets/media/films/keyframes-scenes-01-10-lektor.mp4` (30 s, sceny 1-10 = kf-76..85, ambient `game-intro` + lektor PL `assets/audio/narration/scenes-01-10-lektor.wav`). Wersje robocze w `demo/` (niecommitowane).
+- Brak: generatora muzyki, bibliotek SFX (siec tylko github/npm/pypi), systemowego ffmpeg/sox (zastepuje je imageio-ffmpeg), DaVinci/Audacity/Blender.
