@@ -1645,6 +1645,86 @@
       "note": "Episode 9, 'Beneath the Stadium' — National Stadium at night. All five stand at the balustrade over the empty floodlit pitch; the hero object on the railing is Zosia's open sketchbook, its drawn streets aligning into one line. The only building no map ever drew.",
       "title_pl": "Pod stadionem",
       "note_pl": "Odcinek 9, „Pod stadionem” — Stadion Narodowy, noc. Cała piątka stoi przy balustradzie nad pustą, oświetloną płytą; bohaterem na balustradzie jest otwarty szkicownik Zosi, którego ulice układają się w jedną linię. Jedyny budynek, którego mapa nigdy nie narysowała."
+    },
+    {
+      "id": "the-marked-streets",
+      "title": "The Marked Streets",
+      "file": "keyframes/keyframe-96-the-marked-streets.png",
+      "note": "Episode 9, 'The Bakery Back Room' — full-screen map shot in the game's cartography style. A Praga district map marked by hand: streets crossed out in red pencil and one missing street circled, as Jadwiga begins marking the streets that were taken.",
+      "title_pl": "Zaplecze piekarni",
+      "note_pl": "Odcinek 9, „Zaplecze piekarni” — ujęcie mapy na cały ekran w stylu kartografii z gry. Mapa Pragi zaznaczana ręcznie: ulice przekreślone czerwoną kredką i jedna nieobecna ulica zakreślona, gdy Jadwiga zaczyna zaznaczać ulice, które zabrano."
+    },
+    {
+      "id": "the-old-stand",
+      "title": "The Old Stand",
+      "file": "keyframes/keyframe-97-the-old-stand.png",
+      "note": "Episode 9, 'The Empty Stand' — full-screen map shot. A stadium oval on the Warsaw map with the dashed outline of the demolished old stand beside it and a red pin where it stood — the spot Marek Sowa reads like his own handwriting.",
+      "title_pl": "Pusta trybuna",
+      "note_pl": "Odcinek 9, „Pusta trybuna” — ujęcie mapy na cały ekran. Owal stadionu na mapie Warszawy z kreskowaną sylwetą zburzonej starej trybuny i czerwoną pinezką w miejscu, gdzie stała — punkt, który Marek Sowa czyta jak własne pismo."
+    },
+    {
+      "id": "the-photocopied-map",
+      "title": "The Photocopied Map",
+      "file": "keyframes/keyframe-98-the-photocopied-map.png",
+      "note": "Episode 9, 'The Gym' — full-screen map shot. A high-contrast photocopied Warsaw map in the game's style, its ink streets stark on pale paper — a street copied with a ghost double edge, as if the machine printed more than the original.",
+      "title_pl": "Siłownia",
+      "note_pl": "Odcinek 9, „Siłownia” — ujęcie mapy na cały ekran. Wysokokontrastowa kserokopia mapy Warszawy w stylu z gry, czysty tusz na bladym papierze — ulica odbita z duplikatem-konturem, jakby kserokopiarka wydrukowała więcej niż oryginał."
+    },
+    {
+      "id": "two-names-on-the-card",
+      "title": "Two Names on the Card",
+      "file": "keyframes/keyframe-99-two-names-on-the-card.png",
+      "note": "Episode 9, 'Two Names on the Card' — full-screen map shot. Two places glow red-circled far apart on the Warsaw map — by the stadium and in an old Praga street — the two names Dr Wolska wrote down that nobody had said aloud.",
+      "title_pl": "Dwa nazwiska na karcie",
+      "note_pl": "Odcinek 9, „Dwa nazwiska na karcie” — ujęcie mapy na cały ekran. Dwa miejsca świecą na czerwono zakreślone daleko od siebie na mapie Warszawy — przy stadionie i w starej ulicy Pragi — dwa nazwiska zapisane przez dr Wolską, których nikt nie powiedział na głos."
+    },
+    {
+      "id": "the-second-map",
+      "title": "The Second Map",
+      "file": "keyframes/keyframe-100-the-second-map.png",
+      "note": "Episode 10, 'The Second Map' — full-screen map shot. A new street is being drawn across the printed Warsaw map in a glowing amber line of light with a bright moving tip — this time Zosia is not holding the pen.",
+      "title_pl": "Druga mapa",
+      "note_pl": "Odcinek 10, „Druga mapa” — ujęcie mapy na cały ekran. Nowa ulica rysuje się na drukowanej mapie Warszawy świetlistą bursztynową linią z jasnym, ruchomym końcem — tym razem to nie Zosia trzyma pióro."
+    },
+    {
+      "id": "the-dissolving-street",
+      "title": "The Dissolving Street",
+      "file": "keyframes/keyframe-101-the-dissolving-street.png",
+      "note": "Episode 10, 'The Last Street' — full-screen map shot, zoomed into a Praga side street. At the map's center one street breaks apart into brick fragments and warm sparks, its ink dissolving into light while the rest of the city stays solid.",
+      "title_pl": "Ostatnia ulica",
+      "note_pl": "Odcinek 10, „Ostatnia ulica” — ujęcie mapy na cały ekran, zbliżenie na boczną ulicę Pragi. W centrum mapy jedna ulica rozpada się na fragmenty cegieł i ciepłe iskry, a jej tusz znika w świetle, podczas gdy reszta miasta zostaje nienaruszona."
+    },
+    {
+      "id": "the-stand-and-the-heir",
+      "title": "The Stand and the Heir",
+      "file": "keyframes/keyframe-102-the-stand-and-the-heir.png",
+      "note": "Episode 10, 'The Stand and the Heir' — full-screen map shot. The stadium oval on the Warsaw map with two red pins side by side on the old stand's arc, joined by a dashed line — one name bought a ticket there in 1964 and again last week.",
+      "title_pl": "Trybuna i spadkobierca",
+      "note_pl": "Odcinek 10, „Trybuna i spadkobierca” — ujęcie mapy na cały ekran. Owal stadionu na mapie Warszawy z dwiema czerwonymi pinezkami obok siebie na łuku starej trybuny, połączonymi kreskowaną linią — jedno nazwisko kupiło tam bilet w 1964 i znowu w zeszłym tygodniu."
+    },
+    {
+      "id": "the-bakery-bench",
+      "title": "The Bakery Bench",
+      "file": "keyframes/keyframe-103-the-bakery-bench.png",
+      "note": "Episode 10, 'The Bench in the Bakery' — full-screen map shot, diptych. Two Warsaw maps side by side — a faded printed sheet and a hand-drawn memory map — with the exact same street missing on both, circled in red on each.",
+      "title_pl": "Ława w piekarni",
+      "note_pl": "Odcinek 10, „Ława w piekarni” — ujęcie mapy na cały ekran, dyptyk. Dwie mapy Warszawy obok siebie — wyblakły arkusz drukowany i rysowana z pamięci mapa — z dokładnie tą samą ulicą nieobecną na obu, zakreśloną na czerwono na każdej."
+    },
+    {
+      "id": "the-river-returns-it",
+      "title": "The River Returns It",
+      "file": "keyframes/keyframe-104-the-river-returns-it.png",
+      "note": "Episode 11, 'The River Returns It' — full-screen map shot. The left half is a paper Warsaw map dissolving into the Vistula; on the water at right, one street erased from every map glows in wet amber light for exactly one minute.",
+      "title_pl": "Rzeka to zatrzymuje",
+      "note_pl": "Odcinek 11, „Rzeka to zatrzymuje” — ujęcie mapy na cały ekran. Lewa połowa to papierowa mapa Warszawy rozpływająca się w Wiśle; po prawej, na wodzie, jedna ulica wymazana z każdej mapy świeci mokrym bursztynowym światłem dokładnie przez jedną minutę."
+    },
+    {
+      "id": "the-paper-timetable",
+      "title": "The Paper Timetable",
+      "file": "keyframes/keyframe-105-the-paper-timetable.png",
+      "note": "Episode 11, 'The Paper Timetable' — full-screen map shot. A Warsaw tram-network map in the game's style: many ink routes, but one glowing amber line loops across the whole sheet to the depot — a line kept on paper that nobody ever signed.",
+      "title_pl": "Papierowy rozkład",
+      "note_pl": "Odcinek 11, „Papierowy rozkład” — ujęcie mapy na cały ekran. Mapa sieci tramwajowej Warszawy w stylu z gry: wiele tuszowych tras, ale jedna świecąca bursztynowa linia zatacza łuk przez cały arkusz do zajezdni — linia trzymana na papierze, której nikt nigdy nie podpisał."
     }
   ],
   "scenes": [
