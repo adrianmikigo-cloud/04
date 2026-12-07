@@ -26,8 +26,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/book.css?v=20261207-8" />
-    <link rel="stylesheet" href="css/game.css?v=20261207-8" />
+    <link rel="stylesheet" href="css/book.css?v=20261207-9" />
+    <link rel="stylesheet" href="css/game.css?v=20261207-9" />
   <link rel="stylesheet" href="../assets/css/brand.css?v=20261206">
 </head>
   <body>
@@ -226,7 +226,6 @@
           <div><p class="story-game-kicker">WARSAW MAP · OPOWIEŚĆ INTERAKTYWNA</p><h2 id="gameTitle">Ulica, której nie ma</h2></div>
           <button class="story-game-close" id="gameClose" type="button" aria-label="Zamknij grę">×</button>
         </header>
-        <div class="story-game-progress" aria-label="Postęp opowieści"><span id="gameProgress"></span></div>
         <div class="story-game-scene-row">
           <p class="story-game-scene" id="gameScene"></p>
           <div class="story-game-shot-actions"><button type="button" id="gameShotInspect">⌕ Zbadaj kadr</button><button type="button" id="gameShotZoom">Powiększ</button></div>
@@ -240,12 +239,6 @@
           </div>
           <div class="story-game-shot-tools"><span id="gameShotCounter"></span></div>
           <div class="story-game-shot-strip" id="gameShotStrip" aria-label="Wybierz kadr"></div>
-        </section>
-        <section class="story-game-hud" aria-label="Stan wyprawy">
-          <span><strong id="gameTime">06</strong> min do świtu</span>
-          <span><strong id="gameClues">0</strong> wskazówki</span>
-          <span><strong id="gameTrust">1</strong> więź drużyny</span>
-          <div class="story-game-inventory" id="gameInventory" aria-label="Ekwipunek"></div>
         </section>
         <div class="story-game-copy" id="gameText" aria-live="polite"></div>
         <div class="story-game-choices" id="gameChoices"></div>
@@ -261,6 +254,14 @@
           <button type="button" id="gameAmbience" aria-pressed="false">Włącz klimat nocy</button>
         </div>
         <footer class="story-game-footer"><span id="gameStatus">Twoje wybory zmienią bieg opowieści.</span><div class="story-game-footer-actions"><button type="button" id="gameBack" disabled>← Wróć</button><button type="button" id="gameReadSpread">Otwórz rozkładówkę w sliderze</button><button type="button" id="gameRestart">Od nowa</button></div></footer>
+        <details class="story-game-drawer">
+          <summary><span class="drawer-indicator" aria-hidden="true"></span> Dziennik wyprawy <span class="drawer-summary-meta">postęp · wskazówki · ekwipunek</span></summary>
+          <div class="story-game-drawer-content">
+            <div class="story-game-progress" aria-label="Postęp opowieści"><span id="gameProgress"></span></div>
+            <div class="story-game-hud" aria-label="Stan wyprawy"><span><strong id="gameTime">06</strong> min do świtu</span><span><strong id="gameClues">0</strong> wskazówki</span><span><strong id="gameTrust">1</strong> więź drużyny</span></div>
+            <div class="story-game-inventory" id="gameInventory" aria-label="Ekwipunek"></div>
+          </div>
+        </details>
       </article>
     </section>
 
@@ -295,7 +296,7 @@
     <!-- Vendored libraries from repository (zero external CDN scripts required!) -->
     <script src="../assets/lib/gsap/gsap.min.js"></script>
     <script src="../assets/lib/pixi/pixi.min.js"></script>
-    <script src="js/chapters.js?v=20261207-8"></script>
-    <script src="js/book.js?v=20261207-8"></script>
+    <script src="js/chapters.js?v=20261207-9"></script>
+    <script src="js/book.js?v=20261207-9"></script>
   </body>
 </html>
