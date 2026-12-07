@@ -187,5 +187,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_pose-looking-over-shoulder_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Looking Over Shoulder (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: patrzenie przez ramie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-leaning-wall_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Leaning Against a Wall (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: opieranie o sciane (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
   }
 }

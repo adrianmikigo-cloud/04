@@ -196,5 +196,14 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-leaning-wall_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Leaning Against a Wall (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: opieranie o sciane (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }
