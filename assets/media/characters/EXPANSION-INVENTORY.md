@@ -129,8 +129,37 @@ Arkusze złożone z powyższych (montaż, bez nowej grafiki — z podpisami FRON
 | 20 | `char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg` | ✅ PASS |
 
 Nowe plansze turnaround (montaż): Mila 4/4 (zastępuje częściową 2/4), Antek 4/4, Nina 4/4.
-Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 710 plików
+Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 692 plików (po batchach 2 i 2b)
 (widoki dodatkowe → pozy → ruchy → emocje → gesty → sekwencje), patrz `expansion-backlog.json`.
+
+#### Batch 2 (2026-12-07) — widoki dodatkowe, QC
+
+| Plik | QC |
+|---|---|
+| Zosia 3q-left / 3q-right | ✅ PASS (kąt subtelny) |
+| Zosia top-slight / bottom-slight | ✅ PASS |
+| Kuba 3q-left, top-slight, bottom-slight | ✅ PASS |
+| Mila 3q-left | ⚠️ PASS Z UWAGĄ — pozycja źródłowa (ręka na biodrze) zamiast neutralnej |
+| Kuba 3q-right | ❌ REJECT — panorama 1408×768 z trzema postaciami → regeneracja w batchu 2b |
+| Mila 3q-right | ❌ REJECT — zdeformowane proporcje → regeneracja w batchu 2b |
+
+Plansza: `char-01-zosia_extraviews-4_board.jpg`.
+
+#### Batch 2b (2026-12-07) — widoki dodatkowe, QC
+
+| Plik | QC |
+|---|---|
+| Kuba 3q-right (regen) | ✅ PASS — pojedyncza postać |
+| Mila 3q-right (regen) | ✅ PASS — naturalne proporcje |
+| Mila top-slight | ⚠️ PASS Z UWAGĄ — poziom 1200×896 skadrowany do 600×896; stoper uniesiony w dłoni |
+| Mila bottom-slight | ✅ PASS |
+| Antek 3q-left / 3q-right | ✅ PASS (3q-right kąt subtelny) |
+| Antek top-slight | ⚠️ PASS Z UWAGĄ — drewniana podłoga w tle |
+| Antek bottom-slight | ✅ PASS |
+| Nina 3q-left | ✅ PASS |
+| Nina 3q-right | ⚠️ PASS Z UWAGĄ — brązowe, fakturowane buty zamiast ciemnych |
+
+Plansze extraviews-4: Kuba, Mila, Antek. Pozostaje tylko Nina top/bottom-slight, potem pozy (110).
 
 ---
 
