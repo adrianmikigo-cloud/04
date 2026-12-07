@@ -88,5 +88,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_pose-neutral-standing_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Neutral Standing (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: stanie neutralne (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version of the neutral standing pose with a single wrench, from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej z jednym kluczem, z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_pose-hands-on-hips_arcane.jpg": {
+    "title": "Kuba Nowak - Pose: Hands on Hips (Arcane version)",
+    "title_pl": "Kuba Nowak - poza: rece na biodrach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version, both hands on hips, grease on hands. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach, smar na dloniach. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }

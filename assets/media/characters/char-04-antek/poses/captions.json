@@ -70,5 +70,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-neutral-standing_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Neutral Standing (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: stanie neutralne (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version of the neutral standing pose, from the v03 Arcane reference. Complete silhouette. QC PASS 2026-12-07 (a shirt collar shows under the sweater, as in the v03 source).",
+    "note_pl": "Wersja Arcane / Fortiche olejna pozy neutralnej, z referencji v03 Arcane. Pelna sylwetka. QC PASS 2026-12-07 (kolnierz koszuli spod swetra, jak w zrodle v03).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-hands-on-hips_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Hands on Hips (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: rece na biodrach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version, both hands on hips. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna, obie rece na biodrach. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }
