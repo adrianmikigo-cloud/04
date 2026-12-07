@@ -1974,5 +1974,77 @@
     "webp": "assets/img-webp/keyframes/keyframe-85-the-stadium-gate.webp",
     "width": 1600,
     "height": 672
+  },
+  "keyframes/keyframe-86-the-training-mitts.png": {
+    "src": "assets/img/keyframes/keyframe-86-the-training-mitts.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-86-the-training-mitts.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-86-the-training-mitts@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-86-the-training-mitts.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-87-the-door-under-the-courtyard.png": {
+    "src": "assets/img/keyframes/keyframe-87-the-door-under-the-courtyard.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-87-the-door-under-the-courtyard.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-87-the-door-under-the-courtyard@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-87-the-door-under-the-courtyard.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-88-the-printing-house.png": {
+    "src": "assets/img/keyframes/keyframe-88-the-printing-house.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-88-the-printing-house.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-88-the-printing-house@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-88-the-printing-house.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-89-the-map-room.png": {
+    "src": "assets/img/keyframes/keyframe-89-the-map-room.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-89-the-map-room.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-89-the-map-room@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-89-the-map-room.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-90-the-old-intercom.png": {
+    "src": "assets/img/keyframes/keyframe-90-the-old-intercom.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-90-the-old-intercom.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-90-the-old-intercom@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-90-the-old-intercom.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-91-the-empty-seats.png": {
+    "src": "assets/img/keyframes/keyframe-91-the-empty-seats.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-91-the-empty-seats.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-91-the-empty-seats@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-91-the-empty-seats.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-93-the-night-shift.png": {
+    "src": "assets/img/keyframes/keyframe-93-the-night-shift.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-93-the-night-shift.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-93-the-night-shift@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-93-the-night-shift.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-94-the-basement-plans.png": {
+    "src": "assets/img/keyframes/keyframe-94-the-basement-plans.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-94-the-basement-plans.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-94-the-basement-plans@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-94-the-basement-plans.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-95-beneath-the-stadium.png": {
+    "src": "assets/img/keyframes/keyframe-95-beneath-the-stadium.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-95-beneath-the-stadium.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-95-beneath-the-stadium@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-95-beneath-the-stadium.webp",
+    "width": 1600,
+    "height": 672
   }
 }
