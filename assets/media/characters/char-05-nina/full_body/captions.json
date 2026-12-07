@@ -43,5 +43,23 @@
     "group": "expansion-fullbody",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_view-3q-left_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: 3/4 LEFT (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: 3/4 Z LEWEJ (rozbudowa)",
+    "note": "Three-quarter view from front-left, complete silhouette, cassette player at belt. QC PASS 2026-12-07.",
+    "note_pl": "Widok 3/4 z przodu-lewej, pelna sylwetka, magnetofon przy pasku. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_view-3q-right_fullbody.jpg": {
+    "title": "Nina Sokolowska - Full Body: 3/4 RIGHT (Expansion)",
+    "title_pl": "Nina Sokolowska - pelna sylwetka: 3/4 Z PRAWEJ (rozbudowa)",
+    "note": "Three-quarter view from front-right, complete silhouette. QC PASS WITH NOTE 2026-12-07: boots rendered brown and textured instead of the usual dark ankle boots.",
+    "note_pl": "Widok 3/4 z przodu-prawej, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: buty brazowe i fakturowane zamiast zwykle ciemnych botkow.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "nina"
   }
 }

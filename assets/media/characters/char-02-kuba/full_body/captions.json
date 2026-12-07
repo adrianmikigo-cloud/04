@@ -70,5 +70,23 @@
     "group": "expansion-fullbody",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_view-3q-right_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: 3/4 RIGHT (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: 3/4 Z PRAWEJ (rozbudowa)",
+    "note": "Regenerated after batch-2 rejection (triple-figure panorama). Single figure, three-quarter from front-right, one wrench, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Zregenerowany po odrzuceniu z batcha 2 (panorama z trzema postaciami). Jedna postac, 3/4 z przodu-prawej, jeden klucz, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_extraviews-4_board.jpg": {
+    "title": "Kuba Nowak - Extra Views Board (Expansion)",
+    "title_pl": "Kuba Nowak - plansza widokow dodatkowych (rozbudowa)",
+    "note": "Contact board assembled 2026-12-07 from the four extra views. Assembly only.",
+    "note_pl": "Plansza zlozona 2026-12-07 z czterech widokow dodatkowych. Wylacznie zlozenie.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }

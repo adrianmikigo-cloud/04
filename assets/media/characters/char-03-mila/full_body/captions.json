@@ -52,5 +52,41 @@
     "group": "expansion-fullbody",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_view-3q-right_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: 3/4 RIGHT (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: 3/4 Z PRAWEJ (rozbudowa)",
+    "note": "Regenerated after batch-2 rejection (distorted proportions). Single figure, natural proportions, three-quarter from front-right, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Zregenerowany po odrzuceniu z batcha 2 (zdeformowane proporcje). Jedna postac, naturalne proporcje, 3/4 z przodu-prawej, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_view-top-slight_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: SLIGHTLY FROM ABOVE (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: LEKKO Z GORY (rozbudowa)",
+    "note": "Front view from a gentle high angle, complete silhouette. QC PASS WITH NOTE 2026-12-07: generated landscape 1200x896, cropped to a portrait band (600x896) without loss of the figure; stopwatch raised in hand instead of a neutral pose.",
+    "note_pl": "Widok front z lagodnego gornego kata, pelna sylwetka. QC PASS Z UWAGA 2026-12-07: wygenerowany w poziomie 1200x896, skadrowany do pionowego pasa (600x896) bez utraty postaci; stoper uniesiony w dloni zamiast pozy neutralnej.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_view-bottom-slight_fullbody.jpg": {
+    "title": "Mila Kowalczyk - Full Body: SLIGHTLY FROM BELOW (Expansion)",
+    "title_pl": "Mila Kowalczyk - pelna sylwetka: LEKKO Z DOLU (rozbudowa)",
+    "note": "Front view from a gentle low angle, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Widok front z lagodnego dolnego kata, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_extraviews-4_board.jpg": {
+    "title": "Mila Kowalczyk - Extra Views Board (Expansion)",
+    "title_pl": "Mila Kowalczyk - plansza widokow dodatkowych (rozbudowa)",
+    "note": "Contact board assembled 2026-12-07 from the four extra views. Assembly only.",
+    "note_pl": "Plansza zlozona 2026-12-07 z czterech widokow dodatkowych. Wylacznie zlozenie.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "mila"
   }
 }
