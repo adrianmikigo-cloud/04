@@ -895,6 +895,86 @@
     "width": 1600,
     "height": 672
   },
+  "keyframes/keyframe-36-zosia-sketches-the-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-36-zosia-sketches-the-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-36-zosia-sketches-the-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-36-zosia-sketches-the-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-36-zosia-sketches-the-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-37-kuba-at-the-tram-stop.png": {
+    "src": "assets/img/keyframes/keyframe-37-kuba-at-the-tram-stop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-37-kuba-at-the-tram-stop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-37-kuba-at-the-tram-stop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-37-kuba-at-the-tram-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-38-mila-counts-the-turns.png": {
+    "src": "assets/img/keyframes/keyframe-38-mila-counts-the-turns.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-38-mila-counts-the-turns.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-38-mila-counts-the-turns@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-38-mila-counts-the-turns.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-39-antek-records-at-the-river.png": {
+    "src": "assets/img/keyframes/keyframe-39-antek-records-at-the-river.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-39-antek-records-at-the-river.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-39-antek-records-at-the-river@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-39-antek-records-at-the-river.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-40-nina-unfurls-the-map.png": {
+    "src": "assets/img/keyframes/keyframe-40-nina-unfurls-the-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-40-nina-unfurls-the-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-40-nina-unfurls-the-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-40-nina-unfurls-the-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-41-five-on-the-night-tram.png": {
+    "src": "assets/img/keyframes/keyframe-41-five-on-the-night-tram.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-41-five-on-the-night-tram.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-41-five-on-the-night-tram@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-41-five-on-the-night-tram.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-42-zosia-kuba-archive-map-table.png": {
+    "src": "assets/img/keyframes/keyframe-42-zosia-kuba-archive-map-table.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-42-zosia-kuba-archive-map-table.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-42-zosia-kuba-archive-map-table@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-42-zosia-kuba-archive-map-table.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-43-mila-antek-rooftop-dawn.png": {
+    "src": "assets/img/keyframes/keyframe-43-mila-antek-rooftop-dawn.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-43-mila-antek-rooftop-dawn.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-43-mila-antek-rooftop-dawn@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-43-mila-antek-rooftop-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-44-nina-zosia-walk-the-map.png": {
+    "src": "assets/img/keyframes/keyframe-44-nina-zosia-walk-the-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-44-nina-zosia-walk-the-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-44-nina-zosia-walk-the-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-44-nina-zosia-walk-the-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-45-five-at-the-stadium-gates.png": {
+    "src": "assets/img/keyframes/keyframe-45-five-at-the-stadium-gates.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-45-five-at-the-stadium-gates.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-45-five-at-the-stadium-gates@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-45-five-at-the-stadium-gates.webp",
+    "width": 1600,
+    "height": 672
+  },
   "locations/location-archive-map-wall.png": {
     "src": "assets/img/locations/location-archive-map-wall.png",
     "thumb": "assets/thumbs/locations/location-archive-map-wall.webp",
