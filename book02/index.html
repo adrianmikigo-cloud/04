@@ -26,8 +26,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/book.css?v=20261207-6" />
-    <link rel="stylesheet" href="css/game.css?v=20261207-6" />
+    <link rel="stylesheet" href="css/book.css?v=20261207-7" />
+    <link rel="stylesheet" href="css/game.css?v=20261207-7" />
   <link rel="stylesheet" href="../assets/css/brand.css?v=20261206">
 </head>
   <body>
@@ -220,6 +220,8 @@
     <section class="story-game" id="storyGame" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-describedby="gameText" hidden>
       <div class="story-game-backdrop" data-game-close></div>
       <article class="story-game-panel">
+        <img class="story-game-background-frame is-active" id="gameFrameA" alt="" aria-hidden="true" />
+        <img class="story-game-background-frame" id="gameFrameB" alt="" aria-hidden="true" />
         <header class="story-game-header">
           <div><p class="story-game-kicker">WARSAW MAP · OPOWIEŚĆ INTERAKTYWNA</p><h2 id="gameTitle">Ulica, której nie ma</h2></div>
           <button class="story-game-close" id="gameClose" type="button" aria-label="Zamknij grę">×</button>
@@ -293,7 +295,7 @@
     <!-- Vendored libraries from repository (zero external CDN scripts required!) -->
     <script src="../assets/lib/gsap/gsap.min.js"></script>
     <script src="../assets/lib/pixi/pixi.min.js"></script>
-    <script src="js/chapters.js?v=20261207-6"></script>
-    <script src="js/book.js?v=20261207-6"></script>
+    <script src="js/chapters.js?v=20261207-7"></script>
+    <script src="js/book.js?v=20261207-7"></script>
   </body>
 </html>

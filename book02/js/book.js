@@ -67,6 +67,8 @@
   const storyGame = $('storyGame');
   const gameClose = $('gameClose');
   const gameTitle = $('gameTitle');
+  const gameFrameA = $('gameFrameA');
+  const gameFrameB = $('gameFrameB');
   const gameProgress = $('gameProgress');
   const gameScene = $('gameScene');
   const gameText = $('gameText');
@@ -1718,7 +1720,7 @@
         { src: '../assets/img/keyframes/keyframe-02-the-erased-street.png', title: 'Ulica wymazana z mapy', caption: 'Najazd na linię, której nie ma w miejskim atlasie.', clueId: 'intro-line', clue: 'Pod warstwą tuszu widać starą nazwę: Ślepa 4.', item: 'Nazwa ulicy' },
         { src: '../assets/img/keyframes/keyframe-11-the-fog-on-the-vistula.png', title: 'Mgła nad Wisłą', caption: 'Punkt widzenia z mostu; światła układają się w strzałkę.', clueId: 'intro-river', clue: 'Odbicie świateł wskazuje na zachód, ku dawnej zajezdni.' },
       ],
-      paragraphs: ['Jest pierwsza siedemnaście. W szkicowniku Zosi pojawia się nowa linia. Prowadzi od nieczynnego przystanku pod bramę dawnej zajezdni. W kieszeni znajdujecie mosiężny żeton z napisem: „Zapytaj tych, którzy pamiętają”.', 'Mgła gęstnieje. Macie tylko kilka minut. Gdzie szukacie odpowiedzi?'],
+      paragraphs: ['01:17. Na szkicowniku Zosi sama pojawia się nowa ulica. Mosiężny żeton wskazuje dwie drogi: archiwum albo starą zajezdnię.'],
       choices: [{ label: 'Iść do archiwum i sprawdzić żeton', next: 'archive', effects: { time: -1, clues: 1 } }, { label: 'Wejść do starej zajezdni', next: 'depot', effects: { time: -1, clues: 1 } }],
     },
     archive: {
@@ -1728,7 +1730,7 @@
         { src: '../assets/img/scenes/scene-08-the-archive.png', title: 'Czytelnia po godzinach', caption: 'Półzbliżenie Haliny przy zielonej lampie.', clueId: 'archive-lamp', clue: 'Światło lampy odbija się w szybie ukrytej gabloty.', item: 'Odbity znak' },
         { src: '../assets/img/scenes/scene-14-the-old-photograph.png', title: 'Fotografia sprzed 70 lat', caption: 'Zbliżenie na piąte dziecko na zdjęciu.', clueId: 'archive-photo', clue: 'Na rewersie ktoś dopisał datę jutrzejszego dnia.', item: 'Data z fotografii' },
       ],
-      paragraphs: ['Archiwista rozpoznaje żeton. Gdy Nina nuci melodię ze starej kasety, otwiera szufladę. W środku leżą plan zaginionej ulicy i fotografia pięciorga dzieci. Jedno z nich wygląda dokładnie jak on.', 'Zdjęcie jest wilgotne, choć przeleżało w zamknięciu siedemdziesiąt lat. Co zabierzecie ze sobą?'],
+      paragraphs: ['Archiwista otwiera zamkniętą szufladę. W środku: plan zaginionej ulicy i fotografia pięciorga dzieci. Na odwrocie widnieje jutrzejsza data.'],
       choices: [{ label: 'Zabrać fotografię — może ostrzega przed jutrem', next: 'puzzle', result: 'photo', effects: { item: 'Stara fotografia', clues: 2, time: -1 } }, { label: 'Przepisać plan i zostawić zdjęcie', next: 'puzzle', result: 'map', effects: { item: 'Kopia planu', clues: 1, trust: 1 } }],
     },
     depot: {
@@ -1738,7 +1740,7 @@
         { src: '../assets/img/scenes/scene-27-the-last-tram.png', title: 'Ostatni tramwaj', caption: 'Niski kąt kamery prowadzi wzrok ku dzwonkowi.', clueId: 'depot-bell', clue: 'Na dzwonku wyryto rytm: trzy, pauza, dwa, pauza, cztery.' },
         { src: '../assets/img/keyframes/keyframe-13-the-underpass-echo.png', title: 'Echo w tunelu', caption: 'Perspektywa torów znika w ciemności.', clueId: 'depot-tunnel', clue: 'Trzy uderzenia wracają z tunelu jako dwa — ktoś odpowiada.' },
       ],
-      paragraphs: ['W środku stoi tramwaj oblepiony mokrymi liśćmi. Na pulpicie ktoś zostawił świeży odcisk dłoni. Antek odnajduje dzwonek, a z tunelu odpowiadają trzy głuche uderzenia.', 'Na szkicowniku tory rozchodzą się w pięć stron, po jednej dla każdego z was. Co robicie?'],
+      paragraphs: ['W pustej hali czeka tramwaj. Dzwonek odpowiada echem z tunelu, a tory na szkicowniku rozchodzą się w pięć stron — po jednej dla każdego z was.'],
       choices: [{ label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały', next: 'puzzle', result: 'bell', effects: { item: 'Rytm tramwaju', clues: 2, trust: 1 } }, { label: 'Położyć żeton na torach i zaczekać', next: 'puzzle', result: 'token', effects: { item: 'Ślad pod torami', clues: 1, time: 1 } }],
     },
     puzzle: {
@@ -1748,7 +1750,7 @@
         { src: '../assets/img/keyframes/keyframe-04-the-clock-face.png', title: 'Zegar na ścianie', caption: 'Zbliżenie: wskazówki zatrzymały się na 3:24.', clueId: 'puzzle-clock', clue: 'Zegar podpowiada kolejność cyfr: 3 — 2 — 4.', item: 'Kod z zegara' },
         { src: '../assets/img/keyframes/keyframe-18-the-bricked-archway.png', title: 'Zamurowany łuk', caption: 'Za cegłami widać wąską szczelinę światła.', clueId: 'puzzle-arch', clue: 'Zaprawa jest świeża tylko w trzech miejscach.' },
       ],
-      paragraphs: ['W bębnie tramwaju słyszycie rytm: trzy uderzenia, pauza, dwa, pauza, cztery. Na ścianie tunelu miga pięć cyfr, ale tylko jedna sekwencja odblokuje przejście.', 'Jaki sygnał wystukacie?'],
+      paragraphs: ['Trzy uderzenia. Pauza. Dwa. Pauza. Cztery. Powtórz rytm i otwórz przejście.'],
       choices: [
         { label: '3 — 2 — 4 · rytm z kasety Niny', next: 'ending', effects: { solved: true, clues: 2, trust: 1 } },
         { label: '3 — 4 — 2 · spróbujmy odwrócić kolejność', next: 'ending', effects: { solved: false, time: -2, trust: -1 } },
@@ -1761,7 +1763,7 @@
         { src: '../assets/img/scenes/scene-12-the-second-map.png', title: 'Druga mapa', caption: 'Widok z góry na linię, która zostaje na papierze.', clueId: 'ending-map', clue: 'Nowa ulica pojawiła się także na współczesnym planie.' },
         { src: '../assets/img/scenes/scene-07-the-rooftop-goodbye.png', title: 'Pożegnanie na dachu', caption: 'Ostatnie zbliżenie: szkicownik zamyka się o świcie.', clueId: 'ending-roof', clue: 'Na ostatniej stronie czeka puste miejsce na następną przygodę.' },
       ],
-      paragraphs: ['Wkładacie żeton na środku mapy. Tusz rozlewa się jak światło pod papierem. Dwie drogi łączą się w jedną: Ulicę Pięciu Głosów.', 'Wasz wybór zostawia ślad: {outcome} {puzzle} Nad ranem Warszawa wygląda zwyczajnie, ale odtąd każde z was wie, że miasto odpowiada tym, którzy potrafią słuchać siebie nawzajem.'],
+      paragraphs: ['Żeton dotyka mapy. Tusz rozlewa się światłem, a dwie drogi łączą w Ulicę Pięciu Głosów.', '{outcome} {puzzle}'],
       choices: [{ label: 'Zagraj jeszcze raz — wybierz inną drogę', restart: true }, { label: 'Wróć do księgi', close: true }],
     },
   };
@@ -1796,6 +1798,24 @@
     const { node, result, time, clues, trust, inventory, puzzleSolved, foundShots } = gameState;
     return { node, result, time, clues, trust, inventory: [...inventory], puzzleSolved, foundShots: [...foundShots] };
   }
+  let activeGameFrame = null;
+  function setGameBackdrop(source) {
+    if (!source) return;
+    const target = activeGameFrame === gameFrameA ? gameFrameB : gameFrameA;
+    const fullUrl = new URL(source, document.baseURI).href;
+    if (target.src === fullUrl && target.classList.contains('is-active')) return;
+    const activateFrame = () => {
+      if (activeGameFrame === target) return;
+      const previous = activeGameFrame;
+      target.classList.add('is-active');
+      activeGameFrame = target;
+      if (previous) previous.classList.remove('is-active');
+    };
+    target.onload = activateFrame;
+    target.onerror = () => { target.classList.remove('is-active'); };
+    target.src = fullUrl;
+    if (target.complete && target.naturalWidth > 0) activateFrame();
+  }
   let currentGameShots = [];
   let currentGameShotIndex = 0;
   let gameShotsTimer = null;
@@ -1816,7 +1836,7 @@
     if (!shot) return;
     if (clearFeedback) gameShotFeedback.textContent = '';
     gameShotImage.src = shot.src;
-    storyGame.querySelector('.story-game-panel').style.setProperty('--game-art', `url("${new URL(shot.src, document.baseURI).href}")`);
+    setGameBackdrop(shot.src);
     gameShotImage.alt = shot.title;
     gameShotCaption.textContent = `${shot.title} — ${shot.caption}`;
     gameShotCounter.textContent = `KADR ${currentGameShotIndex + 1}/${currentGameShots.length}`;
@@ -1859,7 +1879,8 @@
       gameShotStrip.appendChild(button);
     });
     gameShotsPanel.hidden = true;
-    renderGameShot();
+    if (currentGameShots.length) renderGameShot();
+    else setGameBackdrop(scene.art);
     startGameShotsTimer();
   }
   function playGameScene(audioPath) {
@@ -1876,8 +1897,12 @@
     const scene = GAME_SCENES[gameState.node] || GAME_SCENES.intro;
     const panel = storyGame.querySelector('.story-game-panel');
     panel.classList.toggle('is-prev', direction === 'prev');
-    panel.style.setProperty('--game-art', `url("${new URL(scene.art, document.baseURI).href}")`);
     gameTitle.textContent = scene.title;
+    gameTitle.classList.remove('is-entering');
+    window.requestAnimationFrame(() => {
+      gameTitle.classList.add('is-entering');
+      window.setTimeout(() => gameTitle.classList.remove('is-entering'), 900);
+    });
     gameScene.textContent = scene.scene;
     gameProgress.style.width = `${scene.progress}%`;
     gameBack.disabled = !gameState.history.length;
