@@ -284,6 +284,23 @@ Stan arcane poz: po 2/22 dla każdej postaci. Następne: arms-crossed + hands-in
 
 Stan arcane poz: po 4/22 dla każdej postaci. Następne: hands-raised + hands-behind-head (×5).
 
+#### Batch 10 (2026-12-07) — poses ARCANE: hands-raised + hands-behind-head (×5) = 6/postać
+
+| Plik | QC |
+|---|---|
+| Zosia hands-raised arcane | ✅ PASS |
+| Kuba hands-raised arcane | ✅ PASS |
+| Mila hands-raised arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek hands-raised arcane | ✅ PASS |
+| Nina hands-raised arcane | ⚠️ PASS Z UWAGĄ — magnetofon na pasku (v03) |
+| Zosia hands-behind-head arcane | ✅ PASS |
+| Kuba hands-behind-head arcane | ✅ PASS |
+| Mila hands-behind-head arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek hands-behind-head arcane | ⚠️ PASS Z UWAGĄ — tuby z mapami szeroko po obu stronach |
+| Nina hands-behind-head arcane | ⚠️ PASS Z UWAGĄ — kabel słuchawek wpięty (v03) |
+
+Stan arcane poz: po 6/22 dla każdej postaci. Następne: sitting-chair + sitting-floor (×5).
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)

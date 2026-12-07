@@ -106,5 +106,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_pose-hands-raised_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Hands Raised (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: rece uniesione (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: cassette player hangs on a strap across the body (v03 source trait).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: magnetofon na pasku przez cialo (cecha zrodla v03).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
+  },
+  "char-05-nina_pose-hands-behind-head_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Hands Behind Head (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: rece za glowa (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphone cord plugged into the cassette player (v03 source trait).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kabel sluchawek wpiety w magnetofon (cecha zrodla v03).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
   }
 }
