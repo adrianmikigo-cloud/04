@@ -1,7 +1,7 @@
 import { getSceneImage } from './scene-engine.js?v=2';
 import { media } from '../data.js?v=2';
 export class SliderEngine {
-  constructor(elements, onAdvance) { this.el = elements; this.onAdvance = onAdvance; this.active = 0; this.sequence = 0; this.autoTimer = 0; this.down = null; }
+  constructor(elements, onAdvance) { this.el = elements; this.onAdvance = onAdvance; this.active = 0; this.sequence = 0; this.autoTimer = 0; this.down = null; this.el.video.addEventListener('error', () => { this.el.video.classList.remove('is-active'); this.el.status.textContent = 'Wideo niedostępne — wyświetlamy kadr statyczny.'; this.el.status.hidden = false; }); }
   setScene(scene, state, mission) {
     const image = getSceneImage(scene);
     const video = scene?.video ? media.video(scene.video) : '';
@@ -9,7 +9,9 @@ export class SliderEngine {
       if (this.el.video.dataset.src !== video) { this.el.video.src = video; this.el.video.dataset.src = video; }
       this.el.video.classList.add('is-active'); this.el.video.play().catch(() => {});
     } else { this.el.video.pause(); this.el.video.classList.remove('is-active'); }
-    if (!video && image && this.el.images[this.active].dataset.src !== image) {
+    // Always load the authored still underneath the video: it is both the
+    // transition frame and a reliable fallback if the video cannot play.
+    if (image && this.el.images[this.active].dataset.src !== image) {
       const targetIndex = 1 - this.active, target = this.el.images[targetIndex], request = ++this.sequence, preload = new Image();
       preload.onload = () => { if (request !== this.sequence) return; target.style.backgroundImage = `url("${image}")`; target.dataset.src = image; target.classList.add('is-active'); this.el.images[this.active].classList.remove('is-active'); this.active = targetIndex; };
       preload.onerror = () => { this.el.status.textContent = `Nie można wczytać obrazu sceny: ${image}`; this.el.status.hidden = false; };
