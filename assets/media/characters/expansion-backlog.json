@@ -6468,13 +6468,13 @@
   "naming": "<char-id>_pose-<slug>_arcane.jpg in the same category folder; sources are the v03 arcane-painted portraits.",
   "order": "Arcane pose versions follow the ink pose order, 2 poses x 5 characters per batch, equal counts per character. Started 2026-12-07 batch 8 (neutral-standing + hands-on-hips for all five).",
   "pose_counts_arcane": {
-   "zosia": 18,
-   "kuba": 18,
-   "mila": 18,
-   "antek": 17,
-   "nina": 17
+   "zosia": 20,
+   "kuba": 20,
+   "mila": 20,
+   "antek": 19,
+   "nina": 19
   },
-  "next": "Batch 17: arm-extended Antek+Nina, pointing-direction x5, holding-object x3. Batch 18: holding-object x2, lifting-object x5, asymmetrical-pose x3. Batch 19: asymmetrical-pose x2 - completes arcane poses 22/22."
+  "next": "Batch 18: holding-object Antek+Nina, lifting-object x5, asymmetrical-pose x3. Batch 19: asymmetrical-pose x2 - completes arcane poses 22/22 per character."
  },
  "generated_2026-12-07_batch9_arcane_poses": [
   {
@@ -6802,6 +6802,48 @@
   {
    "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-arm-extended_arcane.jpg",
    "qc": "PASS_WITH_NOTE_caption_text_in_image"
+  }
+ ],
+ "generated_2026-12-07_batch17_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-arm-extended_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-arm-extended_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-pointing-direction_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-pointing-direction_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-pointing-direction_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-pointing-direction_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-pointing-direction_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-holding-object_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_denim_jacket_bag"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-holding-object_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-holding-object_arcane.jpg",
+   "qc": "PASS"
   }
  ]
 }

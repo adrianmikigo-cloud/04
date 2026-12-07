@@ -250,5 +250,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-pointing-direction_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Pointing Direction (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: wskazywanie kierunku (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-holding-object_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Holding Object (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: trzymanie przedmiotu (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: denim jacket with pins and messenger bag; sketchbook shows hand studies.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kurtka jeansowa z przypinkami i torba-listonoszka; szkicownik ze szkicami dloni.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }
