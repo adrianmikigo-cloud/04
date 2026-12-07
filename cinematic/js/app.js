@@ -8,9 +8,10 @@ import { presentDialogue } from './engines/dialogue-engine.js';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js';
 import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js';
 import { canChoose } from './engines/choice-engine.js';
+import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -18,7 +19,7 @@ let engine;
 let paused = false;
 let activeDrawer = null;
 let toastTimer = 0;
-let touchFocus = false;
+let selectedEvidence = [];
 const audioEngine = new AudioEngine(el.narrationAudio);
 const slider = new SliderEngine({ images:[el.sceneImageA,el.sceneImageB], video:el.sceneVideo, sceneCounter:el.sceneCounter, progressFill:el.progressFill, storyProgressLabel:el.storyProgressLabel, sceneCaption:el.sceneCaption, narrative:el.narrative, status:el.clueNotice }, () => advance());
 
@@ -53,6 +54,25 @@ function renderMissionDrawer() {
   el.missionMap.replaceChildren(...world.missionOrder.map(id => {
     const item=world.missions[id], status=getMissionStatus(id,world,engine.state), button=document.createElement('button'); button.type='button'; button.className=`map-mission ${status}${id===engine.state.missionId?' current':''}`; button.disabled=!isMissionUnlocked(id,world,engine.state); button.innerHTML=`<span>${item.number}</span><span>${item.title}</span><b>${status==='completed'?'✓':status==='locked'?'⌑':'→'}</b>`; button.onclick=()=>{ if(engine.jumpToMission(id)){closeDrawer();render();announce(`Wznowiono: ${item.title}`);} }; return button;
   }));
+  renderEvidenceBoard();
+}
+function renderEvidenceBoard() {
+  const found=getFoundEvidence(world,engine.state); el.evidenceCount.textContent=String(found.length);
+  el.boardClues.replaceChildren(...(found.length?found.map(item=>{
+    const button=document.createElement('button'); button.type='button'; button.className=`evidence-card${selectedEvidence.includes(item.flag)?' is-selected':''}`; button.setAttribute('aria-pressed',String(selectedEvidence.includes(item.flag)));
+    button.innerHTML=`<span class="evidence-symbol">${selectedEvidence.includes(item.flag)?'✓':'+'}</span><span><b>${item.title}</b><small>${item.text}</small></span>`;
+    button.onclick=()=>{if(selectedEvidence.includes(item.flag))selectedEvidence=selectedEvidence.filter(flag=>flag!==item.flag);else selectedEvidence=[...selectedEvidence.slice(-1),item.flag];renderEvidenceBoard();};return button;
+  }):[emptyLabel('Najpierw zbadaj ślady w scenach. Odkryte wskazówki pojawią się tutaj.')]));
+  const selected=selectedEvidence.map(flag=>world.evidence.find(item=>item.flag===flag)).filter(Boolean);
+  el.boardConnection.hidden=selected.length!==2;
+  el.connectionFirst.textContent=selected[0]?.title||'';el.connectionSecond.textContent=selected[1]?.title||'';
+  el.boardInstruction.textContent=selected.length===0?'Wybierz pierwszą wskazówkę.':selected.length===1?'Wybierz drugą wskazówkę do połączenia.':'Sprawdź, jaki wniosek wynika z tych dwóch śladów.';
+  el.deductionOptions.replaceChildren(...world.deductions.map(deduction=>{
+    const done=Boolean(engine.state.flags[deduction.flag]),valid=canDeduce(deduction,selectedEvidence,engine.state),button=document.createElement('button');button.type='button';button.className=`deduction-option${done?' is-solved':''}`;button.disabled=done||!valid;
+    const missing=deduction.requires.map(flag=>world.evidence.find(item=>item.flag===flag)?.title||flag).join(' + ');
+    button.innerHTML=`<span class="deduction-mark">${done?'✓':'↗'}</span><span><b>${deduction.title}</b><small>${done?'Połączono · wiedza zapisana w dzienniku':valid?deduction.clue:`Połącz: ${missing}`}</small></span>`;
+    button.onclick=()=>{if(!engine.deduce(deduction.id,selectedEvidence))return;selectedEvidence=[];el.deductionFeedback.textContent=deduction.response;render();};return button;
+  }));
 }
 function emptyLabel(text) { const node=document.createElement('span'); node.className='empty-label'; node.textContent=text; return node; }
 function render() {
@@ -68,11 +88,11 @@ function render() {
     el.captionText.textContent=scene.caption || '';
     el.storyText.textContent=conditional || scene.text;
     el.storyText.classList.toggle('has-text',Boolean(conditional));
-    presentDialogue(scene,{dialogue:el.dialogue,dialogueSpeaker:el.dialogueSpeaker,dialogueText:el.dialogueText});
+    presentDialogue(scene,{dialogue:el.dialogue,dialogueSpeaker:el.dialogueSpeaker,dialogueText:el.dialogueText},engine.state);
     el.choiceList.replaceChildren();
     const choices=scene.choices || [];
     for(const choice of choices){
-      const button=document.createElement('button'); button.type='button'; button.className='choice-button'; button.disabled=!canChoose(choice,engine.state,world); button.innerHTML=`<span class="choice-index">${String(choices.indexOf(choice)+1).padStart(2,'0')}</span><span>${choice.label}</span><b aria-hidden="true">↗</b>`; button.onclick=()=>selectChoice(choice); el.choiceList.append(button);
+      const button=document.createElement('button'); button.type='button'; button.className='choice-button'; button.disabled=!canChoose(choice,engine.state,world); button.innerHTML=`<span class="choice-index">${String(choices.indexOf(choice)+1).padStart(2,'0')}</span><span>${choice.label}${button.disabled&&choice.requires?'<small class="choice-requirement">Wymaga ułożenia wskazówek na tablicy</small>':''}</span><b aria-hidden="true">${button.disabled?'⌑':'↗'}</b>`; button.onclick=()=>selectChoice(choice); el.choiceList.append(button);
     }
     const finished=Boolean(engine.state.flags.story_complete);
     el.choiceList.hidden=!choices.length || finished;
@@ -124,6 +144,7 @@ function openDrawer(id) {
   closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; el.drawerBackdrop.hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); drawer.querySelector('.close-button')?.focus();
 }
 function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; document.body.classList.remove('drawer-open'); }
+function showMissionTab(tab) { const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
 function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();el.sceneVideo.pause();} else {render();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
 function populateSettings() {
   for(const [value,item] of Object.entries(layouts)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.layoutSelect.append(opt);}
@@ -136,7 +157,8 @@ function bind() {
   el.continueButtonStory.onclick=advance;el.nextButton.onclick=advance;
   el.previousButton.onclick=()=>{slider.stopAuto();if(engine.back()){audioEngine.pause();render();}};
   el.inspectButton.onclick=inspect;
-  el.openMission.onclick=()=>openDrawer('missionDrawer');el.openSettings.onclick=()=>openDrawer('settingsDrawer');
+  el.openMission.onclick=()=>{openDrawer('missionDrawer');showMissionTab('journal');};el.openSettings.onclick=()=>openDrawer('settingsDrawer');
+  el.journalTab.onclick=()=>showMissionTab('journal');el.evidenceTab.onclick=()=>showMissionTab('evidence');
   document.querySelectorAll('[data-close]').forEach(button=>button.onclick=closeDrawer);el.drawerBackdrop.onclick=closeDrawer;
   el.pauseButton.onclick=()=>togglePause();el.resumeButton.onclick=()=>togglePause(false);
   el.fullscreenButton.onclick=()=>{ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.(); };

@@ -8,6 +8,9 @@ import { StoryEngine } from '../cinematic/js/engines/story-engine.js';
 import { getMissionStatus, getObjectives } from '../cinematic/js/engines/mission-engine.js';
 import { migrateSave, loadState, saveState, clearSave } from '../cinematic/js/engines/save-engine.js';
 import { SAVE_KEY } from '../cinematic/js/engines/state-engine.js';
+import { canDeduce, getFoundEvidence } from '../cinematic/js/engines/evidence-engine.js';
+import { resolveDialogue } from '../cinematic/js/engines/dialogue-engine.js';
+import { canChoose } from '../cinematic/js/engines/choice-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -42,10 +45,30 @@ test('archive evidence and the incorrect cipher still unlock the ending', () => 
   engine.choose(world.missions.archive.scenes[1].choices[1]);
   assert.equal(engine.state.flags.archive_evidence, 'map');
   engine.advance();
-  engine.choose(world.missions.cipher.scenes[1].choices[1]);
+  engine.choose(world.missions.cipher.scenes[1].choices.find(choice=>choice.id==='code-342'));
   assert.equal(engine.state.flags.cipher_solved, false);
   assert.equal(getMissionStatus('dawn', world, engine.state), 'available');
   assert.equal(getObjectives(world.missions.cipher, engine.state).find(item=>item.id==='cipher-solve').done, true);
+});
+test('evidence deductions connect only valid discovered pairs and create persistent consequences', () => {
+  const engine=new StoryEngine(world,createInitialState());
+  engine.state.flags.found_stop=true;engine.state.flags.found_map_line=true;
+  assert.equal(getFoundEvidence(world,engine.state).length,2);
+  assert.equal(canDeduce(world.deductions[0],['found_map_line','found_stop'],engine.state),true);
+  assert.equal(canDeduce(world.deductions[0],['found_stop'],engine.state),false);
+  assert.equal(engine.deduce('route-memory',['found_map_line','found_stop']).flag,'deduction_route');
+  assert.ok(engine.state.clues.some(clue=>clue.includes('Ślepa 4')));
+  assert.equal(engine.state.relationships.zosia,1);
+  assert.ok(engine.state.inventory.includes('Połączona mapa Ślepej 4'));
+});
+test('dialogue reacts to deductions and a solved board unlocks the evidence-based cipher choice', () => {
+  const state=createInitialState(),archiveScene=world.missions.archive.scenes[0];
+  assert.match(resolveDialogue(archiveScene,state).text,/1988/);
+  state.flags.deduction_route=true;
+  assert.match(resolveDialogue(archiveScene,state).text,/Połączyliście bilet/);
+  const special=world.missions.cipher.scenes[1].choices.find(choice=>choice.id==='code-324-deduced');
+  assert.equal(canChoose(special,state,world),false);state.flags.deduction_timing=true;
+  assert.equal(canChoose(special,state,world),true);
 });
 test('save is versioned, reloadable, and migrates the previous game key', () => {
   const memory = new Map();
