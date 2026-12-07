@@ -66,7 +66,7 @@ let ok = 0;
 for (const [key, label] of expected) {
   const base = key.replace(/\.(png|jpe?g)$/i, '');
   const files = {
-    original: `assets/img/${key}`,
+    original: key.startsWith('media/') ? `assets/${key}` : `assets/img/${key}`,
     thumb: `assets/thumbs/${base}.webp`,
     thumb2x: `assets/thumbs/${base}@2x.webp`,
     webp: `assets/img-webp/${base}.webp`,

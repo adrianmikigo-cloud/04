@@ -114,6 +114,12 @@ section.char{padding:90px 0 30px;scroll-margin-top:80px}
 /* ---------- LINEUP / FOOTER ---------- */
 .lineup{padding:70px 0 20px}
 .lineup h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+.scenery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.scenery-grid figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#08181b}
+.scenery-grid img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.scenery-grid figure:hover img{transform:scale(1.04)}
+.scenery-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,18,20,.88))}
+@media(max-width:760px){.scenery-grid{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer a{color:var(--amber2);text-decoration:none;font-weight:600}
@@ -151,6 +157,7 @@ footer a:hover{text-decoration:underline}
   <div class="logo">04 <b>·</b> BOHATEROWIE</div>
   <div class="navlinks">
     <a href="#zosia">Zosia</a><a href="#kuba">Kuba</a><a href="#mila">Mila</a><a href="#antek">Antek</a><a href="#nina">Nina</a>
+    <a href="#scenery">Scenerie</a>
     <a href="#lineup">Skład</a>
     <a class="cta" href="../index.html">← Strona główna</a>
   </div>
@@ -178,6 +185,44 @@ footer a:hover{text-decoration:underline}
     <img loading="lazy" src="../assets/media/characters/board-char-01-all-10-lineup.jpg" alt="Wszyscy bohaterowie — plansza zbiorcza">
     <figcaption>Pełna linia bohaterów</figcaption>
   </figure>
+</div></section>
+
+
+<section class="lineup" id="scenery"><div class="wrap" data-lb-group="scenery">
+  <h2>Scenerie <span style="color:var(--amber)">Warszawy</span></h2>
+  <p class="note" style="margin-bottom:18px">Kamienice Warszawy i Pragi — efektowne ujęcia z bohaterami. Kliknij, aby zobaczyć na cały ekran; strzałki przełączają ujęcia.</p>
+  <div class="scenery-grid">
+    <figure data-cap="Sceneria: Praga — kamienice o złotej godzinie"><img loading="lazy" src="../assets/media/scenery/scenery-01-praga-kamienice-golden-hour.jpg" alt="Praga — kamienice o złotej godzinie"><figcaption>Praga — kamienice o złotej godzinie</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka przed kamienicami"><img loading="lazy" src="../assets/media/scenery/scenery-02-five-heroes-kamienice.jpg" alt="Piątka przed kamienicami"><figcaption>Piątka przed kamienicami</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia szkicuje fasadę"><img loading="lazy" src="../assets/media/scenery/scenery-03-zosia-sketching-brzeska.jpg" alt="Zosia szkicuje fasadę"><figcaption>Zosia szkicuje fasadę</figcaption></figure>
+    <figure data-cap="Sceneria: Kuba przy tramwaju"><img loading="lazy" src="../assets/media/scenery/scenery-04-kuba-tram-workshop.jpg" alt="Kuba przy tramwaju"><figcaption>Kuba przy tramwaju</figcaption></figure>
+    <figure data-cap="Sceneria: Mila na podwórku kamienic"><img loading="lazy" src="../assets/media/scenery/scenery-05-mila-courtyard-football.jpg" alt="Mila na podwórku kamienic"><figcaption>Mila na podwórku kamienic</figcaption></figure>
+    <figure data-cap="Sceneria: Antek pod portalem kamienicy"><img loading="lazy" src="../assets/media/scenery/scenery-06-antek-map-portal.jpg" alt="Antek pod portalem kamienicy"><figcaption>Antek pod portalem kamienicy</figcaption></figure>
+    <figure data-cap="Sceneria: Nina o zmierzchu na Pradze"><img loading="lazy" src="../assets/media/scenery/scenery-07-nina-dusk-neon.jpg" alt="Nina o zmierzchu na Pradze"><figcaption>Nina o zmierzchu na Pradze</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka i nocny tramwaj"><img loading="lazy" src="../assets/media/scenery/scenery-08-night-tram-five.jpg" alt="Piątka i nocny tramwaj"><figcaption>Piątka i nocny tramwaj</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia i Kuba na dachu o zachodzie"><img loading="lazy" src="../assets/media/scenery/scenery-09-rooftops-sunset.jpg" alt="Zosia i Kuba na dachu o zachodzie"><figcaption>Zosia i Kuba na dachu o zachodzie</figcaption></figure>
+    <figure data-cap="Sceneria: Nina i Antek — podwórko z muralem"><img loading="lazy" src="../assets/media/scenery/scenery-10-praga-courtyard-mural.jpg" alt="Nina i Antek — podwórko z muralem"><figcaption>Nina i Antek — podwórko z muralem</figcaption></figure>
+    <figure data-cap="Sceneria: Stare Miasto o świcie"><img loading="lazy" src="../assets/media/scenery/scenery-11-stare-miasto-dawn.jpg" alt="Stare Miasto o świcie"><figcaption>Stare Miasto o świcie</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka nad Wisłą o zachodzie"><img loading="lazy" src="../assets/media/scenery/scenery-12-wisla-boulevards.jpg" alt="Piątka nad Wisłą o zachodzie"><figcaption>Piątka nad Wisłą o zachodzie</figcaption></figure>
+    <figure data-cap="Sceneria: Nina i Antek na Ząbkowskiej"><img loading="lazy" src="../assets/media/scenery/scenery-13-zabkowska-street.jpg" alt="Nina i Antek na Ząbkowskiej"><figcaption>Nina i Antek na Ząbkowskiej</figcaption></figure>
+    <figure data-cap="Sceneria: Warsztat Kuby od środka"><img loading="lazy" src="../assets/media/scenery/scenery-14-kuba-workshop-interior.jpg" alt="Warsztat Kuby od środka"><figcaption>Warsztat Kuby od środka</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia na klatce schodowej kamienicy"><img loading="lazy" src="../assets/media/scenery/scenery-15-kamienica-staircase.jpg" alt="Zosia na klatce schodowej kamienicy"><figcaption>Zosia na klatce schodowej kamienicy</figcaption></figure>
+    <figure data-cap="Sceneria: Antek i Nina na Dworcu Wschodnim"><img loading="lazy" src="../assets/media/scenery/scenery-16-wschodnia-station.jpg" alt="Antek i Nina na Dworcu Wschodnim"><figcaption>Antek i Nina na Dworcu Wschodnim</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka przed muralem Chopina"><img loading="lazy" src="../assets/media/scenery/scenery-17-chopin-mural.jpg" alt="Piątka przed muralem Chopina"><figcaption>Piątka przed muralem Chopina</figcaption></figure>
+    <figure data-cap="Sceneria: Kuba i Antek na bazarze Różyckiego"><img loading="lazy" src="../assets/media/scenery/scenery-18-rozycki-bazaar.jpg" alt="Kuba i Antek na bazarze Różyckiego"><figcaption>Kuba i Antek na bazarze Różyckiego</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia maluje mural na Pradze"><img loading="lazy" src="../assets/media/scenery/scenery-19-zosia-mural-praga.jpg" alt="Zosia maluje mural na Pradze"><figcaption>Zosia maluje mural na Pradze</figcaption></figure>
+    <figure data-cap="Sceneria: Mila biegnie nad Wisłą o świcie"><img loading="lazy" src="../assets/media/scenery/scenery-20-mila-wisla-run.jpg" alt="Mila biegnie nad Wisłą o świcie"><figcaption>Mila biegnie nad Wisłą o świcie</figcaption></figure>
+    <figure data-cap="Sceneria: Stare Miasto o świcie (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-11-stare-miasto-dawn_arcane.jpg" alt="Stare Miasto o świcie (Arcane)"><figcaption>Stare Miasto o świcie (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka nad Wisłą o zachodzie (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-12-wisla-boulevards_arcane.jpg" alt="Piątka nad Wisłą o zachodzie (Arcane)"><figcaption>Piątka nad Wisłą o zachodzie (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Nina i Antek na Ząbkowskiej (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-13-zabkowska-street_arcane.jpg" alt="Nina i Antek na Ząbkowskiej (Arcane)"><figcaption>Nina i Antek na Ząbkowskiej (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Warsztat Kuby od środka (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-14-kuba-workshop-interior_arcane.jpg" alt="Warsztat Kuby od środka (Arcane)"><figcaption>Warsztat Kuby od środka (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia na klatce schodowej (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-15-kamienica-staircase_arcane.jpg" alt="Zosia na klatce schodowej (Arcane)"><figcaption>Zosia na klatce schodowej (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Dworzec Wschodni (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-16-wschodnia-station_arcane.jpg" alt="Dworzec Wschodni (Arcane)"><figcaption>Dworzec Wschodni (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Mural Chopina (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-17-chopin-mural_arcane.jpg" alt="Mural Chopina (Arcane)"><figcaption>Mural Chopina (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Bazar Różyckiego (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-18-rozycki-bazaar_arcane.jpg" alt="Bazar Różyckiego (Arcane)"><figcaption>Bazar Różyckiego (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia maluje mural (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-19-zosia-mural-praga_arcane.jpg" alt="Zosia maluje mural (Arcane)"><figcaption>Zosia maluje mural (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Mila nad Wisłą o świcie (Arcane)"><img loading="lazy" src="../assets/media/scenery/scenery-20-mila-wisla-run_arcane.jpg" alt="Mila nad Wisłą o świcie (Arcane)"><figcaption>Mila nad Wisłą o świcie (Arcane)</figcaption></figure>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
@@ -226,19 +271,19 @@ const VIEWS = [
 const CHARS = [
   {id:"char-01-zosia", slug:"zosia", num:"01", name:"Zosia Wiśniewska", age:15, role:"Artystka z farbą na dłoniach",
    traits:["Rude loki i musztardowy beanie","Ołówek za uchem, piegi i plamki farby","Naszyjnik z półksiężyca","Pasiasty T-shirt i katana jeansowa z przypinkami","Jeansy z farbą, szkicownik zawsze pod ręką"],
-   palette:[["#C98A2B","Musztarda"],["#9C4A22","Rudość"],["#3E5C76","Denim"],["#E8DCC3","Krem"]], inkPoses:11},
+   palette:[["#C98A2B","Musztarda"],["#9C4A22","Rudość"],["#3E5C76","Denim"],["#E8DCC3","Krem"]], inkPoses:13},
   {id:"char-02-kuba", slug:"kuba", num:"02", name:"Kuba Nowak", age:16, role:"Mechanik z warsztatu",
    traits:["Buzzcut i blizna prawej brwi","Gogle na czole, słuchawki na szyi","Bomber z kożuszkiem i bluza z kapturem","Smar na dłoniach, klucz płaski przy pasie","Cargo i ciemne buty robocze"],
-   palette:[["#6B7048","Oliwka"],["#2B2F33","Grafit"],["#8A5A33","Kożuszek"],["#4A4238","Cargo"]], inkPoses:11},
+   palette:[["#6B7048","Oliwka"],["#2B2F33","Grafit"],["#8A5A33","Kożuszek"],["#4A4238","Cargo"]], inkPoses:13},
   {id:"char-03-mila", slug:"mila", num:"03", name:"Mila Kowalczyk", age:15, role:"Coach-asystentka drużyny",
    traits:["Warkocze bokserskie z czerwonymi gumkami","Kremowo-karmazynowy dres z paskami","Gwizdek na szyi i stoper w dłoni","Rękawiczki bez palców","Biało-czerwone buty sportowe"],
-   palette:[["#EFE6D2","Krem"],["#A31621","Karmazyn"],["#5C3A21","Warkocze"],["#FFFFFF","Sport"]], inkPoses:11},
+   palette:[["#EFE6D2","Krem"],["#A31621","Karmazyn"],["#5C3A21","Warkocze"],["#FFFFFF","Sport"]], inkPoses:13},
   {id:"char-04-antek", slug:"antek", num:"04", name:"Antek Zieliński", age:13, role:"Kartograf i planista",
    traits:["Okrągłe okulary i żółty ołówek za uchem","Granatowa parka z kożuszkiem","Zielony sweter, beżowe spodnie","Plecak z tubami map","Plan miasta zawsze przy sobie"],
-   palette:[["#22384F","Granat"],["#2E6B46","Zieleń"],["#C9B18A","Beż"],["#E8C33C","Ołówek"]], inkPoses:11},
+   palette:[["#22384F","Granat"],["#2E6B46","Zieleń"],["#C9B18A","Beż"],["#E8C33C","Ołówek"]], inkPoses:13},
   {id:"char-05-nina", slug:"nina", num:"05", name:"Nina Sokołowska", age:16, role:"Melomanka z magnetofonem",
    traits:["Afro ze srebrnymi spinkami, złote kółka","Pomarańczowe słuchawki, czarny golf","Długi płaszcz w panterkę z futrzanym kołnierzem","Musztardowe sztruksy","Magnetofon kasetowy na pasku"],
-   palette:[["#C68B4E","Panterka"],["#D9A441","Musztarda"],["#1B1B1B","Czerń"],["#E8710A","Pomarańcz"]], inkPoses:10}
+   palette:[["#C68B4E","Panterka"],["#D9A441","Musztarda"],["#1B1B1B","Czerń"],["#E8710A","Pomarańcz"]], inkPoses:12}
 ];
 
 const $ = s => document.querySelector(s);

@@ -267,200 +267,77 @@ Decyzja użytkownika: styl **Arcane / Fortiche Oil Painted (v03)** dokładamy ja
 
 Stan arcane poz: po 2/22 dla każdej postaci. Następne: arms-crossed + hands-in-pockets (×5). Tusz bez zmian: 644 pending (Antek crouching pierwszy w kolejce tuszu).
 
-#### Batch 9 (2026-12-07) — poses ARCANE: arms-crossed + hands-in-pockets (×5) = 4/postać
+#### Batch 21 (2026-12-07) — poses TUSZ: Nina bending-over + leaning-forward ×5 + turning-around ×4 = ink 13/13/13/13/12
 
 | Plik | QC |
 |---|---|
-| Zosia arms-crossed arcane | ✅ PASS |
-| Kuba arms-crossed arcane | ✅ PASS |
-| Mila arms-crossed arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek arms-crossed arcane | ✅ PASS |
-| Nina arms-crossed arcane | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ciało (v03) |
-| Zosia hands-in-pockets arcane | ✅ PASS |
-| Kuba hands-in-pockets arcane | ✅ PASS |
-| Mila hands-in-pockets arcane | ⚠️ PASS Z UWAGĄ — kciuki w kieszeniach; karmazynowe spodnie (v03) |
-| Antek hands-in-pockets arcane | ✅ PASS |
-| Nina hands-in-pockets arcane | ⚠️ PASS Z UWAGĄ — kabel słuchawek wpięty (v03) |
+| Nina bending-over ink | ✅ PASS |
+| Zosia leaning-forward ink | ✅ PASS |
+| Kuba leaning-forward ink | ✅ PASS |
+| Mila leaning-forward ink | ✅ PASS |
+| Antek leaning-forward ink | ⚠️ PASS Z UWAGĄ — paski na swetrze |
+| Nina leaning-forward ink | ✅ PASS |
+| Zosia turning-around ink | ⚠️ PASS Z UWAGĄ — torba na ramię |
+| Kuba turning-around ink | ✅ PASS |
+| Mila turning-around ink | ✅ PASS |
+| Antek turning-around ink | ✅ PASS |
 
-Stan arcane poz: po 4/22 dla każdej postaci. Następne: hands-raised + hands-behind-head (×5).
+Stan tuszu: poses 64/110 (Zosia/Kuba/Mila/Antek po 13, Nina 12); pending ink 626. Następne: turning-around Antek+Nina + looking-over-shoulder ×5 + leaning-wall ×3.
 
-#### Batch 10 (2026-12-07) — poses ARCANE: hands-raised + hands-behind-head (×5) = 6/postać
-
-| Plik | QC |
-|---|---|
-| Zosia hands-raised arcane | ✅ PASS |
-| Kuba hands-raised arcane | ✅ PASS |
-| Mila hands-raised arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek hands-raised arcane | ✅ PASS |
-| Nina hands-raised arcane | ⚠️ PASS Z UWAGĄ — magnetofon na pasku (v03) |
-| Zosia hands-behind-head arcane | ✅ PASS |
-| Kuba hands-behind-head arcane | ✅ PASS |
-| Mila hands-behind-head arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek hands-behind-head arcane | ⚠️ PASS Z UWAGĄ — tuby z mapami szeroko po obu stronach |
-| Nina hands-behind-head arcane | ⚠️ PASS Z UWAGĄ — kabel słuchawek wpięty (v03) |
-
-Stan arcane poz: po 6/22 dla każdej postaci. Następne: sitting-chair + sitting-floor (×5).
-
-#### Batch 11 (2026-12-07) — poses ARCANE: sitting-chair + sitting-floor (×5) = 8/postać
+#### Scenerie 1 (2026-12-07) — kamienice Warszawy + Praga + bohaterowie = 10 ujęć (linia SCENERIE)
 
 | Plik | QC |
 |---|---|
-| Zosia sitting-chair arcane | ✅ PASS |
-| Zosia sitting-floor arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa z przypinkami |
-| Kuba sitting-chair arcane | ✅ PASS |
-| Kuba sitting-floor arcane | ✅ PASS |
-| Mila sitting-chair arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03), stoper przy krześle |
-| Mila sitting-floor arcane | ⚠️ PASS Z UWAGĄ — odwrócone kolory dresu (v03) |
-| Antek sitting-chair arcane | ✅ PASS |
-| Antek sitting-floor arcane | ✅ PASS |
-| Nina sitting-chair arcane | ✅ PASS |
-| Nina sitting-floor arcane | ⚠️ PASS Z UWAGĄ — czarne botki (tu) vs brązowe (krzesło) |
+| scenery-01 Praga kamienice golden hour | ✅ PASS |
+| scenery-02 piątka przed kamienicami | ✅ PASS |
+| scenery-03 Zosia szkicuje fasadę | ✅ PASS |
+| scenery-04 Kuba przy tramwaju | ⚠️ PASS Z UWAGĄ — koło tramwaju |
+| scenery-05 Mila na podwórku (piłka) | ✅ PASS |
+| scenery-06 Antek pod portalem kamienicy | ✅ PASS |
+| scenery-07 Nina o zmierzchu na Pradze | ✅ PASS |
+| scenery-08 piątka i nocny tramwaj | ✅ PASS |
+| scenery-09 Zosia+Kuba na dachu o zachodzie | ✅ PASS |
+| scenery-10 Nina+Antek podwórko z muralem | ⚠️ PASS Z UWAGĄ — buty Niny |
 
-Stan arcane poz: po 8/22 dla każdej postaci. Następne: crouching + kneeling (×5).
+Pliki: `assets/media/scenery/` (+ `captions.json`). Wymiary: panoramy 1584×672 (01, 09) i 1376×768 (02, 08), reszta 896×1200. Linia poza licznikiem pending tuszu (626). Kolejne scenerie: nowe pomysły użytkownika.
 
-#### Batch 12 (2026-12-07) — poses ARCANE: crouching + kneeling (×5) = 10/postać
-
-| Plik | QC |
-|---|---|
-| Zosia crouching arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa, torba na podłodze |
-| Zosia kneeling arcane | ⚠️ PASS Z UWAGĄ — jedno kolano, szkicownik na podłodze |
-| Kuba crouching arcane | ✅ PASS |
-| Kuba kneeling arcane | ✅ PASS |
-| Mila crouching arcane | ✅ PASS |
-| Mila kneeling arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek crouching arcane | ✅ PASS |
-| Antek kneeling arcane | ✅ PASS |
-| Nina crouching arcane | ✅ PASS |
-| Nina kneeling arcane | ✅ PASS |
-
-Stan arcane poz: po 10/22 dla każdej postaci. Następne: bending-over + leaning-forward (×5).
-
-#### Batch 13 (2026-12-07) — poses ARCANE: bending-over + leaning-forward (×5, 9/10) = 12/postać (Antek 11)
+#### Scenerie 2 (2026-12-07) — Stare Miasto, Wisła, Praga (kolejne 10 ujęć)
 
 | Plik | QC |
 |---|---|
-| Zosia bending-over arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa, szkicownik w dłoni |
-| Zosia leaning-forward arcane | ✅ PASS |
-| Kuba bending-over arcane | ✅ PASS |
-| Kuba leaning-forward arcane | ⚠️ PASS Z UWAGĄ — klucz w kieszeni cargo |
-| Mila bending-over arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Mila leaning-forward arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek bending-over arcane | ⏳ ODRZUCONY przez filtr treści — ponowienie następna tura (prompt przeformułowany) |
-| Antek leaning-forward arcane | ✅ PASS |
-| Nina bending-over arcane | ⚠️ PASS Z UWAGĄ — słuchawki przesunięte na głowie |
-| Nina leaning-forward arcane | ✅ PASS |
+| scenery-11 Stare Miasto o świcie | ✅ PASS |
+| scenery-12 piątka nad Wisłą o zachodzie | ⚠️ PASS Z UWAGĄ — buty Zosi |
+| scenery-13 Nina+Antek na Ząbkowskiej | ✅ PASS |
+| scenery-14 warsztat Kuby od środka | ✅ PASS |
+| scenery-15 Zosia na klatce schodowej | ✅ PASS |
+| scenery-16 Antek+Nina Dworzec Wschodni | ⚠️ PASS Z UWAGĄ — tablice odjazdów |
+| scenery-17 piątka przed muralem Chopina | ✅ PASS |
+| scenery-18 Kuba+Antek bazar Różyckiego | ⚠️ PASS Z UWAGĄ — karteczki cenowe |
+| scenery-19 Zosia maluje mural | ✅ PASS |
+| scenery-20 Mila biegnie nad Wisłą | ✅ PASS |
 
-Stan arcane poz: Zosia/Kuba/Mila/Nina po 12/22, Antek 11/22. Następne: retry Antek bending-over, potem turning-around + looking-over-shoulder (×5).
+Pliki: `assets/media/scenery/` (scenery-11…20 + captions). Łącznie scenerie: 20 ujęć. Linia poza licznikiem pending tuszu (626).
 
-#### Batch 14 (2026-12-07) — poses ARCANE: retry Antek bending-over + turning-around (×5) + looking-over-shoulder (×4) = 14/postać (Nina 13)
-
-| Plik | QC |
-|---|---|
-| Antek bending-over arcane (retry) | ✅ PASS |
-| Zosia turning-around arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa + torba |
-| Kuba turning-around arcane | ✅ PASS |
-| Mila turning-around arcane | ✅ PASS |
-| Antek turning-around arcane | ✅ PASS |
-| Nina turning-around arcane | ⚠️ PASS Z UWAGĄ — słuchawki prawie niewidoczne |
-| Zosia looking-over-shoulder arcane | ⚠️ PASS Z UWAGĄ — sygnatura artysty w rogu |
-| Kuba looking-over-shoulder arcane | ✅ PASS |
-| Mila looking-over-shoulder arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek looking-over-shoulder arcane | ✅ PASS |
-
-Stan arcane poz: Zosia/Kuba/Mila/Antek po 14/22, Nina 13/22. Następne: Nina looking-over-shoulder, potem leaning-wall + lying-down (×5).
-
-#### Batch 15 (2026-12-07) — poses ARCANE: Nina looking-over-shoulder + leaning-wall (×5) + lying-down (×3) = 16/postać (Antek/Nina 15)
+#### Scenerie 2 — wersje Arcane/Fortiche (2026-12-07) — te same 10 ujęć, styl olejny
 
 | Plik | QC |
 |---|---|
-| Nina looking-over-shoulder arcane | ✅ PASS |
-| Zosia leaning-wall arcane | ⚠️ PASS Z UWAGĄ — długi rękaw, jasna ściana |
-| Kuba leaning-wall arcane | ✅ PASS |
-| Mila leaning-wall arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek leaning-wall arcane | ✅ PASS |
-| Nina leaning-wall arcane | ✅ PASS |
-| Zosia lying-down arcane | ⚠️ PASS Z UWAGĄ — widok z góry, kurtka jeansowa |
-| Kuba lying-down arcane | ⚠️ PASS Z UWAGĄ — półleżenie na platformie |
-| Mila lying-down arcane | ✅ PASS |
-| Antek lying-down arcane | ⏳ ODRZUCONY przez filtr treści — retry następna tura |
-| Nina lying-down arcane | ⏳ następna partia |
+| scenery-11 Stare Miasto o świcie (Arcane) | ✅ PASS |
+| scenery-12 piątka nad Wisłą (Arcane) | ⚠️ PASS Z UWAGĄ — spodnie Mili (v03) |
+| scenery-13 Nina+Antek Ząbkowska (Arcane) | ⚠️ PASS Z UWAGĄ — pseudo-napisy szyldów |
+| scenery-14 warsztat Kuby (Arcane) | ✅ PASS |
+| scenery-15 Zosia klatka schodowa (Arcane) | ✅ PASS |
+| scenery-16 Dworzec Wschodni (Arcane) | ⚠️ PASS Z UWAGĄ — tablice odjazdów |
+| scenery-17 mural Chopina (Arcane) | ✅ PASS |
+| scenery-18 bazar Różyckiego (Arcane) | ✅ PASS |
+| scenery-19 Zosia maluje mural (Arcane) | ⚠️ PASS Z UWAGĄ — buty |
+| scenery-20 Mila nad Wisłą (Arcane) | ✅ PASS |
 
-Stan arcane poz: Zosia/Kuba/Mila po 16/22, Antek/Nina 15/22. Następne: retry Antek lying-down + Nina lying-down, potem kolejne pozy wg backlogu.
+Źródła: portrety v03. Pliki `scenery-11…20*_arcane.jpg` w `assets/media/scenery/`. Łącznie scenerie: 30 plików (20 tusz + 10 Arcane).
 
-#### Batch 16 (2026-12-07) — poses ARCANE: retry Antek lying-down + Nina lying-down + propped-on-hands (×5) + arm-extended (×3) = 18/postać (Antek/Nina 17)
 
-| Plik | QC |
-|---|---|
-| Antek lying-down arcane (retry) | ⚠️ PASS Z UWAGĄ — siedzi na kocu z mapą (wariant) |
-| Nina lying-down arcane | ✅ PASS |
-| Zosia propped-on-hands arcane | ✅ PASS |
-| Kuba propped-on-hands arcane | ⚠️ PASS Z UWAGĄ — narzędzia przy krawędziach kadru |
-| Mila propped-on-hands arcane | ✅ PASS |
-| Antek propped-on-hands arcane | ✅ PASS |
-| Nina propped-on-hands arcane | ✅ PASS |
-| Zosia arm-extended arcane | ⚠️ PASS Z UWAGĄ — szeroki kadr panoramiczny |
-| Kuba arm-extended arcane | ✅ PASS |
-| Mila arm-extended arcane | ⚠️ PASS Z UWAGĄ — napis w rogu obrazu |
 
-Stan arcane poz: Zosia/Kuba/Mila po 18/22, Antek/Nina 17/22 (88/110). Następne: arm-extended Antek+Nina, pointing-direction ×5, holding-object ×3.
 
-#### Batch 17 (2026-12-07) — poses ARCANE: arm-extended Antek+Nina + pointing-direction (×5) + holding-object (×3) = 20/postać (Antek/Nina 19)
-
-| Plik | QC |
-|---|---|
-| Antek arm-extended arcane | ✅ PASS |
-| Nina arm-extended arcane | ✅ PASS |
-| Zosia pointing-direction arcane | ✅ PASS |
-| Kuba pointing-direction arcane | ✅ PASS |
-| Mila pointing-direction arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek pointing-direction arcane | ✅ PASS |
-| Nina pointing-direction arcane | ✅ PASS |
-| Zosia holding-object arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa + torba |
-| Kuba holding-object arcane | ✅ PASS |
-| Mila holding-object arcane | ✅ PASS |
-
-Stan arcane poz: Zosia/Kuba/Mila po 20/22, Antek/Nina 19/22 (98/110). Następne: holding-object Antek+Nina, lifting-object ×5, asymmetrical-pose ×3.
-
-#### Batch 18 (2026-12-07) — poses ARCANE: holding-object Antek+Nina + lifting-object (×5) + asymmetrical-pose (×3) = 22/22 Zosia/Kuba/Mila, 21 Antek/Nina
-
-| Plik | QC |
-|---|---|
-| Antek holding-object arcane | ✅ PASS |
-| Nina holding-object arcane | ✅ PASS |
-| Zosia lifting-object arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa, napis na skrzyni |
-| Kuba lifting-object arcane | ✅ PASS |
-| Mila lifting-object arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-| Antek lifting-object arcane | ⚠️ PASS Z UWAGĄ — zniekształcony napis na skrzyni |
-| Nina lifting-object arcane | ✅ PASS |
-| Zosia asymmetrical-pose arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa |
-| Kuba asymmetrical-pose arcane | ⚠️ PASS Z UWAGĄ — klucz w dłoni |
-| Mila asymmetrical-pose arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
-
-Stan arcane poz: Zosia/Kuba/Mila KOMPLET 22/22, Antek/Nina 21/22 (108/110). Zostały 2 pliki: asymmetrical-pose Antek+Nina.
-
-#### Batch 19 (2026-12-07) — poses ARCANE FINAL: asymmetrical-pose Antek+Nina = KOMPLET 22/22 ×5 (110/110)
-
-| Plik | QC |
-|---|---|
-| Antek asymmetrical-pose arcane | ✅ PASS |
-| Nina asymmetrical-pose arcane | ✅ PASS |
-
-Audyt 2026-12-07 (wszystkie pozy ink+arcane, 164 pliki): nazewnictwo `<char-id>_pose-<slug>[_arcane].jpg` i katalogi — 0 naruszeń; pokrycie captions kompletne po dopisaniu batchy 19–20; wymiary poza standardem 896×1200: 7 plików (1 panoramiczny Zosia arm-extended arcane 1376×768; reszta 848×1264 / 768×1376).
-
-#### Batch 20 (2026-12-07) — poses TUSZ: catchup Antek/Nina crouching+kneeling + bending-over ×4 = ink 11/11/11/11/10
-
-| Plik | QC |
-|---|---|
-| Antek crouching ink | ✅ PASS |
-| Antek kneeling ink | ⚠️ PASS Z UWAGĄ — paski na swetrze |
-| Nina crouching ink | ✅ PASS |
-| Nina kneeling ink | ✅ PASS |
-| Zosia bending-over ink | ✅ PASS |
-| Kuba bending-over ink | ✅ PASS |
-| Mila bending-over ink | ✅ PASS |
-| Antek bending-over ink | ✅ PASS |
-
-Stan tuszu: poses 54/110 (Zosia/Kuba/Mila/Antek po 11, Nina 10); pending ink 636. Następne: Nina bending-over + leaning-forward ×5.
 
 ---
 

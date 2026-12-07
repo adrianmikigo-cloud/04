@@ -295,5 +295,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_pose-leaning-forward.jpg": {
+    "title": "Mila Kowalczyk - Pose: Leaning Forward (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: pochylenie do przodu (rozbudowa)",
+    "note": "Leaning forward toward the viewer, one hand cupped at the ear, the other on a knee, complete silhouette. QC PASS 2026-12-07 (batch 21).",
+    "note_pl": "Pochylenie do przodu w strone widza, jedna reka przy uchu, druga na kolanie, pelna sylwetka. QC PASS 2026-12-07 (batch 21).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-turning-around.jpg": {
+    "title": "Mila Kowalczyk - Pose: Turning Around (Expansion)",
+    "title_pl": "Mila Kowalczyk - poza: obrot (rozbudowa)",
+    "note": "Caught mid-turn, body three-quarters away from camera, head turned back toward the viewer, braids flying with the motion, complete silhouette. QC PASS 2026-12-07 (batch 21).",
+    "note_pl": "W trakcie obrotu, cialo w 3/4 od kamery, glowa odwrocona ku widzowi, warkocze w ruchu, pelna sylwetka. QC PASS 2026-12-07 (batch 21).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
   }
 }

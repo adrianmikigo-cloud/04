@@ -295,5 +295,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-leaning-forward.jpg": {
+    "title": "Antek Zielinski - Pose: Leaning Forward (Expansion)",
+    "title_pl": "Antek Zielinski - poza: pochylenie do przodu (rozbudowa)",
+    "note": "Leaning forward toward the viewer, one hand cupped at the ear, the other on a knee, complete silhouette. QC PASS WITH NOTE 2026-12-07 (batch 21): white stripes added on the green sweater.",
+    "note_pl": "Pochylenie do przodu w strone widza, jedna reka przy uchu, druga na kolanie, pelna sylwetka. QC PASS Z UWAGA 2026-12-07 (batch 21): biale paski dodane na zielonym swetrze.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-turning-around.jpg": {
+    "title": "Antek Zielinski - Pose: Turning Around (Expansion)",
+    "title_pl": "Antek Zielinski - poza: obrot (rozbudowa)",
+    "note": "Caught mid-turn, body three-quarters away from camera, head turned back toward the viewer, backpack with map tubes visible, complete silhouette. QC PASS 2026-12-07 (batch 21).",
+    "note_pl": "W trakcie obrotu, cialo w 3/4 od kamery, glowa odwrocona ku widzowi, plecak z tubami map, pelna sylwetka. QC PASS 2026-12-07 (batch 21).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }

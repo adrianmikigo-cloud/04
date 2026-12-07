@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyframe'y — WARSAW FIVE · Pokaz filmowy</title>
+<meta name="description" content="112 filmowych klatek WARSAW FIVE w kinowym pokazie: crossfade, pasek filmowy, paralaksa i pełny ekran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080a; --panel:#0b1114; --line:rgba(255,255,255,.09);
+  --ink:#f2efe8; --muted:#9aa8a4; --amber:#e8a33d; --amber2:#f5c15c; --teal:#37b8a5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden}
+::selection{background:var(--amber);color:#231603}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px;position:relative}
+.kicker{letter-spacing:.35em;font-size:12px;text-transform:uppercase;color:var(--amber);font-weight:600}
+h2.sec{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,4.5vw,52px);line-height:1.05;margin:10px 0 8px}
+h2.sec .grad{background:linear-gradient(100deg,#fff 15%,var(--amber2) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:640px;font-size:16px}
+section.blk{padding:96px 0 30px}
+
+/* film grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,8,10,.66);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;letter-spacing:.22em;font-size:14px}
+.logo b{color:var(--amber)}
+.navlinks{display:flex;gap:24px;font-size:13.5px;color:var(--muted);align-items:center}
+.navlinks a{text-decoration:none;transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a.cta{color:#231603;background:linear-gradient(135deg,var(--amber),var(--amber2));padding:7px 15px;border-radius:999px;font-weight:600}
+@media(max-width:760px){.navlinks a:not(.cta){display:none}}
+
+/* ---------- HERO SHOW ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.slide.active{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide.active img{animation:kbA 7.5s ease-out forwards}
+.slide.kbB.active img{animation-name:kbB}
+@keyframes kbA{from{transform:scale(1.12) translate(1.5%,1%)}to{transform:scale(1.0) translate(0,0)}}
+@keyframes kbB{from{transform:scale(1.12) translate(-1.5%,-1%)}to{transform:scale(1.0) translate(0,0)}}
+.hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 55%,rgba(0,0,0,.82) 92%),
+             radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.5))}
+.lbar{position:absolute;left:0;right:0;height:7.5vh;background:#000;z-index:3;transform:scaleY(0);transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.lbar.top{top:0;transform-origin:top}
+.lbar.bot{bottom:0;transform-origin:bottom}
+body.ready .lbar{transform:scaleY(1)}
+.hero-ui{position:absolute;z-index:5;left:0;right:0;bottom:calc(7.5vh + 26px)}
+.hero-ui .wrap{display:flex;flex-direction:column;gap:6px}
+.hero-count{font-family:'Sora',sans-serif;font-weight:700;letter-spacing:.3em;font-size:13px;color:var(--amber2)}
+.hero-title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(34px,6.5vw,76px);line-height:1.02;max-width:900px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hero-note{color:#d8ded9;max-width:600px;font-size:15.5px;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.hero-en{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.fade-swap{animation:swapIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes swapIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-btn{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(5,10,12,.45);color:#fff;font-size:34px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.hero-btn:hover{background:rgba(232,163,61,.9);color:#231603;transform:translateY(-50%) scale(1.08)}
+.hero-prev{left:20px}.hero-next{right:20px}
+.segments{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(7.5vh + 8px);display:flex;gap:4px;width:min(760px,86vw)}
+.seg{flex:1;height:3px;background:rgba(255,255,255,.28);border:0;padding:0;cursor:pointer;border-radius:2px;overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--amber)}
+.seg.done i{width:100%}
+.seg.on i{animation:segfill 6.5s linear forwards}
+@keyframes segfill{from{width:0}to{width:100%}}
+.hero-hint{position:absolute;z-index:6;right:22px;bottom:calc(7.5vh + 26px);font-size:12px;color:var(--muted);
+  background:rgba(5,10,12,.5);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.hero-btn{width:46px;height:46px;font-size:28px}.hero-prev{left:8px}.hero-next{right:8px}.hero-hint{display:none}.hero-note{display:none}}
+
+/* ---------- FILMSTRIP ---------- */
+.filmstrip{margin-top:34px;background:#070a0c;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  --perf:repeating-linear-gradient(90deg,#20262b 0 14px,transparent 14px 32px);
+  background-image:var(--perf),var(--perf);background-size:100% 10px;background-position:0 7px,0 calc(100% - 7px);background-repeat:repeat-x;
+  overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:none}
+.filmstrip::-webkit-scrollbar{display:none}
+.filmstrip.dragging{cursor:grabbing}
+.strip-track{display:flex;gap:14px;padding:26px 28px;width:max-content}
+.frame{flex:0 0 auto;width:308px;cursor:zoom-in}
+.frame .ph{border:1px solid #2b3238;border-radius:3px;overflow:hidden;position:relative;background:#000}
+.frame img{width:100%;aspect-ratio:21/9;object-fit:cover;transition:transform .5s}
+.frame:hover img{transform:scale(1.07)}
+.frame .no{position:absolute;top:6px;left:8px;font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;color:#fff;text-shadow:0 1px 8px #000}
+.frame p{font-size:12.5px;color:var(--muted);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame p b{color:var(--ink);font-weight:600}
+
+/* ---------- FEATURED ---------- */
+.feat-row{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;margin:64px 0}
+.feat-row.rev .feat-media{order:2}
+.feat-media{overflow:hidden;border-radius:4px;border:1px solid var(--line);position:relative;cursor:zoom-in;background:#000;aspect-ratio:21/9}
+.feat-media img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
+.feat-num{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(52px,7vw,92px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--amber)}
+.feat-txt h3{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,42px);line-height:1.08;margin:8px 0 4px}
+.feat-en{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.feat-txt p{color:var(--muted);margin:14px 0 20px;max-width:480px}
+.open-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--ink);
+  padding:11px 22px;border-radius:999px;font:600 14px 'Inter',sans-serif;cursor:pointer;transition:all .25s}
+.open-btn:hover{background:var(--amber);color:#231603;border-color:var(--amber)}
+@media(max-width:880px){.feat-row{grid-template-columns:1fr;gap:20px}.feat-row.rev .feat-media{order:0}}
+
+/* ---------- GRID ---------- */
+.grid-all{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
+.grid-all figure{border-radius:4px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#000}
+.grid-all img{width:100%;aspect-ratio:21/9;object-fit:cover;transition:transform .5s}
+.grid-all figure:hover img{transform:scale(1.06)}
+.grid-all figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:13px;font-weight:600;
+  background:linear-gradient(transparent,rgba(0,0,0,.88));display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grid-all figcaption .no{font-family:'Sora',sans-serif;color:var(--amber2);font-size:12px;letter-spacing:.15em}
+@media(max-width:760px){.grid-all{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--amber2);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* ---------- LIGHTBOX: fullscreen + strzałki + contain ---------- */
+#lightbox{position:fixed;inset:0;z-index:100;background:#02040a;display:none;overflow:hidden}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#02040a;opacity:0;transition:opacity .3s ease}
+#lightbox img.loaded{opacity:1}
+.lb-btn{position:absolute;z-index:3;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(8,14,17,.55);color:#fff;font-size:34px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.lb-btn:hover{background:rgba(232,163,61,.9);color:#231603;transform:scale(1.08)}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-prev:hover,.lb-next:hover{transform:translateY(-50%) scale(1.08)}
+.lb-close{right:18px;top:18px;font-size:23px}
+.lb-count{position:absolute;z-index:3;top:20px;left:22px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--amber2);
+  background:rgba(8,14,17,.55);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.lb-cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:52px 90px 22px;text-align:center;pointer-events:none;
+  background:linear-gradient(transparent,rgba(2,4,6,.92))}
+.lb-cap b{font-family:'Sora',sans-serif;font-size:19px;display:block;margin-bottom:4px}
+.lb-cap span{color:var(--muted);font-size:14px;max-width:760px;display:block;margin:0 auto}
+.lb-hint{position:absolute;z-index:3;bottom:20px;right:22px;font-size:12px;color:var(--muted);background:rgba(8,14,17,.5);
+  border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;pointer-events:none}
+@media(max-width:640px){.lb-btn{width:46px;height:46px;font-size:28px}.lb-prev{left:8px}.lb-next{right:8px}.lb-cap{padding:52px 16px 60px}.lb-hint{display:none}}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav><div class="wrap">
+  <div class="logo">04 <b>·</b> KEYFRAMES</div>
+  <div class="navlinks">
+    <a href="#pokaz">Pokaz</a><a href="#pas">Pas filmowy</a><a href="#wybrane">Wybrane klatki</a><a href="#wszystkie">Wszystkie</a>
+    <a class="cta" href="../index.html">← Strona główna</a>
+  </div>
+</div></nav>
+
+<!-- HERO: kinowy pokaz z crossfade -->
+<header class="hero" id="pokaz">
+  <div id="slides"></div>
+  <div class="hero-shade"></div>
+  <div class="lbar top"></div><div class="lbar bot"></div>
+  <button class="hero-btn hero-prev" id="heroPrev" aria-label="Poprzednia klatka" title="Poprzednia klatka">‹</button>
+  <button class="hero-btn hero-next" id="heroNext" aria-label="Następna klatka" title="Następna klatka">›</button>
+  <div class="hero-ui"><div class="wrap">
+    <div class="hero-count" id="heroCount"></div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-note" id="heroNote"></p>
+    <div class="hero-en" id="heroEn"></div>
+  </div></div>
+  <div class="segments" id="segments" aria-label="Wybór klatki"></div>
+  <div class="hero-hint">Kliknij klatkę, aby otworzyć na cały ekran</div>
+</header>
+
+<main>
+  <section class="blk" id="pas"><div class="wrap">
+    <div class="kicker reveal">Taśma filmowa</div>
+    <h2 class="sec reveal">112 klatek, <span class="grad">jeden film</span></h2>
+    <p class="lead reveal">Przewiń taśmę w bok — przeciągnij myszą lub palcem. Kliknięcie klatki otwiera ją na pełny ekran.</p>
+  </div>
+  <div class="filmstrip reveal" id="filmstrip"><div class="strip-track" id="stripTrack"></div></div>
+  </section>
+
+  <section class="blk" id="wybrane"><div class="wrap">
+    <div class="kicker reveal">Wybrane klatki</div>
+    <h2 class="sec reveal">Kadry, które <span class="grad">niosą film</span></h2>
+    <div id="featured"></div>
+  </div></section>
+
+  <section class="blk" id="wszystkie"><div class="wrap">
+    <div class="kicker reveal">Pełna kolekcja</div>
+    <h2 class="sec reveal">Wszystkie <span class="grad">klatki</span></h2>
+    <p class="lead reveal">Od świtu na zajezdni po ołówek, który porusza się sam — a dalej klatki do pierwszych dziesięciu scen według scenariusza. Strzałki w podglądzie przełączają kolejne klatki.</p>
+    <div class="grid-all" id="gridAll"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>WARSAW FIVE — keyframe'y · format 21:9 · grafiki: <code>assets/img/keyframes/</code></div>
+  <a href="../index.html">← Wróć do strony głównej</a>
+</div></footer>
+
+<div id="lightbox" role="dialog" aria-label="Podgląd klatki na pełny ekran">
+  <img alt="">
+  <div class="lb-count"></div>
+  <button class="lb-btn lb-close" aria-label="Zamknij podgląd" title="Zamknij (Esc)">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Poprzednia klatka" title="Poprzednia klatka (←)">‹</button>
+  <button class="lb-btn lb-next" aria-label="Następna klatka" title="Następna klatka (→)">›</button>
+  <div class="lb-cap"><b></b><span></span></div>
+  <div class="lb-hint">← → przełączają klatki · Esc zamyka</div>
+</div>
+
+<script>
+const DATA = [
+ {
+  "n": 1,
+  "file": "../assets/img-webp/keyframes/keyframe-01-the-depot-at-dawn.webp",
+  "title_pl": "Świt na zajezdni",
+  "note_pl": "Pierwsze światło nad zajezdnią tramwajową: rzędy śpiących wagonów, jeden już oświetlony, samotny pracownik przechodzący między torami. Miasto rysuje pierwszą linię dnia.",
+  "title_en": "The Depot at Dawn"
+ },
+ {
+  "n": 2,
+  "file": "../assets/img-webp/keyframes/keyframe-02-the-erased-street.webp",
+  "title_pl": "Zatarta ulica",
+  "note_pl": "Grupa zatrzymuje się tam, gdzie kończy się ulica: dalszy koniec kwartału traci kolor i detal w białą pustkę — ktoś ściera, dom po domu.",
+  "title_en": "The Erased Street"
+ },
+ {
+  "n": 3,
+  "file": "../assets/img-webp/keyframes/keyframe-03-bikes-on-the-bridge.webp",
+  "title_pl": "Rowerami przez most",
+  "note_pl": "Pięcioro nastolatków przejeżdża mokrym mostem nocą, szyny lśnią, stadion i most wantowy płoną na drugim brzegu.",
+  "title_en": "Bikes on the Bridge"
+ },
+ {
+  "n": 4,
+  "file": "../assets/img-webp/keyframes/keyframe-04-the-clock-face.webp",
+  "title_pl": "Tarcza zegara",
+  "note_pl": "Zegar na Pałacu nocą: cztery tarcze, pięć par oczu. Nastolatki stoją na tarasie widokowym, a pod nimi świeci cała siatka miasta.",
+  "title_en": "The Clock Face"
+ },
+ {
+  "n": 5,
+  "file": "../assets/img-webp/keyframes/keyframe-05-the-courtyard-neon.webp",
+  "title_pl": "Neon na podwórku",
+  "note_pl": "Praskie podwórko pod gołą żarówką i migoczącym neonem: sznury prania, rowery, kot na parapecie i mapa rozłożona na skrzynce.",
+  "title_en": "The Courtyard Neon"
+ },
+ {
+  "n": 6,
+  "file": "../assets/img-webp/keyframes/keyframe-06-the-escalator.webp",
+  "title_pl": "Ruchome schody",
+  "note_pl": "Długi zjazd pod rzeką: panele reklamowe zastąpione świecącymi liniami mapy, piątka zjeżdża w ciszy.",
+  "title_en": "The Escalator"
+ },
+ {
+  "n": 7,
+  "file": "../assets/img-webp/keyframes/keyframe-07-the-first-snow.webp",
+  "title_pl": "Pierwszy śnieg",
+  "note_pl": "Pierwszy śnieg nad Starym Miastem: żółty tramwaj przejeżdża przez rzekę, pięć sylwetek nad mapą na stoliku dachowym, a płatki osiadają na dachówce.",
+  "title_en": "The First Snow"
+ },
+ {
+  "n": 8,
+  "file": "../assets/img-webp/keyframes/keyframe-08-the-kiosk-at-midnight.webp",
+  "title_pl": "Kiosk o północy",
+  "note_pl": "Kiosk z prasą świeci jak lampa po północy: trójka pod markizą czyta ręcznie rysowaną mapę, a pada dalej.",
+  "title_en": "The Kiosk at Midnight"
+ },
+ {
+  "n": 9,
+  "file": "../assets/img-webp/keyframes/keyframe-09-the-antenna-forest.webp",
+  "title_pl": "Las anten",
+  "note_pl": "Zmierzch na dachu: las anten i talerzy, nastolatki na masztach, gołębie rozlatują się wokół iglicy Pałacu.",
+  "title_en": "The Antenna Forest"
+ },
+ {
+  "n": 10,
+  "file": "../assets/img-webp/keyframes/keyframe-10-the-old-town-at-two.webp",
+  "title_pl": "Stare Miasto o drugiej",
+  "note_pl": "Druga w nocy na Rynku: mokry bruk, światło latarni, pięć małych sylwetek przez pusty plac z zwiniętą mapą.",
+  "title_en": "The Old Town at Two"
+ },
+ {
+  "n": 11,
+  "file": "../assets/img-webp/keyframes/keyframe-11-the-fog-on-the-vistula.webp",
+  "title_pl": "Mgła nad Wisłą",
+  "note_pl": "Poranna mgła na schodkach na Powiślu: Zosia szkicuje obok Antka, stadion rozpływa się po drugiej stronie rzeki, a pod wodą lśnią złote linie dawnych ulic.",
+  "title_en": "Fog on the Vistula"
+ },
+ {
+  "n": 12,
+  "file": "../assets/img-webp/keyframes/keyframe-12-the-midnight-bakery.webp",
+  "title_pl": "Piekarnia przed świtem",
+  "note_pl": "Deszcz przed świtem na Pradze: para unosi się z kratki piwnicznej, a Kuba i Jadwiga pochylają się nad rozłożoną mapą w ciepłym świetle witryny piekarni.",
+  "title_en": "The Midnight Bakery"
+ },
+ {
+  "n": 13,
+  "file": "../assets/img-webp/keyframes/keyframe-13-the-underpass-echo.webp",
+  "title_pl": "Echo w przejściu",
+  "note_pl": "Późna noc pod śródmiejską aleją: Nina klęka przy wyłożonej kafelkami ścianie i przykłada magnetofon do świecącej rysy, by nagrać to, co słychać po drugiej stronie.",
+  "title_en": "The Underpass Echo"
+ },
+ {
+  "n": 14,
+  "file": "../assets/img-webp/keyframes/keyframe-14-the-ghost-stop.webp",
+  "title_pl": "Przystanek widmo",
+  "note_pl": "Mokra, ceglana ulica na Woli po północy: wagon linii 4 z 1948 roku sunie przez mgłę obok świetlistego zarysu wiaty rozebranej przed dekadami.",
+  "title_en": "The Ghost Stop"
+ },
+ {
+  "n": 15,
+  "file": "../assets/img-webp/keyframes/keyframe-15-laps-before-six.webp",
+  "title_pl": "Okrążenia przed szóstą",
+  "note_pl": "Za kwadrans szósta na bieżni na Ochocie: Mila łapie oddech nad stoperem w świetle jupiterów, a za jej plecami z mokrej kredy torów wyłamują się nikłe złote linie.",
+  "title_en": "Laps Before Six"
+ },
+ {
+  "n": 16,
+  "file": "../assets/img-webp/keyframes/keyframe-16-the-archive-ladders.webp",
+  "title_pl": "Drabiny archiwum",
+  "note_pl": "Po godzinach w miejskim archiwum: stojąc na wysuniętych szufladach obok wysokiej drabiny, Antek wyciąga tubę z planami, a Zosia świeci mu z dołu latarką.",
+  "title_en": "The Archive Ladders"
+ },
+ {
+  "n": 17,
+  "file": "../assets/img-webp/keyframes/keyframe-17-the-greenhouse-roof.webp",
+  "title_pl": "Ogród na dachu",
+  "note_pl": "Niebieska godzina na dachu biblioteki: jesienne pnącza, ciepłe świetliki pod stopami i cała piątka przy balustradzie z mapą naprzeciwko rzeki, mostu i stadionu.",
+  "title_en": "The Greenhouse Roof"
+ },
+ {
+  "n": 18,
+  "file": "../assets/img-webp/keyframes/keyframe-18-the-bricked-archway.webp",
+  "title_pl": "Zamurowana brama",
+  "note_pl": "Pod wolską kamienicą: kilkanaście wyjętych cegieł na mokrej posadzce — Kuba i Mila zaglądają w wyłom zamurowanej bramy, z której bije ciepłe światło zapomnianego pomieszczenia.",
+  "title_en": "The Bricked Archway"
+ },
+ {
+  "n": 19,
+  "file": "../assets/img-webp/keyframes/keyframe-19-the-winter-peacock.webp",
+  "title_pl": "Zima w Łazienkach",
+  "note_pl": "Zmierzchowa cisza w Łazienkach: Pałac na Wyspie ociepla na wpół zamarznięty staw, ślady nikną wzdłuż latarni, a paw pilnuje mapy zostawionej na zaśnieżonej ławce.",
+  "title_en": "Winter in Łazienki"
+ },
+ {
+  "n": 20,
+  "file": "../assets/img-webp/keyframes/keyframe-20-the-catwalk-above-the-city.webp",
+  "title_pl": "Nad reflektorami",
+  "note_pl": "Wysoko na kładce dachowej Stadionu Narodowego o burzowym zmierzchu: cała piątka patrzy na rozświetloną Warszawę ponad łuną reflektorów, a Zosia unosi mosiężny klucz antenowy.",
+  "title_en": "Above the Floodlights"
+ },
+ {
+  "n": 21,
+  "file": "../assets/img-webp/keyframes/keyframe-21-metro-last-train-gone.webp",
+  "title_pl": "Metro Centrum, 00:47",
+  "note_pl": "Otwarcie odcinka 1: czerwone światła ostatniego pociągu znikają w tunelu Centrum o 00:47, zostawiając pięcioro obcych sobie nastolatków rozrzuconych po mokrym peronie pod chłodnymi świetlówkami.",
+  "title_en": "Centrum Metro, 00:47"
+ },
+ {
+  "n": 22,
+  "file": "../assets/img-webp/keyframes/keyframe-22-the-extra-station.webp",
+  "title_pl": "Stacja, której nie ma",
+  "note_pl": "Przy podświetlanym schemacie na słupie stacji Centrum: Antek wskazuje świecącą złotą odnogę biegnącą pod rzeką, której nie powinno być na mapie, a Zosia zatrzymuje się za jego ramieniem.",
+  "title_en": "The Extra Station"
+ },
+ {
+  "n": 23,
+  "file": "../assets/img-webp/keyframes/keyframe-23-gates-closing-at-centrum.webp",
+  "title_pl": "Bramki po północy",
+  "note_pl": "Stalowa roleta nocna opada nad zamglonymi schodami na antresoli metra Centrum: Kuba ogląda się za siebie przy bramkach w stronę ciepłego wyjścia, a Nina nagrywa echo z zamkniętego tunelu.",
+  "title_en": "Turnstiles After Midnight"
+ },
+ {
+  "n": 24,
+  "file": "../assets/img-webp/keyframes/keyframe-24-steps-into-the-patelnia.webp",
+  "title_pl": "Wyjście na „Patelnię”",
+  "note_pl": "Wyjście na mokrą od deszczu „Patelnię” pod Pałacem Kultury: Mila przystaje w biegu na granitowych schodach, gdy górną krawędź mgły przecina ciepły reflektor nadjeżdżającego tramwaju.",
+  "title_en": "Out of the Underpass"
+ },
+ {
+  "n": 25,
+  "file": "../assets/img-webp/keyframes/keyframe-25-the-pencil-moves-alone.webp",
+  "title_pl": "Ołówek rysuje sam",
+  "note_pl": "Wnętrze nocnej „czwórki” o 1:00 (Scena 01): Zosia unosi ręce w niedowierzaniu, gdy jej ołówek sam kreśli w szkicowniku świecący most łukowy, a pozostała czwórka widzi ten sam most za mokrą szybą.",
+  "title_en": "The Pencil Moves Alone"
+ },
+ {
+  "n": 26,
+  "file": "../assets/img-webp/keyframes/keyframe-26-the-second-map.webp",
+  "title_pl": "Druga mapa",
+  "note_pl": "Rozwijająca się i świecąca stara mapa Warszawy nad dachami, linie tuszu żyjące w tle.",
+  "title_en": "The Second Map"
+ },
+ {
+  "n": 27,
+  "file": "../assets/img-webp/keyframes/keyframe-27-the-missing-bridge-at-dawn.webp",
+  "title_pl": "Most, którego nie ma, o świcie",
+  "note_pl": "Zabytkowy tramwaj przekracza rzekę po mostu, którego nie ma, okna świcą w zimnym świetle świtania.",
+  "title_en": "The Missing Bridge at Dawn"
+ },
+ {
+  "n": 28,
+  "file": "../assets/img-webp/keyframes/keyframe-28-five-on-the-rooftop.webp",
+  "title_pl": "Pięciu na dachu",
+  "note_pl": "Pięciu nastolatków stoi sylwetkami na dachu Warszawy o świcie, patrząc na wielki panoramę, jeden z szkicownikiem.",
+  "title_en": "Five on the Rooftop"
+ },
+ {
+  "n": 29,
+  "file": "../assets/img-webp/keyframes/keyframe-29-rain-street-tram-lights.webp",
+  "title_pl": "Ulica po deszczu, światła tramwaju",
+  "note_pl": "Ocalona przez deszcz ulica Warszawy w nocy, mokre chodniki odzwierciedlają ciepłe światło przejeżdżającego tramwaju.",
+  "title_en": "Rain Street, Tram Lights"
+ },
+ {
+  "n": 30,
+  "file": "../assets/img-webp/keyframes/keyframe-30-archive-floating-pages.webp",
+  "title_pl": "Archiwum, unoszące się kartki",
+  "note_pl": "Ogromny zakład archiwalny o zmroku, stare kartki map unoszące się w ciepłych światłach między szafami.",
+  "title_en": "Archive, Floating Pages"
+ },
+ {
+  "n": 31,
+  "file": "../assets/img-webp/keyframes/keyframe-31-stadium-gates-first-light.webp",
+  "title_pl": "Bramy stadionu o świcie",
+  "note_pl": "Wielkie bramy stadionu Warszawy otwierają się o świcie, odsłaniając pustą arenę i niebo nad nią.",
+  "title_en": "Stadium Gates at First Light"
+ },
+ {
+  "n": 32,
+  "file": "../assets/img-webp/keyframes/keyframe-32-the-courtyard-map-drawn.webp",
+  "title_pl": "Podwórze, na którym narysowano mapę",
+  "note_pl": "Podwórze Warszawy o zmroku, na którym kredowo narysowano mapę, linie lekko świecące.",
+  "title_en": "The Courtyard Map, Drawn"
+ },
+ {
+  "n": 33,
+  "file": "../assets/img-webp/keyframes/keyframe-33-the-river-carries-the-bridge.webp",
+  "title_pl": "Rzeka zabiera most",
+  "note_pl": "W nocy rzeka zanosi narysowany most, linie tuszu unoszące się i rozpuszczające na ciemnej wodzie.",
+  "title_en": "The River Carries the Bridge"
+ },
+ {
+  "n": 34,
+  "file": "../assets/img-webp/keyframes/keyframe-34-the-station-that-shouldnt-be.webp",
+  "title_pl": "Stacja, która nie powinna istnieć",
+  "note_pl": "Stacja metra Warszawy, która nie powinna istnieć, pusta i cicha, załamujące się tynkowane ściany.",
+  "title_en": "The Station That Shouldn't Be"
+ },
+ {
+  "n": 35,
+  "file": "../assets/img-webp/keyframes/keyframe-35-walking-toward-the-horizon.webp",
+  "title_pl": "Spacer ku horyzontu",
+  "note_pl": "Pięciu nastolatków zdąża ku horyzontowi Warszawy w złotym świetle, w powietrzu poczucie podróży i odwagi.",
+  "title_en": "Walking Toward the Horizon"
+ },
+ {
+  "n": 36,
+  "file": "../assets/img-webp/keyframes/keyframe-36-zosia-sketches-the-bridge.webp",
+  "title_pl": "Zosia rysuje most",
+  "note_pl": "W nocy Zosia rysuje most, którego nie ma, przez który przejeżdża tramwaj, a jej ołówek się porusza.",
+  "title_en": "Zosia Sketches the Bridge"
+ },
+ {
+  "n": 37,
+  "file": "../assets/img-webp/keyframes/keyframe-37-kuba-at-the-tram-stop.webp",
+  "title_pl": "Kuba na przystanku tramwajowym",
+  "note_pl": "Kuba czekający na przystanku z tubą mapy, podchodzi nocny tramwaj, świecące okna.",
+  "title_en": "Kuba at the Tram Stop"
+ },
+ {
+  "n": 38,
+  "file": "../assets/img-webp/keyframes/keyframe-38-mila-counts-the-turns.webp",
+  "title_pl": "Mila liczy zakręty",
+  "note_pl": "Wewnątrz nocnego tramwaju Mila liczy na palcach powtarzające się zakręty w ciepłym świetle.",
+  "title_en": "Mila Counts the Turns"
+ },
+ {
+  "n": 39,
+  "file": "../assets/img-webp/keyframes/keyframe-39-antek-records-at-the-river.webp",
+  "title_pl": "Antek nagrywa przy rzece",
+  "note_pl": "Przy rzece Warszawy w nocy Antek nagrywa przeprawę magnetofonem, za mostem i światłami miasta.",
+  "title_en": "Antek Records at the River"
+ },
+ {
+  "n": 40,
+  "file": "../assets/img-webp/keyframes/keyframe-40-nina-unfurls-the-map.webp",
+  "title_pl": "Nina rozwija mapę",
+  "note_pl": "Na dachu o świcie Nina rozwija świecącą mapę miasta na parapecie, za sobą panorama.",
+  "title_en": "Nina Unfurls the Map"
+ },
+ {
+  "n": 41,
+  "file": "../assets/img-webp/keyframes/keyframe-41-five-on-the-night-tram.webp",
+  "title_pl": "Pięciu w nocnym tramwaju",
+  "note_pl": "Pięciu nastolatków siedzi razem w ciepłym wnętrzu nocnego tramwaju, miasto mija za oknami.",
+  "title_en": "Five on the Night Tram"
+ },
+ {
+  "n": 42,
+  "file": "../assets/img-webp/keyframes/keyframe-42-zosia-kuba-archive-map-table.webp",
+  "title_pl": "Zosia i Kuba przy stole map w archiwum",
+  "note_pl": "W archiwum Warszawy o zmroku Zosia i Kuba wspólnie badają stare mapy pod ciepłym lampą.",
+  "title_en": "Zosia & Kuba at the Archive Map Table"
+ },
+ {
+  "n": 43,
+  "file": "../assets/img-webp/keyframes/keyframe-43-mila-antek-rooftop-dawn.webp",
+  "title_pl": "Mila i Antek na dachu o świcie",
+  "note_pl": "Na dachu o świcie Mila i Antek patrzą na otwierającą się panorama, licząc i nagrywając moment.",
+  "title_en": "Mila & Antek on the Rooftop at Dawn"
+ },
+ {
+  "n": 44,
+  "file": "../assets/img-webp/keyframes/keyframe-44-nina-zosia-walk-the-map.webp",
+  "title_pl": "Nina i Zosia spacerem po mapie",
+  "note_pl": "W złotym świetle Nina i Zosia spacerują ulicą, opierając się kredowej mapie na chodniku.",
+  "title_en": "Nina & Zosia Walk the Map"
+ },
+ {
+  "n": 45,
+  "file": "../assets/img-webp/keyframes/keyframe-45-five-at-the-stadium-gates.webp",
+  "title_pl": "Pięciu przed bramami stadionu",
+  "note_pl": "O świcie pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi.",
+  "title_en": "Five at the Stadium Gates"
+ },
+ {
+  "n": 46,
+  "file": "../assets/img-webp/keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.webp",
+  "title_pl": "Zosia rysuje most o zmroku",
+  "note_pl": "O zmroku Zosia rysuje most w swoim świetliku, za nią przebiegający w amber świetle tramwaj.",
+  "title_en": "Zosia Draws the Bridge at Dusk"
+ },
+ {
+  "n": 47,
+  "file": "../assets/img-webp/keyframes/keyframe-47-kuba-waits-under-the-streetlamp.webp",
+  "title_pl": "Kuba czekający pod lampą",
+  "note_pl": "W deszczowa noc Kuba czekający na przystanku pod lampą z tubą mapy, podchodzi tramwaj.",
+  "title_en": "Kuba Waits Under the Streetlamp"
+ },
+ {
+  "n": 48,
+  "file": "../assets/img-webp/keyframes/keyframe-48-mila-counts-the-rooftop-turns.webp",
+  "title_pl": "Mila liczy zakręty na dachu",
+  "note_pl": "Na dachu o zmroku Mila liczy na palcach zakręty miasta, za nią dachy w kształtach mapy.",
+  "title_en": "Mila Counts the Rooftop Turns"
+ },
+ {
+  "n": 49,
+  "file": "../assets/img-webp/keyframes/keyframe-49-antek-records-the-river-night.webp",
+  "title_pl": "Antek nagrywa noc przy rzece",
+  "note_pl": "Przy rzece Warszawy w nocy Antek nagrywa przeprawę magnetofonem, na wodzie biją światła miasta.",
+  "title_en": "Antek Records the River Night"
+ },
+ {
+  "n": 50,
+  "file": "../assets/img-webp/keyframes/keyframe-50-nina-unfurls-the-map-hall.webp",
+  "title_pl": "Nina rozwija mapę w sali",
+  "note_pl": "W archiwalnej sali o zmroku Nina rozwija na długiej szóstej świecącą mapę miasta, na twarzy ciepłe światło lampy.",
+  "title_en": "Nina Unfurls the Map in the Hall"
+ },
+ {
+  "n": 51,
+  "file": "../assets/img-webp/keyframes/keyframe-51-five-the-courtyard-at-dusk.webp",
+  "title_pl": "Pięciu w podwórku o zmroku",
+  "note_pl": "O zmroku pięciu stoi wokół kredowej mapy na podwórkowym chodniku, wspólnie badając miasto.",
+  "title_en": "Five in the Courtyard at Dusk"
+ },
+ {
+  "n": 52,
+  "file": "../assets/img-webp/keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.webp",
+  "title_pl": "Zosia i Kuba na mostu o zmroku",
+  "note_pl": "O zmroku Zosia i Kuba spacerują wspólnie starym mostem, za nimi amber światło miasta.",
+  "title_en": "Zosia & Kuba on the Bridge at Dusk"
+ },
+ {
+  "n": 53,
+  "file": "../assets/img-webp/keyframes/keyframe-53-mila-antek-the-night-tram.webp",
+  "title_pl": "Mila i Antek w nocnym tramwaju",
+  "note_pl": "Wewnątrz nocnego tramwaju Mila liczy zakręty, a Antek nagrywa, za oknami mija miasto w ciepłych odbicjach.",
+  "title_en": "Mila & Antek on the Night Tram"
+ },
+ {
+  "n": 54,
+  "file": "../assets/img-webp/keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.webp",
+  "title_pl": "Nina i Zosia na dachu o świcie",
+  "note_pl": "Na dachu o świcie Nina rozwija mapę, a Zosia rysuje, przed nimi otwierając się panorama w amber świetle.",
+  "title_en": "Nina & Zosia on the Dawn Rooftop"
+ },
+ {
+  "n": 55,
+  "file": "../assets/img-webp/keyframes/keyframe-55-five-at-the-stadium-at-dusk.webp",
+  "title_pl": "Pięciu przy bramach stadionu o zmroku",
+  "note_pl": "O zmroku pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi.",
+  "title_en": "Five at the Stadium at Dusk"
+ },
+ {
+  "n": 56,
+  "file": "../assets/img-webp/keyframes/keyframe-56-zosia-draws-the-night-bridge.webp",
+  "title_pl": "Zosia rysuje most w nocy",
+  "note_pl": "W nocy Zosia rysuje stary most z amber świetlistymi lampami na przejeździe, za nią mżawka miasta.",
+  "title_en": "Zosia Draws the Night Bridge"
+ },
+ {
+  "n": 57,
+  "file": "../assets/img-webp/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.webp",
+  "title_pl": "Kuba przechodzi mapę na skrzyżowaniu",
+  "note_pl": "W deszczowa noc Kuba przechodzi trasę na mapie na skrzyżowaniu, amber lampy malowają mokrą ulicę.",
+  "title_en": "Kuba Traces the Map at the Crossing"
+ },
+ {
+  "n": 58,
+  "file": "../assets/img-webp/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.webp",
+  "title_pl": "Mila liczy klatki starego domu",
+  "note_pl": "W starym warszawskim domu Mila liczy zakręty krętych klatek, które świecą jak zakręty mapy.",
+  "title_en": "Mila Counts the Stairs of the House"
+ },
+ {
+  "n": 59,
+  "file": "../assets/img-webp/keyframes/keyframe-59-antek-records-the-courtyard-echo.webp",
+  "title_pl": "Antek nagrywa echo podwórka",
+  "note_pl": "W cichą nocną podwórkową podwórkowo z kredowej mapą na ścianie Antek nagrywa echo podwórka magnetofonem.",
+  "title_en": "Antek Records the Courtyard Echo"
+ },
+ {
+  "n": 60,
+  "file": "../assets/img-webp/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.webp",
+  "title_pl": "Nina czyta mapę pod lampą",
+  "note_pl": "Na warszawskim ławeczka w nocy Nina czyta dużą mapę miasta pod ciepłym światłem lampy, linie mapy świecą.",
+  "title_en": "Nina Reads the Map by the Lamp"
+ },
+ {
+  "n": 61,
+  "file": "../assets/img-webp/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.webp",
+  "title_pl": "Pięciu na dachu pod gwiazdami",
+  "note_pl": "Pod nocnym niebem pięciu zbiera się na dachu, patrząc na świecące miasto, poniżej mapę dachów.",
+  "title_en": "Five on the Rooftop Under the Stars"
+ },
+ {
+  "n": 62,
+  "file": "../assets/img-webp/keyframes/keyframe-62-zosia-mila-the-chalk-street.webp",
+  "title_pl": "Zosia i Mila ulicą kredowej mapy",
+  "note_pl": "O zmroku Zosia i Mila podążają kredowej mapy na chodniku, Zosia rysuje, a Mila liczy zakręty.",
+  "title_en": "Zosia & Mila on the Chalk Street"
+ },
+ {
+  "n": 63,
+  "file": "../assets/img-webp/keyframes/keyframe-63-kuba-antek-the-night-bridge.webp",
+  "title_pl": "Kuba i Antek na mostu w nocy",
+  "note_pl": "Na mostu w nocy Kuba wskazuje mapę, a Antek nagrywa przeprawę, amber lampoświetlisty most.",
+  "title_en": "Kuba & Antek on the Night Bridge"
+ },
+ {
+  "n": 64,
+  "file": "../assets/img-webp/keyframes/keyframe-64-nina-antek-the-archive-table.webp",
+  "title_pl": "Nina i Antek przy archiwalnym stole",
+  "note_pl": "W archiwalnej sali w nocy Nina i Antek badają razem rozwiązaną mapę miasta przy długiej szóstej pod ciepłym lampą.",
+  "title_en": "Nina & Antek at the Archive Table"
+ },
+ {
+  "n": 65,
+  "file": "../assets/img-webp/keyframes/keyframe-65-five-the-night-street-walk.webp",
+  "title_pl": "Pięciu spaceruje nocną ulicą",
+  "note_pl": "Warszawską nocną ulicą pięciu spaceruje razem w ciepłych kałużach światła lamp, mapa miasta świeci na ścianach.",
+  "title_en": "Five on the Night Street Walk"
+ },
+ {
+  "n": 66,
+  "file": "../assets/img-webp/keyframes/keyframe-66-zosia-draws-the-missing-bridge.webp",
+  "title_pl": "Zosia rysuje most, którego nie ma",
+  "note_pl": "Na nocnym peronie tramwajowym Zosia rysuje na papierze most, którego nie ma, za nią świecące amber lampoświetlisty.",
+  "title_en": "Zosia Draws the Missing Bridge"
+ },
+ {
+  "n": 67,
+  "file": "../assets/img-webp/keyframes/keyframe-67-kuba-and-the-tram-number.webp",
+  "title_pl": "Kuba i numer tramwaju",
+  "note_pl": "Na przystanku nocnego tramwaju Kuba czekający na podchodzący tramwaj, numer świecący w jego oczach, trzyma tubę mapy.",
+  "title_en": "Kuba and the Tram Number"
+ },
+ {
+  "n": 68,
+  "file": "../assets/img-webp/keyframes/keyframe-68-mila-counts-the-street-turns.webp",
+  "title_pl": "Mila liczy zakręty ulic",
+  "note_pl": "Na warszawskim rogu w nocy Mila liczy na palcach zakręty ulic, krawędzie ulicy świecą jak mapa.",
+  "title_en": "Mila Counts the Street Turns"
+ },
+ {
+  "n": 69,
+  "file": "../assets/img-webp/keyframes/keyframe-69-antek-records-the-tram-ride.webp",
+  "title_pl": "Antek nagrywa jazdę tramwajem",
+  "note_pl": "Wewnątrz jadącego nocnego tramwaju Antek nagrywa jazdę magnetofonem, za oknem mija miasto w paskach amber.",
+  "title_en": "Antek Records the Tram Ride"
+ },
+ {
+  "n": 70,
+  "file": "../assets/img-webp/keyframes/keyframe-70-nina-pins-the-map-to-the-wall.webp",
+  "title_pl": "Nina przypina mapę do ściany",
+  "note_pl": "W przygasłym pomieszczeniu archiwalnym w nocy Nina przypina świecącą mapę miasta do cegły, linie mapy świecą w ciepłym świetle lampy.",
+  "title_en": "Nina Pins the Map to the Wall"
+ },
+ {
+  "n": 71,
+  "file": "../assets/img-webp/keyframes/keyframe-71-five-at-the-night-tram-stop.webp",
+  "title_pl": "Pięciu na przystanku nocnego tramwaju",
+  "note_pl": "Na przystanku nocnego tramwaju pięciu razem czekają na podchodzący tramwaj, ciepłe amber okna świecą w mroku.",
+  "title_en": "Five at the Night Tram Stop"
+ },
+ {
+  "n": 72,
+  "file": "../assets/img-webp/keyframes/keyframe-72-zosia-antek-the-sketchbook-and-the-recorder.webp",
+  "title_pl": "Zosia i Antek: świetlik i magnetofon",
+  "note_pl": "Na cichej nocnej ławeczce Zosia rysuje w świetliku, a Antek nagrywa obok, amber lampa świeci na oboje.",
+  "title_en": "Zosia & Antek: The Sketchbook and the Recorder"
+ },
+ {
+  "n": 73,
+  "file": "../assets/img-webp/keyframes/keyframe-73-kuba-nina-the-map-and-the-pins.webp",
+  "title_pl": "Kuba i Nina: mapa i spinki",
+  "note_pl": "Przy archiwalnym stole w nocy Kuba wskazuje świecącą mapę, a Nina przygotowuje spinki, oboje badając miasto.",
+  "title_en": "Kuba & Nina: The Map and the Pins"
+ },
+ {
+  "n": 74,
+  "file": "../assets/img-webp/keyframes/keyframe-74-mila-zosia-the-rooftop-count.webp",
+  "title_pl": "Mila i Zosia: liczenie na dachu",
+  "note_pl": "Na dachu o zmroku Mila liczy zakręty, a Zosia rysuje dachy, przed nimi rozłożone świecące miasto.",
+  "title_en": "Mila & Zosia: The Rooftop Count"
+ },
+ {
+  "n": 75,
+  "file": "../assets/img-webp/keyframes/keyframe-75-five-walking-to-the-bridge-at-night.webp",
+  "title_pl": "Pięciu idzie do mostu w nocy",
+  "note_pl": "Warszawską nocną ulicą pięciu idzie wspólnie ku mostu w dalu, amber lampoświetlisty na drodze.",
+  "title_en": "Five Walking to the Bridge at Night"
+ },
+ {
+  "n": 76,
+  "file": "../assets/img-webp/keyframes/keyframe-76-the-night-tram.webp",
+  "title_pl": "Nocny tramwaj",
+  "note_pl": "Odcinek 1, „Nocny tramwaj” — Śródmieście → Powiśle, godz. 1:00. Wnętrze tramwaju, który nie powinien jeździć: pięcioro nieznajomych, którzy poznali się tej nocy. Zosia rysuje ulice nieistniejące na drukowanych mapach, a za szybą przejeżdża most, którego na mapach nie ma.",
+  "title_en": "The Night Tram"
+ },
+ {
+  "n": 77,
+  "file": "../assets/img-webp/keyframes/keyframe-77-the-kitchen-table.webp",
+  "title_pl": "Stół w kuchni",
+  "note_pl": "Odcinek 1, „Stół w kuchni” — kuchnia Kuby na Pradze, świt. Zosia, Kuba i Antek pochylają się nad stroną z tramwaju, wciąż otwartą na kuchennym stole Jadwigi: mapa powstała, zanim się poznali, a ostatniej kreski nie przyznaje się nikt.",
+  "title_en": "The Kitchen Table"
+ },
+ {
+  "n": 78,
+  "file": "../assets/img-webp/keyframes/keyframe-78-the-ledger.webp",
+  "title_pl": "Księga",
+  "note_pl": "Odcinek 2, „Księga” — warsztat Kuby, noc. Jadwiga otwiera szufladę dziadka: siedemdziesiąt lat Warszawy narysowanych ręcznie w jednym zeszycie, ostatnia strona datowana na przyszły tydzień. Kuba i Zosia pochylają się nad nią z latarką.",
+  "title_en": "The Ledger"
+ },
+ {
+  "n": 79,
+  "file": "../assets/img-webp/keyframes/keyframe-79-the-old-photograph.webp",
+  "title_pl": "Stara fotografia",
+  "note_pl": "Odcinek 2, „Stara fotografia” — warsztat Kuby, noc. Z puszki po ciastkach Jadwiga wyjmuje fotografię swojej ulicy z dzieciństwa, kamienicę obwiedzioną jednym atramentem; na planie z 1956 roku obok ta ulica wciąż istnieje. Kuba i Zosia patrzą jej przez ramię.",
+  "title_en": "The Old Photograph"
+ },
+ {
+  "n": 80,
+  "file": "../assets/img-webp/keyframes/keyframe-80-the-archive-drawer.webp",
+  "title_pl": "Szuflada archiwum",
+  "note_pl": "Odcinek 3, „Archiwum” — archiwum akt w Śródmieściu, dzień. Halina otwiera szufladę, która nie powinna być odblokowana, i znajduje akta rodziny Nowaków z adresem przy ulicy, która już nie istnieje. Obok niej Kuba i Jadwiga, wśród niekończących się regałów.",
+  "title_en": "The Archive Drawer"
+ },
+ {
+  "n": 81,
+  "file": "../assets/img-webp/keyframes/keyframe-81-the-empty-drawer.webp",
+  "title_pl": "Pusta szuflada",
+  "note_pl": "Odcinek 3, „Sala akt” — archiwum miasta, noc. Indeks jest kompletny, a szuflada z etykietą stoi otwarta — pusta, z naruszonym kurzem: opróżniono ją w tym tygodniu. Halina, Antek z mapą i Nina z magnetofonem patrzą do środka.",
+  "title_en": "The Empty Drawer"
+ },
+ {
+  "n": 82,
+  "file": "../assets/img-webp/keyframes/keyframe-82-five-against-the-panorama.webp",
+  "title_pl": "Pięcioro przeciw panoramie",
+  "note_pl": "Odcinek 4, „Pięcioro przeciw panoramie” — dachy Pragi, zmierzch. Pierwsza prawdziwa kłótnia na dachu warsztatu: pięć wersji tego samego miasta, a poniżej nich jedna oświetlona ulica gaśnie.",
+  "title_en": "Five Against the Panorama"
+ },
+ {
+  "n": 83,
+  "file": "../assets/img-webp/keyframes/keyframe-83-the-rainy-tram-stop.webp",
+  "title_pl": "Deszczowy przystanek",
+  "note_pl": "Odcinek 4, „Deszczowy przystanek” — przystanek Miodowa, Śródmieście, deszczowa noc. Mila, Nina, Kuba i Antek patrzą, jak ciemny tramwaj przejeżdża bez zatrzymania; na mokrym bruku tam, gdzie jego drzwi się nie otworzyły, leży pojedynczy mosiężny klucz.",
+  "title_en": "The Rainy Tram Stop"
+ },
+ {
+  "n": 84,
+  "file": "../assets/img-webp/keyframes/keyframe-84-the-first-drawing.webp",
+  "title_pl": "Pierwszy rysunek",
+  "note_pl": "Odcinek 5, „Pierwszy rysunek” — pokój Zosi, noc. Zosia rysuje ulicę, której nie ma na żadnej mapie, a Mila patrzy jej przez ramię; za oknem, między budynkami sprzed siedemdziesięciu lat, ulica zaczyna pojawiać się w mieście.",
+  "title_en": "The First Drawing"
+ },
+ {
+  "n": 85,
+  "file": "../assets/img-webp/keyframes/keyframe-85-the-stadium-gate.webp",
+  "title_pl": "Brama stadionu",
+  "note_pl": "Odcinek 5, „Brama stadionu” — Stadion Narodowy, Praga, noc. Stadion jest pusty od dziewięciu dni, żaden mecz się nie odbywa, a mimo to brama stoi otwarta i świecą reflektory, gdy Zosia, Mila, Antek i Nina wchodzą do środka.",
+  "title_en": "The Stadium Gate"
+ },
+ {
+  "n": 86,
+  "file": "../assets/img-webp/keyframes/keyframe-86-the-training-mitts.webp",
+  "title_pl": "Łapy",
+  "note_pl": "Odcinek 5, „Łapy” — sala Kaczmarka, Brzeska, Praga, godz. 23:00. Bohaterem kadru są wyświechtane czerwone łapy treningowe trenera, trzymane blisko kamery; Mila uderza w nie, aż trzęsą się jej ręce, a Kuba patrzy. „Wolno ci przestać, zanim skończysz. Nikt jej tego nie powiedział.”",
+  "title_en": "The Training Mitts"
+ },
+ {
+  "n": 87,
+  "file": "../assets/img-webp/keyframes/keyframe-87-the-door-under-the-courtyard.webp",
+  "title_pl": "Drzwi pod podwórkiem",
+  "note_pl": "Odcinek 6, „Pod podwórkiem” — podwórko w Śródmieściu, noc. Antek, Nina, Zosia i Mila kopią pod drzewem i znajdują drzwi, których nie ma na żadnym planie, oświetlone latarnią na pierwszym planie; coś poniżej odpowiadało na pukanie w rytmie trasy tramwajowej.",
+  "title_en": "The Door Under the Courtyard"
+ },
+ {
+  "n": 88,
+  "file": "../assets/img-webp/keyframes/keyframe-88-the-printing-house.webp",
+  "title_pl": "Drukarnia",
+  "note_pl": "Odcinek 6, „Drukarnia” — drukarnia na Woli, noc. Bohaterem jest zabytkowa prasa płaska i świeży arkusz mapy wychodzący spod niej z jedną ulicą więcej, której nie wydrukuje żadna forma w tym pomieszczeniu; Antek, Nina i Zosia patrzą na arkusz.",
+  "title_en": "The Printing House"
+ },
+ {
+  "n": 89,
+  "file": "../assets/img-webp/keyframes/keyframe-89-the-map-room.webp",
+  "title_pl": "Pokój map",
+  "note_pl": "Odcinek 7, „Pokój map” — pod podwórkiem. Bohaterem są same ściany: każda Warszawa, jaką kiedykolwiek narysowano, przypięta warstwa na warstwie — 1938 na 1970 na jutrze — a wierzchnia warstwa jest jeszcze mokra. Antek czyta nakładki jak nuty; Zosia dotyka własnego pisma na rysunku sprzed swoich narodzin.",
+  "title_en": "The Map Room"
+ },
+ {
+  "n": 90,
+  "file": "../assets/img-webp/keyframes/keyframe-90-the-old-intercom.webp",
+  "title_pl": "Stary domofon",
+  "note_pl": "Odcinek 7, „Stary domofon” — klatka schodowa Brzeska 24, adres nieobecny na mapach, noc. Bohaterem jest martwy od 1968 roku panel domofonu z mosiężnymi guzikami do zburzonego budynku — jeden guzik świeci, gdy palec Kuby zawisa nad nim, a starszy Wiktor Baran patrzy ze schodów.",
+  "title_en": "The Old Intercom"
+ },
+ {
+  "n": 91,
+  "file": "../assets/img-webp/keyframes/keyframe-91-the-empty-seats.webp",
+  "title_pl": "Puste miejsca",
+  "note_pl": "Odcinek 8, „Puste miejsca” — trybuna stadionu, noc. Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc; bohaterem między nimi jest magnetofon kasetowy odtwarzający siedemdziesiąt lat nagrań z podwórek — jedno nie pochodzi z tego miasta.",
+  "title_en": "The Empty Seats"
+ },
+ {
+  "n": 92,
+  "file": "../assets/img-webp/media/keyframes/keyframe-92-the-basement-door.webp",
+  "title_pl": "Drzwi w piwnicy",
+  "note_pl": "Odcinek 8, „Drzwi w piwnicy” — piwnica kamienicy na Woli, noc. Tomasz oświetla latarnią zamurowane przejście, którego szew widać w tynku, a nad nim starą emaliowaną tablicę z nazwą ulicy; z rury kapie woda do wiadra, a Mila patrzy.",
+  "title_en": "The Basement Door"
+ },
+ {
+  "n": 93,
+  "file": "../assets/img-webp/keyframes/keyframe-93-the-night-shift.webp",
+  "title_pl": "Nocna zmiana",
+  "note_pl": "Odcinek 8, „Nocna zmiana” — szpital na Ochocie, noc. Dr Wolska zszywa rozciętą brew Zosi i o nic nie pyta; bohaterem pierwszego planu jest otwarte pudełko po butach z trzydziestoma latami rysunków ulicy, której już nie ma w mieście.",
+  "title_en": "The Night Shift"
+ },
+ {
+  "n": 94,
+  "file": "../assets/img-webp/keyframes/keyframe-94-the-basement-plans.webp",
+  "title_pl": "Plany w piwnicy",
+  "note_pl": "Odcinek 8, „Plany w piwnicy” — piwnica kamienicy na Woli, noc. Bohaterem jest rozłożony na stole plan pomiarowy Woli z 1944 roku; Tomasz i Kuba pochylają się nad nim, a Antek trzyma latarkę w zębach, by policzyć brakujące kwartały obiema rękami.",
+  "title_en": "The Basement Plans"
+ },
+ {
+  "n": 95,
+  "file": "../assets/img-webp/keyframes/keyframe-95-beneath-the-stadium.webp",
+  "title_pl": "Pod stadionem",
+  "note_pl": "Odcinek 9, „Pod stadionem” — Stadion Narodowy, noc. Cała piątka stoi przy balustradzie nad pustą, oświetloną płytą; bohaterem na balustradzie jest otwarty szkicownik Zosi, którego ulice układają się w jedną linię. Jedyny budynek, którego mapa nigdy nie narysowała.",
+  "title_en": "Beneath the Stadium"
+ },
+ {
+  "n": 96,
+  "file": "../assets/img-webp/keyframes/keyframe-96-the-marked-streets.webp",
+  "title_pl": "Zaplecze piekarni",
+  "note_pl": "Odcinek 9, „Zaplecze piekarni” — ujęcie mapy na cały ekran w stylu kartografii z gry. Mapa Pragi zaznaczana ręcznie: ulice przekreślone czerwoną kredką i jedna nieobecna ulica zakreślona, gdy Jadwiga zaczyna zaznaczać ulice, które zabrano.",
+  "title_en": "The Marked Streets"
+ },
+ {
+  "n": 97,
+  "file": "../assets/img-webp/keyframes/keyframe-97-the-old-stand.webp",
+  "title_pl": "Pusta trybuna",
+  "note_pl": "Odcinek 9, „Pusta trybuna” — ujęcie mapy na cały ekran. Owal stadionu na mapie Warszawy z kreskowaną sylwetą zburzonej starej trybuny i czerwoną pinezką w miejscu, gdzie stała — punkt, który Marek Sowa czyta jak własne pismo.",
+  "title_en": "The Old Stand"
+ },
+ {
+  "n": 98,
+  "file": "../assets/img-webp/keyframes/keyframe-98-the-photocopied-map.webp",
+  "title_pl": "Siłownia",
+  "note_pl": "Odcinek 9, „Siłownia” — ujęcie mapy na cały ekran. Wysokokontrastowa kserokopia mapy Warszawy w stylu z gry, czysty tusz na bladym papierze — ulica odbita z duplikatem-konturem, jakby kserokopiarka wydrukowała więcej niż oryginał.",
+  "title_en": "The Photocopied Map"
+ },
+ {
+  "n": 99,
+  "file": "../assets/img-webp/keyframes/keyframe-99-two-names-on-the-card.webp",
+  "title_pl": "Dwa nazwiska na karcie",
+  "note_pl": "Odcinek 9, „Dwa nazwiska na karcie” — ujęcie mapy na cały ekran. Dwa miejsca świecą na czerwono zakreślone daleko od siebie na mapie Warszawy — przy stadionie i w starej ulicy Pragi — dwa nazwiska zapisane przez dr Wolską, których nikt nie powiedział na głos.",
+  "title_en": "Two Names on the Card"
+ },
+ {
+  "n": 100,
+  "file": "../assets/img-webp/keyframes/keyframe-100-the-second-map.webp",
+  "title_pl": "Druga mapa",
+  "note_pl": "Odcinek 10, „Druga mapa” — ujęcie mapy na cały ekran. Nowa ulica rysuje się na drukowanej mapie Warszawy świetlistą bursztynową linią z jasnym, ruchomym końcem — tym razem to nie Zosia trzyma pióro.",
+  "title_en": "The Second Map"
+ },
+ {
+  "n": 101,
+  "file": "../assets/img-webp/keyframes/keyframe-101-the-dissolving-street.webp",
+  "title_pl": "Ostatnia ulica",
+  "note_pl": "Odcinek 10, „Ostatnia ulica” — ujęcie mapy na cały ekran, zbliżenie na boczną ulicę Pragi. W centrum mapy jedna ulica rozpada się na fragmenty cegieł i ciepłe iskry, a jej tusz znika w świetle, podczas gdy reszta miasta zostaje nienaruszona.",
+  "title_en": "The Dissolving Street"
+ },
+ {
+  "n": 102,
+  "file": "../assets/img-webp/keyframes/keyframe-102-the-stand-and-the-heir.webp",
+  "title_pl": "Trybuna i spadkobierca",
+  "note_pl": "Odcinek 10, „Trybuna i spadkobierca” — ujęcie mapy na cały ekran. Owal stadionu na mapie Warszawy z dwiema czerwonymi pinezkami obok siebie na łuku starej trybuny, połączonymi kreskowaną linią — jedno nazwisko kupiło tam bilet w 1964 i znowu w zeszłym tygodniu.",
+  "title_en": "The Stand and the Heir"
+ },
+ {
+  "n": 103,
+  "file": "../assets/img-webp/keyframes/keyframe-103-the-bakery-bench.webp",
+  "title_pl": "Ława w piekarni",
+  "note_pl": "Odcinek 10, „Ława w piekarni” — ujęcie mapy na cały ekran, dyptyk. Dwie mapy Warszawy obok siebie — wyblakły arkusz drukowany i rysowana z pamięci mapa — z dokładnie tą samą ulicą nieobecną na obu, zakreśloną na czerwono na każdej.",
+  "title_en": "The Bakery Bench"
+ },
+ {
+  "n": 104,
+  "file": "../assets/img-webp/keyframes/keyframe-104-the-river-returns-it.webp",
+  "title_pl": "Rzeka to zatrzymuje",
+  "note_pl": "Odcinek 11, „Rzeka to zatrzymuje” — ujęcie mapy na cały ekran. Lewa połowa to papierowa mapa Warszawy rozpływająca się w Wiśle; po prawej, na wodzie, jedna ulica wymazana z każdej mapy świeci mokrym bursztynowym światłem dokładnie przez jedną minutę.",
+  "title_en": "The River Returns It"
+ },
+ {
+  "n": 105,
+  "file": "../assets/img-webp/keyframes/keyframe-105-the-paper-timetable.webp",
+  "title_pl": "Papierowy rozkład",
+  "note_pl": "Odcinek 11, „Papierowy rozkład” — ujęcie mapy na cały ekran. Mapa sieci tramwajowej Warszawy w stylu z gry: wiele tuszowych tras, ale jedna świecąca bursztynowa linia zatacza łuk przez cały arkusz do zajezdni — linia trzymana na papierze, której nikt nigdy nie podpisał.",
+  "title_en": "The Paper Timetable"
+ },
+ {
+  "n": 106,
+  "file": "../assets/img-webp/media/keyframes/keyframe-106-the-closed-stop.webp",
+  "title_pl": "Taśma i motornicza",
+  "note_pl": "Odcinek 11, „Taśma i motornicza” — ujęcie mapy na cały ekran. Świecąca bursztynowa trasa tramwajowa zatacza łuk na mapie sieci Warszawy; jeden przystanek zakreślony na czerwono z X, a linia za nim znika w kreski — przystanek zamknięty trzydzieści lat temu, który taśma z nocnego tramwaju wciąż ogłasza.",
+  "title_en": "The Closed Stop"
+ },
+ {
+  "n": 107,
+  "file": "../assets/img-webp/media/keyframes/keyframe-107-the-copy-that-leaves.webp",
+  "title_pl": "Kopia urzędniczki",
+  "note_pl": "Odcinek 11, „Kopia urzędniczki” — ujęcie mapy na cały ekran. Dwie nachodzące na siebie karty mapy Warszawy, wierzchnia blada kserokopia przesunięta względem oryginału, puste czerwone kółko pieczątki w rogu i podwinięty róg, jakby arkusz miał opuścić budynek archiwum.",
+  "title_en": "The Copy That Leaves"
+ },
+ {
+  "n": 108,
+  "file": "../assets/img-webp/media/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
+  "title_pl": "Dach o świcie",
+  "note_pl": "Odcinek 12, „Dach o świcie” — ujęcie mapy na cały ekran. Plan dachów Pragi o świcie: prostokąty dachów w ciepłym bursztynowym świetle, ulice jeszcze w niebieskim cieniu i jeden czysty, pusty róg strony z podwiniętym brzegiem — strona, której nikt nie jest gotowy zamknąć.",
+  "title_en": "Rooftops at Dawn"
+ },
+ {
+  "n": 109,
+  "file": "../assets/img-webp/media/keyframes/keyframe-109-the-bridge-at-dawn.webp",
+  "title_pl": "Most o świcie",
+  "note_pl": "Odcinek 12, „Most o świcie” — ujęcie mapy na cały ekran. Most rysowany podwójnymi tuszowymi liniami przekracza Wisłę w poświacie świtu, ale jego daleki koniec urywa się w połowie rzeki i znika w pustym papierze i iskrach — dalekiego brzegu nie ma już na mapie Zosi.",
+  "title_en": "The Bridge at Dawn"
+ },
+ {
+  "n": 110,
+  "file": "../assets/img-webp/media/keyframes/keyframe-110-the-track-at-six.webp",
+  "title_pl": "Bieżnia o szóstej",
+  "note_pl": "Odcinek 12, „Bieżnia o szóstej” — ujęcie mapy na cały ekran. Bieżnia lekkoatletyczna jako czerwono-brązowy owal w rogu mapy Warszawy, jeden tor świeci bursztynowo o świcie, a okoliczne ulice wciąż tkwią w cichym cieniu o godzinie szóstej rano.",
+  "title_en": "The Track at Six"
+ },
+ {
+  "n": 111,
+  "file": "../assets/img-webp/media/keyframes/keyframe-111-the-detour.webp",
+  "title_pl": "Objazd",
+  "note_pl": "Odcinek 12, „Objazd” — ujęcie mapy na cały ekran. Świecące morskie linie rur przedwojennych biegną pod tuszowymi ulicami Warszawy najstarszymi przebiegami, a kreskowany bursztynowy objazd omija pustą wymazaną ulicę, pod którą woda wciąż płynie pod miastem.",
+  "title_en": "The Detour"
+ },
+ {
+  "n": 112,
+  "file": "../assets/img-webp/media/keyframes/keyframe-112-the-terrace-map.webp",
+  "title_pl": "Taras",
+  "note_pl": "Odcinek 12, „Taras” — ujęcie mapy na cały ekran, ostatni kadr sezonu. Cała siatka ulic Warszawy oświetlona jak sieć drobnych ciepłych świateł widziana z góry — miasto wygląda na całe, poza kilkoma ciemnymi brakującymi kwartałami, które zostają nieoświetlone.",
+  "title_en": "The Terrace"
+ }
+];
+const FEATURED = [0,10,16,24,75,84,85,88,90,94,96,99];
+const pad = n => String(n).padStart(2,"0");
+const $ = s => document.querySelector(s);
+
+/* ---------- HERO SHOW ---------- */
+const slidesBox = $("#slides"), segBox = $("#segments");
+slidesBox.innerHTML = DATA.map((k,i)=>`
+  <div class="slide${i%2?' kbB':''}${i===0?' active':''}" data-i="${i}">
+    <img src="${k.file}" alt="${k.title_pl}" ${i>2?'loading="lazy"':''}>
+  </div>`).join("");
+segBox.innerHTML = DATA.map((k,i)=>`<button class="seg" data-i="${i}" aria-label="Klatka ${pad(k.n)}: ${k.title_pl}"><i></i></button>`).join("");
+
+let heroIdx = 0, heroTimer = null, heroPaused = false;
+const DURATION = 6500;
+function renderHero(){
+  document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("active", i===heroIdx));
+  const k = DATA[heroIdx];
+  $("#heroCount").textContent = `KLATKA ${pad(k.n)} / ${pad(DATA.length)}`;
+  const t = $("#heroTitle"), nt = $("#heroNote"), en = $("#heroEn");
+  [t,nt,en].forEach(el=>{ el.classList.remove("fade-swap"); void el.offsetWidth; el.classList.add("fade-swap"); });
+  t.textContent = k.title_pl; nt.textContent = k.note_pl; en.textContent = k.title_en;
+  segBox.querySelectorAll(".seg").forEach((s,i)=>{
+    s.classList.toggle("done", i<heroIdx);
+    s.classList.toggle("on", i===heroIdx);
+  });
+}
+function heroGo(i){ heroIdx = (i + DATA.length) % DATA.length; renderHero(); restartHero(); }
+function restartHero(){
+  clearInterval(heroTimer);
+  if(heroPaused || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  heroTimer = setInterval(()=>{ heroIdx = (heroIdx+1) % DATA.length; renderHero(); }, DURATION);
+}
+$("#heroPrev").addEventListener("click", ()=>heroGo(heroIdx-1));
+$("#heroNext").addEventListener("click", ()=>heroGo(heroIdx+1));
+segBox.addEventListener("click", e=>{ const b = e.target.closest(".seg"); if(b) heroGo(+b.dataset.i); });
+const heroEl = $(".hero");
+heroEl.addEventListener("mouseenter", ()=>{ heroPaused = true; clearInterval(heroTimer); });
+heroEl.addEventListener("mouseleave", ()=>{ heroPaused = false; restartHero(); });
+heroEl.addEventListener("click", e=>{
+  if(e.target.closest("button") || e.target.closest(".segments")) return;
+  openLB(heroIdx);
+});
+let hx = null;
+heroEl.addEventListener("touchstart", e=>{ hx = e.changedTouches[0].clientX; }, {passive:true});
+heroEl.addEventListener("touchend", e=>{
+  if(hx === null) return;
+  const dx = e.changedTouches[0].clientX - hx;
+  if(Math.abs(dx) > 45) heroGo(heroIdx + (dx < 0 ? 1 : -1));
+  hx = null;
+}, {passive:true});
+document.addEventListener("visibilitychange", ()=>{ document.hidden ? clearInterval(heroTimer) : restartHero(); });
+renderHero(); restartHero();
+requestAnimationFrame(()=>document.body.classList.add("ready"));
+
+/* ---------- FILMSTRIP ---------- */
+$("#stripTrack").innerHTML = DATA.map((k,i)=>`
+  <div class="frame" data-i="${i}" title="${k.title_pl}">
+    <div class="ph"><img loading="lazy" src="${k.file}" alt="${k.title_pl}"><span class="no">${pad(k.n)}</span></div>
+    <p><b>${pad(k.n)}</b> · ${k.title_pl}</p>
+  </div>`).join("");
+const strip = $("#filmstrip");
+let dragOn = false, dragX = 0, dragSL = 0, dragged = false;
+strip.addEventListener("pointerdown", e=>{ dragOn = true; dragged = false; dragX = e.clientX; dragSL = strip.scrollLeft; strip.classList.add("dragging"); });
+window.addEventListener("pointermove", e=>{
+  if(!dragOn) return;
+  const dx = e.clientX - dragX;
+  if(Math.abs(dx) > 4) dragged = true;
+  strip.scrollLeft = dragSL - dx;
+});
+window.addEventListener("pointerup", ()=>{ dragOn = false; strip.classList.remove("dragging"); });
+strip.addEventListener("click", e=>{
+  if(dragged) return;
+  const f = e.target.closest(".frame"); if(f) openLB(+f.dataset.i);
+}, true);
+
+/* ---------- FEATURED (parallax) ---------- */
+$("#featured").innerHTML = FEATURED.map((di,fi)=>{
+  const k = DATA[di];
+  return `
+  <article class="feat-row reveal${fi%2?' rev':''}">
+    <div class="feat-media" data-i="${di}" title="Podgląd na pełny ekran">
+      <img loading="lazy" src="${k.file}" alt="${k.title_pl}" data-para>
+    </div>
+    <div class="feat-txt">
+      <div class="feat-num">${pad(k.n)}</div>
+      <h3>${k.title_pl}</h3>
+      <div class="feat-en">${k.title_en}</div>
+      <p>${k.note_pl}</p>
+      <button class="open-btn" data-i="${di}">Otwórz klatkę na cały ekran →</button>
+    </div>
+  </article>`;
+}).join("");
+
+/* ---------- GRID ALL ---------- */
+$("#gridAll").innerHTML = DATA.map((k,i)=>`
+  <figure data-i="${i}" class="reveal" title="${k.title_pl}">
+    <img loading="lazy" src="${k.file}" alt="${k.title_pl}">
+    <figcaption><span>${k.title_pl}</span><span class="no">${pad(k.n)} / ${pad(DATA.length)}</span></figcaption>
+  </figure>`).join("");
+
+/* ---------- LIGHTBOX: fullscreen + strzałki + contain ---------- */
+const lb = $("#lightbox"), lbImg = lb.querySelector("img"),
+      lbCapT = lb.querySelector(".lb-cap b"), lbCapS = lb.querySelector(".lb-cap span"),
+      lbCount = lb.querySelector(".lb-count"),
+      btnPrev = lb.querySelector(".lb-prev"), btnNext = lb.querySelector(".lb-next"), btnClose = lb.querySelector(".lb-close");
+let lbIdx = 0;
+lbImg.addEventListener("load", ()=>lbImg.classList.add("loaded"));
+function renderLB(){
+  const k = DATA[lbIdx];
+  lbImg.classList.remove("loaded");
+  lbImg.src = k.file; lbImg.alt = k.title_pl;
+  lbCapT.textContent = `${pad(k.n)} · ${k.title_pl}`;
+  lbCapS.textContent = k.note_pl;
+  lbCount.textContent = `${lbIdx+1} / ${DATA.length}`;
+  [1,-1].forEach(d=>{ const n = DATA[(lbIdx+d+DATA.length)%DATA.length]; if(n){ const p = new Image(); p.src = n.file; } });
+}
+function openLB(i){
+  lbIdx = i; renderLB();
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  heroPaused = true; clearInterval(heroTimer);
+  try{ const p = lb.requestFullscreen && lb.requestFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(e){}
+}
+function closeLB(){
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  heroPaused = false; restartHero();
+  if(document.fullscreenElement){ try{ const p = document.exitFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(e){} }
+}
+function stepLB(d){ lbIdx = (lbIdx + d + DATA.length) % DATA.length; renderLB(); }
+btnPrev.addEventListener("click", e=>{ e.stopPropagation(); stepLB(-1); });
+btnNext.addEventListener("click", e=>{ e.stopPropagation(); stepLB(1); });
+btnClose.addEventListener("click", e=>{ e.stopPropagation(); closeLB(); });
+lb.addEventListener("click", e=>{ if(e.target === lb || e.target === lbImg) closeLB(); });
+document.addEventListener("keydown", e=>{
+  if(!lb.classList.contains("open")) return;
+  if(e.key === "ArrowRight") stepLB(1);
+  else if(e.key === "ArrowLeft") stepLB(-1);
+  else if(e.key === "Escape") closeLB();
+});
+document.addEventListener("fullscreenchange", ()=>{
+  if(!document.fullscreenElement && lb.classList.contains("open")){
+    lb.classList.remove("open"); document.body.style.overflow = ""; heroPaused = false; restartHero();
+  }
+});
+let tx = null;
+lb.addEventListener("touchstart", e=>{ tx = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener("touchend", e=>{
+  if(tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1);
+  tx = null;
+}, {passive:true});
+document.addEventListener("click", e=>{
+  const fm = e.target.closest(".feat-media, .open-btn, .grid-all figure");
+  if(fm && fm.dataset.i !== undefined) openLB(+fm.dataset.i);
+});
+
+/* ---------- REVEAL + PARALLAX ---------- */
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }), {threshold:.1});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+}
+const paraImgs = [...document.querySelectorAll("img[data-para]")];
+let ticking = false;
+function parallax(){
+  const vh = window.innerHeight;
+  paraImgs.forEach(img=>{
+    const r = img.parentElement.getBoundingClientRect();
+    if(r.bottom < -100 || r.top > vh + 100) return;
+    const p = (vh - r.top) / (vh + r.height);
+    img.style.transform = `translateY(${((p - .5) * -46).toFixed(1)}px)`;
+  });
+  ticking = false;
+}
+window.addEventListener("scroll", ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(parallax); } }, {passive:true});
+parallax();
+</script>
+</body>
+</html>

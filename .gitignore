@@ -3,3 +3,4 @@ package.json
 package-lock.json
 
 # test tooling is installed locally, never committed
+.pages-out/

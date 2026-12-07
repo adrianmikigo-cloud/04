@@ -9,7 +9,7 @@
  *
  * Exit code 0 = all checks passed.
  */
-import { JSDOM } from '/home/user/01/IMAGE-STUDIO/node_modules/jsdom/lib/api.js';
+import { JSDOM } from 'jsdom';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

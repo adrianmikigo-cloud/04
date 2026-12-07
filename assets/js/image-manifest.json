@@ -319,6 +319,14 @@
     "width": 768,
     "height": 1376
   },
+  "characters/full-body/antek-zielinski-full-body-new.png": {
+    "src": "assets/img/characters/full-body/antek-zielinski-full-body-new.png",
+    "thumb": "assets/thumbs/characters/full-body/antek-zielinski-full-body-new.webp",
+    "thumb2x": "assets/thumbs/characters/full-body/antek-zielinski-full-body-new@2x.webp",
+    "webp": "assets/img-webp/characters/full-body/antek-zielinski-full-body-new.webp",
+    "width": 768,
+    "height": 1376
+  },
   "characters/full-body/antek-zielinski-full-body.png": {
     "src": "assets/img/characters/full-body/antek-zielinski-full-body.png",
     "thumb": "assets/thumbs/characters/full-body/antek-zielinski-full-body.webp",
@@ -326,6 +334,14 @@
     "webp": "assets/img-webp/characters/full-body/antek-zielinski-full-body.webp",
     "width": 1376,
     "height": 768
+  },
+  "characters/full-body/kuba-nowak-full-body-new.png": {
+    "src": "assets/img/characters/full-body/kuba-nowak-full-body-new.png",
+    "thumb": "assets/thumbs/characters/full-body/kuba-nowak-full-body-new.webp",
+    "thumb2x": "assets/thumbs/characters/full-body/kuba-nowak-full-body-new@2x.webp",
+    "webp": "assets/img-webp/characters/full-body/kuba-nowak-full-body-new.webp",
+    "width": 768,
+    "height": 1376
   },
   "characters/full-body/kuba-nowak-full-body.png": {
     "src": "assets/img/characters/full-body/kuba-nowak-full-body.png",
@@ -335,6 +351,14 @@
     "width": 1376,
     "height": 768
   },
+  "characters/full-body/mila-kowalczyk-full-body-new.png": {
+    "src": "assets/img/characters/full-body/mila-kowalczyk-full-body-new.png",
+    "thumb": "assets/thumbs/characters/full-body/mila-kowalczyk-full-body-new.webp",
+    "thumb2x": "assets/thumbs/characters/full-body/mila-kowalczyk-full-body-new@2x.webp",
+    "webp": "assets/img-webp/characters/full-body/mila-kowalczyk-full-body-new.webp",
+    "width": 768,
+    "height": 1376
+  },
   "characters/full-body/mila-kowalczyk-full-body.png": {
     "src": "assets/img/characters/full-body/mila-kowalczyk-full-body.png",
     "thumb": "assets/thumbs/characters/full-body/mila-kowalczyk-full-body.webp",
@@ -343,11 +367,27 @@
     "width": 768,
     "height": 1376
   },
+  "characters/full-body/nina-sokolowska-full-body-new.png": {
+    "src": "assets/img/characters/full-body/nina-sokolowska-full-body-new.png",
+    "thumb": "assets/thumbs/characters/full-body/nina-sokolowska-full-body-new.webp",
+    "thumb2x": "assets/thumbs/characters/full-body/nina-sokolowska-full-body-new@2x.webp",
+    "webp": "assets/img-webp/characters/full-body/nina-sokolowska-full-body-new.webp",
+    "width": 768,
+    "height": 1376
+  },
   "characters/full-body/nina-sokolowska-full-body.png": {
     "src": "assets/img/characters/full-body/nina-sokolowska-full-body.png",
     "thumb": "assets/thumbs/characters/full-body/nina-sokolowska-full-body.webp",
     "thumb2x": "assets/thumbs/characters/full-body/nina-sokolowska-full-body@2x.webp",
     "webp": "assets/img-webp/characters/full-body/nina-sokolowska-full-body.webp",
+    "width": 768,
+    "height": 1376
+  },
+  "characters/full-body/zosia-wisniewska-full-body-new.png": {
+    "src": "assets/img/characters/full-body/zosia-wisniewska-full-body-new.png",
+    "thumb": "assets/thumbs/characters/full-body/zosia-wisniewska-full-body-new.webp",
+    "thumb2x": "assets/thumbs/characters/full-body/zosia-wisniewska-full-body-new@2x.webp",
+    "webp": "assets/img-webp/characters/full-body/zosia-wisniewska-full-body-new.webp",
     "width": 768,
     "height": 1376
   },
@@ -772,6 +812,406 @@
     "thumb": "assets/thumbs/keyframes/keyframe-25-the-pencil-moves-alone.webp",
     "thumb2x": "assets/thumbs/keyframes/keyframe-25-the-pencil-moves-alone@2x.webp",
     "webp": "assets/img-webp/keyframes/keyframe-25-the-pencil-moves-alone.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-26-the-second-map.png": {
+    "src": "assets/img/keyframes/keyframe-26-the-second-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-26-the-second-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-26-the-second-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-26-the-second-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-27-the-missing-bridge-at-dawn.png": {
+    "src": "assets/img/keyframes/keyframe-27-the-missing-bridge-at-dawn.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-27-the-missing-bridge-at-dawn.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-27-the-missing-bridge-at-dawn@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-27-the-missing-bridge-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-28-five-on-the-rooftop.png": {
+    "src": "assets/img/keyframes/keyframe-28-five-on-the-rooftop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-28-five-on-the-rooftop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-28-five-on-the-rooftop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-28-five-on-the-rooftop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-29-rain-street-tram-lights.png": {
+    "src": "assets/img/keyframes/keyframe-29-rain-street-tram-lights.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-29-rain-street-tram-lights.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-29-rain-street-tram-lights@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-29-rain-street-tram-lights.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-30-archive-floating-pages.png": {
+    "src": "assets/img/keyframes/keyframe-30-archive-floating-pages.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-30-archive-floating-pages.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-30-archive-floating-pages@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-30-archive-floating-pages.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-31-stadium-gates-first-light.png": {
+    "src": "assets/img/keyframes/keyframe-31-stadium-gates-first-light.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-31-stadium-gates-first-light.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-31-stadium-gates-first-light@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-31-stadium-gates-first-light.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-32-the-courtyard-map-drawn.png": {
+    "src": "assets/img/keyframes/keyframe-32-the-courtyard-map-drawn.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-32-the-courtyard-map-drawn.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-32-the-courtyard-map-drawn@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-32-the-courtyard-map-drawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-33-the-river-carries-the-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-33-the-river-carries-the-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-33-the-river-carries-the-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-33-the-river-carries-the-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-33-the-river-carries-the-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-34-the-station-that-shouldnt-be.png": {
+    "src": "assets/img/keyframes/keyframe-34-the-station-that-shouldnt-be.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-34-the-station-that-shouldnt-be.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-34-the-station-that-shouldnt-be@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-34-the-station-that-shouldnt-be.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-35-walking-toward-the-horizon.png": {
+    "src": "assets/img/keyframes/keyframe-35-walking-toward-the-horizon.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-35-walking-toward-the-horizon.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-35-walking-toward-the-horizon@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-35-walking-toward-the-horizon.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-36-zosia-sketches-the-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-36-zosia-sketches-the-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-36-zosia-sketches-the-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-36-zosia-sketches-the-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-36-zosia-sketches-the-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-37-kuba-at-the-tram-stop.png": {
+    "src": "assets/img/keyframes/keyframe-37-kuba-at-the-tram-stop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-37-kuba-at-the-tram-stop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-37-kuba-at-the-tram-stop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-37-kuba-at-the-tram-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-38-mila-counts-the-turns.png": {
+    "src": "assets/img/keyframes/keyframe-38-mila-counts-the-turns.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-38-mila-counts-the-turns.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-38-mila-counts-the-turns@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-38-mila-counts-the-turns.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-39-antek-records-at-the-river.png": {
+    "src": "assets/img/keyframes/keyframe-39-antek-records-at-the-river.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-39-antek-records-at-the-river.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-39-antek-records-at-the-river@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-39-antek-records-at-the-river.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-40-nina-unfurls-the-map.png": {
+    "src": "assets/img/keyframes/keyframe-40-nina-unfurls-the-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-40-nina-unfurls-the-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-40-nina-unfurls-the-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-40-nina-unfurls-the-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-41-five-on-the-night-tram.png": {
+    "src": "assets/img/keyframes/keyframe-41-five-on-the-night-tram.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-41-five-on-the-night-tram.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-41-five-on-the-night-tram@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-41-five-on-the-night-tram.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-42-zosia-kuba-archive-map-table.png": {
+    "src": "assets/img/keyframes/keyframe-42-zosia-kuba-archive-map-table.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-42-zosia-kuba-archive-map-table.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-42-zosia-kuba-archive-map-table@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-42-zosia-kuba-archive-map-table.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-43-mila-antek-rooftop-dawn.png": {
+    "src": "assets/img/keyframes/keyframe-43-mila-antek-rooftop-dawn.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-43-mila-antek-rooftop-dawn.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-43-mila-antek-rooftop-dawn@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-43-mila-antek-rooftop-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-44-nina-zosia-walk-the-map.png": {
+    "src": "assets/img/keyframes/keyframe-44-nina-zosia-walk-the-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-44-nina-zosia-walk-the-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-44-nina-zosia-walk-the-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-44-nina-zosia-walk-the-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-45-five-at-the-stadium-gates.png": {
+    "src": "assets/img/keyframes/keyframe-45-five-at-the-stadium-gates.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-45-five-at-the-stadium-gates.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-45-five-at-the-stadium-gates@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-45-five-at-the-stadium-gates.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.png": {
+    "src": "assets/img/keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-47-kuba-waits-under-the-streetlamp.png": {
+    "src": "assets/img/keyframes/keyframe-47-kuba-waits-under-the-streetlamp.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-47-kuba-waits-under-the-streetlamp.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-47-kuba-waits-under-the-streetlamp@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-47-kuba-waits-under-the-streetlamp.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-48-mila-counts-the-rooftop-turns.png": {
+    "src": "assets/img/keyframes/keyframe-48-mila-counts-the-rooftop-turns.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-48-mila-counts-the-rooftop-turns.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-48-mila-counts-the-rooftop-turns@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-48-mila-counts-the-rooftop-turns.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-49-antek-records-the-river-night.png": {
+    "src": "assets/img/keyframes/keyframe-49-antek-records-the-river-night.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-49-antek-records-the-river-night.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-49-antek-records-the-river-night@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-49-antek-records-the-river-night.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-50-nina-unfurls-the-map-hall.png": {
+    "src": "assets/img/keyframes/keyframe-50-nina-unfurls-the-map-hall.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-50-nina-unfurls-the-map-hall.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-50-nina-unfurls-the-map-hall@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-50-nina-unfurls-the-map-hall.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-51-five-the-courtyard-at-dusk.png": {
+    "src": "assets/img/keyframes/keyframe-51-five-the-courtyard-at-dusk.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-51-five-the-courtyard-at-dusk.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-51-five-the-courtyard-at-dusk@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-51-five-the-courtyard-at-dusk.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.png": {
+    "src": "assets/img/keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-53-mila-antek-the-night-tram.png": {
+    "src": "assets/img/keyframes/keyframe-53-mila-antek-the-night-tram.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-53-mila-antek-the-night-tram.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-53-mila-antek-the-night-tram@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-53-mila-antek-the-night-tram.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.png": {
+    "src": "assets/img/keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-54-nina-zosia-the-dawn-rooftop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-55-five-at-the-stadium-at-dusk.png": {
+    "src": "assets/img/keyframes/keyframe-55-five-at-the-stadium-at-dusk.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-55-five-at-the-stadium-at-dusk.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-55-five-at-the-stadium-at-dusk@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-55-five-at-the-stadium-at-dusk.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-56-zosia-draws-the-night-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-56-zosia-draws-the-night-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-56-zosia-draws-the-night-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-56-zosia-draws-the-night-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-56-zosia-draws-the-night-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.png": {
+    "src": "assets/img/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.png": {
+    "src": "assets/img/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-59-antek-records-the-courtyard-echo.png": {
+    "src": "assets/img/keyframes/keyframe-59-antek-records-the-courtyard-echo.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-59-antek-records-the-courtyard-echo.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-59-antek-records-the-courtyard-echo@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-59-antek-records-the-courtyard-echo.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.png": {
+    "src": "assets/img/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.png": {
+    "src": "assets/img/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-62-zosia-mila-the-chalk-street.png": {
+    "src": "assets/img/keyframes/keyframe-62-zosia-mila-the-chalk-street.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-62-zosia-mila-the-chalk-street.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-62-zosia-mila-the-chalk-street@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-62-zosia-mila-the-chalk-street.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-63-kuba-antek-the-night-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-63-kuba-antek-the-night-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-63-kuba-antek-the-night-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-63-kuba-antek-the-night-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-63-kuba-antek-the-night-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-64-nina-antek-the-archive-table.png": {
+    "src": "assets/img/keyframes/keyframe-64-nina-antek-the-archive-table.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-64-nina-antek-the-archive-table.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-64-nina-antek-the-archive-table@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-64-nina-antek-the-archive-table.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-65-five-the-night-street-walk.png": {
+    "src": "assets/img/keyframes/keyframe-65-five-the-night-street-walk.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-65-five-the-night-street-walk.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-65-five-the-night-street-walk@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-65-five-the-night-street-walk.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-66-zosia-draws-the-missing-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-66-zosia-draws-the-missing-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-66-zosia-draws-the-missing-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-66-zosia-draws-the-missing-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-66-zosia-draws-the-missing-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-67-kuba-and-the-tram-number.png": {
+    "src": "assets/img/keyframes/keyframe-67-kuba-and-the-tram-number.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-67-kuba-and-the-tram-number.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-67-kuba-and-the-tram-number@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-67-kuba-and-the-tram-number.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-68-mila-counts-the-street-turns.png": {
+    "src": "assets/img/keyframes/keyframe-68-mila-counts-the-street-turns.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-68-mila-counts-the-street-turns.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-68-mila-counts-the-street-turns@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-68-mila-counts-the-street-turns.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-69-antek-records-the-tram-ride.png": {
+    "src": "assets/img/keyframes/keyframe-69-antek-records-the-tram-ride.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-69-antek-records-the-tram-ride.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-69-antek-records-the-tram-ride@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-69-antek-records-the-tram-ride.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-70-nina-pins-the-map-to-the-wall.png": {
+    "src": "assets/img/keyframes/keyframe-70-nina-pins-the-map-to-the-wall.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-70-nina-pins-the-map-to-the-wall.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-70-nina-pins-the-map-to-the-wall@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-70-nina-pins-the-map-to-the-wall.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-71-five-at-the-night-tram-stop.png": {
+    "src": "assets/img/keyframes/keyframe-71-five-at-the-night-tram-stop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-71-five-at-the-night-tram-stop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-71-five-at-the-night-tram-stop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-71-five-at-the-night-tram-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-72-zosia-antek-the-sketchbook-and-the-recorder.png": {
+    "src": "assets/img/keyframes/keyframe-72-zosia-antek-the-sketchbook-and-the-recorder.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-72-zosia-antek-the-sketchbook-and-the-recorder.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-72-zosia-antek-the-sketchbook-and-the-recorder@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-72-zosia-antek-the-sketchbook-and-the-recorder.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-73-kuba-nina-the-map-and-the-pins.png": {
+    "src": "assets/img/keyframes/keyframe-73-kuba-nina-the-map-and-the-pins.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-73-kuba-nina-the-map-and-the-pins.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-73-kuba-nina-the-map-and-the-pins@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-73-kuba-nina-the-map-and-the-pins.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-74-mila-zosia-the-rooftop-count.png": {
+    "src": "assets/img/keyframes/keyframe-74-mila-zosia-the-rooftop-count.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-74-mila-zosia-the-rooftop-count.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-74-mila-zosia-the-rooftop-count@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-74-mila-zosia-the-rooftop-count.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-75-five-walking-to-the-bridge-at-night.png": {
+    "src": "assets/img/keyframes/keyframe-75-five-walking-to-the-bridge-at-night.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-75-five-walking-to-the-bridge-at-night.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-75-five-walking-to-the-bridge-at-night@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-75-five-walking-to-the-bridge-at-night.webp",
     "width": 1600,
     "height": 672
   },
@@ -1454,5 +1894,301 @@
     "webp": "assets/img-webp/vehicles/vehicle-warsaw-tram-1948.webp",
     "width": 1408,
     "height": 768
+  },
+  "keyframes/keyframe-76-the-night-tram.png": {
+    "src": "assets/img/keyframes/keyframe-76-the-night-tram.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-76-the-night-tram.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-76-the-night-tram@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-76-the-night-tram.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-77-the-kitchen-table.png": {
+    "src": "assets/img/keyframes/keyframe-77-the-kitchen-table.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-77-the-kitchen-table.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-77-the-kitchen-table@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-77-the-kitchen-table.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-78-the-ledger.png": {
+    "src": "assets/img/keyframes/keyframe-78-the-ledger.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-78-the-ledger.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-78-the-ledger@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-78-the-ledger.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-79-the-old-photograph.png": {
+    "src": "assets/img/keyframes/keyframe-79-the-old-photograph.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-79-the-old-photograph.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-79-the-old-photograph@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-79-the-old-photograph.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-80-the-archive-drawer.png": {
+    "src": "assets/img/keyframes/keyframe-80-the-archive-drawer.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-80-the-archive-drawer.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-80-the-archive-drawer@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-80-the-archive-drawer.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-81-the-empty-drawer.png": {
+    "src": "assets/img/keyframes/keyframe-81-the-empty-drawer.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-81-the-empty-drawer.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-81-the-empty-drawer@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-81-the-empty-drawer.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-82-five-against-the-panorama.png": {
+    "src": "assets/img/keyframes/keyframe-82-five-against-the-panorama.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-82-five-against-the-panorama.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-82-five-against-the-panorama@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-82-five-against-the-panorama.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-83-the-rainy-tram-stop.png": {
+    "src": "assets/img/keyframes/keyframe-83-the-rainy-tram-stop.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-83-the-rainy-tram-stop.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-83-the-rainy-tram-stop@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-83-the-rainy-tram-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-84-the-first-drawing.png": {
+    "src": "assets/img/keyframes/keyframe-84-the-first-drawing.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-84-the-first-drawing.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-84-the-first-drawing@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-84-the-first-drawing.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-85-the-stadium-gate.png": {
+    "src": "assets/img/keyframes/keyframe-85-the-stadium-gate.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-85-the-stadium-gate.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-85-the-stadium-gate@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-85-the-stadium-gate.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-86-the-training-mitts.png": {
+    "src": "assets/img/keyframes/keyframe-86-the-training-mitts.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-86-the-training-mitts.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-86-the-training-mitts@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-86-the-training-mitts.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-87-the-door-under-the-courtyard.png": {
+    "src": "assets/img/keyframes/keyframe-87-the-door-under-the-courtyard.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-87-the-door-under-the-courtyard.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-87-the-door-under-the-courtyard@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-87-the-door-under-the-courtyard.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-88-the-printing-house.png": {
+    "src": "assets/img/keyframes/keyframe-88-the-printing-house.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-88-the-printing-house.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-88-the-printing-house@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-88-the-printing-house.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-89-the-map-room.png": {
+    "src": "assets/img/keyframes/keyframe-89-the-map-room.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-89-the-map-room.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-89-the-map-room@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-89-the-map-room.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-90-the-old-intercom.png": {
+    "src": "assets/img/keyframes/keyframe-90-the-old-intercom.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-90-the-old-intercom.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-90-the-old-intercom@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-90-the-old-intercom.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-91-the-empty-seats.png": {
+    "src": "assets/img/keyframes/keyframe-91-the-empty-seats.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-91-the-empty-seats.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-91-the-empty-seats@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-91-the-empty-seats.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-93-the-night-shift.png": {
+    "src": "assets/img/keyframes/keyframe-93-the-night-shift.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-93-the-night-shift.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-93-the-night-shift@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-93-the-night-shift.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-94-the-basement-plans.png": {
+    "src": "assets/img/keyframes/keyframe-94-the-basement-plans.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-94-the-basement-plans.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-94-the-basement-plans@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-94-the-basement-plans.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-95-beneath-the-stadium.png": {
+    "src": "assets/img/keyframes/keyframe-95-beneath-the-stadium.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-95-beneath-the-stadium.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-95-beneath-the-stadium@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-95-beneath-the-stadium.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-96-the-marked-streets.png": {
+    "src": "assets/img/keyframes/keyframe-96-the-marked-streets.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-96-the-marked-streets.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-96-the-marked-streets@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-96-the-marked-streets.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-97-the-old-stand.png": {
+    "src": "assets/img/keyframes/keyframe-97-the-old-stand.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-97-the-old-stand.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-97-the-old-stand@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-97-the-old-stand.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-98-the-photocopied-map.png": {
+    "src": "assets/img/keyframes/keyframe-98-the-photocopied-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-98-the-photocopied-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-98-the-photocopied-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-98-the-photocopied-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-99-two-names-on-the-card.png": {
+    "src": "assets/img/keyframes/keyframe-99-two-names-on-the-card.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-99-two-names-on-the-card.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-99-two-names-on-the-card@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-99-two-names-on-the-card.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-100-the-second-map.png": {
+    "src": "assets/img/keyframes/keyframe-100-the-second-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-100-the-second-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-100-the-second-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-100-the-second-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-101-the-dissolving-street.png": {
+    "src": "assets/img/keyframes/keyframe-101-the-dissolving-street.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-101-the-dissolving-street.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-101-the-dissolving-street@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-101-the-dissolving-street.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-102-the-stand-and-the-heir.png": {
+    "src": "assets/img/keyframes/keyframe-102-the-stand-and-the-heir.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-102-the-stand-and-the-heir.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-102-the-stand-and-the-heir@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-102-the-stand-and-the-heir.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-103-the-bakery-bench.png": {
+    "src": "assets/img/keyframes/keyframe-103-the-bakery-bench.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-103-the-bakery-bench.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-103-the-bakery-bench@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-103-the-bakery-bench.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-104-the-river-returns-it.png": {
+    "src": "assets/img/keyframes/keyframe-104-the-river-returns-it.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-104-the-river-returns-it.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-104-the-river-returns-it@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-104-the-river-returns-it.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-105-the-paper-timetable.png": {
+    "src": "assets/img/keyframes/keyframe-105-the-paper-timetable.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-105-the-paper-timetable.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-105-the-paper-timetable@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-105-the-paper-timetable.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-92-the-basement-door.png": {
+    "src": "assets/media/keyframes/keyframe-92-the-basement-door.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-92-the-basement-door.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-92-the-basement-door@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-92-the-basement-door.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-106-the-closed-stop.png": {
+    "src": "assets/media/keyframes/keyframe-106-the-closed-stop.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-106-the-closed-stop.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-106-the-closed-stop@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-106-the-closed-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-107-the-copy-that-leaves.png": {
+    "src": "assets/media/keyframes/keyframe-107-the-copy-that-leaves.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-107-the-copy-that-leaves.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-107-the-copy-that-leaves@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-107-the-copy-that-leaves.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-108-the-rooftops-at-dawn.png": {
+    "src": "assets/media/keyframes/keyframe-108-the-rooftops-at-dawn.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-108-the-rooftops-at-dawn@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-109-the-bridge-at-dawn.png": {
+    "src": "assets/media/keyframes/keyframe-109-the-bridge-at-dawn.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-109-the-bridge-at-dawn.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-109-the-bridge-at-dawn@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-109-the-bridge-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-110-the-track-at-six.png": {
+    "src": "assets/media/keyframes/keyframe-110-the-track-at-six.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-110-the-track-at-six.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-110-the-track-at-six@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-110-the-track-at-six.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-111-the-detour.png": {
+    "src": "assets/media/keyframes/keyframe-111-the-detour.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-111-the-detour.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-111-the-detour@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-111-the-detour.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-112-the-terrace-map.png": {
+    "src": "assets/media/keyframes/keyframe-112-the-terrace-map.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-112-the-terrace-map.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-112-the-terrace-map@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-112-the-terrace-map.webp",
+    "width": 1600,
+    "height": 672
   }
 }
