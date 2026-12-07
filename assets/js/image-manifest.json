@@ -1055,6 +1055,86 @@
     "width": 1600,
     "height": 672
   },
+  "keyframes/keyframe-56-zosia-draws-the-night-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-56-zosia-draws-the-night-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-56-zosia-draws-the-night-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-56-zosia-draws-the-night-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-56-zosia-draws-the-night-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.png": {
+    "src": "assets/img/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-57-kuba-traces-the-map-at-the-crossing.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.png": {
+    "src": "assets/img/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-58-mila-counts-the-stairs-of-the-house.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-59-antek-records-the-courtyard-echo.png": {
+    "src": "assets/img/keyframes/keyframe-59-antek-records-the-courtyard-echo.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-59-antek-records-the-courtyard-echo.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-59-antek-records-the-courtyard-echo@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-59-antek-records-the-courtyard-echo.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.png": {
+    "src": "assets/img/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-60-nina-reads-the-map-by-the-lamp.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.png": {
+    "src": "assets/img/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-62-zosia-mila-the-chalk-street.png": {
+    "src": "assets/img/keyframes/keyframe-62-zosia-mila-the-chalk-street.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-62-zosia-mila-the-chalk-street.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-62-zosia-mila-the-chalk-street@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-62-zosia-mila-the-chalk-street.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-63-kuba-antek-the-night-bridge.png": {
+    "src": "assets/img/keyframes/keyframe-63-kuba-antek-the-night-bridge.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-63-kuba-antek-the-night-bridge.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-63-kuba-antek-the-night-bridge@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-63-kuba-antek-the-night-bridge.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-64-nina-antek-the-archive-table.png": {
+    "src": "assets/img/keyframes/keyframe-64-nina-antek-the-archive-table.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-64-nina-antek-the-archive-table.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-64-nina-antek-the-archive-table@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-64-nina-antek-the-archive-table.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-65-five-the-night-street-walk.png": {
+    "src": "assets/img/keyframes/keyframe-65-five-the-night-street-walk.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-65-five-the-night-street-walk.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-65-five-the-night-street-walk@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-65-five-the-night-street-walk.webp",
+    "width": 1600,
+    "height": 672
+  },
   "locations/location-archive-map-wall.png": {
     "src": "assets/img/locations/location-archive-map-wall.png",
     "thumb": "assets/thumbs/locations/location-archive-map-wall.webp",
