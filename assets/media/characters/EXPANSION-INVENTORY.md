@@ -335,6 +335,23 @@ Stan arcane poz: po 8/22 dla każdej postaci. Następne: crouching + kneeling (�
 
 Stan arcane poz: po 10/22 dla każdej postaci. Następne: bending-over + leaning-forward (×5).
 
+#### Batch 13 (2026-12-07) — poses ARCANE: bending-over + leaning-forward (×5, 9/10) = 12/postać (Antek 11)
+
+| Plik | QC |
+|---|---|
+| Zosia bending-over arcane | ⚠️ PASS Z UWAGĄ — kurtka jeansowa, szkicownik w dłoni |
+| Zosia leaning-forward arcane | ✅ PASS |
+| Kuba bending-over arcane | ✅ PASS |
+| Kuba leaning-forward arcane | ⚠️ PASS Z UWAGĄ — klucz w kieszeni cargo |
+| Mila bending-over arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Mila leaning-forward arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek bending-over arcane | ⏳ ODRZUCONY przez filtr treści — ponowienie następna tura (prompt przeformułowany) |
+| Antek leaning-forward arcane | ✅ PASS |
+| Nina bending-over arcane | ⚠️ PASS Z UWAGĄ — słuchawki przesunięte na głowie |
+| Nina leaning-forward arcane | ✅ PASS |
+
+Stan arcane poz: Zosia/Kuba/Mila/Nina po 12/22, Antek 11/22. Następne: retry Antek bending-over, potem turning-around + looking-over-shoulder (×5).
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
