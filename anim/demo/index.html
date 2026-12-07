@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
@@ -30,6 +30,18 @@
   @media (max-width: 900px) { ul.specs { columns:1; } }
 </style>
 <link rel="stylesheet" href="../../assets/css/brand.css?v=20261206">
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/anim/demo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WARSAW MAP" />
+    <meta property="og:title" content="SERIAL STUDIO 2D — pakiet produkcyjny · live demo" />
+    <meta property="og:description" content="SERIAL STUDIO 2D — pakiet produkcyjny · live demo" />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/04/anim/demo/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SERIAL STUDIO 2D — pakiet produkcyjny · live demo" />
+    <meta name="twitter:description" content="SERIAL STUDIO 2D — pakiet produkcyjny · live demo" />
+    <meta name="twitter:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header>
@@ -47,14 +59,14 @@
   </div>
 
   <div class="stage" id="stage">
-    <img id="plateA" class="layer" src="../../assets/img/scenes/scene-01-the-night-tram.png" alt="The Night Tram">
-    <img id="plateB" class="layer" src="../../assets/img/characters/expressions/zosia-wisniewska-determination.png" alt="" style="opacity:0; object-fit:cover;">
+    <img id="plateA" class="layer" src="../../assets/img-webp/scenes/scene-01-the-night-tram.webp" alt="The Night Tram">
+    <img id="plateB" class="layer" src="../../assets/img-webp/characters/expressions/zosia-wisniewska-determination.webp" alt="" style="opacity:0; object-fit:cover;">
     <img id="cutin" src="../../assets/img/characters/extras/mila-kowalczyk/mila-kid-sprint.png" alt="Mila sprint">
     <canvas id="fx"></canvas>
     <div class="caption"><b id="captionKicker">EPI 1 · THE NIGHT TRAM</b><span id="captionText">Deszcz.Most, którego nie ma na mapie.</span></div>
   </div>
 
-  <p class="note"><b>Co tu działa:</b> kamerę i przejścia robi <code>GSAP 3.15.1</code> (vendorowany do <code>assets/lib/gsap/</code>), deszcz to czysty Canvas 2D (~40 linii) — zero instalacji, zero sieci, działa z <code>file://</code> i z GitHub Pages. Grafiki: 100% istniejące pliki z <code>assets/img/</code> (nieprzezroczyste PLATE'y — dlatego ruch kamery, a nie szkielet). Ten sam <code>episode.json</code> zasili przyszły renderer MoviePy/Remotion.</p>
+  <p class="note"><b>Co tu działa:</b> kamerę i przejścia robi <code>GSAP 3.15.1</code> (vendorowany do <code>assets/lib/gsap/</code>), deszcz to czysty Canvas 2D (~40 linii) — zero instalacji, zero sieci, działa z <code>file://</code> i z GitHub Pages. Grafiki: 100% istniejące pliki z <code>assets/img-webp/</code> (bliźniaki WebP oryginałów PNG z <code>assets/img/</code>; nieprzezroczyste PLATE'y — dlatego ruch kamery, a nie szkielet). Ten sam <code>episode.json</code> zasili przyszły renderer MoviePy/Remotion.</p>
   <ul class="specs">
     <li>Ken Burns push-in 1.00→1.14 (seeded, deterministyczny)</li>
     <li>Pseudo-parallax: ruch tła + warstwa deszczu</li>
@@ -74,14 +86,22 @@ const capKicker = document.getElementById('captionKicker');
 const capText = document.getElementById('captionText');
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('fx');
-const ctx = canvas.getContext('2d');
+// getContext() can return null (canvas disabled, or a headless/jsdom harness);
+// the piece must still play the GSAP camera work when the rain layer is missing.
+const ctx = canvas ? canvas.getContext('2d') : null;
+const hasFx = !!(ctx && canvas);
 const toggleBtn = document.getElementById('toggle');
 const replayBtn = document.getElementById('replay');
+/* The vendored library may be blocked (offline, CSP, blocked CDN-free path) —
+   the demo then reports it instead of throwing on every scene switch. */
+const hasGsap = typeof window !== 'undefined' && !!window.gsap;
+const gsap = hasGsap ? window.gsap : null;
 let tl = null, paused = false, currentScene = 0, rainOn = true;
 
 // ---------- procedural rain (Canvas 2D, seeded-ish) ----------
 const drops = [];
 function resizeFx() {
+  if (!hasFx) return;
   canvas.width = stage.clientWidth; canvas.height = stage.clientHeight;
   if (!drops.length) for (let i = 0; i < 150; i++) spawnDrop({}, true);
 }
@@ -92,6 +112,7 @@ function spawnDrop(d, rand) {
   return d;
 }
 function tickRain() {
+  if (!hasFx) return;
   if (!rainOn) { ctx.clearRect(0,0,canvas.width,canvas.height); return; }
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.strokeStyle = 'rgba(200,225,240,.55)'; ctx.lineWidth = 1.4;
@@ -105,9 +126,12 @@ setInterval(tickRain, 1000 / 60);
 window.addEventListener('resize', resizeFx); resizeFx();
 
 // ---------- scenes ----------
-const P = '../../assets/img/';
+// WebP twins first (assets/img-webp/) with PNG masters as <picture> fallback:
+// the Pages build only publishes PNGs that a page requests directly, so PNG-only
+// references here used to 404 on the live site.
+const P = '../../assets/img-webp/';
 const SCENES = [
-  { plate: P + 'scenes/scene-01-the-night-tram.png', kicker: 'EPI 1 · THE NIGHT TRAM', text: 'Deszcz. Most, którego nie ma na mapie.', rain: true,
+  { plate: P + 'scenes/scene-01-the-night-tram.webp', kicker: 'EPI 1 · THE NIGHT TRAM', text: 'Deszcz. Most, którego nie ma na mapie.', rain: true,
     build() {
       gsap.set(plateA, { scale: 1, xPercent: 0, yPercent: 0 });
       gsap.set([plateB, cutin], { opacity: 0 });
@@ -115,20 +139,20 @@ const SCENES = [
       tl.fromTo(plateA, { scale: 1.0, xPercent: 1.5 }, { scale: 1.14, xPercent: -2.5, duration: 6.5, ease: 'power1.inOut' })
         .fromTo('.caption', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.4);
     } },
-  { plate: P + 'keyframes/keyframe-03-bikes-on-the-bridge.png', kicker: 'EPI 1 · CUT-IN', text: 'Mila — sprint po moście', rain: true,
+  { plate: P + 'keyframes/keyframe-03-bikes-on-the-bridge.webp', kicker: 'EPI 1 · CUT-IN', text: 'Mila — sprint po moście', rain: true,
     build() {
       gsap.set(plateA, { scale: 1.16, xPercent: 2 });
       gsap.set([plateB], { opacity: 0 });
-      cutin.src = P + 'characters/extras/mila-kowalczyk/mila-kid-sprint.png';
+      cutin.src = P + 'characters/extras/mila-kowalczyk/mila-kid-sprint.webp';
       tl = gsap.timeline();
       tl.to(plateA, { scale: 1.0, xPercent: 0, duration: 2.2, ease: 'power2.out' })
         .fromTo(cutin, { autoAlpha: 0, scale: 0.82, x: -40 }, { autoAlpha: 1, scale: 1, x: 0, duration: 0.22, ease: 'back.out(2.2)' }, 1.15)
         .to(cutin, { autoAlpha: 0, scale: 1.06, duration: 0.28 }, 2.15)
         .fromTo('.caption', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.3);
     } },
-  { plate: P + 'characters/portraits/zosia-wisniewska-portrait.png', kicker: 'EPI 1 · EXPRESSION SWAP', text: 'neutral → determinacja (120 ms crossfade)', rain: false,
+  { plate: P + 'characters/portraits/zosia-wisniewska-portrait.webp', kicker: 'EPI 1 · EXPRESSION SWAP', text: 'neutral → determinacja (120 ms crossfade)', rain: false,
     build() {
-      plateB.src = P + 'characters/expressions/zosia-wisniewska-determination.png';
+      plateB.src = P + 'characters/expressions/zosia-wisniewska-determination.webp';
       gsap.set(plateA, { scale: 1.08, xPercent: 0, opacity: 1, objectPosition: 'center 15%' });
       gsap.set(plateB, { scale: 1.08, opacity: 0, objectPosition: 'center 15%' });
       gsap.set(cutin, { opacity: 0 });
@@ -146,6 +170,11 @@ const SCENES = [
 function showScene(n) {
   currentScene = n;
   if (window.__swapper) { clearInterval(window.__swapper); window.__swapper = null; }
+  if (!hasGsap) {
+    capKicker.textContent = 'GSAP NIEDOSTĘPNY';
+    capText.textContent = 'Nie udało się wczytać assets/lib/gsap/gsap.min.js — sprawdź konsolę.';
+    return;
+  }
   const s = SCENES[n];
   rainOn = s.rain;
   plateA.src = s.plate;

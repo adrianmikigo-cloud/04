@@ -105,6 +105,18 @@ footer{padding:70px 0 50px;color:var(--muted);font-size:13px;border-top:1px soli
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
 </style>
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/demo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WARSAW MAP" />
+    <meta property="og:title" content="Demo multimedialne — WARSAW FIVE" />
+    <meta property="og:description" content="Filmy, lektor, efekty dźwiękowe i ambienty WARSAW FIVE — prezentacja multimedialna katalogu demo." />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/04/demo/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Demo multimedialne — WARSAW FIVE" />
+    <meta name="twitter:description" content="Filmy, lektor, efekty dźwiękowe i ambienty WARSAW FIVE — prezentacja multimedialna katalogu demo." />
+    <meta name="twitter:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="grain"></div>
@@ -122,7 +134,7 @@ footer{padding:70px 0 50px;color:var(--muted);font-size:13px;border-top:1px soli
 </nav>
 
 <header class="hero">
-  <div class="backdrop"><img src="../assets/img-webp/keyframes/keyframe-76-the-night-tram.webp" alt="" aria-hidden="true"></div>
+  <div class="backdrop"><img src="../assets/img-webp/keyframes/keyframe-76-the-night-tram.webp" alt="" role="none"></div>
   <div class="veil"></div>
   <div class="wrap">
     <div class="kicker">Demo · multimedia</div>
@@ -243,6 +255,7 @@ const ITEMS = [
 
 const grid = document.getElementById('grid');
 const emptyMsg = document.getElementById('empty');
+const audios = []; // one Audio per ITEMS row — the click handlers below pause the others
 const cards = ITEMS.map((it, idx) => {
   const el = document.createElement('article');
   el.className = 'card reveal';
@@ -254,6 +267,7 @@ const cards = ITEMS.map((it, idx) => {
   grid.appendChild(el);
   const audio = new Audio(it.src);
   audio.preload = 'metadata';
+  audios[idx] = audio;
   const btn = el.querySelector('.playbtn');
   const bar = el.querySelector('.prog i');
   btn.addEventListener('click', () => {

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
   <head>
     <meta charset="utf-8" />
@@ -77,6 +77,16 @@
       .wp-foot a { color: var(--fg-soft); text-decoration: none; }
       .wp-foot a:hover { color: var(--wp-accent); }
     </style>
+      <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WARSAW MAP" />
+    <meta property="og:title" content="WARSAW MAP — Wallpaper · Arcane / Fortiche · Kolekcja" />
+    <meta property="og:description" content="WARSAW MAP — galerja wallpaper w stylu Arcane / Fortiche oil-painted. Postaci × scenerie Warszawy, maksymalna rozdzielczość 1920px, z logotypom i bez." />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/04/wallpaper.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WARSAW MAP — Wallpaper · Arcane / Fortiche · Kolekcja" />
+    <meta name="twitter:description" content="WARSAW MAP — galerja wallpaper w stylu Arcane / Fortiche oil-painted. Postaci × scenerie Warszawy, maksymalna rozdzielczość 1920px, z logotypom i bez." />
+    <meta name="twitter:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
   </head>
   <body>
     <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -111,10 +121,10 @@
       <div class="wp-grid" id="wpGrid"></div>
     </main>
 
-    <div class="wp-lb" id="wpLb" aria-hidden="true">
+    <div class="wp-lb" id="wpLb" role="dialog" aria-modal="true" aria-label="Podgląd tapety" aria-hidden="true" inert>
       <button class="wp-lb-close" id="wpLbClose" aria-label="Zamknij">×</button>
       <button class="wp-lb-nav prev" id="wpLbPrev" aria-label="Poprzedni">‹</button>
-      <img id="wpLbImg" src="" alt="" />
+      <img id="wpLbImg" alt="" decoding="async" />
       <button class="wp-lb-nav next" id="wpLbNext" aria-label="Następny">›</button>
       <div class="wp-lb-cap" id="wpLbCap"></div>
     </div>
@@ -216,8 +226,8 @@
         var lb = document.getElementById("wpLb");
         var lbImg = document.getElementById("wpLbImg");
         var lbCap = document.getElementById("wpLbCap");
-        function openLb(n) { lbIdx = n; showLb(); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); }
-        function closeLb() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); }
+        function openLb(n) { lbIdx = n; showLb(); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); lb.removeAttribute("inert"); }
+        function closeLb() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lb.setAttribute("inert", ""); }
         function showLb() {
           var x = list[lbIdx]; if (!x) return;
           lbImg.src = BASE + x.stem + ".jpg";

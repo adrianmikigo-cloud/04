@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "source": "tools/build_video_manifest.py (stdlib ISO BMFF probe + SHA-256 dedupe over all branch videos)",
   "counts": {
-    "totalFiles": 19,
+    "totalFiles": 15,
     "primaryFilms": 10,
     "animationTests": 5,
     "logoVariants": 4,
     "sourceUploads": 1,
-    "silentVersions": 5,
+    "silentVersions": 1,
     "altResolutions": 1,
     "catalogCopies": 3,
     "inActDropzonePrimary": 4,
@@ -61,13 +61,6 @@
       "inActDropzone": false,
       "relatedFiles": [
         {
-          "role": "silent",
-          "src": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24_silent.mp4",
-          "bytes": 21983401,
-          "width": 1920,
-          "height": 1080
-        },
-        {
           "role": "catalog-copy",
           "src": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.mp4",
           "bytes": 22890833,
@@ -75,7 +68,7 @@
           "height": 1080
         }
       ],
-      "silentSrc": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24_silent.mp4",
+      "silentSrc": "",
       "catalogSrc": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.mp4"
     },
     {
@@ -121,13 +114,6 @@
       "inActDropzone": false,
       "relatedFiles": [
         {
-          "role": "silent",
-          "src": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4",
-          "bytes": 23278293,
-          "width": 1920,
-          "height": 1080
-        },
-        {
           "role": "catalog-copy",
           "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
           "bytes": 24187850,
@@ -135,7 +121,7 @@
           "height": 1080
         }
       ],
-      "silentSrc": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4",
+      "silentSrc": "",
       "catalogSrc": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4"
     },
     {
@@ -179,16 +165,8 @@
       "scene": null,
       "added": "",
       "inActDropzone": false,
-      "relatedFiles": [
-        {
-          "role": "silent",
-          "src": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24_silent.mp4",
-          "bytes": 29785396,
-          "width": 1920,
-          "height": 1080
-        }
-      ],
-      "silentSrc": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24_silent.mp4",
+      "relatedFiles": [],
+      "silentSrc": "",
       "catalogSrc": ""
     },
     {
@@ -296,16 +274,8 @@
       "scene": null,
       "added": "2026-12-06T10:14:00Z",
       "inActDropzone": false,
-      "relatedFiles": [
-        {
-          "role": "silent",
-          "src": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4",
-          "bytes": 34046675,
-          "width": 1920,
-          "height": 1080
-        }
-      ],
-      "silentSrc": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4",
+      "relatedFiles": [],
+      "silentSrc": "",
       "catalogSrc": ""
     },
     {
@@ -516,48 +486,6 @@
   ],
   "additionalFiles": [
     {
-      "id": "warsaw_five_pokoj_map_1080p24_silent",
-      "src": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4",
-      "role": "silent",
-      "category": "animation-test",
-      "canonicalSrc": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4",
-      "test": 1,
-      "poster": "ANIMATION_TEST/03_STORYBOARD/frames/f0585_S6_map_glint_push_24.38s.jpg",
-      "title": "The Map Room — Animation Test 01 (28 s) — Silent cut",
-      "title_pl": "Pokój map — Test animacji 01 (28 s) — wersja niema",
-      "note": "Rainy courtyard, 3-2-4 knocking under the dead tree, open hatch and the glowing map chamber (Ep. 6–7). Multiplane 2.5D from 6 existing plates with original score & foley.",
-      "note_pl": "Deszczowe podwórko, pukanie 3–2–4 spod obumarłego drzewa, otwarty właz i komnata ze świecącą mapą (odc. 6–7). Animacja 2.5D z 6 istniejących plansz z autorską muzyką i foley.",
-      "width": 1920,
-      "height": 1080,
-      "fps": 24.0,
-      "frames": 672,
-      "duration": 28.0,
-      "bytes": 34046675,
-      "sha256": "bfc397af91ea306271384402f4acc7350dc68de8bc736ff854a03adb1ff680f3",
-      "videoCodec": "H.264 / AVC",
-      "profile": "High@L4.1",
-      "colorSpace": "",
-      "hasAudioTrack": false,
-      "audioCodec": "",
-      "audioChannels": null,
-      "audioSampleRate": null,
-      "loudness": {
-        "integrated_lufs": -15.3,
-        "true_peak_dbtp": -1.5,
-        "lra_lu": 6.2
-      },
-      "verified": true,
-      "playerUrl": "ANIMATION_TEST/",
-      "reportUrl": "ANIMATION_TEST/06_REPORT/RAPORT_KONCOWY.md",
-      "verificationUrl": "ANIMATION_TEST/05_RENDER/verification.json",
-      "provenanceUrl": "ANIMATION_TEST/05_RENDER/PROVENANCE.md",
-      "act": null,
-      "episode": 6,
-      "scene": null,
-      "added": "2026-12-06T10:14:00Z",
-      "inActDropzone": false
-    },
-    {
       "id": "the-unmapped-bridge_1600x672",
       "src": "ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1600x672.mp4",
       "role": "alt-resolution",
@@ -675,48 +603,6 @@
       "silentStudy": true
     },
     {
-      "id": "warsaw_five_stadion_druga_mapa_1080p24_silent",
-      "src": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24_silent.mp4",
-      "role": "silent",
-      "category": "animation-test",
-      "canonicalSrc": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24.mp4",
-      "test": 3,
-      "poster": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/poster_stadion_druga_mapa.jpg",
-      "title": "National Stadium / The Second Map — Animation Test 03 (28 s) — Silent cut",
-      "title_pl": "Stadion Narodowy / Druga mapa — Test animacji 03 (28 s) — wersja niema",
-      "note": "Aerial stadium bowl, concourse, catwalk above the floodlights and the second map (Ep. 5, 8–10). Multiplane 2.5D with light-motivated transitions and original score.",
-      "note_pl": "Misa stadionu z lotu ptaka, przestrzeń pod trybunami, kładka nad reflektorami i druga mapa (odc. 5, 8–10). Animacja 2.5D z przejściami świetlnymi i autorską muzyką.",
-      "width": 1920,
-      "height": 1080,
-      "fps": 24.0,
-      "frames": 672,
-      "duration": 28.0,
-      "bytes": 29785396,
-      "sha256": "7f794bc9b25db3d1fe5f0a0a495d621481f0bab05da4fa77ea0bf5ac4c7339d2",
-      "videoCodec": "H.264 / AVC",
-      "profile": "High@L4.1",
-      "colorSpace": "BT.709",
-      "hasAudioTrack": false,
-      "audioCodec": "",
-      "audioChannels": null,
-      "audioSampleRate": null,
-      "loudness": {
-        "integrated_lufs": -15.3,
-        "true_peak_dbtp": -1.8,
-        "lra_lu": 7.4
-      },
-      "verified": true,
-      "playerUrl": "ANIMATION_TEST/03-stadion-druga-mapa/",
-      "reportUrl": "ANIMATION_TEST/03-stadion-druga-mapa/06_REPORT/RAPORT_KONCOWY.md",
-      "verificationUrl": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/verification.json",
-      "provenanceUrl": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/PROVENANCE.md",
-      "act": null,
-      "episode": 5,
-      "scene": null,
-      "added": "",
-      "inActDropzone": false
-    },
-    {
       "id": "a01-e01-s01-90-nocny-tramwaj-czworka",
       "src": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
       "role": "catalog-copy",
@@ -759,48 +645,6 @@
       "inActDropzone": true
     },
     {
-      "id": "warsaw_five_nocny_tramwaj_1080p24_silent",
-      "src": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4",
-      "role": "silent",
-      "category": "animation-test",
-      "canonicalSrc": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4",
-      "test": 4,
-      "poster": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/poster_nocny_tramwaj.jpg",
-      "title": "Night Tram Four — Animation Test 04 (28 s) — Silent cut",
-      "title_pl": "Nocny tramwaj „Czwórka” — Test animacji 04 (28 s) — wersja niema",
-      "note": "Ep. 1, Sc. 01 in 8 existing plates: rainy Miodowa stop, boarding, glowing map, two cord tugs, three identical turns, Wanda's cab, Vistula bridge and the ghost stop.",
-      "note_pl": "Odc. 1, sc. 01 na 8 istniejących planszach: deszczowa Miodowa, wsiadanie, świecąca mapa, dwa szarpnięcia linką, trzy identyczne zakręty, kabina Wandy, most i wiata-widmo.",
-      "width": 1920,
-      "height": 1080,
-      "fps": 24.0,
-      "frames": 672,
-      "duration": 28.0,
-      "bytes": 23278293,
-      "sha256": "4c53904e3e2db24623db118d1c863630bea084b0b0e15f68c3a396c6485de920",
-      "videoCodec": "H.264 / AVC",
-      "profile": "High@L4.1",
-      "colorSpace": "BT.709",
-      "hasAudioTrack": false,
-      "audioCodec": "",
-      "audioChannels": null,
-      "audioSampleRate": null,
-      "loudness": {
-        "integrated_lufs": -15.0,
-        "true_peak_dbtp": -1.9,
-        "lra_lu": 6.5
-      },
-      "verified": true,
-      "playerUrl": "ANIMATION_TEST/04-nocny-tramwaj-czworka/",
-      "reportUrl": "ANIMATION_TEST/04-nocny-tramwaj-czworka/06_REPORT/RAPORT_KONCOWY.md",
-      "verificationUrl": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/verification.json",
-      "provenanceUrl": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/PROVENANCE.md",
-      "act": 1,
-      "episode": 1,
-      "scene": "tram-chase",
-      "added": "2026-12-06T14:17:19Z",
-      "inActDropzone": false
-    },
-    {
       "id": "act1-anim05-warszawa-w-swietle",
       "src": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.mp4",
       "role": "catalog-copy",
@@ -841,48 +685,6 @@
       "scene": null,
       "added": "2026-12-06T15:31:30Z",
       "inActDropzone": true
-    },
-    {
-      "id": "warsaw_five_warszawa_w_swietle_1080p24_silent",
-      "src": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24_silent.mp4",
-      "role": "silent",
-      "category": "animation-test",
-      "canonicalSrc": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4",
-      "test": 5,
-      "poster": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/poster_warszawa_w_swietle.jpg",
-      "title": "Warsaw in Light — Zoom & Transitions Showcase · Test 05 (28 s) — Silent cut",
-      "title_pl": "Warszawa w świetle — pokaz zoomów i przejść · Test 05 (28 s) — wersja niema",
-      "note": "Plot-free visual reel from 10 fresh plates (0 repeats from Tests 01–04): smootherstep camera zooms and 9 choreographed transitions locked to an original 90 BPM score.",
-      "note_pl": "Przekrojowy pokaz bez fabuły z 10 świeżych plansz (0 powtórzeń z Testów 01–04): zoomy kamery smootherstep i 9 przejść w rytmie autorskiej muzyki 90 BPM.",
-      "width": 1920,
-      "height": 1080,
-      "fps": 24.0,
-      "frames": 672,
-      "duration": 28.0,
-      "bytes": 21983401,
-      "sha256": "3c3108be5bbb44b169bb3a52a9c3dad14159a1710a618b6aa1585c23a28dd06c",
-      "videoCodec": "H.264 / AVC",
-      "profile": "High@L4.1",
-      "colorSpace": "BT.709",
-      "hasAudioTrack": false,
-      "audioCodec": "",
-      "audioChannels": null,
-      "audioSampleRate": null,
-      "loudness": {
-        "integrated_lufs": -15.2,
-        "true_peak_dbtp": -1.9,
-        "lra_lu": 5.0
-      },
-      "verified": true,
-      "playerUrl": "ANIMATION_TEST/05-warszawa-w-swietle/",
-      "reportUrl": "ANIMATION_TEST/05-warszawa-w-swietle/06_REPORT/RAPORT_KONCOWY.md",
-      "verificationUrl": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/verification.json",
-      "provenanceUrl": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/PROVENANCE.md",
-      "act": 1,
-      "episode": null,
-      "scene": null,
-      "added": "2026-12-06T16:06:35Z",
-      "inActDropzone": false
     }
   ],
   "modules": [

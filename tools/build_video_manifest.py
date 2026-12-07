@@ -28,6 +28,11 @@ OUT = ROOT / "assets/data/video-manifest.json"
 VIDEO_EXTS = {".mp4", ".webm", ".mov", ".m4v"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 
+# Silent renders above this size are not published to GitHub Pages (see
+# tools/build_pages_artifact.py), so the manifest must not advertise them as a
+# download — the link would 404. Keep the two numbers in sync.
+SILENT_KEEP_BYTES = 10 * 1024 * 1024
+
 CONTAINER_BOXES = {b"moov", b"trak", b"mdia", b"minf", b"stbl", b"edts", b"udta", b"dinf"}
 CODEC_NAMES = {
     "avc1": "H.264 / AVC",
@@ -619,6 +624,10 @@ def build_manifest() -> dict:
         }
         if test and test["test"] == 2:
             rec["silentStudy"] = True
+
+        if role == "silent" and rec["bytes"] > SILENT_KEEP_BYTES:
+            # collapsed at publish time; listing it would be a dead download link
+            continue
 
         if role == "primary":
             films.append(rec)

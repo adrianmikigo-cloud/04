@@ -15,9 +15,11 @@ The *published* site only needs a subset:
      books and the anim demo, and Story Studio's seed data. Those stay.
   2. Everything outside assets/img, ANIMATION_TEST and the audit copies.
   3. ANIMATION_TEST itself, minus the per-render used_masters copies (they are
-     bit-identical to files under assets/) and the *_silent.mp4 variants (the
-     pages only ever play the scored cut; silent downloads are collapsed onto
-     the scored file the same way GitHub's own "download" links behave).
+     bit-identical to files under assets/) and the large *_silent.mp4 variants
+     (> 10 MiB: the pages play the scored cut, so re-shipping a 20–35 MiB
+     no-audio twin is not worth ~105 MiB of the 1 GiB Pages budget). Small
+     silent renders stay, because /video.html lists every silent file in
+     video-manifest.json as a real download and those links used to 404.
 
 The retained PNG set is derived from the checked-in allow-list at
 tools/pages-keep-png.txt, so it is reviewable — no guessing at build time.
@@ -51,11 +53,16 @@ def load_allow_list():
     return keep
 
 
-def is_collapsed_video(rel):
-    """Silent renders are download-only duplicates of the scored cut."""
-    if not rel.endswith('.mp4'):
+# Silent renders above this size are the download-only duplicates of the scored
+# cut; the small ones are cheap enough to publish so /video.html never 404s.
+SILENT_KEEP_BYTES = 10 * 1024 * 1024
+
+
+def is_collapsed_video(rel, size):
+    """True for a silent render big enough to be worth collapsing."""
+    if not rel.endswith('.mp4') or '_silent.mp4' not in rel:
         return False
-    return '_silent.mp4' in rel
+    return size > SILENT_KEEP_BYTES
 
 
 def main():
@@ -81,7 +88,7 @@ def main():
                 dropped_png += 1
                 dropped_bytes += size
                 continue
-            if is_collapsed_video(rel):
+            if is_collapsed_video(rel, size):
                 dropped_video += 1
                 dropped_bytes += size
                 continue
@@ -94,7 +101,7 @@ def main():
             total += os.path.getsize(os.path.join(root, f))
     print(f'published {kept} files')
     print(f'skipped {dropped_png} unreferenced PNG masters and '
-          f'{dropped_video} silent render duplicates '
+          f'{dropped_video} large silent render duplicates '
           f'({dropped_bytes / 1048576:.0f} MiB)')
     print(f'publish tree: {total / 1073741824:.2f} GiB')
     if total > 1073741824:

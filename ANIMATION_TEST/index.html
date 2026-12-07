@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
   <head>
     <meta charset="utf-8" />
@@ -135,6 +135,7 @@
       footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; color: var(--ink-mute); font-size: 0.82rem; }
     </style>
   <link rel="stylesheet" href="../assets/css/brand.css?v=20261206">
+    <meta property="og:site_name" content="WARSAW MAP" />
 </head>
   <body>
     <header class="topbar">
@@ -435,7 +436,7 @@
           btn.addEventListener("click", () => {
             video.currentTime = parseFloat(btn.dataset.t) + 0.02;
             video.play().catch(() => {});
-            video.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (typeof video.scrollIntoView === "function") video.scrollIntoView({ behavior: "smooth", block: "center" });
           });
         });
         video.addEventListener("timeupdate", () => {

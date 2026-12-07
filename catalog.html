@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
   <head>
     <meta charset="utf-8" />
@@ -29,6 +29,16 @@
     </script>
     <link rel="stylesheet" href="assets/css/themes.css?v=2026120612" />
   <link rel="stylesheet" href="assets/css/brand.css?v=20261206">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WARSAW MAP" />
+    <meta property="og:title" content="WARSAW MAP — Katalog grafik i slider · Nowe kadry" />
+    <meta property="og:description" content="Interaktywny slider z opisami, najnowsze grafiki oraz wizualny katalog kadrów scen, aktów i keyframes serialu animowanego WARSAW MAP." />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/04/catalog.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WARSAW MAP — Katalog grafik i slider · Nowe kadry" />
+    <meta name="twitter:description" content="Interaktywny slider z opisami, najnowsze grafiki oraz wizualny katalog kadrów scen, aktów i keyframes serialu animowanego WARSAW MAP." />
+    <meta name="twitter:image" content="https://adrianmikigo-cloud.github.io/04/assets/img/cover/key-art-warsaw-dusk.png" />
 </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Przejdź do treści</a>
@@ -79,7 +89,7 @@
                 sekcji najnowszych grafik oraz pełnym katalogu — w oryginalnych proporcjach, bez przycinania.
               </p>
             </div>
-            <dl class="kpi-strip" id="kpiStrip" aria-label="Statystyki zasobów">
+            <dl class="kpi-strip" id="kpiStrip" role="group" aria-label="Statystyki zasobów">
               <div class="kpi-item">
                 <dt data-i18n="kpi.total">Łącznie grafik</dt>
                 <dd id="kpiTotal">—</dd>
@@ -147,7 +157,7 @@
             <div class="slider-meta-card" id="sliderMeta" aria-live="polite">
               <div class="slider-meta-main">
                 <p class="slider-eyebrow" id="sliderEyebrow"></p>
-                <h2 class="slider-title" id="sliderTitle"></h2>
+                <h2 class="slider-title" id="sliderTitle">Katalog wizualny</h2>
                 <p class="slider-note" id="sliderNote"></p>
                 <div class="slider-context" id="sliderContext" hidden>
                   <blockquote class="slider-teaser" id="sliderTeaser" hidden></blockquote>
@@ -237,7 +247,7 @@
           </header>
 
           <!-- Automatic season coverage bar -->
-          <div class="season-progress" id="seasonProgress" aria-label="Pokrycie scen w aktach"></div>
+          <div class="season-progress" id="seasonProgress" role="group" aria-label="Pokrycie scen w aktach"></div>
 
           <!-- Filter & view toolbar -->
           <div class="toolbar" id="catalogToolbar">
@@ -247,11 +257,12 @@
               <div class="pill-group" id="actPills" role="group" aria-label="Filtruj po akcie"></div>
 
               <div class="search-sort-group">
-                <label class="search-box">
+                <div class="search-box">
+                  <label class="sr-only" for="catalogSearch" data-i18n="catalog.searchLabel">Szukaj grafiki</label>
                   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.7 10.7 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                   <input type="search" id="catalogSearch" autocomplete="off" placeholder="Szukaj tytułu, sceny, kodu…" data-i18n-placeholder="catalog.searchPlaceholder" />
                   <button type="button" class="search-clear" id="catalogSearchClear" hidden aria-label="Wyczyść wyszukiwanie">×</button>
-                </label>
+                </div>
 
                 <select class="sort-select" id="catalogSort" aria-label="Sortowanie" data-i18n-aria="catalog.sortAria">
                   <option value="newest" data-i18n="sort.newest">Najnowsze pierwsze</option>
@@ -340,7 +351,7 @@
       <div class="lb-topbar">
         <div class="lb-meta-head">
           <span class="lb-counter" id="lbCounter">1 / 1</span>
-          <h2 class="lb-title" id="lbTitle"></h2>
+          <h2 class="lb-title" id="lbTitle">Podgląd grafiki</h2>
         </div>
         <div class="lb-tools">
           <button type="button" class="lb-btn" id="lbToSlider" data-i18n="action.inSlider">W sliderze</button>
