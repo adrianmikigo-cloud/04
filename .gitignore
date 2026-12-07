@@ -4,3 +4,5 @@ package-lock.json
 
 # test tooling is installed locally, never committed
 .pages-out/
+.venv-studio/
+tools/__pycache__/
