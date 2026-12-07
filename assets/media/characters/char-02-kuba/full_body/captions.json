@@ -43,5 +43,32 @@
     "group": "expansion-fullbody",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_view-3q-left_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: 3/4 LEFT (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: 3/4 Z LEWEJ (rozbudowa)",
+    "note": "Three-quarter view from front-left, complete silhouette, wrench in hand. QC PASS 2026-12-07.",
+    "note_pl": "Widok 3/4 z przodu-lewej, pelna sylwetka, klucz w dloni. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_view-top-slight_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: SLIGHTLY FROM ABOVE (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: LEKKO Z GORY (rozbudowa)",
+    "note": "Front view from a gentle high angle, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Widok front z lagodnego gornego kata, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
+  },
+  "char-02-kuba_view-bottom-slight_fullbody.jpg": {
+    "title": "Kuba Nowak - Full Body: SLIGHTLY FROM BELOW (Expansion)",
+    "title_pl": "Kuba Nowak - pelna sylwetka: LEKKO Z DOLU (rozbudowa)",
+    "note": "Front view from a gentle low angle, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Widok front z lagodnego dolnego kata, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }

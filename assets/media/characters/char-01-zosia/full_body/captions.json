@@ -43,5 +43,50 @@
     "group": "expansion-fullbody",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_view-3q-left_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: 3/4 LEFT (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: 3/4 Z LEWEJ (rozbudowa)",
+    "note": "Three-quarter view from front-left (gentle ~30-45 degree turn), complete silhouette. QC PASS 2026-12-07 (angle is subtle, closer to front than a strong 3/4).",
+    "note_pl": "Widok 3/4 z przodu-lewej (lagodny zwrot ok. 30-45 stopni), pelna sylwetka. QC PASS 2026-12-07 (kat subtelny, blizej frontu niz mocne 3/4).",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_view-3q-right_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: 3/4 RIGHT (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: 3/4 Z PRAWEJ (rozbudowa)",
+    "note": "Three-quarter view from front-right (gentle turn), complete silhouette, sketchbook held at front. QC PASS 2026-12-07 (angle subtle).",
+    "note_pl": "Widok 3/4 z przodu-prawej (lagodny zwrot), pelna sylwetka, szkicownik trzymany z przodu. QC PASS 2026-12-07 (kat subtelny).",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_view-top-slight_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: SLIGHTLY FROM ABOVE (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: LEKKO Z GORY (rozbudowa)",
+    "note": "Front view from a gentle high angle (slightly above eye level, not top-down), complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Widok front z lagodnego gornego kata (lekko ponad poziom oczu, nie z samego szczytu), pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_view-bottom-slight_fullbody.jpg": {
+    "title": "Zosia Wisniewska - Full Body: SLIGHTLY FROM BELOW (Expansion)",
+    "title_pl": "Zosia Wisniewska - pelna sylwetka: LEKKO Z DOLU (rozbudowa)",
+    "note": "Front view from a gentle low angle (slightly below eye level, not worm's-eye), complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Widok front z lagodnego dolnego kata (lekko ponizej poziomu oczu, nie z samego dolu), pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_extraviews-4_board.jpg": {
+    "title": "Zosia Wisniewska - Extra Views Board (Expansion)",
+    "title_pl": "Zosia Wisniewska - plansza widokow dodatkowych (rozbudowa)",
+    "note": "Contact board assembled 2026-12-07 from the four extra views (3/4 left, 3/4 right, slightly above, slightly below). Assembly only.",
+    "note_pl": "Plansza zlozona 2026-12-07 z czterech widokow dodatkowych (3/4 lewy, 3/4 prawy, lekko z gory, lekko z dolu). Wylacznie zlozenie.",
+    "group": "expansion-fullbody",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }
