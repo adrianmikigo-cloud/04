@@ -226,6 +226,12 @@
         </header>
         <div class="story-game-progress" aria-label="Postęp opowieści"><span id="gameProgress"></span></div>
         <p class="story-game-scene" id="gameScene"></p>
+        <section class="story-game-hud" aria-label="Stan wyprawy">
+          <span><strong id="gameTime">06</strong> min do świtu</span>
+          <span><strong id="gameClues">0</strong> wskazówki</span>
+          <span><strong id="gameTrust">1</strong> więź drużyny</span>
+          <div class="story-game-inventory" id="gameInventory" aria-label="Ekwipunek"></div>
+        </section>
         <div class="story-game-copy" id="gameText" aria-live="polite"></div>
         <div class="story-game-audio">
           <span class="story-game-audio-label">GŁOS OPOWIEŚCI</span>
@@ -238,7 +244,7 @@
           </select>
         </div>
         <div class="story-game-choices" id="gameChoices"></div>
-        <footer class="story-game-footer"><span id="gameStatus">Twoje wybory zmienią bieg opowieści.</span><div class="story-game-footer-actions"><button type="button" id="gameBack" disabled>← Wróć</button><button type="button" id="gameRestart">Zacznij od początku</button></div></footer>
+        <footer class="story-game-footer"><span id="gameStatus">Twoje wybory zmienią bieg opowieści.</span><div class="story-game-footer-actions"><button type="button" id="gameBack" disabled>← Wróć</button><button type="button" id="gameReadSpread">Otwórz rozkładówkę w sliderze</button><button type="button" id="gameRestart">Od nowa</button></div></footer>
       </article>
     </section>
 
