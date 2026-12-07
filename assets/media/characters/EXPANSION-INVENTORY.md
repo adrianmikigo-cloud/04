@@ -129,7 +129,7 @@ Arkusze złożone z powyższych (montaż, bez nowej grafiki — z podpisami FRON
 | 20 | `char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg` | ✅ PASS |
 
 Nowe plansze turnaround (montaż): Mila 4/4 (zastępuje częściową 2/4), Antek 4/4, Nina 4/4.
-Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 692 plików (po batchach 2 i 2b)
+Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 644 plików (po batchu 7)
 (widoki dodatkowe → pozy → ruchy → emocje → gesty → sekwencje), patrz `expansion-backlog.json`.
 
 #### Batch 2 (2026-12-07) — widoki dodatkowe, QC
@@ -159,7 +159,113 @@ Plansza: `char-01-zosia_extraviews-4_board.jpg`.
 | Nina 3q-left | ✅ PASS |
 | Nina 3q-right | ⚠️ PASS Z UWAGĄ — brązowe, fakturowane buty zamiast ciemnych |
 
-Plansze extraviews-4: Kuba, Mila, Antek. Pozostaje tylko Nina top/bottom-slight, potem pozy (110).
+Plansze extraviews-4: Kuba, Mila, Antek. Nina top/bottom-slight wykonane w batchu 3 (ponizej); jej plansza extraviews-4 domyka widoki dodatkowe calej piatki.
+
+#### Batch 3 (2026-12-07) — Nina domyka widoki dodatkowe + start poses (Zosia x8)
+
+| Plik | QC |
+|---|---|
+| Nina top-slight | ⚠️ PASS Z UWAGĄ — proporcje lekko skompresowane |
+| Nina bottom-slight | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ramię; brązowe buty |
+| Zosia pose-neutral-standing | ⚠️ PASS Z UWAGĄ — szkicownik przy piersi zamiast rąk wzdłuż ciała |
+| Zosia pose-hands-on-hips | ✅ PASS |
+| Zosia pose-arms-crossed | ✅ PASS |
+| Zosia pose-hands-in-pockets | ✅ PASS |
+| Zosia pose-hands-raised | ✅ PASS |
+| Zosia pose-hands-behind-head | ✅ PASS |
+| Zosia pose-sitting-chair | ✅ PASS |
+| Zosia pose-sitting-floor | ⚠️ PASS Z UWAGĄ — rysuje w szkicowniku (dodatkowa akcja) |
+
+Plansza `char-05-nina_extraviews-4_board.jpg` — widoki dodatkowe kompletne dla całej piątki (8 widoków/postać). Kategoria poses: 8/110.
+
+#### Batch 4 (2026-12-07) — poses: wyrównanie (Kuba x8, Mila x2)
+
+Decyzje użytkownika (2026-12-07): (1) **style sekwencyjnie** — najpierw tusz 2D dla wszystkich kategorii, potem kinowe 3D (v02), potem arcane/olej (v03); anime (v04) wykluczone; (2) po pozach uzupełnić też wersje 3D/arcane widoków full_body (+80 grafik); (3) **równa liczba poz dla każdego bohatera** — najpierw dogonić Zosię (8), potem rotacja po 2 pozy/postać na partię.
+
+| Plik | QC |
+|---|---|
+| Kuba pose-neutral-standing | ✅ PASS (klucz przy boku) |
+| Kuba pose-hands-on-hips | ✅ PASS (smar na dłoniach) |
+| Kuba pose-arms-crossed | ✅ PASS |
+| Kuba pose-hands-in-pockets | ✅ PASS |
+| Kuba pose-hands-raised | ✅ PASS (otwarte dłonie ze smarem) |
+| Kuba pose-hands-behind-head | ✅ PASS |
+| Kuba pose-sitting-chair | ✅ PASS |
+| Kuba pose-sitting-floor | ⚠️ PASS Z UWAGĄ — daleki but poza prawym brzegiem kadru; klucz leżący obok |
+| Mila pose-neutral-standing | ✅ PASS |
+| Mila pose-hands-on-hips | ✅ PASS |
+
+Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 2/22, Antek 0/22, Nina 0/22. Kolejno: Mila +6, Antek x8, Nina x8, potem rotacja.
+
+#### Batch 5 (2026-12-07) — poses: Mila komplet 8, Antek start (4)
+
+| Plik | QC |
+|---|---|
+| Mila pose-arms-crossed | ⚠️ PASS Z UWAGĄ — proporcje chibi |
+| Mila pose-hands-in-pockets | ✅ PASS |
+| Mila pose-hands-raised | ✅ PASS |
+| Mila pose-hands-behind-head | ⚠️ PASS Z UWAGĄ — warkocze nienaturalnie długie |
+| Mila pose-sitting-chair | ⚠️ PASS Z UWAGĄ — proporcje chibi |
+| Mila pose-sitting-floor | ⚠️ PASS Z UWAGĄ — bliższy kadr; stoper na podłodze |
+| Antek pose-neutral-standing | ✅ PASS |
+| Antek pose-hands-on-hips | ⚠️ PASS Z UWAGĄ — tuby z mapami rozłożone przesadnie |
+| Antek pose-arms-crossed | ✅ PASS |
+| Antek pose-hands-in-pockets | ✅ PASS |
+
+Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 8/22, Antek 4/22, Nina 0/22. Kolejno: Antek +4 (komplet 8), Nina x8, potem rotacja po 2/postać.
+
+#### Batch 6 (2026-12-07) — poses: Antek komplet 8, Nina 5/8
+
+| Plik | QC |
+|---|---|
+| Antek pose-hands-raised | ⚠️ PASS Z UWAGĄ — zaskoczona mimika |
+| Antek pose-hands-behind-head | ✅ PASS |
+| Antek pose-sitting-chair | ⚠️ PASS Z UWAGĄ — plecak na podłodze obok krzesła |
+| Antek pose-sitting-floor | ✅ PASS (z rozłożoną mapą) |
+| Nina pose-neutral-standing | ⚠️ PASS Z UWAGĄ — młodsze proporcje, duży magnetofon |
+| Nina pose-arms-crossed | ⚠️ PASS Z UWAGĄ — masywne buty |
+| Nina pose-hands-in-pockets | ⚠️ PASS Z UWAGĄ — proporcje chibi, magnetofon ukryty |
+| Nina pose-hands-raised | ✅ PASS |
+| Nina pose-hands-behind-head | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ramię |
+| Nina pose-hands-on-hips | ⏳ odrzucona przez filtr generacji — retry na początku następnej partii |
+
+Stan poz (tusz 2D): Zosia 8, Kuba 8, Mila 8, Antek 8, Nina 5 (z 22). Po Ninie hands-on-hips + sitting-chair + sitting-floor (wyrównanie do 8) przechodzimy na rotację po 2 pozy/postać.
+
+#### Batch 7 (2026-12-07) — poses: Nina komplet 8 (wyrównanie ✔), rotacja start
+
+| Plik | QC |
+|---|---|
+| Nina pose-hands-on-hips (retry) | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ramię |
+| Nina pose-sitting-chair | ✅ PASS |
+| Nina pose-sitting-floor | ✅ PASS |
+| Zosia pose-crouching | ⚠️ PASS Z UWAGĄ — szkicownik i ołówek na podłodze |
+| Zosia pose-kneeling | ✅ PASS |
+| Kuba pose-crouching | ⚠️ PASS Z UWAGĄ — klucz leżący na podłodze |
+| Kuba pose-kneeling | ✅ PASS |
+| Mila pose-crouching | ⚠️ PASS Z UWAGĄ — stoper w górze, ręka na biodrze |
+| Mila pose-kneeling | ⚠️ PASS Z UWAGĄ — stoper w górze, ręka na biodrze |
+| Antek pose-crouching | ⏳ błąd techniczny generatora — pierwsza w następnej partii |
+
+Wyrównanie zakończone: cała piątka po 8 poz. Rotacja (po 2/postać): Zosia 10, Kuba 10, Mila 10, Antek 8, Nina 8. Następne pozy rotacji: bending-over, leaning-forward.
+
+#### Batch 8 (2026-12-07) — poses: wersje ARCANE (dodatkowa wersja obok tuszu)
+
+Decyzja użytkownika: styl **Arcane / Fortiche Oil Painted (v03)** dokładamy jako **kolejną wersję** obok tuszu 2D (tusz kontynuujemy bez zmian). Źródła: portrety `*-v03-arcane-painted.png`. Nazwy: `..._pose-<slug>_arcane.jpg`. Kolejność jak w tuszu, po 2 pozy × 5 postaci na partię.
+
+| Plik | QC |
+|---|---|
+| Zosia neutral-standing arcane | ✅ PASS |
+| Kuba neutral-standing arcane | ✅ PASS |
+| Mila neutral-standing arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie, bardzo długie warkocze (cechy v03) |
+| Antek neutral-standing arcane | ✅ PASS |
+| Nina neutral-standing arcane | ⚠️ PASS Z UWAGĄ — kabel słuchawek, sznurowane buty (v03) |
+| Zosia hands-on-hips arcane | ✅ PASS |
+| Kuba hands-on-hips arcane | ✅ PASS |
+| Mila hands-on-hips arcane | ✅ PASS |
+| Antek hands-on-hips arcane | ✅ PASS |
+| Nina hands-on-hips arcane | ⚠️ PASS Z UWAGĄ — kabel wpięty w magnetofon (v03) |
+
+Stan arcane poz: po 2/22 dla każdej postaci. Następne: arms-crossed + hands-in-pockets (×5). Tusz bez zmian: 644 pending (Antek crouching pierwszy w kolejce tuszu).
 
 #### Batch 21 (2026-12-07) — poses TUSZ: Nina bending-over + leaning-forward ×5 + turning-around ×4 = ink 13/13/13/13/12
 
