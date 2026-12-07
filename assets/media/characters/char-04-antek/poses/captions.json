@@ -88,5 +88,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-arms-crossed_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Arms Crossed (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: rece skrzyzowane (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-hands-in-pockets_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Hands in Pockets (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: rece w kieszeniach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }

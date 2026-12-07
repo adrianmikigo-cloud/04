@@ -106,5 +106,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_pose-arms-crossed_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Arms Crossed (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: rece skrzyzowane (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: crimson tracksuit trousers instead of cream (v03 source trait; her arcane hands-on-hips keeps cream trousers).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: spodnie dresu karmazynowe zamiast kremowych (cecha zrodla v03; jej arcane rece-na-biodrach zachowuje kremowe spodnie).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-hands-in-pockets_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Hands in Pockets (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: rece w kieszeniach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: thumbs hooked into the pockets rather than hands fully inside, and crimson trousers (v03 source trait).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: kciuki zaczepione o kieszenie zamiast dlonie w srodku, oraz karmazynowe spodnie (cecha zrodla v03).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
   }
 }

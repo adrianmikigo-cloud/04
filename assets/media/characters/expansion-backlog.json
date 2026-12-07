@@ -6468,12 +6468,54 @@
   "naming": "<char-id>_pose-<slug>_arcane.jpg in the same category folder; sources are the v03 arcane-painted portraits.",
   "order": "Arcane pose versions follow the ink pose order, 2 poses x 5 characters per batch, equal counts per character. Started 2026-12-07 batch 8 (neutral-standing + hands-on-hips for all five).",
   "pose_counts_arcane": {
-   "zosia": 2,
-   "kuba": 2,
-   "mila": 2,
-   "antek": 2,
-   "nina": 2
+   "zosia": 4,
+   "kuba": 4,
+   "mila": 4,
+   "antek": 4,
+   "nina": 4
   },
-  "next": "arms-crossed + hands-in-pockets for all five (batch 9), then hands-raised + hands-behind-head, etc., catching up with ink pose counts; afterwards arcane versions of new ink poses and of full_body views."
- }
+  "next": "hands-raised + hands-behind-head for all five (batch 10), then sitting-chair + sitting-floor, etc., following ink pose order."
+ },
+ "generated_2026-12-07_batch9_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-arms-crossed_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-hands-in-pockets_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-arms-crossed_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-hands-in-pockets_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-arms-crossed_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-hands-in-pockets_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_thumbs_in_pockets_crimson_trousers_v03"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-arms-crossed_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-hands-in-pockets_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-arms-crossed_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_cassette_on_strap_v03"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-hands-in-pockets_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_cord_plugged_v03"
+  }
+ ]
 }

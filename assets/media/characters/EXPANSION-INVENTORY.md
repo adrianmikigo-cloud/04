@@ -267,6 +267,23 @@ Decyzja użytkownika: styl **Arcane / Fortiche Oil Painted (v03)** dokładamy ja
 
 Stan arcane poz: po 2/22 dla każdej postaci. Następne: arms-crossed + hands-in-pockets (×5). Tusz bez zmian: 644 pending (Antek crouching pierwszy w kolejce tuszu).
 
+#### Batch 9 (2026-12-07) — poses ARCANE: arms-crossed + hands-in-pockets (×5) = 4/postać
+
+| Plik | QC |
+|---|---|
+| Zosia arms-crossed arcane | ✅ PASS |
+| Kuba arms-crossed arcane | ✅ PASS |
+| Mila arms-crossed arcane | ⚠️ PASS Z UWAGĄ — karmazynowe spodnie (v03) |
+| Antek arms-crossed arcane | ✅ PASS |
+| Nina arms-crossed arcane | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ciało (v03) |
+| Zosia hands-in-pockets arcane | ✅ PASS |
+| Kuba hands-in-pockets arcane | ✅ PASS |
+| Mila hands-in-pockets arcane | ⚠️ PASS Z UWAGĄ — kciuki w kieszeniach; karmazynowe spodnie (v03) |
+| Antek hands-in-pockets arcane | ✅ PASS |
+| Nina hands-in-pockets arcane | ⚠️ PASS Z UWAGĄ — kabel słuchawek wpięty (v03) |
+
+Stan arcane poz: po 4/22 dla każdej postaci. Następne: hands-raised + hands-behind-head (×5).
+
 ---
 
 ## ETAPY 3–6 — Co pozostało (kolejność produkcji)
