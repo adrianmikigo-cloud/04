@@ -129,7 +129,7 @@ Arkusze złożone z powyższych (montaż, bez nowej grafiki — z podpisami FRON
 | 20 | `char-05-nina/full_body/char-05-nina_view-right-profile_fullbody.jpg` | ✅ PASS |
 
 Nowe plansze turnaround (montaż): Mila 4/4 (zastępuje częściową 2/4), Antek 4/4, Nina 4/4.
-Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 662 plików (po batchu 5)
+Łącznie widoków podstawowych: **20/20** dla całej piątki. Pozostało 653 plików (po batchu 6; 1 odrzucona przez filtr wraca na początek kolejki)
 (widoki dodatkowe → pozy → ruchy → emocje → gesty → sekwencje), patrz `expansion-backlog.json`.
 
 #### Batch 2 (2026-12-07) — widoki dodatkowe, QC
@@ -213,6 +213,23 @@ Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 2/22, Antek 0/22, Nina 0/22. Kol
 | Antek pose-hands-in-pockets | ✅ PASS |
 
 Stan poz (tusz 2D): Zosia 8/22, Kuba 8/22, Mila 8/22, Antek 4/22, Nina 0/22. Kolejno: Antek +4 (komplet 8), Nina x8, potem rotacja po 2/postać.
+
+#### Batch 6 (2026-12-07) — poses: Antek komplet 8, Nina 5/8
+
+| Plik | QC |
+|---|---|
+| Antek pose-hands-raised | ⚠️ PASS Z UWAGĄ — zaskoczona mimika |
+| Antek pose-hands-behind-head | ✅ PASS |
+| Antek pose-sitting-chair | ⚠️ PASS Z UWAGĄ — plecak na podłodze obok krzesła |
+| Antek pose-sitting-floor | ✅ PASS (z rozłożoną mapą) |
+| Nina pose-neutral-standing | ⚠️ PASS Z UWAGĄ — młodsze proporcje, duży magnetofon |
+| Nina pose-arms-crossed | ⚠️ PASS Z UWAGĄ — masywne buty |
+| Nina pose-hands-in-pockets | ⚠️ PASS Z UWAGĄ — proporcje chibi, magnetofon ukryty |
+| Nina pose-hands-raised | ✅ PASS |
+| Nina pose-hands-behind-head | ⚠️ PASS Z UWAGĄ — magnetofon na pasku przez ramię |
+| Nina pose-hands-on-hips | ⏳ odrzucona przez filtr generacji — retry na początku następnej partii |
+
+Stan poz (tusz 2D): Zosia 8, Kuba 8, Mila 8, Antek 8, Nina 5 (z 22). Po Ninie hands-on-hips + sitting-chair + sitting-floor (wyrównanie do 8) przechodzimy na rotację po 2 pozy/postać.
 
 ---
 
