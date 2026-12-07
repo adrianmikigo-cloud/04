@@ -205,5 +205,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "antek"
+  },
+  "char-04-antek_pose-lying-down_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Lying Down (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: lezenie (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: sitting on a blanket with the map spread between his legs rather than lying fully flat (retry after filter decline).",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: siedzi na kocu z mapa rozlozona miedzy nogami zamiast lezec plasko (ponowienie po odrzuceniu przez filtr).",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
+  },
+  "char-04-antek_pose-propped-on-hands_arcane.jpg": {
+    "title": "Antek Zielinski - Pose: Propped on Hands (Arcane version)",
+    "title_pl": "Antek Zielinski - poza: podparcie na rekach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "antek"
   }
 }

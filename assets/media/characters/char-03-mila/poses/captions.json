@@ -232,5 +232,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "mila"
+  },
+  "char-03-mila_pose-propped-on-hands_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Propped on Hands (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: podparcie na rekach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
+  },
+  "char-03-mila_pose-arm-extended_arcane.jpg": {
+    "title": "Mila Kowalczyk - Pose: Arm Extended (Arcane version)",
+    "title_pl": "Mila Kowalczyk - poza: wyciagnieta reka (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: character caption text burned into the bottom-right corner of the image.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: napis z imieniem postaci wypalony w prawym dolnym rogu obrazu.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "mila"
   }
 }

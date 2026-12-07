@@ -232,5 +232,23 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "zosia"
+  },
+  "char-01-zosia_pose-propped-on-hands_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Propped on Hands (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: podparcie na rekach (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
+  },
+  "char-01-zosia_pose-arm-extended_arcane.jpg": {
+    "title": "Zosia Wisniewska - Pose: Arm Extended (Arcane version)",
+    "title_pl": "Zosia Wisniewska - poza: wyciagnieta reka (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: wide landscape framing with large empty background on the left.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: szeroki, panoramiczny kadr z duzym pustym tlem po lewej.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "zosia"
   }
 }
