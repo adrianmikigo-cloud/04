@@ -60,6 +60,8 @@ body.story-game-open { overflow: hidden !important; }
 .story-game-audio audio { width:100%; min-width:0; height:38px; accent-color:#e5a340; }
 .story-game-audio label { grid-column:1; color:rgba(239,229,204,.72); font:12px var(--font-mono,monospace); }
 .story-game-audio select { grid-column:2; grid-row:3; max-width:160px; border:1px solid rgba(229,163,64,.4); border-radius:6px; padding:8px; color:#efe5cc; background:#11191b; }
+.story-game-audio button { grid-column:1/-1; justify-self:start; border:1px solid rgba(119,193,183,.35); border-radius:99px; padding:7px 12px; color:#9ed8d0; background:rgba(78,157,149,.1); font:11px var(--font-mono,monospace); cursor:pointer; }
+.story-game-audio button[aria-pressed='true'] { color:#f7d894; border-color:rgba(229,163,64,.45); background:rgba(229,163,64,.1); }
 .story-game-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
 .story-game-choice { min-height:60px; padding:14px 16px; border:1px solid rgba(229,163,64,.45); border-radius:9px; color:#f7d894; background:linear-gradient(145deg,rgba(229,163,64,.1),rgba(78,157,149,.08)); text-align:left; font:500 15px/1.4 var(--font-body,Georgia,serif); cursor:pointer; transition:transform .2s,border-color .2s,background .2s; }
 .story-game-choice:hover, .story-game-choice:focus-visible { transform:translateY(-2px); border-color:#e5a340; background:rgba(229,163,64,.17); outline:none; }

@@ -74,6 +74,7 @@
   const gameStatus = $('gameStatus');
   const gameAudio = $('gameAudio');
   const gameRate = $('gameRate');
+  const gameAmbience = $('gameAmbience');
   const gameBack = $('gameBack');
   const gameReadSpread = $('gameReadSpread');
   const gameTime = $('gameTime');
@@ -1708,16 +1709,24 @@
     archive: {
       title: 'Archiwum, które nie śpi', scene: 'ROZDZIAŁ 2A · CZYTELNIA NA Miodowej'.toLocaleUpperCase('pl'), audio: 'audio/game-archive.mp3', art: '../assets/img/keyframes/keyframe-16-the-archive-ladders.png', spread: 'ch04-archive', progress: 48,
       paragraphs: ['Archiwista rozpoznaje żeton. Gdy Nina nuci melodię ze starej kasety, otwiera szufladę. W środku leżą plan zaginionej ulicy i fotografia pięciorga dzieci. Jedno z nich wygląda dokładnie jak on.', 'Zdjęcie jest wilgotne, choć przeleżało w zamknięciu siedemdziesiąt lat. Co zabierzecie ze sobą?'],
-      choices: [{ label: 'Zabrać fotografię — może ostrzega przed jutrem', result: 'photo', effects: { item: 'Stara fotografia', clues: 2, time: -1 } }, { label: 'Przepisać plan i zostawić zdjęcie', result: 'map', effects: { item: 'Kopia planu', clues: 1, trust: 1 } }],
+      choices: [{ label: 'Zabrać fotografię — może ostrzega przed jutrem', next: 'puzzle', result: 'photo', effects: { item: 'Stara fotografia', clues: 2, time: -1 } }, { label: 'Przepisać plan i zostawić zdjęcie', next: 'puzzle', result: 'map', effects: { item: 'Kopia planu', clues: 1, trust: 1 } }],
     },
     depot: {
       title: 'Zajezdnia pod mgłą', scene: 'ROZDZIAŁ 2B · ZA BRAMĄ STAREJ ZAJEZDNI', audio: 'audio/game-depot.mp3', art: '../assets/img/keyframes/keyframe-01-the-depot-at-dawn.png', spread: 'ch13-depot', progress: 48,
       paragraphs: ['W środku stoi tramwaj oblepiony mokrymi liśćmi. Na pulpicie ktoś zostawił świeży odcisk dłoni. Antek odnajduje dzwonek, a z tunelu odpowiadają trzy głuche uderzenia.', 'Na szkicowniku tory rozchodzą się w pięć stron, po jednej dla każdego z was. Co robicie?'],
-      choices: [{ label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały', result: 'bell', effects: { item: 'Rytm tramwaju', clues: 2, trust: 1 } }, { label: 'Położyć żeton na torach i zaczekać', result: 'token', effects: { item: 'Ślad pod torami', clues: 1, time: 1 } }],
+      choices: [{ label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały', next: 'puzzle', result: 'bell', effects: { item: 'Rytm tramwaju', clues: 2, trust: 1 } }, { label: 'Położyć żeton na torach i zaczekać', next: 'puzzle', result: 'token', effects: { item: 'Ślad pod torami', clues: 1, time: 1 } }],
+    },
+    puzzle: {
+      title: 'Szyfr pod brukiem', scene: 'ZAGADKA · RYTM STAREJ CZWÓRKI', audio: 'audio/game-puzzle.mp3', art: '../assets/img/keyframes/keyframe-14-the-ghost-stop.png', spread: 'ch01-tram', progress: 76,
+      paragraphs: ['W bębnie tramwaju słyszycie rytm: trzy uderzenia, pauza, dwa, pauza, cztery. Na ścianie tunelu miga pięć cyfr, ale tylko jedna sekwencja odblokuje przejście.', 'Jaki sygnał wystukacie?'],
+      choices: [
+        { label: '3 — 2 — 4 · rytm z kasety Niny', next: 'ending', effects: { solved: true, clues: 2, trust: 1 } },
+        { label: '3 — 4 — 2 · spróbujmy odwrócić kolejność', next: 'ending', effects: { solved: false, time: -2, trust: -1 } },
+      ],
     },
     ending: {
       title: 'Ulica Pięciu Głosów', scene: 'FINAŁ · PRZED ŚWITEM', audio: 'audio/game-ending.mp3', art: '../assets/img/poster/poster-warsaw-five-vertical.png', spread: 'epilog-dawn', progress: 100,
-      paragraphs: ['Wkładacie żeton na środku mapy. Tusz rozlewa się jak światło pod papierem. Dwie drogi łączą się w jedną: Ulicę Pięciu Głosów.', 'Wasz wybór zostawia ślad: {outcome} Nad ranem Warszawa wygląda zwyczajnie, ale odtąd każde z was wie, że miasto odpowiada tym, którzy potrafią słuchać siebie nawzajem.'],
+      paragraphs: ['Wkładacie żeton na środku mapy. Tusz rozlewa się jak światło pod papierem. Dwie drogi łączą się w jedną: Ulicę Pięciu Głosów.', 'Wasz wybór zostawia ślad: {outcome} {puzzle} Nad ranem Warszawa wygląda zwyczajnie, ale odtąd każde z was wie, że miasto odpowiada tym, którzy potrafią słuchać siebie nawzajem.'],
       choices: [{ label: 'Zagraj jeszcze raz — wybierz inną drogę', restart: true }, { label: 'Wróć do księgi', close: true }],
     },
   };
@@ -1731,7 +1740,7 @@
     photo: 'audio/ending-photo.mp3', map: 'audio/ending-map.mp3',
     bell: 'audio/ending-bell.mp3', token: 'audio/ending-token.mp3',
   };
-  const NEW_GAME_STATE = { node: 'intro', result: '', history: [], time: 6, clues: 0, trust: 1, inventory: ['Mosiężny żeton'] };
+  const NEW_GAME_STATE = { node: 'intro', result: '', history: [], time: 6, clues: 0, trust: 1, inventory: ['Mosiężny żeton'], puzzleSolved: null };
   let gameState = { ...NEW_GAME_STATE };
   try {
     const savedGame = JSON.parse(localStorage.getItem(GAME_SAVE_KEY) || 'null');
@@ -1748,8 +1757,8 @@
     try { localStorage.setItem(GAME_SAVE_KEY, JSON.stringify(gameState)); } catch {}
   }
   function gameSnapshot() {
-    const { node, result, time, clues, trust, inventory } = gameState;
-    return { node, result, time, clues, trust, inventory: [...inventory] };
+    const { node, result, time, clues, trust, inventory, puzzleSolved } = gameState;
+    return { node, result, time, clues, trust, inventory: [...inventory], puzzleSolved };
   }
   function playGameScene(audioPath) {
     gameAudio.pause();
@@ -1785,7 +1794,14 @@
     gameText.replaceChildren();
     scene.paragraphs.forEach((line) => {
       const p = document.createElement('p');
-      p.textContent = line.replace('{outcome}', GAME_OUTCOMES[gameState.result] || 'wspólna decyzja pozwala połączyć obie wersje mapy.');
+      const puzzleEnding = gameState.puzzleSolved === true
+        ? 'Rozszyfrowany rytm otwiera przejście — zdążyliście przed świtem.'
+        : gameState.puzzleSolved === false
+          ? 'Błędny sygnał zabiera cenne minuty; drzwi otwierają się dopiero po drugiej próbie.'
+          : '';
+      p.textContent = line
+        .replace('{outcome}', GAME_OUTCOMES[gameState.result] || 'wspólna decyzja pozwala połączyć obie wersje mapy.')
+        .replace('{puzzle}', puzzleEnding);
       gameText.appendChild(p);
     });
     window.requestAnimationFrame(() => {
@@ -1804,12 +1820,13 @@
         if (choice.close) { closeStoryGame(); return; }
         SoundFX.playFlip(0.24);
         const history = [...gameState.history, gameSnapshot()];
-        gameState = { ...gameState, node: choice.next || 'ending', result: choice.result || '', history };
+        gameState = { ...gameState, node: choice.next || 'ending', result: choice.result || gameState.result, history };
         if (choice.effects) {
           gameState.time = Math.max(0, Math.min(6, gameState.time + (choice.effects.time || 0)));
           gameState.clues += choice.effects.clues || 0;
           gameState.trust += choice.effects.trust || 0;
           if (choice.effects.item && !gameState.inventory.includes(choice.effects.item)) gameState.inventory.push(choice.effects.item);
+          if (typeof choice.effects.solved === 'boolean') gameState.puzzleSolved = choice.effects.solved;
         }
         saveGameState();
         renderGameScene({ direction: 'next' });
@@ -1853,9 +1870,14 @@ gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inve
     saveGameState();
     renderGameScene({ direction: 'prev' });
   });
+  function syncGameAmbienceButton() {
+    gameAmbience.setAttribute('aria-pressed', String(SoundFX.enabled));
+    gameAmbience.textContent = SoundFX.enabled ? 'Wycisz klimat nocy' : 'Włącz klimat nocy';
+  }
   function openStoryGame() {
     storyGame.hidden = false;
     document.body.classList.add('story-game-open');
+    syncGameAmbienceButton();
     renderGameScene();
     gameClose.focus();
   }
@@ -1886,6 +1908,16 @@ gameState = { ...NEW_GAME_STATE, history: [], inventory: [...NEW_GAME_STATE.inve
     gameAudio.preservesPitch = false;
     gameAudio.mozPreservesPitch = false;
     gameAudio.webkitPreservesPitch = false;
+  });
+  gameAmbience.addEventListener('click', () => {
+    const enabled = !SoundFX.enabled;
+    SoundFX.enabled = enabled;
+    if (enabled) SoundFX.startAmbient(); else SoundFX.stopAmbient();
+    btnSound.setAttribute('aria-pressed', String(enabled));
+    iconSoundOff.hidden = enabled;
+    iconSoundOn.hidden = !enabled;
+    lblSound.textContent = enabled ? 'Dźwięk' : 'Cisza';
+    syncGameAmbienceButton();
   });
 
   /* ================= GLOBAL EVENTS ================= */
