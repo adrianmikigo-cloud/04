@@ -1,4 +1,5 @@
 import { snapshotState } from './state-engine.js?v=2';
+import { meetsRelationship } from './relationship-engine.js?v=2';
 export function applyChoice(state, choice, currentMission) {
   const next = structuredClone(state);
   next.history.push(snapshotState(state));
@@ -14,5 +15,11 @@ export function applyChoice(state, choice, currentMission) {
   return next;
 }
 export function canChoose(choice, state, world) {
-  return !choice.requires || choice.requires.every(requirement => requirement.flag ? Boolean(state.flags[requirement.flag]) : requirement.item ? state.inventory.includes(requirement.item) : world.missions[requirement.mission] && state.completedMissions.includes(requirement.mission));
+  return !choice.requires || choice.requires.every(requirement => {
+    if(requirement.flag) return requirement.equals===undefined ? Boolean(state.flags[requirement.flag]) : state.flags[requirement.flag]===requirement.equals;
+    if(requirement.relationship) return meetsRelationship(state,{character:requirement.relationship,min:requirement.min,max:requirement.max,equals:requirement.equals});
+    if(requirement.item) return state.inventory.includes(requirement.item);
+    if(requirement.mission) return Boolean(world.missions[requirement.mission] && state.completedMissions.includes(requirement.mission));
+    return false;
+  });
 }

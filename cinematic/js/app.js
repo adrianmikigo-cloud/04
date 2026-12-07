@@ -9,6 +9,7 @@ import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js
 import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=2';
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
+import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
 const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo'].map(id => [id, $(id)]));
@@ -50,7 +51,7 @@ function renderMissionDrawer() {
   }));
   el.clueList.replaceChildren(...(engine.state.clues.length ? engine.state.clues.map(text => { const span = document.createElement('span'); span.className='data-pill'; span.textContent=text; return span; }) : [emptyLabel('Brak odkrytych wskazówek')]));
   el.inventoryList.replaceChildren(...(engine.state.inventory.length ? engine.state.inventory.map(text => { const span = document.createElement('span'); span.className='data-pill item-pill'; span.textContent=text; return span; }) : [emptyLabel('Ekwipunek jest pusty')]));
-  el.relationshipList.replaceChildren(...Object.entries(engine.state.relationships).filter(([,value])=>value!==0).map(([id,value]) => { const row=document.createElement('div'); row.className='relationship-row'; row.innerHTML=`<span>${world.characters[id]?.name || id}</span><span class="relationship-meter" aria-label="Zmiana relacji: ${value>0?'+':''}${value}">${'◆'.repeat(Math.min(Math.abs(value),4))}<small>${value>0?'+':''}${value}</small></span>`; return row; }));
+  el.relationshipList.replaceChildren(...Object.entries(engine.state.relationships).filter(([,value])=>value!==0).map(([id,value]) => { const tier=relationshipTier(value),row=document.createElement('div'); row.className='relationship-row'; row.innerHTML=`<span>${world.characters[id]?.name || id}</span><span class="relationship-meter" aria-label="${tier.label}: ${value>0?'+':''}${value}">${'◆'.repeat(Math.min(Math.abs(value),4))}<small>${tier.label} · ${value>0?'+':''}${value}</small></span>`; return row; }));
   el.missionMap.replaceChildren(...world.missionOrder.map(id => {
     const item=world.missions[id], status=getMissionStatus(id,world,engine.state), button=document.createElement('button'); button.type='button'; button.className=`map-mission ${status}${id===engine.state.missionId?' current':''}`; button.disabled=!isMissionUnlocked(id,world,engine.state); button.innerHTML=`<span>${item.number}</span><span>${item.title}</span><b>${status==='completed'?'✓':status==='locked'?'⌑':'→'}</b>`; button.onclick=()=>{ if(engine.jumpToMission(id)){closeDrawer();render();announce(`Wznowiono: ${item.title}`);} }; return button;
   }));
@@ -74,6 +75,18 @@ function renderEvidenceBoard() {
     button.onclick=()=>{if(!engine.deduce(deduction.id,selectedEvidence))return;selectedEvidence=[];el.deductionFeedback.textContent=deduction.response;render();};return button;
   }));
 }
+function choiceLockReason(choice) {
+  for(const requirement of choice.requires||[]) {
+    if(requirement.flag && (requirement.equals===undefined?!engine.state.flags[requirement.flag]:engine.state.flags[requirement.flag]!==requirement.equals)) {
+      return requirement.flag==='deduction_timing'?'Połącz dzwonek z zegarem na tablicy dowodów.':'Wykonaj wymagany cel poboczny.';
+    }
+    if(requirement.relationship && !meetsRelationship(engine.state,{character:requirement.relationship,min:requirement.min,max:requirement.max,equals:requirement.equals})) {
+      return `Zdobądź zaufanie: ${world.characters[requirement.relationship]?.name||requirement.relationship} (${requirement.min||0}+).`;
+    }
+    if(requirement.item&&!engine.state.inventory.includes(requirement.item))return `Zdobądź przedmiot: ${requirement.item}.`;
+  }
+  return 'Najpierw spełnij warunki zadania pobocznego.';
+}
 function emptyLabel(text) { const node=document.createElement('span'); node.className='empty-label'; node.textContent=text; return node; }
 function render() {
   if (!el.storyScreen.hidden) {
@@ -92,16 +105,22 @@ function render() {
     el.choiceList.replaceChildren();
     const choices=scene.choices || [];
     for(const choice of choices){
-      const button=document.createElement('button'); button.type='button'; button.className='choice-button'; button.disabled=!canChoose(choice,engine.state,world); button.innerHTML=`<span class="choice-index">${String(choices.indexOf(choice)+1).padStart(2,'0')}</span><span>${choice.label}${button.disabled&&choice.requires?'<small class="choice-requirement">Wymaga ułożenia wskazówek na tablicy</small>':''}</span><b aria-hidden="true">${button.disabled?'⌑':'↗'}</b>`; button.onclick=()=>selectChoice(choice); el.choiceList.append(button);
+      const button=document.createElement('button'); button.type='button'; button.className='choice-button'; button.disabled=!canChoose(choice,engine.state,world); const lockText=button.disabled?choiceLockReason(choice):''; button.innerHTML=`<span class="choice-index">${String(choices.indexOf(choice)+1).padStart(2,'0')}</span><span>${choice.label}${lockText?`<small class="choice-requirement">${lockText}</small>`:''}</span><b aria-hidden="true">${button.disabled?'⌑':'↗'}</b>`; button.onclick=()=>selectChoice(choice); el.choiceList.append(button);
     }
     const finished=Boolean(engine.state.flags.story_complete);
     el.choiceList.hidden=!choices.length || finished;
     el.endingActions.hidden=!finished;
     if(finished){
-      const shared=engine.state.flags.final_choice==='shared';
-      const route=engine.state.flags.route==='archive'?'archiwum':'zajezdnię';
-      const trust=engine.state.flags.trusted_halina?'Halina zachowała waszą kopię.':'Kuba odnalazł brakujący ślad w warsztacie.';
-      el.endingSummary.textContent=`Wybraliście ${route}, rozwiązaliście szyfr ${engine.state.flags.cipher_solved?'3–2–4':'na własną rękę'} i ${shared?'oddaliście mapę mieszkańcom':'zachowaliście mapę w tajemnicy'}. ${trust} Zapis historii jest gotowy do ponownego rozegrania.`;
+      const finalChoice=engine.state.flags.final_choice,route=engine.state.flags.route==='archive'?'archiwum':'zajezdnię';
+      const ending={
+        'archive-record':'Halina zaufała wam na tyle, by wspólnie ujawnić oryginalny rejestr. Ulica nie może już zniknąć z oficjalnej mapy.',
+        'workshop-ledger':'Kuba powierzył wam księgę dziadka. Jej kopie trafią do mieszkańców, którzy pamiętali wymazaną ulicę.',
+        shared:'Oddaliście mapę mieszkańcom i ocaliliście wspólną pamięć miasta.',
+        hidden:'Zachowaliście mapę w tajemnicy, dopóki Warszawa nie będzie gotowa ją zobaczyć.',
+      }[finalChoice]||'Wasza decyzja dopisała nową wersję historii.';
+      const bonds=Object.entries(engine.state.relationships).filter(([,value])=>value>=2).map(([id])=>world.characters[id]?.name).filter(Boolean);
+      const bondNote=bonds.length?` Silne zaufanie: ${bonds.join(' i ')}.`:'';
+      el.endingSummary.textContent=`Wybraliście drogę przez ${route}, a szyfr rozwiązaliście ${engine.state.flags.cipher_solved?'rytmem 3–2–4':'własną drogą'}. ${ending}${bondNote} Zapis historii jest gotowy do ponownego rozegrania.`;
     }
     const canAdvance=Boolean(scene.next) && !choices.length && !finished;
     el.continueButtonStory.hidden=!canAdvance;
