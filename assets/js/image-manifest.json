@@ -2126,5 +2126,69 @@
     "webp": "assets/img-webp/keyframes/keyframe-105-the-paper-timetable.webp",
     "width": 1600,
     "height": 672
+  },
+  "media/keyframes/keyframe-92-the-basement-door.png": {
+    "src": "assets/media/keyframes/keyframe-92-the-basement-door.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-92-the-basement-door.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-92-the-basement-door@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-92-the-basement-door.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-106-the-closed-stop.png": {
+    "src": "assets/media/keyframes/keyframe-106-the-closed-stop.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-106-the-closed-stop.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-106-the-closed-stop@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-106-the-closed-stop.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-107-the-copy-that-leaves.png": {
+    "src": "assets/media/keyframes/keyframe-107-the-copy-that-leaves.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-107-the-copy-that-leaves.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-107-the-copy-that-leaves@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-107-the-copy-that-leaves.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-108-the-rooftops-at-dawn.png": {
+    "src": "assets/media/keyframes/keyframe-108-the-rooftops-at-dawn.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-108-the-rooftops-at-dawn@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-109-the-bridge-at-dawn.png": {
+    "src": "assets/media/keyframes/keyframe-109-the-bridge-at-dawn.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-109-the-bridge-at-dawn.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-109-the-bridge-at-dawn@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-109-the-bridge-at-dawn.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-110-the-track-at-six.png": {
+    "src": "assets/media/keyframes/keyframe-110-the-track-at-six.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-110-the-track-at-six.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-110-the-track-at-six@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-110-the-track-at-six.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-111-the-detour.png": {
+    "src": "assets/media/keyframes/keyframe-111-the-detour.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-111-the-detour.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-111-the-detour@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-111-the-detour.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "media/keyframes/keyframe-112-the-terrace-map.png": {
+    "src": "assets/media/keyframes/keyframe-112-the-terrace-map.png",
+    "thumb": "assets/thumbs/media/keyframes/keyframe-112-the-terrace-map.webp",
+    "thumb2x": "assets/thumbs/media/keyframes/keyframe-112-the-terrace-map@2x.webp",
+    "webp": "assets/img-webp/media/keyframes/keyframe-112-the-terrace-map.webp",
+    "width": 1600,
+    "height": 672
   }
 }
