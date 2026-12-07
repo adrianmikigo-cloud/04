@@ -212,6 +212,24 @@ Pliki: `assets/media/scenery/` (+ `captions.json`). Wymiary: panoramy 1584×672 
 
 Pliki: `assets/media/scenery/` (scenery-11…20 + captions). Łącznie scenerie: 20 ujęć. Linia poza licznikiem pending tuszu (626).
 
+#### Scenerie 2 — wersje Arcane/Fortiche (2026-12-07) — te same 10 ujęć, styl olejny
+
+| Plik | QC |
+|---|---|
+| scenery-11 Stare Miasto o świcie (Arcane) | ✅ PASS |
+| scenery-12 piątka nad Wisłą (Arcane) | ⚠️ PASS Z UWAGĄ — spodnie Mili (v03) |
+| scenery-13 Nina+Antek Ząbkowska (Arcane) | ⚠️ PASS Z UWAGĄ — pseudo-napisy szyldów |
+| scenery-14 warsztat Kuby (Arcane) | ✅ PASS |
+| scenery-15 Zosia klatka schodowa (Arcane) | ✅ PASS |
+| scenery-16 Dworzec Wschodni (Arcane) | ⚠️ PASS Z UWAGĄ — tablice odjazdów |
+| scenery-17 mural Chopina (Arcane) | ✅ PASS |
+| scenery-18 bazar Różyckiego (Arcane) | ✅ PASS |
+| scenery-19 Zosia maluje mural (Arcane) | ⚠️ PASS Z UWAGĄ — buty |
+| scenery-20 Mila nad Wisłą (Arcane) | ✅ PASS |
+
+Źródła: portrety v03. Pliki `scenery-11…20*_arcane.jpg` w `assets/media/scenery/`. Łącznie scenerie: 30 plików (20 tusz + 10 Arcane).
+
+
 
 
 

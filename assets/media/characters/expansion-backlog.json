@@ -7062,5 +7062,48 @@
       "qc": "PASS"
     }
   ],
-  "generated_2026-12-07_scenery2_note": "Scenery part 2 (2026-12-07): Old Town dawn, Vistula boulevards, Zabkowska, Kuba workshop, kamienica staircase, Warszawa Wschodnia, Chopin mural, Rozycki Bazaar, Zosia mural, Mila Vistula run. Not counted in ink pending_count (626)."
+  "generated_2026-12-07_scenery2_note": "Scenery part 2 (2026-12-07): Old Town dawn, Vistula boulevards, Zabkowska, Kuba workshop, kamienica staircase, Warszawa Wschodnia, Chopin mural, Rozycki Bazaar, Zosia mural, Mila Vistula run. Not counted in ink pending_count (626).",
+  "generated_2026-12-07_scenery2_arcane": [
+    {
+      "path": "assets/media/scenery/scenery-11-stare-miasto-dawn_arcane.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-12-wisla-boulevards_arcane.jpg",
+      "qc": "PASS_WITH_NOTE_mila_trousers"
+    },
+    {
+      "path": "assets/media/scenery/scenery-13-zabkowska-street_arcane.jpg",
+      "qc": "PASS_WITH_NOTE_sign_scribbles"
+    },
+    {
+      "path": "assets/media/scenery/scenery-14-kuba-workshop-interior_arcane.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-15-kamienica-staircase_arcane.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-16-wschodnia-station_arcane.jpg",
+      "qc": "PASS_WITH_NOTE_board_scribbles"
+    },
+    {
+      "path": "assets/media/scenery/scenery-17-chopin-mural_arcane.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-18-rozycki-bazaar_arcane.jpg",
+      "qc": "PASS"
+    },
+    {
+      "path": "assets/media/scenery/scenery-19-zosia-mural-praga_arcane.jpg",
+      "qc": "PASS_WITH_NOTE_shoes"
+    },
+    {
+      "path": "assets/media/scenery/scenery-20-mila-wisla-run_arcane.jpg",
+      "qc": "PASS"
+    }
+  ],
+  "generated_2026-12-07_scenery2_arcane_note": "Scenery part 2 in Arcane/Fortiche oil-painted style (user request 2026-12-07: same shots as scenery-11..20, suffix _arcane). Sources: v03 arcane-painted portraits. Not counted in ink pending_count (626)."
 }
