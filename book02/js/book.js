@@ -81,7 +81,6 @@
   const gameClues = $('gameClues');
   const gameTrust = $('gameTrust');
   const gameInventory = $('gameInventory');
-  const gameShotsToggle = $('gameShotsToggle');
   const gameShotsPanel = $('gameShotsPanel');
   const gameShotImage = $('gameShotImage');
   const gameShotCaption = $('gameShotCaption');
@@ -91,6 +90,7 @@
   const gameShotPrev = $('gameShotPrev');
   const gameShotNext = $('gameShotNext');
   const gameShotInspect = $('gameShotInspect');
+  const gameShotZoom = $('gameShotZoom');
   const gameRestart = $('gameRestart');
 
   const btnToc = $('btnToc');
@@ -1824,13 +1824,13 @@
       button.classList.toggle('is-active', index === currentGameShotIndex);
     });
     const found = gameState.foundShots.includes(shot.clueId);
-    gameShotInspect.textContent = found ? 'Wskazówka zebrana · pokaż ponownie' : 'Zbadaj kadr · znajdź wskazówkę';
+    gameShotInspect.textContent = found ? '✓ Kadr zbadany' : '⌕ Zbadaj kadr';
   }
   function startGameShotsTimer() {
     window.clearInterval(gameShotsTimer);
     if (currentGameShots.length < 2) return;
     gameShotsTimer = window.setInterval(() => {
-      if (gameShotsPanel.hidden || storyGame.hidden || document.hidden) return;
+      if (storyGame.hidden || document.hidden) return;
       currentGameShotIndex = (currentGameShotIndex + 1) % currentGameShots.length;
       renderGameShot();
     }, 5200);
@@ -1858,9 +1858,7 @@
       });
       gameShotStrip.appendChild(button);
     });
-    gameShotsPanel.hidden = false;
-    gameShotsToggle.setAttribute('aria-expanded', 'true');
-    gameShotsToggle.textContent = '🎬 Ukryj kadry';
+    gameShotsPanel.hidden = true;
     renderGameShot();
     startGameShotsTimer();
   }
@@ -1948,12 +1946,6 @@
     renderGameScene({ direction: 'prev' });
   }
   gameBack.addEventListener('click', goBackInStory);
-  gameShotsToggle.addEventListener('click', () => {
-    const expanded = gameShotsPanel.hidden;
-    gameShotsPanel.hidden = !expanded;
-    gameShotsToggle.setAttribute('aria-expanded', String(expanded));
-    gameShotsToggle.textContent = expanded ? '🎬 Ukryj kadry' : '🎬 Pokaż kadry';
-  });
   const moveGameShot = (step) => {
     if (!currentGameShots.length) return;
     currentGameShotIndex = (currentGameShotIndex + step + currentGameShots.length) % currentGameShots.length;
@@ -1964,6 +1956,10 @@
   gameShotPrev.addEventListener('click', () => moveGameShot(-1));
   gameShotNext.addEventListener('click', () => moveGameShot(1));
   gameShotImage.addEventListener('click', () => {
+    const shot = currentGameShots[currentGameShotIndex];
+    if (shot) openLightbox(shot.src, shot.title, shot.caption);
+  });
+  gameShotZoom.addEventListener('click', () => {
     const shot = currentGameShots[currentGameShotIndex];
     if (shot) openLightbox(shot.src, shot.title, shot.caption);
   });

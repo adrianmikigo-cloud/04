@@ -26,8 +26,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/book.css?v=20261207-4" />
-    <link rel="stylesheet" href="css/game.css?v=20261207-4" />
+    <link rel="stylesheet" href="css/book.css?v=20261207-5" />
+    <link rel="stylesheet" href="css/game.css?v=20261207-5" />
   <link rel="stylesheet" href="../assets/css/brand.css?v=20261206">
 </head>
   <body>
@@ -225,15 +225,18 @@
           <button class="story-game-close" id="gameClose" type="button" aria-label="Zamknij grę">×</button>
         </header>
         <div class="story-game-progress" aria-label="Postęp opowieści"><span id="gameProgress"></span></div>
-        <div class="story-game-scene-row"><p class="story-game-scene" id="gameScene"></p><button type="button" id="gameShotsToggle" aria-expanded="true" aria-controls="gameShotsPanel">🎬 Ukryj kadry</button></div>
+        <div class="story-game-scene-row">
+          <p class="story-game-scene" id="gameScene"></p>
+          <div class="story-game-shot-actions"><button type="button" id="gameShotInspect">⌕ Zbadaj kadr</button><button type="button" id="gameShotZoom">Powiększ</button></div>
+        </div>
+        <p id="gameShotFeedback" class="story-game-shot-feedback" role="status" aria-live="polite"></p>
         <section class="story-game-shots" id="gameShotsPanel" aria-label="Storyboard sceny">
           <div class="story-game-shot-view">
             <button type="button" id="gameShotPrev" aria-label="Poprzedni kadr">‹</button>
             <figure><img id="gameShotImage" alt="" decoding="async" /><figcaption id="gameShotCaption"></figcaption></figure>
             <button type="button" id="gameShotNext" aria-label="Następny kadr">›</button>
           </div>
-          <div class="story-game-shot-tools"><span id="gameShotCounter"></span><button type="button" id="gameShotInspect">Zbadaj kadr · znajdź wskazówkę</button></div>
-          <p id="gameShotFeedback" role="status" aria-live="polite"></p>
+          <div class="story-game-shot-tools"><span id="gameShotCounter"></span></div>
           <div class="story-game-shot-strip" id="gameShotStrip" aria-label="Wybierz kadr"></div>
         </section>
         <section class="story-game-hud" aria-label="Stan wyprawy">
@@ -290,7 +293,7 @@
     <!-- Vendored libraries from repository (zero external CDN scripts required!) -->
     <script src="../assets/lib/gsap/gsap.min.js"></script>
     <script src="../assets/lib/pixi/pixi.min.js"></script>
-    <script src="js/chapters.js?v=20261207-4"></script>
-    <script src="js/book.js?v=20261207-4"></script>
+    <script src="js/chapters.js?v=20261207-5"></script>
+    <script src="js/book.js?v=20261207-5"></script>
   </body>
 </html>
