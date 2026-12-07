@@ -1093,6 +1093,86 @@
       "note": "Inside the 1:00 AM line 4 tram (Scene 01): Zosia lifts her hands in disbelief as her pencil draws a glowing golden arch bridge across her sketchbook while the other four watch the same bridge rush past the glass.",
       "title_pl": "Ołówek rysuje sam",
       "note_pl": "Wnętrze nocnej „czwórki” o 1:00 (Scena 01): Zosia unosi ręce w niedowierzaniu, gdy jej ołówek sam kreśli w szkicowniku świecący most łukowy, a pozostała czwórka widzi ten sam most za mokrą szybą."
+    },
+    {
+      "id": "the-second-map",
+      "title": "The Second Map",
+      "file": "keyframes/keyframe-26-the-second-map.png",
+      "note": "A vast old city map unfurling and glowing over Warsaw at dusk, its ink lines alive above the rooftops.",
+      "title_pl": "Druga mapa",
+      "note_pl": "Rozwijająca się i świecąca stara mapa Warszawy nad dachami, linie tuszu żyjące w tle."
+    },
+    {
+      "id": "the-missing-bridge-at-dawn",
+      "title": "The Missing Bridge at Dawn",
+      "file": "keyframes/keyframe-27-the-missing-bridge-at-dawn.png",
+      "note": "A historic tram crosses a river over an old bridge that should not exist, its windows glowing in the cold dawn.",
+      "title_pl": "Most, którego nie ma, o świcie",
+      "note_pl": "Zabytkowy tramwaj przekracza rzekę po mostu, którego nie ma, okna świcą w zimnym świetle świtania."
+    },
+    {
+      "id": "five-on-the-rooftop",
+      "title": "Five on the Rooftop",
+      "file": "keyframes/keyframe-28-five-on-the-rooftop.png",
+      "note": "Five teenagers stand as silhouettes on a Warsaw rooftop at first light, facing a vast skyline, one with a sketchbook.",
+      "title_pl": "Pięciu na dachu",
+      "note_pl": "Pięciu nastolatków stoi sylwetkami na dachu Warszawy o świcie, patrząc na wielki panoramę, jeden z szkicownikiem."
+    },
+    {
+      "id": "rain-street-tram-lights",
+      "title": "Rain Street, Tram Lights",
+      "file": "keyframes/keyframe-29-rain-street-tram-lights.png",
+      "note": "A rain-slicked Warsaw street at night, the wet pavement reflecting the warm glow of a passing tram.",
+      "title_pl": "Ulica po deszczu, światła tramwaju",
+      "note_pl": "Ocalona przez deszcz ulica Warszawy w nocy, mokre chodniki odzwierciedlają ciepłe światło przejeżdżającego tramwaju."
+    },
+    {
+      "id": "archive-floating-pages",
+      "title": "Archive, Floating Pages",
+      "file": "keyframes/keyframe-30-archive-floating-pages.png",
+      "note": "A vast archive hall at dusk, old map pages drifting in warm light beams through tall shelves.",
+      "title_pl": "Archiwum, unoszące się kartki",
+      "note_pl": "Ogromny zakład archiwalny o zmroku, stare kartki map unoszące się w ciepłych światłach między szafami."
+    },
+    {
+      "id": "stadium-gates-first-light",
+      "title": "Stadium Gates at First Light",
+      "file": "keyframes/keyframe-31-stadium-gates-first-light.png",
+      "note": "The great stadium gates of Warsaw swing open at first light, revealing the empty arena and dawn sky.",
+      "title_pl": "Bramy stadionu o świcie",
+      "note_pl": "Wielkie bramy stadionu Warszawy otwierają się o świcie, odsłaniając pustą arenę i niebo nad nią."
+    },
+    {
+      "id": "the-courtyard-map-drawn",
+      "title": "The Courtyard Map, Drawn",
+      "file": "keyframes/keyframe-32-the-courtyard-map-drawn.png",
+      "note": "A Warsaw courtyard at twilight where a map was drawn in chalk on the pavement, the lines glowing faintly.",
+      "title_pl": "Podwórze, na którym narysowano mapę",
+      "note_pl": "Podwórze Warszawy o zmroku, na którym kredowo narysowano mapę, linie lekko świecące."
+    },
+    {
+      "id": "the-river-carries-the-bridge",
+      "title": "The River Carries the Bridge",
+      "file": "keyframes/keyframe-33-the-river-carries-the-bridge.png",
+      "note": "At night the river carries away a drawn bridge, ink lines drifting and dissolving across dark water.",
+      "title_pl": "Rzeka zabiera most",
+      "note_pl": "W nocy rzeka zanosi narysowany most, linie tuszu unoszące się i rozpuszczające na ciemnej wodzie."
+    },
+    {
+      "id": "the-station-that-shouldnt-be",
+      "title": "The Station That Shouldn't Be",
+      "file": "keyframes/keyframe-34-the-station-that-shouldnt-be.png",
+      "note": "A Warsaw metro station that should not exist, empty and quiet, tiled walls curving into impossible depth.",
+      "title_pl": "Stacja, która nie powinna istnieć",
+      "note_pl": "Stacja metra Warszawy, która nie powinna istnieć, pusta i cicha, załamujące się tynkowane ściany."
+    },
+    {
+      "id": "walking-toward-the-horizon",
+      "title": "Walking Toward the Horizon",
+      "file": "keyframes/keyframe-35-walking-toward-the-horizon.png",
+      "note": "Five teenagers walk away toward the horizon of Warsaw at golden hour, a journey and resolve in the air.",
+      "title_pl": "Spacer ku horyzontu",
+      "note_pl": "Pięciu nastolatków zdąża ku horyzontowi Warszawy w złotym świetle, w powietrzu poczucie podróży i odwagi."
     }
   ],
   "scenes": [
