@@ -554,7 +554,7 @@
   "assets/media/characters/char-01-zosia/full_body/char-01-zosia_turnaround-4views_board.jpg",
   "assets/media/characters/char-02-kuba/full_body/char-02-kuba_turnaround-4views_board.jpg"
  ],
- "pending_count": 644,
+ "pending_count": 636,
  "pending_batches_10": [
   {
    "batch": 1,
@@ -6471,10 +6471,11 @@
    "zosia": 22,
    "kuba": 22,
    "mila": 22,
-   "antek": 21,
-   "nina": 21
+   "antek": 22,
+   "nina": 22
   },
-  "next": "Batch 19 (final arcane poses): asymmetrical-pose Antek+Nina (2 files) - completes arcane poses 22/22 for all five. Then ink queue resumes (pending 644; first: Antek pose-crouching ink)."
+  "next": "Ink resumes: Nina bending-over first, then leaning-forward x5 (batch 21), then turning-around + looking-over-shoulder rotation, etc. Ink pending 636.",
+  "status": "COMPLETE 2026-12-07: arcane poses 22/22 for all five characters (110/110). Audit: naming pattern and directories 0 violations; caption coverage complete."
  },
  "generated_2026-12-07_batch9_arcane_poses": [
   {
@@ -6887,5 +6888,50 @@
    "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-asymmetrical-pose_arcane.jpg",
    "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
   }
- ]
+ ],
+ "generated_2026-12-07_batch19_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-asymmetrical-pose_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-asymmetrical-pose_arcane.jpg",
+   "qc": "PASS"
+  }
+ ],
+ "generated_2026-12-07_batch20_ink_poses": [
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-crouching.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-kneeling.jpg",
+   "qc": "PASS_WITH_NOTE_sweater_stripes"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-crouching.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-kneeling.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-bending-over.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-bending-over.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-bending-over.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-bending-over.jpg",
+   "qc": "PASS"
+  }
+ ],
+ "generated_2026-12-07_batch20_ink_poses_note": "Ink poses after batch 20: zosia 11, kuba 11, mila 11, antek 11, nina 10."
 }

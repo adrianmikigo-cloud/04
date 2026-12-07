@@ -286,5 +286,14 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "kuba"
+  },
+  "char-02-kuba_pose-bending-over.jpg": {
+    "title": "Kuba Nowak - Pose: Bending Over (Expansion)",
+    "title_pl": "Kuba Nowak - poza: schylanie sie (rozbudowa)",
+    "note": "Bending over deeply at the waist, arms hanging loosely, complete silhouette. QC PASS 2026-12-07.",
+    "note_pl": "Glebokie schylenie w pasie, rece luźno zwisajace, pelna sylwetka. QC PASS 2026-12-07.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "kuba"
   }
 }
