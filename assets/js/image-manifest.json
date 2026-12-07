@@ -2046,5 +2046,85 @@
     "webp": "assets/img-webp/keyframes/keyframe-95-beneath-the-stadium.webp",
     "width": 1600,
     "height": 672
+  },
+  "keyframes/keyframe-96-the-marked-streets.png": {
+    "src": "assets/img/keyframes/keyframe-96-the-marked-streets.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-96-the-marked-streets.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-96-the-marked-streets@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-96-the-marked-streets.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-97-the-old-stand.png": {
+    "src": "assets/img/keyframes/keyframe-97-the-old-stand.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-97-the-old-stand.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-97-the-old-stand@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-97-the-old-stand.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-98-the-photocopied-map.png": {
+    "src": "assets/img/keyframes/keyframe-98-the-photocopied-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-98-the-photocopied-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-98-the-photocopied-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-98-the-photocopied-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-99-two-names-on-the-card.png": {
+    "src": "assets/img/keyframes/keyframe-99-two-names-on-the-card.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-99-two-names-on-the-card.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-99-two-names-on-the-card@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-99-two-names-on-the-card.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-100-the-second-map.png": {
+    "src": "assets/img/keyframes/keyframe-100-the-second-map.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-100-the-second-map.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-100-the-second-map@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-100-the-second-map.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-101-the-dissolving-street.png": {
+    "src": "assets/img/keyframes/keyframe-101-the-dissolving-street.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-101-the-dissolving-street.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-101-the-dissolving-street@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-101-the-dissolving-street.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-102-the-stand-and-the-heir.png": {
+    "src": "assets/img/keyframes/keyframe-102-the-stand-and-the-heir.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-102-the-stand-and-the-heir.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-102-the-stand-and-the-heir@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-102-the-stand-and-the-heir.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-103-the-bakery-bench.png": {
+    "src": "assets/img/keyframes/keyframe-103-the-bakery-bench.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-103-the-bakery-bench.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-103-the-bakery-bench@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-103-the-bakery-bench.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-104-the-river-returns-it.png": {
+    "src": "assets/img/keyframes/keyframe-104-the-river-returns-it.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-104-the-river-returns-it.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-104-the-river-returns-it@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-104-the-river-returns-it.webp",
+    "width": 1600,
+    "height": 672
+  },
+  "keyframes/keyframe-105-the-paper-timetable.png": {
+    "src": "assets/img/keyframes/keyframe-105-the-paper-timetable.png",
+    "thumb": "assets/thumbs/keyframes/keyframe-105-the-paper-timetable.webp",
+    "thumb2x": "assets/thumbs/keyframes/keyframe-105-the-paper-timetable@2x.webp",
+    "webp": "assets/img-webp/keyframes/keyframe-105-the-paper-timetable.webp",
+    "width": 1600,
+    "height": 672
   }
 }
