@@ -178,5 +178,14 @@
     "group": "expansion-poses",
     "variant": "expansion",
     "character": "nina"
+  },
+  "char-05-nina_pose-turning-around_arcane.jpg": {
+    "title": "Nina Sokolowska - Pose: Turning Around (Arcane version)",
+    "title_pl": "Nina Sokolowska - poza: obrot (wersja arcane)",
+    "note": "Arcane / Fortiche oil-painted version. Complete silhouette. QC PASS WITH NOTE 2026-12-07: headphones almost hidden behind the coat collar.",
+    "note_pl": "Wersja Arcane / Fortiche olejna. Pelna sylwetka. QC PASS Z UWAGA 2026-12-07: sluchawki prawie ukryte za kolnierzem plaszcza.",
+    "group": "expansion-poses",
+    "variant": "expansion",
+    "character": "nina"
   }
 }

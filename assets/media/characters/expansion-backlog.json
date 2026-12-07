@@ -6468,13 +6468,13 @@
   "naming": "<char-id>_pose-<slug>_arcane.jpg in the same category folder; sources are the v03 arcane-painted portraits.",
   "order": "Arcane pose versions follow the ink pose order, 2 poses x 5 characters per batch, equal counts per character. Started 2026-12-07 batch 8 (neutral-standing + hands-on-hips for all five).",
   "pose_counts_arcane": {
-   "zosia": 12,
-   "kuba": 12,
-   "mila": 12,
-   "antek": 11,
-   "nina": 12
+   "zosia": 14,
+   "kuba": 14,
+   "mila": 14,
+   "antek": 14,
+   "nina": 13
   },
-  "next": "FIRST: retry Antek bending-over arcane (declined by content filter in batch 13; use rephrased prompt: leaning down toward the ground examining a map). Then batch 14: turning-around + looking-over-shoulder for all five."
+  "next": "FIRST: Nina looking-over-shoulder arcane. Then batch 15: leaning-wall + lying-down for all five, then the remaining pose order from backlog categories (poses 17-22)."
  },
  "generated_2026-12-07_batch9_arcane_poses": [
   {
@@ -6680,6 +6680,48 @@
   {
    "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-leaning-forward_arcane.jpg",
    "qc": "PASS"
+  }
+ ],
+ "generated_2026-12-07_batch14_arcane_poses": [
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-turning-around_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_denim_jacket_bag"
+  },
+  {
+   "path": "assets/media/characters/char-01-zosia/poses/char-01-zosia_pose-looking-over-shoulder_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_artist_signature"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-turning-around_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-02-kuba/poses/char-02-kuba_pose-looking-over-shoulder_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-turning-around_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-03-mila/poses/char-03-mila_pose-looking-over-shoulder_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_crimson_trousers_v03"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-turning-around_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-looking-over-shoulder_arcane.jpg",
+   "qc": "PASS"
+  },
+  {
+   "path": "assets/media/characters/char-05-nina/poses/char-05-nina_pose-turning-around_arcane.jpg",
+   "qc": "PASS_WITH_NOTE_headphones_hidden"
+  },
+  {
+   "path": "assets/media/characters/char-04-antek/poses/char-04-antek_pose-bending-over_arcane.jpg",
+   "qc": "PASS_retry_after_filter_decline"
   }
  ]
 }
