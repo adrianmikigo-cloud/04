@@ -3,7 +3,7 @@
 Dwie rzeczy w jednym folderze:
 
 1. **`flow/index.html`** — trailer room („FLOW — Cinematic Trailer Showcase”): 18 filmów
-   z archiwum + **10 klipów z tego folderu** w kategorii **FLOW CLIPS**, 8 motywów × 8 układów,
+   z archiwum + **11 klipów z tego folderu** w kategorii **FLOW CLIPS**, 8 motywów × 8 układów,
    pełnoekranowy odtwarzacz.
 2. **`flow/*.mp4` + `flow/*.jpg`** — źródło prawdy dla klipów produkcyjnych, które nie należą
    do drop-zone aktów (`assets/media/acts/`).

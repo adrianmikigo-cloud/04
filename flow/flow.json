@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T00:13:35Z",
+ "generated": "2026-12-08T18:06:39Z",
  "project": "FLOW — Cinematic Trailer Showcase · WARSAW FIVE",
  "hero": [
   "0689774ccc25",
@@ -39,7 +39,7 @@
   },
   {
    "id": "FLOW CLIPS",
-   "count": 10
+   "count": 11
   },
   {
    "id": "EXPERIMENTAL",
@@ -616,6 +616,27 @@
    "sub": "Zabytkowy tramwaj podjeżdża do mostu",
    "origPublished": true,
    "titlePl": "Zabytkowy tramwaj podjeżdża do mostu"
+  },
+  {
+   "id": "flow-Trailer_transition_camera_movement_Cinematic_trailer_transition_merged",
+   "title": "Trailer Transition — Camera Movement + Cinematic Trailer — Transition",
+   "desc": "Joined cut: the camera-movement clip followed by the cinematic transition; the second frame of the second source clip is removed. The source clips are unchanged.",
+   "category": "FLOW CLIPS",
+   "featured": false,
+   "heroRank": null,
+   "year": "2026",
+   "path": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.mp4",
+   "poster": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.jpg",
+   "thumb": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.jpg",
+   "big": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.jpg",
+   "duration": 12.0,
+   "fps": 24.0,
+   "w": 1280,
+   "h": 720,
+   "bytes": 5226855,
+   "sub": "Przejście trailera — ruch kamery + Kinowy trailer — przejście",
+   "origPublished": true,
+   "titlePl": "Przejście trailera — ruch kamery + Kinowy trailer — przejście"
   }
  ]
 }

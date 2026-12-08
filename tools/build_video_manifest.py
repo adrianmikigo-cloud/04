@@ -187,6 +187,13 @@ FLOW_CLIPS = {
         "note": "Push-in with parallax, tested for the trailer montage.",
         "note_pl": "Najazd z paralaksą testowany pod montaż trailera.",
     },
+    "Trailer_transition_camera_movement_Cinematic_trailer_transition_merged": {
+        "order": 11,
+        "title": "Trailer Transition — Camera Movement + Cinematic Trailer — Transition",
+        "title_pl": "Przejście trailera — ruch kamery + Kinowy trailer — przejście",
+        "note": "Joined cut: the camera-movement clip followed by the cinematic transition; the second frame of the second source clip is removed. The source clips are unchanged.",
+        "note_pl": "Połączony montaż: najpierw klip z ruchem kamery, potem kinowe przejście; druga klatka drugiego klipu źródłowego została usunięta. Oryginały pozostają bez zmian.",
+    },
     "Train_moving_on_bridge_4d0a1deb": {
         "order": 9,
         "title": "Train Moving on the Bridge",
