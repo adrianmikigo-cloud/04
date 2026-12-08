@@ -97,7 +97,7 @@
       <h2 class="sec-title">TRAILER <em>LIBRARY</em></h2>
     </div>
     <div class="catalog-tools">
-      <span class="count-pill" id="catCount">31 FILMS</span>
+      <span class="count-pill" id="catCount">31 ITEMS</span>
       <button class="tool-btn" id="layoutOpen" aria-haspopup="dialog" title="Zmień układ (8 layoutów)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4.5" width="7" height="6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         <span id="layoutName">Cinematic Grid</span>
@@ -184,6 +184,11 @@
     </div>
     <div class="p-top-right">
       <span class="p-counter" id="pmCounter">01 / 23</span>
+      <button class="p-share" id="pmShare" type="button" aria-label="Kopiuj unikalny link do materiału">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.8a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1.8 1.8M14 10.2a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>LINK</span>
+      </button>
+      <a class="p-direct" id="pmDirect" href="#" target="_blank" rel="noopener">FILE&nbsp;↗</a>
       <button class="p-icon-btn" id="pmClose" aria-label="Zamknij (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </div>
@@ -214,6 +219,7 @@
   <div class="player-flash" id="playerFlash" aria-hidden="true"></div>
   <div class="player-error" id="playerError" role="alert" hidden><p>Nie można odtworzyć tego pliku.</p><a id="playerErrorLink" href="#" target="_blank" rel="noopener">Otwórz plik bezpośrednio →</a></div>
 </div>
+<div class="flow-toast" id="flowToast" role="status" aria-live="polite"></div>
 
 <!-- ══════════ FOOTER ══════════ -->
 <footer class="flow-foot">
