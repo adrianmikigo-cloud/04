@@ -3,7 +3,8 @@
 
 Uruchamia w jednej komendzie wszystkie generatory manifestów i katalogów, w tej
 samej kolejności co `.github/workflows/pages.yml`, żeby lokalny build i deploy
-nie mogły się rozjechać.
+nie mogły się rozjechać. Buduje też `assets/data/shots.json` — kanon kadrów,
+który czyta strona `keyframes/` (dane nie siedzą już w HTML).
 
     python3 tools/build_all.py              # wszystko oprócz artefaktu Pages
     python3 tools/build_all.py --publish    # + zbuduj .pages-out (ciężkie)
@@ -48,6 +49,8 @@ STEPS = [
      "studio/studio-index.json", "indeks biblioteki mediów", False),
     ("studio-thumbs", ["python3", "tools/build_studio_thumbs.py"],
      None, "miniatury WebP biblioteki (wymaga Pillow)", True),
+    ("shots", ["python3", "tools/build_shots.py"],
+     "assets/data/shots.json", "kanon kadrów dla strony keyframes", False),
     ("check", ["python3", "tools/check_site.py"],
      None, "integralność: manifesty, linki, budżet Pages", False),
 ]

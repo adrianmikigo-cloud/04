@@ -293,7 +293,7 @@ Od 2026-12-08 cały site buduje się jedną komendą, a deploy nie ruszy, dopók
 kontrole nie przejdą. To zastępuje pamięć o pięciu osobnych skryptach.
 
 ```bash
-python3 tools/build_all.py            # media → video → flow → city-reborn → studio → check
+python3 tools/build_all.py            # media → video → flow → city-reborn → studio → shots → check
 python3 tools/build_all.py --publish  # + .pages-out (artefakt Pages, ~1 GiB)
 python3 tools/build_all.py --list     # lista kroków
 python3 tools/build_all.py --only media,check --dry-run
@@ -310,6 +310,12 @@ python3 tools/build_all.py --only media,check --dry-run
   ostrzeżenia nie.
 - **`assets/data/nav.json`** — kanon modułów site'u (23 strony). Każda nowa
   strona musi tu dostać wpis; inaczej `check_site` zgłosi sierotę.
+- **`tools/build_shots.py`** → **`assets/data/shots.json`** — kanon kadrów
+  generowany z `project.json#keyframes` (112 wpisów: tytuły PL/EN, opisy, WebP
+  i master PNG). Strona `keyframes/` **nie trzyma już listy w HTML** — 63 KB
+  markupu zastąpione jednym `fetch()`. Analogicznie `heroes/` czyta
+  `assets/data/heroes.json` (5 postaci + cechy PL). Nowy kadr dodany do
+  `project.json` pojawia się na stronie po samym `build_all`.
 
 Szum, nie regresja: `build_video_manifest.py` zapisuje znacznik czasu, więc
 `assets/data/video-manifest.json` zawsze pojawia się w `git status`. Jeśli poza

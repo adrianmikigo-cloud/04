@@ -214,7 +214,39 @@ def check_budget(report, keep):
     return size
 
 
-# ── 6. sieroty ─────────────────────────────────────────────────────────────
+# ── 6. shots.json / heroes.json ────────────────────────────────────────────
+def check_shots(report):
+    """Strony keyframes/heroes ładują dane z JSON — muszą być aktualne i kompletne."""
+    shots = _read_json("assets/data/shots.json")
+    if shots is None:
+        report.error("assets/data/shots.json — brak pliku (uruchom tools/build_shots.py)")
+        return
+    project = _read_json("assets/data/project.json", {})
+    expected = len(project.get("keyframes") or [])
+    if shots.get("count") != expected:
+        report.error(f"shots.json nieaktualny: {shots.get('count')} kadrów, "
+                     f"a project.json ma {expected} — uruchom tools/build_shots.py")
+    missing = [s["webp"] for s in shots.get("shots", [])
+               if s.get("webp") and not os.path.isfile(_p(s["webp"]))]
+    report.check("shots.json", len(shots.get("shots", [])), missing,
+                 "ścieżek WebP nie istnieje na dysku")
+
+    heroes = _read_json("assets/data/heroes.json")
+    if heroes is None:
+        report.warn("assets/data/heroes.json — brak pliku; strona heroes/ nie ma danych")
+        return
+    broken = []
+    for ch in heroes.get("characters", []):
+        cid = ch.get("id", "")
+        for style in ("v01-painterly-ink", "v03-arcane-painted"):
+            rel = f"assets/media/characters/{cid}-{style}.png"
+            if not os.path.isfile(_p(rel)):
+                broken.append(rel)
+    report.check("heroes.json", len(heroes.get("characters", [])), broken,
+                 "portretów postaci nie istnieje na dysku")
+
+
+# ── 7. sieroty ─────────────────────────────────────────────────────────────
 def check_orphans(report):
     nav = _read_json("assets/data/nav.json", {"modules": []})
     linked = {m.get("href", "") for m in nav.get("modules", [])}
@@ -305,6 +337,7 @@ def main():
     check_manifests(report)
     check_captions(report)
     check_links(report)
+    check_shots(report)
     if keep:
         check_budget(report, keep)
     check_orphans(report)
