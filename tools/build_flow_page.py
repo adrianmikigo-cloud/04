@@ -11,8 +11,8 @@ with no error and no films.
 
 The catalogue is now rendered into the HTML at build time:
 
-  * every film is a real <a href="…mp4"> card, so the grid is visible and
-    playable with JavaScript disabled (the clip opens in a new tab),
+  * every catalogue item is a real <a href="…"> card, so the grid works with
+    JavaScript disabled and opens its source video, image, or audio file directly,
   * the same data is inlined as <script id="flowData"> so the enhanced
     player does not need a network round-trip,
   * flow.js only takes over when it boots (filters, layouts, lightbox).
@@ -55,6 +55,21 @@ def media(rel):
     return "../" + rel.lstrip("/")
 
 
+def media_kind(item):
+    """Infer a browser-openable media type from the catalogue path."""
+    declared = str(item.get("type") or item.get("kind") or "").lower()
+    if declared in {"image", "photo", "picture"}:
+        return "image"
+    if declared in {"audio", "sound", "music"}:
+        return "audio"
+    suffix = pathlib.PurePosixPath(str(item.get("path") or "").split("?", 1)[0]).suffix.lower()
+    if suffix in {".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif", ".svg", ".bmp", ".tif", ".tiff"}:
+        return "image"
+    if suffix in {".mp3", ".wav", ".ogg", ".opus", ".flac", ".m4a", ".aac", ".aiff", ".aif"}:
+        return "audio"
+    return "video"
+
+
 def fmt_time(seconds):
     try:
         total = max(0, int(seconds or 0))
@@ -72,7 +87,7 @@ def fmt_meta(item):
     elif item.get("w") and item.get("h"):
         parts.append(f"{item['w']}×{item['h']}")
     if not parts:
-        parts.append("VIDEO")
+        parts.append(media_kind(item).upper())
     return " · ".join(parts)
 
 
@@ -90,18 +105,24 @@ def order(items):
 
 def card(item, index):
     title = item.get("title") or item.get("id")
-    poster = media(item.get("big") or item.get("thumb") or item.get("poster"))
+    kind = media_kind(item)
+    poster_path = (item.get("big") or item.get("thumb") or item.get("poster")
+                   or (item.get("path") if kind == "image" else ""))
+    poster = media(poster_path)
     src = media(item.get("path"))
     badge = '<span class="feat">FEATURED</span>' if item.get("featured") else ""
     eager = ' fetchpriority="high"' if index < 2 else ' loading="lazy"'
     img = (f'<img src="{esc(poster)}" alt="{esc(title)} — poster"{eager} decoding="async">'
-           if poster else "")
+           if poster else f'<span class="media-placeholder {kind}" aria-hidden="true">'
+                          f'{"♫" if kind == "audio" else "▶"}</span>')
+    action = {"video": "Play", "image": "Open image", "audio": "Open audio"}[kind]
+    duration_badge = fmt_time(item.get("duration")) if item.get("duration") and kind == "video" else kind.upper()
+    play = f'<span class="fcard-play">{PLAY_SVG}</span>' if kind == "video" else ""
     return (
         f'<a class="fcard" data-open="{esc(item.get("id"))}" href="{esc(src)}"'
-        f' target="_blank" rel="noopener" aria-label="Play {esc(title)}">'
+        f' target="_blank" rel="noopener" aria-label="{action} {esc(title)}">'
         f'<span class="fcard-media">{badge}{img}'
-        f'<span class="badge-dur">{fmt_time(item.get("duration"))}</span>'
-        f'<span class="fcard-play">{PLAY_SVG}</span></span>'
+        f'<span class="badge-dur">{esc(duration_badge)}</span>{play}</span>'
         f'<span class="fcard-body">'
         f'<span class="fcard-cat">{esc(item.get("category"))}</span>'
         f'<span class="fcard-title">{esc(title)}</span>'
@@ -141,7 +162,7 @@ def main():
     page = replace_block(page, STATIC_START, STATIC_END, build_static(items))
     page = replace_block(page, DATA_START, DATA_END, build_data(catalogue))
 
-    count = f"{len(items)} FILMS"
+    count = f"{len(items)} ITEMS"
     page = re.sub(r'(<span class="count-pill" id="catCount">)[^<]*(</span>)',
                   lambda m: m.group(1) + count + m.group(2), page, count=1)
     PAGE.write_text(page, encoding="utf-8")
