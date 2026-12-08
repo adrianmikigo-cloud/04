@@ -36,14 +36,6 @@ CURATED = {
         "Test 04. The night tram through wet Warsaw — rain, reflections and the number 4 lit up in the dark. 28 seconds."),
     "40a4c55fa1aa": ("CINEMATIC", None, "Warsaw in Light",
         "Test 05. Zoom & transition showcase — 28 seconds on how the camera breathes between scenes."),
-    "4248c5095ac8": ("CINEMATIC", None, "The Map Room — Silent Cut",
-        "Silent version of Test 01 for grading and temp-score sessions."),
-    "d75be939c726": ("CINEMATIC", None, "The Second Map — Stadion · Silent Cut",
-        "Silent version of Test 03."),
-    "8dd18e6cb097": ("CINEMATIC", None, "Night Tram Four — Silent Cut",
-        "Silent version of Test 04."),
-    "f41a23abf6f8": ("CINEMATIC", None, "Warsaw in Light — Silent Cut",
-        "Silent version of Test 05."),
     # ── ANIMATION — Act One deliverables ───────────────────────────────
     "772991e6a2b8": ("ANIMATION", None, "Act One · Night Tram Four — Final Render",
         "Delivery copy of the night tram sequence for Act One, rendered from the same 1080p24 master."),
@@ -56,8 +48,6 @@ CURATED = {
     # ── TEASERS — six-second language ──────────────────────────────────
     "c710fd1b43f4": ("TEASERS", 5, "The Unmapped Bridge — Teaser",
         "Six seconds over the bridge. The shot that started the whole thing."),
-    "474c4ecb1204": ("TEASERS", None, "The Unmapped Bridge — Silent Cut",
-        "Silent version of the bridge teaser."),
     "c0fee45d3a8e": ("TEASERS", None, "The Unmapped Bridge — Ultrawide",
         "Ultrawide 1600×672 cut for banners and venue screens."),
     # ── INTRO / OUTRO — logo package ───────────────────────────────────
@@ -128,6 +118,34 @@ def main():
             "sub": src.get("sub"),
             "origPublished": src.get("origPublished", False),
         })
+
+    # ── Pages artifact guard ──────────────────────────────────────────
+    # .github/workflows/pages.yml publishes only tools/build_pages_artifact.py's
+    # output: every PNG must be allow-listed in tools/pages-keep-png.txt,
+    # *_silent.mp4 are collapsed, used_masters/ is dropped entirely.
+    # Any flow.json reference outside those rules would 404 on the live
+    # site — fail the build instead of shipping a broken catalog entry.
+    keep_png = set()
+    kp = ROOT / "tools" / "pages-keep-png.txt"
+    if kp.is_file():
+        for line in kp.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                keep_png.add(line)
+    for it in items:
+        for key in ("path", "poster", "thumb", "big"):
+            rel = it.get(key)
+            if not rel:
+                continue
+            if rel.lower().endswith(".png") and rel not in keep_png:
+                print(f"ERROR: {it['id']} {key} -> {rel} is a PNG not allow-listed in pages-keep-png.txt; would 404 on Pages", file=sys.stderr)
+                return 1
+            if "_silent.mp4" in rel:
+                print(f"ERROR: {it['id']} {key} -> {rel} is a _silent duplicate; the Pages artifact collapses these", file=sys.stderr)
+                return 1
+            if "used_masters" in pathlib.PurePosixPath(rel).parts:
+                print(f"ERROR: {it['id']} {key} -> {rel} lives under used_masters/; not published", file=sys.stderr)
+                return 1
 
     cats = {c: 0 for c in CATEGORY_ORDER}
     for it in items:

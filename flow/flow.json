@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T23:36:13Z",
+ "generated": "2026-12-08T00:13:42Z",
  "project": "FLOW — Cinematic Trailer Showcase · WARSAW FIVE",
  "hero": [
   "0689774ccc25",
@@ -15,7 +15,7 @@
   },
   {
    "id": "CINEMATIC",
-   "count": 8
+   "count": 4
   },
   {
    "id": "ANIMATION",
@@ -31,7 +31,7 @@
   },
   {
    "id": "TEASERS",
-   "count": 3
+   "count": 2
   },
   {
    "id": "INTRO / OUTRO",
@@ -164,86 +164,6 @@
    "origPublished": true
   },
   {
-   "id": "4248c5095ac8",
-   "title": "The Map Room — Silent Cut",
-   "desc": "Silent version of Test 01 for grading and temp-score sessions.",
-   "category": "CINEMATIC",
-   "featured": false,
-   "heroRank": null,
-   "year": "2026",
-   "path": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4",
-   "poster": "assets/studio/thumbs/ANIMATION_TEST/03_STORYBOARD/frames/f0585_S6_map_glint_push_24.38s.webp",
-   "thumb": "assets/studio/thumbs/ANIMATION_TEST/03_STORYBOARD/frames/f0585_S6_map_glint_push_24.38s.webp",
-   "big": "assets/studio/thumbs/ANIMATION_TEST/03_STORYBOARD/frames/f0585_S6_map_glint_push_24.38s@2x.webp",
-   "duration": 28.0,
-   "fps": 24.0,
-   "w": 1920,
-   "h": 1080,
-   "bytes": 34046675,
-   "sub": "Wersja wyciszona",
-   "origPublished": false
-  },
-  {
-   "id": "d75be939c726",
-   "title": "The Second Map — Stadion · Silent Cut",
-   "desc": "Silent version of Test 03.",
-   "category": "CINEMATIC",
-   "featured": false,
-   "heroRank": null,
-   "year": "2026",
-   "path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24_silent.mp4",
-   "poster": "assets/studio/thumbs/ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/poster_stadion_druga_mapa.webp",
-   "thumb": "assets/studio/thumbs/ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/poster_stadion_druga_mapa.webp",
-   "big": "assets/studio/thumbs/ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/poster_stadion_druga_mapa@2x.webp",
-   "duration": 28.0,
-   "fps": 24.0,
-   "w": 1920,
-   "h": 1080,
-   "bytes": 29785396,
-   "sub": "Wersja wyciszona",
-   "origPublished": false
-  },
-  {
-   "id": "8dd18e6cb097",
-   "title": "Night Tram Four — Silent Cut",
-   "desc": "Silent version of Test 04.",
-   "category": "CINEMATIC",
-   "featured": false,
-   "heroRank": null,
-   "year": "2026",
-   "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4",
-   "poster": "assets/studio/thumbs/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/poster_nocny_tramwaj.webp",
-   "thumb": "assets/studio/thumbs/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/poster_nocny_tramwaj.webp",
-   "big": "assets/studio/thumbs/ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/poster_nocny_tramwaj@2x.webp",
-   "duration": 28.0,
-   "fps": 24.0,
-   "w": 1920,
-   "h": 1080,
-   "bytes": 23278293,
-   "sub": "Wersja wyciszona",
-   "origPublished": false
-  },
-  {
-   "id": "f41a23abf6f8",
-   "title": "Warsaw in Light — Silent Cut",
-   "desc": "Silent version of Test 05.",
-   "category": "CINEMATIC",
-   "featured": false,
-   "heroRank": null,
-   "year": "2026",
-   "path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24_silent.mp4",
-   "poster": "assets/studio/thumbs/ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/poster_warszawa_w_swietle.webp",
-   "thumb": "assets/studio/thumbs/ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/poster_warszawa_w_swietle.webp",
-   "big": "assets/studio/thumbs/ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/poster_warszawa_w_swietle@2x.webp",
-   "duration": 28.0,
-   "fps": 24.0,
-   "w": 1920,
-   "h": 1080,
-   "bytes": 21983401,
-   "sub": "Wersja wyciszona",
-   "origPublished": false
-  },
-  {
    "id": "772991e6a2b8",
    "title": "Act One · Night Tram Four — Final Render",
    "desc": "Delivery copy of the night tram sequence for Act One, rendered from the same 1080p24 master.",
@@ -342,26 +262,6 @@
    "bytes": 1414182,
    "sub": "Test animacji",
    "origPublished": true
-  },
-  {
-   "id": "474c4ecb1204",
-   "title": "The Unmapped Bridge — Silent Cut",
-   "desc": "Silent version of the bridge teaser.",
-   "category": "TEASERS",
-   "featured": false,
-   "heroRank": null,
-   "year": "2026",
-   "path": "ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1080p24_silent.mp4",
-   "poster": "assets/studio/thumbs/assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.webp",
-   "thumb": "assets/studio/thumbs/assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.webp",
-   "big": "assets/studio/thumbs/assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge@2x.webp",
-   "duration": 6.0,
-   "fps": 24.0,
-   "w": 1920,
-   "h": 1080,
-   "bytes": 1409471,
-   "sub": "Wersja wyciszona",
-   "origPublished": false
   },
   {
    "id": "c0fee45d3a8e",
