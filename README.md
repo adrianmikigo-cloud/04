@@ -15,6 +15,7 @@ history — and that someone has been erasing parts of it for seventy years.
 | Visual catalog & slider (new graphics) | https://adrianmikigo-cloud.github.io/04/catalog.html |
 | Interactive illustrated book (PL, 42 spreads / 84 pages) | https://adrianmikigo-cloud.github.io/04/book/ |
 | FLOW — trailer room: 28 cuts incl. the 10 `flow/` clips (8 themes × 8 layouts, static-first) | https://adrianmikigo-cloud.github.io/04/flow/ |
+| CITY REBORN — AI reconstruction of war-damaged cities (3 variants + ORIGINAL/RESTORED) | https://adrianmikigo-cloud.github.io/04/city-reborn/ |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -29,6 +30,12 @@ WARSAW-FIVE/
 ├── catalog.html                  # auto-synced slider, dedicated videos section & visual catalog
 ├── video.html                    # dedicated video library and player (all branch videos)
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
+├── city-reborn/                  # CITY REBORN: archival photo → historical / modern / future reconstruction
+│   ├── index.html                # archive + ORIGINAL/RESTORED comparison + upload (bridge) + downloads
+│   ├── data/plates.json          # source of truth: cities, districts, plates, provenance (tools/city_reborn.py)
+│   ├── data/catalog.json         # derived: dimensions, hashes, counts — what the app loads
+│   ├── source/<city>/<district>/ # the archival photographs (reference only, never the subject)
+│   └── restored/<plate>/         # {historical,modern,future}.png + provenance
 ├── flow/                         # FLOW trailer room: 28 cuts (18 showcase films + 10 flow/ clips), 8 themes × 8 layouts
 │   ├── index.html                # server-rendered catalogue (works without JS) + inlined data (tools/build_flow_page.py)
 │   ├── flow.json                 # catalogue data — titles, posters, categories (tools/build_flow_manifest.py)
@@ -494,6 +501,27 @@ To refresh locally:
 ```bash
 python3 tools/build_media.py
 ```
+
+### CITY REBORN — rebuilding war-damaged cities
+
+`city-reborn/` turns an archival photograph of a destroyed city into three reconstructions of
+*the same place*: historical, modern and future. The photograph is the reference — the framing,
+street axis, building masses and landmarks stay put; only the damage is repaired.
+
+```bash
+python3 tools/city_reborn.py doctor                       # which model (if any) is connected
+python3 tools/city_reborn.py ingest ~/photo.jpg --city warsaw --district srodmiescie --date 1945
+python3 tools/city_reborn.py prompts <plate-id>           # exactly what goes to the model
+python3 tools/city_reborn.py generate <plate-id> --variant all
+python3 tools/city_reborn.py publish                      # rebuild data/catalog.json
+```
+
+Generation needs a key — `GEMINI_API_KEY`, `OPENAI_API_KEY` or a ComfyUI workflow; without one the
+command refuses with exit code 3 and prints the configuration, so nothing is ever filled with stock
+imagery. For the browser workflow (upload, assign, generate) run the local bridge:
+`python3 tools/city_reborn_server.py` → `http://127.0.0.1:8765/city-reborn/`. The static Pages build
+stays read-only: gallery, comparison and downloads, with the exact CLI command shown for uploads.
+Details, data model and limits: [`city-reborn/README.md`](city-reborn/README.md).
 
 ### Adding FLOW clips
 

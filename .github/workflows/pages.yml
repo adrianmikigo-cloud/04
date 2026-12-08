@@ -38,6 +38,11 @@ jobs:
         run: |
           python3 tools/build_flow_manifest.py
           python3 tools/build_flow_page.py
+      - name: Publish CITY REBORN catalogue
+        # Measures every plate, rebuilds city-reborn/data/catalog.json and keeps
+        # all city-reborn PNGs on the Pages allow-list (build_pages_artifact.py
+        # skips unlisted PNGs).
+        run: python3 tools/city_reborn.py publish
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare Pages artifact

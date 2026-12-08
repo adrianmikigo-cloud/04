@@ -1,0 +1,145 @@
+/**
+ * CITY REBORN — end-to-end smoke test (jsdom).
+ *   node tests/city-reborn.mjs [baseUrl]
+ *
+ * Checks the archive a visitor gets on GitHub Pages: catalogue integrity,
+ * every file reachable, the grid, the ORIGINAL/RESTORED comparison, variant
+ * switching, downloads, filters, language switch and archive mode (no bridge).
+ *
+ * Exit code 0 = all checks passed.
+ */
+import { JSDOM, VirtualConsole } from 'jsdom';
+
+const BASE = (process.argv[2] || 'http://127.0.0.1:4321/city-reborn/').replace(/\/?$/, '/');
+
+let pass = 0; const fails = [];
+const check = (name, cond, detail = '') => {
+  if (cond) pass++;
+  else fails.push(name + (detail ? ' — ' + detail : ''));
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const html = await (await fetch(BASE)).text();
+const appJs = await (await fetch(BASE + 'app.js')).text();
+const catalog = await (await fetch(BASE + 'data/catalog.json')).json();
+
+/* ── catalogue integrity ─────────────────────────────────────── */
+check('catalogue has plates', catalog.plates.length > 0);
+check('every plate declares three variants',
+  catalog.plates.every((p) => p.variants.length === 3 && p.variants.map((v) => v.key).join() === 'historical,modern,future'));
+check('source metadata is measured', catalog.plates.every((p) => p.sourceMeta.width > 0 && p.sourceMeta.aspect > 0));
+check('source hash is a sha256',
+  catalog.plates.every((p) => /^[0-9a-f]{64}$/.test(p.sourceMeta.sha256)));
+
+const missing = [];
+for (const plate of catalog.plates) {
+  for (const rel of [plate.source, ...plate.variants.filter((v) => v.file).map((v) => v.file)]) {
+    const res = await fetch(new URL('../' + rel, BASE), { method: 'HEAD' });
+    if (!res.ok) missing.push(`${rel} (${res.status})`);
+  }
+}
+check('every source and restoration is reachable', missing.length === 0, missing.slice(0, 4).join(', '));
+
+// Is a generation bridge answering on this origin?
+let bridge = null;
+try {
+  const res = await fetch(new URL('/api/health', BASE));
+  if (res.ok) bridge = await res.json();
+} catch { /* archive mode */ }
+
+const ready = catalog.plates.reduce((n, p) => n + p.ready, 0);
+check('at least one restoration is ready', ready > 0, `${ready}`);
+check('restorations keep the source aspect (±6%)',
+  catalog.plates.every((p) => p.variants.every((v) => !v.meta || Math.abs(v.meta.aspect / p.sourceMeta.aspect - 1) < 0.06)));
+
+/* ── the page ────────────────────────────────────────────────── */
+const errors = [];
+const vc = new VirtualConsole();
+vc.on('jsdomError', (e) => errors.push(String(e.message)));
+
+const dom = new JSDOM(html, { url: BASE, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
+const { window } = dom;
+window.fetch = (input, init) => fetch(new URL(String(input), BASE), init);
+window.scrollTo = () => {};
+globalThis.window = window;
+window.eval(appJs);
+
+for (let i = 0; i < 40 && window.document.querySelectorAll('#grid .card').length === 0; i++) await sleep(100);
+const doc = window.document;
+for (let i = 0; i < 40 && doc.getElementById('status').dataset.state === 'checking'; i++) await sleep(100);
+
+check('grid renders every plate', doc.querySelectorAll('#grid .card').length === catalog.plates.length,
+  `${doc.querySelectorAll('#grid .card').length} of ${catalog.plates.length}`);
+check('card shows the variant counter', /\d\/3/.test(doc.querySelector('.card .card-badge')?.textContent || ''));
+const status = doc.getElementById('status');
+if (bridge) {
+  const expected = (bridge.providers || []).length ? 'online' : 'nokey';
+  check('bridge mode is announced', status.dataset.state === expected, `${status.dataset.state} ≠ ${expected}`);
+  check('bridge reports its providers', Array.isArray(bridge.providers));
+  check('generation is gated on a configured model',
+    (bridge.providers || []).length > 0 || /klucz|key/i.test(doc.getElementById('dropHint').textContent));
+} else {
+  check('archive mode is announced without a bridge',
+    status.dataset.state === 'offline' && /archiwum|archive/i.test(status.textContent));
+  check('upload is disabled without the bridge', doc.getElementById('ingest').disabled === true);
+  check('upload hint explains the bridge', /city_reborn_server|mostk|bridge/i.test(doc.getElementById('dropHint').textContent));
+}
+
+/* detail */
+doc.querySelector('#grid .card').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(120);
+const plate = catalog.plates[0];
+const firstVariant = plate.variants[0];
+check('detail opens', doc.getElementById('detail').classList.contains('open'));
+check('detail title matches the plate', doc.getElementById('dTitle').textContent === (plate.title.pl || plate.title.en));
+check('comparison shows the restoration over the original',
+  doc.getElementById('cmpBase').getAttribute('src').endsWith(firstVariant.file.split('/').pop()) &&
+  doc.getElementById('cmpSource').getAttribute('src').endsWith(plate.source.split('/').pop()));
+check('three variant tabs', doc.querySelectorAll('#variants .variant').length === 3);
+check('first variant is selected', doc.querySelector('#variants .variant')?.getAttribute('aria-selected') === 'true');
+check('download link points at the restoration',
+  doc.getElementById('dDownload').getAttribute('href')?.includes(`/${firstVariant.file.split('/').pop()}`) === true &&
+  doc.getElementById('dDownload').hasAttribute('download'));
+check('metadata lists the model', /image-to-image|gemini|openai|comfyui/i.test(doc.getElementById('dMeta').textContent));
+check('prompt is recorded', (doc.getElementById('dPrompt').textContent || '').length > 80);
+
+/* compare keyboard + variant switch */
+const cmp = doc.getElementById('cmp');
+const before = Number(cmp.getAttribute('aria-valuenow'));
+cmp.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+check('compare handle reacts to the keyboard', Number(cmp.getAttribute('aria-valuenow')) > before);
+
+const modern = plate.variants[1];
+doc.querySelectorAll('#variants .variant')[1].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(80);
+check('variant switch swaps the restoration',
+  doc.getElementById('cmpBase').getAttribute('src').includes(modern.file.split('/').pop()) &&
+  doc.getElementById('dDownload').getAttribute('href').includes(modern.file.split('/').pop()));
+check('keyboard 3 selects the third variant', (() => {
+  doc.dispatchEvent(new window.KeyboardEvent('keydown', { key: '3', bubbles: true }));
+  return doc.querySelectorAll('#variants .variant')[2].getAttribute('aria-selected') === 'true';
+})());
+
+/* filters + language */
+doc.getElementById('back').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(60);
+check('detail closes', !doc.getElementById('detail').classList.contains('open'));
+const search = doc.getElementById('search');
+search.value = 'zzz-nie-ma-takiej';
+search.dispatchEvent(new window.Event('input', { bubbles: true }));
+check('empty state for a miss', !doc.getElementById('empty').hidden && doc.querySelectorAll('#grid .card').length === 0);
+search.value = '';
+search.dispatchEvent(new window.Event('input', { bubbles: true }));
+check('clearing the search restores the grid', doc.querySelectorAll('#grid .card').length === catalog.plates.length);
+
+const plTitle = doc.querySelector('.hero h1').textContent;
+doc.getElementById('lang').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(60);
+check('language switch changes the copy',
+  doc.documentElement.lang === 'en' && doc.querySelector('.hero h1').textContent !== plTitle);
+
+check('no javascript errors', errors.length === 0, errors.slice(0, 2).join(' | '));
+
+console.log(`\ncity-reborn e2e: ${pass} passed, ${fails.length} failed`);
+if (fails.length) { console.log('FAILURES:\n - ' + fails.join('\n - ')); process.exit(1); }
+process.exit(0);
