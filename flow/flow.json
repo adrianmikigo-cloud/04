@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T18:06:39Z",
+ "generated": "2026-12-08T18:56:57Z",
  "project": "FLOW — Cinematic Trailer Showcase · WARSAW FIVE",
  "hero": [
   "0689774ccc25",
@@ -620,7 +620,7 @@
   {
    "id": "flow-Trailer_transition_camera_movement_Cinematic_trailer_transition_merged",
    "title": "Trailer Transition — Camera Movement + Cinematic Trailer — Transition",
-   "desc": "Joined cut: the camera-movement clip followed by the cinematic transition; the second frame of the second source clip is removed. The source clips are unchanged.",
+   "desc": "Joined cut: the camera-movement clip followed by the city-road opening of the cinematic transition; cut before the boxing scene. The source clips are unchanged.",
    "category": "FLOW CLIPS",
    "featured": false,
    "heroRank": null,
@@ -629,11 +629,11 @@
    "poster": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.jpg",
    "thumb": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.jpg",
    "big": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.jpg",
-   "duration": 12.0,
+   "duration": 9.25,
    "fps": 24.0,
    "w": 1280,
    "h": 720,
-   "bytes": 5226855,
+   "bytes": 3635046,
    "sub": "Przejście trailera — ruch kamery + Kinowy trailer — przejście",
    "origPublished": true,
    "titlePl": "Przejście trailera — ruch kamery + Kinowy trailer — przejście"
