@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""WARSAW MAP — kontrola integralności site'u przed publikacją.
+
+Jeden checker zamiast pięciu ręcznych sporów. Sprawdza rzeczy, które do tej
+pory wykrywaliśmy dopiero po deployu (albo wcale):
+
+  1. manifesty  — każdy `src`/`poster` z `media-manifest.json` istnieje na dysku
+  2. podpisy    — wpisy w `captions.json` wskazują na istniejące pliki;
+                  kadry sceny bez podpisu są zgłaszane jako ostrzeżenie
+  3. allow-lista— każdy wpis `tools/pages-keep-png.txt` istnieje na dysku
+  4. linki      — lokalne `href`/`src` w HTML prowadzą do istniejących plików
+  5. budżet     — szacowany rozmiar artefaktu Pages (limit 1 GiB)
+  6. sieroty    — opublikowane strony, do których nikt nie linkuje
+
+    python3 tools/check_site.py            # pełny raport
+    python3 tools/check_site.py --quiet    # tylko problemy
+    python3 tools/check_site.py --json     # maszyna
+
+Kod wyjścia 0 = bez błędów (ostrzeżenia nie blokują deployu). Nie-zero = błąd,
+który trzeba naprawić przed publikacją.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGES_LIMIT = 1024 * 1024 * 1024          # 1 GiB — budżet artefaktu GitHub Pages
+BUDGET_WARN = 0.90                        # powyżej 90% ostrzegamy
+
+SKIP_DIRS = {".git", ".pages-out", "node_modules", ".venv", "__pycache__"}
+DROP_DIR_NAMES = {"used_masters"}          # jak w build_pages_artifact.py
+ALLOW_LIST = os.path.join("tools", "pages-keep-png.txt")
+
+REF_RE = re.compile(r"""(?:href|src|poster|data-src)=["']([^"']+)["']""", re.I)
+
+
+def _p(rel):
+    return os.path.join(ROOT, rel)
+
+
+def _read_json(rel, default=None):
+    try:
+        with open(_p(rel), encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return default
+
+
+def _walk_html():
+    for root, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for name in files:
+            if name.lower().endswith(".html"):
+                yield os.path.join(root, name)
+
+
+def _rel(path):
+    return os.path.relpath(path, ROOT).replace(os.sep, "/")
+
+
+# ── 1. manifesty ───────────────────────────────────────────────────────────
+def check_manifests(report):
+    data = _read_json("assets/data/media-manifest.json")
+    if data is None:
+        report.error("assets/data/media-manifest.json — brak pliku (uruchom tools/build_media.py)")
+        return
+    srcs = set()
+    for act in (data.get("acts") or {}).values():
+        for im in act.get("images") or []:
+            if im.get("src"):
+                srcs.add(im["src"])
+        for vid in act.get("videos") or []:
+            if vid.get("src"):
+                srcs.add(vid["src"])
+            if vid.get("poster"):
+                srcs.add(vid["poster"])
+    for im in data.get("latest") or []:
+        if im.get("src"):
+            srcs.add(im["src"])
+    for sc in (data.get("scenes") or {}).values():
+        for im in sc.get("images") or []:
+            if im.get("src"):
+                srcs.add(im["src"])
+
+    missing = sorted(s for s in srcs if not os.path.isfile(_p(s)))
+    report.check("manifesty", len(srcs), missing,
+                 "ścieżek z manifestu nie istnieje na dysku")
+
+
+# ── 2. podpisy ─────────────────────────────────────────────────────────────
+def check_captions(report):
+    total = 0
+    missing_keys = []
+    uncaptioned = []
+    for root, dirs, files in os.walk(_p("assets/media/acts")):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        cap = os.path.join(root, "captions.json")
+        if not os.path.isfile(cap):
+            continue
+        try:
+            data = json.load(open(cap, encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            report.error(f"{_rel(cap)} — nieprawidłowy JSON ({exc})")
+            continue
+        total += len(data)
+        for key, val in data.items():
+            path = os.path.join(root, key)
+            if not os.path.isfile(path):
+                # klucz może być bez rozszerzenia (starsze wpisy) — dopuszczaj
+                # dopasowanie po prefiksie, zgłoś dopiero gdy nie ma nic
+                stem = os.path.splitext(key)[0]
+                if not any(f.startswith(stem + ".") for f in files):
+                    missing_keys.append(f"{_rel(cap)} → {key}")
+            elif isinstance(val, dict):
+                for field in ("title", "title_pl", "note", "note_pl"):
+                    if not val.get(field):
+                        report.warn(f"{_rel(cap)} → {key}: brak pola `{field}`")
+        for name in files:
+            if name.lower().endswith(".png") and name not in data:
+                uncaptioned.append(f"{_rel(os.path.join(root, name))}")
+    report.check("podpisy", total, missing_keys, "wpisów podpisów wskazuje na brakujący plik")
+    for item in sorted(uncaptioned):
+        report.warn(f"kadr bez podpisu: {item}")
+
+
+# ── 3. allow-lista ─────────────────────────────────────────────────────────
+def load_allow_list():
+    keep = set()
+    try:
+        with open(_p(ALLOW_LIST), encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    keep.add(line)
+    except FileNotFoundError:
+        return None
+    return keep
+
+
+def check_allow_list(report):
+    keep = load_allow_list()
+    if keep is None:
+        report.error(f"{ALLOW_LIST} — brak pliku; Pages opublikuje pusty zestaw PNG")
+        return set()
+    missing = sorted(k for k in keep if not os.path.isfile(_p(k)))
+    report.check("allow-lista", len(keep), missing, "wpisów allow-listy nie istnieje na dysku")
+    return keep
+
+
+# ── 4. linki ───────────────────────────────────────────────────────────────
+def check_links(report):
+    pages = list(_walk_html())
+    broken = []
+    scanned = 0
+    for page in pages:
+        try:
+            html = open(page, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        base = os.path.dirname(page)
+        for ref in REF_RE.findall(html):
+            ref = ref.strip()
+            if not ref or ref.startswith(("#", "data:", "javascript:", "mailto:", "tel:")):
+                continue
+            if "${" in ref or "{{" in ref:
+                continue                      # szablon JS, nie literał
+            parts = urlsplit(ref)
+            if parts.scheme or parts.netloc:
+                continue                      # zewnętrzny / bezwzględny URL
+            path = unquote(parts.path)
+            if not path:
+                continue
+            target = os.path.normpath(os.path.join(base, path))
+            if path.endswith("/") and os.path.isdir(target):
+                target = os.path.join(target, "index.html")
+            scanned += 1
+            if not os.path.exists(target):
+                broken.append(f"{_rel(page)} → {ref}")
+    report.check("linki", scanned, broken, "martwych lokalnych linków w HTML")
+
+
+# ── 5. budżet ──────────────────────────────────────────────────────────────
+def estimate_pages_bytes(keep):
+    """Odtwarza reguły build_pages_artifact.py, bez budowania .pages-out."""
+    total = 0
+    for root, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and d not in DROP_DIR_NAMES]
+        for name in files:
+            rel = os.path.relpath(os.path.join(root, name), ROOT).replace(os.sep, "/")
+            if name.lower().endswith(".png") and rel not in keep:
+                continue
+            if name.lower().endswith(".mp4") and "_silent" in rel:
+                continue
+            try:
+                total += os.path.getsize(os.path.join(root, name))
+            except OSError:
+                pass
+    return total
+
+
+def check_budget(report, keep):
+    size = estimate_pages_bytes(keep)
+    pct = size / PAGES_LIMIT if PAGES_LIMIT else 0
+    label = f"{size / 1048576:.0f} MB / 1 GiB ({pct:.0%})"
+    if pct >= 1.0:
+        report.error(f"budżet Pages przekroczony: {label} — deploy się nie uda")
+    elif pct >= BUDGET_WARN:
+        report.warn(f"budżet Pages blisko limitu: {label}")
+    else:
+        report.ok("budżet", label)
+    return size
+
+
+# ── 6. sieroty ─────────────────────────────────────────────────────────────
+def check_orphans(report):
+    nav = _read_json("assets/data/nav.json", {"modules": []})
+    linked = {m.get("href", "") for m in nav.get("modules", [])}
+    for page in _walk_html():
+        try:
+            html = open(page, encoding="utf-8", errors="ignore").read()
+        except OSError:
+            continue
+        base = os.path.dirname(page)
+        for ref in REF_RE.findall(html):
+            ref = ref.strip()
+            if ref.startswith(("#", "data:", "javascript:", "mailto:", "tel:")):
+                continue
+            parts = urlsplit(ref)
+            if parts.scheme or parts.netloc:
+                continue
+            target = os.path.normpath(os.path.join(base, unquote(parts.path)))
+            if parts.path.endswith("/") and os.path.isdir(target):
+                target = os.path.join(target, "index.html")
+            linked.add(os.path.relpath(target, ROOT).replace(os.sep, "/"))
+
+    orphans = []
+    for page in _walk_html():
+        rel = _rel(page)
+        if rel not in linked:
+            orphans.append(rel)
+    report.check("sieroty", 0, sorted(orphans),
+                 "opublikowanych stron bez żadnego linku prowadzącego do nich",
+                 warn_only=True)
+
+
+class Report:
+    def __init__(self, quiet=False, as_json=False):
+        self.quiet = quiet
+        self.as_json = as_json
+        self.errors, self.warnings, self.passed = [], [], 0
+
+    def ok(self, name, detail=""):
+        self.passed += 1
+        if not self.quiet:
+            print(f"  ✓ {name:<12} {detail}")
+
+    def warn(self, msg):
+        self.warnings.append(msg)
+        if not self.quiet:
+            print(f"  ! {msg}")
+
+    def error(self, msg):
+        self.errors.append(msg)
+        print(f"  ✗ {msg}")
+
+    def check(self, name, count, problems, what, warn_only=False):
+        if not problems:
+            self.ok(name, f"{count} OK")
+            return
+        msg = f"{len(problems)} {what}:"
+        if warn_only:
+            self.warnings.append(msg)
+            for item in problems[:8]:
+                self.warnings.append(f"    {item}")
+            if not self.quiet:
+                print(f"  ! {name:<12} {msg}")
+                for item in problems[:8]:
+                    print(f"      {item}")
+                if len(problems) > 8:
+                    print(f"      … i {len(problems) - 8} kolejnych")
+        else:
+            self.errors.append(msg)
+            print(f"  ✗ {name:<12} {msg}")
+            for item in problems[:8]:
+                print(f"      {item}")
+            if len(problems) > 8:
+                print(f"      … i {len(problems) - 8} kolejnych")
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="check_site",
+                                 description="Kontrola integralności site'a WARSAW MAP.")
+    ap.add_argument("--quiet", action="store_true", help="tylko problemy")
+    ap.add_argument("--json", action="store_true", help="raport jako JSON")
+    args = ap.parse_args()
+
+    report = Report(quiet=args.quiet, as_json=args.json)
+    if not args.quiet and not args.json:
+        print("WARSAW MAP — kontrola integralności\n")
+
+    keep = check_allow_list(report)
+    check_manifests(report)
+    check_captions(report)
+    check_links(report)
+    if keep:
+        check_budget(report, keep)
+    check_orphans(report)
+
+    if args.json:
+        print(json.dumps({
+            "errors": report.errors,
+            "warnings": report.warnings,
+            "checksPassed": report.passed,
+        }, ensure_ascii=False, indent=2))
+    elif not args.quiet:
+        print("\n" + "─" * 62)
+        print(f"sprawdzenia OK: {report.passed}   ostrzeżenia: {len(report.warnings)}   "
+              f"błędy: {len(report.errors)}")
+        if report.errors:
+            print("Napraw błędy powyżej — one blokują publikację.")
+
+    return 1 if report.errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
