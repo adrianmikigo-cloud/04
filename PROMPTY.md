@@ -24,6 +24,7 @@ Wersja online: https://adrianmikigo-cloud.github.io/04/PROMPTY.md
   - [B2. Final Lock postaci — „Tusz 3D” (Ink-3D) i Biblia Zosi](#b2)
   - [B3. Kluczowe pułapki promptowe wykryte w QC (nie powtarzać błędów)](#b3)
   - [B4. Overlay logo na gotowym wideo / logo sting](#b4)
+  - [B5. Google Flow / Veo — „Frames to Video” (prompt przejścia + zasady)](#b5)
 - [C. Briefy historyczne użytkownika (źródła promptów)](#c)
 - [D. Dziennik zmian rejestru](#d)
 
@@ -179,6 +180,51 @@ Wg WORKFLOW.md §8a: nałóż zatwierdzone logo Styl #02 RGBA (assets/media/logo
 
 ---
 
+<a id="b5"></a>
+
+### B5. Google Flow / Veo — „Frames to Video” (prompt przejścia + zasady)
+
+Tryb: **Frames to Video** (Veo 3.1), 16:9, 8 s. IMAGE 1 = pierwsza klatka, IMAGE 2 = ostatnia klatka.
+Prompt opisuje **ruch między klatkami**, a nie wygląd klatek — wygląd narzucają referencje.
+Poprawiona wersja briefu użytkownika (*„popraw ten prompt dla Google Flow”*, 2026-12-08):
+
+```text
+GOOGLE FLOW · Frames to Video · Veo 3.1 · 16:9 · 8 s
+
+Start frame: IMAGE 1. End frame: IMAGE 2.
+
+One continuous take, a single unbroken camera move from the first frame to the last.
+
+Camera: a slow dolly forward at walking pace, lens height at chest level, 35 mm, a faint handheld drift. The move never stops and never cuts; it decelerates over the final second and settles into IMAGE 2, holding that composition for the last half-second.
+
+Transition: as the camera advances, thin topographic contour lines rise through the ground and the facades like ink through wet paper, catch the light, then dissolve. The dissolve is carried by a soft bloom of light and a brief thickening of fog at the midpoint, so the two places read as one continuous space rather than two shots joined.
+
+Light and grade: natural directional light consistent with both reference frames, deep shadow, warm highlights, cool shadow tones, fine film grain, gentle halation on the brightest windows. Photoreal high-end documentary cinematography.
+
+Physics: people, vehicles and architecture keep their true proportions, scale and weight throughout; only the contour overlay and the fog move unrealistically.
+
+Audio: low city hum, distant traffic, a soft orchestral pad swelling through the dissolve, no narration, no dialogue, no percussion.
+
+The frame stays free of lettering, numbers and signage from first frame to last — only the shapes, materials and light of the two reference images.
+```
+
+**Zasady poprawki (dlaczego tak):**
+- **Jeden efekt przejścia zamiast menu.** Oryginalny brief wymieniał 8 urządzeń naraz (linie map, kontury, markery, współrzędne, overlaye, dissolve, mgła, particles) — model uśrednia listę i wychodzi „mush”. Wybieramy jedno i trzymamy się go.
+- **Zero negacji.** „No text”, „no random scene cuts”, „do not distort” Veo często ignoruje albo odwraca (nazwane → renderowane). Zamieniamy na stwierdzenia pozytywne: *„the frame stays free of lettering”*, *„one continuous take”*.
+- **Bez słów przywołujących tekst.** „Coordinates”, „location markers”, „map labels”, „signage” generują napisy i cyfry — a w kadrach obowiązuje zakaz tekstu.
+- **Kamera opisana konkretnie** (wysokość, ogniskowa, tempo, jeden ruch), bo „subtle cinematic zoom and depth” daje losowy ruch.
+- **Krócej.** ~200 słów zamiast ~600 — długi prompt rozmywa priorytety; wygląd i tak niosą referencje.
+- **Dźwięk opisany wprost** — Veo 3 generuje audio, więc warto go zadysponować zamiast zostawiać przypadkowi.
+
+**Zamienniki przejścia (podmień akapit `Transition`):**
+- *„A soft bloom of light and a sheet of drifting fog carry the dissolve; the architecture of IMAGE 2 emerges through the light.”* — najbezpieczniejszy, zero nakładek.
+- *„The dissolve is matched on a shared vertical — a mast, a pylon, a chimney — which stays fixed while the space around it changes.”* — match-cut na wspólnym elemencie.
+- *„Rain sheets across the lens; the drops clear to reveal IMAGE 2.”* — wilgotne, miejskie.
+
+**Wariant dla kadrów „Arcane oil”** (np. `a01-e01-s01-24` → `a01-e01-s01-25`): zamień akapit `Light and grade` na *„Oil-painted Arcane / Fortiche animation style, visible brushstrokes, deep shadows, volumetric light, painterly reflected light, fine film grain. Painterly cinematic animation, not photoreal.”* — reszta bez zmian.
+
+---
+
 <a id="c"></a>
 
 ## C. Briefy historyczne użytkownika (źródła promptów)
@@ -214,3 +260,4 @@ Przy kolejnych publikacjach sprawdź zawartość gałęzi, manifesty, katalog, s
 > „strona zmienia nazwe na warsaw map, wstawiaj logo glowne na przezorczu gdzie to mozliwe”
 
 Nazwa strony i projektu to **WARSAW MAP**. Używaj zatwierdzonego przezroczystego logo `assets/media/logos/logo-en-02c-spire-transparent.png`; nie zmieniaj historycznych filmów ani ilustracji z wcześniejszą nazwą.
+| 2026-12-08 | [#138](https://github.com/adrianmikigo-cloud/04/pull/138) | **B5** — prompt Google Flow / Veo „Frames to Video” (poprawiona wersja briefu: jeden efekt przejścia, zero negacji, konkretne parametry kamery i dźwięku) + zamienniki przejścia i wariant dla kadrów „Arcane oil”. |
