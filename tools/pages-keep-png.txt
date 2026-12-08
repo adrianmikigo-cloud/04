@@ -157,9 +157,4 @@ assets/media/logos/logo-pl-08-sketchbook-ink.png
 assets/media/logos/logo-pl-09-transit-nodes.png
 assets/media/logos/logo-pl-10-archive-stamp.png
 universal-website-modifier/thumbnail.png
-
-# ── CITY REBORN — maintained by tools/city_reborn.py publish ──
-city-reborn/restored/warsaw-1945-street-01/future.png
-city-reborn/restored/warsaw-1945-street-01/historical.png
-city-reborn/restored/warsaw-1945-street-01/modern.png
-city-reborn/source/warsaw/inne/warsaw-1945-street-01.png
+wallpapers_arcane_oil/LOGO_TRANSPARENT.png
