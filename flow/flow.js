@@ -140,7 +140,7 @@ function updateCount() {
   const n = visibleItems().length;
   $('#catCount').textContent = `${n} ${n === 1 ? 'FILM' : 'FILMS'}`;
 }
-const CATEGORIES_FOR_CHIPS = ['MAIN TRAILERS', 'CINEMATIC', 'ANIMATION', 'GAME TRAILERS', 'SHORT FILMS', 'TEASERS', 'INTRO / OUTRO', 'EXPERIMENTAL'];
+const CATEGORIES_FOR_CHIPS = ['MAIN TRAILERS', 'CINEMATIC', 'ANIMATION', 'GAME TRAILERS', 'SHORT FILMS', 'TEASERS', 'INTRO / OUTRO', 'FLOW CLIPS', 'EXPERIMENTAL'];
 
 /* ─────────────────────────────────────────────
    CARD BUILDERS
@@ -334,7 +334,7 @@ function layoutGallery(track, index, count) {
 
 function wireStage(stage, list) {
   // card / poster clicks → player
-  $$('[data-open]', stage).forEach(el => el.addEventListener('click', () => openPlayer(el.dataset.open)));
+  $$('[data-open]', stage).forEach(el => el.addEventListener('click', e => { e.preventDefault(); openPlayer(el.dataset.open); }));
   // fullscreen slider
   const fs = $('.l-fullslider', stage);
   if (fs) {
@@ -544,15 +544,40 @@ function bindToggle(id, key, initial, apply) {
 /* ─────────────────────────────────────────────
    BOOT
 ───────────────────────────────────────────── */
+function inlineCatalog() {
+  // The build inlines the catalogue so the page renders without a network
+  // round-trip (and survives a cached/blocked flow.json).
+  const el = document.getElementById('flowData');
+  if (!el) return null;
+  try { return JSON.parse(el.textContent); } catch { return null; }
+}
+
+function showBootNotice(text) {
+  // Never replace the server-rendered cards: they are the fallback.
+  let box = document.getElementById('flowNotice');
+  if (!box) {
+    box = document.createElement('p');
+    box.id = 'flowNotice';
+    box.className = 'flow-notice';
+    box.setAttribute('role', 'status');
+    const stage = $('#stage');
+    stage.parentNode.insertBefore(box, stage);
+  }
+  box.textContent = text;
+}
+
 async function boot() {
-  let data;
-  try {
-    const res = await fetch('flow.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`flow.json ${res.status}`);
-    data = await res.json();
-  } catch (err) {
-    $('#stage').innerHTML = `<div class="stage-empty"><h3>Catalog failed to load</h3><p>${escapeHtml(String(err))}. Serve this folder over HTTP (GitHub Pages does).</p></div>`;
-    return;
+  let data = inlineCatalog();
+  if (!data || !Array.isArray(data.items) || !data.items.length) {
+    try {
+      const res = await fetch('flow.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`flow.json ${res.status}`);
+      data = await res.json();
+    } catch (err) {
+      showBootNotice('Interaktywny katalog nie wystartował — poniżej statyczna lista filmów. / Interactive catalogue unavailable, showing the static list.');
+      console.warn('[FLOW] catalog unavailable:', err);
+      return;
+    }
   }
   state.items = data.items;
   state.heroIds = data.hero && data.hero.length ? data.hero : data.items.filter(i => i.featured).map(i => i.id);
@@ -582,6 +607,7 @@ async function boot() {
   }
   renderHeroChrome();
   restartHeroTimer();
+  document.documentElement.dataset.flowBooted = '1';
   $('#heroNext').addEventListener('click', () => heroNext(1, true));
   $('#heroPrev').addEventListener('click', () => heroNext(-1, true));
   $('#heroPlay').addEventListener('click', () => { const it = heroItem(); if (it) openPlayer(it.id); });

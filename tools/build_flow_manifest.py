@@ -16,6 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "assets" / "studio" / "studio-index.json"
+VIDEO_MANIFEST = ROOT / "assets" / "data" / "video-manifest.json"
 OUT = ROOT / "flow" / "flow.json"
 
 # studio-index id → (category, featured_rank or None, title_override, description)
@@ -78,8 +79,14 @@ CURATED = {
 
 CATEGORY_ORDER = [
     "MAIN TRAILERS", "CINEMATIC", "ANIMATION", "GAME TRAILERS",
-    "SHORT FILMS", "TEASERS", "INTRO / OUTRO", "EXPERIMENTAL",
+    "SHORT FILMS", "TEASERS", "INTRO / OUTRO", "FLOW CLIPS", "EXPERIMENTAL",
 ]
+
+# The published site drops every *_silent.mp4 duplicate (see
+# tools/build_pages_artifact.py), so a catalogue entry pointing at one of them
+# can never play. Those entries are filtered out instead of shipping dead links.
+def is_published(rel):
+    return not rel.endswith("_silent.mp4")
 
 
 def thumb_pair(item):
@@ -97,8 +104,12 @@ def main():
         return 1
 
     items = []
+    skipped = []
     for vid, (category, rank, title, desc) in CURATED.items():
         src = by_id[vid]
+        if not is_published(src["path"]):
+            skipped.append(src["path"])
+            continue
         path = ROOT / src["path"]
         if not path.is_file():
             print(f"ERROR: video file missing on disk: {src['path']}", file=sys.stderr)
@@ -129,6 +140,44 @@ def main():
             "origPublished": src.get("origPublished", False),
         })
 
+    # ── FLOW CLIPS — every MP4 that lives in flow/ ────────────────────────
+    # Source: the video manifest built by tools/build_video_manifest.py.
+    # Titles, Polish titles, notes, durations and posters come from there, so
+    # dropping a new clip into flow/ and rebuilding is all it takes.
+    vman = json.loads(VIDEO_MANIFEST.read_text(encoding="utf-8"))
+    flow_films = [f for f in vman.get("films", []) if f.get("category") == "flow"]
+    flow_films.sort(key=lambda f: (f.get("flowOrder") or 99, f.get("src") or ""))
+    for f in flow_films:
+        rel = f["src"]
+        if not (ROOT / rel).is_file():
+            print(f"ERROR: flow clip missing on disk: {rel}", file=sys.stderr)
+            return 1
+        poster = f.get("poster") or ""
+        if not poster or not (ROOT / poster).is_file():
+            print(f"ERROR: flow clip poster missing: {poster or '(none)'} for {rel}", file=sys.stderr)
+            return 1
+        items.append({
+            "id": f"flow-{pathlib.Path(rel).stem}",
+            "title": f.get("title") or pathlib.Path(rel).stem,
+            "desc": f.get("note") or f.get("title_pl") or "",
+            "category": "FLOW CLIPS",
+            "featured": False,
+            "heroRank": None,
+            "year": "2026",
+            "path": rel,
+            "poster": poster,
+            "thumb": poster,
+            "big": poster,
+            "duration": f.get("duration"),
+            "fps": f.get("fps"),
+            "w": f.get("width"),
+            "h": f.get("height"),
+            "bytes": f.get("bytes"),
+            "sub": f.get("title_pl") or "",
+            "origPublished": True,
+            "titlePl": f.get("title_pl") or "",
+        })
+
     cats = {c: 0 for c in CATEGORY_ORDER}
     for it in items:
         cats[it["category"]] = cats.get(it["category"], 0) + 1
@@ -143,6 +192,8 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"flow/flow.json: {len(items)} items → {OUT.relative_to(ROOT)}")
+    if skipped:
+        print(f"  skipped {len(skipped)} unpublished silent cut(s) — their files never reach the site")
     for c in CATEGORY_ORDER:
         print(f"  {c:15} {cats[c]}")
     return 0

@@ -5,7 +5,7 @@ if (!['pl','en'].includes(lang)) lang = 'pl';
 let manifest, selected;
 const text = (pl,en) => lang === 'pl' ? pl : en;
 const value = (item,key) => lang === 'pl' ? item[key+'_pl'] || item[key] : item[key] || item[key+'_pl'];
-const category = item => item.role === 'silent' ? text('WERSJA NIEMA','SILENT VERSION') : item.role === 'alt-resolution' ? text('WERSJA ALTERNATYWNA','ALTERNATE VERSION') : ({'animation-test':text('TEST ANIMACJI','ANIMATION TEST'),'logo-variant':text('WARIANT Z LOGO','LOGO VARIANT'),'source-upload':text('MATERIAŁ ŹRÓDŁOWY','SOURCE FOOTAGE')}[item.category] || text('FILM','FILM'));
+const category = item => item.role === 'silent' ? text('WERSJA NIEMA','SILENT VERSION') : item.role === 'alt-resolution' ? text('WERSJA ALTERNATYWNA','ALTERNATE VERSION') : ({'animation-test':text('TEST ANIMACJI','ANIMATION TEST'),'logo-variant':text('WARIANT Z LOGO','LOGO VARIANT'),'flow':text('KLIP FLOW','FLOW CLIP'),'source-upload':text('MATERIAŁ ŹRÓDŁOWY','SOURCE FOOTAGE')}[item.category] || text('FILM','FILM'));
 function safePath(path) { return typeof path === 'string' && !/^(?:[a-z]+:|\/\/|\/)/i.test(path) && !path.split('/').includes('..'); }
 function link(label, href, download = false) { if (!safePath(href)) return; const a = document.createElement('a'); a.textContent=label; a.href=href; if(download) a.setAttribute('download',''); $('#links').append(a); }
 function show(item, updateUrl = true) {

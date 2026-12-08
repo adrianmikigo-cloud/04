@@ -8,7 +8,8 @@ height, duration, fps, H.264 profile/level, MP4 container color flags and audio 
 - Discovers every tracked *.mp4 / *.webm / *.mov / *.m4v in the branch (git ls-files,
   with os.walk fallback outside git).
 - Groups byte-identical copies by SHA-256 (catalog drop-zone copies vs test masters).
-- Classifies each file: primary film (10), silent version, alternate resolution, catalog copy.
+- Classifies each file: primary film (10), silent version, alternate resolution, catalog copy,
+  or a FLOW clip (every MP4 dropped into flow/ — the production-flow reference reel).
 - Attaches posters, bilingual titles/notes, player/report links, loudness from verification.json.
 - Emits a branch-wide index of all HTML modules and key documents so every page can link them.
 """
@@ -125,6 +126,83 @@ TESTS = [
     },
 ]
 
+# FLOW — production-flow reference clips. Every *.mp4 in flow/ is picked up
+# automatically (source of truth: the folder itself); this table only supplies
+# bilingual copy, an explicit display order and the poster convention.
+# Poster: flow/<same-stem>.jpg (generated with any frame grabber, e.g. ffmpeg).
+FLOW_CLIPS = {
+    "Camera_transition_between_frames_c813f62d": {
+        "order": 1,
+        "title": "Camera Transition Between Frames",
+        "title_pl": "Przejście kamery między klatkami",
+        "note": "Flow study: one continuous camera move stitched between two keyframes — reference for shot-to-shot continuity.",
+        "note_pl": "Studium flow: jedno ciągłe przejście kamery między dwiema klatkami — referencja ciągłości ujęć.",
+    },
+    "Cinematic_trailer_camera_transition_201178a5": {
+        "order": 2,
+        "title": "Cinematic Trailer — Camera Transition",
+        "title_pl": "Kinowy trailer — przejście kamery",
+        "note": "Trailer-grade camera move cut for the Season 01 promo; six seconds at 24 fps.",
+        "note_pl": "Kinowe przejście kamery przygotowane do promocji sezonu 01; sześć sekund przy 24 fps.",
+    },
+    "Cinematic_trailer_transition_70ef71b0": {
+        "order": 3,
+        "title": "Cinematic Trailer — Transition",
+        "title_pl": "Kinowy trailer — przejście",
+        "note": "Light-and-shadow wipe used as a trailer beat between two plates.",
+        "note_pl": "Przejście światłem i cieniem użyte jako rytmiczne cięcie trailera między dwiema planszami.",
+    },
+    "Create_movie_trailer_animation_e5e7849a": {
+        "order": 4,
+        "title": "Movie Trailer Animation",
+        "title_pl": "Animacja trailera filmowego",
+        "note": "Ten-second trailer build: title beat, reveal and endcard timing in one continuous animation.",
+        "note_pl": "Dziesięciosekundowa animacja trailera: rytm tytułu, reveal i endcard w jednym ciągłym ujęciu.",
+    },
+    "Creating_cinematic_trailer_trans…_3bab20da": {
+        "order": 5,
+        "title": "Creating a Cinematic Trailer — Take B",
+        "title_pl": "Tworzenie kinowego trailera — wariant B",
+        "note": "Alternate ten-second cut of the trailer animation, kept for A/B comparison.",
+        "note_pl": "Alternatywne, dziesięciosekundowe cięcie animacji trailera, zachowane do porównania A/B.",
+    },
+    "Girl_and_boy_riding_tram_27b6c28c": {
+        "order": 6,
+        "title": "Girl and Boy Riding the Tram — Take A",
+        "title_pl": "Dziewczynka i chłopiec w tramwaju — wariant A",
+        "note": "Ep. 1 night tram interior: Zosia points out of the rain-streaked window while Antek holds the strap. Take A.",
+        "note_pl": "Wnętrze nocnego tramwaju (odc. 1): Zosia wskazuje coś za zaparowanym oknem, Antek trzyma się linki. Wariant A.",
+    },
+    "Girl_and_boy_riding_tram_be520d11": {
+        "order": 7,
+        "title": "Girl and Boy Riding the Tram — Take B",
+        "title_pl": "Dziewczynka i chłopiec w tramwaju — wariant B",
+        "note": "Second take of the night-tram interior beat, with a slightly wider framing and different motion timing.",
+        "note_pl": "Drugie podejście do wnętrza nocnego tramwaju — nieco szerszy kadr i inny rytm ruchu.",
+    },
+    "Trailer_transition_camera_movement_e2980830": {
+        "order": 8,
+        "title": "Trailer Transition — Camera Movement",
+        "title_pl": "Przejście trailera — ruch kamery",
+        "note": "Push-in with parallax, tested for the trailer montage.",
+        "note_pl": "Najazd z paralaksą testowany pod montaż trailera.",
+    },
+    "Train_moving_on_bridge_4d0a1deb": {
+        "order": 9,
+        "title": "Train Moving on the Bridge",
+        "title_pl": "Pociąg na moście",
+        "note": "The original bridge clip that seeded The Unmapped Bridge scene; also kept at the repository root.",
+        "note_pl": "Oryginalny klip mostu, od którego zaczęła się scena „Most, którego nie ma na mapie”; kopia leży też w katalogu głównym.",
+    },
+    "Vintage_tram_approaches_bridge_b0fee0b2": {
+        "order": 10,
+        "title": "Vintage Tram Approaches the Bridge",
+        "title_pl": "Zabytkowy tramwaj podjeżdża do mostu",
+        "note": "Night approach of the number 4 tram toward the Vistula bridge — motion reference for Animation Test 02.",
+        "note_pl": "Nocne podjeżdżanie „czwórki” do mostu nad Wisłą — referencja ruchu do Testu animacji 02.",
+    },
+}
+
 MODULES = [
     {
         "id": "home", "href": "index.html", "icon": "⌂",
@@ -135,8 +213,14 @@ MODULES = [
     {
         "id": "video", "href": "video.html", "icon": "▶",
         "title": "Video cinema — all films & clips", "title_pl": "Kino wideo — wszystkie filmy i klipy",
-        "note": "Dedicated video module: every animation test, logo variant, source upload, silent cut and alt-resolution file.",
-        "note_pl": "Osobny moduł wideo: wszystkie testy animacji, warianty z logo, surowe klipy, wersje nieme i alternatywne rozdzielczości.",
+        "note": "Dedicated video module: every animation test, logo variant, FLOW clip, source upload, silent cut and alt-resolution file.",
+        "note_pl": "Osobny moduł wideo: wszystkie testy animacji, warianty z logo, klipy FLOW, surowe klipy, wersje nieme i alternatywne rozdzielczości.",
+    },
+    {
+        "id": "flow", "href": "flow/", "icon": "≈",
+        "title": "FLOW — production clip catalog", "title_pl": "FLOW — katalog klipów produkcyjnych",
+        "note": "Every MP4 in flow/ with a same-stem poster: camera transitions, trailer cuts and tram/bridge reference motion.",
+        "note_pl": "Wszystkie pliki MP4 z flow/ z plakatem o tej samej nazwie: przejścia kamery, cięcia trailera i referencje ruchu tramwaju i mostu.",
     },
     {
         "id": "catalog", "href": "catalog.html", "icon": "▦",
@@ -225,8 +309,17 @@ def sha256_file(p: pathlib.Path) -> str:
 
 def list_tracked_videos() -> list[pathlib.Path]:
     try:
-        r = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=str(ROOT), capture_output=True, text=True, check=True)
-        paths = [ROOT / ln for ln in r.stdout.splitlines() if pathlib.Path(ln).suffix.lower() in VIDEO_EXTS]
+        # -z keeps non-ASCII names raw (git would otherwise quote them as "…\342\200\246…"),
+        # so every FLOW clip such as Creating_cinematic_trailer_trans…_3bab20da.mp4 is seen.
+        r = subprocess.run(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        paths = [ROOT / ln for ln in r.stdout.split("\0") if pathlib.Path(ln).suffix.lower() in VIDEO_EXTS]
         return sorted((p for p in paths if p.is_file()), key=rel)
     except Exception:
         out = []
@@ -381,7 +474,7 @@ def git_added_map() -> dict[str, str]:
     out: dict[str, str] = {}
     try:
         r = subprocess.run(
-            ["git", "log", "--format=@@%cI", "--name-only", "--", "*.mp4", "*.webm", "*.mov", "*.m4v"],
+            ["git", "-c", "core.quotepath=false", "log", "--format=@@%cI", "--name-only", "--", "*.mp4", "*.webm", "*.mov", "*.m4v"],
             cwd=str(ROOT), capture_output=True, text=True, check=True,
         )
         cur = ""
@@ -496,6 +589,7 @@ def build_manifest() -> dict:
         rp = rel(vp)
         pr = probes[rp]
         is_act = rp.startswith("assets/media/")
+        is_flow = rp.startswith("flow/")
         test = test_by_master.get(rp) or sha_to_master.get(pr["sha256"])
         if test is None:
             test = next((t for t in TESTS if rp.startswith(t["dir"] + "/05_RENDER/")), None)
@@ -524,6 +618,10 @@ def build_manifest() -> dict:
         elif is_act:
             role = "primary"
             category = "logo-variant" if ("logo" in stem_low or "train-bridge" in stem_low or "bug" in stem_low or "reveal" in stem_low or "endcard" in stem_low) else "act-clip"
+            canonical_of = rp
+        elif is_flow:
+            role = "primary"
+            category = "flow"
             canonical_of = rp
         else:
             role = "primary"
@@ -564,6 +662,17 @@ def build_manifest() -> dict:
                 report_url = ""
                 ver = {}
                 act, episode, scene = None, None, None
+            elif category == "flow":
+                meta = FLOW_CLIPS.get(vp.stem, {})
+                title = cap.get("title") or meta.get("title") or vp.stem.replace("_", " ")
+                title_pl = cap.get("title_pl") or meta.get("title_pl") or title
+                note = cap.get("note") or meta.get("note") or "Production-flow reference clip from flow/."
+                note_pl = cap.get("note_pl") or meta.get("note_pl") or "Klip referencyjny z folderu flow/."
+                poster = find_poster(rp)
+                player_url = ""
+                report_url = ""
+                ver = {}
+                act, episode, scene = None, None, None
             else:
                 title = cap.get("title") or vp.stem.replace("-", " ").title()
                 title_pl = cap.get("title_pl") or title
@@ -580,7 +689,10 @@ def build_manifest() -> dict:
 
         added = cap.get("added") or git_added_iso(rp)
         rec = {
-            "id": test["id"] if (test and role == "primary") else pathlib.Path(rp).stem,
+            "id": (
+                test["id"] if (test and role == "primary")
+                else (f"flow-{vp.stem}" if category == "flow" else pathlib.Path(rp).stem)
+            ),
             "src": rp,
             "role": role,
             "category": category,
@@ -617,6 +729,9 @@ def build_manifest() -> dict:
             "added": added,
             "inActDropzone": is_act,
         }
+        if category == "flow":
+            rec["flowOrder"] = FLOW_CLIPS.get(vp.stem, {}).get("order", 99)
+            rec["flow"] = True
         if test and test["test"] == 2:
             rec["silentStudy"] = True
 
@@ -638,15 +753,21 @@ def build_manifest() -> dict:
         f["silentSrc"] = next((e["src"] for e in rels if e["role"] == "silent"), "")
         f["catalogSrc"] = f["src"] if f["inActDropzone"] else next((e["src"] for e in rels if e["role"] == "catalog-copy"), "")
 
-    # Sort primary films: newest animation test first, then logo variants, then source upload
-    cat_rank = {"animation-test": 0, "logo-variant": 1, "act-clip": 2, "source-upload": 3}
-    films.sort(key=lambda f: (cat_rank.get(f["category"], 9), -(f["test"] or 0), -(int(f["src"].split("s01-")[-1][:2]) if "s01-" in f["src"] and f["src"].split("s01-")[-1][:2].isdigit() else 0)))
+    # Sort primary films: animation tests, logo variants, act clips, FLOW reel (curated order), source uploads
+    cat_rank = {"animation-test": 0, "logo-variant": 1, "act-clip": 2, "flow": 3, "source-upload": 4}
+    films.sort(key=lambda f: (
+        cat_rank.get(f["category"], 9),
+        -(f["test"] or 0),
+        f.get("flowOrder", 99),
+        -(int(f["src"].split("s01-")[-1][:2]) if "s01-" in f["src"] and f["src"].split("s01-")[-1][:2].isdigit() else 0),
+    ))
 
     counts = {
         "totalFiles": len(videos),
         "primaryFilms": len(films),
         "animationTests": sum(1 for f in films if f["category"] == "animation-test"),
         "logoVariants": sum(1 for f in films if f["category"] == "logo-variant"),
+        "flowClips": sum(1 for f in films if f["category"] == "flow"),
         "sourceUploads": sum(1 for f in films if f["category"] == "source-upload"),
         "silentVersions": sum(1 for e in extras if e["role"] == "silent"),
         "altResolutions": sum(1 for e in extras if e["role"] == "alt-resolution"),
@@ -678,7 +799,8 @@ def main() -> int:
     c = m["counts"]
     print(
         f"video manifest: {c['primaryFilms']} primary films "
-        f"({c['animationTests']} tests, {c['logoVariants']} logo variants, {c['sourceUploads']} source upload) "
+        f"({c['animationTests']} tests, {c['logoVariants']} logo variants, {c['flowClips']} FLOW clips, "
+        f"{c['sourceUploads']} source upload) "
         f"+ {c['silentVersions']} silent + {c['altResolutions']} alt-res + {c['catalogCopies']} catalog copies "
         f"= {c['totalFiles']} video files ({c['totalBytes'] / 2**20:.2f} MiB)"
     )
