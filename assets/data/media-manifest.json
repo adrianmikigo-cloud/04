@@ -1,19 +1,19 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-08T19:20:00Z",
+  "lastAdded": "2026-12-08T19:45:00Z",
   "counts": {
-    "totalImages": 65,
+    "totalImages": 66,
     "totalVideos": 8,
     "linkedScenes": 6,
-    "linkedImages": 46,
+    "linkedImages": 47,
     "linkedVideos": 6,
     "logos": 41,
     "logoBoards": 9,
     "characters": 262,
     "characterBoards": 10,
     "byAct": {
-      "1": 53,
+      "1": 54,
       "2": 7,
       "3": 5
     },
@@ -393,6 +393,21 @@
           "sceneNumber": "01",
           "shot": "22",
           "added": "2026-12-08T19:20:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mist.png",
+          "title": "Stepping Into the Mist",
+          "title_pl": "Wyjście w mgłę",
+          "note": "The doors of the number 4 stay open behind them as the five step onto a stop that appears on none of their maps, river mist around their ankles.",
+          "note_pl": "Drzwi „czwórki” pozostają otwarte za nimi, gdy pięcioro schodzi na przystanek, którego nie ma na żadnej z ich map, a rzeczna mgła owija się wokół kostek.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "23",
+          "added": "2026-12-08T19:45:00Z"
         },
         {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
@@ -1444,6 +1459,21 @@
           "added": "2026-12-08T19:20:00Z"
         },
         {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mist.png",
+          "title": "Stepping Into the Mist",
+          "title_pl": "Wyjście w mgłę",
+          "note": "The doors of the number 4 stay open behind them as the five step onto a stop that appears on none of their maps, river mist around their ankles.",
+          "note_pl": "Drzwi „czwórki” pozostają otwarte za nimi, gdy pięcioro schodzi na przystanek, którego nie ma na żadnej z ich map, a rzeczna mgła owija się wokół kostek.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "23",
+          "added": "2026-12-08T19:45:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
           "title": "The Praga Stairwell Before Dawn",
           "title_pl": "Praska klatka przed świtem",
@@ -2476,6 +2506,21 @@
           "sceneNumber": "01",
           "shot": "22",
           "added": "2026-12-08T19:20:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mist.png",
+          "title": "Stepping Into the Mist",
+          "title_pl": "Wyjście w mgłę",
+          "note": "The doors of the number 4 stay open behind them as the five step onto a stop that appears on none of their maps, river mist around their ankles.",
+          "note_pl": "Drzwi „czwórki” pozostają otwarte za nimi, gdy pięcioro schodzi na przystanek, którego nie ma na żadnej z ich map, a rzeczna mgła owija się wokół kostek.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "23",
+          "added": "2026-12-08T19:45:00Z"
         }
       ],
       "videos": [
@@ -7585,6 +7630,21 @@
     }
   ],
   "latest": [
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mist.png",
+      "title": "Stepping Into the Mist",
+      "title_pl": "Wyjście w mgłę",
+      "note": "The doors of the number 4 stay open behind them as the five step onto a stop that appears on none of their maps, river mist around their ankles.",
+      "note_pl": "Drzwi „czwórki” pozostają otwarte za nimi, gdy pięcioro schodzi na przystanek, którego nie ma na żadnej z ich map, a rzeczna mgła owija się wokół kostek.",
+      "width": 3840,
+      "height": 2160,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "23",
+      "added": "2026-12-08T19:45:00Z"
+    },
     {
       "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-08-pencil-before-the-hand.png",
       "title": "The Pencil Moves First",
@@ -13290,7 +13350,7 @@
       "act": null,
       "episode": null,
       "scene": null,
-      "added": "",
+      "added": "2026-12-08T18:58:25Z",
       "videoId": "flow-Trailer_transition_camera_movement_Cinematic_trailer_transition_merged",
       "videoCategory": "flow",
       "canonicalSrc": "flow/Trailer_transition_camera_movement_Cinematic_trailer_transition_merged.mp4",

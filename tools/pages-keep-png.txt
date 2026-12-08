@@ -161,3 +161,4 @@ assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-22-unmapped-bridge-ghos
 assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-06-dawn-kitchen-table.png
 assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-07-five-around-the-page.png
 assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-08-pencil-before-the-hand.png
+assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mist.png

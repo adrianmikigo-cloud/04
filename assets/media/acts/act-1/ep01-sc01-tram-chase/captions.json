@@ -139,5 +139,12 @@
     "note": "The number 4 crosses an iron bridge over the Vistula toward a stop that appears on none of their maps.",
     "note_pl": "„Czwórka” przejeżdża przez żelazny most nad Wisłą w stronę przystanku, którego nie ma na żadnej z ich map.",
     "added": "2026-12-08T19:20:00Z"
+  },
+  "a01-e01-s01-23-stepping-into-the-mist.png": {
+    "title": "Stepping Into the Mist",
+    "title_pl": "Wyjście w mgłę",
+    "note": "The doors of the number 4 stay open behind them as the five step onto a stop that appears on none of their maps, river mist around their ankles.",
+    "note_pl": "Drzwi „czwórki” pozostają otwarte za nimi, gdy pięcioro schodzi na przystanek, którego nie ma na żadnej z ich map, a rzeczna mgła owija się wokół kostek.",
+    "added": "2026-12-08T19:45:00Z"
   }
 }
