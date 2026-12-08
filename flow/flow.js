@@ -19,6 +19,14 @@ const store = {
 };
 const reduceMotion = () => document.body.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Media paths in flow.json are repo-root relative (e.g. "assets/…").
+   The page lives exactly one level deep (/04/flow/), so prefix with ../ */
+const media = rel => {
+  if (!rel) return '';
+  if (/^([a-z][a-z0-9+.-]*:)?\/\//i.test(rel) || rel.startsWith('data:') || rel.startsWith('#')) return rel;
+  return '../' + rel;
+};
+
 /* ─────────────────────────────────────────────
    STATE
 ───────────────────────────────────────────── */
@@ -137,7 +145,7 @@ const CATEGORIES_FOR_CHIPS = ['MAIN TRAILERS', 'CINEMATIC', 'ANIMATION', 'GAME T
 /* ─────────────────────────────────────────────
    CARD BUILDERS
 ───────────────────────────────────────────── */
-const poster = i => i.big || i.thumb || i.poster || '';
+const poster = i => media(i.big || i.thumb || i.poster || '');
 const fmtMeta = i => [i.duration ? fmtTime(i.duration) + ' MIN' : null, i.fps ? Math.round(i.fps) + ' FPS' : (i.w ? `${i.w}×${i.h}` : null)].filter(Boolean).join(' · ');
 const featBadge = i => i.featured ? '<span class="feat">FEATURED</span>' : '';
 
@@ -196,7 +204,7 @@ function buildFullSlider(list) {
       <p class="fs-desc" data-fs-desc>${escapeHtml(list[state.fsIndex].desc)}</p>
       <div class="fs-actions">
         <button class="fs-btn" data-open="${escapeHtml(list[state.fsIndex].id)}">▶&nbsp;PLAY</button>
-        <a class="fs-ghost" data-fs-file href="${escapeHtml(list[state.fsIndex].path)}" target="_blank" rel="noopener">OPEN FILE&nbsp;↗</a>
+        <a class="fs-ghost" data-fs-file href="${escapeHtml(media(list[state.fsIndex].path))}" target="_blank" rel="noopener">OPEN FILE&nbsp;↗</a>
       </div>
     </div>
     <button class="fs-arrow prev" data-fs-nav="-1" aria-label="Poprzedni"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -236,7 +244,7 @@ function buildEditorial(list) {
       ${rest.map((i, n) => `
         <button class="ed-row" role="listitem" data-open="${escapeHtml(i.id)}">
           <span class="ed-num">${pad2(n + 2)}</span>
-          <img loading="lazy" src="${escapeHtml(i.thumb || poster(i))}" alt="">
+          <img loading="lazy" src="${escapeHtml(media(i.thumb) || poster(i))}" alt="">
           <span><span class="ed-h4">${escapeHtml(i.title)}</span><small>${escapeHtml(i.category)} · ${i.duration ? fmtTime(i.duration) : '—'}</small></span>
         </button>`).join('')}
     </div>
@@ -339,7 +347,7 @@ function wireStage(stage, list) {
       $('[data-fs-title]', fs).textContent = it.title;
       $('[data-fs-desc]', fs).textContent = it.desc || '';
       $('.fs-btn', fs).dataset.open = it.id;
-      const fileLink = $('[data-fs-file]', fs); if (fileLink) fileLink.href = it.path;
+      const fileLink = $('[data-fs-file]', fs); if (fileLink) fileLink.href = media(it.path);
     };
     $$('[data-fs-nav]', fs).forEach(b => b.addEventListener('click', () => showFs(state.fsIndex + Number(b.dataset.fsNav))));
     fs.addEventListener('keydown', e => {
@@ -395,8 +403,8 @@ function heroNext(dir = 1, manual = false) {
   renderHeroChrome();
   const swap = () => {
     if (token !== heroSwapToken) return; // a newer swap superseded us
-    video.src = it.path;
-    video.poster = it.big || it.thumb || '';
+    video.src = media(it.path);
+    video.poster = media(it.big || it.thumb || '');
     video.load();
     const p = video.play(); if (p && p.catch) p.catch(() => {});
     video.classList.remove('kb'); void video.offsetWidth; video.classList.add('kb');
@@ -415,7 +423,7 @@ function buildHeroTicks() {
   $('#heroTicks').innerHTML = state.heroIds.map((_, n) => `<button data-hero-tick="${n}" aria-label="Materiał ${n + 1}"></button>`).join('');
   $$('#heroTicks button').forEach(b => b.addEventListener('click', () => {
     const n = Number(b.dataset.heroTick);
-    if (n !== state.heroIndex) { state.heroIndex = n; heroSwapToken++; const it = heroItem(); const video = $('#heroVideo'); video.src = it.path; video.poster = it.big || it.thumb || ''; video.load(); video.play().catch(() => {}); }
+    if (n !== state.heroIndex) { state.heroIndex = n; heroSwapToken++; const it = heroItem(); const video = $('#heroVideo'); video.src = media(it.path); video.poster = media(it.big || it.thumb || ''); video.load(); video.play().catch(() => {}); }
     restartHeroTimer(); renderHeroChrome();
   }));
 }
@@ -454,8 +462,8 @@ function loadPlayerItem(idx, autoplay) {
   const it = state.currentList[idx]; if (!it) return;
   state.playerIndex = idx;
   $('#playerError').hidden = true;
-  pVideo.src = it.path;
-  pVideo.poster = it.big || it.thumb || '';
+  pVideo.src = media(it.path);
+  pVideo.poster = media(it.big || it.thumb || '');
   pVideo.volume = Number(store.get('volume', 85)) / 100;
   pVideo.muted = store.get('muted', false);
   $('#pmVolume').value = String(Math.round(pVideo.volume * 100));
@@ -568,8 +576,8 @@ async function boot() {
   const first = heroItem();
   const heroVideo = $('#heroVideo');
   if (first) {
-    heroVideo.src = first.path;
-    heroVideo.poster = first.big || first.thumb || '';
+    heroVideo.src = media(first.path);
+    heroVideo.poster = media(first.big || first.thumb || '');
     heroVideo.play().catch(() => {});
   }
   renderHeroChrome();
@@ -602,7 +610,7 @@ async function boot() {
   pVideo.addEventListener('error', () => {
     $('#playerError').hidden = false;
     const it = currentItem();
-    if (it) $('#playerErrorLink').href = it.path;
+    if (it) $('#playerErrorLink').href = media(it.path);
   });
   pVideo.addEventListener('timeupdate', () => {
     if (!pVideo.duration || !Number.isFinite(pVideo.duration)) return;
