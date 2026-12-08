@@ -1,19 +1,19 @@
 {
   "source": "assets/media/acts",
   "naming": "a{act:02d}-e{ep:02d}-s{scene:02d}-{shot:02d}-{slug}.{ext}",
-  "lastAdded": "2026-12-08T19:45:00Z",
+  "lastAdded": "2026-12-08T21:40:00Z",
   "counts": {
-    "totalImages": 66,
+    "totalImages": 69,
     "totalVideos": 8,
     "linkedScenes": 6,
-    "linkedImages": 47,
+    "linkedImages": 50,
     "linkedVideos": 6,
     "logos": 41,
     "logoBoards": 9,
     "characters": 262,
     "characterBoards": 10,
     "byAct": {
-      "1": 54,
+      "1": 57,
       "2": 7,
       "3": 5
     },
@@ -410,6 +410,36 @@
           "added": "2026-12-08T19:45:00Z"
         },
         {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-24-the-cord-is-decorative.png",
+          "title": "The Cord Is Decorative",
+          "title_pl": "Linka jest dekoracyjna",
+          "note": "Kuba hauled the stop cord twice and nothing happened. Mila counts the repeated turns under her breath while the five argue whether this is a joke, a dream, or the start of something.",
+          "note_pl": "Kuba szarpnął za linkę dwa razy i nic. Mila liczy pod nosem powtarzające się zakręty, a piątka spiera się, czy to żart, sen, czy początek czegoś.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "24",
+          "added": "2026-12-08T21:40:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-25-the-pencil-moves-alone.png",
+          "title": "The Pencil Moves Alone",
+          "title_pl": "Ołówek rusza sam",
+          "note": "The tram climbs onto a bridge that is on none of their maps, and Zosia's pencil draws that bridge before they cross it. Her hands are lifted clear of the page.",
+          "note_pl": "Tramwaj wjeżdża na most, którego nie ma na żadnej z ich map, a ołówek Zosi rysuje ten most, zanim go przejadą. Jej dłonie są uniesione nad kartką.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "25",
+          "added": "2026-12-08T21:40:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
           "title": "The Praga Stairwell Before Dawn",
           "title_pl": "Praska klatka przed świtem",
@@ -528,6 +558,21 @@
           "sceneNumber": "13",
           "shot": "08",
           "added": "2026-12-08T19:20:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-09-that-is-anteks-handwriting.png",
+          "title": "That Is Antek's Handwriting",
+          "title_pl": "To pismo Antka",
+          "note": "Mila points at the unfinished street: it is written in Antek's handwriting. Antek goes quiet, and Jadwiga appears in the doorway in her coat, watching without a word.",
+          "note_pl": "Mila wskazuje niedokończoną ulicę: to pismo Antka. Antek cichnie, a w przejściu pojawia się Jadwiga w płaszczu i patrzy bez słowa.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "kitchen-table",
+          "sceneNumber": "13",
+          "shot": "09",
+          "added": "2026-12-08T21:40:00Z"
         },
         {
           "src": "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-01-entering-grandfathers-workshop.png",
@@ -1474,6 +1519,36 @@
           "added": "2026-12-08T19:45:00Z"
         },
         {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-24-the-cord-is-decorative.png",
+          "title": "The Cord Is Decorative",
+          "title_pl": "Linka jest dekoracyjna",
+          "note": "Kuba hauled the stop cord twice and nothing happened. Mila counts the repeated turns under her breath while the five argue whether this is a joke, a dream, or the start of something.",
+          "note_pl": "Kuba szarpnął za linkę dwa razy i nic. Mila liczy pod nosem powtarzające się zakręty, a piątka spiera się, czy to żart, sen, czy początek czegoś.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "24",
+          "added": "2026-12-08T21:40:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-25-the-pencil-moves-alone.png",
+          "title": "The Pencil Moves Alone",
+          "title_pl": "Ołówek rusza sam",
+          "note": "The tram climbs onto a bridge that is on none of their maps, and Zosia's pencil draws that bridge before they cross it. Her hands are lifted clear of the page.",
+          "note_pl": "Tramwaj wjeżdża na most, którego nie ma na żadnej z ich map, a ołówek Zosi rysuje ten most, zanim go przejadą. Jej dłonie są uniesione nad kartką.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "25",
+          "added": "2026-12-08T21:40:00Z"
+        },
+        {
           "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
           "title": "The Praga Stairwell Before Dawn",
           "title_pl": "Praska klatka przed świtem",
@@ -1592,6 +1667,21 @@
           "sceneNumber": "13",
           "shot": "08",
           "added": "2026-12-08T19:20:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-09-that-is-anteks-handwriting.png",
+          "title": "That Is Antek's Handwriting",
+          "title_pl": "To pismo Antka",
+          "note": "Mila points at the unfinished street: it is written in Antek's handwriting. Antek goes quiet, and Jadwiga appears in the doorway in her coat, watching without a word.",
+          "note_pl": "Mila wskazuje niedokończoną ulicę: to pismo Antka. Antek cichnie, a w przejściu pojawia się Jadwiga w płaszczu i patrzy bez słowa.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "kitchen-table",
+          "sceneNumber": "13",
+          "shot": "09",
+          "added": "2026-12-08T21:40:00Z"
         }
       ],
       "videos": [
@@ -2521,6 +2611,36 @@
           "sceneNumber": "01",
           "shot": "23",
           "added": "2026-12-08T19:45:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-24-the-cord-is-decorative.png",
+          "title": "The Cord Is Decorative",
+          "title_pl": "Linka jest dekoracyjna",
+          "note": "Kuba hauled the stop cord twice and nothing happened. Mila counts the repeated turns under her breath while the five argue whether this is a joke, a dream, or the start of something.",
+          "note_pl": "Kuba szarpnął za linkę dwa razy i nic. Mila liczy pod nosem powtarzające się zakręty, a piątka spiera się, czy to żart, sen, czy początek czegoś.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "24",
+          "added": "2026-12-08T21:40:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-25-the-pencil-moves-alone.png",
+          "title": "The Pencil Moves Alone",
+          "title_pl": "Ołówek rusza sam",
+          "note": "The tram climbs onto a bridge that is on none of their maps, and Zosia's pencil draws that bridge before they cross it. Her hands are lifted clear of the page.",
+          "note_pl": "Tramwaj wjeżdża na most, którego nie ma na żadnej z ich map, a ołówek Zosi rysuje ten most, zanim go przejadą. Jej dłonie są uniesione nad kartką.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "tram-chase",
+          "sceneNumber": "01",
+          "shot": "25",
+          "added": "2026-12-08T21:40:00Z"
         }
       ],
       "videos": [
@@ -2821,6 +2941,21 @@
           "sceneNumber": "13",
           "shot": "08",
           "added": "2026-12-08T19:20:00Z"
+        },
+        {
+          "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-09-that-is-anteks-handwriting.png",
+          "title": "That Is Antek's Handwriting",
+          "title_pl": "To pismo Antka",
+          "note": "Mila points at the unfinished street: it is written in Antek's handwriting. Antek goes quiet, and Jadwiga appears in the doorway in her coat, watching without a word.",
+          "note_pl": "Mila wskazuje niedokończoną ulicę: to pismo Antka. Antek cichnie, a w przejściu pojawia się Jadwiga w płaszczu i patrzy bez słowa.",
+          "width": 3840,
+          "height": 2160,
+          "act": 1,
+          "episode": 1,
+          "scene": "kitchen-table",
+          "sceneNumber": "13",
+          "shot": "09",
+          "added": "2026-12-08T21:40:00Z"
         }
       ],
       "videos": []
@@ -7630,6 +7765,51 @@
     }
   ],
   "latest": [
+    {
+      "src": "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-09-that-is-anteks-handwriting.png",
+      "title": "That Is Antek's Handwriting",
+      "title_pl": "To pismo Antka",
+      "note": "Mila points at the unfinished street: it is written in Antek's handwriting. Antek goes quiet, and Jadwiga appears in the doorway in her coat, watching without a word.",
+      "note_pl": "Mila wskazuje niedokończoną ulicę: to pismo Antka. Antek cichnie, a w przejściu pojawia się Jadwiga w płaszczu i patrzy bez słowa.",
+      "width": 3840,
+      "height": 2160,
+      "act": 1,
+      "episode": 1,
+      "scene": "kitchen-table",
+      "sceneNumber": "13",
+      "shot": "09",
+      "added": "2026-12-08T21:40:00Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-25-the-pencil-moves-alone.png",
+      "title": "The Pencil Moves Alone",
+      "title_pl": "Ołówek rusza sam",
+      "note": "The tram climbs onto a bridge that is on none of their maps, and Zosia's pencil draws that bridge before they cross it. Her hands are lifted clear of the page.",
+      "note_pl": "Tramwaj wjeżdża na most, którego nie ma na żadnej z ich map, a ołówek Zosi rysuje ten most, zanim go przejadą. Jej dłonie są uniesione nad kartką.",
+      "width": 3840,
+      "height": 2160,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "25",
+      "added": "2026-12-08T21:40:00Z"
+    },
+    {
+      "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-24-the-cord-is-decorative.png",
+      "title": "The Cord Is Decorative",
+      "title_pl": "Linka jest dekoracyjna",
+      "note": "Kuba hauled the stop cord twice and nothing happened. Mila counts the repeated turns under her breath while the five argue whether this is a joke, a dream, or the start of something.",
+      "note_pl": "Kuba szarpnął za linkę dwa razy i nic. Mila liczy pod nosem powtarzające się zakręty, a piątka spiera się, czy to żart, sen, czy początek czegoś.",
+      "width": 3840,
+      "height": 2160,
+      "act": 1,
+      "episode": 1,
+      "scene": "tram-chase",
+      "sceneNumber": "01",
+      "shot": "24",
+      "added": "2026-12-08T21:40:00Z"
+    },
     {
       "src": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mist.png",
       "title": "Stepping Into the Mist",
