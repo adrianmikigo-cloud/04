@@ -14,6 +14,15 @@
       "desc_pl": "Animated series · visual development — akty, galeria, postacie, biblioteka scenariusza"
     },
     {
+      "id": "library",
+      "href": "library/index.html",
+      "title_pl": "Biblioteka",
+      "title": "Library",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Jedna biblioteka projektu: kadry, sceny, filmy i loga z filtrami i wyszukiwarką"
+    },
+    {
       "id": "catalog",
       "href": "catalog.html",
       "title_pl": "Katalog grafik",
