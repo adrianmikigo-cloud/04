@@ -77,9 +77,14 @@ WARSAW-FIVE/
 │   ├── img-webp/                 # generated: full-size WebP used by the lightbox
 │   └── thumbs/                   # generated: 720 px + 1400 px WebP previews
 ├── tools/
+│   ├── build_all.py              # ONE build: manifests → catalogues → shots → integrity check
+│   ├── check_site.py             # integrity gate: manifests, dead links, Pages budget, orphans
+│   ├── build_shots.py            # regenerates assets/data/shots.json from project.json#keyframes
 │   ├── build_assets.py           # regenerates WebP derivatives + image-manifest.json
 │   ├── build_media.py            # regenerates the act multimedia manifest from assets/media/acts/
 │   └── check_assets.mjs          # verifies every image referenced by the data exists
+│
+│   Full index of all 25 tools: WORKFLOW_REGISTRY.md §C ("Rejestr narzędzi")
 └── tests/
     └── e2e.mjs                   # jsdom end-to-end test of the published page
 ```
