@@ -32,6 +32,12 @@ jobs:
         # Scans assets/media/acts/act-*/ so dropped-in frames/clips publish
         # automatically; the committed manifest is just a fallback.
         run: python3 tools/build_media.py
+      - name: Build FLOW catalogue
+        # Keeps flow/flow.json and the static cards inlined in flow/index.html
+        # in sync with whatever clips are in flow/ at deploy time.
+        run: |
+          python3 tools/build_flow_manifest.py
+          python3 tools/build_flow_page.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare Pages artifact

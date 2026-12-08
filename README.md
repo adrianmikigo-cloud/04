@@ -14,6 +14,7 @@ history — and that someone has been erasing parts of it for seventy years.
 | Portfolio (GitHub Pages) | https://adrianmikigo-cloud.github.io/04/ |
 | Visual catalog & slider (new graphics) | https://adrianmikigo-cloud.github.io/04/catalog.html |
 | Interactive illustrated book (PL, 42 spreads / 84 pages) | https://adrianmikigo-cloud.github.io/04/book/ |
+| FLOW — trailer room: 28 cuts incl. the 10 `flow/` clips (8 themes × 8 layouts, static-first) | https://adrianmikigo-cloud.github.io/04/flow/ |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -27,9 +28,11 @@ WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
 ├── catalog.html                  # auto-synced slider, dedicated videos section & visual catalog
 ├── video.html                    # dedicated video library and player (all branch videos)
-├── flow/                         # FLOW clip reel: *.mp4 + same-stem *.jpg posters (10 clips, 1280×720 · 24 fps)
-│   └── index.html                # FLOW catalog page — inline player, PL/EN, search, downloads
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
+├── flow/                         # FLOW trailer room: 28 cuts (18 showcase films + 10 flow/ clips), 8 themes × 8 layouts
+│   ├── index.html                # server-rendered catalogue (works without JS) + inlined data (tools/build_flow_page.py)
+│   ├── flow.json                 # catalogue data — titles, posters, categories (tools/build_flow_manifest.py)
+│   └── *.mp4 + *.jpg             # the 10 FLOW clips and their same-stem posters
 ├── WORKFLOW.md                   # image generation & auto-publish playbook (always deploy to Pages)
 ├── ANIMATION_WORKFLOW.md         # 2D/2.5D animation tests from existing plates + verified MP4 & Pages playbook
 ├── PROMPTY.md                    # central registry of all important prompts (chat animation prompts, image/casting pitfalls, brief history)
@@ -87,7 +90,7 @@ Each catalog on the site is fed straight from a real folder (katalog → foldery
 | **VIDEO** | every tracked `.mp4` / `.webm` / `.mov` in the repository |
 | **TRAILER** | cross-cutting final cuts (1080p24 tests, logo animations, lektor/ambient films) |
 | **LOGOS** | `assets/media/logos` + logo animations (sting / reveal / endcard / bug) |
-| **FLOW** | `flow/` — every MP4 clip + same-stem JPG poster, page at [`flow/`](flow/) |
+| **FLOW** | `flow/` — every MP4 clip + same-stem JPG poster; category **FLOW CLIPS** on the [`flow/`](flow/) trailer-room page |
 
 ### Naming convention
 
@@ -494,26 +497,38 @@ python3 tools/build_media.py
 
 ### Adding FLOW clips
 
-`flow/` is the source of truth for the FLOW reel — the production clips kept outside the act drop-zone
+`flow/` is the source of truth for the FLOW clips — the production MP4s kept outside the act drop-zone
 (camera transitions, trailer cuts, tram and bridge motion references). Drop the `*.mp4` into `flow/`,
-add a poster with the **same stem** (`<name>.jpg`, a frame grab works fine) and run:
+add a poster with the **same stem** (`<name>.jpg`, a frame grab works fine) and run the chain:
 
 ```bash
-python3 tools/build_media.py
+python3 tools/build_video_manifest.py   # probes the clips, category "flow"
+python3 tools/build_media.py            # media-manifest + catalog deck
+python3 tools/build_studio_index.py     # studio FLOW catalog
+python3 tools/build_flow_manifest.py    # the trailer-room catalogue (18 films + 10 clips)
+python3 tools/build_flow_page.py        # renders the static cards + inlined data into flow/index.html
 ```
 
 `tools/build_video_manifest.py` indexes every MP4 it finds in `flow/`, probes width/height/fps/duration
-from the MP4 boxes and marks it `category: "flow"`. The clip then appears in three places: the standalone
-[`flow/`](flow/) catalog page, the FLOW source tab and slider deck in [`catalog.html`](catalog.html), and
-the FLOW filter in [`video.html`](video.html). Bilingual titles and notes are curated in the
-`FLOW_CLIPS` table at the top of `tools/build_video_manifest.py`; a new file without an entry still
-works, using its filename as the title. Folder conventions live in [`flow/README.md`](flow/README.md).
+from the MP4 boxes and marks it `category: "flow"`. The clip then appears in: the **FLOW CLIPS**
+category of the [`flow/`](flow/) trailer room, the FLOW source tab and slider deck in
+[`catalog.html`](catalog.html), and the FLOW filter in [`video.html`](video.html). Bilingual titles and
+notes are curated in the `FLOW_CLIPS` table at the top of `tools/build_video_manifest.py`; a new file
+without an entry still works, using its filename as the title. Folder conventions live in
+[`flow/README.md`](flow/README.md).
+
+`flow/index.html` is deliberately **static-first**: every film is a real `<a href="…mp4">` card rendered
+at build time, the catalogue is inlined as JSON, and `flow.js` only adds the player, filters and layouts
+on top. Nothing is fetched at runtime, so a blocked script, a cached JSON file or an old browser can no
+longer leave the page empty. `node tests/flow.mjs <url>` checks all three layers.
 
 ### Tests
 
 ```bash
 # with the server above running
 node tests/e2e.mjs http://127.0.0.1:5300/
+node tests/flow.mjs http://127.0.0.1:5300/flow/
+node tests/studio.mjs http://127.0.0.1:5300/studio/
 node tools/check_assets.mjs
 ```
 
