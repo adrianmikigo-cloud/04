@@ -16,6 +16,9 @@ stylu malarskim Arcane / Fortiche. Pliki master PNG 3840×2160 (bez kompresji st
 | `07_MORNING_MARKET.png` | Stary Rynek o świcie, stragany z płóciennymi zadaszeniami, bruk i długie cienie |
 | `08_NIGHT_STATION.png` | Nocny peron z parowozem, żeliwne kolumny, szklany dach, bursztynowe lampy |
 | `09_AUTUMN_PARK.png` | Jesienny park z kolumnadą i jeziorem, złote liście, niskie popołudniowe słońce |
+| `10_TRAM_INTERIOR.png` | Wnętrze zabytkowego tramwaju nocą, mosiężne poręcze, skraplające się szyby, światła miasta |
+| `11_GREENHOUSE.png` | Wiktoriańska szklarnia, smugi słońca przez szyby, paprocie i wilgotne liście |
+| `12_FAIRGROUND.png` | Kiermasz o zmierzchu, diabelski młyn, karuzela, łańcuchy świateł i konfetti |
 | `LOGO_TRANSPARENT.png` | Oryginalne logo na prawdziwie przezroczystym tle (RGBA) |
 | `index.html` | Galeria podglądu wszystkich trzech wallpaperów + logo |
 
@@ -40,7 +43,7 @@ Wersje web 1920×1080 JPEG q88: `assets/media/wallpapers/WALLPAPER_TEAM_*.jpg`
 
 - [x] Wykorzystano najnowsze zatwierdzone postacie (v03 Arcane, QC PASS)
 - [x] Każda postać zachowała tożsamość; brak mieszania atrybutów między postaciami
-- [x] Kompozycje wyraźnie różne (drużyna / mrok / legenda / zima / neon / burza / targ / stacja / park)
+- [x] Kompozycje wyraźnie różne (drużyna / mrok / legenda / zima / neon / burza / targ / stacja / park / tramwaj / szklarnia / kiermasz)
 - [x] Logo oryginalne, nie przeprojektowane; PNG ma prawdziwą przezroczystość
       (alfa 0–255, rogi alfa=0, bez białego/czarnego prostokąta i szachownicy w pliku)
 - [x] Spójny styl Arcane / Fortiche Oil Painted we wszystkich trzech grafikach
