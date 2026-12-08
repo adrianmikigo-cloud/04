@@ -118,5 +118,26 @@
     "title_pl": "WARSAW MAP — Pociąg nad mostem · Sting z logo (poster)",
     "note": "Stem poster — end-card frame with the spire emblem at full bloom.",
     "note_pl": "Poster stem — klatka karty końcowej z emblematem iglicy w pełni rozświetlonym."
+  },
+  "a01-e01-s01-20-rainy-stop-boarding.png": {
+    "title": "Boarding the Four in the Rain",
+    "title_pl": "Wsiadanie do „czwórki” w deszczu",
+    "note": "1 a.m., a wet Śródmieście stop: the heritage number 4 that should not be running glows at the platform and five strangers step aboard.",
+    "note_pl": "1:00 w nocy, mokry przystanek na Śródmieściu: zabytkowa „czwórka”, która nie powinna jeździć, świeci przy peronie, a pięcioro nieznajomych wsiada do środka.",
+    "added": "2026-12-08T19:20:00Z"
+  },
+  "a01-e01-s01-21-glowing-sketchbook.png": {
+    "title": "The Sketchbook Draws First",
+    "title_pl": "Szkicownik rysuje pierwszy",
+    "note": "Inside the moving car, Zosia's open sketchbook gives off a soft amber-teal glow and draws streets nobody printed.",
+    "note_pl": "W jadącym wagonie otwarty szkicownik Zosi emituje miękkie bursztynowo-morskie światło i rysuje ulice, których nikt nie wydrukował.",
+    "added": "2026-12-08T19:20:00Z"
+  },
+  "a01-e01-s01-22-unmapped-bridge-ghost-stop.png": {
+    "title": "The Unmapped Bridge",
+    "title_pl": "Most, którego nie ma na mapie",
+    "note": "The number 4 crosses an iron bridge over the Vistula toward a stop that appears on none of their maps.",
+    "note_pl": "„Czwórka” przejeżdża przez żelazny most nad Wisłą w stronę przystanku, którego nie ma na żadnej z ich map.",
+    "added": "2026-12-08T19:20:00Z"
   }
 }
