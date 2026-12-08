@@ -10,6 +10,9 @@ stylu malarskim Arcane / Fortiche. Pliki master PNG 3840×2160 (bez kompresji st
 | `01_HEROES_UNITED.png` | Zosia na pierwszym planie, drużyna w głębi, panorama o zmierzchu, iglica PKiN |
 | `02_CINEMATIC_DARKNESS.png` | Mroczna nocna ulica, postacie w różnych planach, czerwone/pomarańczowe + chłodne niebieskie refleksy, dym, tramwaj |
 | `03_EPIC_LEGEND.png` | Cała grupa pod silne światło z tyłu, most nad Wisłą i panorama o złotym świcie — charakter plakatu |
+| `04_WINTER_ROOFTOP.png` | Zasnieżony dach nocą, ciepłe światło okien i zimny błękit księżyca, śnieg i para oddechu |
+| `05_NEON_UNDERPASS.png` | Miejskie przejście podziemne, abstrakcyjny neon magenta/cyjan, mokra podłoga, para |
+| `06_STORMFRONT.png` | Front burzowy nad Wisłą, piorun, wiatr, iglica PKiN na tle elektrycznego nieba |
 | `LOGO_TRANSPARENT.png` | Oryginalne logo na prawdziwie przezroczystym tle (RGBA) |
 | `index.html` | Galeria podglądu wszystkich trzech wallpaperów + logo |
 
@@ -34,7 +37,7 @@ Wersje web 1920×1080 JPEG q88: `assets/media/wallpapers/WALLPAPER_TEAM_*.jpg`
 
 - [x] Wykorzystano najnowsze zatwierdzone postacie (v03 Arcane, QC PASS)
 - [x] Każda postać zachowała tożsamość; brak mieszania atrybutów między postaciami
-- [x] Trzy kompozycje wyraźnie różne (drużyna / mrok / legenda)
+- [x] Trzy kompozycje wyraźnie różne (drużyna / mrok / legenda / zima / neon / burza)
 - [x] Logo oryginalne, nie przeprojektowane; PNG ma prawdziwą przezroczystość
       (alfa 0–255, rogi alfa=0, bez białego/czarnego prostokąta i szachownicy w pliku)
 - [x] Spójny styl Arcane / Fortiche Oil Painted we wszystkich trzech grafikach
