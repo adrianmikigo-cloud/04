@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T18:56:57Z",
+ "generated": "2026-12-08T19:13:50Z",
  "project": "FLOW — Cinematic Trailer Showcase · WARSAW FIVE",
  "hero": [
   "0689774ccc25",
@@ -39,7 +39,7 @@
   },
   {
    "id": "FLOW CLIPS",
-   "count": 11
+   "count": 13
   },
   {
    "id": "EXPERIMENTAL",
@@ -637,6 +637,48 @@
    "sub": "Przejście trailera — ruch kamery + Kinowy trailer — przejście",
    "origPublished": true,
    "titlePl": "Przejście trailera — ruch kamery + Kinowy trailer — przejście"
+  },
+  {
+   "id": "flow-Cinematic_trailer_transition_70ef71b0_city_scene_edit",
+   "title": "Cinematic Trailer — City Scene (Edit Cut)",
+   "desc": "Standalone edit copy of the city-road opening, ending before the boxing-scene transition at 3.25 seconds.",
+   "category": "FLOW CLIPS",
+   "featured": false,
+   "heroRank": null,
+   "year": "2026",
+   "path": "flow/Cinematic_trailer_transition_70ef71b0_city_scene_edit.mp4",
+   "poster": "flow/Cinematic_trailer_transition_70ef71b0_city_scene_edit.jpg",
+   "thumb": "flow/Cinematic_trailer_transition_70ef71b0_city_scene_edit.jpg",
+   "big": "flow/Cinematic_trailer_transition_70ef71b0_city_scene_edit.jpg",
+   "duration": 3.25,
+   "fps": 24.0,
+   "w": 1280,
+   "h": 720,
+   "bytes": 1161506,
+   "sub": "Kinowy trailer — scena miejska (do montażu)",
+   "origPublished": true,
+   "titlePl": "Kinowy trailer — scena miejska (do montażu)"
+  },
+  {
+   "id": "flow-Cinematic_trailer_transition_70ef71b0_boxing_scene_edit",
+   "title": "Cinematic Trailer — Boxing Scene (Edit Cut)",
+   "desc": "Standalone edit copy of the boxing scene, including its transition, starting at 3.25 seconds in the original.",
+   "category": "FLOW CLIPS",
+   "featured": false,
+   "heroRank": null,
+   "year": "2026",
+   "path": "flow/Cinematic_trailer_transition_70ef71b0_boxing_scene_edit.mp4",
+   "poster": "flow/Cinematic_trailer_transition_70ef71b0_boxing_scene_edit.jpg",
+   "thumb": "flow/Cinematic_trailer_transition_70ef71b0_boxing_scene_edit.jpg",
+   "big": "flow/Cinematic_trailer_transition_70ef71b0_boxing_scene_edit.jpg",
+   "duration": 2.7873,
+   "fps": 24.0,
+   "w": 1280,
+   "h": 720,
+   "bytes": 1569767,
+   "sub": "Kinowy trailer — scena bokserska (do montażu)",
+   "origPublished": true,
+   "titlePl": "Kinowy trailer — scena bokserska (do montażu)"
   }
  ]
 }
