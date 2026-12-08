@@ -3,14 +3,11 @@
 # The repository is the archive (~1.4 GiB: every PNG master, every render
 # variant, the audit copies). Publishing all of it exceeds the 1 GiB Pages
 # budget and made deploys time out and fail.
-#
 # This list is MEASURED, not guessed: tools/measure_pages_requests.mjs loads
 # every route in a browser with full scroll and records each .png URL the page
 # actually requests. Regenerate after adding artwork to a page:
-#
 #   node tools/measure_pages_requests.mjs http://127.0.0.1:4321
 #   python3 tools/build_pages_keep_list.py
-#
 # PNGs not listed here stay in the repository but are skipped when building the
 # Pages artifact (tools/build_pages_artifact.py).
 assets/img/backgrounds/background-workshop-interior-plate.png
@@ -158,3 +155,10 @@ assets/media/logos/logo-pl-09-transit-nodes.png
 assets/media/logos/logo-pl-10-archive-stamp.png
 universal-website-modifier/thumbnail.png
 wallpapers_arcane_oil/LOGO_TRANSPARENT.png
+assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-20-rainy-stop-boarding.png
+assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-21-glowing-sketchbook.png
+assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-22-unmapped-bridge-ghost-stop.png
+assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-06-dawn-kitchen-table.png
+assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-07-five-around-the-page.png
+assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-08-pencil-before-the-hand.png
+assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mist.png
