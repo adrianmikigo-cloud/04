@@ -191,8 +191,8 @@ FLOW_CLIPS = {
         "order": 11,
         "title": "Trailer Transition — Camera Movement + Cinematic Trailer — Transition",
         "title_pl": "Przejście trailera — ruch kamery + Kinowy trailer — przejście",
-        "note": "Joined cut: the camera-movement clip followed by the cinematic transition; the second frame of the second source clip is removed. The source clips are unchanged.",
-        "note_pl": "Połączony montaż: najpierw klip z ruchem kamery, potem kinowe przejście; druga klatka drugiego klipu źródłowego została usunięta. Oryginały pozostają bez zmian.",
+        "note": "Joined cut: the camera-movement clip followed by the city-road opening of the cinematic transition; cut before the boxing scene. The source clips are unchanged.",
+        "note_pl": "Połączony montaż: najpierw klip z ruchem kamery, potem otwarcie z miejską drogą; scena bokserska została wycięta. Oryginały pozostają bez zmian.",
     },
     "Train_moving_on_bridge_4d0a1deb": {
         "order": 9,
