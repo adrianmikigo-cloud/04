@@ -331,6 +331,21 @@ ok(!q("#tour").classList.contains("is-open") && !q("#customRoute").hidden && d.a
 ok(!w.WM.ui.state.tour.playing, "timer zatrzymany po zamknięciu");
 q("#customRouteClear").click(); q("#customRouteClose").click();
 
+/* Gotowe trasy w karcie miejsca. */
+w.WM.ui.openLocation("zabkowska", { focus: false });
+const expectedRoutes = w.WM.store.db.routes.filter(r => r.stops.some(stop => stop.locationId === "zabkowska"));
+ok(qa(".place-route").length === expectedRoutes.length && expectedRoutes.length >= 2, "lista tras zawierających miejsce");
+ok(q(".place-routes").textContent.includes("zawiera fikcję"), "oznaczenie tras z fikcją");
+q('[data-place-route-map="praga-swiat-bohaterow"]').click();
+ok(q("#routeSel").value === "praga-swiat-bohaterow" && !q("#routeInfo").hidden && !q("#detail").classList.contains("is-open"), "wybór trasy z karty synchronizuje mapę i opis");
+w.WM.ui.openLocation("zabkowska", { focus: false });
+q('[data-place-route-tour="praga-swiat-bohaterow"]').click();
+ok(q("#tour").classList.contains("is-open") && q("#tourRoute").textContent.includes("świat bohaterów"), "tour trasy z karty miejsca");
+q("#tourClose").click();
+w.WM.ui.openLocation("filtry-lindleya", { focus: false });
+ok(q(".place-routes").textContent.includes("nie występuje w gotowych trasach"), "komunikat dla miejsca bez trasy");
+q("#routeSel").value = ""; q("#routeSel").dispatchEvent(new w.Event("change", { bubbles: true }));
+
 /* Audyt nowych miejsc: źródła i orientacyjna dokładność. */
 const auditedIds = ["las-bielanski", "brodno-park", "akademia-sztuki-wojennej", "stacja-falenica", "park-czechowicki", "fort-bema", "most-sklodowskiej-curie", "filtry-lindleya", "wesola-stacja"];
 ok(auditedIds.every(id => w.WM.store.byId(id).precision === "approx" && w.WM.store.byId(id).sources.every(s => s.startsWith("https://"))), "9 sprawdzonych miejsc ma linki i orientacyjną precyzję");
