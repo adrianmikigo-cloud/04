@@ -255,6 +255,15 @@
       "group": "core",
       "status": "final",
       "desc_pl": "218 plików: kadry, ujęcia, zdjęcia Warszawy, postacie, filmy i zwiastuny w 8 trybach prezentacji"
+    },
+    {
+      "id": "plansze",
+      "href": "plansze.html",
+      "title_pl": "Plansze Full HD",
+      "title": "Full HD Boards",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Wszystkie plansze 1920×1080 w jednej galerii: skille, projekty, grafiki, historia, style, wallpapery, workflow, linki, QC"
     }
   ],
   "groups": {
