@@ -295,6 +295,29 @@ q("#customRouteClear").click();
 q("#customRouteClose").click();
 ok(q("#customRoute").hidden && d.activeElement === q("#customRouteOpen"), "zamknięcie przywraca fokus");
 
+/* Cinematic Tour na kopii własnej trasy. */
+q("#customRouteOpen").click();
+ok(q("#customRouteTour").disabled, "tour własny wymaga dwóch miejsc");
+w.WM.ui.openLocation("pkin", { focus: false }); q('[data-act="add-route"]').click();
+ok(q("#customRouteTour").disabled, "tour niedostępny z jednym przystankiem");
+w.WM.ui.openLocation("zajezdnia", { focus: false }); q('[data-act="add-route"]').click();
+ok(!q("#customRouteTour").disabled, "tour dostępny od dwóch miejsc");
+q("#customRouteTour").click();
+ok(q("#tour").classList.contains("is-open") && q("#customRoute").hidden, "własny tour otwiera się z panelu");
+ok(q("#tourRoute").textContent === "Moja trasa" && q("#tourTitle").textContent === "Pałac Kultury i Nauki", "tour zaczyna od pierwszego miejsca");
+ok(q("#tourNote").textContent === w.WM.store.byId("pkin").summary_pl, "opis własnego przystanku");
+q("#tourPlay").click();
+ok(!w.WM.ui.state.tour.playing && q("#tourPlay").textContent === "Graj", "pauza prezentacji");
+w.WM.ui.state.customRoute.reverse();
+q("#tourNext").click();
+ok(q("#tourTitle").textContent.includes("Zajezdnia") && q("#tourPrecision").textContent.includes("fikcyjne"), "kolejność prezentacji jest kopią i oznacza fikcję");
+q("#tourPrev").click();
+ok(q("#tourTitle").textContent === "Pałac Kultury i Nauki", "poprzedni przystanek");
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+ok(!q("#tour").classList.contains("is-open") && !q("#customRoute").hidden && d.activeElement === q("#customRouteTour"), "Escape zamyka tour i wraca do konstruktora");
+ok(!w.WM.ui.state.tour.playing, "timer zatrzymany po zamknięciu");
+q("#customRouteClear").click(); q("#customRouteClose").click();
+
 /* Audyt nowych miejsc: źródła i orientacyjna dokładność. */
 const auditedIds = ["las-bielanski", "brodno-park", "akademia-sztuki-wojennej", "stacja-falenica", "park-czechowicki", "fort-bema", "most-sklodowskiej-curie", "filtry-lindleya", "wesola-stacja"];
 ok(auditedIds.every(id => w.WM.store.byId(id).precision === "approx" && w.WM.store.byId(id).sources.every(s => s.startsWith("https://"))), "9 sprawdzonych miejsc ma linki i orientacyjną precyzję");

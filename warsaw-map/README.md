@@ -190,3 +190,7 @@ W panelu listy miejsc rozwiń „Dokładność i zdjęcia”, aby zawęzić list
 W panelu „Moja trasa” rozwiń „Biblioteka tras” i zapisz bieżącą trasę pod unikalną nazwą. Można przechowywać do 30 kopii. Wczytanie po potwierdzeniu zastępuje bieżący szkic; późniejsza edycja szkicu nie zmienia kopii w bibliotece. Usunięcie kopii wymaga potwierdzenia. Biblioteka i szkic są wyłącznie w tej przeglądarce: wyczyszczenie danych przeglądarki może je usunąć; nie synchronizują się między urządzeniami.
 
 Nazwę zapisanej kopii można zmienić. Przycisk „Aktualizuj” zastępuje jej przystanki bieżącym szkicem po potwierdzeniu; nie zmienia innych kopii.
+
+### Cinematic Tour własnej trasy
+
+Po dodaniu co najmniej dwóch miejsc w panelu „Moja trasa” wybierz „Cinematic Tour”. Prezentacja odtwarza kopię bieżącej kolejności, pokazuje opis i oznacza miejsca fikcyjne lub orientacyjne. Dostępne są przyciski pauzy, następnego i poprzedniego przystanku oraz Escape. To prezentacja mapy, nie nawigacja piesza ani gotowy film.
