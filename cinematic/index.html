@@ -13,7 +13,7 @@
   <title>FIVE VOICES — Ulica Pięciu Głosów · gra filmowa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cinematic.css?v=13">
+  <link rel="stylesheet" href="cinematic.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#storyText">Przejdź do opowieści</a>
@@ -32,7 +32,7 @@
       <button class="scene-nav scene-prev" id="previousButton" aria-label="Poprzednia scena">‹</button><button class="scene-nav scene-next" id="nextButton" aria-label="Następna scena">›</button>
       <div class="scene-caption" id="sceneCaption" aria-live="polite"><span id="captionKicker" class="caption-kicker"></span><span id="captionText"></span></div>
       <section class="narrative" id="narrative"><div class="situation" id="situationStrip" role="group" aria-label="Sytuacja w tej scenie"><button class="sit-chip" type="button" id="sitPlace" title="Atlas miasta"><span class="sit-icon" aria-hidden="true">⌖</span><span id="sitPlaceValue">Śródmieście</span></button><button class="sit-chip" type="button" id="sitTime" title="Godzina w scenie"><span class="sit-icon" aria-hidden="true">◷</span><span id="sitTimeValue">01:17</span></button><span class="sit-chip is-quiet" id="sitPhase" title="Pora dnia"><span class="sit-icon" id="sitPhaseIcon" aria-hidden="true">☾</span><span id="sitPhaseValue">Noc</span></span><button class="sit-chip" type="button" id="sitTension" title="Napięcie w scenie"><span class="sit-bars" id="sitTensionBars" aria-hidden="true"></span><span id="sitTensionValue">Napięcie</span></button><button class="sit-chip" type="button" id="sitEvidence" title="Tablica dowodów"><span class="sit-icon" aria-hidden="true">◈</span><span id="sitEvidenceValue">0/8</span></button><button class="sit-chip" type="button" id="sitObjectives" title="Cele misji"><span class="sit-icon" aria-hidden="true">✓</span><span id="sitObjectivesValue">0/3</span></button></div><div class="narrative-meta"><span id="sceneLocation">ŚRÓDMIEŚCIE · 01:17</span><span class="narrative-rule"></span><span id="storyProgressLabel">01 — 04</span></div><h2 id="sceneTitle">Przystanek widmo</h2><p id="storyText" tabindex="-1" aria-live="polite"></p><div class="dialogue" id="dialogue" hidden><span class="dialogue-speaker" id="dialogueSpeaker"></span><p id="dialogueText"></p></div><figure class="scene-archive" id="sceneArchive" hidden><img id="sceneArchiveImage" alt=""><figcaption><small id="sceneArchiveMeta">Zdjęcie z archiwum miasta</small><span id="sceneArchiveCaption"></span><a id="sceneArchiveLink" target="_blank" rel="noopener">Karta miejsca w atlasie miasta ↗</a><a id="sceneArchiveGallery" target="_blank" rel="noopener">Galeria miasta ↗</a></figcaption></figure>
-        <div class="choice-list" id="choiceList" hidden aria-label="Wybory narracyjne"></div><div class="ending-actions" id="endingActions" hidden><section class="finale-card" aria-labelledby="finaleHeading"><p class="eyebrow">KARTA HISTORII · ZAPISANO</p><h3 id="finaleHeading">Wasza wersja miasta</h3><p id="endingSummary"></p><div id="endingDetails" class="ending-details" aria-label="Podsumowanie drogi"></div></section><button class="button button-quiet" id="galleryButton">Galeria zakończeń</button><button class="button button-quiet" id="creditsButton">Napisy końcowe <span aria-hidden="true">↗</span></button><button class="button button-primary" id="replayButton">Rozpocznij nową historię <span aria-hidden="true">↗</span></button></div>
+        <div class="choice-list" id="choiceList" hidden aria-label="Wybory narracyjne"></div><div class="ending-actions" id="endingActions" hidden><section class="finale-card" aria-labelledby="finaleHeading"><p class="eyebrow">KARTA HISTORII · ZAPISANO</p><h3 id="finaleHeading">Wasza wersja miasta</h3><p id="endingSummary"></p><div id="endingDetails" class="ending-details" aria-label="Podsumowanie drogi"></div></section><button class="button button-quiet" id="trailerButton">Zwiastun przebiegu</button><button class="button button-quiet" id="galleryButton">Galeria zakończeń</button><button class="button button-quiet" id="creditsButton">Napisy końcowe <span aria-hidden="true">↗</span></button><button class="button button-primary" id="replayButton">Rozpocznij nową historię <span aria-hidden="true">↗</span></button></div>
         <div class="story-controls"><div class="progress-track" aria-label="Postęp w rozdziale"><span id="progressFill"></span></div><div class="control-row"><div class="micro-controls"><button id="audioButton" class="text-control" aria-pressed="false">♫ <span>Narracja</span></button><button id="captionsButton" class="text-control" aria-pressed="true">CC <span>Napisy</span></button><button id="autoButton" class="text-control" aria-pressed="false">▷ <span>Auto</span></button></div><button class="continue-button" id="continueButtonStory"><span id="continueLabel">Dalej</span><b>→</b></button></div></div>
       </section>
       <button class="inspect-button" id="inspectButton" hidden><span>＋</span> ZBADAJ ŚLAD</button>
@@ -49,6 +49,24 @@
           <button class="text-control" id="chapterCardSkip" type="button">Pomiń kartę ▸</button>
         </div>
       </div>
+      <section class="trailer-screen" id="trailerScreen" role="dialog" aria-modal="true" aria-label="Zwiastun twojego przebiegu" hidden>
+        <div class="trailer-shot" id="trailerShot" aria-hidden="true"></div>
+        <div class="trailer-veil" aria-hidden="true"></div>
+        <div class="trailer-grain" aria-hidden="true"></div>
+        <div class="trailer-copy">
+          <p class="eyebrow" id="trailerKicker"></p>
+          <h2 id="trailerTitle"></h2>
+          <p id="trailerText"></p>
+          <p class="trailer-meta" id="trailerMeta"></p>
+        </div>
+        <div class="trailer-progress" aria-hidden="true"><span id="trailerFill"></span></div>
+        <div class="trailer-actions">
+          <button class="text-control" id="trailerPause" type="button" aria-pressed="false">Pauza</button>
+          <button class="text-control" id="trailerNext" type="button">Dalej ▸</button>
+          <button class="text-control" id="trailerCredits" type="button">Napisy końcowe</button>
+          <button class="button button-quiet" id="trailerClose" type="button">Zamknij</button>
+        </div>
+      </section>
       <section class="credits-screen" id="creditsScreen" role="dialog" aria-modal="true" aria-label="Napisy końcowe" hidden>
         <video class="credits-video" id="creditsVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="credits-veil" aria-hidden="true"></div>
@@ -79,6 +97,6 @@
         <div class="drawer-foot"><span>Galeria liczona lokalnie</span><span id="endingsFoot"></span></div>
       </aside>
 
-  <script type="module" src="js/app.js?v=13"></script>
+  <script type="module" src="js/app.js?v=14"></script>
 </body>
 </html>

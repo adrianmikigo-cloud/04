@@ -20,6 +20,7 @@ import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinemati
 import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
 import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
 import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
+import { visitedPath, sampleStops, shorten, buildTrailer, TRAILER_MAX_BEATS } from '../cinematic/js/engines/trailer-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -761,4 +762,74 @@ test('a save travels out and back without losing the run', () => {
   const legacy = parseSave(JSON.stringify({ node: 'archive', inventory: ['żeton'], foundShots: ['trop'], trust: 2 }));
   assert.equal(legacy.missionId, 'archive');
   assert.equal(legacy.relationships.nina, 2, 'the old save format still migrates');
+});
+
+
+// ── The trailer: the run remembers itself, nothing is staged ───────────────
+
+test('the trailer walks only the scenes the run actually stood in', () => {
+  const state = {
+    ...createInitialState(),
+    missionId: 'archive', sceneIndex: 0,
+    history: [
+      { missionId: 'prologue', sceneIndex: 0 },
+      { missionId: 'prologue', sceneIndex: 1 },
+      { missionId: 'prologue', sceneIndex: 1 }, // inspecting a clue does not move
+      { missionId: 'prologue', sceneIndex: 2 },
+    ],
+  };
+  assert.deepEqual(visitedPath(state).map(stop => `${stop.missionId}:${stop.sceneIndex}`), [
+    'prologue:0', 'prologue:1', 'prologue:2', 'archive:0',
+  ]);
+  assert.deepEqual(visitedPath(createInitialState()), [{ missionId: 'prologue', sceneIndex: 0 }]);
+});
+
+test('a long run is sampled evenly, keeping the first and the last scene', () => {
+  const stops = Array.from({ length: 20 }, (_, index) => ({ missionId: 'prologue', sceneIndex: index }));
+  const picked = sampleStops(stops, 8);
+  assert.equal(picked.length, 8);
+  assert.equal(picked[0].sceneIndex, 0);
+  assert.equal(picked[7].sceneIndex, 19);
+  for (let index = 1; index < picked.length; index += 1) {
+    assert.ok(picked[index].sceneIndex > picked[index - 1].sceneIndex, 'the order of the run survives sampling');
+  }
+  assert.equal(sampleStops(stops, 40).length, 20, 'a short run is not padded');
+  assert.equal(TRAILER_MAX_BEATS, 8);
+});
+
+test('every trailer beat is a real scene with a real image', () => {
+  const state = {
+    ...createInitialState(),
+    missionId: 'dawn', sceneIndex: 1,
+    completedMissions: ['prologue', 'archive', 'cipher'],
+    history: [
+      { missionId: 'prologue', sceneIndex: 0 },
+      { missionId: 'prologue', sceneIndex: 2 },
+      { missionId: 'archive', sceneIndex: 0 },
+      { missionId: 'cipher', sceneIndex: 0 },
+      { missionId: 'dawn', sceneIndex: 0 },
+    ],
+    flags: { route: 'archive', cipher_solved: true, final_choice: 'shared' },
+  };
+  const trailer = buildTrailer(world, state);
+  assert.equal(trailer.beats.length, 6);
+  for (const beat of trailer.beats) {
+    assert.ok(beat.image, `${beat.sceneId}: no image`);
+    assert.ok(fs.existsSync(path.join('assets/img-webp', beat.image)), `${beat.sceneId}: missing ${beat.image}`);
+    assert.ok(beat.title.length > 0);
+    assert.ok(beat.text.length <= 151, `${beat.sceneId}: text not shortened`);
+    assert.match(beat.meta, /MISJA/);
+  }
+  assert.equal(trailer.ending.line, endingLine('shared'));
+  assert.match(trailer.ending.summary, /misji/);
+  assert.equal(trailer.ending.stats.choices, 0);
+});
+
+test('shortening a line never cuts a sentence in half without saying so', () => {
+  assert.equal(shorten('Krótko.', 50), 'Krótko.');
+  const long = shorten('Pierwsze zdanie jest długie i spokojne. Drugie zdanie jest tylko po to, żeby przekroczyć limit znaków w teście.', 60);
+  assert.ok(long.endsWith('…'));
+  assert.ok(long.length <= 61);
+  assert.ok(!long.includes('Drugie'));
+  assert.equal(shorten('  spacje   i   nowe\nlinie  ', 40), 'spacje i nowe linie');
 });

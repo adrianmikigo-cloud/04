@@ -103,8 +103,8 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
    keyframe cinema) — scena nigdy nie ładuje klipu cięższego niż 8 MB.
 2. **ScoreEngine + SFX bus** — 3–4 stem'y muzyki crossfadowane wg napięcia (dowody, relacje, finał),
    stingle wyborów i dowodów, ambience per lokacja, ducking pod narracją.
-3. **Trailer Twojego przebiegu** — z `history` wyborów budowany 20-sekundowy montaż (ffmpeg w `tools/`),
-   gotowy do pobrania i podzielenia się.
+3. **Trailer Twojego przebiegu** — ✅ gotowy w przeglądarce: montaż z `history` (sceny, które gracz
+   faktycznie widział), bez ffmpeg i bez pliku wideo; kończy się prawdziwym zakończeniem i liczbami.
 4. **Galeria zakończeń + graf przebiegu** — ✅ gotowa: cztery finały czytane z własnych wyborów finału,
    graf misji z zaznaczoną przebytą drogą, eksport/wgranie zapisu jako plik JSON.
 5. **Codex z mostem do CITY REBORN** — „zobacz to miejsce po odbudowie” przy scenach sprzed odbudowy.
@@ -133,5 +133,6 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Galeria zakończeń (4 finały, archiwum w `localStorage`) | gotowa |
 | Graf przebiegu w galerii (misje + przebyte krawędzie) | gotowy |
 | Eksport / import zapisu (plik JSON) | gotowe |
+| Zwiastun przebiegu (sceny z `history`, bez renderu wideo) | gotowy |
 | Dynamiczna muzyka / SFX | gotowe: tło per akt, stingle, dwuwarstwowa muzyka z miksem |
 | Trailer przebiegu, galeria zakończeń | brak |

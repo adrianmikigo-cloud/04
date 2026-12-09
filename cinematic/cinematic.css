@@ -234,3 +234,25 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 .city-shot a { align-self:flex-start;margin-top:2px;color:#c2c0b7a8;font:400 7px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(232,173,96,.35) }
 .city-shot a:hover,.city-shot a:focus-visible { color:var(--accent);border-bottom-color:var(--accent) }
 .atlas-real-gallery { margin-left:10px }
+
+/* ── Trailer of the actual run: scenes the player stood in, nothing staged ── */
+.trailer-screen { position:absolute;z-index:14;inset:0;overflow:hidden;background:#04060a;color:var(--paper) }
+.trailer-shot { position:absolute;inset:0;background-size:cover;background-position:center;opacity:.9;transform:scale(1.04);filter:brightness(.62) saturate(.95);transition:opacity .6s ease }
+.trailer-shot.is-changing { animation:trailer-drift 3.2s ease both }
+.trailer-veil { position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,10,.96) 4%,rgba(4,6,10,.4) 42%,rgba(4,6,10,.72) 100%) }
+.trailer-grain { position:absolute;inset:0;opacity:.14;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E") }
+.trailer-copy { position:absolute;left:clamp(24px,7vw,110px);bottom:clamp(96px,18vh,190px);width:min(660px,80vw) }
+.trailer-copy .eyebrow { margin:0 0 12px;color:var(--accent);font-size:9px }
+.trailer-copy h2 { margin:0;font:500 clamp(34px,5vw,68px)/1 var(--serif);letter-spacing:-.02em }
+.trailer-copy>p#trailerText { margin:16px 0 0;color:#eee6d6;font:italic 400 clamp(15px,1.6vw,20px)/1.5 var(--serif) }
+.trailer-meta { margin:14px 0 0;color:#cfc3ab9e;font:8px var(--mono);letter-spacing:.18em;text-transform:uppercase }
+.trailer-progress { position:absolute;left:0;right:0;bottom:0;height:2px;background:#efe8d51f }
+.trailer-progress span { display:block;width:0;height:100%;background:var(--accent);transition:width .5s ease }
+.trailer-actions { position:absolute;right:clamp(20px,4vw,54px);bottom:clamp(26px,4vh,48px);display:flex;gap:14px;align-items:center }
+.trailer-actions .text-control { color:#ded4c2;border-bottom:1px solid rgba(232,173,96,.32) }
+.trailer-actions .text-control[aria-pressed="true"] { color:var(--accent) }
+.trailer-screen.is-ending .trailer-shot { filter:brightness(.36) saturate(.7) }
+.trailer-screen.is-ending .trailer-copy h2 { font-size:clamp(28px,4vw,52px) }
+@keyframes trailer-drift { from { transform:scale(1.09) } to { transform:scale(1.01) } }
+@media (prefers-reduced-motion: reduce) { .trailer-shot.is-changing { animation:none } }
+@media (max-width:720px) { .trailer-copy { bottom:clamp(120px,22vh,200px) } .trailer-actions { flex-wrap:wrap;justify-content:flex-end;gap:10px } }
