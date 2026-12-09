@@ -51,6 +51,8 @@
     query: "",
     selected: null,
     showFiction: true,
+    precisionFilter: "",
+    imageFilter: "",
     customRoute: [],
     customRouteShown: false,
     tour: { routeId: null, idx: 0, timer: null, playing: true },
@@ -63,6 +65,9 @@
   /* ── narzędzia ─────────────────────────────────────────────────────── */
   function matches(l) {
     if (!state.showFiction && l.precision === "fiction") return false;
+    if (state.precisionFilter && l.precision !== state.precisionFilter) return false;
+    if (state.imageFilter === "with" && !l.image) return false;
+    if (state.imageFilter === "without" && l.image) return false;
     if (state.categories.size && !state.categories.has(l.category)) return false;
     if (state.district && l.district !== state.district) return false;
     if (state.query) {
@@ -120,6 +125,12 @@
   function resetFilters() {
     state.categories.clear();
     state.showFiction = true;
+    state.precisionFilter = "";
+    state.imageFilter = "";
+    const precisionSel = $("#precisionSel"), imageSel = $("#imageSel");
+    if (precisionSel) precisionSel.value = "";
+    if (imageSel) imageSel.value = "";
+    $$(".rail button[data-district]").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.district)));
     const fictionBtn = $("#fictionBtn");
     if (fictionBtn) fictionBtn.setAttribute("aria-pressed", "true");
     state.district = "";
@@ -530,9 +541,9 @@
     }).join("");
     rail.innerHTML = intro + "<h5>Kategorie</h5>" + cats +
       '<h5 style="margin-top:.9rem">Dzielnice</h5>' +
-      '<button type="button" data-district="" aria-pressed="true"><span class="g">◈</span><span class="lbl">Cała Warszawa</span></button>' +
+      '<button type="button" data-district="" aria-pressed="' + String(!state.district) + '"><span class="g">◈</span><span class="lbl">Cała Warszawa</span></button>' +
       WM.store.db.districts.filter((d) => d.count).map((d) =>
-        '<button type="button" data-district="' + esc(d.name_pl) + '" aria-pressed="false">' +
+        '<button type="button" data-district="' + esc(d.name_pl) + '" aria-pressed="' + String(state.district === d.name_pl) + '">' +
         '<span class="g" style="color:' + d.color + '">·</span><span class="lbl">' + esc(d.name_pl) + "</span>" +
         '<span class="n">' + d.count + "</span></button>").join("");
 
@@ -547,6 +558,7 @@
 
     $$("button[data-district]", rail).forEach((b) => b.addEventListener("click", () => {
       state.district = b.dataset.district;
+      if ($("#districtSel")) $("#districtSel").value = state.district;
       $$("button[data-district]", rail).forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
       renderResults();
       map && map.render();
@@ -568,18 +580,35 @@
           WM.store.db.districts.filter((d) => d.count).map((d) =>
             '<option value="' + esc(d.name_pl) + '">' + esc(d.name_pl) + " (" + d.count + ")</option>").join("") +
         "</select>" +
+        '<details class="quality-filters"><summary>Dokładność i zdjęcia</summary>' +
+        '<label>Oznaczenie lokalizacji<select id="precisionSel"><option value="">Wszystkie</option><option value="exact">Punkt dokładny</option><option value="approx">Rejon przybliżony</option><option value="fiction">Fikcja</option></select></label>' +
+        '<label>Obraz karty<select id="imageSel"><option value="">Wszystkie</option><option value="with">Z obrazem</option><option value="without">Bez obrazu</option></select></label>' +
+        '<p>Oznaczenie dokładności pochodzi z bazy i nie potwierdza osobnej weryfikacji. Obraz może być ilustracją.</p></details>' +
       "</div>" +
       '<div class="results-body" id="resultsBody"></div>' +
       '<div class="results-foot"><span>Warstwa: kategorie + dzielnica</span>' +
-      '<button type="button" id="fitAll">Dopasuj mapę</button></div>';
+      '<button type="button" id="filtersReset">Wyczyść filtry</button><button type="button" id="fitAll">Dopasuj mapę</button></div>';
     $("#resultsToggle").addEventListener("click", () => setResultsCollapsed(true));
     $("#resultsOpen").addEventListener("click", () => setResultsCollapsed(false));
     setResultsCollapsed(window.innerWidth < 860);
     $("#districtSel").addEventListener("change", (e) => {
       state.district = e.target.value;
+      $$(".rail button[data-district]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.district === state.district)));
       renderResults();
       map && map.render();
     });
+    $("#districtSel").value = state.district;
+    $("#precisionSel").value = state.precisionFilter;
+    $("#imageSel").value = state.imageFilter;
+    $("#precisionSel").addEventListener("change", (e) => {
+      state.precisionFilter = e.target.value;
+      renderResults(); map && map.render();
+    });
+    $("#imageSel").addEventListener("change", (e) => {
+      state.imageFilter = e.target.value;
+      renderResults(); map && map.render();
+    });
+    $("#filtersReset").addEventListener("click", resetFilters);
     $("#fitAll").addEventListener("click", () => map && map.fitAll());
   }
 
@@ -744,6 +773,7 @@
     buildProduction();
     buildTimeline();
     buildTabs();
+    syncFilterUI();
     renderResults();
     persist();
     setTimeout(() => { map && map.map.invalidateSize(); }, 60);
@@ -802,6 +832,7 @@
     function pickDistrict(name) {
       box.innerHTML = ""; input.value = "";
       state.district = name;
+      $$(".rail button[data-district]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.district === name)));
       $$("#legend li[data-cat]").forEach((li) =>
       li.classList.toggle("is-off", state.categories.size > 0 && !state.categories.has(li.dataset.cat)));
     const sel = $("#districtSel"); if (sel) sel.value = name;

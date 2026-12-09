@@ -180,3 +180,7 @@ W karcie miejsca wybierz „Dodaj do mojej trasy”, a następnie otwórz „Moj
 W panelu własnej trasy przycisk „Udostępnij” tworzy link do przystanków w ich kolejności (min. 2). Odbiorca widzi podgląd i może go odrzucić albo świadomie zastąpić trasę zapisaną lokalnie; nieznane i powtórzone identyfikatory są odrzucane. Link zawiera identyfikatory miejsc, a nie dane osobowe ani edycje z panelu admina.
 
 Audyt źródeł i punktów dziewięciu nowych miejsc: [`AUDIT_MIEJSC.md`](AUDIT_MIEJSC.md). Pozostałe miejsca nie zostały w nim zweryfikowane.
+
+### Filtry danych
+
+W panelu listy miejsc rozwiń „Dokładność i zdjęcia”, aby zawęzić listę i mapę według oznaczenia lokalizacji oraz obecności obrazu karty. Filtry łączą się z dzielnicą, kategoriami i przełącznikiem fikcji; przycisk „Wyczyść filtry” przywraca całość. Oznaczenie dokładności jest deklaracją w danych, nie potwierdzeniem audytu, a obraz może być ilustracją. Panel listy jest dostępny w układach MAP, MIN i 3D (oraz MGZ na większym ekranie).
