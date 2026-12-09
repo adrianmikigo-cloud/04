@@ -802,8 +802,11 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 #map.base-night .leaflet-tile-pane, html[data-grade="on"] #map.base-night .leaflet-tile-pane,
 #map.base-arcane .leaflet-tile-pane, html[data-grade="on"] #map.base-arcane .leaflet-tile-pane{filter:sepia(.55) hue-rotate(210deg) saturate(2.3) contrast(1.18) brightness(.9)}
 #map.base-oil .leaflet-tile-pane, html[data-grade="on"] #map.base-oil .leaflet-tile-pane{filter:sepia(.35) saturate(1.5) contrast(1.22) brightness(.9)}
+#map.base-retro .leaflet-tile-pane, html[data-grade="on"] #map.base-retro .leaflet-tile-pane{filter:sepia(.7) saturate(.8) contrast(1.08) brightness(.96)}
 #map.base-night .wm-grade, #map.base-arcane .wm-grade{opacity:1;background:radial-gradient(ellipse at 25% 25%,rgba(126,75,188,.28),transparent 60%),radial-gradient(ellipse at 80% 75%,rgba(221,143,54,.18),transparent 55%)}
 #map.base-oil .wm-grade{opacity:1;background:linear-gradient(135deg,rgba(124,72,29,.16),transparent 50%,rgba(47,77,74,.2)),radial-gradient(ellipse at center,transparent 40%,rgba(38,21,12,.38))}
+#map.base-retro .wm-grade{opacity:1;background:radial-gradient(ellipse at center,transparent 35%,rgba(107,68,30,.22) 100%)}
+#map.base-retro .wm-district-label span{color:#3b291b;text-shadow:0 0 4px #fff7dc,0 0 8px #fff7dc}
 
 
 /* etykiety dzielnic muszą być czytelne na zdjęciach lotniczych */

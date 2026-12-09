@@ -108,7 +108,7 @@ ok(qa("#legend li").length === 12, "legenda kategorii", qa("#legend li").length)
 ok(qa("#stripTrack a").length > 0, "pasek kadrów", qa("#stripTrack a").length);
 ok(qa(".route-card").length === w.WM.store.db.routes.length, "karty tras", qa(".route-card").length);
 /* podkład mapy: satelita (bez klucza) / wektor / noc */
-ok(qa("#baseSwitch [data-base]").length === 6, "przełącznik podkładu ma 6 trybów", qa("#baseSwitch [data-base]").length);
+ok(qa("#baseSwitch [data-base]").length === 7, "przełącznik podkładu ma 7 trybów", qa("#baseSwitch [data-base]").length);
 ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "true", "domyślny podkład: satelita (bez klucza)");
 ok(q("#map").classList.contains("base-satellite"), "mapa startuje z klasą base-satellite");
 q('#baseSwitch [data-base="vector"]').click();
@@ -120,14 +120,14 @@ ok(q("#map").classList.contains("base-night"), "przełączanie na podkład nocny
 const styles = read("css/app.css");
 ok(styles.includes('#map.base-night .leaflet-tile-pane, html[data-grade="on"] #map.base-night .leaflet-tile-pane,\n#map.base-arcane .leaflet-tile-pane'), "noc i Arcane mają wspólny filtr kafelków również przy kolorze kinowym");
 ok(styles.includes('#map.base-night .wm-grade, #map.base-arcane .wm-grade'), "noc i Arcane mają wspólną poświatę");
-for (const id of ["relief", "arcane", "oil"]) {
+for (const id of ["relief", "arcane", "oil", "retro"]) {
   q(`#baseSwitch [data-base="${id}"]`).click();
   ok(q("#map").classList.contains(`base-${id}`), `wybór stylu ${id}`);
   ok(q(`#baseSwitch [data-base="${id}"]`).getAttribute("aria-pressed") === "true", `${id} jest aktywny`);
   ok(w.localStorage.getItem("wm.base") === id, `${id} zapisany w przeglądarce`);
 }
 q('#baseSwitch [data-base="satellite"]').click();
-ok(q("#map").classList.contains("base-satellite") && !q("#map").classList.contains("base-oil"), "powrót na satelitę usuwa poprzedni styl");
+ok(q("#map").classList.contains("base-satellite") && !q("#map").classList.contains("base-retro"), "powrót na satelitę usuwa poprzedni styl");
 
 /* kolor kinowy podkładu */
 ok(!!q("#gradeBtn"), "przycisk koloru kinowego istnieje");
