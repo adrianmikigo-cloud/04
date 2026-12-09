@@ -14,7 +14,7 @@ Nazwa i zasady nazewnictwa: [`PROJECTS.md`](../PROJECTS.md) (FIVE VOICES należy
 | Warstwa | Plik | Odpowiada za |
 |---|---|---|
 | Dane | `js/data.js` | graf misji i scen, postacie, dowody, dedukcje, presety wyglądu, walidacja grafu |
-| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio |
+| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio, **sytuacja** (pasek + atlas), **reveal** (animacja tekstu) |
 | UI | `js/app.js` | wyłącznie okablowanie widoku — stan zmieniają silniki |
 | Styl | `cinematic.css` | HUD, intro, ekran gry, panel misji, ustawienia |
 | Architektura | [`ARCHITECTURE.md`](ARCHITECTURE.md) | opis modułów, kształt stanu, jak dodawać treść |
@@ -22,6 +22,24 @@ Nazwa i zasady nazewnictwa: [`PROJECTS.md`](../PROJECTS.md) (FIVE VOICES należy
 **Zapis gry:** `localStorage`, wersjonowany stan z migracją (`save-engine.js`), migawki przy
 cofaniu. **Dostępność:** napisy do narracji, pauza, pełny ekran, sterowanie klawiaturą,
 `prefers-reduced-motion`.
+
+## Ekran: sytuacja, atlas, tekst
+
+Trzy warstwy, które sprawiają, że ekran opisuje dokładnie tę scenę, którą widzi gracz:
+
+1. **Pasek sytuacji** (w karcie narracji) — sześć małych chipów: `⌖` miejsce, `◷` godzina,
+   `☾/◐/☀/◑` pora nocy, `▮▮▮▯▯` napięcie (1–5), `◈` dowody, `✓` cele. Miejsce i godzina
+   otwierają atlas, napięcie i cele — dziennik, dowody — tablicę dowodów. Wszystkie wartości
+   liczy `situation-engine.js` ze stanu gry, więc pasek nie może rozjechać się z fabułą.
+2. **Atlas** (`#atlasDrawer`, skrót `A`) — stylizowana mapa SVG z sześcioma miejscami sezonu,
+   bieżące miejsce podświetlone, odwiedzone oznaczone `✓`, miejsca z nieosiągniętych aktów
+   zablokowane `○`. Pod mapą: karta „teraz na ekranie", lista miejsc i **kadry bieżącej misji**
+   (aktywny / zapamiętany / jeszcze przed tobą) z podglądem grafiki i tekstem sceny.
+   Atlas tylko pokazuje — wybór miejsca ani kadru nie zmienia stanu opowieści.
+3. **Animacja tekstu** — narracja i dialogi wchodzą słowo po słowie, ale wyrazy są w DOM
+   od pierwszej klatki (animuje się tylko `opacity`), więc czytnik ekranu dostaje całe zdanie,
+   a układ nie skacze. Pierwsze naciśnięcie *Dalej* (albo klik w tekst) dopełnia zdanie,
+   drugie przewraca scenę; auto-przewijanie startuje dopiero po pełnym zdaniu.
 
 ## Media, z których korzysta gra
 
@@ -40,7 +58,8 @@ autoplay, a gra nie może zaczynać się od dźwięku bez zgody.
 python3 -m http.server 5300            # z katalogu repo
 # http://127.0.0.1:5300/cinematic/
 
-node --test tests/cinematic.test.mjs   # graf, stan, dowody, dialogi, audio, zapis
+node --test tests/cinematic.test.mjs   # graf, stan, dowody, dialogi, audio, zapis, sytuacja, reveal
+node tests/cinematic-ui.mjs            # jsdom: pasek sytuacji, atlas, animacja tekstu (wymaga jsdom)
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -51,7 +70,8 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 
 - **Marka w UI:** `FIVE VOICES` (CAPS) + podtytuł `GRA FILMOWA · INTERACTIVE FILM`.
 - **Tytuł dzieła:** *Ulica Pięciu Głosów* — tylko w `<h1>`, dokumentacji i materiałach.
-- **Nowe silniki:** `js/engines/<rola>-engine.js` (np. `score-engine.js`, `fmv-engine.js`).
+- **Nowe silniki:** `js/engines/<rola>-engine.js` (np. `score-engine.js`, `fmv-engine.js`);
+  silnik opisujący ekran bierze stan gry i nic nie zapisuje (wzór: `situation-engine.js`).
 - **Nowe sceny:** wyłącznie w `js/data.js` (`world.missions`), z walidacją grafu.
 - **Media:** w folderach współdzielonych (`assets/`, `book02/audio/`), nigdy w duplikacie
   `cinematic/assets/`.
@@ -76,6 +96,9 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Wybory, dowody, dedukcje, relacje, zakończenia | gotowe |
 | Zapis/wczytanie + migracje | gotowe |
 | Narracja audio + napisy | częściowo (opt-in, per scena) |
+| Pasek sytuacji (miejsce, godzina, pora, napięcie, dowody, cele) | gotowy |
+| Atlas: mapa 6 miejsc + karta miejsca + kadry misji | gotowy |
+| Animacja tekstu (słowo po słowie, skip, reduced motion) | gotowa |
 | Wideo w scenach | 1 scena z 32 dostępnych klipów |
 | Dynamiczna muzyka / SFX | brak (pojedynczy utwór w tle) |
 | Trailer przebiegu, galeria zakończeń | brak |

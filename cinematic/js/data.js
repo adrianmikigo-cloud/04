@@ -38,6 +38,18 @@ export const world = {
     { id:'tomorrow-proof', title:'Fotografia ostrzega przed jutrem', requires:['future_date','cipher_hint'], flag:'deduction_future', clue:'Data na fotografii zgadza się z rytmem zapisanym przy tunelu — zdjęcie ostrzega przed jutrzejszym zniknięciem.', item:'Hipoteza o jutrze', relationships:{halina:1}, response:'Halina przestaje ukrywać kopię. „Skoro sami połączyliście datę z rytmem, zasługujecie na całą historię.”' },
     { id:'rhythm-clock', title:'Dzwonek jest godziną', requires:['bell_rhythm','clock_found'], flag:'deduction_timing', clue:'Rytm tramwaju odpowiada godzinie 3:24 — kod należy powtórzyć, nie odwracać.', item:'Zsynchronizowany kod 3–2–4', relationships:{antek:1}, response:'Antek wybija rytm palcami. Zegar odpowiada dokładnie na ostatnim uderzeniu.' },
   ],
+  atlas: {
+    title: 'Atlas ulicy',
+    note: 'Sześć miejsc, przez które prowadzi sezon. Mapa jest stylizowana: pokazuje kolejność tropów, nie rzeczywiste odległości.',
+    places: [
+      { id: 'srodmiescie', name: 'Śródmieście', sub: 'Przystanek widmo', note: 'Mokry przystanek, którego nie pokazuje żaden telefon.', x: 176, y: 150, mission: 'prologue', scene: 'intro-1' },
+      { id: 'most', name: 'Most nad Wisłą', sub: 'Dwa tropy', note: 'Żeton wskazuje archiwum albo zajezdnię.', x: 262, y: 126, mission: 'prologue', scene: 'intro-choice' },
+      { id: 'miodowa', name: 'Miodowa', sub: 'Archiwum po godzinach', note: 'Czytelnia, w której pachnie kurzem i mokrym papierem.', x: 203, y: 92, mission: 'archive', scene: 'archive-1' },
+      { id: 'zajezdnia', name: 'Stara zajezdnia', sub: 'Dzwonek w tunelu', note: 'Tramwaj, który nie powinien już jeździć.', x: 336, y: 150, mission: 'depot', scene: 'depot-1' },
+      { id: 'tunel', name: 'Tunel pod brukiem', sub: 'Rytm 3–2–4', note: 'Echo powtarza numer ukrytej linii.', x: 252, y: 186, mission: 'cipher', scene: 'cipher-1' },
+      { id: 'powisle', name: 'Powiśle', sub: 'Pierwsze światło', note: 'Brzeg Wisły, na którym mapa zmienia się w ulicę.', x: 212, y: 214, mission: 'dawn', scene: 'dawn-choice' },
+    ],
+  },
   missions: {
     prologue: {
       number: '01', title: 'Ulica, której nie ma', chapter: 'NOCNA LINIA', location: 'Śródmieście · 01:17', cast: ['zosia','antek','nina'], description: 'Na szkicowniku Zosi pojawia się nowa ulica. Mosiężny żeton wskazuje dwie drogi — archiwum albo starą zajezdnię.', audio: 'game-intro.mp3',
@@ -106,6 +118,13 @@ export function validateWorld(data = world) {
   const errors = [];
   const evidenceFlags=new Set((data.evidence||[]).map(item=>item.flag));
   for(const item of data.deductions||[]) for(const flag of item.requires||[]) if(!evidenceFlags.has(flag)) errors.push(`${item.id}: unknown evidence ${flag}`);
+  for (const place of data.atlas?.places || []) {
+    if (!place.id || !place.name) errors.push(`atlas: place without id/name`);
+    if (!(place.x >= 0 && place.x <= 420) || !(place.y >= 0 && place.y <= 280)) errors.push(`atlas ${place.id}: coordinates outside the map`);
+    const mission = data.missions[place.mission];
+    if (!mission) errors.push(`atlas ${place.id}: unknown mission ${place.mission}`);
+    else if (!mission.scenes.some(scene => scene.id === place.scene)) errors.push(`atlas ${place.id}: unknown scene ${place.scene}`);
+  }
   for (const [id, mission] of Object.entries(data.missions)) {
     if (!mission.title || !mission.scenes?.length) errors.push(`${id}: missing title/scenes`);
     const sceneIds = new Set(mission.scenes.map(scene => scene.id));
