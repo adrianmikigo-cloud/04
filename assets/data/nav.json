@@ -264,6 +264,15 @@
       "group": "core",
       "status": "final",
       "desc_pl": "Wszystkie plansze 1920×1080 w jednej galerii: skille, projekty, grafiki, historia, style, wallpapery, workflow, linki, QC"
+    },
+    {
+      "id": "glos",
+      "href": "glos.html",
+      "title_pl": "Voice Lab — próbki głosu",
+      "title": "Voice Lab",
+      "group": "tool",
+      "status": "final",
+      "desc_pl": "Laboratorium głosu: 10 próbek emocji + całe audio projektu (lektor, SFX, ambienty) w jednym miejscu, z odsłuchem i filtrami"
     }
   ],
   "groups": {

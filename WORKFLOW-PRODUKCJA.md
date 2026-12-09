@@ -189,6 +189,19 @@ Osobna linia keyframe'ów do konkretnych scen wg `SCENARIUSZ.md` (37 scen, 12 od
 
 Pakiety z PyPI: `numpy`, `scipy`, `moviepy`, `imageio-ffmpeg` (binarka ffmpeg bez systemowego). Głos lektora: audycja `add_voice` (PL, narration) -> `voice-00`; nagrania przez `generate_speech` (tylko mowa, bez muzyki/spiewu).
 
+**Voice Lab (S-35, od 2026-12-09).** Wszystkie próbki głosu i całe audio projektu leżą w jednym miejscu i mają jedną stronę:
+`assets/audio/voice-lab/*.mp3` (próbki emocji) + opisy w `assets/audio/voice-lab/index.json`, strona `glos.html`.
+
+- Nagrywanie: `add_voice` (PL, narration) → `voice_id`, potem `generate_speech` do `assets/audio/voice-lab/NN-<emocja>.mp3`
+  (10 klipów na turę; krótkie kwestie 3–8 s, żeby porównywać rejestr i emocje, nie czytać całych scen).
+- Opis próbki (emocja, kwestia, zastosowanie, sesja i `voice_id`) dopisujemy w `index.json`; bez wpisu plik
+  i tak trafi na stronę, ale z plakietką „bez opisu”.
+- Strona: `python3 tools/build_voice_lab.py` — skanuje **całe repo** (także `book02/audio/`,
+  `story-studio/assets/audio/`, `assets/audio/narration/`), liczy czas z nagłówków plików (bez ffmpeg),
+  grupuje na Voice Lab / audio projektu i generuje odsłuch z filtrami emocji. `--check` pilnuje aktualności w CI,
+  `--stats` pokazuje same liczby. Strona nie wymaga Pillow — działa na runnerze.
+- Nowa partia próbek: nagraj → dopisz opisy → `build_voice_lab.py` → commit (deploy sam opublikuje audio).
+
 - `tools/synth_sfx.py` — syntetyczne SFX WAV (mono 22050 Hz) do `assets/audio/sfx/`: `rain`, `tram-bell`, `knocking`, `lamp-buzz`, `city-night` (proceduralnie numpy/scipy; jakosc podstawowa).
 - `tools/make_keyframe_film.py` — montaz MP4 z klatek (Ken Burns push/pull 24 fps, fade in/out) przez pipe do ffmpeg; opcjonalnie petla ambient (np. `book02/audio/*.mp3`, glosnosc regulowana) + lektor WAV z opoznieniem; miks AAC.
 - Demo: `assets/media/films/keyframes-scenes-01-10-lektor.mp4` (strona prezentacji: `demo/index.html` — filmy + lektor + SFX + ambienty gry/Story Studio, filtry kategorii, odtwarzanie w przegladarce) (30 s, sceny 1-10 = kf-76..85, ambient `game-intro` + lektor PL `assets/audio/narration/scenes-01-10-lektor.wav`). Wersje robocze w `demo/` (niecommitowane).
