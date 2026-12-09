@@ -136,6 +136,23 @@ ok(q("#fictionBtn").getAttribute("aria-pressed") === "false", "stan przycisku fi
 q("#fictionBtn").click();
 ok(qa("#resultsBody .result-row").length === w.WM.store.db.locations.length, "przywracanie fikcji");
 
+/* Filtry dokładności i obrazów są wspólne dla listy i mapy. */
+const precision = q("#precisionSel"), image = q("#imageSel");
+precision.value = "approx"; precision.dispatchEvent(new w.Event("change", { bubbles: true }));
+let expected = w.WM.store.db.locations.filter(l => l.precision === "approx");
+ok(qa("#resultsBody .result-row").length === expected.length, "filtr lokalizacji przybliżonych");
+image.value = "without"; image.dispatchEvent(new w.Event("change", { bubbles: true }));
+expected = expected.filter(l => !l.image);
+ok(qa("#resultsBody .result-row").length === expected.length, "połączone filtry precyzji i braku obrazu");
+q('#layoutSwitch [data-layout="portfolio"]').click();
+ok(q("#precisionSel").value === "approx" && q("#imageSel").value === "without", "filtry zachowane po zmianie układu");
+q('#layoutSwitch [data-layout="map-full"]').click();
+q("#fictionBtn").click();
+q("#precisionSel").value = "fiction"; q("#precisionSel").dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(qa("#resultsBody .result-row").length === 0, "niezgodne filtry dają pusty wynik");
+q("#filtersReset").click();
+ok(qa("#resultsBody .result-row").length === w.WM.store.db.locations.length && q("#fictionBtn").getAttribute("aria-pressed") === "true" && q("#precisionSel").value === "" && q("#imageSel").value === "", "reset przywraca wszystkie filtry");
+
 /* wyszukiwarka */
 const input = q("#q");
 input.value = "zabkowska";
