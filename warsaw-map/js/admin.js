@@ -259,6 +259,7 @@
       note_pl: "Nakładka edycji WARSAW MAP — scal z warsaw-map/data/locations.json przed commitem.",
       locations: e.locations || {},
       order: e.order || [],
+      shotLocations: e.shotLocations || {},
     };
   }
 
@@ -298,6 +299,13 @@
     const e = edits();
     e.locations = Object.assign({}, e.locations || {}, obj.locations);
     if (Array.isArray(obj.order)) e.order = obj.order;
+    if (obj.shotLocations && typeof obj.shotLocations === "object") {
+      Object.keys(obj.shotLocations).forEach((sid) => {
+        const val = obj.shotLocations[sid];
+        if (val !== null && !ids.has(val)) throw new Error("import odrzucony: shotLocations[" + sid + "] → brak miejsca " + val);
+      });
+      e.shotLocations = Object.assign({}, e.shotLocations || {}, obj.shotLocations);
+    }
     WM.store.writeEdits(e);
 
     Object.keys(obj.locations).forEach((id) => {

@@ -267,12 +267,30 @@ Zasady:
 |---|---|---|
 | 1 | interaktywna mapa, kategorie, wyszukiwarka, klastrowanie, kafelki + fallback | **gotowe** |
 | 2 | karty miejsc, prezentacja pełnoekranowa, **centrum multimediów** (218 plików, 8 trybów) | **gotowe** |
-| 3 | system KEYFRAME / SHOT / ACTION powiązany z miejscami | struktura danych gotowa, UI w kolejnym etapie |
+| 3 | system KEYFRAME / SHOT / ACTION powiązany z miejscami | **gotowe**: `production.html` — 112 kadrów, 29 scen, 5 postaci, przypisywanie miejsc |
 | 4 | Google Flow: prompt, klip, status generowania | prompt istnieje w `PROMPTY.md §B5`; integracja UI nie ruszona |
 | 5 | trasy i CINEMATIC TOUR | **działa**: 3 trasy, przystanki, ruch kamery, auto-odtwarzanie |
 | 6 | Game World i Book | dane gotowe (kategoria `fiction`), moduły do zbudowania |
 | 7 | panel administracyjny | **gotowe**: `admin.html` — edycja, walidacja, eksport/import JSON |
 | 8 | optymalizacja, portfolio, publikacja | publikacja i panel admina działają; pełna galeria — dalej |
+
+### Panel produkcji (Faza 3 — gotowe)
+
+`warsaw-map/production.html` + `js/production.js` + `css/production.css`. Trzy zakładki:
+
+- **KADRY (112)** — siatka kadrów z `assets/data/shots.json` (KEYFRAME), z obrazem,
+  numerem, tytułem PL/EN i badge'ami: `master` / `bez mastera`, miejsce (dokładne,
+  „wg tytułu” albo ręczne). Filtry: wszystkie / z miejscem / bez miejsca / bez mastera,
+  plus wyszukiwarka po tytule, miejscu i notatce.
+- **SCENY (29)** — sceny z pól `production.scenes` miejsc, z obrazem `sc-*` z `media.json`
+  i linkami do miejsc w atlasie.
+- **POSTACIE (5)** — obsada z `assets/data/heroes.json` (zatwierdzone portrety
+  `char-0N-*-v03-arcane-painted.png`), rola i miejsca występów.
+
+Przypisanie kadru do miejsca zapisuje się w tej samej nakładce
+`warsaw-map.edits.v1.shotLocations` co panel admina — bez backendu; eksport JSON z panelu
+administracyjnego zabiera je ze sobą. Drawer kadru prowadzi też do atlasu, galerii i modułu
+kadrów. Test: `node tests/warsaw-map-production.mjs`.
 
 ### Panel administracyjny (Faza 7 — gotowe)
 
