@@ -84,6 +84,9 @@ try {
   click(document.getElementById('continueButton'));
   check('the saved run opens on the final scene', text('sceneTitle') === 'Co zostawimy po sobie?', text('sceneTitle'));
   check('the ending card is shown', document.getElementById('endingActions').hidden === false);
+  check('a continued run opens with its chapter card', document.getElementById('chapterCard').hidden === false);
+  click(document.getElementById('chapterCardSkip'));
+  check('the chapter card can be skipped', document.getElementById('chapterCard').hidden === true);
 
   const creditsButton = document.getElementById('creditsButton');
   check('the ending offers end credits', Boolean(creditsButton) && creditsButton.hidden === false);
@@ -94,6 +97,8 @@ try {
   check('the credits open as a dialog', screen.getAttribute('role') === 'dialog' && screen.getAttribute('aria-modal') === 'true');
   check('the credits carry the work title', text('creditsScroll').includes('Ulica Pięciu Głosów'), text('creditsScroll').slice(0, 60));
   check('the credits carry the brand', text('creditsScroll').includes('FIVE VOICES'));
+  check('the stage behind the credits is inert', document.getElementById('narrative').hasAttribute('inert'));
+  check('the credits themselves are not inert', !screen.hasAttribute('inert'));
 
   const run = linesOf('run');
   check('the credits count the missions actually finished', run.MISJE === '3 / 5', run.MISJE);
@@ -119,6 +124,7 @@ try {
 
   click(document.getElementById('creditsClose'));
   check('the credits close back to the ending card', screen.hidden === true);
+  check('closing the credits frees the stage', !document.getElementById('narrative').hasAttribute('inert'));
   check('the ending card is still there', document.getElementById('endingActions').hidden === false);
 
   // ── the archive keeps the ending the player reached ───────────────────────

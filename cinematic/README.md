@@ -135,5 +135,8 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Eksport / import zapisu (plik JSON) | gotowe |
 | Zwiastun przebiegu (sceny z `history`, bez renderu wideo) | gotowy |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
+| Dostępność: `inert` tła, pułapka fokusu, powrót fokusu | gotowe |
+| Kontrast tekstu ≥ 4,5:1 (test na CSS) | gotowy |
+| Poster klipu z kadru + limit 8 MB na scenę | gotowe |
 | Dynamiczna muzyka / SFX | gotowe: tło per akt, stingle, dwuwarstwowa muzyka z miksem |
 | Trailer przebiegu, galeria zakończeń | brak |
