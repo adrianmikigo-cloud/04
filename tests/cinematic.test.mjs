@@ -17,6 +17,9 @@ import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/re
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
+import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
+import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
+import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -511,4 +514,251 @@ test('WARSAW MAP accepts a deep link to a place from the game atlas', () => {
   assert.match(app, /WM\.ui = \{/, 'the UI API must stay exposed');
   const game = fs.readFileSync('cinematic/js/app.js', 'utf8');
   assert.match(game, /\.\.\/warsaw-map\/\?place=/, 'the game must link into the map');
+});
+
+
+// ── The city photographs: the stage borrows from the archive, never copies ──
+
+test('the city archive keeps only published ids and repo-relative image paths', () => {
+  const raw = JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8'));
+  const places = normalizeCity(raw);
+  assert.equal(places.length, raw.locations.length, 'every city place survives the join');
+  assert.ok(CITY_SOURCE.endsWith('/warsaw-map/data/locations.json'), `unexpected source ${CITY_SOURCE}`);
+  assert.ok(fs.existsSync(new URL(CITY_SOURCE)), 'the published database must exist on disk');
+  for (const place of places) assert.ok(!place.image.startsWith('../'), `${place.id}: the city path was not resolved`);
+  const withPhoto = places.filter(place => place.image);
+  assert.ok(withPhoto.length >= 18, `only ${withPhoto.length} places carry a photograph`);
+  for (const place of withPhoto) assert.ok(fs.existsSync(place.image), `${place.id}: missing file ${place.image}`);
+  assert.ok(!fs.existsSync('cinematic/assets/img-webp/locations'), 'the game must not keep a copy of the archive');
+});
+
+test('a story place gets a city photograph only when the archive holds one', () => {
+  const places = [
+    { id: 'a', name: 'A', district: 'Wola', image: 'assets/x.webp', lat: 52.2, lng: 21 },
+    { id: 'b', name: 'B', district: 'Praga', image: '' },
+  ];
+  assert.equal(photoFor({ map: { id: 'a' } }, places).image, 'assets/x.webp');
+  assert.equal(photoFor({ map: { id: 'b' } }, places), null, 'no photograph in the archive → no invented still');
+  assert.equal(photoFor({ map: { id: 'zzz' } }, places), null);
+  assert.equal(photoFor({}, places), null);
+  assert.equal(photoFor({ map: { id: 'a' } }, null), null);
+  assert.equal(photoCaption(places[0]), 'A · Wola');
+  assert.equal(coordinates(places[0]), '52.20000, 21.00000');
+  assert.equal(coordinates(places[1]), '');
+  assert.equal(cityPlace(places, 'b').name, 'B');
+  assert.equal(cityHref('pokoj-map'), '../warsaw-map/?place=pokoj-map');
+  assert.equal(galleryHref('pokoj-map'), '../warsaw-map/gallery.html#loc=pokoj-map');
+});
+
+test('every story anchor that has a city photograph points at a real file', () => {
+  const city = normalizeCity(JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8')));
+  let covered = 0;
+  for (const place of world.atlas.places) {
+    const entry = photoFor(place, city);
+    if (!entry) continue;
+    covered += 1;
+    assert.equal(entry.id, place.map.id, `${place.id}: the photograph belongs to another place`);
+    assert.ok(fs.existsSync(entry.image), `${place.id}: missing ${entry.image}`);
+  }
+  assert.ok(covered >= 5, `only ${covered} of ${world.atlas.places.length} anchors have an archive photograph`);
+});
+
+test('the opening scene is anchored in the city archive', () => {
+  const city = normalizeCity(JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8')));
+  const opening = world.missions.prologue.scenes[0];
+  const anchor = world.atlas.places.find(place => place.scene === opening.id);
+  assert.ok(anchor, 'the opening scene must have an atlas place');
+  const entry = photoFor(anchor, city);
+  assert.ok(entry, 'the opening scene must have a photograph in the archive');
+  assert.ok(fs.existsSync(entry.image), entry.image);
+});
+
+test('the archive photograph is credited as the archive, never as the scene', () => {
+  const app = fs.readFileSync('cinematic/js/app.js', 'utf8');
+  const html = fs.readFileSync('cinematic/index.html', 'utf8');
+  for (const id of ['sceneArchive', 'sceneArchiveImage', 'sceneArchiveMeta', 'sceneArchiveCaption', 'sceneArchiveLink', 'atlasCityShot', 'atlasCityShotImage', 'cluePhoto', 'mediaNotice']) {
+    assert.match(html, new RegExp(`id="${id}"`), `missing markup ${id}`);
+  }
+  assert.match(app, /Zdjęcie z archiwum miasta/, 'the caption must name the archive');
+  assert.match(app, /kadr dokumentalny, nie scena gry/, 'the caption must admit the frame is documentary');
+  assert.match(app, /city-engine\.js/, 'the photograph must come from the shared engine');
+  assert.match(app, /item\.sceneId === scene\?\.id/, 'the scene is joined through the atlas place');
+  assert.match(app, /galleryHref\(entry\.id\)/, 'the photograph can hand the player to the city gallery');
+  // The clue notice keeps its own node: the slider engine may write its errors.
+  assert.match(app, /status: el\.mediaNotice/, 'media errors must not overwrite the clue card');
+});
+
+
+// ── Film pack: the credits repeat the run, they do not invent it ───────────
+
+test('a finished run gets credits made only of what really happened', () => {
+  const state = {
+    ...createInitialState(),
+    missionId: 'dawn',
+    completedMissions: ['prologue', 'archive', 'cipher'],
+    choices: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+    clues: ['trop 1', 'trop 2'],
+    flags: { route: 'archive', cipher_solved: true, cipher_method: 'deduced', deduction_timing: true, final_choice: 'shared' },
+    relationships: { zosia: 2, kuba: 0, antek: 1, nina: 3, mila: 0, halina: 1 },
+  };
+  const credits = buildCredits(world, state);
+  assert.deepEqual(credits.stats, {
+    missions: 3, totalMissions: 5, choices: 3, clues: 2,
+    // one optional objective is already satisfied by the crafted state
+    deductions: 1, totalDeductions: world.deductions.length, optional: 1,
+    bonds: ['Zosia', 'Nina'],
+  });
+  const lines = Object.fromEntries(credits.sections[0].lines);
+  assert.equal(lines.MISJE, '3 / 5');
+  assert.equal(lines.DECYZJE, '3');
+  assert.equal(lines.TROPY, '2');
+  assert.equal(lines.DEDUKCJE, `1 / ${world.deductions.length}`);
+  assert.equal(lines.TRASA, 'archiwum');
+  assert.equal(lines.SZYFR, '3–2–4 — odczytany z rytmu i zegara');
+  assert.equal(lines.ZAUFANIE, 'Zosia · Nina');
+  assert.equal(credits.ending.line, endingLine('shared'));
+  assert.equal(credits.ending.label, 'mapa opublikowana');
+  const text = creditsText(credits);
+  for (const line of ['FIVE VOICES', 'Ulica Pięciu Głosów', 'TWÓJ PRZEBIEG', 'GŁOSY', 'ŹRÓDŁA', endingLine('shared')]) {
+    assert.ok(text.includes(line), `credits miss ${line}`);
+  }
+});
+
+test('credits never promise an ending the player did not reach', () => {
+  const empty = buildCredits(world, createInitialState());
+  assert.equal(empty.ending.line, ENDING_DEFAULT);
+  assert.equal(empty.ending.label, 'decyzja własna');
+  assert.equal(empty.stats.missions, 0);
+  assert.equal(empty.stats.choices, 0);
+  assert.match(empty.sections[0].lines.find(([label]) => label === 'ZAUFANIE')[1], /żadna relacja/);
+  assert.equal(endingLine('archive-record'), ENDING_TEXT_ARCHIVE);
+  assert.equal(finalChoiceLabel('nonsense'), 'decyzja własna');
+  assert.equal(cipherLine({}), 'własna droga — rytm nie został powtórzony');
+  assert.equal(cipherLine({ cipher_solved: true }), '3–2–4 — powtórzony z kasety Niny');
+  assert.equal(routeLine({ route: 'depot' }), 'zajezdnia');
+  assert.equal(routeLine({}), 'droga wspólna');
+});
+
+test('the cast is listed in the order the story gives it a voice', () => {
+  const names = castInOrder(world);
+  assert.deepEqual(names, ['Zosia', 'Antek', 'Nina', 'Halina', 'Kuba', 'Mila']);
+  const credits = buildCredits(world, createInitialState());
+  const voices = credits.sections.find(section => section.key === 'cast');
+  assert.deepEqual(voices.lines.map(([name]) => name), names);
+});
+
+test('the film pack uses only clips light enough to ride on a scene', () => {
+  const oversized = [];
+  const check = clip => {
+    const file = path.join('assets/media/acts', clip);
+    assert.ok(fs.existsSync(file), `missing clip ${clip}`);
+    const mb = fs.statSync(file).size / (1024 * 1024);
+    if (mb > 8) oversized.push(`${clip} (${mb.toFixed(1)} MB)`);
+  };
+  for (const mission of Object.values(world.missions)) for (const scene of mission.scenes) if (scene.video) check(scene.video);
+  assert.ok(world.film?.creditsVideo, 'the credits need their own clip');
+  check(world.film.creditsVideo);
+  assert.deepEqual(oversized, [], 'no scene may preload a master heavier than 8 MB');
+  const clips = Object.values(world.missions).flatMap(mission => mission.scenes.map(scene => scene.video).filter(Boolean));
+  assert.equal(new Set(clips).size, clips.length, 'two scenes must not share one clip by accident');
+  assert.ok(clips.length >= 3, `only ${clips.length} scenes carry a clip`);
+});
+
+const ENDING_TEXT_ARCHIVE = 'Halina zaufała wam na tyle, by wspólnie ujawnić oryginalny rejestr. Ulica nie może już zniknąć z oficjalnej mapy.';
+
+
+// ── The endings archive: catalogue from data, graph from the run ───────────
+
+const memoryStorage = () => {
+  const map = new Map();
+  return { getItem: key => (map.has(key) ? map.get(key) : null), setItem: (key, value) => map.set(key, String(value)), removeItem: key => map.delete(key) };
+};
+
+test('the endings catalogue is read from the finale itself', () => {
+  const options = endingOptions(world);
+  assert.deepEqual(options.map(option => option.key), ['shared', 'hidden', 'archive-record', 'workshop-ledger']);
+  for (const option of options) {
+    assert.ok(option.label.length > 10, `${option.key}: no label`);
+    assert.equal(option.line, endingLine(option.key));
+  }
+  const archive = options.find(option => option.key === 'archive-record');
+  assert.deepEqual(archive.hints, ['droga: archiwum', 'dowód z archiwum: mapa', 'data z przyszłości', 'zaufanie Halina ≥ 2']);
+  assert.deepEqual(options.find(option => option.key === 'shared').hints, []);
+  assert.deepEqual(requirementText([{ relationship: 'kuba', min: 2 }]), ['zaufanie Kuba ≥ 2']);
+});
+
+test('the archive records one visit per hour, not one per reload', () => {
+  const storage = memoryStorage();
+  const state = { flags: { final_choice: 'shared', route: 'archive' } };
+  recordEnding(state, 1_000_000, storage);
+  recordEnding(state, 1_000_000 + 60_000, storage);
+  assert.equal(readCollection(storage).items.length, 1, 'a reload within the hour is the same visit');
+  recordEnding({ flags: { final_choice: 'hidden' } }, 1_000_000 + 120_000, storage);
+  assert.equal(readCollection(storage).items.length, 2);
+  assert.deepEqual(foundKeys(readCollection(storage)), ['shared', 'hidden']);
+  recordEnding(state, 1_000_000 + 7_200_000, storage);
+  assert.equal(readCollection(storage).items.length, 3, 'a later replay counts');
+  assert.deepEqual(collectionSummary(world, readCollection(storage)), { found: 2, total: 4, complete: false });
+});
+
+test('the archive survives junk in storage', () => {
+  assert.deepEqual(normalizeCollection(null).items, []);
+  assert.deepEqual(normalizeCollection({ items: [null, {}, { key: 42 }, { key: 'shared' }] }).items, [{ key: 'shared' }]);
+  const broken = { getItem: () => '{not json', setItem: () => {} };
+  assert.deepEqual(readCollection(broken).items, []);
+  const throwing = { getItem: () => { throw new Error('denied'); } };
+  assert.deepEqual(readCollection(throwing).items, []);
+});
+
+test('the catalogue marks what was found and hides the rest', () => {
+  const storage = memoryStorage();
+  recordEnding({ flags: { final_choice: 'shared' } }, 5, storage);
+  const catalog = buildEndingCatalog(world, readCollection(storage));
+  assert.deepEqual(catalog.map(option => option.found), [true, false, false, false]);
+  assert.ok(catalog[0].at > 0);
+  assert.equal(catalog[1].at, 0);
+});
+
+test('the run graph follows the route the player actually took', () => {
+  const fresh = buildRunGraph(world, createInitialState());
+  assert.equal(fresh.nodes.length, 5);
+  assert.equal(fresh.nodes.find(node => node.id === 'prologue').current, true);
+  assert.deepEqual(fresh.edges.filter(edge => edge.taken), [], 'a fresh run has no road behind it');
+
+  const archiveRun = buildRunGraph(world, {
+    ...createInitialState(), missionId: 'cipher', completedMissions: ['prologue', 'archive'],
+    flags: { route: 'archive' },
+  });
+  const taken = archiveRun.edges.filter(edge => edge.taken).map(edge => `${edge.from}->${edge.to}`);
+  assert.deepEqual(taken, ['prologue->archive', 'archive->cipher']);
+  assert.equal(archiveRun.nodes.find(node => node.id === 'archive').done, true);
+
+  const finished = buildRunGraph(world, {
+    ...createInitialState(), missionId: 'dawn', completedMissions: ['prologue', 'depot', 'cipher'],
+    flags: { route: 'depot', story_complete: true },
+  });
+  assert.ok(finished.edges.find(edge => edge.from === 'cipher' && edge.to === 'dawn').taken);
+  assert.equal(edgeTaken('prologue', 'archive', { flags: { route: 'depot' } }), false);
+});
+
+test('a save travels out and back without losing the run', () => {
+  const state = {
+    ...createInitialState(), missionId: 'archive', sceneIndex: 1,
+    completedMissions: ['prologue'], unlockedMissions: ['prologue', 'archive'],
+    flags: { route: 'archive' }, clues: ['Skasowany bilet'], relationships: { ...createInitialState().relationships, halina: 1 },
+  };
+  const text = serializeSave(state);
+  const payload = JSON.parse(text);
+  assert.equal(payload.kind, 'five-voices-save');
+  assert.ok(payload.exportedAt);
+  const restored = parseSave(text);
+  assert.equal(restored.missionId, 'archive');
+  assert.equal(restored.sceneIndex, 1);
+  assert.deepEqual(restored.clues, ['Skasowany bilet']);
+  assert.equal(restored.preferences.cinema, true, 'old or partial saves get current defaults');
+  assert.equal(parseSave('not json'), null);
+  assert.equal(parseSave('{"state":{"unknown":true}}'), null);
+  const legacy = parseSave(JSON.stringify({ node: 'archive', inventory: ['żeton'], foundShots: ['trop'], trust: 2 }));
+  assert.equal(legacy.missionId, 'archive');
+  assert.equal(legacy.relationships.nina, 2, 'the old save format still migrates');
 });

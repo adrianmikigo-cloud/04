@@ -1,4 +1,4 @@
-import { media } from '../data.js?v=3';
+import { media } from '../data.js?v=4';
 export class AudioEngine {
   constructor(audio) { this.audio = audio; this.enabled = false; this.currentPath = ''; }
   async play(path) {

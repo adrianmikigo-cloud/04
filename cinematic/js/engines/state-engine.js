@@ -2,7 +2,7 @@ import { meetsRelationship } from './relationship-engine.js?v=2';
 export const SAVE_KEY = 'warsaw-cinematic-story-v1';
 export const SAVE_VERSION = 1;
 export function createInitialState() {
-  return { version: SAVE_VERSION, missionId: 'prologue', sceneIndex: 0, completedMissions: [], unlockedMissions: ['prologue'], flags: {}, choices: [], inventory: [], clues: [], relationships: { zosia: 0, kuba: 0, antek: 0, nina: 0, mila: 0, halina: 0 }, missionProgress: {}, history: [], preferences: { layout: 'cinema', palette: 'nocturne', captions: true, autoPlay: false, autoSpeed: 11000, reducedMotion: false, sfx: true, music: true } };
+  return { version: SAVE_VERSION, missionId: 'prologue', sceneIndex: 0, completedMissions: [], unlockedMissions: ['prologue'], flags: {}, choices: [], inventory: [], clues: [], relationships: { zosia: 0, kuba: 0, antek: 0, nina: 0, mila: 0, halina: 0 }, missionProgress: {}, history: [], preferences: { layout: 'cinema', palette: 'nocturne', captions: true, autoPlay: false, autoSpeed: 11000, reducedMotion: false, sfx: true, music: true, cinema: true } };
 }
 export function snapshotState(state) {
   return structuredClone({ ...state, history: [] });

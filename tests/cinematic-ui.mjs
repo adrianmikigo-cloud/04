@@ -16,6 +16,8 @@ globalThis.localStorage = window.localStorage;
 globalThis.HTMLElement = window.HTMLElement;
 globalThis.Element = window.Element;
 globalThis.Node = window.Node;
+globalThis.File = window.File;
+globalThis.FileReader = window.FileReader;
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 globalThis.innerWidth = 1440;
 globalThis.innerHeight = 900;
@@ -43,8 +45,10 @@ globalThis.Audio = class {
 
 // CITY REBORN catalog comes from disk, exactly like the deployed fetch.
 const catalog = JSON.parse(fs.readFileSync(path.join('city-reborn', 'data', 'catalog.json'), 'utf8'));
+const locations = JSON.parse(fs.readFileSync(path.join('warsaw-map', 'data', 'locations.json'), 'utf8'));
 globalThis.fetch = async url => {
   if (String(url).includes('catalog.json')) return { ok: true, status: 200, json: async () => catalog };
+  if (String(url).includes('locations.json')) return { ok: true, status: 200, json: async () => locations };
   return { ok: false, status: 404, json: async () => ({}) };
 };
 
@@ -55,16 +59,42 @@ const check = (name, condition, detail = '') => {
   console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`);
 };
 const click = element => element.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const text = id => document.getElementById(id)?.textContent?.trim() ?? '';
 const nodes = id => document.querySelectorAll(`#${id} > *`).length;
 
 try {
   await import('../cinematic/js/app.js');
 
+  // ── endings archive, before the first run ─────────────────────────────────
+  check('the intro counts the gathered endings', text('endingsCount') === '0 / 4', text('endingsCount'));
+  click(document.getElementById('openEndings'));
+  const endingsDrawer = document.getElementById('endingsDrawer');
+  check('the archive opens from the intro', endingsDrawer.hidden === false);
+  check('the archive opens over its own backdrop', document.getElementById('endingsBackdrop').hidden === false);
+  check('the archive lists every ending', document.querySelectorAll('.ending-card').length === 4, String(document.querySelectorAll('.ending-card').length));
+  check('nothing is collected before the first ending', document.querySelectorAll('.ending-card.is-found').length === 0);
+  check('an unfound ending states its requirement', text('endingsList').includes('Wymaga:'), text('endingsList').slice(0, 90));
+  check('the archive says how much is missing', text('endingsSummary').includes('0 z 4'), text('endingsSummary'));
+  check('the run graph draws every mission', document.querySelectorAll('#runGraph .graph-node').length === 5, String(document.querySelectorAll('#runGraph .graph-node').length));
+  check('the run graph starts before any road', document.querySelectorAll('#runGraph .graph-edge.is-taken').length === 0);
+  check('the graph marks the current mission', document.querySelectorAll('#runGraph .graph-node.is-current').length === 1);
+  click(document.querySelector('[data-close="endingsDrawer"]'));
+  check('the archive closes', endingsDrawer.hidden === true && document.getElementById('endingsBackdrop').hidden === true);
+
   // ── intro → game ──────────────────────────────────────────────────────────
   click(document.getElementById('startButton'));
   check('game screen opens', document.getElementById('storyScreen').hidden === false);
   check('scene title rendered', text('sceneTitle') === 'Przystanek widmo', text('sceneTitle'));
+
+  // ── film pack: the mission opens with a title card ────────────────────────
+  const chapterCard = document.getElementById('chapterCard');
+  check('a chapter card opens the mission', chapterCard.hidden === false);
+  check('the card names the chapter', text('chapterCardKicker') === 'ROZDZIAŁ 01' && text('chapterCardTitle').length > 0, `${text('chapterCardKicker')} / ${text('chapterCardTitle')}`);
+  check('the card names the work, not the scene', text('chapterCardCopy') === 'Nocna linia' || text('chapterCardCopy').length > 0, text('chapterCardCopy'));
+  check('the card carries the mission facts', text('chapterCardMeta').includes('scen'), text('chapterCardMeta'));
+  click(document.getElementById('chapterCardSkip'));
+  check('the card can be skipped', chapterCard.hidden === true);
 
   // ── situation strip ───────────────────────────────────────────────────────
   check('place chip follows the scene', text('sitPlaceValue') === 'Śródmieście', text('sitPlaceValue'));
@@ -75,6 +105,31 @@ try {
   check('evidence chip counts the deck', text('sitEvidenceValue') === '0/8', text('sitEvidenceValue'));
   check('objectives chip counts the mission', text('sitObjectivesValue') === '0/3', text('sitObjectivesValue'));
   check('chips are real buttons', document.getElementById('sitPlace').tagName === 'BUTTON');
+
+  // ── the scene is anchored in the city archive ─────────────────────────────
+  await sleep(60);
+  const archive = document.getElementById('sceneArchive');
+  const archiveImage = document.getElementById('sceneArchiveImage');
+  check('the scene shows a photograph from the city archive', archive.hidden === false);
+  check('the photograph comes from the published city pool', archiveImage.src.includes('assets/img-webp/locations/'), archiveImage.src);
+  check('the archive strip labels its source', text('sceneArchiveMeta').includes('Zdjęcie z archiwum miasta'), text('sceneArchiveMeta'));
+  check('the archive strip names the district', text('sceneArchiveMeta').includes('Śródmieście'), text('sceneArchiveMeta'));
+  check('the archive caption names the place and its coordinates', text('sceneArchiveCaption').includes('Stacja metra Centrum') && text('sceneArchiveCaption').includes('52.'), text('sceneArchiveCaption'));
+  check('the caption admits the frame is documentary', text('sceneArchiveCaption').includes('kadr dokumentalny, nie scena gry'), text('sceneArchiveCaption'));
+  check('the archive strip links to the city card', document.getElementById('sceneArchiveLink').getAttribute('href').includes('warsaw-map/?place=metro-centrum'), document.getElementById('sceneArchiveLink').getAttribute('href'));
+  check('the archive link opens in a new tab', document.getElementById('sceneArchiveLink').getAttribute('target') === '_blank');
+  const galleryLink = document.getElementById('sceneArchiveGallery');
+  check('the archive strip links to the city gallery', galleryLink.getAttribute('href').includes('warsaw-map/gallery.html#loc=metro-centrum'), galleryLink.getAttribute('href'));
+  check('the gallery link opens in a new tab', galleryLink.getAttribute('target') === '_blank');
+
+  // ── the clue card borrows a photograph as well ────────────────────────────
+  check('the scene offers a clue to inspect', document.getElementById('inspectButton').hidden === false);
+  click(document.getElementById('inspectButton'));
+  await sleep(10);
+  check('the clue card still carries its own text', text('clueNoticeText').startsWith('ŚLAD ODKRYTY'), text('clueNoticeText').slice(0, 40));
+  check('the clue card shows an archive photograph', document.getElementById('cluePhoto').hidden === false);
+  check('the clue photograph is credited to the archive', text('cluePhotoCaption').startsWith('Zdjęcie archiwum miasta'), text('cluePhotoCaption'));
+  check('the media notice stays a separate node', document.getElementById('mediaNotice').hidden === true);
 
   // ── text reveal ───────────────────────────────────────────────────────────
   const story = document.getElementById('storyText');
@@ -101,7 +156,13 @@ try {
   check('atlas opens a frame card', document.getElementById('atlasFrame').hidden === false);
   check('frame card has a caption', text('atlasFrameTitle').length > 0, text('atlasFrameTitle'));
   check('frame card has an image', document.getElementById('atlasFrameImage').src.includes('keyframes/'), document.getElementById('atlasFrameImage').src);
+  check('the frame card places the scene in the city archive', document.getElementById('atlasCityShot').hidden === false);
+  check('the archive photograph in the card is credited', text('atlasCityShotMeta').includes('Archiwum miasta'), text('atlasCityShotMeta'));
+  check('the card gives place, district and coordinates', text('atlasCityShotCaption').includes('Stacja metra Centrum') && text('atlasCityShotCaption').includes('52.'), text('atlasCityShotCaption'));
 
+  click(document.querySelector('.board-frame.is-active'));
+  check('the atlas photograph links to the city gallery', document.getElementById('atlasCityShotGallery').getAttribute('href').includes('gallery.html#loc=metro-centrum'), document.getElementById('atlasCityShotGallery').getAttribute('href'));
+  check('a storyboard frame drops the place photograph', document.getElementById('atlasCityShot').hidden === true);
   click(document.querySelectorAll('.atlas-place')[2]);
   check('clicking a place swaps the frame card', text('atlasFrameMeta').includes('MIEJSCE'), text('atlasFrameMeta'));
 
@@ -111,11 +172,17 @@ try {
   check('the city link opens in a new tab', sceneAnchor.getAttribute('target') === '_blank');
   check('the city anchor states its precision', text('atlasNow').includes('rejon'), text('atlasNow').slice(-60));
   check('the city link is labelled as an anchor, not the scene', text('atlasNow').includes('W atlasie miasta'));
+  check('the situation card offers the city gallery too', text('atlasNow').includes('Galeria mediów'), text('atlasNow').slice(-80));
+
+  click(document.querySelectorAll('.atlas-place')[1]); // Most — no archive photograph
+  const mostCard = document.getElementById('atlasCityShot');
+  check('a place without a photograph still reaches the gallery', mostCard.hidden === true && document.querySelector('#atlasFrameCity a[href*="gallery.html#loc=most-slasko-dabrowski"]') !== null);
 
   click(document.querySelectorAll('.atlas-place')[3]); // Zajezdnia
   const placeAnchor = document.querySelector('#atlasFrameCity a');
   check('choosing a place follows it into the city map', Boolean(placeAnchor) && placeAnchor.getAttribute('href').includes('place=zajezdnia'), placeAnchor ? placeAnchor.getAttribute('href') : 'no link');
   check('a fiction anchor is marked as fiction', text('atlasFrameCity').includes('fikcja'), text('atlasFrameCity'));
+  check('the archive photograph follows the chosen place', text('atlasCityShotCaption').includes('Zajezdnia'), text('atlasCityShotCaption'));
 
   // ── drawers stay exclusive ────────────────────────────────────────────────
   click(document.getElementById('openMission'));
@@ -141,6 +208,20 @@ try {
   sfxToggle.checked = true;
   sfxToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
   const bedAgain = audioLog.find(audio => audio.src.endsWith('city-night.wav'));
+
+  // ── film pack: cinema mode is a real preference ───────────────────────────
+  const cinemaToggle = document.getElementById('cinemaToggle');
+  const storyScreen = document.getElementById('storyScreen');
+  check('the story runs in cinema mode by default', storyScreen.classList.contains('is-cinema'));
+  check('cinema mode has its own switch', cinemaToggle.checked === true);
+  cinemaToggle.checked = false;
+  cinemaToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('switching cinema mode off removes the letterbox', storyScreen.classList.contains('is-cinema') === false);
+  const savedPreferences = JSON.parse(localStorage.getItem('warsaw-cinematic-story-v1')).preferences;
+  check('the switch is written into the save', savedPreferences.cinema === false);
+  cinemaToggle.checked = true;
+  cinemaToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('switching it back on restores the letterbox', storyScreen.classList.contains('is-cinema'));
   check('switching it back on restarts the bed', bedAgain.paused === false);
 
   // ── CITY REBORN bridge ────────────────────────────────────────────────────
@@ -165,7 +246,6 @@ try {
   check('the chosen variant stays pressed', document.querySelectorAll('.bridge-mode[aria-pressed="true"]').length === 1);
 
   // ── dynamic score ─────────────────────────────────────────────────────────
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   await sleep(700);
   const calm = audioLog.find(audio => audio.src.endsWith('music-the-map.mp3'));
   check('the calm stem starts with the story', Boolean(calm) && calm.paused === false, calm ? calm.src : 'no music');
@@ -194,6 +274,36 @@ try {
   check('clock updates with the scene', text('sitTimeValue') === '01:17', text('sitTimeValue'));
   check('place updates with the scene', text('sitPlaceValue') === 'Most nad Wisłą', text('sitPlaceValue'));
   check('phase still reads night before dawn', text('sitPhaseValue') === 'Noc', text('sitPhaseValue'));
+
+  // ── the next mission gets its own title card ──────────────────────────────
+  const routeChoice = document.querySelector('.choice-button:not(:disabled)');
+  check('the route choice is available', Boolean(routeChoice));
+  click(routeChoice);
+  check('a new mission opens with a chapter card', chapterCard.hidden === false);
+  check('the card numbers the new chapter', text('chapterCardKicker') === 'ROZDZIAŁ 02A', text('chapterCardKicker'));
+  check('the card names the new chapter', text('chapterCardTitle').length > 0, text('chapterCardTitle'));
+
+  // ── the save can travel out and come back ─────────────────────────────────
+  click(document.getElementById('openEndings'));
+  click(document.getElementById('exportSave'));
+  check('the archive exports the run', text('saveTransferStatus').includes('Zapis pobrany'), text('saveTransferStatus'));
+
+  const midRun = JSON.parse(localStorage.getItem('warsaw-cinematic-story-v1'));
+  check('the exported payload is the real save', midRun.missionId === 'archive', midRun.missionId);
+  const transferState = { ...midRun, missionId: 'depot', sceneIndex: 0 };
+  const file = new window.File([JSON.stringify({ kind: 'five-voices-save', exportedAt: new Date().toISOString(), state: transferState })], 'save.json', { type: 'application/json' });
+  const input = document.getElementById('importFile');
+  Object.defineProperty(input, 'files', { value: [file], configurable: true });
+  input.dispatchEvent(new window.Event('change', { bubbles: true }));
+  await sleep(80);
+  check('importing a save moves the story', text('missionLabel').includes('ZAJEZDN'), text('missionLabel'));
+
+  const junk = new window.File(['{"state":{"nonsense":true}}'], 'junk.json', { type: 'application/json' });
+  Object.defineProperty(input, 'files', { value: [junk], configurable: true });
+  input.dispatchEvent(new window.Event('change', { bubbles: true }));
+  await sleep(80);
+  check('a file that is not a save is refused', text('saveTransferStatus').includes('nie jest zapisem'), text('saveTransferStatus'));
+  check('a refused import leaves the run alone', text('missionLabel').includes('ZAJEZDN'), text('missionLabel'));
 } catch (error) {
   failures.push(`threw: ${error?.stack || error}`);
   console.log('FAIL threw', error);
