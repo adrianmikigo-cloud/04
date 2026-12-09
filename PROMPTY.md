@@ -221,6 +221,28 @@ The frame stays free of lettering, numbers and signage from first frame to last 
 - *„The dissolve is matched on a shared vertical — a mast, a pylon, a chimney — which stays fixed while the space around it changes.”* — match-cut na wspólnym elemencie.
 - *„Rain sheets across the lens; the drops clear to reveal IMAGE 2.”* — wilgotne, miejskie.
 
+**Gotowy przykład — para `a01-e01-s01-24` → `a01-e01-s01-25`** (scena 01, ten sam wagon, kamera wjeżdża od kłótni do szkicownika). Pre-flight: `python3 tools/flow_precheck.py` → GOTOWA (Δ jasności 9,2, Δ koloru 16,4).
+
+```text
+GOOGLE FLOW · Frames to Video · Veo 3.1 · 16:9 · 8 s
+
+Start frame: IMAGE 1. End frame: IMAGE 2.
+
+One continuous take. A slow dolly forward at walking pace, lens at chest height, 35 mm, faint handheld drift. The camera pushes in from the argument among the five passengers, past the shoulder of the boy in the shearling bomber, and settles on the girl in the mustard beanie and the open sketchbook on her knees. The move decelerates over the final second and holds IMAGE 2.
+
+Between the frames: the tram interior tilts gently as it climbs, the window light shifts from warm amber to a colder river blue, and the sketchbook begins to glow — a thin teal light rising off the page. The pencil lifts and draws by itself while the girl's hands stay clear of the paper. A soft bloom of light carries the dissolve so the two compositions read as one space, never as a cut.
+
+Art direction: oil-painted Arcane / Fortiche animation — visible brushstrokes, deep shadows, volumetric light, painterly reflected light, fine film grain. Painterly cinematic animation, not photoreal, not a 3D render.
+
+Physics: the five teenagers keep their exact faces, hairstyles, outfits and proportions throughout. They move only through natural body motion; nobody morphs, duplicates or disappears.
+
+Audio: low tram rumble, rain on glass, a soft orchestral pad swelling as the pencil moves, no narration, no dialogue.
+
+The frame stays free of lettering, numbers and signage — only the shapes, materials and light of the two reference images.
+```
+
+Kontrola wyniku: (1) twarze i stroje identyczne w obu klatkach, (2) ołówek rysuje sam, dłonie Zosi nad kartką, (3) zero napisów i cyfr, (4) brak „rozmycia” postaci w połowie przejścia, (5) koniec trzyma kompozycję IMAGE 2 przez ~0,5 s.
+
 **Wariant dla kadrów „Arcane oil”** (np. `a01-e01-s01-24` → `a01-e01-s01-25`): zamień akapit `Light and grade` na *„Oil-painted Arcane / Fortiche animation style, visible brushstrokes, deep shadows, volumetric light, painterly reflected light, fine film grain. Painterly cinematic animation, not photoreal.”* — reszta bez zmian.
 
 ---
