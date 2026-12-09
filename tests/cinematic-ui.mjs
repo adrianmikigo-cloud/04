@@ -43,8 +43,10 @@ globalThis.Audio = class {
 
 // CITY REBORN catalog comes from disk, exactly like the deployed fetch.
 const catalog = JSON.parse(fs.readFileSync(path.join('city-reborn', 'data', 'catalog.json'), 'utf8'));
+const locations = JSON.parse(fs.readFileSync(path.join('warsaw-map', 'data', 'locations.json'), 'utf8'));
 globalThis.fetch = async url => {
   if (String(url).includes('catalog.json')) return { ok: true, status: 200, json: async () => catalog };
+  if (String(url).includes('locations.json')) return { ok: true, status: 200, json: async () => locations };
   return { ok: false, status: 404, json: async () => ({}) };
 };
 
@@ -55,6 +57,7 @@ const check = (name, condition, detail = '') => {
   console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`);
 };
 const click = element => element.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const text = id => document.getElementById(id)?.textContent?.trim() ?? '';
 const nodes = id => document.querySelectorAll(`#${id} > *`).length;
 
@@ -75,6 +78,28 @@ try {
   check('evidence chip counts the deck', text('sitEvidenceValue') === '0/8', text('sitEvidenceValue'));
   check('objectives chip counts the mission', text('sitObjectivesValue') === '0/3', text('sitObjectivesValue'));
   check('chips are real buttons', document.getElementById('sitPlace').tagName === 'BUTTON');
+
+  // ── the scene is anchored in the city archive ─────────────────────────────
+  await sleep(60);
+  const archive = document.getElementById('sceneArchive');
+  const archiveImage = document.getElementById('sceneArchiveImage');
+  check('the scene shows a photograph from the city archive', archive.hidden === false);
+  check('the photograph comes from the published city pool', archiveImage.src.includes('assets/img-webp/locations/'), archiveImage.src);
+  check('the archive strip labels its source', text('sceneArchiveMeta').includes('Zdjęcie z archiwum miasta'), text('sceneArchiveMeta'));
+  check('the archive strip names the district', text('sceneArchiveMeta').includes('Śródmieście'), text('sceneArchiveMeta'));
+  check('the archive caption names the place and its coordinates', text('sceneArchiveCaption').includes('Stacja metra Centrum') && text('sceneArchiveCaption').includes('52.'), text('sceneArchiveCaption'));
+  check('the caption admits the frame is documentary', text('sceneArchiveCaption').includes('kadr dokumentalny, nie scena gry'), text('sceneArchiveCaption'));
+  check('the archive strip links to the city card', document.getElementById('sceneArchiveLink').getAttribute('href').includes('warsaw-map/?place=metro-centrum'), document.getElementById('sceneArchiveLink').getAttribute('href'));
+  check('the archive link opens in a new tab', document.getElementById('sceneArchiveLink').getAttribute('target') === '_blank');
+
+  // ── the clue card borrows a photograph as well ────────────────────────────
+  check('the scene offers a clue to inspect', document.getElementById('inspectButton').hidden === false);
+  click(document.getElementById('inspectButton'));
+  await sleep(10);
+  check('the clue card still carries its own text', text('clueNoticeText').startsWith('ŚLAD ODKRYTY'), text('clueNoticeText').slice(0, 40));
+  check('the clue card shows an archive photograph', document.getElementById('cluePhoto').hidden === false);
+  check('the clue photograph is credited to the archive', text('cluePhotoCaption').startsWith('Zdjęcie archiwum miasta'), text('cluePhotoCaption'));
+  check('the media notice stays a separate node', document.getElementById('mediaNotice').hidden === true);
 
   // ── text reveal ───────────────────────────────────────────────────────────
   const story = document.getElementById('storyText');
@@ -101,7 +126,12 @@ try {
   check('atlas opens a frame card', document.getElementById('atlasFrame').hidden === false);
   check('frame card has a caption', text('atlasFrameTitle').length > 0, text('atlasFrameTitle'));
   check('frame card has an image', document.getElementById('atlasFrameImage').src.includes('keyframes/'), document.getElementById('atlasFrameImage').src);
+  check('the frame card places the scene in the city archive', document.getElementById('atlasCityShot').hidden === false);
+  check('the archive photograph in the card is credited', text('atlasCityShotMeta').includes('Archiwum miasta'), text('atlasCityShotMeta'));
+  check('the card gives place, district and coordinates', text('atlasCityShotCaption').includes('Stacja metra Centrum') && text('atlasCityShotCaption').includes('52.'), text('atlasCityShotCaption'));
 
+  click(document.querySelector('.board-frame.is-active'));
+  check('a storyboard frame drops the place photograph', document.getElementById('atlasCityShot').hidden === true);
   click(document.querySelectorAll('.atlas-place')[2]);
   check('clicking a place swaps the frame card', text('atlasFrameMeta').includes('MIEJSCE'), text('atlasFrameMeta'));
 
@@ -116,6 +146,7 @@ try {
   const placeAnchor = document.querySelector('#atlasFrameCity a');
   check('choosing a place follows it into the city map', Boolean(placeAnchor) && placeAnchor.getAttribute('href').includes('place=zajezdnia'), placeAnchor ? placeAnchor.getAttribute('href') : 'no link');
   check('a fiction anchor is marked as fiction', text('atlasFrameCity').includes('fikcja'), text('atlasFrameCity'));
+  check('the archive photograph follows the chosen place', text('atlasCityShotCaption').includes('Zajezdnia'), text('atlasCityShotCaption'));
 
   // ── drawers stay exclusive ────────────────────────────────────────────────
   click(document.getElementById('openMission'));
@@ -165,7 +196,6 @@ try {
   check('the chosen variant stays pressed', document.querySelectorAll('.bridge-mode[aria-pressed="true"]').length === 1);
 
   // ── dynamic score ─────────────────────────────────────────────────────────
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   await sleep(700);
   const calm = audioLog.find(audio => audio.src.endsWith('music-the-map.mp3'));
   check('the calm stem starts with the story', Boolean(calm) && calm.paused === false, calm ? calm.src : 'no music');

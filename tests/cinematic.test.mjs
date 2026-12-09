@@ -17,6 +17,7 @@ import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/re
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
+import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -511,4 +512,74 @@ test('WARSAW MAP accepts a deep link to a place from the game atlas', () => {
   assert.match(app, /WM\.ui = \{/, 'the UI API must stay exposed');
   const game = fs.readFileSync('cinematic/js/app.js', 'utf8');
   assert.match(game, /\.\.\/warsaw-map\/\?place=/, 'the game must link into the map');
+});
+
+
+// ── The city photographs: the stage borrows from the archive, never copies ──
+
+test('the city archive keeps only published ids and repo-relative image paths', () => {
+  const raw = JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8'));
+  const places = normalizeCity(raw);
+  assert.equal(places.length, raw.locations.length, 'every city place survives the join');
+  assert.ok(CITY_SOURCE.endsWith('/warsaw-map/data/locations.json'), `unexpected source ${CITY_SOURCE}`);
+  assert.ok(fs.existsSync(new URL(CITY_SOURCE)), 'the published database must exist on disk');
+  for (const place of places) assert.ok(!place.image.startsWith('../'), `${place.id}: the city path was not resolved`);
+  const withPhoto = places.filter(place => place.image);
+  assert.ok(withPhoto.length >= 18, `only ${withPhoto.length} places carry a photograph`);
+  for (const place of withPhoto) assert.ok(fs.existsSync(place.image), `${place.id}: missing file ${place.image}`);
+  assert.ok(!fs.existsSync('cinematic/assets/img-webp/locations'), 'the game must not keep a copy of the archive');
+});
+
+test('a story place gets a city photograph only when the archive holds one', () => {
+  const places = [
+    { id: 'a', name: 'A', district: 'Wola', image: 'assets/x.webp', lat: 52.2, lng: 21 },
+    { id: 'b', name: 'B', district: 'Praga', image: '' },
+  ];
+  assert.equal(photoFor({ map: { id: 'a' } }, places).image, 'assets/x.webp');
+  assert.equal(photoFor({ map: { id: 'b' } }, places), null, 'no photograph in the archive → no invented still');
+  assert.equal(photoFor({ map: { id: 'zzz' } }, places), null);
+  assert.equal(photoFor({}, places), null);
+  assert.equal(photoFor({ map: { id: 'a' } }, null), null);
+  assert.equal(photoCaption(places[0]), 'A · Wola');
+  assert.equal(coordinates(places[0]), '52.20000, 21.00000');
+  assert.equal(coordinates(places[1]), '');
+  assert.equal(cityPlace(places, 'b').name, 'B');
+  assert.equal(cityHref('pokoj-map'), '../warsaw-map/?place=pokoj-map');
+});
+
+test('every story anchor that has a city photograph points at a real file', () => {
+  const city = normalizeCity(JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8')));
+  let covered = 0;
+  for (const place of world.atlas.places) {
+    const entry = photoFor(place, city);
+    if (!entry) continue;
+    covered += 1;
+    assert.equal(entry.id, place.map.id, `${place.id}: the photograph belongs to another place`);
+    assert.ok(fs.existsSync(entry.image), `${place.id}: missing ${entry.image}`);
+  }
+  assert.ok(covered >= 5, `only ${covered} of ${world.atlas.places.length} anchors have an archive photograph`);
+});
+
+test('the opening scene is anchored in the city archive', () => {
+  const city = normalizeCity(JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8')));
+  const opening = world.missions.prologue.scenes[0];
+  const anchor = world.atlas.places.find(place => place.scene === opening.id);
+  assert.ok(anchor, 'the opening scene must have an atlas place');
+  const entry = photoFor(anchor, city);
+  assert.ok(entry, 'the opening scene must have a photograph in the archive');
+  assert.ok(fs.existsSync(entry.image), entry.image);
+});
+
+test('the archive photograph is credited as the archive, never as the scene', () => {
+  const app = fs.readFileSync('cinematic/js/app.js', 'utf8');
+  const html = fs.readFileSync('cinematic/index.html', 'utf8');
+  for (const id of ['sceneArchive', 'sceneArchiveImage', 'sceneArchiveMeta', 'sceneArchiveCaption', 'sceneArchiveLink', 'atlasCityShot', 'atlasCityShotImage', 'cluePhoto', 'mediaNotice']) {
+    assert.match(html, new RegExp(`id="${id}"`), `missing markup ${id}`);
+  }
+  assert.match(app, /Zdjęcie z archiwum miasta/, 'the caption must name the archive');
+  assert.match(app, /kadr dokumentalny, nie scena gry/, 'the caption must admit the frame is documentary');
+  assert.match(app, /city-engine\.js/, 'the photograph must come from the shared engine');
+  assert.match(app, /item\.sceneId === scene\?\.id/, 'the scene is joined through the atlas place');
+  // The clue notice keeps its own node: the slider engine may write its errors.
+  assert.match(app, /status: el\.mediaNotice/, 'media errors must not overwrite the clue card');
 });
