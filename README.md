@@ -16,6 +16,7 @@ history — and that someone has been erasing parts of it for seventy years.
 | Interactive illustrated book (PL, 42 spreads / 84 pages) | https://adrianmikigo-cloud.github.io/04/book/ |
 | FLOW — trailer room: 28 cuts incl. the 10 `flow/` clips (8 themes × 8 layouts, static-first) | https://adrianmikigo-cloud.github.io/04/flow/ |
 | CITY REBORN — AI reconstruction of war-damaged cities (3 variants + ORIGINAL/RESTORED) | https://adrianmikigo-cloud.github.io/04/city-reborn/ |
+| FIVE VOICES — gra filmowa: *Ulica Pięciu Głosów* (4 misje, wybory, dowody, zakończenia) | https://adrianmikigo-cloud.github.io/04/cinematic/ |
 
 The site is fully static — no build step, no framework, no external requests. It runs straight from the
 repository.
@@ -30,6 +31,7 @@ WARSAW-FIVE/
 ├── catalog.html                  # auto-synced slider, dedicated videos section & visual catalog
 ├── video.html                    # dedicated video library and player (all branch videos)
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
+├── cinematic/                    # FIVE VOICES — gra filmowa „Ulica Pięciu Głosów" (silniki: story/mission/evidence/save/audio)
 ├── city-reborn/                  # CITY REBORN: archival photo → historical / modern / future reconstruction
 │   ├── index.html                # archive + ORIGINAL/RESTORED comparison + upload (bridge) + downloads
 │   ├── data/plates.json          # source of truth: cities, districts, plates, provenance (tools/city_reborn.py)
@@ -506,6 +508,18 @@ To refresh locally:
 ```bash
 python3 tools/build_media.py
 ```
+
+### FIVE VOICES — the film game
+
+`cinematic/` is **FIVE VOICES**, an interactive film in the WARSAW FIVE universe, Season 01:
+*Ulica Pięciu Głosów*. Four missions, choices that persist, evidence and deductions, relationship
+thresholds, several endings, versioned save/load, captions and opt-in narration.
+
+The rules live in [`PROJECTS.md`](PROJECTS.md): the **brand** is short and uppercase (`FIVE VOICES`,
+like `FLOW` and `CITY REBORN`), the **work title** stays Polish (*Ulica Pięciu Głosów*), and the
+**folder** `cinematic/` is a stable URL contract. Engines are separate modules
+(`js/engines/*-engine.js`) so new multimedia layers — FMV beats, a dynamic score, a run trailer —
+are added without touching the UI wiring. Project doc: [`cinematic/README.md`](cinematic/README.md).
 
 ### CITY REBORN — rebuilding war-damaged cities
 

@@ -132,3 +132,16 @@ test('rewind restores the pre-choice state and save migration recognizes legacy 
   const migrated = migrateSave({ node:'archive', inventory:['Stara fotografia'], history:[], trust:2 });
   assert.equal(migrated.missionId, 'archive'); assert.ok(migrated.inventory.includes('Stara fotografia'));
 });
+
+test('project identity: FIVE VOICES, stable URL, registered in PROJECTS.md', () => {
+  const html = fs.readFileSync('cinematic/index.html', 'utf8');
+  assert.match(html, /<title>FIVE VOICES — Ulica Pięciu Głosów/, 'title must lead with the brand');
+  assert.match(html, /FIVE VOICES/, 'brand mark missing');
+  assert.doesNotMatch(html, /Cinematic Story/, 'old working title left behind');
+  assert.match(html, /<h1[^>]*>Ulica<br><em>Pięci(u|u) Głosów<\/em>/, 'work title must stay the h1');
+
+  const registry = fs.readFileSync('PROJECTS.md', 'utf8');
+  assert.match(registry, /\|\s*\*\*FIVE VOICES\*\*\s*\|\s*\*Ulica Pięciu Głosów\*\s*\|\s*`cinematic\/`/, 'FIVE VOICES missing from the project registry');
+  const folders = [...registry.matchAll(/\|\s*`([a-z0-9_-]+)\/`\s*\|/g)].map(m => m[1]);
+  for (const folder of folders) assert.ok(fs.existsSync(folder), `registry points at a missing folder: ${folder}`);
+});
