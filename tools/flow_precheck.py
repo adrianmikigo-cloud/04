@@ -64,6 +64,7 @@ def main():
     ap.add_argument("first", help="klatka startowa")
     ap.add_argument("second", help="klatka końcowa")
     ap.add_argument("--json", action="store_true", help="raport jako JSON")
+    ap.add_argument("--out", help="zapisz raport JSON do tego pliku")
     args = ap.parse_args()
 
     for p in (args.first, args.second):
@@ -102,6 +103,17 @@ def main():
                         "opisz przejście jako zmianę światła")
 
     verdict = "odrzucona" if errors else ("do poprawy" if warnings else "gotowa")
+
+    report = {"pair": [os.path.basename(args.first), os.path.basename(args.second)],
+              "first": a, "second": b, "deltaLuma": round(d_luma, 1),
+              "deltaRgb": round(d_rgb, 1), "verdict": verdict,
+              "warnings": warnings, "errors": errors}
+    if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(report, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        print(f"✓ raport: {args.out}")
 
     if args.json:
         print(json.dumps({"first": a, "second": b, "deltaLuma": round(d_luma, 1),

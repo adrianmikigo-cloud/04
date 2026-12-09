@@ -1,0 +1,43 @@
+{
+  "pair": [
+    "a01-e01-s01-24-the-cord-is-decorative.png",
+    "a01-e01-s01-25-the-pencil-moves-alone.png"
+  ],
+  "first": {
+    "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-24-the-cord-is-decorative.png",
+    "width": 3840,
+    "height": 2160,
+    "aspect": 1.7778,
+    "megapixels": 8.3,
+    "luma": 45.4,
+    "rgb": [
+      59.5,
+      44.8,
+      32.0
+    ],
+    "saturation": 39.8,
+    "clipped_high_pct": 0.03,
+    "clipped_low_pct": 3.89
+  },
+  "second": {
+    "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-25-the-pencil-moves-alone.png",
+    "width": 3840,
+    "height": 2160,
+    "aspect": 1.7778,
+    "megapixels": 8.3,
+    "luma": 54.6,
+    "rgb": [
+      65.3,
+      54.0,
+      44.3
+    ],
+    "saturation": 52.7,
+    "clipped_high_pct": 0.13,
+    "clipped_low_pct": 5.91
+  },
+  "deltaLuma": 9.2,
+  "deltaRgb": 16.4,
+  "verdict": "gotowa",
+  "warnings": [],
+  "errors": []
+}

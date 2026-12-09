@@ -228,6 +228,15 @@
       "group": "tests",
       "status": "final",
       "desc_pl": "Zoomy, pane i tekst pisany"
+    },
+    {
+      "id": "flow-test",
+      "href": "flow-test/index.html",
+      "title_pl": "Test Google Flow · 24 → 25",
+      "title": "Google Flow Test · 24 → 25",
+      "group": "tool",
+      "status": "final",
+      "desc_pl": "Zestaw testowy Veo: para kadrów, pre-flight, prompt z kopiowaniem i lista kontroli"
     }
   ],
   "groups": {
