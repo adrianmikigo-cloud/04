@@ -123,6 +123,7 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Most CITY REBORN w atlasie (archiwum vs rekonstrukcja, 3 warianty) | gotowy |
 | Deep linki do atlasu miasta (`?place=`) + kotwice miejsc | gotowe |
 | Zdjęcia z archiwum miasta w scenie, karcie miejsca i wskazówce | gotowe |
+| Przejście do galerii miasta (`gallery.html#loc=`) ze zdjęcia i z kotwicy | gotowe |
 | Atlas: mapa 6 miejsc + karta miejsca + kadry misji | gotowy |
 | Animacja tekstu (słowo po słowie, skip, reduced motion) | gotowa |
 | Wideo w scenach | 3 sceny + karta końcowa (4 z 8 klipów aktu I; masters 24/22 MB poza pakietem) |

@@ -52,3 +52,8 @@ export function coordinates(entry) {
 export function cityHref(id) {
   return `../warsaw-map/?place=${encodeURIComponent(id)}`;
 }
+
+// The gallery reads `#loc=<id>` and filters itself to that place.
+export function galleryHref(id) {
+  return `../warsaw-map/gallery.html#loc=${encodeURIComponent(id)}`;
+}

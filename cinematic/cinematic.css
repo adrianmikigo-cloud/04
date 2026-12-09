@@ -228,3 +228,9 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 .ending-actions { display:flex;flex-wrap:wrap;gap:8px;align-items:center }
 .ending-actions .finale-card, .ending-actions p { flex:1 0 100% }
 .ending-actions .button { flex:0 0 auto }
+
+/* The archive strip and the atlas photograph can hand the player to the gallery. */
+.scene-archive a + a { margin-left:10px }
+.city-shot a { align-self:flex-start;margin-top:2px;color:#c2c0b7a8;font:400 7px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(232,173,96,.35) }
+.city-shot a:hover,.city-shot a:focus-visible { color:var(--accent);border-bottom-color:var(--accent) }
+.atlas-real-gallery { margin-left:10px }
