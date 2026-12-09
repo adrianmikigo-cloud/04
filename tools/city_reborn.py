@@ -496,10 +496,18 @@ def sync_pages_allowlist() -> int:
     base = head.rstrip("\n")
     # wpisy spoza bloku CITY REBORN (plansze, kadry HD, wzorzec stylu) muszą przeżyć
     # regenerację — wcześniej ten krok je kasował i deploy publikował 404.
-    keep_other = [ln for ln in tail.splitlines()
+    tail_lines = tail.splitlines()
+    # Komentarze i wpisy trzymamy osobno: sortowanie razem przestawiało komentarz
+    # między nazwami plików. Komentarze niosą powód zmian w budżecie Pages,
+    # więc każdy deploy je przepisywał i mieszał. Wpisy CITY REBORN idą na koniec.
+    tail_comments = [ln for ln in tail_lines if ln.startswith("#")]
+    keep_other = [ln for ln in tail_lines
                   if ln.strip() and not ln.startswith("#") and not ln.startswith("city-reborn/")]
     pngs = sorted(set(rel(path) for path in APP.rglob("*.png")) | set(keep_other))
-    block = [ALLOW_MARKER] + pngs
+    block = [ALLOW_MARKER] + tail_comments + pngs
+    # Pusta linia oddziela blok CITY REBORN od wpisów reszty serwisu. Bez tego
+    # każdy deploy dopisywał/usował jedną linię i lista drgała w git status.
+    base = base.rstrip("\n")
     ALLOW_LIST.write_text(base + "\n\n" + "\n".join(block) + "\n", encoding="utf-8")
     return len(pngs)
 
