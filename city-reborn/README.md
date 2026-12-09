@@ -153,8 +153,10 @@ python3 tools/city_reborn.py ingest zdjecie.jpg --city warsaw --district wola \
 
 Wtedy karta tego miejsca w WARSAW MAP pokazuje sekcję **„Tu było, tu jest
 rekonstrukcja”**: zdjęcie źródłowe obok trzech wariantów AI, z wyraźnym
-„hipoteza, nie dokumentacja” i linkiem do pełnego dossier. Bez `mapPlace`
-sekcja się nie pojawia — nie przypisujemy zdjęcia do adresu bez dokumentu.
+„hipoteza, nie dokumentacja” i linkiem do pełnego dossier, a w archiwum pojawia
+się „Zobacz na mapie miasta ↗” (`../warsaw-map/?place=<id>`). Bez `mapPlace`
+ani link, ani sekcja się nie pojawiają — nie przypisujemy zdjęcia do adresu
+bez dokumentu.
 Bramka ma sekcję „powiązania z mapą”: nieistniejący `mapPlace` lub `districtKey`
 to błąd.
 
@@ -315,7 +317,10 @@ pobieranie, **dossier** (istnieje, ma hash źródła i trzy warianty), sekcję �
 (uczciwy brak linku), cache-busting podglądów, oba tryby porównania, stronę miasta
 (istnieje i zawiera płytę), paczkę ZIP oraz filtry, zmianę języka i to, czy tryb
 pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany, a także deep-link
-`#/plate/<id>` z gry. Razem 59 asercji.
+`#/plate/<id>` z gry i ukrycie linku do mapy. Razem 60 asercji; z
+`CITY_REBORN_ANCHOR=pkin` ten sam zestaw działa na kopii katalogu z zakotwiczoną
+płytą i sprawdza, że link prowadzi dokładnie do `warsaw-map/?place=pkin`
+(wtedy też 60/60).
 Bramkę archiwum testuje osobno `python3 tests/city-reborn-check.py` (17 przypadków).
 
 ## 8. Ograniczenia — czytaj przed użyciem

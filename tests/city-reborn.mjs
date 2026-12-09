@@ -57,9 +57,21 @@ const errors = [];
 const vc = new VirtualConsole();
 vc.on('jsdomError', (e) => errors.push(String(e.message)));
 
+// CITY_REBORN_ANCHOR=<location id> runs the whole suite against a catalogue in
+// which the first plate is anchored in WARSAW MAP — the only way to check the
+// map link without editing published data.
+const ANCHOR = process.env.CITY_REBORN_ANCHOR || '';
+if (ANCHOR) catalog.plates[0].mapPlace = ANCHOR;
+
 const dom = new JSDOM(html, { url: BASE, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
 const { window } = dom;
-window.fetch = (input, init) => fetch(new URL(String(input), BASE), init);
+window.fetch = (input, init) => {
+  const url = new URL(String(input), BASE);
+  if (ANCHOR && url.pathname.endsWith('/data/catalog.json')) {
+    return Promise.resolve({ ok: true, status: 200, json: async () => catalog });
+  }
+  return fetch(url, init);
+};
 window.scrollTo = () => {};
 globalThis.window = window;
 window.eval(appJs);
@@ -221,6 +233,13 @@ check('a #/plate/<id> deep link opens the plate',
   doc.getElementById('dTitle').textContent);
 check('the story link stays hidden when a plate records no storyPlace',
   doc.getElementById('dStory').hidden === true && !dlPlate.storyPlace);
+check(ANCHOR ? 'an anchored plate links to its exact city-map location'
+             : 'the map link stays hidden when a plate records no mapPlace',
+  ANCHOR
+    ? doc.getElementById('dMap').hidden === false &&
+      (doc.getElementById('dMap').getAttribute('href') || '').includes(`warsaw-map/?place=${ANCHOR}`)
+    : doc.getElementById('dMap').hidden === true,
+  doc.getElementById('dMap').getAttribute('href') || 'brak href');
 window.history.pushState({}, '', `${window.location.pathname}#library`);
 window.dispatchEvent(new window.PopStateEvent('popstate'));
 await sleep(60);
@@ -246,6 +265,6 @@ check('language switch changes the copy',
 
 check('no javascript errors', errors.length === 0, errors.slice(0, 2).join(' | '));
 
-console.log(`\ncity-reborn e2e: ${pass} passed, ${fails.length} failed`);
+console.log(`\ncity-reborn e2e${ANCHOR ? " [anchor " + ANCHOR + "]" : ""}: ${pass} passed, ${fails.length} failed`);
 if (fails.length) { console.log('FAILURES:\n - ' + fails.join('\n - ')); process.exit(1); }
 process.exit(0);

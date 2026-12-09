@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T09:22:38Z",
+ "generated": "2026-12-09T09:25:31Z",
  "project": "CITY REBORN",
  "version": 1,
  "note": "AI reconstructions are hypotheses of rebuilding, not documentation.",
@@ -165,7 +165,7 @@
    "historyCount": 0,
    "ready": 3,
    "dossier": "city-reborn/data/provenance/warsaw-1945-street-01.json",
-   "dossierSha256": "7ec3ef900313a9a8007d124f9f70dc9aee03b35864efcc2d5a03517dcc855b90"
+   "dossierSha256": "2e7bdbf032a000541502dd160ba5808b0a81cee9cf9b1a8a10732915999c08c6"
   }
  ],
  "stats": {

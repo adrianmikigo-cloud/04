@@ -47,6 +47,7 @@ const I18N = {
     'detail.pack': 'Pobierz paczkę 3 wariantów',
     'detail.cityPage': 'Strona miasta ↗',
     'detail.story': 'Zobacz w FIVE VOICES ↗',
+    'detail.map': 'Zobacz na mapie miasta ↗',
     'cmp.modeOriginal': 'Oryginał ↔ wariant',
     'cmp.modeVariants': 'Wariant ↔ wariant',
     'city.page': 'Miasto',
@@ -133,6 +134,7 @@ const I18N = {
     'detail.pack': 'Download the 3-variant pack',
     'detail.cityPage': 'City page ↗',
     'detail.story': 'See it in FIVE VOICES ↗',
+    'detail.map': 'Open in the city map ↗',
     'cmp.modeOriginal': 'Original ↔ variant',
     'cmp.modeVariants': 'Variant ↔ variant',
     'city.page': 'City',
@@ -507,6 +509,14 @@ function renderDetail() {
       storyLink.href = new URL(`../cinematic/?place=${encodeURIComponent(plate.storyPlace)}`, location.href).href;
       storyLink.hidden = false;
     } else { storyLink.hidden = true; storyLink.removeAttribute('href'); }
+  }
+  // map link: only when the plate is anchored in WARSAW MAP's locations
+  const mapLink = $('#dMap');
+  if (mapLink) {
+    if (plate.mapPlace) {
+      mapLink.href = new URL(`../warsaw-map/?place=${encodeURIComponent(plate.mapPlace)}`, location.href).href;
+      mapLink.hidden = false;
+    } else { mapLink.hidden = true; mapLink.removeAttribute('href'); }
   }
   const pack = $('#dPack');
   if (pack) {
