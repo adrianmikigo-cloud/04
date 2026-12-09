@@ -136,6 +136,30 @@ try {
   check('the graph marks the archive route', document.querySelector('#runGraph .graph-edge.is-taken[data-edge="prologue->archive"]') !== null);
   check('the graph marks the finished run', document.querySelectorAll('#runGraph .graph-edge.is-taken').length === 3, String(document.querySelectorAll('#runGraph .graph-edge.is-taken').length));
   check('the archive summary counts one of four', text('endingsSummary').includes('1 z 4'), text('endingsSummary'));
+  click(document.querySelector('[data-close="endingsDrawer"]'));
+
+  // ── the trailer replays the scenes of this run ────────────────────────────
+  const trailerButton = document.getElementById('trailerButton');
+  check('the ending offers a trailer of the run', Boolean(trailerButton) && trailerButton.hidden === false);
+  click(trailerButton);
+  const trailer = document.getElementById('trailerScreen');
+  check('the trailer opens over the stage', trailer.hidden === false);
+  check('the trailer opens on a real scene of this run', text('trailerTitle') === 'Co zostawimy po sobie?', text('trailerTitle'));
+  check('the trailer names the mission', text('trailerMeta').includes('MISJA'), text('trailerMeta'));
+  check('the trailer shows the scene frame', (document.getElementById('trailerShot').style.backgroundImage || '').includes('scene-12-the-second-map'), document.getElementById('trailerShot').style.backgroundImage);
+  check('the trailer starts its progress bar', document.getElementById('trailerFill').style.width === '100%' || document.getElementById('trailerFill').style.width.endsWith('%'), document.getElementById('trailerFill').style.width);
+
+  click(document.getElementById('trailerNext'));
+  check('the trailer closes with the ending that happened', text('trailerTitle') === 'Wasza wersja miasta', text('trailerTitle'));
+  check('the trailer ends with the real ending line', text('trailerText').includes('Oddaliście mapę mieszkańcom'), text('trailerText'));
+  check('the trailer ends with the real numbers', text('trailerMeta').includes('misji') && text('trailerMeta').includes('decyzji'), text('trailerMeta'));
+  check('the trailer hands over to the credits', document.getElementById('trailerCredits').hidden === false);
+  check('the trailer hides the beat controls at the end', document.getElementById('trailerNext').hidden === true);
+
+  click(document.getElementById('trailerCredits'));
+  check('the trailer hands over to the real credits', document.getElementById('creditsScreen').hidden === false && trailer.hidden === true);
+  click(document.getElementById('creditsClose'));
+  check('the ending card is back after the credits', document.getElementById('endingActions').hidden === false);
 } catch (error) {
   failures.push(`threw: ${error?.stack || error}`);
   console.log('FAIL threw', error);
