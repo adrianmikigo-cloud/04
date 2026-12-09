@@ -96,13 +96,15 @@ jobs:
         # Te trzy suite'y czytają prawdziwe pliki przez HTTP. Dotąd nie były
         # w CI, więc ich porażki nikt nie widział — a było ich 10.
         run: |
+          # `tee` into the job log: these suites print a scoreboard, not a TAP
+          # stream, and a bare failure line does not say which assertion broke.
           python3 -m http.server 5300 --bind 127.0.0.1 &
           SERVER=$!
           sleep 1
-          node tests/e2e.mjs http://127.0.0.1:5300/
-          node tests/flow.mjs http://127.0.0.1:5300/flow/
-          node tests/studio.mjs http://127.0.0.1:5300/studio/
-          kill $SERVER
+          node tests/e2e.mjs http://127.0.0.1:5300/ 2>&1 | tee e2e.log
+          node tests/flow.mjs http://127.0.0.1:5300/flow/ 2>&1 | tee flow.log
+          node tests/studio.mjs http://127.0.0.1:5300/studio/ 2>&1 | tee studio.log
+          kill $SERVER || true
       - name: Dostępność gry (kontrast, fokus, plakat)
         run: node --test tests/cinematic-a11y.mjs
       - name: Sterowanie i napisy końcowe gry
