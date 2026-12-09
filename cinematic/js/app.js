@@ -14,6 +14,7 @@ import { getSituation, getStoryboard, getAtlasPlaces } from './engines/situation
 import { Reveal } from './engines/reveal-engine.js?v=1';
 import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
 import { PROJECTION, projectionMeta, describeTime } from './engines/projection-engine.js?v=1';
+import { UiSoundEngine } from './engines/ui-sound-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
 import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from './engines/city-engine.js?v=2';
 import { buildCredits, endingLine, finalChoiceLabel } from './engines/credits-engine.js?v=1';
@@ -47,6 +48,8 @@ const revealLine = new Reveal({ reducedMotion: prefersReducedMotion });
 const sfx = new SfxEngine({ createAudio: src => new Audio(media.sfx(src)), volume: world.soundscape?.volume ?? 0.16 });
 const scoreFile = name => world.score?.[name] || '';
 const score = new ScoreEngine({ createAudio: name => new Audio(media.music(scoreFile(name))), volume: world.score?.volume ?? 0.12, stepSize: 0.02 });
+// Interface foley: a drawer, a page, a pencil, footsteps. Silenced by the same SFX switch.
+const uiSound = new UiSoundEngine({ createAudio: src => new Audio(media.sfx(src)), volume: 0.32, gap: 140 });
 const scoreTicker = setInterval(() => score.tick(), 90);
 let lastSceneKey = '';
 let lastTension = null;
@@ -183,7 +186,7 @@ function openCredits() {
   const credits = buildCredits(world, engine.state);
   renderCredits(credits);
   el.creditsScreen.hidden = false;
-  score.pause(); sfx.pause();
+  score.pause(); sfx.pause(); uiSound.stop();
   el.creditsVideo.pause?.();
   const source = media.video(world.film?.creditsVideo || '');
   if (source && el.creditsVideo.dataset.src !== source) { el.creditsVideo.src = source; el.creditsVideo.dataset.src = source; }
@@ -713,6 +716,7 @@ function setTheme() {
   el.storyScreen.classList.toggle('is-cinema', cinemaEnabled());
   el.cinemaToggle.checked = cinemaEnabled();
   el.sfxToggle.checked = sfxEnabled();
+  uiSound.setEnabled(sfxEnabled());
   el.musicToggle.checked = musicEnabled();
   el.autoSetting.checked = Boolean(engine.state.preferences.autoPlay);
   el.autoSpeed.value = String(engine.state.preferences.autoSpeed);
@@ -740,7 +744,7 @@ function renderEvidenceBoard() {
   el.boardClues.replaceChildren(...(found.length?found.map(item=>{
     const button=document.createElement('button'); button.type='button'; button.className=`evidence-card${selectedEvidence.includes(item.flag)?' is-selected':''}`; button.setAttribute('aria-pressed',String(selectedEvidence.includes(item.flag)));
     button.innerHTML=`<span class="evidence-symbol">${selectedEvidence.includes(item.flag)?'✓':'+'}</span><span><b>${item.title}</b><small>${item.text}</small></span>`;
-    button.onclick=()=>{if(selectedEvidence.includes(item.flag))selectedEvidence=selectedEvidence.filter(flag=>flag!==item.flag);else selectedEvidence=[...selectedEvidence.slice(-1),item.flag];renderEvidenceBoard();};return button;
+    button.onclick=()=>{if(selectedEvidence.includes(item.flag))selectedEvidence=selectedEvidence.filter(flag=>flag!==item.flag);else selectedEvidence=[...selectedEvidence.slice(-1),item.flag];uiSound.setEnabled(sfxEnabled());uiSound.play('paper');renderEvidenceBoard();};return button;
   }):[emptyLabel('Najpierw zbadaj ślady w scenach. Odkryte wskazówki pojawią się tutaj.')]));
   const selected=selectedEvidence.map(flag=>world.evidence.find(item=>item.flag===flag)).filter(Boolean);
   el.boardConnection.hidden=selected.length!==2;
@@ -750,7 +754,7 @@ function renderEvidenceBoard() {
     const done=Boolean(engine.state.flags[deduction.flag]),valid=canDeduce(deduction,selectedEvidence,engine.state),button=document.createElement('button');button.type='button';button.className=`deduction-option${done?' is-solved':''}`;button.disabled=done||!valid;
     const missing=deduction.requires.map(flag=>world.evidence.find(item=>item.flag===flag)?.title||flag).join(' + ');
     button.innerHTML=`<span class="deduction-mark">${done?'✓':'↗'}</span><span><b>${deduction.title}</b><small>${done?'Połączono · wiedza zapisana w dzienniku':valid?deduction.clue:`Połącz: ${missing}`}</small></span>`;
-    button.onclick=()=>{if(!engine.deduce(deduction.id,selectedEvidence))return;selectedEvidence=[];el.deductionFeedback.textContent=deduction.response;render();};return button;
+    button.onclick=()=>{if(!engine.deduce(deduction.id,selectedEvidence))return;selectedEvidence=[];uiSound.setEnabled(sfxEnabled());uiSound.play('pencil');el.deductionFeedback.textContent=deduction.response;render();};return button;
   }));
 }
 function choiceLockReason(choice) {
@@ -979,6 +983,9 @@ function begin(continueRun=false, link=null) {
   narrationAuto=true;
   if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
   el.introScreen.hidden=true; el.storyScreen.hidden=false; paused=false; render();
+  // Wet footsteps: the player just stepped into the night.
+  uiSound.setEnabled(sfxEnabled());
+  uiSound.play('steps');
 }
 function advance() {
   if(paused) return;
@@ -1012,7 +1019,7 @@ function inspect() {
 }
 const drawerBackdrop = id => (id === 'endingsDrawer' ? el.endingsBackdrop : el.drawerBackdrop);
 function openDrawer(id) {
-  closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; drawerBackdrop(id).hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); else if(id==='endingsDrawer')renderEndings(); else if(id==='codexDrawer')renderCodex(); else if(id==='directorDrawer')renderDirector(); drawer.querySelector('.close-button')?.focus();
+  closeDrawer(); activeDrawer=id; uiSound.setEnabled(sfxEnabled()); uiSound.play('drawer'); const drawer=$(id); drawer.hidden=false; drawerBackdrop(id).hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); else if(id==='endingsDrawer')renderEndings(); else if(id==='codexDrawer')renderCodex(); else if(id==='directorDrawer')renderDirector(); drawer.querySelector('.close-button')?.focus();
   syncModalState();
 }
 function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); syncModalState(); }
@@ -1241,8 +1248,8 @@ function exitPreview(silent=false){
   announce('Podgląd zakończony — wróciłeś do swojej sceny.');
   return true;
 }
-function showMissionTab(tab) { const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
-function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();sfx.pause();score.pause();el.sceneVideo.pause();} else {render();sfx.resume();score.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
+function showMissionTab(tab) { uiSound.setEnabled(sfxEnabled()); uiSound.play('paper'); const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
+function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();sfx.pause();score.pause();uiSound.stop();uiSound.setEnabled(false);el.sceneVideo.pause();} else {uiSound.setEnabled(sfxEnabled());render();sfx.resume();score.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
 function renderControls() {
   const groups = CONTROL_GROUPS.map(group => {
     const section = document.createElement('div');
@@ -1359,6 +1366,7 @@ function bind() {
     engine.updatePreference('sfx',el.sfxToggle.checked);
     const mission=getMission(world,engine.state),scene=getScene(world,engine.state),situation=getSituation(world,engine.state,mission,scene);
     sfx.setEnabled(el.sfxToggle.checked&&!paused);
+    uiSound.setEnabled(el.sfxToggle.checked);
     if(el.sfxToggle.checked){const cue=resolveCue(world,engine.state,mission,scene,situation,situation.tension.level);sfx.ambient(cue.ambient);lastSfxOn=true;lastSceneKey=`${engine.state.missionId}:${engine.state.sceneIndex}`;announce('Dźwięki sceny włączone.');}
     else {lastSfxOn=false;announce('Dźwięki sceny wyciszone.');}
   };

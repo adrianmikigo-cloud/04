@@ -11,7 +11,7 @@
 // Scope is `/cinematic/`: the rest of the portfolio is untouched. Bump CACHE
 // when the shell changes; the old caches are deleted on activate.
 
-const CACHE = 'fv-v3';
+const CACHE = 'fv-v4';
 const SHELL = `${CACHE}-shell`;
 const DATA = `${CACHE}-data`;
 const MEDIA = `${CACHE}-media`;
@@ -78,6 +78,7 @@ const PRECACHE = [
   './js/engines/state-engine.js',
   './js/engines/story-engine.js',
   './js/engines/trailer-engine.js',
+  './js/engines/ui-sound-engine.js',
 ];
 
 const MEDIA_PATTERN = /\.(mp4|webm|webp|jpe?g|png|mp3|wav|ogg|m4a)(\?.*)?$/i;

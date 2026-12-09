@@ -329,7 +329,8 @@ try {
   check('the music switch is on by default', musicToggle.checked === true);
   musicToggle.checked = false;
   musicToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
-  check('switching music off pauses the score', audioLog.filter(audio => audio.src.endsWith('.mp3')).every(audio => audio.paused === true));
+  // The score is the `music-*` pair; the interface foley is a separate, SFX-governed layer.
+  check('switching music off pauses the score', audioLog.filter(audio => audio.src.includes('music-')).every(audio => audio.paused === true));
   musicToggle.checked = true;
   musicToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
   await sleep(300);

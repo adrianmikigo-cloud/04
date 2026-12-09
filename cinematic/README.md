@@ -91,6 +91,7 @@ node tests/cinematic-print.mjs         # dziennik sprawy: arkusz wydruku, PDF, p
 node tests/cinematic-preview-link.mjs  # link do jednej sceny (?view=preview)
 node tests/cinematic-offline.mjs       # manifest, sw.js (uruchomiony w sandboxie), cache offline
 node tests/cinematic-projection.mjs    # projekcja aktu I: rozmiar, brak zapisu, strumień z sieci
+node tests/cinematic-sfx.mjs           # foley: mapa cue'ów, tłumienie, przełącznik, jsdom
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -122,6 +123,30 @@ Gra działa na telefonie jak aplikacja: `manifest.webmanifest` + service worker 
   utracie sieci pojawia się toast. Ikony (`icons/*.png`) są generowane z tego samego znaku `V`,
   co `brand-symbol`.
 - **Zmiana powłoki** = podbicie `const CACHE = 'fv-v…'`; stare cache usuwają się w `activate`.
+
+## Foley interfejsu (F2)
+
+Cztery nagrania, 133 kB razem, dają interfejsowi ciało:
+
+| Kiedy | Dźwięk |
+| --- | --- |
+| Otwierasz dziennik, atlas, kodeks, ustawienia | szuflada (`door-slide.mp3`) |
+| Zmieniasz zakładkę dziennika, wybierasz trop | kartka (`paper-turn.mp3`) |
+| Potwierdzasz dedukcję | ołówek (`pencil-scratch.mp3`) |
+| Zaczynasz przebieg | mokre kroki (`footsteps-wet.mp3`) |
+
+Zasady, które trzymają to z dala od hałasu:
+
+- **Jeden przełącznik.** Foley podlega temu samemu „Dźwięki sceny” co ambient — żadnego
+  drugiego suwaka, żadnego cichego wyjątku.
+- **Tłumienie per dźwięk.** Ten sam cue nie odezwie się częściej niż co 140 ms, ale kartka
+  nie zjada szuflady: każdy cue ma własny zegar.
+- **Jedno `Audio` na cue.** Klikany dziennik nie tworzy trzydziestu elementów.
+- **Nieznane = cisza.** Akcja spoza mapy nie zgaduje dźwięku, tylko milczy.
+- **Awaria nie psuje kliknięcia.** Brak elementu audio kończy się `blocked`, nie wyjątkiem.
+
+Pliki leżą w `assets/audio/sfx/` (obok ambientów), więc wchodzą w regułę mediów service
+workera i po pierwszym użyciu są dostępne offline.
 
 ## Projekcja aktu I (film)
 
@@ -241,7 +266,8 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 9. **Projekcja aktu I** — ✅ gotowa: montaż z lektorem jako film do obejrzenia, nie do grania.
 10. **Offline / instalacja (PWA)** — ✅ gotowe: manifest, ikony 192/512/maskable + 180 dla iOS,
    service worker z trzema cache i uczciwym komunikatem w Ustawieniach.
-11. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
+11. **Foley interfejsu** — ✅ gotowy: cztery cue'y, tłumienie per dźwięk, wspólny przełącznik.
+12. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
    zamiast nagrań per misja, wersja EN interfejsu, sezon 02.
 
 ## Stan
@@ -277,6 +303,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | PWA: manifest, ikony, service worker (powłoka + dane + media z limitem) | gotowe |
 | Typografia self-host: 22 pliki WOFF2, zero zapytań do Google, pierwszeństwo preload | gotowa |
 | Projekcja aktu I: montaż 10 scen z lektorem, strumieniowany, bez wpływu na zapis | gotowa |
+| Foley interfejsu: szuflada, kartka, ołówek, kroki — pod jednym przełącznikiem | gotowy |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |

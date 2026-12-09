@@ -61,7 +61,9 @@ check('the mix plan keeps what was off', resumePlan({ music: false, sfx: false }
 const sw = fs.readFileSync(path.join('cinematic', 'sw.js'), 'utf8');
 check('the montage is not in the precache', !/films\/keyframes-scenes-01-10/.test(sw) && !sw.includes(PROJECTION.src));
 check('films are a network-only branch', /STREAM_PATTERN[\s\S]{0,200}fetch\(request\)/.test(sw));
-check('the shell cache was bumped for the new shell', /const CACHE = 'fv-v3'/.test(sw));
+// The cache name is versioned; the montage landed after v2, so anything from v3 up is fine.
+const shellVersion = Number((sw.match(/const CACHE = 'fv-v(\d+)'/) || [])[1] || 0);
+check('the shell cache is versioned past the montage', shellVersion >= 3, String(shellVersion));
 
 // ── the page offers the film without loading it ────────────────────────────
 const html = fs.readFileSync(path.join('cinematic', 'index.html'), 'utf8');
