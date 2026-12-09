@@ -743,3 +743,13 @@ html[data-theme="ivory"] .wm-pin{background:var(--panel);color:var(--ink)}
 .card-strip-row a:hover{border-color:var(--accent)}
 .card-strip-row img{width:74px;height:46px;object-fit:cover;display:block}
 .card-strip-more{display:inline-block;margin-top:.4rem;font-size:.68rem;color:var(--accent)}
+
+/* etykiety dzielnic na mapie offline */
+.wm-district-label{background:none !important;border:0 !important}
+.wm-district-label span{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);white-space:nowrap;transform:translate(-50%,-50%);
+  text-shadow:0 1px 6px color-mix(in srgb,var(--bg) 80%,transparent);
+  pointer-events:none;
+}
+.leaflet-container.tiles-failed .wm-district-label span{color:var(--ink-2)}
