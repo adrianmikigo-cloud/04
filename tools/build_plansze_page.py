@@ -17,7 +17,10 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
+try:                          # Pillow jest opcjonalny: runner CI go nie ma,
+    from PIL import Image     # a strona ma się wygenerować także bez niego
+except ImportError:           # (wtedy bez wymiarów — brane z metadanych albo 0)
+    Image = None
 
 ROOT = Path(__file__).resolve().parent.parent
 BOARDS = ROOT / "assets" / "media" / "boards"
@@ -66,11 +69,15 @@ def collect() -> list[dict]:
     rows = []
     for png in sorted(BOARDS.glob("*.png")):
         title, desc, cat = META.get(png.name, (png.stem.replace("-", " ").title(), "", "system"))
-        try:
-            with Image.open(png) as im:
-                w, h = im.size
-        except OSError:
-            w = h = 0
+        w = h = 0
+        if Image is not None:
+            try:
+                with Image.open(png) as im:
+                    w, h = im.size
+            except OSError:
+                pass
+        if not (w and h):
+            w, h = 1920, 1080      # plansze są generowane w Full HD
         rows.append({
             "file": png.name,
             "title": title,
