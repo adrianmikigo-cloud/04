@@ -492,8 +492,13 @@ def sync_pages_allowlist() -> int:
     if not ALLOW_LIST.is_file():
         return 0
     text = ALLOW_LIST.read_text(encoding="utf-8")
-    base = text.split(ALLOW_MARKER, 1)[0].rstrip("\n")
-    pngs = sorted(rel(path) for path in APP.rglob("*.png"))
+    head, sep, tail = text.partition(ALLOW_MARKER)
+    base = head.rstrip("\n")
+    # wpisy spoza bloku CITY REBORN (plansze, kadry HD, wzorzec stylu) muszą przeżyć
+    # regenerację — wcześniej ten krok je kasował i deploy publikował 404.
+    keep_other = [ln for ln in tail.splitlines()
+                  if ln.strip() and not ln.startswith("#") and not ln.startswith("city-reborn/")]
+    pngs = sorted(set(rel(path) for path in APP.rglob("*.png")) | set(keep_other))
     block = [ALLOW_MARKER] + pngs
     ALLOW_LIST.write_text(base + "\n\n" + "\n".join(block) + "\n", encoding="utf-8")
     return len(pngs)
