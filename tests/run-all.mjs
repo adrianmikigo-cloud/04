@@ -13,9 +13,10 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const unit = 'tests/cinematic.test.mjs';
+// Every suite in the folder: `cinematic-*` for the film, `site-*` for the pages around it.
 const suites = fs
   .readdirSync(path.join(root, 'tests'))
-  .filter(file => file.startsWith('cinematic-') && file.endsWith('.mjs'))
+  .filter(file => /^(cinematic|site)-.+\.mjs$/.test(file))
   .sort()
   .map(file => `tests/${file}`);
 

@@ -19,8 +19,10 @@ ANIMATION_TEST/**/05_RENDER/
 ANIMATION_TEST/05_RENDER/
 **/*_silent.mp4
 
-# Full-resolution masters. The site loads webp versions from assets/img-webp/,
-# so these are archive material too — uncomment *after* approving an untracking
-# commit, never on their own.
-# assets/img/
+# Full-resolution masters (606 MB of PNG originals). The site loads the webp
+# derivatives from assets/img-webp/ (31 MB), so the masters live in a Release;
+# they stay in git history, but they no longer ship with a checkout.
+assets/img/
+
+# Wallpapers are still referenced by the gallery pages — not ignored yet.
 # wallpapers_arcane_oil/

@@ -4,7 +4,7 @@
    drives the navigation, filters and lightbox. No dependencies.
    ========================================================================== */
 
-const IMG = 'assets/img/';
+const IMG = 'assets/img-webp/';
 const THUMBS = 'assets/thumbs/';
 
 /* Unified character art — single source of truth: assets/media/characters/.
@@ -110,7 +110,7 @@ function art(key) {
   const m = MANIFEST[clean];
   const base = clean.replace(/\.png$/i, '');
   const fallback = {
-    src: IMG + clean,
+    src: IMG + base + '.webp',
     thumb: THUMBS + base + '.webp',
     thumb2x: THUMBS + base + '@2x.webp',
     webp: 'assets/img-webp/' + base + '.webp',

@@ -21,6 +21,48 @@ buildów, tylko materiał, na który linkują podstrony. Dlatego „po prostu us
 opcją — każdy cięcie oznacza albo wystawienie plików jako Release, albo przegenerowanie
 manifestów (`tools/build_media.py`) i przepisanie odnośników.
 
+## 4b: masters → webp (zrobione)
+
+Strona nie ładuje już ani jednego PNG-a z `assets/img/` (606 MB). Wszystkie odnośniki
+wskazują na `assets/img-webp/` (31 MB):
+
+| Miara | Przed | Po |
+| --- | --- | --- |
+| Pliki w indeksie | 3337 | **3094** |
+| Drzewo w indeksie | 1828,8 MB | **1222,5 MB** |
+| Referencje do masters w kodzie strony | 1152 | **0** |
+| Test `tests/site-assets.mjs` | — | 10 asercji |
+
+Co podmieniono: 1122 statyczne ścieżki w 14 plikach (`image-manifest.json`, `shots.json`,
+`index.html`, `catalog.html`, `book*/`, `story-studio/`, `keyframes/`, `podglad-galezi.html`,
+`assets/data/*.json`, `assets/studio/studio-index.json`) oraz **cztery dynamiczne bazy**:
+
+- `assets/js/site.js` — `const IMG` wskazuje `assets/img-webp/`, fallback `src` buduje `.webp`
+- `assets/js/catalog.js` — `imgPaths()` zwraca webp jako `src` i `display`
+- `story-studio/js/data/seed.js` — helper `img()` przepisuje `.png` → `.webp`
+- `anim/demo/index.html` — baza `P` i wszystkie PLATE'y
+
+Masters zniknęły z indeksu (`git rm -r --cached assets/img`), zostały w historii i **na dysku**
+— narzędzia (`tools/fit_frame.py`) dalej piszą do tego folderu. `.gitignore` trzyma je poza repo.
+
+### Masters: Release `masters-v1`
+
+Tag **`masters-v1`** istnieje z opisem i instrukcją. **Plik trzeba wgrać ręcznie** —
+środowisko, w którym powstał ten commit, nie ma dostępu do `uploads.github.com` (upload
+zrywa się na EOF), więc `gh release upload` z sandboxa nie zadziała:
+
+```bash
+cd assets && zip -qr ../img-masters.zip img && cd ..
+gh release upload masters-v1 ../img-masters.zip
+# albo: GitHub → Releases → masters-v1 → Attach binaries → przeciągnij plik
+```
+
+Nic nie przepada, dopóki Release nie ma pliku: masters są w historii git, w commitach
+sprzed `git rm --cached`.
+
+Test `tests/site-assets.mjs` (w CI) pilnuje, że **żadna** strona, skrypt ani manifest nie
+poprosi o masters, że każdy wskazany webp istnieje, oraz że masters nie są w indeksie.
+
 ## Co już zrobione (bezpieczne, addytywne)
 
 - `.gitignore` blokuje **nowe** rendery: `ANIMATION_TEST/**/05_RENDER/`, `**/*_silent.mp4`.
@@ -79,7 +121,7 @@ Konsekwencje, które trzeba przyjąć świadomie:
 
 | # | Wariant | Wynik | Ryzyko |
 | --- | --- | --- | --- |
-| A | tylko `.gitignore` + guard (stan obecny) | 1,5 GB, ale już nie rośnie | zero |
-| B | cięcie samych `*_silent.mp4` | ~1,4 GB | manifest `video-manifest.json` do regeneracji |
-| C | pełne cięcie + Release + poprawa odnośników | **700 MB** | przepisanie historii, force-push, znikające URL-e |
-| D | zostawić jak jest, pilnować tylko nowych plików | 1,5 GB | repo dalej ciężkie dla klonujących |
+| A | `.gitignore` + guard | drzewo nie rośnie | zero |
+| **4b** | **masters → webp + Release** (zrobione) | drzewo 1828 → **1222 MB**, checkout lżejszy o 606 MB | masters trzeba wystawić jako Release |
+| 4c | to samo dla `wallpapers_arcane_oil` (120 MB) i renderów `ANIMATION_TEST` (330 MB) | drzewo ~770 MB | każda strona wymaga webp/podmiany odnośników |
+| C | przepisanie historii (`git filter-repo`) | `.git` 1,5 GB → **700 MB** | force-push, nowe hashe, znikające URL-e |

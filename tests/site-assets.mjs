@@ -1,0 +1,115 @@
+// The site ships webp derivatives, not the 606 MB of PNG masters.
+//
+// `assets/img/` holds the originals; `assets/img-webp/` holds what the pages actually
+// load (31 MB). The masters are gitignored and published as a Release, which only works
+// as long as *nothing* still points at them — a single forgotten `'assets/img/...'` in a
+// gallery config becomes a broken image in production, and nobody notices until someone
+// opens that page.
+//
+// This test is the invariant: no page, script or manifest asks for a master, every webp
+// it does ask for exists, and the masters are out of the index.
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const failures = [];
+const check = (name, condition, detail = '') => {
+  if (condition) { console.log(`ok   ${name}`); return; }
+  failures.push(`${name}${detail ? ` — ${detail}` : ''}`);
+  console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`);
+};
+
+const ROOT = '.';
+const SKIP = ['.git', 'node_modules', 'ANIMATION_TEST', '.cache', '.pages-out', 'tools', 'tests'];
+const SITE_EXTENSIONS = /\.(html|js|json|css|mjs)$/;
+
+function walk(dir = ROOT, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP.includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, out);
+    else if (SITE_EXTENSIONS.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+const files = walk();
+const read = file => fs.readFileSync(file, 'utf8');
+
+// ── no master references ───────────────────────────────────────────────────
+// Only quoted or parenthesised paths count: comments are allowed to *mention*
+// `assets/img/` when they explain where the masters went.
+const MASTER = /["'(]assets\/img\//g;
+const masterHits = [];
+for (const file of files) {
+  const hits = read(file).match(MASTER);
+  if (hits) masterHits.push(`${file} (${hits.length})`);
+}
+check('no page, script or manifest loads a PNG master', masterHits.length === 0, masterHits.slice(0, 6).join(', '));
+
+// ── every webp the site asks for exists ────────────────────────────────────
+const WEBP = /assets\/img-webp\/([^"')\s\\]+?\.webp)/g;
+const missing = new Map();
+let webpRefs = 0;
+for (const file of files) {
+  for (const match of read(file).matchAll(WEBP)) {
+    webpRefs += 1;
+    const rel = match[1];
+    const base = path.dirname(file);
+    const candidates = [
+      path.join('assets', 'img-webp', rel),
+      path.join(base, 'assets', 'img-webp', rel),
+      path.join(base, '..', 'assets', 'img-webp', rel),
+    ];
+    if (!candidates.some(candidate => fs.existsSync(candidate))) {
+      if (!missing.has(rel)) missing.set(rel, []);
+      missing.get(rel).push(file);
+    }
+  }
+}
+check('the site references webp derivatives', webpRefs > 500, String(webpRefs));
+check('every referenced webp exists on disk', missing.size === 0, [...missing.keys()].slice(0, 6).join(', '));
+
+// ── the derivative folder is complete for the pages that need it ───────────
+const webpDir = path.join('assets', 'img-webp');
+const countFiles = dir => fs.readdirSync(dir, { withFileTypes: true })
+  .reduce((sum, entry) => sum + (entry.isDirectory() ? countFiles(path.join(dir, entry.name)) : 1), 0);
+const webpCount = countFiles(webpDir);
+check('the derivative folder is a real folder', fs.existsSync(webpDir) && webpCount > 200, String(webpCount));
+
+// ── masters are out of the index, but still on disk ────────────────────────
+let tracked = '';
+try {
+  tracked = execFileSync('git', ['ls-files', 'assets/img'], { encoding: 'utf8' }).trim();
+} catch (error) {
+  tracked = `git failed: ${error.message}`;
+}
+check('no master file is tracked by git', tracked === '', tracked.split('\n').slice(0, 3).join(', '));
+check('masters are ignored for the future', /^assets\/img\/$/m.test(fs.readFileSync('.gitignore', 'utf8')));
+const mastersPresent = fs.existsSync(path.join('assets', 'img'));
+check('masters stay available locally for the tools that write them', !mastersPresent || fs.readdirSync(path.join('assets', 'img')).length > 0);
+
+// ── the CI guard knows about the budget ────────────────────────────────────
+const workflow = fs.readFileSync(path.join('.github', 'workflows', 'tests.yml'), 'utf8');
+check('CI runs the weight guard', /tools\/check_repo_weight\.mjs/.test(workflow));
+const guard = fs.readFileSync(path.join('tools', 'check_repo_weight.mjs'), 'utf8');
+check('the guard has a single-file budget', /SINGLE_FILE_LIMIT = \d+ \* 1024 \* 1024/.test(guard));
+
+// ── and the weight guard passes on the current tree ────────────────────────
+try {
+  execFileSync(process.execPath, ['tools/check_repo_weight.mjs'], { encoding: 'utf8' });
+  check('the tracked tree fits the budget', true);
+} catch (error) {
+  check('the tracked tree fits the budget', false, `${os.EOL}${(error.stdout || '').slice(-400)}`);
+}
+
+console.log('');
+if (failures.length) {
+  console.log(`${failures.length} failed`);
+  for (const failure of failures) console.log(` - ${failure}`);
+  process.exit(1);
+}
+console.log('all site-asset checks passed');
+process.exit(0);

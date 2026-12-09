@@ -661,6 +661,11 @@ repository is what is online.
 
 ## Licencja i prace w toku
 
+**Grafiki:** strona ładuje derivatywy webp z `assets/img-webp/` (31 MB). Oryginały PNG
+(`assets/img/`, 606 MB) nie są już w repozytorium — są w historii git i w Release
+`masters-v1` (archiwum do wgrania ręcznie, patrz `docs/REPO_WEIGHT.md`), a narzędzia piszą
+do tego folderu lokalnie. Pilnuje tego `tests/site-assets.mjs`.
+
 Kod jest na licencji **MIT** (plik `LICENSE`). Fabuła, dialogi, keyframe'y, filmy,
 nagrania lektora i dźwięk to **dzieła autorskie — wszelkie prawa zastrzeżone**: repozytorium
 jest portfolio, nie biblioteką assetów. Fonty w `cinematic/fonts/` są na licencji SIL OFL 1.1

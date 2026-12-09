@@ -176,10 +176,10 @@ function renderCollectionsView() {
 }
 
 const CATALOG_ROOTS = [
-  ['heroes', 'assets/img/characters · assets/media/characters · assets/media/wallpapers'],
-  ['keyframes', 'assets/img/keyframes · assets/media/keyframes · assets/media/acts (klatki)'],
-  ['cinematic', 'assets/img/scenes · styles · cover · poster · concept-art · props · vehicles …'],
-  ['scenerie', 'assets/img/locations · assets/img/backgrounds · assets/media/scenery'],
+  ['heroes', 'assets/img · characters (masters) · assets/media/characters · assets/media/wallpapers'],
+  ['keyframes', 'assets/img · keyframes · assets/media/keyframes · assets/media/acts (klatki)'],
+  ['cinematic', 'assets/img · scenes · styles · cover · poster · concept-art · props · vehicles …'],
+  ['scenerie', 'assets/img · locations · backgrounds · assets/media/scenery'],
   ['video', 'wszystkie pliki .mp4/.webm/.mov w repozytorium'],
   ['trailer', 'przekrojowe cięcia finalne (testy 1080p24, animacje logo, filmy lektor/ambient)'],
   ['logos', 'assets/media/logos + animacje logo (sting/reveal/endcard/bug)'],

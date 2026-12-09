@@ -47,9 +47,9 @@
   </div>
 
   <div class="stage" id="stage">
-    <img id="plateA" class="layer" src="../../assets/img/scenes/scene-01-the-night-tram.png" alt="The Night Tram">
-    <img id="plateB" class="layer" src="../../assets/img/characters/expressions/zosia-wisniewska-determination.png" alt="" style="opacity:0; object-fit:cover;">
-    <img id="cutin" src="../../assets/img/characters/extras/mila-kowalczyk/mila-kid-sprint.png" alt="Mila sprint">
+    <img id="plateA" class="layer" src="../../assets/img-webp/scenes/scene-01-the-night-tram.webp" alt="The Night Tram">
+    <img id="plateB" class="layer" src="../../assets/img-webp/characters/expressions/zosia-wisniewska-determination.webp" alt="" style="opacity:0; object-fit:cover;">
+    <img id="cutin" src="../../assets/img-webp/characters/extras/mila-kowalczyk/mila-kid-sprint.webp" alt="Mila sprint">
     <canvas id="fx"></canvas>
     <div class="caption"><b id="captionKicker">EPI 1 · THE NIGHT TRAM</b><span id="captionText">Deszcz.Most, którego nie ma na mapie.</span></div>
   </div>
@@ -105,9 +105,9 @@ setInterval(tickRain, 1000 / 60);
 window.addEventListener('resize', resizeFx); resizeFx();
 
 // ---------- scenes ----------
-const P = '../../assets/img/';
+const P = '../../assets/img-webp/';
 const SCENES = [
-  { plate: P + 'scenes/scene-01-the-night-tram.png', kicker: 'EPI 1 · THE NIGHT TRAM', text: 'Deszcz. Most, którego nie ma na mapie.', rain: true,
+  { plate: P + 'scenes/scene-01-the-night-tram.webp', kicker: 'EPI 1 · THE NIGHT TRAM', text: 'Deszcz. Most, którego nie ma na mapie.', rain: true,
     build() {
       gsap.set(plateA, { scale: 1, xPercent: 0, yPercent: 0 });
       gsap.set([plateB, cutin], { opacity: 0 });
@@ -115,20 +115,20 @@ const SCENES = [
       tl.fromTo(plateA, { scale: 1.0, xPercent: 1.5 }, { scale: 1.14, xPercent: -2.5, duration: 6.5, ease: 'power1.inOut' })
         .fromTo('.caption', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.4);
     } },
-  { plate: P + 'keyframes/keyframe-03-bikes-on-the-bridge.png', kicker: 'EPI 1 · CUT-IN', text: 'Mila — sprint po moście', rain: true,
+  { plate: P + 'keyframes/keyframe-03-bikes-on-the-bridge.webp', kicker: 'EPI 1 · CUT-IN', text: 'Mila — sprint po moście', rain: true,
     build() {
       gsap.set(plateA, { scale: 1.16, xPercent: 2 });
       gsap.set([plateB], { opacity: 0 });
-      cutin.src = P + 'characters/extras/mila-kowalczyk/mila-kid-sprint.png';
+      cutin.src = P + 'characters/extras/mila-kowalczyk/mila-kid-sprint.webp';
       tl = gsap.timeline();
       tl.to(plateA, { scale: 1.0, xPercent: 0, duration: 2.2, ease: 'power2.out' })
         .fromTo(cutin, { autoAlpha: 0, scale: 0.82, x: -40 }, { autoAlpha: 1, scale: 1, x: 0, duration: 0.22, ease: 'back.out(2.2)' }, 1.15)
         .to(cutin, { autoAlpha: 0, scale: 1.06, duration: 0.28 }, 2.15)
         .fromTo('.caption', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.3);
     } },
-  { plate: P + 'characters/portraits/zosia-wisniewska-portrait.png', kicker: 'EPI 1 · EXPRESSION SWAP', text: 'neutral → determinacja (120 ms crossfade)', rain: false,
+  { plate: P + 'characters/portraits/zosia-wisniewska-portrait.webp', kicker: 'EPI 1 · EXPRESSION SWAP', text: 'neutral → determinacja (120 ms crossfade)', rain: false,
     build() {
-      plateB.src = P + 'characters/expressions/zosia-wisniewska-determination.png';
+      plateB.src = P + 'characters/expressions/zosia-wisniewska-determination.webp';
       gsap.set(plateA, { scale: 1.08, xPercent: 0, opacity: 1, objectPosition: 'center 15%' });
       gsap.set(plateB, { scale: 1.08, opacity: 0, objectPosition: 'center 15%' });
       gsap.set(cutin, { opacity: 0 });
