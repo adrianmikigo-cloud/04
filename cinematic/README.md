@@ -61,8 +61,11 @@ Sześć warstw, które sprawiają, że ekran opisuje dokładnie tę scenę, któ
 
 - obrazy scen: `assets/img-webp/keyframes/*.webp` (ścieżki w `data.js` są relatywne do `assets/img-webp/`),
 - narracja: `book02/audio/*.mp3` (ścieżki relatywne do `book02/audio/`),
-- wideo: `assets/media/acts/**/*.mp4` — pole `video` na scenie; dziś użyte raz
-  (`act1-e01-s01-05-the-unmapped-bridge.mp4`), a w repo czeka 31 kolejnych klipów,
+- wideo: `assets/media/acts/**/*.mp4` — pole `video` na scenie; użyte w pięciu scenach
+  (otwarcie `act1-anim06-keyframe-cinema`, tunel `…-16-train-bridge-bug`, most
+  `…-05-the-unmapped-bridge` i `…-17-train-bridge-reveal`, finał `…-19-train-bridge-logo-sting`)
+  plus karta końcowa w napisach; w repo czeka 31 kolejnych klipów, ale scena nigdy nie ładuje
+  pliku cięższego niż 8 MB,
 - SFX i ambienty: `assets/audio/sfx/*.wav` (bity sceny), `story-studio/assets/audio/*.mp3`,
 - archiwum CITY REBORN: `city-reborn/data/catalog.json` + `city-reborn/source|restored/**` (tylko odczyt),
 - muzyka: `story-studio/assets/audio/music-*.mp3` (dwie warstwy partytury).
@@ -81,11 +84,32 @@ node tests/cinematic-ui.mjs            # jsdom: pasek sytuacji, atlas, animacja 
 node tests/cinematic-controls.mjs      # arkusz skrótów vs. prawdziwy handler klawiszy (jsdom)
 node tests/cinematic-a11y.mjs          # kontrast, inert, pułapka fokusu, poster klipu
 node tests/cinematic-credits.mjs       # napisy końcowe, zwiastun, karta zakończenia
+node tests/cinematic-share.mjs         # linki głębokie do misji i finału, udostępnianie
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
 Testy `cinematic.test.mjs` nie potrzebują przeglądarki — importują silniki bezpośrednio.
 Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
+
+## Udostępnianie przebiegu (karta PNG + linki głębokie)
+
+Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta na zewnątrz.
+
+1. **Karta zakończenia (PNG)** — `Pobierz kartę zakończenia` w karcie finału rysuje na canvasie
+   plik 1080 × 1350 (4:5, gotowy na telefon): tytuł, decyzja, zdanie zakończenia, statystyki,
+   szyfr, zaufanie i link do własnego przebiegu. Wszystkie liczby pochodzą z `buildCredits()`,
+   więc karta nie może obiecać niczego, czego nie było w przebiegu; drawingu pilnuje test
+   (żadne pole nie może wypaść jako `undefined`, nic nie może wyjechać poza 1350 px).
+2. **Link do przebiegu** — `Kopiuj link do przebiegu` zapisuje `?mission=&scene=&ending=`
+   w schowku (na telefonie otwiera systemowe udostępnianie), a po skończonym finale ten sam
+   link trafia do paska adresu.
+3. **Cudzy przebieg** — wejście z takim linkiem pokazuje na starcie kartę „Link do przebiegu”
+   z nazwą cudzego zakończenia i dwoma wyjściami: **Odtwórz tę trasę** albo **Zacznij własną
+   wersję**. Link nigdy nie nadpisuje zapisu bez kliknięcia.
+4. **Uczciwe odtworzenie** — `seedDeepLinkState()` odblokowuje misje do wskazanej i dokłada
+   tylko te flagi i relacje, których wymaga finał z linku (`ENDING_SEEDS`), więc każdy z czterech
+   finałów jest grywalny od pierwszej sceny, a pozostałe zostają zablokowane z podanym warunkiem.
+   Przebieg z linku ma flagę `run_preview`, widoczną w zapisie, i nie podmienia adresu po finale.
 
 ## Zasady nazewnictwa w tym projekcie
 
@@ -102,8 +126,8 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 
 1. **Pakiet filmowy** — ✅ gotowy: tryb kinowy (letterbox + mocniejsze ziarno), karty rozdziałów
    przy wejściu w misję, napisy końcowe liczone z zapisu, klipy w scenach tunelu i finału.
-   Świadomie poza pakietem: dwa masters (24 MB i 22 MB) oraz materiały robocze (logo sting,
-   keyframe cinema) — scena nigdy nie ładuje klipu cięższego niż 8 MB.
+   Świadomie poza pakietem: dwa masters (24 MB i 22 MB) — scena nigdy nie ładuje klipu
+   cięższego niż 8 MB; `logo sting` i `keyframe cinema` weszły do gry jako otwarcie i finał.
 2. **ScoreEngine + SFX bus** — 3–4 stem'y muzyki crossfadowane wg napięcia (dowody, relacje, finał),
    stingle wyborów i dowodów, ambience per lokacja, ducking pod narracją.
 3. **Trailer Twojego przebiegu** — ✅ gotowy w przeglądarce: montaż z `history` (sceny, które gracz
@@ -111,6 +135,11 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 4. **Galeria zakończeń + graf przebiegu** — ✅ gotowa: cztery finały czytane z własnych wyborów finału,
    graf misji z zaznaczoną przebytą drogą, eksport/wgranie zapisu jako plik JSON.
 5. **Codex z mostem do CITY REBORN** — „zobacz to miejsce po odbudowie” przy scenach sprzed odbudowy.
+6. **Udostępnianie** — ✅ gotowe: karta zakończenia PNG 1080 × 1350, link do przebiegu,
+   karta „cudzy przebieg” na starcie i uczciwe odtworzenie trasy z linku.
+7. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
+   zamiast nagrań per misja, „tryb reżysera” (podgląd scen bez zaliczania), dziennik
+   w formacie PDF, wersja EN interfejsu.
 
 ## Stan
 
@@ -129,7 +158,7 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Przejście do galerii miasta (`gallery.html#loc=`) ze zdjęcia i z kotwicy | gotowe |
 | Atlas: mapa 6 miejsc + karta miejsca + kadry misji | gotowy |
 | Animacja tekstu (słowo po słowie, skip, reduced motion) | gotowa |
-| Wideo w scenach | 3 sceny + karta końcowa (4 z 8 klipów aktu I; masters 24/22 MB poza pakietem) |
+| Wideo w scenach | 5 scen + karta końcowa (masters 24/22 MB poza pakietem, limit 8 MB) |
 | Tryb kinowy (letterbox, ziarno, przełącznik w ustawieniach) | gotowy |
 | Karty rozdziałów przy wejściu w misję | gotowe |
 | Napisy końcowe ze statystykami przebiegu | gotowe (liczone z zapisu, bez wymyślonych liczb) |
@@ -137,6 +166,9 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Graf przebiegu w galerii (misje + przebyte krawędzie) | gotowy |
 | Eksport / import zapisu (plik JSON) | gotowe |
 | Zwiastun przebiegu (sceny z `history`, bez renderu wideo) | gotowy |
+| Karta zakończenia PNG (1080 × 1350, liczby z napisów) | gotowa |
+| Link do przebiegu (`?mission=&scene=&ending=`) + karta „cudzy przebieg” | gotowe |
+| Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
 | Dostępność: `inert` tła, pułapka fokusu, powrót fokusu | gotowe |
 | Kontrast tekstu ≥ 4,5:1 (test na CSS) | gotowy |

@@ -6,3 +6,6 @@ package-lock.json
 .pages-out/
 .venv-studio/
 tools/__pycache__/
+
+# local scratch (never part of the build)
+.cache/

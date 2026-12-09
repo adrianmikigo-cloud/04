@@ -1,4 +1,4 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js?v=4';
+import { world, layouts, palettes, media, validateWorld } from './data.js?v=5';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
 import { StoryEngine } from './engines/story-engine.js?v=2';
@@ -15,15 +15,16 @@ import { Reveal } from './engines/reveal-engine.js?v=1';
 import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
 import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from './engines/city-engine.js?v=2';
-import { buildCredits, endingLine } from './engines/credits-engine.js?v=1';
+import { buildCredits, endingLine, finalChoiceLabel } from './engines/credits-engine.js?v=1';
 import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, readCollection, serializeSave, parseSave } from './engines/endings-engine.js?v=1';
 import { buildTrailer, TRAILER_BEAT_MS } from './engines/trailer-engine.js?v=1';
 import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=1';
 import { CONTROL_GROUPS, aliasKey, introHint } from './engines/controls-engine.js?v=1';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
+import { buildEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -587,6 +588,9 @@ const slider = new SliderEngine({ images:[el.sceneImageA,el.sceneImageB], video:
 function announce(message) { el.toast.textContent = message; el.toast.classList.add('is-visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove('is-visible'), 2600); }
 function saveChanged(state, ok) { el.saveStatus.textContent = ok ? 'Zapisano automatycznie' : 'Zapis lokalny niedostępny'; el.continueButton.hidden = !ok || state.missionId === 'prologue' && state.sceneIndex === 0 && !state.choices.length; }
 engine = new StoryEngine(world, initial, saveChanged);
+// A shared link (?mission=&scene=&ending=) is read once at boot. It never
+// touches the save until the player presses "Odtwórz tę trasę".
+let pendingLink = parseDeepLink(globalThis.location?.search || '', world);
 const mediaURL = image => media.image(image);
 
 function setTheme() {
@@ -780,7 +784,7 @@ function render() {
     const finished=Boolean(engine.state.flags.story_complete);
     el.choiceList.hidden=!choices.length || finished;
     el.endingActions.hidden=!finished;
-    if(finished) recordFinishedRun();
+    if(finished) {recordFinishedRun(); if(!engine.state.flags.run_preview) globalThis.history?.replaceState(null,'',runLink());}
     if(finished){
       const finalChoice=engine.state.flags.final_choice,route=engine.state.flags.route==='archive'?'archiwum':'zajezdnię';
       const ending=endingLine(finalChoice);
@@ -822,11 +826,38 @@ function render() {
   }
   setTheme();
 }
-function begin(continueRun=false) {
+function shareBase(){const url=globalThis.location||{};return `${url.origin||''}${url.pathname||''}`;}
+function runLink(state=engine.state){
+  const params=new URLSearchParams();
+  params.set('mission',state.missionId);
+  const scene=getScene(world,state); if(scene?.id) params.set('scene',scene.id);
+  const ending=state.flags?.final_choice||state.flags?.ending;
+  if(ending) params.set('ending',ending);
+  return `${shareBase()}?${params}`;
+}
+function showSharedLink(link){
+  if(!link) return false;
+  const mission=world.missions[link.missionId]; if(!mission) return false;
+  const ending=link.ending?finalChoiceLabel(link.ending):'';
+  el.introLinkText.replaceChildren();
+  const lead=document.createElement('b');
+  lead.textContent=ending?`Zakończenie: ${ending}`:`Misja ${mission.number}: ${mission.title}`;
+  const copy=document.createTextNode(ending?`Ktoś zakończył opowieść tą decyzją w misji „${mission.title}”. Odtworzenie wczyta historię tej trasy, więc finał będzie grywalny od pierwszej sceny.`:`Link prowadzi w środek opowieści („${mission.title}”). Odtworzenie wczyta tylko tyle historii, ile trzeba, żeby scena miała sens.`);
+  const note=document.createElement('small');
+  note.textContent=`${link.missionId}${link.sceneId?' · '+link.sceneId:''}${link.ending?' · '+link.ending:''}`;
+  el.introLinkText.append(lead,document.createElement('br'),copy,note);
+  el.introLink.hidden=false;
+  el.introScreen.classList.add('has-link');
+  return true;
+}
+function begin(continueRun=false, link=null) {
   loadCity();
   shownChapters.clear();
   endingRecorded = false;
   if(!continueRun){engine.restart();engine.start();}
+  if(link){engine.replaceState(seedDeepLinkState(engine.state,link,world));pendingLink=null;}
+  el.introLink.hidden=true;
+  el.introScreen.classList.remove('has-link');
   narrationAuto=true;
   if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
   el.introScreen.hidden=true; el.storyScreen.hidden=false; paused=false; render();
@@ -925,8 +956,20 @@ function bind() {
     if (!el.cinemaToggle.checked) hideChapterCard();
     announce(el.cinemaToggle.checked ? 'Tryb kinowy włączony.' : 'Tryb kinowy wyłączony.');
   };
-  el.startButton.onclick=()=>begin(false);
-  el.continueButton.onclick=()=>begin(true);
+  el.startButton.onclick=()=>begin(false,pendingLink);
+  el.continueButton.onclick=()=>{if(pendingLink&&!confirm('Kontynuować własny zapis zamiast odtwarzać trasę z linku?'))return;begin(true);};
+  el.linkReplayButton.onclick=()=>begin(false,pendingLink);
+  el.linkIgnoreButton.onclick=()=>{pendingLink=null;el.introLink.hidden=true;el.introScreen.classList.remove('has-link');globalThis.history?.replaceState(null,'',globalThis.location?.pathname||'');announce('Link pominięty — zagrasz własną wersję.');};
+  el.endingCardButton.onclick=()=>{const file=downloadEndingCard(world,engine.state,{baseUrl:shareBase()});announce(file?`Karta zakończenia zapisana: ${file}`:'Przeglądarka nie pozwoliła zapisać karty.');};
+  el.shareRunButton.onclick=async()=>{
+    const card=buildEndingCard(world,engine.state,{baseUrl:shareBase()});
+    globalThis.history?.replaceState(null,'',runLink());
+    try{
+      if(globalThis.navigator?.share&&globalThis.matchMedia?.('(pointer:coarse)').matches){await globalThis.navigator.share({title:'FIVE VOICES',text:card.shareText,url:card.shareUrl});announce('Link do przebiegu wysłany.');return;}
+      await globalThis.navigator.clipboard.writeText(card.shareUrl);
+      announce('Link do przebiegu skopiowany do schowka.');
+    }catch{announce(`Link do przebiegu: ${card.shareUrl}`);}
+  };
   el.continueButtonStory.onclick=advance;el.nextButton.onclick=advance;
   el.previousButton.onclick=()=>{slider.stopAuto();if(engine.back())render();};
   el.inspectButton.onclick=inspect;
@@ -990,4 +1033,5 @@ const errors=validateWorld();
 if(errors.length) console.error('[cinematic] Invalid story graph',errors);
 const cover=mediaURL('cover/key-art-warsaw-dusk.webp');el.introImage.style.backgroundImage=`linear-gradient(90deg,rgba(5,8,13,.76),rgba(5,8,13,.08)),url("${cover}")`;
 populateSettings();renderControls();bind();
+showSharedLink(pendingLink);
 if(hasSavedRun){el.continueButton.hidden=false;el.continueButton.textContent=`Kontynuuj · ${world.missions[initial.missionId]?.title || 'zapis'}`;}

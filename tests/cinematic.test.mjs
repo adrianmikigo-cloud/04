@@ -22,6 +22,7 @@ import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, cast
 import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
 import { visitedPath, sampleStops, shorten, buildTrailer, TRAILER_MAX_BEATS } from '../cinematic/js/engines/trailer-engine.js';
 import { buildCodex, codexTabs, searchCodex, filterCodex, normalizeText, PRECISION_LABEL } from '../cinematic/js/engines/codex-engine.js';
+import { buildEndingCard, renderEndingCard, parseDeepLink, seedDeepLinkState, missionOrderUpTo, ENDING_SEEDS, CARD_WIDTH, CARD_HEIGHT } from '../cinematic/js/engines/ending-card-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -900,4 +901,107 @@ test('codex search ignores diacritics and stays inside the open tab', () => {
   assert.equal(searchCodex(codex, 'places', 'zajezdnia').length, 1);
   assert.equal(searchCodex(codex, 'people', 'zajezdnia').length, 0, 'the tab decides the fields');
   assert.equal(searchCodex(codex, 'clues', '').length, 8);
+});
+
+// ── Shareable ending card and deep links ────────────────────────────────────
+const finishedState = () => ({
+  ...createInitialState(),
+  missionId: 'dawn',
+  sceneIndex: 1,
+  completedMissions: ['prologue', 'archive', 'depot', 'cipher'],
+  clues: ['Bilet na przystanku', 'Stara fotografia'],
+  choices: [{ id: 'copy-map' }, { id: 'archive-record' }],
+  flags: { route: 'archive', archive_evidence: 'map', future_date: true, cipher_solved: true, cipher_method: 'deduced', final_choice: 'archive-record', story_complete: true, deduction_route: true },
+  relationships: { ...createInitialState().relationships, halina: 3 },
+});
+
+test('ending card is built only from what the run actually did', () => {
+  const card = buildEndingCard(world, finishedState(), { baseUrl: 'https://example.test/cinematic/', now: '2026-12-09T10:00:00Z' });
+  assert.equal(card.filename, 'five-voices-archive-record-ending-card.png');
+  assert.equal(card.ending.label, 'rejestr Haliny ujawniony');
+  assert.equal(card.stats.missions, 4);
+  assert.equal(card.stats.totalMissions, 5, 'the card repeats the credits denominator, never its own');
+  assert.equal(card.stats.choices, 2);
+  assert.equal(card.stats.deductions, 1);
+  assert.equal(card.route, 'archiwum');
+  assert.match(card.cipher, /3–2–4/);
+  assert.equal(card.bonds, 'Halina');
+  assert.deepEqual(card.stats.bonds, ['Halina']);
+  const url = new URL(card.shareUrl);
+  assert.equal(url.origin + url.pathname, 'https://example.test/cinematic/');
+  assert.equal(url.searchParams.get('mission'), 'dawn');
+  assert.equal(url.searchParams.get('ending'), 'archive-record');
+  assert.ok(card.dateLabel.includes('2026'), 'the card is dated');
+  assert.match(card.shareText, /rejestr Haliny ujawniony/);
+  assert.equal(CARD_WIDTH, 1080);
+  assert.equal(CARD_HEIGHT, 1350);
+});
+
+test('an empty run never claims an ending it did not reach', () => {
+  const card = buildEndingCard(world, createInitialState(), { baseUrl: '' });
+  assert.equal(card.stats.missions, 0);
+  assert.equal(card.stats.choices, 0);
+  assert.equal(card.ending.label, 'decyzja własna');
+  assert.equal(card.shareUrl.startsWith('?'), true, 'no base URL still yields a relative link');
+});
+
+test('deep links are accepted only for real missions and scenes', () => {
+  assert.equal(parseDeepLink('', world), null);
+  assert.equal(parseDeepLink('?mission=atlantis', world), null);
+  assert.equal(parseDeepLink('?mission=dawn&scene=nope', world), null);
+  const link = parseDeepLink('?mission=dawn&scene=dawn-choice&ending=shared', world);
+  assert.deepEqual(link, { missionId: 'dawn', sceneId: 'dawn-choice', ending: 'shared' });
+  const bare = parseDeepLink('?mission=cipher', world);
+  assert.equal(bare.missionId, 'cipher');
+  assert.equal(bare.sceneId, world.missions.cipher.scenes[0].id, 'a mission without a scene starts at its first scene');
+  assert.deepEqual(missionOrderUpTo(world, 'cipher'), ['prologue', 'archive', 'depot', 'cipher']);
+  assert.deepEqual(missionOrderUpTo(world, 'nope'), []);
+});
+
+test('a borrowed route unlocks its past and keeps the finale playable', () => {
+  const finale = world.missions.dawn.scenes.find(scene => scene.choices?.some(choice => choice.end));
+  for (const ending of Object.keys(ENDING_SEEDS)) {
+    const link = { missionId: 'dawn', sceneId: finale.id, ending };
+    const seeded = seedDeepLinkState(createInitialState(), link, world);
+    assert.equal(seeded.missionId, 'dawn');
+    assert.equal(seeded.sceneIndex, world.missions.dawn.scenes.findIndex(scene => scene.id === finale.id));
+    assert.deepEqual(seeded.unlockedMissions, ['prologue', 'archive', 'depot', 'cipher', 'dawn']);
+    assert.equal(seeded.flags.run_preview, ending);
+    const choice = finale.choices.find(item => item.set?.final_choice === ending);
+    assert.ok(choice, `${ending} maps to a finale choice`);
+    const branch = { archive: 'archive', depot: 'depot' }[ENDING_SEEDS[ending].flags.route];
+    if (branch) {
+      assert.equal(seeded.completedMissions.includes(branch), true, `${ending} keeps its own branch in the past`);
+      assert.equal(seeded.completedMissions.includes(branch === 'archive' ? 'depot' : 'archive'), false, `${ending} never claims the branch it skipped`);
+    }
+    assert.equal(canChoose(choice, seeded, world), true, `${ending} must stay reachable from its own link`);
+  }
+  const plain = seedDeepLinkState(createInitialState(), { missionId: 'cipher', sceneId: null, ending: null }, world);
+  assert.deepEqual(plain.completedMissions, [], 'a plain jump does not fake completed missions');
+  assert.equal(plain.flags.run_preview, 'cipher');
+});
+
+test('the ending card draws every line it promises onto the canvas', () => {
+  const drawn = [];
+  const gradient = { addColorStop() {} };
+  const ctx = {
+    fillStyle: '', strokeStyle: '', font: '', textAlign: '', lineWidth: 0,
+    fillRect() {}, strokeRect() {}, createRadialGradient() { return gradient; },
+    measureText: value => ({ width: String(value).length * 18 }),
+    fillText: (value, x, y) => drawn.push([String(value), x, y]),
+  };
+  const card = buildEndingCard(world, finishedState(), { baseUrl: 'https://example.test/cinematic/' });
+  const canvas = { width: 0, height: 0, getContext: () => ctx };
+  assert.equal(renderEndingCard(canvas, card), canvas);
+  assert.equal(canvas.width, CARD_WIDTH);
+  assert.equal(canvas.height, CARD_HEIGHT);
+  const text = drawn.map(([value]) => value);
+  assert.ok(text.includes('Ulica Pięciu Głosów'), 'the work title is on the card');
+  assert.ok(text.includes('rejestr Haliny ujawniony'), 'so is the ending');
+  assert.ok(text.some(value => value.includes('MISJE')), 'the stats keep their labels');
+  assert.ok(text.some(value => value.includes('example.test')), 'the card carries its own link');
+  assert.equal(text.some(value => /undefined|NaN|null/.test(value)), false, `no empty field leaks into the card: ${text.filter(v => /undefined|NaN|null/.test(v)).join(' | ')}`);
+  const rows = drawn.filter(([, x]) => x === 72).map(([, , y]) => y);
+  assert.ok(Math.max(...rows) < CARD_HEIGHT, 'nothing is drawn below the card');
+  assert.equal(renderEndingCard({ getContext: () => null }, card), null, 'a canvas-less browser is handled');
 });
