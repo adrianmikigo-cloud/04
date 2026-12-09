@@ -13,6 +13,7 @@ import { relationshipTier, meetsRelationship } from './engines/relationship-engi
 import { getSituation, getStoryboard, getAtlasPlaces } from './engines/situation-engine.js?v=1';
 import { Reveal } from './engines/reveal-engine.js?v=1';
 import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
+import { PROJECTION, projectionMeta, describeTime } from './engines/projection-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
 import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from './engines/city-engine.js?v=2';
 import { buildCredits, endingLine, finalChoiceLabel } from './engines/credits-engine.js?v=1';
@@ -26,7 +27,7 @@ import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewSt
 import { buildDossier } from './engines/dossier-engine.js?v=1';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -367,6 +368,76 @@ function closeTrailer() {
   el.trailerShot.classList.remove('is-changing');
   syncModalState();
 }
+// ── Projekcja aktu I ────────────────────────────────────────────────────────────
+// The film is a montage that already exists in the repo. It is streamed on demand,
+// never precached, and it never touches the save: no scene is consumed, no choice is
+// taken, no key is written. The score and the ambience stop while it rolls and come
+// back afterwards only if they were on before.
+let projectionLoaded = false;
+let projectionMix = { music: true, sfx: true };
+// Repository-relative paths, resolved from `cinematic/js/`.
+const projectionURL = path => new URL(`../../${path}`, import.meta.url).href;
+
+function fillProjection() {
+  const meta = projectionMeta();
+  el.projectionKicker.textContent = meta.kicker;
+  el.projectionTitle.textContent = meta.title;
+  el.projectionNote.textContent = meta.note;
+  el.projectionMeta.textContent = `${meta.badges.join(' · ')} — ${meta.warning}`;
+  el.projectionVideo.setAttribute('poster', projectionURL(PROJECTION.poster));
+  el.projectionVideo.setAttribute('aria-label', `${meta.title}, ${meta.badges[0]}, ${meta.badges[1]}`);
+}
+
+function syncProjectionTime() {
+  const video = el.projectionVideo;
+  const { clock, total, percent } = describeTime(video.currentTime, video.duration);
+  el.projectionClock.textContent = `${clock} / ${total}`;
+  el.projectionBar.style.width = `${percent}%`;
+  el.projectionPlay.textContent = video.paused ? 'Odtwórz' : 'Pauza';
+}
+
+function openProjection() {
+  if (!el.projectionScreen.hidden) return;
+  fillProjection();
+  projectionMix = { music: musicEnabled(), sfx: sfxEnabled() };
+  score.pause();
+  sfx.pause();
+  audioEngine.stop();
+  narrationAuto = false;
+  el.audioButton?.setAttribute('aria-pressed', 'false');
+  el.audioButton?.classList.remove('is-on');
+  if (!projectionLoaded) {
+    el.projectionVideo.src = projectionURL(PROJECTION.src);
+    projectionLoaded = true;
+  }
+  el.projectionScreen.hidden = false;
+  document.body.classList.add('is-projecting');
+  el.projectionVideo.play?.()?.catch?.(() => {});
+  el.projectionClose.focus?.();
+  syncModalState();
+  syncProjectionTime();
+  announce('Projekcja aktu I. Film niczego nie zapisuje.');
+}
+
+function closeProjection() {
+  if (el.projectionScreen.hidden) return;
+  el.projectionVideo.pause?.();
+  el.projectionScreen.hidden = true;
+  document.body.classList.remove('is-projecting');
+  if (projectionMix.music) score.resume();
+  if (projectionMix.sfx) sfx.resume();
+  syncModalState();
+  el.projectionButton.focus?.();
+  announce('Projekcja zamknięta. Wracasz w to samo miejsce opowieści.');
+}
+
+function toggleProjectionPlay() {
+  const video = el.projectionVideo;
+  if (video.paused) video.play?.()?.catch?.(() => {});
+  else video.pause?.();
+  syncProjectionTime();
+}
+
 function toggleTrailerPause() {
   if (el.trailerScreen.hidden) return;
   trailerPaused = !trailerPaused;
@@ -506,6 +577,7 @@ function renderCodex() {
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 let modalReturnFocus = null;
 function activeModal() {
+  if (!el.projectionScreen.hidden) return el.projectionScreen;
   if (!el.trailerScreen.hidden) return el.trailerScreen;
   if (!el.creditsScreen.hidden) return el.creditsScreen;
   if (!el.chapterCard.hidden) return el.chapterCard;
@@ -1205,6 +1277,13 @@ function populateSettings() {
   el.layoutSelect.value=engine.state.preferences.layout;el.paletteSelect.value=engine.state.preferences.palette;
 }
 function bind() {
+  el.projectionButton.onclick = openProjection;
+  el.projectionClose.onclick = closeProjection;
+  el.projectionPlay.onclick = toggleProjectionPlay;
+  el.projectionVideo.addEventListener('timeupdate', syncProjectionTime);
+  el.projectionVideo.addEventListener('play', syncProjectionTime);
+  el.projectionVideo.addEventListener('pause', syncProjectionTime);
+  el.projectionVideo.addEventListener('ended', () => { syncProjectionTime(); announce('Koniec projekcji aktu I.'); });
   el.trailerButton.onclick = openTrailer;
   el.trailerClose.onclick = closeTrailer;
   el.trailerPause.onclick = toggleTrailerPause;
@@ -1295,6 +1374,7 @@ function bind() {
   document.addEventListener('keydown',event=>{
     const modal = activeModal();
     if (modal && event.key === 'Tab') { trapTab(modal, event); return; }
+    if(!el.projectionScreen.hidden){ if(event.key==='Escape'){event.preventDefault();closeProjection();} return; }
     if(!el.trailerScreen.hidden){ if(event.key==='Escape'){event.preventDefault();closeTrailer();} else if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();nextTrailerBeat();} else if(event.key==='p'||event.key==='P'){toggleTrailerPause();} return; }
     if(!el.creditsScreen.hidden){ if(event.key==='Escape'){event.preventDefault();closeCredits();} return; }
     if(!el.chapterCard.hidden){ if([' ','Enter','Escape','ArrowRight'].includes(event.key)){event.preventDefault();hideChapterCard();} return; }

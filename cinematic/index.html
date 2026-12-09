@@ -11,15 +11,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/cinematic/">
   <title>FIVE VOICES — Ulica Pięciu Głosów · gra filmowa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css?v=1">
   <meta name="theme-color" content="#080b11">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FIVE VOICES">
-  <link rel="stylesheet" href="cinematic.css?v=23">
+  <link rel="stylesheet" href="cinematic.css?v=25">
   <link rel="stylesheet" href="print.css?v=1" media="print">
 </head>
 <body>
@@ -33,7 +34,7 @@
           <p class="link-card-copy" id="introLinkText"></p>
           <div class="link-card-actions"><button class="button button-primary" id="linkReplayButton">Odtwórz tę trasę <span aria-hidden="true">↗</span></button><button class="text-control" id="linkPreviewButton">Podgląd tej sceny</button><button class="text-control" id="linkIgnoreButton">Zacznij własną wersję</button></div>
         </div>
-        <div class="intro-actions"><button class="button button-primary" id="startButton">Rozpocznij opowieść <span aria-hidden="true">↗</span></button><button class="button button-quiet" id="continueButton" hidden>Kontynuuj zapis</button><button class="intro-gallery" id="openEndings" type="button">Archiwum zakończeń <span id="endingsCount">0 / 4</span></button><button class="intro-gallery" id="introDirector" type="button">Tryb reżysera <span aria-hidden="true">▸</span></button></div>
+        <div class="intro-actions"><button class="button button-primary" id="startButton">Rozpocznij opowieść <span aria-hidden="true">↗</span></button><button class="button button-quiet" id="continueButton" hidden>Kontynuuj zapis</button><button class="intro-gallery" id="openEndings" type="button">Archiwum zakończeń <span id="endingsCount">0 / 4</span></button><button class="intro-gallery" id="introDirector" type="button">Tryb reżysera <span aria-hidden="true">▸</span></button><button class="intro-gallery" id="projectionButton" type="button">Akt I jako film <span aria-hidden="true">▸</span></button></div>
         <p class="intro-hint" id="introHint"></p>
         <p class="intro-foot">SEZON 01 <span>·</span> 4 MISJE <span>·</span> WARSZAWA, 01:17</p>
       </div><a class="intro-back" href="../index.html">← WARSAW MAP</a>
@@ -121,7 +122,24 @@
       <div class="drawer-backdrop" id="drawerBackdrop" hidden></div><div class="pause-overlay" id="pauseOverlay" hidden><div><p class="eyebrow">ZATRZYMAJ SIĘ NA CHWILĘ</p><h2>Opowieść czeka.</h2><button class="button button-primary" id="resumeButton">Wznów opowieść</button></div></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div><audio id="narrationAudio" preload="none"></audio>
     </section>
-  </main>
+        <section class="projection-screen" id="projectionScreen" role="dialog" aria-modal="true" aria-labelledby="projectionTitle" aria-describedby="projectionNote" hidden>
+        <div class="projection-head">
+          <p class="eyebrow" id="projectionKicker">PROJEKCJA · MONTAŻ ROBOCZY</p>
+          <h2 id="projectionTitle">Akt I — Ulica Pięciu Głosów</h2>
+        </div>
+        <div class="projection-frame">
+          <video id="projectionVideo" class="projection-video" controls playsinline preload="none" poster="../demo/keyframes-scenes-01-10-ambient.jpg" aria-label="Montaż aktu I z lektorem"></video>
+          <div class="projection-track" aria-hidden="true"><span id="projectionBar"></span></div>
+        </div>
+        <p class="projection-note" id="projectionNote">Dziesięć scen aktu I w jednym montażu, z ludzkim lektorem.</p>
+        <p class="projection-meta" id="projectionMeta"></p>
+        <div class="projection-actions">
+          <button class="button button-quiet" id="projectionPlay" type="button">Odtwórz</button>
+          <span class="projection-clock" id="projectionClock" aria-live="off">— / —</span>
+          <button class="text-control" id="projectionClose" type="button">Zamknij <span aria-hidden="true">·</span> Esc</button>
+        </div>
+      </section>
+</main>
   <section class="print-sheet" id="printSheet" aria-hidden="true"></section>
   <div class="drawer-backdrop" id="endingsBackdrop" hidden></div>
       <aside class="drawer endings-drawer" id="endingsDrawer" aria-label="Archiwum zakończeń" hidden>
@@ -143,6 +161,6 @@
         <div class="drawer-foot"><span>Galeria liczona lokalnie</span><span id="endingsFoot"></span></div>
       </aside>
 
-  <script type="module" src="js/app.js?v=23"></script>
+  <script type="module" src="js/app.js?v=25"></script>
 </body>
 </html>

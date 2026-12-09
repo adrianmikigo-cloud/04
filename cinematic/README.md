@@ -79,6 +79,7 @@ autoplay, a gra nie może zaczynać się od dźwięku bez zgody.
 python3 -m http.server 5300            # z katalogu repo
 # http://127.0.0.1:5300/cinematic/
 
+node tests/run-all.mjs                # wszystko naraz: 74 testy jednostkowe + 11 suit (532 asercje)
 node --test tests/cinematic.test.mjs   # graf, stan, dowody, dialogi, audio, zapis, sytuacja, reveal
 node tests/cinematic-ui.mjs            # jsdom: pasek sytuacji, atlas, animacja tekstu (wymaga jsdom)
 node tests/cinematic-controls.mjs      # arkusz skrótów vs. prawdziwy handler klawiszy (jsdom)
@@ -89,6 +90,7 @@ node tests/cinematic-director.mjs      # tryb reżysera: podgląd scen bez rusza
 node tests/cinematic-print.mjs         # dziennik sprawy: arkusz wydruku, PDF, print.css
 node tests/cinematic-preview-link.mjs  # link do jednej sceny (?view=preview)
 node tests/cinematic-offline.mjs       # manifest, sw.js (uruchomiony w sandboxie), cache offline
+node tests/cinematic-projection.mjs    # projekcja aktu I: rozmiar, brak zapisu, strumień z sieci
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -109,13 +111,37 @@ Gra działa na telefonie jak aplikacja: `manifest.webmanifest` + service worker 
   (najstarsze wypadają); reszta powłoki: *stale-while-revalidate*.
 - **Nawigacja offline** — każde wejście w scope kończy się na zapisanej powłoce, więc
   odświeżenie strony w tunelu nie daje ekranu „brak internetu”.
-- **Czego nie cache'ujemy** — fontów Google i niczego z innych domen; offline gra używa
-  fontów systemowych (napis narracji i tak jest czytelny).
+- **Typografia offline** — cztery rodziny (Cormorant Garamond, Manrope, DM Mono, Caveat)
+  leżą w `fonts/` jako 22 pliki WOFF2 (432 kB, subset `latin` + `latin-ext`, tylko użyte
+  wagi) i wchodzą do powłoki cache. Bez Google Fonts gra nie traci kroju ani w sieci, ani
+  w tunelu — test pilnuje, że każdy `@font-face` ma plik i że ten plik jest w `PRECACHE`.
+- **Czego nie cache'ujemy** — niczego z obcych domen: filmu projekcji (8,7 MB, leci
+  z sieci tylko na żądanie) i tego, co leży poza scope `/cinematic/`.
 - **Uczciwy komunikat** — *Ustawienia → Offline* mówi wprost, czy ta przeglądarka zapisała grę
   („Gra jest zapisana w pamięci przeglądarki…”), czy nie (HTTP, brak service workera), a przy
   utracie sieci pojawia się toast. Ikony (`icons/*.png`) są generowane z tego samego znaku `V`,
   co `brand-symbol`.
 - **Zmiana powłoki** = podbicie `const CACHE = 'fv-v…'`; stare cache usuwają się w `activate`.
+
+## Projekcja aktu I (film)
+
+W intro jest czwarte wejście: **Akt I jako film**. To montaż, który leżał w repo bez
+zastosowania — `assets/media/films/keyframes-scenes-01-10-lektor.mp4`, dziesięć scen aktu I
+z ludzkim lektorem.
+
+- **8,7 MB, więc nie jest klipem sceny.** Limit klipu to 8 MB i ten plik go przekracza —
+  dlatego jest *projekcją*: leci z sieci tylko po kliknięciu, nigdy nie wchodzi do
+  `PRECACHE`, a `sw.js` ma dla `/assets/media/films/` osobną regułę „prosto z sieci,
+  bez zapisu w cache”. Test pilnuje obu rzeczy.
+- **Nic nie zapisuje.** Projekcja nie podejmuje decyzji, nie rusza sceny, nie dotyka
+  `warsaw-cinematic-story-v1`; po wyjściu wracasz w to samo miejsce opowieści.
+- **Miks wraca taki, jaki był.** Partytura i ambient milkną na czas filmu, a po zamknięciu
+  wracają tylko wtedy, gdy były włączone. Narracja nie startuje sama — to była decyzja gracza.
+- **Uczciwa etykieta.** Kicker mówi „MONTAŻ ROBOCZY”, meta podaje 10 scen, lektora, 8,7 MB
+  i zdanie „nie zmienia zapisu”, a ostrzeżenie wprost: plik leci z sieci i nie jest częścią
+  zapisu offline.
+- **Sterowanie:** `Odtwórz/Pauza`, zegar i pasek postępu z `timeupdate`, `Esc` zamyka
+  i oddaje fokus przyciskowi, który otworzył projekcję.
 
 ## Dziennik sprawy (PDF / druk)
 
@@ -212,9 +238,10 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
    powrót do własnej sceny, wejście z intro, Ustawień i klawisza `D`.
 8. **Dziennik sprawy do druku / PDF** — ✅ gotowy: jeden dokument z przebiegu (zakończenie,
    statystyki, decyzje, tropy, dedukcje, głosy, źródła, karta PNG), osobny `print.css`.
-9. **Offline / instalacja (PWA)** — ✅ gotowe: manifest, ikony 192/512/maskable + 180 dla iOS,
+9. **Projekcja aktu I** — ✅ gotowa: montaż z lektorem jako film do obejrzenia, nie do grania.
+10. **Offline / instalacja (PWA)** — ✅ gotowe: manifest, ikony 192/512/maskable + 180 dla iOS,
    service worker z trzema cache i uczciwym komunikatem w Ustawieniach.
-10. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
+11. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
    zamiast nagrań per misja, wersja EN interfejsu, sezon 02.
 
 ## Stan
@@ -248,6 +275,8 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Dziennik sprawy do druku / PDF (`printSheet` + `print.css`) | gotowy |
 | Link do jednej sceny (`?view=preview`) + kopiowanie z przeglądarki scen | gotowy |
 | PWA: manifest, ikony, service worker (powłoka + dane + media z limitem) | gotowe |
+| Typografia self-host: 22 pliki WOFF2, zero zapytań do Google, pierwszeństwo preload | gotowa |
+| Projekcja aktu I: montaż 10 scen z lektorem, strumieniowany, bez wpływu na zapis | gotowa |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |

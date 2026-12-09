@@ -400,3 +400,24 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 .offline .controls-head p { color: #cdbfa2 }
 .offline[data-state="ready"] #offlineNote { color: #9ed8bc }
 .offline[data-state="none"] #offlineNote { color: #d8c39d }
+
+/* ── Projekcja aktu I ─────────────────────────────────────────────────────────────
+   The montage that already exists in the repo (ten scenes, human lektor, 8,7 MB),
+   streamed only when somebody asks for it. It covers the stage, so it is a body-level
+   switch, not another drawer. */
+.projection-screen { position:fixed;z-index:16;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,1.8vh,18px);padding:clamp(16px,3.5vh,38px) clamp(16px,4vw,52px);background:#04060a;color:var(--paper);overflow:auto }
+.projection-screen[hidden] { display:none }
+.projection-head .eyebrow { margin:0 0 8px;color:var(--accent);font-size:9px }
+.projection-head h2 { margin:0;color:var(--paper);font:500 clamp(19px,2.8vw,32px)/1.1 var(--serif);letter-spacing:-.01em }
+.projection-frame { position:relative;display:flex;align-items:center;justify-content:center;min-height:0 }
+.projection-video { width:100%;max-width:min(1180px,100%);max-height:100%;border:1px solid #efe3cf26;background:#000;border-radius:2px }
+.projection-track { position:absolute;right:0;bottom:-2px;left:0;height:2px;background:#efe8d51f }
+.projection-track span { display:block;width:0;height:100%;background:var(--accent);transition:width .3s linear }
+.projection-note { max-width:72ch;margin:0;color:#eee6d6;font:italic 400 clamp(13px,1.35vw,17px)/1.5 var(--serif) }
+.projection-meta { margin:6px 0 0;color:#cfc3ab;font:8px var(--mono);letter-spacing:.14em;line-height:1.7;text-transform:uppercase }
+.projection-actions { display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:4px }
+.projection-clock { color:#cfc3ab;font:10px var(--mono);letter-spacing:.12em;font-variant-numeric:tabular-nums }
+.projection-actions .text-control { color:#ded4c2;border-bottom:1px solid rgba(232,173,96,.32) }
+.projection-actions .text-control:hover { color:var(--accent) }
+body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .scene-nav,body.is-projecting .scene-caption { opacity:.25 }
+@media (max-width:720px) { .projection-screen { grid-template-rows:auto minmax(0,1fr) auto } .projection-note { font-size:13px } }

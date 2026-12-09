@@ -1,0 +1,49 @@
+# The film is tested with plain Node — 74 unit checks and ten jsdom suites, no browser,
+# no build step. This workflow is the only thing that proves the tests still pass,
+# because the site itself is served straight from the repository.
+name: Tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "tests-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  cinematic:
+    name: unit + jsdom suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test dependency
+        # The repository deliberately keeps `package.json` and `package-lock.json` out of
+        # git (.gitignore: "test tooling is installed locally, never committed"), so the
+        # single dependency is installed here, at a pinned major version.
+        run: npm install --no-save --no-package-lock --no-audit --no-fund jsdom@31
+
+      - name: Syntax of the scripts the browser loads
+        run: node --check cinematic/js/app.js && node --check cinematic/sw.js
+
+      - name: Unit tests and every cinematic suite
+        run: node tests/run-all.mjs
+
+      - name: Offline shell stays honest
+        # The service worker precaches whatever it lists; if a face, a stylesheet or an
+        # engine is missing there, the offline test fails above. This step only keeps
+        # the service worker itself parseable for older browsers.
+        run: node --check cinematic/sw.js

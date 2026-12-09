@@ -76,6 +76,22 @@ check('the media cache is bounded', /MEDIA_LIMIT = \d+/.test(sw) && /trimMedia/.
 check('cross-origin requests stay out of the cache', /url\.origin !== self\.location\.origin/.test(sw));
 check('only GET requests are intercepted', /request\.method !== 'GET'/.test(sw));
 
+// ── typography is part of the shell ────────────────────────────────────────
+// The game used to pull four families from Google Fonts. Offline that meant a fallback
+// face in every heading, so the faces are now local files and must be in the shell.
+const fontsCss = read('fonts.css');
+const page = read('index.html');
+const faces = [...fontsCss.matchAll(/url\('\.\/fonts\/([^']+)'\)/g)].map(match => match[1]);
+check('the stylesheet declares local font faces', faces.length >= 10, String(faces.length));
+check('every declared face exists on disk', faces.every(face => exists(`fonts/${face}`)), faces.filter(face => !exists(`fonts/${face}`)).join(', '));
+check('every declared face is precached', faces.every(face => precache.includes(`./fonts/${face}`)), faces.filter(face => !precache.includes(`./fonts/${face}`)).join(', '));
+check('no face file is precached without a rule', fs.readdirSync(path.join(root, 'fonts')).every(face => faces.includes(face)), fs.readdirSync(path.join(root, 'fonts')).filter(face => !faces.includes(face)).join(', '));
+check('the page no longer asks Google for fonts', !/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(page));
+check('the page loads the local stylesheet', /<link rel="stylesheet" href="fonts\.css\?v=1">/.test(page));
+check('the two most used faces are preloaded', /rel="preload" href="fonts\/manrope-latin-400-normal\.woff2"/.test(page) && /rel="preload" href="fonts\/cormorant-garamond-latin-500-normal\.woff2"/.test(page));
+check('every face carries a unicode range', (fontsCss.match(/unicode-range:/g) || []).length === faces.length);
+check('the faces use font-display swap', (fontsCss.match(/font-display: swap/g) || []).length === faces.length);
+
 // ── the page wires it up ────────────────────────────────────────────────────
 const html = read('index.html');
 check('the page links the manifest', /<link rel="manifest" href="manifest\.webmanifest">/.test(html));

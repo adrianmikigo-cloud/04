@@ -11,7 +11,7 @@
 // Scope is `/cinematic/`: the rest of the portfolio is untouched. Bump CACHE
 // when the shell changes; the old caches are deleted on activate.
 
-const CACHE = 'fv-v1';
+const CACHE = 'fv-v3';
 const SHELL = `${CACHE}-shell`;
 const DATA = `${CACHE}-data`;
 const MEDIA = `${CACHE}-media`;
@@ -20,6 +20,29 @@ const MEDIA_LIMIT = 40;
 const PRECACHE = [
   './',
   './index.html',
+  './fonts.css',
+  './fonts/caveat-latin-400-normal.woff2',
+  './fonts/caveat-latin-ext-400-normal.woff2',
+  './fonts/cormorant-garamond-latin-400-italic.woff2',
+  './fonts/cormorant-garamond-latin-400-normal.woff2',
+  './fonts/cormorant-garamond-latin-500-italic.woff2',
+  './fonts/cormorant-garamond-latin-500-normal.woff2',
+  './fonts/cormorant-garamond-latin-600-normal.woff2',
+  './fonts/cormorant-garamond-latin-ext-400-italic.woff2',
+  './fonts/cormorant-garamond-latin-ext-400-normal.woff2',
+  './fonts/cormorant-garamond-latin-ext-500-italic.woff2',
+  './fonts/cormorant-garamond-latin-ext-500-normal.woff2',
+  './fonts/cormorant-garamond-latin-ext-600-normal.woff2',
+  './fonts/dm-mono-latin-400-normal.woff2',
+  './fonts/dm-mono-latin-ext-400-normal.woff2',
+  './fonts/manrope-latin-400-normal.woff2',
+  './fonts/manrope-latin-500-normal.woff2',
+  './fonts/manrope-latin-600-normal.woff2',
+  './fonts/manrope-latin-700-normal.woff2',
+  './fonts/manrope-latin-ext-400-normal.woff2',
+  './fonts/manrope-latin-ext-500-normal.woff2',
+  './fonts/manrope-latin-ext-600-normal.woff2',
+  './fonts/manrope-latin-ext-700-normal.woff2',
   './cinematic.css',
   './print.css',
   './manifest.webmanifest',
@@ -43,6 +66,7 @@ const PRECACHE = [
   './js/engines/endings-engine.js',
   './js/engines/evidence-engine.js',
   './js/engines/mission-engine.js',
+  './js/engines/projection-engine.js',
   './js/engines/relationship-engine.js',
   './js/engines/reveal-engine.js',
   './js/engines/save-engine.js',
@@ -57,6 +81,9 @@ const PRECACHE = [
 ];
 
 const MEDIA_PATTERN = /\.(mp4|webm|webp|jpe?g|png|mp3|wav|ogg|m4a)(\?.*)?$/i;
+// The act montage is 8,7 MB and is streamed on demand: caching it would eat a fifth of
+// the media budget for something a phone downloads once. It stays online-only.
+const STREAM_PATTERN = /\/assets\/media\/films\//;
 const DATA_PATTERN = /\.json(\?.*)?$/i;
 
 self.addEventListener('install', event => {
@@ -140,6 +167,11 @@ self.addEventListener('fetch', event => {
   }
   if (DATA_PATTERN.test(url.pathname)) {
     event.respondWith(networkFirst(request, DATA));
+    return;
+  }
+  if (STREAM_PATTERN.test(url.pathname)) {
+    // Straight to the network — no cache read, no cache write, no truncation of a range.
+    event.respondWith(fetch(request));
     return;
   }
   if (MEDIA_PATTERN.test(url.pathname)) {
