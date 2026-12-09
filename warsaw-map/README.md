@@ -21,6 +21,8 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 - **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
   czasem postoju i opisem ruchu kamery. Selektor trasy w narzędziach mapy działa
   w każdym układzie, nie tylko w panelu sterowania.
+- **Świat gry i księga** (`world.html`) — GAME WORLD: 5 misji FIVE VOICES i 6 miejsc gry
+  podpiętych do atlasu (link `?place=<id>`), plus 42 rozkładówki interaktywnej księgi.
 - **Panel produkcji** (`production.html`) — 112 kadrów KEYFRAME, 29 scen i 5 postaci
   powiązanych z miejscami; filtry (z miejscem / bez miejsca / bez mastera), wyszukiwarka
   i przypisywanie kadru do miejsca zapisywane w nakładce.
@@ -159,9 +161,9 @@ mapa otwiera się normalnie.
 
 ## Rozwój
 
-Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): Google Flow (Faza 4)
-i Game World / Book (Faza 6). Panele produkcji (Faza 3) i administracyjny (Faza 7) są gotowe:
-[`production.html`](production.html) · [`admin.html`](admin.html).
+Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): Google Flow (Faza 4).
+Gotowe moduły: [`production.html`](production.html) (Faza 3), [`world.html`](world.html)
+(Faza 6), [`admin.html`](admin.html) (Faza 7).
 
 Licencja mapy: zdjęcia lotnicze © Esri, Maxar, Earthstar Geographics, GIS User Community;
 kafelki alternatywne © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
