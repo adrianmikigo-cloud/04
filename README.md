@@ -45,7 +45,7 @@ WARSAW-FIVE/
 │   └── restored/<plate>/         # {historical,modern,future}.png + provenance
 ├── warsaw-map/                   # WARSAW MAP — interactive city atlas (Leaflet, 8 layouts × 8 themes)
 │   ├── index.html                # one DOM, eight layouts; map + places + routes + CINEMATIC TOUR
-│   ├── data/locations.json       # 47 places, 12 categories, production links (schema.json = contract)
+│   ├── data/locations.json       # 56 places, 12 categories, production links (schema.json = contract)
 │   ├── data/districts.json       # 18 districts with camera anchors
 │   ├── data/routes.json          # 3 routes with camera moves per stop
 │   ├── data/media.json           # 218 media files indexed from existing assets (generated)
@@ -512,16 +512,28 @@ on the runner, and runs the same commands on every push and pull request.
 
 ```bash
 python3 tests/city-reborn-check.py        # the evidence gate's own tests (24)
+python3 tests/place-pages.py              # permanent place pages (24)
+python3 tests/build-idempotent.py         # a second build must not touch the tree (5)
 python3 tools/check_city_reborn.py        # the gate on the real archive
+python3 tools/check_site.py               # manifests, dead links, orphan pages
 node --test tests/cinematic.test.mjs      # FIVE VOICES engines (59)
 npm i jsdom                               # only for the DOM suites below
 node tests/warsaw-map.mjs                 # WARSAW MAP app (map, card, reconstructions)
+node tests/warsaw-map-real.mjs            # same map with the real Leaflet 1.9.4
+node tests/warsaw-map-production.mjs      # production panel: frames, assignments
 node tests/gallery.mjs                    # gallery: dossier links, dimensions
+node --test tests/cinematic-a11y.mjs      # game contrast, focus, poster frame
+node tests/cinematic-controls.mjs         # game controls and credits
 node tests/cinematic-ui.mjs               # the game interface
 node tests/cinematic-deeplink.mjs         # ?place=<id> from CITY REBORN into the game
 python3 -m http.server 5310 &
 node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/    # archive e2e (60)
 ```
+
+`tests/build-idempotent.py` is worth a word: it copies the repo through
+`git archive` into a temp directory, runs the six catalogue builders twice and
+fails if the second run changes a single byte. It exists because the builders
+used to re-date published files and rank ties by `PYTHONHASHSEED`.
 
 The archive test also runs with `CITY_REBORN_ANCHOR=pkin`, which boots the page
 against a copy of the catalogue where the plate is anchored in the city map —
