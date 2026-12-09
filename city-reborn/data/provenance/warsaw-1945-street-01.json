@@ -2,7 +2,7 @@
   "schema": "city-reborn/dossier@1",
   "project": "CITY REBORN",
   "disclaimer": "AI reconstructions are hypotheses of rebuilding, not conservation documentation. The archival photograph remains the reference and the subject of record.",
-  "generated": "2026-12-09T08:49:23Z",
+  "generated": "2026-12-09T08:56:21Z",
   "plate": {
     "id": "warsaw-1945-street-01",
     "city": "warsaw",
@@ -123,6 +123,7 @@
       "outputSha256": "c0b049215b1476cf385cd4f9d595ba655cb1f6e162b97680e588b218073f50a7"
     }
   ],
+  "history": {},
   "frozenPrompts": {
     "historical": {
       "plate": "warsaw-1945-street-01",

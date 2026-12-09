@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T08:49:24Z",
+ "generated": "2026-12-09T08:56:21Z",
  "project": "CITY REBORN",
  "version": 1,
  "note": "AI reconstructions are hypotheses of rebuilding, not documentation.",
@@ -159,6 +159,8 @@
    },
    "sourceThumb": "city-reborn/source/warsaw/inne/warsaw-1945-street-01-640.webp",
    "place": "Warszawa · do potwierdzenia",
+   "history": {},
+   "historyCount": 0,
    "ready": 3,
    "dossier": "city-reborn/data/provenance/warsaw-1945-street-01.json"
   }

@@ -40,6 +40,7 @@ WARSAW-FIVE/
 │   ├── data/provenance/<id>.json # dossier per plate: source record, frozen prompts, output hashes
 │   ├── data/prompts/<id>/        # frozen prompt per variant with cacheKey (generation cache)
 │   ├── miasto/<city>/            # one page per city, built from the catalogue (tools/build_city_pages.py)
+│   ├── restored/<plate>/history/ # superseded generations kept with their prompts (never overwritten)
 │   ├── source/<city>/<district>/ # the archival photographs (reference only, never the subject)
 │   └── restored/<plate>/         # {historical,modern,future}.png + provenance
 ├── warsaw-map/                   # WARSAW MAP — interactive city atlas (Leaflet, 8 layouts × 8 themes)

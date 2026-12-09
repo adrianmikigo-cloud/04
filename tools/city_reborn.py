@@ -528,6 +528,13 @@ def publish(db: dict) -> dict:
                     item["status"] = "missing"
             variants.append(item)
         entry["variants"] = variants
+        history = {}
+        for key, items in (plate.get("history") or {}).items():
+            kept = [h for h in items if not h.get("archived") or (ROOT / h["archived"]).is_file()]
+            if kept:
+                history[key] = kept
+        entry["history"] = history
+        entry["historyCount"] = sum(len(v) for v in history.values())
         entry["ready"] = sum(1 for v in variants if v["status"] == "ready")
         write_dossier(db, plate)
         entry["dossier"] = rel(PROVENANCE / f"{plate['id']}.json")
@@ -748,7 +755,50 @@ def write_frozen_prompt(db: dict, plate: dict, variant: str, provider: str, mode
     return frozen
 
 
-def generate_one(db: dict, plate: dict, variant: str, provider: str | None, force: bool) -> dict:
+def archive_output(plate: dict, variant: str, target: pathlib.Path, record: dict) -> str:
+    """Keep the previous PNG + its frozen prompt when a variant is overwritten.
+
+    A regeneration never destroys evidence: the old file moves to
+    restored/<plate>/history/<variant>-<timestamp>.png and its dossier entry
+    keeps pointing at it. Returns the archived path ("" when there was nothing).
+    """
+    if not target.is_file() or not record.get("file"):
+        return ""
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    history_dir = RESTORED / plate["id"] / "history"
+    history_dir.mkdir(parents=True, exist_ok=True)
+    archived = history_dir / f"{variant}-{stamp}.png"
+    shutil.copy2(target, archived)
+    frozen = record.get("promptFile")
+    if frozen:
+        frozen_path = ROOT / frozen
+        if frozen_path.is_file():
+            shutil.copy2(frozen_path, history_dir / f"{variant}-{stamp}.json")
+    return rel(archived)
+
+
+def history_entry(record: dict, *, archived: str, reason: str) -> dict:
+    return {
+        "generated": record.get("generated"),
+        "provider": record.get("provider"),
+        "model": record.get("model"),
+        "promptVersion": record.get("promptVersion", 1),
+        "sha256": record.get("outputSha256"),
+        "file": record.get("file"),
+        "archived": archived,
+        "promptFile": record.get("promptFile"),
+        "reason": reason,
+        "supersededAt": now_iso(),
+    }
+
+
+def append_history(plate: dict, variant: str, entry: dict) -> None:
+    bucket = plate.setdefault("history", {}).setdefault(variant, [])
+    bucket.append(entry)
+
+
+def generate_one(db: dict, plate: dict, variant: str, provider: str | None, force: bool,
+                 reason: str = "") -> dict:
     record = (plate.setdefault("variants", {})).get(variant) or {}
     target = RESTORED / plate["id"] / f"{variant}.png"
     if record.get("status") == "ready" and target.is_file() and not force:
@@ -762,12 +812,19 @@ def generate_one(db: dict, plate: dict, variant: str, provider: str | None, forc
     if chosen not in available:
         raise SystemExit(f"ERROR: provider {chosen!r} is not configured (have: {', '.join(available)})")
     model = provider_model(chosen)
+    cache_hit = False
     cached = find_cached(db, plate, variant, force)
+    overwritten = bool(record.get("file")) and target.is_file()
+    archived = archive_output(plate, variant, target, record) if (overwritten and force) else ""
+    if overwritten and force:
+        append_history(plate, variant, history_entry(record, archived=archived,
+                                                     reason=reason or "force regenerate"))
     if cached:
         print(f"  · {variant}: cache hit → {rel(cached)}")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(cached.read_bytes())
-        info = {"provider": chosen, "model": model}
+        info = {"provider": chosen, "model": model, "cache": True}
+        cache_hit = True
     else:
         timeout = int(os.environ.get("CITY_REBORN_TIMEOUT", "180"))
         prompt = build_prompt(db, plate, variant)
@@ -778,6 +835,9 @@ def generate_one(db: dict, plate: dict, variant: str, provider: str | None, forc
             chosen = info["provider"]
         model = info.get("model") or model
     frozen = write_frozen_prompt(db, plate, variant, chosen, model, target)
+    if not overwritten:
+        # first generation of this variant: nothing was replaced, just dated
+        pass
     plate["variants"][variant] = {
         "file": rel(target),
         "status": "ready",
@@ -790,7 +850,8 @@ def generate_one(db: dict, plate: dict, variant: str, provider: str | None, forc
         "outputSha256": frozen["outputSha256"],
     }
     return {"variant": variant, "status": "ready", "file": rel(target),
-            "provider": chosen, "cacheKey": frozen["cacheKey"]}
+            "provider": chosen, "cacheKey": frozen["cacheKey"],
+            "cached": cache_hit, "archived": archived}
 
 
 def build_dossier(db: dict, plate: dict) -> dict:
@@ -857,6 +918,7 @@ def build_dossier(db: dict, plate: dict) -> dict:
             "guides": plate.get("guides") or {},
         },
         "variants": variants,
+        "history": plate.get("history") or {},
         "frozenPrompts": frozen,
         "promptVersions": 1,
         "tool": "tools/city_reborn.py",
@@ -892,7 +954,7 @@ def cmd_generate(args) -> int:
         print(f"{plate['id']}: {len(wanted)} variant(s)")
         for key in wanted:
             try:
-                item = generate_one(db, plate, key, args.provider, args.force)
+                item = generate_one(db, plate, key, args.provider, args.force, args.reason)
             except SystemExit:
                 raise
             except Exception as exc:  # noqa: BLE001 — one broken variant must not kill the batch
@@ -907,6 +969,28 @@ def cmd_generate(args) -> int:
     print(f"catalog: {rel(CATALOG)} — {result['catalog']['stats']['readyVariants']} variants ready "
           f"(generated {total['ready']}, skipped {total['skipped']}, failed {total['failed']})")
     return 1 if total["failed"] else 0
+
+
+def cmd_history(args) -> int:
+    db = load()
+    plates = ([p for p in db["plates"] if p.get("city") == args.city] if args.city
+              else [find_plate(db, args.plate)])
+    for plate in plates:
+        print(f"{plate['id']}")
+        any_entry = False
+        for key in VARIANTS:
+            items = (plate.get("history") or {}).get(key) or []
+            if not items:
+                continue
+            any_entry = True
+            print(f"  {key}")
+            for item in items:
+                archived = item.get("archived") or "—"
+                print(f"    {item.get('supersededAt', '?')}  {item.get('model') or '—':22}"
+                      f"  {item.get('reason') or '—'}  → {archived}")
+        if not any_entry:
+            print("  (brak historii — wariant nie był jeszcze nadpisywany)")
+    return 0
 
 
 def cmd_dossier(args) -> int:
@@ -978,7 +1062,13 @@ def main(argv=None) -> int:
     p.add_argument("--variant", choices=[*VARIANTS, "all"], default="all")
     p.add_argument("--provider", default="auto")
     p.add_argument("--force", action="store_true", help="regenerate even if a file exists (skips the cache)")
+    p.add_argument("--reason", default="", help="why this regeneration happens (kept in the history)")
     p.set_defaults(func=cmd_generate)
+
+    p = sub.add_parser("history", help="show superseded variant generations")
+    p.add_argument("plate", nargs="?")
+    p.add_argument("--city")
+    p.set_defaults(func=cmd_history)
 
     p = sub.add_parser("dossier", help="write provenance/<plate>.json (one plate, a city, or all)")
     p.add_argument("plate", nargs="?")

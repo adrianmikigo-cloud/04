@@ -38,6 +38,11 @@ jobs:
         run: |
           python3 tools/build_flow_manifest.py
           python3 tools/build_flow_page.py
+      - name: Check CITY REBORN evidence
+        # Every plate: source hash, thumbs, dossier, frozen prompt, history.
+        # Not --strict yet: the one plate still waits for its archival record,
+        # and that warning must stay visible instead of blocking the deploy.
+        run: python3 tools/check_city_reborn.py
       - name: Build CITY REBORN city pages
         # One page per city from the published catalogue; --check fails the
         # deploy when the checked-in pages are stale (data changed, page not).

@@ -49,6 +49,19 @@ const I18N = {
     'cmp.modeOriginal': 'Oryginał ↔ wariant',
     'cmp.modeVariants': 'Wariant ↔ wariant',
     'city.page': 'Miasto',
+    'lib.cityPack': 'Paczka miasta ↓',
+    'sort.default': 'Kolejność archiwum',
+    'sort.yearAsc': 'Rok ↑',
+    'sort.yearDesc': 'Rok ↓',
+    'sort.district': 'Dzielnica',
+    'sort.variants': 'Warianty ↓',
+    'meta.history': 'Historia wariantów',
+    'history.entry': '{model} · {when}',
+    'history.reason': 'powód: {r}',
+    'history.open': 'Zobacz zarchiwizowany plik',
+    'history.none': 'Ten wariant nie był jeszcze nadpisywany.',
+    'timeline.original': 'Zdjęcie {date}',
+    'timeline.count': '{n} generacji',
     'detail.open': 'Otwórz plik ↗',
     'meta.source': 'Zdjęcie źródłowe',
     'meta.promptFile': 'Pobierz zamrożony prompt (JSON)',
@@ -121,6 +134,19 @@ const I18N = {
     'cmp.modeOriginal': 'Original ↔ variant',
     'cmp.modeVariants': 'Variant ↔ variant',
     'city.page': 'City',
+    'lib.cityPack': 'City pack ↓',
+    'sort.default': 'Archive order',
+    'sort.yearAsc': 'Year ↑',
+    'sort.yearDesc': 'Year ↓',
+    'sort.district': 'District',
+    'sort.variants': 'Variants ↓',
+    'meta.history': 'Variant history',
+    'history.entry': '{model} · {when}',
+    'history.reason': 'reason: {r}',
+    'history.open': 'Open the archived file',
+    'history.none': 'This variant has not been overwritten yet.',
+    'timeline.original': 'Photo {date}',
+    'timeline.count': '{n} generations',
     'detail.open': 'Open file ↗',
     'meta.source': 'Source photograph',
     'meta.promptFile': 'Download frozen prompt (JSON)',
@@ -161,7 +187,7 @@ const state = {
   lang: 'pl',
   catalog: null,
   bridge: { online: false, providers: [], ready: 0 },
-  filter: { city: '', district: '', q: '', onlySourced: false },
+  filter: { city: '', district: '', q: '', onlySourced: false, sort: 'default' },
   current: { plate: null, variant: 'historical' },
   compare: 50,
   compareMode: 'original',          // original | variants
@@ -256,7 +282,7 @@ function renderFilters() {
 function filteredPlates() {
   const { city, district, q } = state.filter;
   const needle = q.trim().toLowerCase();
-  return state.catalog.plates.filter((p) => {
+  const plates = state.catalog.plates.filter((p) => {
     if (city && p.city !== city) return false;
     if (district && p.district !== district) return false;
     if (state.filter.onlySourced && !p.sourceUrl) return false;
@@ -264,6 +290,13 @@ function filteredPlates() {
     return [p.id, titleOf(p, 'pl'), titleOf(p, 'en'), placeOf(p), p.date, p.sourceArchive]
       .join(' ').toLowerCase().includes(needle);
   });
+  const year = (p) => Number(String(p.date || '').match(/\d{4}/)?.[0] || 0);
+  const sorted = [...plates];
+  if (state.filter.sort === 'year-asc') sorted.sort((a, b) => year(a) - year(b));
+  if (state.filter.sort === 'year-desc') sorted.sort((a, b) => year(b) - year(a));
+  if (state.filter.sort === 'district') sorted.sort((a, b) => String(a.district).localeCompare(String(b.district), 'pl'));
+  if (state.filter.sort === 'variants') sorted.sort((a, b) => (b.ready || 0) - (a.ready || 0));
+  return sorted;
 }
 
 const cacheVer = () => (state.catalog && state.catalog.generated ? state.catalog.generated.replace(/[^0-9]/g, '').slice(0, 12) : '');
@@ -338,6 +371,50 @@ function compareSides(plate) {
   let right = pick(state.sides.right) || ready.find((v) => v.key !== left.key) || ready[1];
   if (right.key === left.key) right = ready.find((v) => v.key !== left.key) || right;
   return { mode: 'variants', base: right, over: left };
+}
+
+function renderTimeline(plate) {
+  const host = $('#timeline');
+  if (!host) return;
+  const ready = readyVariants(plate);
+  const steps = [
+    { key: 'original', label: t('timeline.original', { date: plate.date || '—' }), state: 'original' },
+    ...ready.map((v) => ({ key: v.key, label: t('var.' + v.key), state: 'ready' })),
+  ];
+  host.innerHTML = steps.map((step, i) => `
+    <button class="tl-step" data-step="${esc(step.key)}" data-state="${step.state}"
+      aria-current="${step.key === state.current.variant ? 'true' : 'false'}"
+      title="${esc(step.label)}">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <span class="tl-label">${esc(step.label)}</span>
+      ${i < steps.length - 1 ? '<span class="tl-line" aria-hidden="true"></span>' : ''}
+    </button>`).join('');
+  const generations = Object.values(plate.history || {}).reduce((n, list) => n + (list?.length || 0), 0);
+  host.setAttribute('title', t('timeline.count', { n: generations }));
+}
+
+function renderHistory(plate) {
+  const box = $('#historyBox');
+  const host = $('#dHistory');
+  if (!box || !host) return;
+  const history = plate.history || {};
+  const keys = Object.keys(history).filter((k) => history[k]?.length);
+  if (!keys.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  host.innerHTML = keys.map((key) => `
+    <div class="hist-group">
+      <b>${esc(t('var.' + key))}</b>
+      <ol>${history[key].map((item) => `
+        <li>
+          <span class="hist-meta">${esc(t('history.entry', { model: item.model || '—', when: (item.supersededAt || '').replace('T', ' ').replace('Z', ' UTC') }))}</span>
+          ${item.reason ? `<span class="hist-reason">${esc(t('history.reason', { r: item.reason }))}</span>` : ''}
+          ${item.archived ? `<a class="hist-link" href="${esc(asset(item.archived))}" target="_blank" rel="noopener" data-i18n="history.open">${esc(t('history.open'))}</a>` : ''}
+        </li>`).join('')}
+      </ol>
+    </div>`).join('');
 }
 
 function renderCmpModes(plate) {
@@ -427,6 +504,9 @@ function renderDetail() {
     pack.classList.toggle('disabled', readyVariants(plate).length === 0);
     pack.classList.toggle('busy', false);
   }
+
+  renderTimeline(plate);
+  renderHistory(plate);
 
   // provenance: the dossier is written by `publish`, the prompt file by `generate`
   const dossierHref = asset(plate.dossier || `data/provenance/${plate.id}.json`);
@@ -636,6 +716,54 @@ function packFileName(plate) {
   return `${plate.id}-pack.zip`;
 }
 
+function cityPackFileName(city) {
+  return `${city}-city-pack.zip`;
+}
+
+async function buildCityPack(city) {
+  const plates = state.catalog.plates.filter((p) => p.city === city);
+  const index = {
+    schema: 'city-reborn/city-pack@1',
+    city,
+    cityLabel: (state.catalog.cities[city] || {})[state.lang] || city,
+    generated: new Date().toISOString(),
+    disclaimer: 'AI reconstructions are hypotheses of rebuilding, not conservation documentation.',
+    plates: plates.map((p) => ({
+      id: p.id,
+      title: p.title,
+      place: p.place,
+      date: p.date,
+      source: p.source,
+      sourceUrl: p.sourceUrl || '',
+      sourceArchive: p.sourceArchive || '',
+      sourceLicense: p.sourceLicense || '',
+      variants: readyVariants(p).map((v) => ({ key: v.key, file: v.file, model: v.model, generated: v.generated })),
+      dossier: p.dossier || `data/provenance/${p.id}.json`,
+    })),
+  };
+  const files = [{ name: 'index.json', data: new TextEncoder().encode(JSON.stringify(index, null, 2)) }];
+  for (const plate of plates) {
+    for (const variant of readyVariants(plate)) {
+      const res = await fetch(asset(variant.file));
+      if (!res.ok) continue;
+      files.push({ name: `${plate.id}/${variant.key}.png`, data: new Uint8Array(await res.arrayBuffer()) });
+    }
+    const dossierHref = asset(plate.dossier || `data/provenance/${plate.id}.json`);
+    const res = await fetch(dossierHref);
+    if (res.ok) files.push({ name: `${plate.id}/dossier.json`, data: new Uint8Array(await res.arrayBuffer()) });
+  }
+  files.push({
+    name: 'README.txt',
+    data: new TextEncoder().encode(
+      `CITY REBORN — ${index.cityLabel} (${plates.length} płyt)\n\n` +
+      `Każdy folder to jedna płyta: 3 warianty odbudowy + dossier.json z hashami, modelami i promprami.\n` +
+      `index.json zbiera rekordy źródłowe całego miasta.\n\n` +
+      `Wizualizacje AI to hipotezy odbudowy, nie dokumentacja konserwatorska.\n` +
+      `AI reconstructions are hypotheses of rebuilding, not conservation documentation.\n`),
+  });
+  return zipStore(files);
+}
+
 async function buildPack(plate) {
   const files = [];
   const ready = readyVariants(plate);
@@ -820,6 +948,32 @@ function wire() {
   $('#filterDistrict').addEventListener('change', (e) => { state.filter.district = e.target.value; renderGrid(); });
   $('#search').addEventListener('input', (e) => { state.filter.q = e.target.value; renderGrid(); });
   $('#onlySourced').addEventListener('change', (e) => { state.filter.onlySourced = e.target.checked; renderGrid(); });
+  $('#sortBy').addEventListener('change', (e) => { state.filter.sort = e.target.value; renderGrid(); });
+  $('#cityPackLink').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const city = state.filter.city || (state.catalog.plates[0] || {}).city;
+    if (!city) return;
+    const link = e.currentTarget;
+    if (link.getAttribute('aria-busy') === 'true') return;
+    const original = link.textContent;
+    link.setAttribute('aria-busy', 'true');
+    link.textContent = state.lang === 'pl' ? 'Pakuję miasto…' : 'Packing city…';
+    try {
+      const blob = await buildCityPack(city);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = cityPackFileName(city);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      link.textContent = original;
+    } catch (err) {
+      link.textContent = state.lang === 'pl' ? 'Paczka nieudana' : 'Pack failed';
+      console.error('[city-reborn] city pack', err);
+    } finally {
+      link.removeAttribute('aria-busy');
+    }
+  });
 
   $('#grid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-plate]');
@@ -838,6 +992,19 @@ function wire() {
   $('#variants').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-variant]');
     if (btn) { setVariant(btn.dataset.variant); }
+  });
+  $('#timeline').addEventListener('click', (e) => {
+    const step = e.target.closest('[data-step]');
+    if (!step || !state.current.plate) return;
+    if (step.dataset.step === 'original') {
+      // show the original full-frame: compare mode original with 0% restoration
+      state.compareMode = 'original';
+      setCompare(0);
+      renderDetail();
+      return;
+    }
+    state.compareMode = 'original';
+    setVariant(step.dataset.step);
   });
   $('#cmpModes').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-mode]');
@@ -889,6 +1056,11 @@ function wire() {
     if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     if ($('#detail').classList.contains('open')) {
       if (e.key === 'Escape') closePlate();
+      if (e.key === 'o' || e.key === 'O') {
+        state.compareMode = 'original';
+        setCompare(0);
+        renderDetail();
+      }
       if (e.key === 'c' || e.key === 'C') {
         const ready = readyVariants(state.current.plate);
         if (ready.length >= 2) { state.compareMode = state.compareMode === 'variants' ? 'original' : 'variants'; renderDetail(); }

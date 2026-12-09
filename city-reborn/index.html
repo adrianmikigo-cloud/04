@@ -87,6 +87,14 @@
         <a class="pill" id="cityPagesLink" href="miasto/warsaw/" data-i18n="lib.cityPages">Strony miast ↗</a>
         <select id="filterCity" class="chip-select" aria-label="Miasto"></select>
         <select id="filterDistrict" class="chip-select" aria-label="Dzielnica"></select>
+        <select id="sortBy" class="chip-select" aria-label="Sortowanie">
+          <option value="default" data-i18n="sort.default">Kolejność archiwum</option>
+          <option value="year-asc" data-i18n="sort.yearAsc">Rok ↑</option>
+          <option value="year-desc" data-i18n="sort.yearDesc">Rok ↓</option>
+          <option value="district" data-i18n="sort.district">Dzielnica</option>
+          <option value="variants" data-i18n="sort.variants">Warianty ↓</option>
+        </select>
+        <a class="pill" id="cityPackLink" href="#" data-i18n="lib.cityPack">Paczka miasta ↓</a>
         <label class="toggle" title="Płyty z potwierdzonym rekordem archiwalnym">
           <input type="checkbox" id="onlySourced">
           <span data-i18n="lib.onlySourced">Tylko potwierdzone źródła</span>
@@ -130,6 +138,7 @@
         <span class="cmp-tag left" id="cmpTagLeft" data-i18n="cmp.original">ORYGINAŁ</span>
         <span class="cmp-tag right" id="cmpTagRight">RESTORED</span>
       </div>
+      <div class="timeline" id="timeline" aria-label="Ścieżka czasu"></div>
       <div class="variants" id="variants" role="tablist" aria-label="Warianty odbudowy"></div>
       <p class="viewer-hint" data-i18n="cmp.hint">Przeciągnij suwak (lub użyj ← →), aby porównać. Klawisze 1–3 zmieniają wariant.</p>
     </div>
@@ -158,6 +167,10 @@
         <h3 data-i18n="meta.generate">Generowanie</h3>
         <div class="gen-actions" id="dGenerate"></div>
         <p class="note" id="dGenNote"></p>
+      </section>
+      <section id="historyBox" hidden>
+        <h3 data-i18n="meta.history">Historia wariantów</h3>
+        <div class="history" id="dHistory"></div>
       </section>
       <section>
         <h3 data-i18n="meta.provenance">Pochodzenie</h3>

@@ -101,6 +101,15 @@ a aplikacja wraca do PNG — build się nie wywala.
 współczesna) z dwoma selektorami stron. Tryb znika, gdy gotowy jest mniej niż
 dwa warianty.
 
+**Ścieżka czasu.** Pod porównaniem biegnie pasek: zdjęcie 1945 → historyczna → współczesna →
+przyszłość. Kliknięcie kroku przełącza wariant, krok „zdjęcie” pokazuje oryginał w pełnym kadrze
+(klawisz `O`). Gotowe warianty są podświetlone, brakujące — wyszarzone.
+
+**Sortowanie.** Archiwum sortuje się po roku (↑/↓), dzielnicy i liczbie gotowych wariantów.
+
+**Paczka miasta.** „Paczka miasta ↓” pakuje wszystkie płyty wybranego miasta: `index.json`
+z rekordami źródłowymi, folder na płytę (3 PNG + `dossier.json`) i `README.txt`.
+
 **Strony miast.** `tools/build_city_pages.py` pisze `city-reborn/miasto/<slug>/index.html`
 z `catalog.json`: płyty miasta, dzielnice, źródła, trzy warianty, linki do dossier.
 Miasto bez płyt nie dostaje strony — pusta strona byłaby obietnicą archiwum,
@@ -118,6 +127,42 @@ Nic nie leci na serwer — pliki składają się z tego, co strona już ma.
 
 **Filtr źródeł.** „Tylko potwierdzone źródła” zawęża archiwum do płyt z
 `sourceUrl`; każda karta ma kropkę proweniencji (zielona = rekord potwierdzony).
+
+## 2c. Historia wariantów i bramka jakości
+
+**Historia.** Nadpisanie wariantu (`generate --force`) nie kasuje poprzedniej pracy:
+stary PNG i jego zamrożony prompt lądują w `restored/<id>/history/<wariant>-<czas>.png|json`,
+a `plates.json#history` dostaje wpis z modelem, hashem, datą i **powodem**
+(`generate --force --reason "nowy model kontrolny"`). Katalog i dossier niosą tę historię
+dalej, aplikacja pokazuje ją w panelu „Historia wariantów”.
+
+```bash
+python3 tools/city_reborn.py generate <id> --force --variant modern --reason "kontrola krzyżowa"
+python3 tools/city_reborn.py history <id>        # lista nadpisanych generacji
+```
+
+**Bramka.** `tools/check_city_reborn.py` sprawdza archiwum przed publikacją:
+
+| Sekcja | Co pilnuje |
+|---|---|
+| dane | id-slogi, unikalność, zadeklarowane miasta i dzielnice, tytuły PL/EN |
+| pliki | każdy PNG istnieje, a zapisany `sha256` zgadza się z plikiem (podmiana = błąd) |
+| podglądy | każdy WebP istnieje i jest mniejszy od PNG |
+| proweniencja | dossier istnieje, hash źródła się zgadza, każdy gotowy wariant ma prompt |
+| historia | zarchiwizowane pliki istnieją, nie duplikują bieżącego, mają powód i datę |
+| źródła | `sourceUrl` http(s) z allowlisty archiwów; link bez licencji = błąd |
+| katalog | `catalog.json` odpowiada `plates.json` (liczniki, komplet płyt) |
+| strony miast | każda strona istnieje, nie ma martwych linków ani osieroconych miast |
+
+```bash
+python3 tools/check_city_reborn.py            # raport (ostrzeżenia nie blokują)
+python3 tools/check_city_reborn.py --strict   # ostrzeżenie = błąd
+python3 tools/check_city_reborn.py --json     # dla CI
+python3 tests/city-reborn-check.py            # 10 testów samej bramki
+```
+
+Bramka działa w workflow Pages przed deployem — ale bez `--strict`, bo jedyna płyta
+wciąż czeka na rekord archiwalny i to ostrzeżenie ma być widoczne, nie ukryte.
 
 ## 3. Podłączenie modelu generowania (wymagane do `generate`)
 
@@ -220,7 +265,8 @@ porównanie ORIGINAL/RESTORED, przełączanie wariantów (klik i klawisze 1–3)
 pobieranie, **dossier** (istnieje, ma hash źródła i trzy warianty), sekcję źródła
 (uczciwy brak linku), cache-busting podglądów, oba tryby porównania, stronę miasta
 (istnieje i zawiera płytę), paczkę ZIP oraz filtry, zmianę języka i to, czy tryb
-pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany. Razem 48 asercji.
+pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany. Razem 56 asercji.
+Bramkę archiwum testuje osobno `python3 tests/city-reborn-check.py` (10 przypadków).
 
 ## 8. Ograniczenia — czytaj przed użyciem
 

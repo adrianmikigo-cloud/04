@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Tests for the CITY REBORN evidence gate (tools/check_city_reborn.py).
+
+    python3 tests/city-reborn-check.py
+
+The gate protects the archive from the mistakes that are easy to make and hard
+to notice: a swapped file, a dossier that no longer matches, a plate with a
+link but no licence, a city page built from older data. Each case here breaks
+one thing in a temporary copy of the repository and expects the gate to say so.
+
+Exit code 0 = every check behaved as specified.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FAILS: list[str] = []
+PASSED = 0
+
+
+def check(name: str, condition: bool, detail: str = "") -> None:
+    global PASSED
+    if condition:
+        PASSED += 1
+    else:
+        FAILS.append(f"{name}{' — ' + detail if detail else ''}")
+
+
+def make_copy() -> pathlib.Path:
+    """A throwaway copy with only what the gate reads."""
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="city-reborn-check-"))
+    for rel in ("city-reborn/data", "city-reborn/miasto", "city-reborn/restored",
+                "city-reborn/source", "city-reborn/style.css", "city-reborn/index.html",
+                "assets/favicon.svg", "index.html", "warsaw-map/index.html",
+                "tools/check_city_reborn.py"):
+        src = ROOT / rel
+        if not src.exists():
+            continue
+        dst = tmp / rel
+        if src.is_dir():
+            shutil.copytree(src, dst)
+        else:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+    return tmp
+
+
+def run_gate(copy: pathlib.Path, *args: str) -> tuple[int, dict]:
+    proc = subprocess.run(
+        [sys.executable, str(copy / "tools" / "check_city_reborn.py"), "--json", *args],
+        capture_output=True, text=True, cwd=copy)
+    try:
+        report = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        report = {"sections": [], "raw": proc.stdout + proc.stderr}
+    return proc.returncode, report
+
+
+def section(report: dict, name: str) -> dict:
+    return next((s for s in report.get("sections", []) if s["name"] == name),
+                {"errors": [], "warnings": []})
+
+
+def edit_json(path: pathlib.Path, mutate) -> None:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    mutate(data)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    copy = make_copy()
+    plates = copy / "city-reborn" / "data" / "plates.json"
+    catalog = copy / "city-reborn" / "data" / "catalog.json"
+
+    # ── 1. a healthy archive passes
+    code, report = run_gate(copy)
+    check("a healthy archive passes", code == 0, json.dumps(report)[:300])
+    check("the one unsourced plate is a warning, not an error",
+          any("sourceUrl" in w for w in section(report, "źródła")["warnings"]))
+    check("--strict turns that warning into a failure", run_gate(copy, "--strict")[0] == 1)
+
+    # ── 2. a swapped source photograph is caught by its hash
+    source = copy / "city-reborn" / "source" / "warsaw" / "inne" / "warsaw-1945-street-01.png"
+    original = source.read_bytes()
+    source.write_bytes(original[:-1] + bytes([original[-1] ^ 0xFF]))
+    code, report = run_gate(copy)
+    check("a swapped source file is an error",
+          code == 1 and any("sha256" in e for e in section(report, "pliki")["errors"]),
+          json.dumps(section(report, "pliki"))[:200])
+    source.write_bytes(original)
+
+    # ── 3. a link without a licence is refused
+    def add_link(data):
+        data["plates"][0]["sourceUrl"] = "https://www.szukajwarchiwach.gov.pl/x"
+        data["plates"][0]["sourceArchive"] = "szukajwarchiwach"
+        data["plates"][0]["sourceLicense"] = ""
+    edit_json(plates, add_link)
+    code, report = run_gate(copy)
+    check("an archive link without a licence is an error",
+          any("licencj" in e for e in section(report, "źródła")["errors"]),
+          json.dumps(section(report, "źródła"))[:220])
+
+    # ── 4. a complete source record is accepted (and still a known domain)
+    def complete(data):
+        data["plates"][0]["sourceLicense"] = "Public domain"
+    edit_json(plates, complete)
+    code, report = run_gate(copy)
+    check("a complete source record clears the error",
+          not any("licencj" in e for e in section(report, "źródła")["errors"]))
+
+    # ── 5. an unknown archive domain is a warning, not a silent pass
+    def unknown_host(data):
+        data["plates"][0]["sourceUrl"] = "https://example.org/record/1"
+    edit_json(plates, unknown_host)
+    code, report = run_gate(copy)
+    check("an unknown archive domain is flagged",
+          any("example.org" in w for w in section(report, "źródła")["warnings"]))
+    edit_json(plates, lambda d: (d["plates"][0].pop("sourceUrl"),
+                                 d["plates"][0].pop("sourceArchive"),
+                                 d["plates"][0].pop("sourceLicense")))
+
+    # ── 6. a stale catalogue is caught
+    def stale(data):
+        data["stats"]["plates"] = 99
+        data["plates"][0]["ready"] = 99
+    edit_json(catalog, stale)
+    code, report = run_gate(copy)
+    check("a catalogue that disagrees with plates.json is an error",
+          any("ready" in e for e in section(report, "katalog")["errors"]),
+          json.dumps(section(report, "katalog"))[:200])
+
+    # ── 7. history entries must point at files that exist
+    def with_history(data):
+        data["plates"][0].setdefault("history", {})["modern"] = [{
+            "generated": "2026-01-01T00:00:00Z", "provider": "test", "model": "test",
+            "promptVersion": 1, "sha256": "0" * 64,
+            "file": "city-reborn/restored/warsaw-1945-street-01/modern.png",
+            "archived": "city-reborn/restored/warsaw-1945-street-01/history/missing.png",
+            "reason": "test", "supersededAt": "2026-01-02T00:00:00Z",
+        }]
+    edit_json(plates, with_history)
+    code, report = run_gate(copy)
+    check("a missing archived generation is an error",
+          any("zniknął" in e for e in section(report, "historia")["errors"]),
+          json.dumps(section(report, "historia"))[:220])
+
+    # ── 8. an unexpected dossier schema is a warning
+    dossier = copy / "city-reborn" / "data" / "provenance" / "warsaw-1945-street-01.json"
+    dossier_data = json.loads(dossier.read_text(encoding="utf-8"))
+    dossier_data["schema"] = "city-reborn/dossier@0"
+    dossier.write_text(json.dumps(dossier_data, ensure_ascii=False), encoding="utf-8")
+    code, report = run_gate(copy)
+    check("an unexpected dossier schema is a warning",
+          any("schemat" in w for w in section(report, "proweniencja")["warnings"]))
+
+    shutil.rmtree(copy, ignore_errors=True)
+
+    print(f"\ncity-reborn check: {PASSED} passed, {len(FAILS)} failed")
+    if FAILS:
+        print("FAILURES:\n - " + "\n - ".join(FAILS))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

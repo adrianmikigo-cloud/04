@@ -10,7 +10,7 @@ archiwalnego → puste pole `sourceUrl`, a nie wymyślony link.
 
 ---
 
-## 1. Gdzie jesteśmy (2026-12-09, po Etapie 3)
+## 1. Gdzie jesteśmy (2026-12-09, po Etapach 3b + 4)
 
 | Obszar | Stan |
 |---|---|
@@ -21,7 +21,10 @@ archiwalnego → puste pole `sourceUrl`, a nie wymyślony link.
 | Waga | podglądy WebP 320/640/1280 (~200 KB zamiast ~2,7 MB na kafelek) |
 | Cache | ten sam hash + wariant + prompt → poprzedni wynik zamiast nowego wywołania modelu |
 | Porównania | tryb „oryginał ↔ wariant” **i** „wariant ↔ wariant” (klawisz `C`, dwa selektory stron) |
-| Produkty | eksport paczki ZIP (3 warianty + dossier + README) w przeglądarce, bez zależności; strona miasta `miasto/<slug>/` generowana z katalogu; filtr „tylko potwierdzone źródła” |
+| Produkty | eksport paczki ZIP — per płyta **i per miasto** (`index.json` + foldery płyt); strona miasta `miasto/<slug>/` z katalogu; filtr „tylko potwierdzone źródła”; sortowanie (rok, dzielnica, warianty) |
+| Nawigacja | ścieżka czasu w detail (zdjęcie → A → B → C), klawisz `O` = oryginał |
+| Historia | każda regeneracja archiwizuje poprzedni PNG + prompt (`restored/<id>/history/`), wpis z modelem, hashem i **powodem**; `history` w katalogu i dossier; panel „Historia wariantów” |
+| Bramka | `tools/check_city_reborn.py` — 8 sekcji kontroli (dane, pliki+hashe, podglądy, proweniencja, historia, źródła, katalog, strony miast); `--strict`, `--json`; testy `tests/city-reborn-check.py` (10 przypadków) |
 
 To, co **blokuje** projekt najbardziej: **jedna płyta**. System jest gotowy, brakuje
 kolekcji i potwierdzonych źródeł.
@@ -88,16 +91,23 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
       zweryfikowany `unzip`/`zipfile`
 - [x] Filtr „tylko potwierdzone źródła” + kropka proweniencji na każdej karcie (zielona = potwierdzone)
 - [x] Link „Strony miast ↗” w archiwum i „Strona miasta ↗” w detail (podąża za filtrem miasta)
-- [ ] „Ścieżka czasu” przy płycie: 1945 → historical → modern → future jako poziomy pasek *(zostaje w Etapie 3b)*
-- [ ] Eksport paczki per miasto (dziś per płyta) *(Etap 3b)*
+- [x] **Ścieżka czasu** w detail: zdjęcie 1945 → A → B → C jako klikalny pasek (klawisz `O` wraca do oryginału)
+- [x] **Paczka per miasto**: `index.json` + foldery `<płyta>/{3 warianty, dossier.json}` + `README.txt`
+- [x] **Sortowanie archiwum**: rok ↑/↓, dzielnica, liczba gotowych wariantów
 
-### Etap 4 — wiarygodność jako funkcja
+### Etap 4 — wiarygodność jako funkcja ✅ (zrobione 2026-12-09, poza linkami zewnętrznymi)
 
-- [ ] `check --strict`: płyta bez `sourceUrl`/licencji = ostrzeżenie; `sourceUrl` martwy = błąd
-      (HEAD request w CI, z allowlistą domen)
-- [ ] Walidacja domeny `sourceUrl` przez `tools/check_site.py` (żadnych linków do skanów z niejasną licencją)
-- [ ] Historia wariantu (`history[]`): każda regeneracja z modelem i powodem, timeline w UI
-- [ ] Podpis dossier: `sha256` pliku dossier w katalogu (już jest `outputSha256` wariantów — dodać dla całości)
+- [x] `tools/check_city_reborn.py` — bramka archiwum: 8 sekcji, `--strict` (ostrzeżenie = błąd), `--json`;
+      uruchamiana w CI przed deployem
+- [x] **Hashe**: podmieniony PNG źródła lub wyniku = błąd (nie „cichy” plagiat pliku)
+- [x] **Źródła**: `sourceUrl` musi być http(s) i z allowlisty archiwów (`ARCHIVE_HOSTS`); link bez licencji = błąd;
+      nieznana domena = ostrzeżenie — żadne skany o niejasnej licencji nie przechodzą po cichu
+- [x] **Historia wariantów**: poprzednia wersja archiwizowana razem z promptem; wpis ma model, hash, powód i datę;
+      `city_reborn.py history` + panel w UI; brak zarchiwizowanego pliku = błąd bramki
+- [x] **Testy samej bramki**: `tests/city-reborn-check.py` — 10 przypadków (zdrowa archiwum, podmiana pliku,
+      link bez licencji, nieznana domena, nieaktualny katalog, brak archiwum historii, obcy schemat dossier)
+- [ ] Żywy HEAD do `sourceUrl` w CI (dziś: format + domena; sieć w CI bywa niedostępna — świadomie zostawione)
+- [ ] Podpis dossier: `sha256` pliku dossier w katalogu (warianty już mają `outputSha256`, brak sumy całości)
 - [ ] Porównanie z rekonstrukcją historyczną: link do planu/zdjęcia z epoki, jeśli istnieje w rekordzie
 
 ### Etap 5 — produkcyjne skalowanie (dopiero po 10+ płytach)
@@ -124,7 +134,7 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 1. **Etap 2, cztery płyty warszawskie** — natychmiastowy efekt: archiwum przestaje być demonstracją jednego zdjęcia.
 2. ✅ **Etap 3, wariant ↔ wariant, strony miast, paczka ZIP** — kolekcja zaczyna się „czytać”.
 3. **Etap 3b, ścieżka czasu + paczka per miasto** — tanie, domyka produkt.
-4. **Etap 4, `check --strict`** — zanim dojdzie 10 płyt, żeby jakość nie spadła.
+4. ✅ **Etap 4, bramka `check_city_reborn.py`** — hashe, licencje, domeny archiwów, historia.
 5. **Etap 5/6** — dopiero gdy kolekcja ma ≥ 10 płyt i źródła są potwierdzone.
 
 ## 5. Czego świadomie NIE robimy

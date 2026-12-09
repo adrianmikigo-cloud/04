@@ -15,7 +15,7 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | W-03 | Generowanie wallpaper Arcane / Fortiche | [`WALLPAPER_WORKFLOW.md`](WALLPAPER_WORKFLOW.md) | aktywny | Połączenie charactery × scenerie w stylu Arcane/Fortiche, nowe efekty atmosferyczne, upscale 1920px, logo, web-JPEG, galeria `wallpaper.html`, deploy Pages. |
 | W-04 | Generowanie ujec ze scenariusza | [`SCENARIO_SCENE_WORKFLOW.md`](SCENARIO_SCENE_WORKFLOW.md) | aktywny | Ujęcia scen z `SCENARIUSZ.md`/`SCENARIO.md` w identitety WARSAW FIVE (cinematic digital realism), rejestr w `project.json`, manifest, biblioteka `#library` i katalog, deploy Pages. |
 | W-05 | Gra filmowa FIVE VOICES — produkcja i publikacja | [`cinematic/README.md`](cinematic/README.md) | aktywny | Scenariusz i graf misji w `cinematic/js/data.js`, silniki (`story`, `mission`, `evidence`, `save`, `audio`), walidacja grafu i testy `node --test tests/cinematic.test.mjs`, publikacja pod `/04/cinematic/` (Pages). Nazwa marki i adres: [`PROJECTS.md`](PROJECTS.md). |
-| W-06 | CITY REBORN — rekonstrukcja z fotografii archiwalnej | [`city-reborn/README.md`](city-reborn/README.md) · plan: [`city-reborn/ROADMAP.md`](city-reborn/ROADMAP.md) | aktywny | `ingest` (zdjęcie + źródło archiwalne) → `generate` (3 warianty, cache) → `publish` (katalog + podglądy WebP + dossier proweniencji) → `build_city_pages` (strona miasta z katalogu) → mostek lokalny. Test `node tests/city-reborn.mjs` (48 asercji). |
+| W-06 | CITY REBORN — rekonstrukcja z fotografii archiwalnej | [`city-reborn/README.md`](city-reborn/README.md) · plan: [`city-reborn/ROADMAP.md`](city-reborn/ROADMAP.md) | aktywny | `ingest` (zdjęcie + źródło archiwalne) → `generate` (3 warianty, cache, historia) → `publish` (katalog + podglądy WebP + dossier) → `build_city_pages` (strona miasta) → `check_city_reborn` (bramka: hashe, licencje, historia) → mostek lokalny. Testy: `node tests/city-reborn.mjs` (56) + `python3 tests/city-reborn-check.py` (10). |
 
 ---
 
@@ -42,6 +42,17 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 
 **Stan aktualny (W-04):** workflow aktywny, gotowy na serię ujec ze scenariusza. Ujęcia trafiają do `assets/img/scenes/` + `project.json` → biblioteka `#library` i katalog `catalog.html`.
 
+
+### W-06 — CITY REBORN
+
+| # | Data | Etap | Wynik |
+|---|---|---|---|
+| 1 | 2026-12-09 | Rdzeń + proweniencja | dossier per płyta, zamrożone prompty, źródło archiwalne, podglądy WebP, batch `--city/--all`, cache generowania; test e2e 28 → 38 |
+| 2 | 2026-12-09 | Produkty | wariant ↔ wariant, strony miast z katalogu (`--check` w CI), paczka ZIP per płyta, filtr źródeł; test e2e 38 → 48 |
+| 3 | 2026-12-09 | Wiarygodność | ścieżka czasu, sortowanie, paczka per miasto, historia wariantów z archiwum poprzednich PNG, bramka `check_city_reborn.py` (8 sekcji) + testy bramki; test e2e 48 → 56 |
+
+**Stan aktualny (W-06):** 1 płyta / 3 warianty / 1 miasto; archiwum gotowe na kolekcję,
+czeka na rekordy archiwalne (Etap 2).
 
 ---
 

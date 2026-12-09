@@ -181,6 +181,35 @@ check('city page is reachable', cityRes.ok, String(cityRes.status));
 const cityHtml = await (await fetch(doc.getElementById('dCityPage').getAttribute('href')).catch(() => null))?.text() || '';
 check('city page lists the plate', cityHtml.includes(plate.id));
 
+/* timeline + sort + city pack */
+const tl = doc.querySelectorAll('#timeline .tl-step');
+check('timeline shows the original and every ready variant', tl.length === 1 + plate.ready,
+  `${tl.length} steps`);
+check('timeline marks the current variant', doc.querySelector('#timeline .tl-step[aria-current="true"]') !== null);
+const second = doc.querySelectorAll('#timeline .tl-step')[2];
+second.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(60);
+check('timeline step switches the variant',
+  doc.querySelectorAll('#variants .variant')[1].getAttribute('aria-selected') === 'true');
+doc.querySelector('#timeline .tl-step').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(60);
+check('the original step shows the untouched photograph',
+  doc.getElementById('cmp').getAttribute('aria-valuenow') === '0');
+
+const sort = doc.getElementById('sortBy');
+check('sort control offers year and variants', sort.querySelectorAll('option').length >= 4);
+sort.value = 'year-desc';
+sort.dispatchEvent(new window.Event('change', { bubbles: true }));
+check('sorting keeps every plate on screen', doc.querySelectorAll('#grid .card').length === catalog.plates.length);
+sort.value = 'default';
+sort.dispatchEvent(new window.Event('change', { bubbles: true }));
+
+check('city pack is offered', Boolean(doc.getElementById('cityPackLink')) &&
+  /Paczka|pack/i.test(doc.getElementById('cityPackLink').textContent));
+
+const historyBox = doc.getElementById('historyBox');
+check('variant history is present in the UI', historyBox !== null);
+
 /* filters + language */
 doc.getElementById('back').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 await sleep(60);
