@@ -14,8 +14,11 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   kontury 18 dzielnic z repo (`data/warszawa-dzielnice.geojson`, 79 KB) i etykiety.
   Gdy zdjęcia nie odpowiadają, podkład sam przechodzi na CARTO → OSM → **wektor**
   (granice dzielnic + Wisła), który działa całkowicie bez sieci.
-  Przełącznik **Satelita / Wektor / Noc** jest w rogu mapy, a przycisk ◐ wyłącza
-  kolor kinowy podkładu.
+  Przełącznik **Satelita / Wektor / Noc / Relief / Arcane / Oil** jest w rogu mapy.
+  Relief to cieniowana mapa topograficzna Esri, a Arcane i Oil to artystyczne filtry
+  na kafelkach CARTO i Esri. Wszystkie są płaskie: nie ma tu budynków 3D ani
+  możliwości pochylenia kamery. Przycisk ◐ wyłącza standardowy kolor kinowy;
+  stylizacje Arcane i Oil pozostają aktywne do zmiany podkładu.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
 - **Trasy** — 5 tras (Trakt królewski, Praga i Wisła, Śladami mapy, Nad Wisłą, Praga: świat bohaterów) z przystankami,
