@@ -164,3 +164,19 @@ Konsekwencje, które trzeba przyjąć świadomie:
 | **4b** | **masters → webp + Release** (zrobione) | drzewo 1828 → **1222 MB**, checkout lżejszy o 606 MB | masters trzeba wystawić jako Release |
 | **4c** | **wallpaper masters** (zrobione) + rendery `ANIMATION_TEST` (zablokowane: brak ffmpeg i uploadu) | drzewo 1222 → **1109 MB** | rendery: Release z Twojej maszyny |
 | C | przepisanie historii (`git filter-repo`) | `.git` 1,5 GB → **700 MB** | force-push, nowe hashe, znikające URL-e |
+
+## Budżet publikacji (Pages)
+
+Artefakt Pages to nie całe repo: `tools/build_pages_artifact.py` kopiuje tylko to, co strona
+serwuje, pomija nieużywane mastery PNG i warianty `_silent.mp4`, a od teraz **publikuje raz
+pliki bajtowo identyczne**. Ten sam render leżał w `ANIMATION_TEST/…/05_RENDER/` i w
+`assets/media/acts/`, a mostek na moście — w korzeniu i w `flow/`.
+
+- kanoniczna zostaje kopia w `assets/`, a każde odwołanie (względne i bezwzględne) w HTML,
+  JSON, JS i CSS jest przepisywane na nią; jeśli po przepisaniu zostałoby martwe odwołanie,
+  build kończy się błędem, zamiast wypuścić 404
+- efekt: **58 MiB mniej**, drzewo publikacji 927 MB → **920 MB z 1024 MB** (90%)
+- budżet jest teraz twardy: przekroczenie 1 GiB przerywa build, 95% daje ostrzeżenie
+
+Dedupe działa tylko na artefakcie. Repo nadal trzyma oba pliki — świadomie: dokumentacja
+`ANIMATION_TEST` opisuje ścieżki w swoim katalogu, a porządkowanie repo to osobna decyzja.

@@ -152,9 +152,8 @@ node tools/voice-cast.mjs verify          # spójność obsady, próbek i map pl
 - **`voice/casting.html`** to podgląd: karta każdej roli, cała pula do odsłuchania, obecna obsada
   i policzone nagrania. Strona jest tylko czytelnią — edytuje się `cast.json`, nie HTML.
 
-Stan: lektor obsadzony (`voice-11`, 12 z 12 scen), cztery role postaci obsadzone, 30 z 35 linii
-nagranych — brakuje trzech wariantów Haliny i dwóch kwestii Antka. To nie jest brak, to kolejka,
-którą widać.
+Stan: lektor obsadzony (`voice-11`, 12 z 12 scen), cztery role postaci obsadzone, **35 z 35 linii**
+nagranych. Obsada jest domknięta — kolejną pracą jest budżet publikacji, nie kolejne klipy.
 
 ## Głosy postaci (D)
 
@@ -164,9 +163,12 @@ swoim głosem — po zakończeniu klipu lektora, nie na ślepo w środku zdania.
 | Postać | Głos | Kwestie |
 | --- | --- | --- |
 | Zosia | `voice-13` | 11 z 11 |
-| Halina | `voice-14` | 4 z 7 (brakuje trzech wariantów w archiwum) |
+| Halina | `voice-14` | 7 z 7 |
 | Kuba | `voice-12` | 3 z 3 |
-| Antek | `voice-09` | 0 z 2 — obsadzony, jeszcze nie nagrany |
+| Antek | `voice-09` | 2 z 2 |
+
+**Sezon 01 jest zagrany w całości: 35 z 35 linii.** `voice-cast status` pokazuje same zera
+w kolumnie braków — każda kwestia, którą gra może pokazać, ma swoje nagranie.
 
 W finale Halina i Kuba mówią **wewnątrz sceny Zosi**. Wariant dialogu może więc nieść własnego
 speakera (`variant.speaker`) i wtedy gra go inny aktor — inaczej Zosia czytałaby cudze zdanie.
@@ -384,7 +386,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Foley interfejsu: szuflada, kartka, ołówek, kroki — pod jednym przełącznikiem | gotowy |
 | Lektor AI per scena: 12 klipów, tryb misji i cisza, uczciwy fallback | gotowy |
 | System obsady: cast.json, generator skryptu do nagrania, verify w CI, strona obsady | gotowy |
-| Głosy postaci: osobny klip na kwestię, przekazanie po lektorze, cisza z powodem | gotowy (30 z 35 linii) |
+| Głosy postaci: osobny klip na kwestię, przekazanie po lektorze, cisza z powodem | gotowy (35 z 35 linii) |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
