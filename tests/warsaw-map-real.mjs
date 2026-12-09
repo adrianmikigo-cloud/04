@@ -87,6 +87,19 @@ ok(!!q("#map .leaflet-tile-pane"), "tilePane istnieje");
 ok(qa("#map svg path").length > 0, "granice dzielnic narysowane", qa("#map svg path").length + " ścieżek");
 ok(qa("#map .wm-district-label").length === 18, "18 etykiet dzielnic", qa("#map .wm-district-label").length);
 ok(qa("#map .wm-marker, #map .wm-cluster").length > 0, "markery lub klastry", qa("#map .wm-marker, #map .wm-cluster").length);
+
+/* podkład: zdjęcia lotnicze + przełączanie bez przeładowania */
+ok(!!q("#map .wm-grade"), "warstwa winiety (pane 350)");
+ok(q("#map").classList.contains("base-satellite"), "podkład startowy: satelita");
+ok(qa("#map .leaflet-tile").length > 0, "kafelki podkładu zamontowane", qa("#map .leaflet-tile").length + " kafelków");
+q('#baseSwitch [data-base="vector"]').click();
+await new Promise((r) => setTimeout(r, 120));
+ok(q("#map").classList.contains("base-vector"), "przełączenie na podkład wektorowy");
+ok(qa("#map .leaflet-tile").length === 0, "kafelki zdjęć zdjęte z mapy", qa("#map .leaflet-tile").length);
+q('#baseSwitch [data-base="satellite"]').click();
+await new Promise((r) => setTimeout(r, 120));
+ok(qa("#map .leaflet-tile").length > 0, "powrót na satelitę przywraca kafelki", qa("#map .leaflet-tile").length);
+
 ok(errors.length === 0, "brak błędów konsoli", errors.slice(0, 2).join(" | "));
 
 console.log(failed ? `\n✗ ${failed} asercji nie przeszło` : "\n✓ wszystkie asercje przeszły");

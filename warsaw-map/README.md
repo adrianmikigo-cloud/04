@@ -9,9 +9,13 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 
 ## Co jest w środku
 
-- **Mapa bez klucza API i bez sieci** — podkład to granice 18 dzielnic zapisane w repo
-  (`data/warszawa-dzielnice.geojson`, 79 KB). Markery, trasy i wyszukiwanie działają offline.
-  Kafelki OpenStreetMap/CARTO włączają się same, gdy się załadują — i nigdy nie wymagają klucza.
+- **Mapa bez klucza API** — domyślny podkład to zdjęcia lotnicze **Esri World Imagery**
+  (Maxar / Earthstar Geographics): publiczne kafelki, zero kluczy. Na zdjęciach leżą
+  kontury 18 dzielnic z repo (`data/warszawa-dzielnice.geojson`, 79 KB) i etykiety.
+  Gdy zdjęcia nie odpowiadają, podkład sam przechodzi na CARTO → OSM → **wektor**
+  (granice dzielnic + Wisła), który działa całkowicie bez sieci.
+  Przełącznik **Satelita / Wektor / Noc** jest w rogu mapy, a przycisk ◐ wyłącza
+  kolor kinowy podkładu.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
 - **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
@@ -151,4 +155,6 @@ mapa otwiera się normalnie.
 Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): system KEYFRAME / SHOT /
 ACTION (Faza 3), Google Flow (Faza 4), Game World i Book (Faza 6), panel administracyjny (Faza 7).
 
-Licencja mapy: dane i kafelki © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
+Licencja mapy: zdjęcia lotnicze © Esri, Maxar, Earthstar Geographics, GIS User Community;
+kafelki alternatywne © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
+Wszystkie źródła są publiczne i nie wymagają klucza API.

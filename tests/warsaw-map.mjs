@@ -56,6 +56,7 @@ function fakeMap() {
     invalidateSize() { return map; },
     latLngToContainerPoint(ll) { return { x: (ll[1] - 20.9) * 4000, y: (52.4 - ll[0]) * 4000 }; },
     removeLayer() { return map; },
+    createPane() { return { style: {}, appendChild() {} }; },
     remove() {},
   };
   return map;
@@ -106,12 +107,26 @@ ok(qa("#resultsBody .result-row").length === 47, "lista miejsc", qa("#resultsBod
 ok(qa("#legend li").length === 12, "legenda kategorii", qa("#legend li").length);
 ok(qa("#stripTrack a").length > 0, "pasek kadrów", qa("#stripTrack a").length);
 ok(qa(".route-card").length === 3, "karty tras", qa(".route-card").length);
-ok(!!q("#baseBtn"), "przełącznik mapy offline/online istnieje");
-ok(q("#baseBtn").getAttribute("aria-pressed") === "true", "domyślnie tryb offline (bez klucza)");
-if (q("#baseBtn")) {
-  q("#baseBtn").click();
-  ok(q("#baseBtn").getAttribute("aria-pressed") === "false", "przełączanie na tryb online");
-  q("#baseBtn").click();
+/* podkład mapy: satelita (bez klucza) / wektor / noc */
+ok(qa("#baseSwitch [data-base]").length === 3, "przełącznik podkładu ma 3 tryby", qa("#baseSwitch [data-base]").length);
+ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "true", "domyślny podkład: satelita (bez klucza)");
+ok(q("#map").classList.contains("base-satellite"), "mapa startuje z klasą base-satellite");
+q('#baseSwitch [data-base="vector"]').click();
+ok(q('#baseSwitch [data-base="vector"]').getAttribute("aria-pressed") === "true", "przełączanie na podkład wektorowy");
+ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "false", "poprzedni tryb jest wyłączony");
+ok(q("#map").classList.contains("base-vector") && q("#map").classList.contains("is-offline"), "mapa w trybie wektorowym (offline)");
+q('#baseSwitch [data-base="night"]').click();
+ok(q("#map").classList.contains("base-night"), "przełączanie na podkład nocny");
+q('#baseSwitch [data-base="satellite"]').click();
+ok(q("#map").classList.contains("base-satellite"), "powrót na satelitę");
+
+/* kolor kinowy podkładu */
+ok(!!q("#gradeBtn"), "przycisk koloru kinowego istnieje");
+if (q("#gradeBtn")) {
+  q("#gradeBtn").click();
+  ok(q("html").dataset.grade === "off", "wyłączanie koloru kinowego");
+  q("#gradeBtn").click();
+  ok(q("html").dataset.grade === "on", "włączanie koloru kinowego");
 }
 
 /* wyszukiwarka */

@@ -773,3 +773,43 @@ html[data-theme="ivory"] .wm-pin{background:var(--panel);color:var(--ink)}
   background-size:72px 72px;
   background-position:center;
 }
+
+/* ── podkład mapy: zdjęcia lotnicze + kolor kinowy ────────────────────── */
+.map-tools .base-switch{
+  position:absolute;right:calc(100% + .45rem);top:0;display:flex;gap:2px;
+  background:var(--glass);border:1px solid var(--line-2);border-radius:999px;
+  padding:2px;backdrop-filter:var(--blur);box-shadow:var(--shadow-1);white-space:nowrap;
+}
+.map-tools .base-switch button{
+  appearance:none;width:auto;height:auto;border:0;background:none;color:var(--ink-2);cursor:pointer;
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.34rem .62rem;border-radius:999px;
+  transition:color .18s,background .18s;
+}
+.map-tools .base-switch button:hover{color:var(--ink)}
+.map-tools .base-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* winieta nad zdjęciami, pod wektorami i znacznikami (pane z-index 350) */
+.wm-grade{
+  position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s ease;
+  background:
+    linear-gradient(180deg,rgba(16,32,56,.16),transparent 38%,rgba(52,26,8,.18)),
+    radial-gradient(ellipse at 50% 44%,transparent 42%,rgba(0,0,0,.5) 100%);
+}
+html[data-grade="on"] .wm-grade{opacity:1}
+html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) brightness(.94)}
+
+/* etykiety dzielnic muszą być czytelne na zdjęciach lotniczych */
+#map.base-satellite .wm-district-label span,
+#map.base-night .wm-district-label span{
+  color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.65);
+}
+#map.base-satellite .wm-district-tip,
+#map.base-night .wm-district-tip{
+  background:rgba(10,12,16,.92) !important;border-color:rgba(255,255,255,.14) !important;
+}
+
+@media (max-width:860px){
+  .map-tools .base-switch{position:static;flex-direction:column;margin-bottom:.15rem;white-space:normal}
+  .map-tools .base-switch button{text-align:center;padding:.3rem .4rem}
+}
