@@ -105,7 +105,8 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
    stingle wyborów i dowodów, ambience per lokacja, ducking pod narracją.
 3. **Trailer Twojego przebiegu** — z `history` wyborów budowany 20-sekundowy montaż (ffmpeg w `tools/`),
    gotowy do pobrania i podzielenia się.
-4. **Galeria zakończeń + graf przebiegu** — co zobaczyłeś, czego nie; eksport/import zapisu.
+4. **Galeria zakończeń + graf przebiegu** — ✅ gotowa: cztery finały czytane z własnych wyborów finału,
+   graf misji z zaznaczoną przebytą drogą, eksport/wgranie zapisu jako plik JSON.
 5. **Codex z mostem do CITY REBORN** — „zobacz to miejsce po odbudowie” przy scenach sprzed odbudowy.
 
 ## Stan
@@ -128,5 +129,8 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Tryb kinowy (letterbox, ziarno, przełącznik w ustawieniach) | gotowy |
 | Karty rozdziałów przy wejściu w misję | gotowe |
 | Napisy końcowe ze statystykami przebiegu | gotowe (liczone z zapisu, bez wymyślonych liczb) |
+| Galeria zakończeń (4 finały, archiwum w `localStorage`) | gotowa |
+| Graf przebiegu w galerii (misje + przebyte krawędzie) | gotowy |
+| Eksport / import zapisu (plik JSON) | gotowe |
 | Dynamiczna muzyka / SFX | gotowe: tło per akt, stingle, dwuwarstwowa muzyka z miksem |
 | Trailer przebiegu, galeria zakończeń | brak |

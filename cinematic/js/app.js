@@ -16,10 +16,11 @@ import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
 import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, CITY_SOURCE } from './engines/city-engine.js?v=1';
 import { buildCredits, endingLine } from './engines/credits-engine.js?v=1';
+import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, readCollection, serializeSave, parseSave } from './engines/endings-engine.js?v=1';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -54,6 +55,7 @@ const sfxEnabled = () => engine.state.preferences.sfx !== false;
 const musicEnabled = () => engine.state.preferences.music !== false;
 const cinemaEnabled = () => engine.state.preferences.cinema !== false;
 const shownChapters = new Set();
+let endingRecorded = false;
 let chapterTimer = 0;
 function applyScore(situation) {
   const on = musicEnabled();
@@ -180,6 +182,118 @@ function closeCredits() {
   el.creditsVideo.pause?.();
   if (!paused) { score.resume(); sfx.resume(); }
   el.creditsButton.focus?.();
+}
+function endingCatalog() {
+  return buildEndingCatalog(world, readCollection());
+}
+function updateEndingsCount() {
+  const summary = collectionSummary(world, readCollection());
+  el.endingsCount.textContent = `${summary.found} / ${summary.total}`;
+  el.endingsFoot.textContent = summary.complete ? 'wszystkie wersje finału' : `${summary.found} z ${summary.total} wersji finału`;
+}
+const shortLabel = label => (label.length > 16 ? `${label.slice(0, 15)}…` : label);
+function renderRunGraph() {
+  const SVG = 'http://www.w3.org/2000/svg';
+  const graph = buildRunGraph(world, engine.state);
+  for (const node of el.runGraph.querySelectorAll('.graph-edge, .graph-node')) node.remove();
+  const byId = new Map(graph.nodes.map(node => [node.id, node]));
+  for (const edge of graph.edges) {
+    const from = byId.get(edge.from), to = byId.get(edge.to);
+    if (!from || !to) continue;
+    const path = document.createElementNS(SVG, 'path');
+    path.setAttribute('class', `graph-edge${edge.taken ? ' is-taken' : ''}`);
+    path.setAttribute('data-edge', `${edge.from}->${edge.to}`);
+    path.setAttribute('d', `M ${from.x} ${from.y} C ${(from.x + to.x) / 2} ${from.y}, ${(from.x + to.x) / 2} ${to.y}, ${to.x} ${to.y}`);
+    el.runGraph.append(path);
+  }
+  for (const node of graph.nodes) {
+    const group = document.createElementNS(SVG, 'g');
+    group.setAttribute('class', `graph-node${node.done ? ' is-done' : ''}${node.current ? ' is-current' : ''}${node.locked ? ' is-locked' : ''}`);
+    group.setAttribute('data-node', node.id);
+    const circle = document.createElementNS(SVG, 'circle');
+    circle.setAttribute('cx', node.x); circle.setAttribute('cy', node.y); circle.setAttribute('r', node.current ? 9 : 7);
+    const number = document.createElementNS(SVG, 'text');
+    number.setAttribute('x', node.x); number.setAttribute('y', node.y - 14); number.textContent = node.number;
+    const label = document.createElementNS(SVG, 'text');
+    label.setAttribute('x', node.x); label.setAttribute('y', node.y + 24); label.textContent = shortLabel(node.label);
+    group.append(circle, number, label);
+    el.runGraph.append(group);
+  }
+  const taken = graph.edges.filter(edge => edge.taken).length;
+  el.runGraphLegend.textContent = `Droga na ekranie: ${taken} z ${graph.edges.length} krawędzi · ○ jeszcze przed tobą · pełna linia = przebyta`;
+}
+function renderEndings() {
+  const collection = readCollection();
+  const summary = collectionSummary(world, collection);
+  const catalog = buildEndingCatalog(world, collection);
+  el.endingsSummary.textContent = summary.complete
+    ? `Zebrane wszystkie ${summary.total} wersje finału. To archiwum jest pełne.`
+    : `Zebrane ${summary.found} z ${summary.total} wersji finału. Każdy przebieg kończy się inaczej — galeria trzyma to, co już się wydarzyło.`;
+  renderRunGraph();
+  el.endingsList.replaceChildren(...catalog.map(option => {
+    const card = document.createElement('article');
+    card.className = `ending-card${option.found ? ' is-found' : ''}`;
+    card.dataset.ending = option.key;
+    card.dataset.found = String(option.found);
+    const head = document.createElement('header');
+    const title = document.createElement('b'); title.textContent = option.label;
+    const tag = document.createElement('small'); tag.textContent = option.found ? option.short : 'przed tobą';
+    head.append(title, tag);
+    const copy = document.createElement('p');
+    copy.className = 'ending-copy';
+    copy.textContent = option.found ? option.line : 'Ta wersja finału jeszcze się nie wydarzyła w tym archiwum.';
+    const hint = document.createElement('p');
+    hint.className = 'ending-hint';
+    hint.textContent = option.found
+      ? `Znalezione ${new Date(option.at).toLocaleDateString('pl-PL')}`
+      : (option.hints.length ? `Wymaga: ${option.hints.join(' · ')}` : 'Dostępne w finale bez dodatkowych warunków.');
+    card.append(head, copy, hint);
+    return card;
+  }));
+  updateEndingsCount();
+}
+function recordFinishedRun() {
+  if (endingRecorded || !engine.state.flags?.story_complete) return;
+  endingRecorded = true;
+  recordEnding(engine.state);
+  updateEndingsCount();
+}
+function downloadText(filename, text) {
+  const anchor = document.createElement('a');
+  anchor.download = filename;
+  let url = '';
+  try {
+    const blob = new Blob([text], { type: 'application/json' });
+    url = URL.createObjectURL(blob);
+    anchor.href = url;
+  } catch {
+    anchor.href = `data:application/json;charset=utf-8,${encodeURIComponent(text)}`;
+  }
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  if (url) setTimeout(() => URL.revokeObjectURL?.(url), 1500);
+}
+function exportRunSave() {
+  const text = serializeSave(engine.state);
+  downloadText('five-voices-save.json', text);
+  el.saveTransferStatus.textContent = `Zapis pobrany · ${Math.max(1, Math.round(text.length / 1024))} KB · wersja ${engine.state.version}`;
+}
+function importRunSave(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const state = parseSave(String(reader.result || ''));
+    if (!state) { el.saveTransferStatus.textContent = 'Ten plik nie jest zapisem FIVE VOICES.'; return; }
+    engine.replaceState(state);
+    endingRecorded = false;
+    closeDrawer();
+    begin(true);
+    el.saveTransferStatus.textContent = 'Zapis wczytany.';
+    announce('Zapis wczytany — opowieść wraca w tym miejscu.');
+  };
+  reader.onerror = () => { el.saveTransferStatus.textContent = 'Nie udało się odczytać pliku.'; };
+  reader.readAsText(file);
 }
 function setBridgeSplit(value) {
   const split = Math.max(0, Math.min(100, Math.round(value) || 0));
@@ -441,6 +555,7 @@ function render() {
     const finished=Boolean(engine.state.flags.story_complete);
     el.choiceList.hidden=!choices.length || finished;
     el.endingActions.hidden=!finished;
+    if(finished) recordFinishedRun();
     if(finished){
       const finalChoice=engine.state.flags.final_choice,route=engine.state.flags.route==='archive'?'archiwum':'zajezdnię';
       const ending=endingLine(finalChoice);
@@ -485,6 +600,7 @@ function render() {
 function begin(continueRun=false) {
   loadCity();
   shownChapters.clear();
+  endingRecorded = false;
   if(!continueRun){engine.restart();engine.start();}
   narrationAuto=true;
   if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -519,10 +635,11 @@ function inspect() {
   if(!cityState.places) loadCity();
   announce('Wskazówka dodana do dziennika.');
 }
+const drawerBackdrop = id => (id === 'endingsDrawer' ? el.endingsBackdrop : el.drawerBackdrop);
 function openDrawer(id) {
-  closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; el.drawerBackdrop.hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); drawer.querySelector('.close-button')?.focus();
+  closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; drawerBackdrop(id).hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); else if(id==='endingsDrawer')renderEndings(); drawer.querySelector('.close-button')?.focus();
 }
-function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; document.body.classList.remove('drawer-open'); }
+function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); }
 function showMissionTab(tab) { const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
 function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();sfx.pause();score.pause();el.sceneVideo.pause();} else {render();sfx.resume();score.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
 function populateSettings() {
@@ -531,6 +648,12 @@ function populateSettings() {
   el.layoutSelect.value=engine.state.preferences.layout;el.paletteSelect.value=engine.state.preferences.palette;
 }
 function bind() {
+  el.openEndings.onclick = () => openDrawer('endingsDrawer');
+  el.galleryButton.onclick = () => openDrawer('endingsDrawer');
+  el.exportSave.onclick = exportRunSave;
+  el.importSave.onclick = () => el.importFile.click();
+  el.importFile.onchange = () => importRunSave(el.importFile.files?.[0]);
+  updateEndingsCount();
   el.chapterCard.onclick = hideChapterCard;
   el.chapterCardSkip.onclick = event => { event.stopPropagation(); hideChapterCard(); };
   el.creditsButton.onclick = openCredits;
@@ -554,7 +677,7 @@ function bind() {
   el.sitObjectives.onclick=()=>{openDrawer('missionDrawer');showMissionTab('journal');};
   el.storyText.addEventListener('click',()=>{if(revealStory.isTyping)revealStory.finish();});
   el.journalTab.onclick=()=>showMissionTab('journal');el.evidenceTab.onclick=()=>showMissionTab('evidence');
-  document.querySelectorAll('[data-close]').forEach(button=>button.onclick=closeDrawer);el.drawerBackdrop.onclick=closeDrawer;
+  document.querySelectorAll('[data-close]').forEach(button=>button.onclick=closeDrawer);el.drawerBackdrop.onclick=closeDrawer;el.endingsBackdrop.onclick=closeDrawer;
   el.pauseButton.onclick=()=>togglePause();el.resumeButton.onclick=()=>togglePause(false);
   el.fullscreenButton.onclick=()=>{ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.(); };
   el.audioButton.onclick=async()=>{const mission=getMission(world,engine.state);const enabled=await audioEngine.toggle(mission.audio);narrationAuto=enabled;score.duck(enabled);el.audioButton.setAttribute('aria-pressed',String(enabled));el.audioButton.classList.toggle('is-on',enabled);if(!enabled)announce('Narracja zatrzymana lub niedostępna.');};

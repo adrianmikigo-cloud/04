@@ -16,6 +16,8 @@ globalThis.localStorage = window.localStorage;
 globalThis.HTMLElement = window.HTMLElement;
 globalThis.Element = window.Element;
 globalThis.Node = window.Node;
+globalThis.File = window.File;
+globalThis.FileReader = window.FileReader;
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 globalThis.innerWidth = 1440;
 globalThis.innerHeight = 900;
@@ -63,6 +65,22 @@ const nodes = id => document.querySelectorAll(`#${id} > *`).length;
 
 try {
   await import('../cinematic/js/app.js');
+
+  // ── endings archive, before the first run ─────────────────────────────────
+  check('the intro counts the gathered endings', text('endingsCount') === '0 / 4', text('endingsCount'));
+  click(document.getElementById('openEndings'));
+  const endingsDrawer = document.getElementById('endingsDrawer');
+  check('the archive opens from the intro', endingsDrawer.hidden === false);
+  check('the archive opens over its own backdrop', document.getElementById('endingsBackdrop').hidden === false);
+  check('the archive lists every ending', document.querySelectorAll('.ending-card').length === 4, String(document.querySelectorAll('.ending-card').length));
+  check('nothing is collected before the first ending', document.querySelectorAll('.ending-card.is-found').length === 0);
+  check('an unfound ending states its requirement', text('endingsList').includes('Wymaga:'), text('endingsList').slice(0, 90));
+  check('the archive says how much is missing', text('endingsSummary').includes('0 z 4'), text('endingsSummary'));
+  check('the run graph draws every mission', document.querySelectorAll('#runGraph .graph-node').length === 5, String(document.querySelectorAll('#runGraph .graph-node').length));
+  check('the run graph starts before any road', document.querySelectorAll('#runGraph .graph-edge.is-taken').length === 0);
+  check('the graph marks the current mission', document.querySelectorAll('#runGraph .graph-node.is-current').length === 1);
+  click(document.querySelector('[data-close="endingsDrawer"]'));
+  check('the archive closes', endingsDrawer.hidden === true && document.getElementById('endingsBackdrop').hidden === true);
 
   // ── intro → game ──────────────────────────────────────────────────────────
   click(document.getElementById('startButton'));
@@ -255,6 +273,28 @@ try {
   check('a new mission opens with a chapter card', chapterCard.hidden === false);
   check('the card numbers the new chapter', text('chapterCardKicker') === 'ROZDZIAŁ 02A', text('chapterCardKicker'));
   check('the card names the new chapter', text('chapterCardTitle').length > 0, text('chapterCardTitle'));
+
+  // ── the save can travel out and come back ─────────────────────────────────
+  click(document.getElementById('openEndings'));
+  click(document.getElementById('exportSave'));
+  check('the archive exports the run', text('saveTransferStatus').includes('Zapis pobrany'), text('saveTransferStatus'));
+
+  const midRun = JSON.parse(localStorage.getItem('warsaw-cinematic-story-v1'));
+  check('the exported payload is the real save', midRun.missionId === 'archive', midRun.missionId);
+  const transferState = { ...midRun, missionId: 'depot', sceneIndex: 0 };
+  const file = new window.File([JSON.stringify({ kind: 'five-voices-save', exportedAt: new Date().toISOString(), state: transferState })], 'save.json', { type: 'application/json' });
+  const input = document.getElementById('importFile');
+  Object.defineProperty(input, 'files', { value: [file], configurable: true });
+  input.dispatchEvent(new window.Event('change', { bubbles: true }));
+  await sleep(80);
+  check('importing a save moves the story', text('missionLabel').includes('ZAJEZDN'), text('missionLabel'));
+
+  const junk = new window.File(['{"state":{"nonsense":true}}'], 'junk.json', { type: 'application/json' });
+  Object.defineProperty(input, 'files', { value: [junk], configurable: true });
+  input.dispatchEvent(new window.Event('change', { bubbles: true }));
+  await sleep(80);
+  check('a file that is not a save is refused', text('saveTransferStatus').includes('nie jest zapisem'), text('saveTransferStatus'));
+  check('a refused import leaves the run alone', text('missionLabel').includes('ZAJEZDN'), text('missionLabel'));
 } catch (error) {
   failures.push(`threw: ${error?.stack || error}`);
   console.log('FAIL threw', error);
