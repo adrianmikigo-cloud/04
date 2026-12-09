@@ -526,9 +526,18 @@ node --test tests/cinematic-a11y.mjs      # game contrast, focus, poster frame
 node tests/cinematic-controls.mjs         # game controls and credits
 node tests/cinematic-ui.mjs               # the game interface
 node tests/cinematic-deeplink.mjs         # ?place=<id> from CITY REBORN into the game
+node tests/uwm_test.mjs                  # Universal Website Modifier (66)
 python3 -m http.server 5310 &
 node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/    # archive e2e (60)
+python3 -m http.server 5300 &
+node tests/e2e.mjs http://127.0.0.1:5300/          # the portfolio page (153)
+node tests/flow.mjs http://127.0.0.1:5300/flow/    # FLOW catalogue (38)
+node tests/studio.mjs http://127.0.0.1:5300/studio/ # asset studio (86)
 ```
+
+The numbers in those suites are read from the data (`studio-index.json`,
+`project.json`, `shots.json`), not written into the test — adding a frame or
+a style is supposed to change the count, not break the suite.
 
 `tests/build-idempotent.py` is worth a word: it copies the repo through
 `git archive` into a temp directory, runs the six catalogue builders twice and
