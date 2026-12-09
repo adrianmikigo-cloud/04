@@ -246,6 +246,15 @@
       "group": "core",
       "status": "final",
       "desc_pl": "Interaktywna mapa Warszawy: 47 miejsc, 12 kategorii, trasy i CINEMATIC TOUR"
+    },
+    {
+      "id": "warsaw-map-gallery",
+      "href": "warsaw-map/gallery.html",
+      "title_pl": "WARSAW MAP — centrum multimediów",
+      "title": "WARSAW MAP — media centre",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "218 plików: kadry, ujęcia, zdjęcia Warszawy, postacie, filmy i zwiastuny w 8 trybach prezentacji"
     }
   ],
   "groups": {

@@ -47,6 +47,10 @@ jobs:
         # Kanon kadrów czytany przez keyframes/ — generowany z project.json,
         # żeby nowy kadr pojawiał się na stronie bez edycji HTML.
         run: python3 tools/build_shots.py
+      - name: Check WARSAW MAP media index
+        # media.json jest generowane z istniejących zasobów; jeśli ktoś doda
+        # plik bez przebudowy indeksu, galeria pokaże go dopiero po buildzie.
+        run: python3 tools/build_warsaw_media.py --check
       - name: Check WARSAW MAP data
         # Waliduje data/*.json (kontrakt, relacje, pliki zdjęć) oraz komplet
         # 8 motywów i 8 układów — zatrzymuje deploy przed publikacją pustej mapy.
