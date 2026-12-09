@@ -51,6 +51,7 @@ export function buildCodex(world, state, cityPlaces = []) {
       locked: Boolean(place.locked),
       anchor: place.map ? { id: key, label: place.map.label, precision: place.map.precision } : null,
       district: city?.district || '',
+      districtKey: place.districtKey || '',
       photo: city?.image || '',
     };
   });

@@ -333,7 +333,7 @@ export function kindFromMime(mime = '', name = '') {
   return 'unknown';
 }
 
-/** Thumbnail path for repo artwork (assets/img/... → assets/thumbs/....webp) */
+/** Thumbnail path for repo artwork (master PNG → assets/thumbs/…webp) */
 export function thumbFor(relPath) {
   const m = String(relPath).match(/^\.\.\/assets\/img\/(.+)\.(png|jpg|jpeg)$/i);
   if (!m) return null;

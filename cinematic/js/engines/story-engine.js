@@ -5,10 +5,11 @@ import { saveState } from './save-engine.js?v=2';
 import { applyDeduction, canDeduce } from './evidence-engine.js?v=2';
 
 export class StoryEngine {
-  constructor(world, state, onChange = () => {}) { this.world = world; this.state = state; this.onChange = onChange; }
+  constructor(world, state, onChange = () => {}) { this.world = world; this.state = state; this.onChange = onChange; this.silent = false; }
   currentMission() { return getMission(this.world, this.state); }
   currentScene() { return getScene(this.world, this.state); }
-  persist() { const ok = saveState(this.state); this.onChange(this.state, ok); }
+  // `silent` is set by director mode: the stage still moves, the save does not.
+  persist() { if (this.silent) return false; const ok = saveState(this.state); this.onChange(this.state, ok); return ok; }
   start() { this.state.missionId = this.world.startMission; this.state.sceneIndex = 0; this.persist(); }
   advance() {
     const scene = this.currentScene(); if (!scene || scene.choices?.length) return false;

@@ -15,13 +15,16 @@ import { AudioEngine } from '../cinematic/js/engines/audio-engine.js';
 import { getSituation, getStoryboard, getAtlasPlaces, phaseFor, parseLocation, titleCase, tensionFor, PHASES } from '../cinematic/js/engines/situation-engine.js';
 import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/reveal-engine.js';
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
-import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
+import { normalizeCatalog, pickPlate, bridgeOffer, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
 import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
 import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
 import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
 import { visitedPath, sampleStops, shorten, buildTrailer, TRAILER_MAX_BEATS } from '../cinematic/js/engines/trailer-engine.js';
 import { buildCodex, codexTabs, searchCodex, filterCodex, normalizeText, PRECISION_LABEL } from '../cinematic/js/engines/codex-engine.js';
+import { buildDossier, dossierText, polishDate } from '../cinematic/js/engines/dossier-engine.js';
+import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, PREVIEW_FLAG } from '../cinematic/js/engines/director-engine.js';
+import { buildEndingCard, renderEndingCard, parseDeepLink, seedDeepLinkState, missionOrderUpTo, ENDING_SEEDS, CARD_WIDTH, CARD_HEIGHT } from '../cinematic/js/engines/ending-card-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -900,4 +903,288 @@ test('codex search ignores diacritics and stays inside the open tab', () => {
   assert.equal(searchCodex(codex, 'places', 'zajezdnia').length, 1);
   assert.equal(searchCodex(codex, 'people', 'zajezdnia').length, 0, 'the tab decides the fields');
   assert.equal(searchCodex(codex, 'clues', '').length, 8);
+});
+
+// ── Shareable ending card and deep links ────────────────────────────────────
+const finishedState = () => ({
+  ...createInitialState(),
+  missionId: 'dawn',
+  sceneIndex: 1,
+  completedMissions: ['prologue', 'archive', 'depot', 'cipher'],
+  clues: ['Bilet na przystanku', 'Stara fotografia'],
+  choices: [{ id: 'copy-map' }, { id: 'archive-record' }],
+  flags: { route: 'archive', archive_evidence: 'map', future_date: true, cipher_solved: true, cipher_method: 'deduced', final_choice: 'archive-record', story_complete: true, deduction_route: true },
+  relationships: { ...createInitialState().relationships, halina: 3 },
+});
+
+test('ending card is built only from what the run actually did', () => {
+  const card = buildEndingCard(world, finishedState(), { baseUrl: 'https://example.test/cinematic/', now: '2026-12-09T10:00:00Z' });
+  assert.equal(card.filename, 'five-voices-archive-record-ending-card.png');
+  assert.equal(card.ending.label, 'rejestr Haliny ujawniony');
+  assert.equal(card.stats.missions, 4);
+  assert.equal(card.stats.totalMissions, 5, 'the card repeats the credits denominator, never its own');
+  assert.equal(card.stats.choices, 2);
+  assert.equal(card.stats.deductions, 1);
+  assert.equal(card.route, 'archiwum');
+  assert.match(card.cipher, /3–2–4/);
+  assert.equal(card.bonds, 'Halina');
+  assert.deepEqual(card.stats.bonds, ['Halina']);
+  const url = new URL(card.shareUrl);
+  assert.equal(url.origin + url.pathname, 'https://example.test/cinematic/');
+  assert.equal(url.searchParams.get('mission'), 'dawn');
+  assert.equal(url.searchParams.get('ending'), 'archive-record');
+  assert.ok(card.dateLabel.includes('2026'), 'the card is dated');
+  assert.match(card.shareText, /rejestr Haliny ujawniony/);
+  assert.equal(CARD_WIDTH, 1080);
+  assert.equal(CARD_HEIGHT, 1350);
+});
+
+test('an empty run never claims an ending it did not reach', () => {
+  const card = buildEndingCard(world, createInitialState(), { baseUrl: '' });
+  assert.equal(card.stats.missions, 0);
+  assert.equal(card.stats.choices, 0);
+  assert.equal(card.ending.label, 'decyzja własna');
+  assert.equal(card.shareUrl.startsWith('?'), true, 'no base URL still yields a relative link');
+});
+
+test('deep links are accepted only for real missions and scenes', () => {
+  assert.equal(parseDeepLink('', world), null);
+  assert.equal(parseDeepLink('?mission=atlantis', world), null);
+  assert.equal(parseDeepLink('?mission=dawn&scene=nope', world), null);
+  const link = parseDeepLink('?mission=dawn&scene=dawn-choice&ending=shared', world);
+  assert.deepEqual(link, { missionId: 'dawn', sceneId: 'dawn-choice', ending: 'shared', view: 'play' });
+  assert.equal(parseDeepLink('?mission=dawn&scene=dawn-1&view=preview', world).view, 'preview');
+  assert.equal(parseDeepLink('?mission=dawn&view=director', world), null, 'only known views are accepted');
+  assert.equal(parseDeepLink('?mission=dawn&view=play', world).view, 'play');
+  const bare = parseDeepLink('?mission=cipher', world);
+  assert.equal(bare.missionId, 'cipher');
+  assert.equal(bare.sceneId, world.missions.cipher.scenes[0].id, 'a mission without a scene starts at its first scene');
+  assert.deepEqual(missionOrderUpTo(world, 'cipher'), ['prologue', 'archive', 'depot', 'cipher']);
+  assert.deepEqual(missionOrderUpTo(world, 'nope'), []);
+});
+
+test('a borrowed route unlocks its past and keeps the finale playable', () => {
+  const finale = world.missions.dawn.scenes.find(scene => scene.choices?.some(choice => choice.end));
+  for (const ending of Object.keys(ENDING_SEEDS)) {
+    const link = { missionId: 'dawn', sceneId: finale.id, ending };
+    const seeded = seedDeepLinkState(createInitialState(), link, world);
+    assert.equal(seeded.missionId, 'dawn');
+    assert.equal(seeded.sceneIndex, world.missions.dawn.scenes.findIndex(scene => scene.id === finale.id));
+    assert.deepEqual(seeded.unlockedMissions, ['prologue', 'archive', 'depot', 'cipher', 'dawn']);
+    assert.equal(seeded.flags.run_preview, ending);
+    const choice = finale.choices.find(item => item.set?.final_choice === ending);
+    assert.ok(choice, `${ending} maps to a finale choice`);
+    const branch = { archive: 'archive', depot: 'depot' }[ENDING_SEEDS[ending].flags.route];
+    if (branch) {
+      assert.equal(seeded.completedMissions.includes(branch), true, `${ending} keeps its own branch in the past`);
+      assert.equal(seeded.completedMissions.includes(branch === 'archive' ? 'depot' : 'archive'), false, `${ending} never claims the branch it skipped`);
+    }
+    assert.equal(canChoose(choice, seeded, world), true, `${ending} must stay reachable from its own link`);
+  }
+  const plain = seedDeepLinkState(createInitialState(), { missionId: 'cipher', sceneId: null, ending: null }, world);
+  assert.deepEqual(plain.completedMissions, [], 'a plain jump does not fake completed missions');
+  assert.equal(plain.flags.run_preview, 'cipher');
+});
+
+test('the ending card draws every line it promises onto the canvas', () => {
+  const drawn = [];
+  const gradient = { addColorStop() {} };
+  const ctx = {
+    fillStyle: '', strokeStyle: '', font: '', textAlign: '', lineWidth: 0,
+    fillRect() {}, strokeRect() {}, createRadialGradient() { return gradient; },
+    measureText: value => ({ width: String(value).length * 18 }),
+    fillText: (value, x, y) => drawn.push([String(value), x, y]),
+  };
+  const card = buildEndingCard(world, finishedState(), { baseUrl: 'https://example.test/cinematic/' });
+  const canvas = { width: 0, height: 0, getContext: () => ctx };
+  assert.equal(renderEndingCard(canvas, card), canvas);
+  assert.equal(canvas.width, CARD_WIDTH);
+  assert.equal(canvas.height, CARD_HEIGHT);
+  const text = drawn.map(([value]) => value);
+  assert.ok(text.includes('Ulica Pięciu Głosów'), 'the work title is on the card');
+  assert.ok(text.includes('rejestr Haliny ujawniony'), 'so is the ending');
+  assert.ok(text.some(value => value.includes('MISJE')), 'the stats keep their labels');
+  assert.ok(text.some(value => value.includes('example.test')), 'the card carries its own link');
+  assert.equal(text.some(value => /undefined|NaN|null/.test(value)), false, `no empty field leaks into the card: ${text.filter(v => /undefined|NaN|null/.test(v)).join(' | ')}`);
+  const rows = drawn.filter(([, x]) => x === 72).map(([, , y]) => y);
+  assert.ok(Math.max(...rows) < CARD_HEIGHT, 'nothing is drawn below the card');
+  assert.equal(renderEndingCard({ getContext: () => null }, card), null, 'a canvas-less browser is handled');
+});
+
+// ── Director mode: show any scene, record nothing ───────────────────────────
+test('the scene index covers every scene of the season exactly once', () => {
+  const index = buildSceneIndex(world);
+  assert.deepEqual(index.map(group => group.missionId), world.missionOrder);
+  const total = Object.values(world.missions).reduce((sum, mission) => sum + mission.scenes.length, 0);
+  assert.equal(index.reduce((sum, group) => sum + group.scenes.length, 0), total);
+  const prologue = index[0];
+  assert.equal(prologue.scenes[0].id, world.missions.prologue.scenes[0].id);
+  assert.equal(prologue.scenes[0].kicker.includes('PROLOG'), true);
+  assert.equal(prologue.scenes.every(scene => scene.title && typeof scene.index === 'number'), true);
+  assert.equal(buildSceneIndex({}).length, 0, 'an empty world has nothing to direct');
+});
+
+test('preview targets accept ids and indexes, and refuse anything else', () => {
+  const mission = world.missions.cipher;
+  const byId = previewTarget(world, 'cipher', mission.scenes[1].id);
+  assert.deepEqual(byId, { missionId: 'cipher', sceneIndex: 1 });
+  assert.deepEqual(previewTarget(world, 'cipher', 0), { missionId: 'cipher', sceneIndex: 0 });
+  assert.equal(previewTarget(world, 'atlantis', 0), null);
+  assert.equal(previewTarget(world, 'cipher', 'nope'), null);
+  assert.equal(previewTarget(world, 'cipher', 99), null);
+  assert.equal(previewTarget(world, 'cipher', -1), null);
+  assert.equal(previewTarget(world, 'cipher', 1.5), null);
+});
+
+test('stepping stays inside one mission instead of walking the story graph', () => {
+  const total = world.missions.cipher.scenes.length;
+  let target = { missionId: 'cipher', sceneIndex: 0 };
+  assert.equal(stepPreview(world, target, -1).sceneIndex, 0, 'the first scene is the floor');
+  for (let step = 1; step < total; step += 1) target = stepPreview(world, target, 1);
+  assert.equal(target.sceneIndex, total - 1);
+  assert.equal(stepPreview(world, target, 1).sceneIndex, total - 1, 'the last scene is the ceiling');
+  assert.equal(stepPreview(world, { missionId: 'atlantis', sceneIndex: 0 }, 1), null);
+});
+
+test('the preview bar describes the scene it is showing', () => {
+  const info = describePreview(world, { missionId: 'prologue', sceneIndex: 0 });
+  assert.equal(info.mission.title, world.missions.prologue.title);
+  assert.equal(info.counter, `01 / ${String(world.missions.prologue.scenes.length).padStart(2, '0')}`);
+  assert.match(info.label, new RegExp(`MISJA ${world.missions.prologue.number}`));
+  assert.equal(info.atStart, true);
+  assert.equal(info.atEnd, world.missions.prologue.scenes.length === 1);
+  assert.equal(describePreview(world, { missionId: 'atlantis', sceneIndex: 0 }), null);
+});
+
+test('a preview state is a copy with a marker, never a rewrite of the save', () => {
+  const state = { ...createInitialState(), flags: { route: 'archive' }, missionId: 'cipher', sceneIndex: 0 };
+  const preview = previewState(state, { missionId: 'dawn', sceneIndex: 1 });
+  assert.equal(preview.missionId, 'dawn');
+  assert.equal(preview.sceneIndex, 1);
+  assert.equal(preview.flags[PREVIEW_FLAG], 'dawn');
+  assert.equal(preview.flags.route, 'archive', 'the player flags still drive the text');
+  assert.equal(state.missionId, 'cipher', 'the original state is untouched');
+  assert.equal(state.flags[PREVIEW_FLAG], undefined);
+  assert.equal(isPreviewing(preview), true);
+  assert.equal(isPreviewing(state), false);
+  assert.equal(isPreviewing(undefined), false);
+});
+
+test('a silent StoryEngine advances the stage without writing the save', () => {
+  const memory = new Map();
+  globalThis.localStorage = { getItem:key=>memory.get(key)||null, setItem:(key,value)=>memory.set(key,value), removeItem:key=>memory.delete(key) };
+  try {
+    const engine = new StoryEngine(world, createInitialState());
+    engine.start();
+    const saved = memory.get(SAVE_KEY);
+    engine.silent = true;
+    assert.equal(engine.advance(), true, 'the scene still changes');
+    assert.equal(memory.get(SAVE_KEY), saved, 'the save is left exactly as it was');
+    engine.silent = false;
+    engine.advance();
+    assert.notEqual(memory.get(SAVE_KEY), saved, 'a real run writes again');
+  } finally { delete globalThis.localStorage; }
+});
+
+// ── Case dossier: the run as a printable document ──────────────────────────
+test('a fresh run produces an honest, nearly empty dossier', () => {
+  const dossier = buildDossier(world, createInitialState(), { now: '2026-12-09T09:00:00Z' });
+  assert.equal(dossier.statusLabel, 'przebieg w trakcie');
+  assert.equal(dossier.ending.reached, false);
+  assert.equal(dossier.ending.label, 'decyzja własna');
+  assert.deepEqual(dossier.decisions, []);
+  assert.deepEqual(dossier.evidence, []);
+  assert.deepEqual(dossier.deductions, []);
+  assert.equal(dossier.dateLabel, '9 grudnia 2026');
+  assert.deepEqual(dossier.route.map(mission => mission.status), ['available', 'locked', 'locked', 'locked', 'locked']);
+  assert.equal(dossier.route[1].statusLabel, 'zablokowana');
+  assert.equal(dossier.voices.length, Object.keys(world.characters).length);
+  assert.ok(dossier.sources.length >= 4);
+  assert.equal(dossier.run.find(([label]) => label === 'DECYZJE')[1], '0');
+});
+
+test('a finished dossier repeats the credits, not a nicer version of them', () => {
+  const state = {
+    ...createInitialState(),
+    missionId: 'dawn',
+    sceneIndex: 1,
+    completedMissions: ['prologue', 'archive', 'cipher'],
+    clues: ['Skasowany bilet'],
+    flags: { route: 'archive', archive_evidence: 'map', found_stop: true, found_map_line: true, cipher_solved: true, cipher_method: 'deduced', deduction_route: true, final_choice: 'archive-record', story_complete: true },
+    choices: [
+      { missionId: 'archive', sceneIndex: 1, choiceId: 'copy-map' },
+      { missionId: 'dawn', sceneIndex: 1, choiceId: 'archive-record' },
+    ],
+    inventory: ['Kopia planu'],
+    relationships: { ...createInitialState().relationships, halina: 3 },
+  };
+  const dossier = buildDossier(world, state, { now: new Date('2026-12-09T12:00:00Z') });
+  const credits = buildCredits(world, state);
+  assert.equal(dossier.statusLabel, 'przebieg ukończony');
+  assert.equal(dossier.ending.reached, true);
+  assert.equal(dossier.ending.label, credits.ending.label);
+  assert.equal(dossier.ending.line, credits.ending.line);
+  assert.deepEqual(dossier.run.map(([label]) => label), ['MISJE', 'DECYZJE', 'TROPY', 'DEDUKCJE', 'CELE POBOCZNE', 'TRASA', 'SZYFR']);
+  assert.equal(dossier.run.find(([label]) => label === 'MISJE')[1], `${credits.stats.missions} / ${credits.stats.totalMissions}`);
+  assert.equal(dossier.run.find(([label]) => label === 'TRASA')[1], 'archiwum');
+  assert.deepEqual(dossier.decisions.map(decision => decision.label), [
+    'Przepisać plan i zostawić zdjęcie.',
+    'Ujawnić archiwalny oryginał razem z Haliną.',
+  ]);
+  assert.equal(dossier.decisions[0].mission, 'MISJA 02A · Archiwum, które nie śpi');
+  assert.equal(dossier.decisions[0].scene, 'Fotografia sprzed siedemdziesięciu lat');
+  assert.deepEqual(dossier.evidence.map(clue => clue.title), ['Bilet na przystanku', 'Nazwa wymazanej ulicy']);
+  assert.deepEqual(dossier.deductions.map(item => item.title), ['Przystanek wskazuje ulicę']);
+  assert.equal(dossier.voices.find(voice => voice.id === 'halina').tier, 'zaufanie');
+  assert.deepEqual(dossier.inventory, ['Kopia planu']);
+});
+
+test('old saves with a bare choice id still print a real decision', () => {
+  const state = { ...createInitialState(), choices: [{ id: 'share-map' }] };
+  const dossier = buildDossier(world, state);
+  assert.equal(dossier.decisions.length, 1);
+  assert.equal(dossier.decisions[0].label, 'Opublikować mapę i oddać historię mieszkańcom.');
+  assert.equal(dossier.decisions[0].mission, 'MISJA 04 · Ulica Pięciu Głosów', 'the graph is searched when the log has no mission');
+  assert.equal(dossier.decisions[0].scene, 'Co zostawimy po sobie?');
+});
+
+test('the dossier can be read as text without losing a line', () => {
+  const state = { ...createInitialState(), flags: { final_choice: 'shared', story_complete: true }, completedMissions: ['prologue'] };
+  const text = dossierText(buildDossier(world, state, { now: '2026-12-09' }));
+  assert.match(text, /FIVE VOICES/);
+  assert.match(text, /ZAKOŃCZENIE: mapa opublikowana/);
+  assert.match(text, /PRZEBIEG/);
+  assert.match(text, /DROGA/);
+  assert.match(text, /GŁOSY/);
+  assert.equal(/undefined|null|NaN/.test(text), false, text.slice(0, 200));
+  assert.equal(polishDate('nope'), '');
+});
+
+// ── Codex bridge: a clue card can offer its own reconstruction ─────────────
+test('the codex bridge offers a plate honestly, or nothing at all', () => {
+  const districtPlate = { id: 'wola-plate', city: 'warsaw', district: 'wola', districtLabel: 'Wola', title: 'Zajezdnia', variants: [{ key: 'historical', label: 'Historyczna', file: 'a.jpg' }] };
+  const cityPlate = { ...districtPlate, id: 'city-plate', district: 'srodmiescie', districtLabel: 'Śródmieście' };
+  const offers = bridgeOffer([districtPlate, cityPlate], { city: 'warsaw', district: 'wola' });
+  assert.equal(offers.matched, 'district');
+  assert.equal(offers.plateId, 'wola-plate');
+  assert.match(offers.label, /Zobacz po odbudowie/);
+  assert.match(offers.note, /Wola/);
+  assert.match(offers.note, /hipoteza, nie dokumentacja/);
+  const fallback = bridgeOffer([cityPlate], { city: 'warsaw', district: 'wola' });
+  assert.equal(fallback.matched, 'city');
+  assert.match(fallback.label, /archiwum miasta/);
+  assert.match(fallback.note, /lokalizacja do potwierdzenia/);
+  assert.equal(bridgeOffer([], { district: 'wola' }), null, 'no catalogue, no promise');
+  assert.equal(bridgeOffer(null, { district: 'wola' }), null);
+});
+
+test('every codex place carries the district key the bridge needs', () => {
+  const codex = buildCodex(world, createInitialState(), []);
+  const atlasPlaces = getAtlasPlaces(world, createInitialState());
+  assert.equal(codex.places.length, atlasPlaces.length);
+  for (const place of codex.places) {
+    const atlas = atlasPlaces.find(item => item.id === place.id);
+    assert.equal(place.districtKey, atlas.districtKey, `${place.id} keeps its district key`);
+  }
+  assert.equal(codex.places.find(place => place.id === 'zajezdnia').districtKey, 'wola');
 });

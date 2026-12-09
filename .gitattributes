@@ -1,0 +1,11 @@
+# Binaries: no diffs, no merges, no line-ending games.
+*.mp4 binary
+*.webm binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp3 binary
+*.wav binary
+*.woff2 binary
+*.pdf binary

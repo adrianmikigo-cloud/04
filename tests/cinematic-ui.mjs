@@ -240,6 +240,22 @@ try {
   click(document.querySelector('[data-close="codexDrawer"]'));
   check('the codex stays closed after K', codexDrawer.hidden === true);
 
+  // ── codex → CITY REBORN: a clue card can open its own reconstruction ──────
+  click(document.getElementById('openCodex'));
+  await sleep(40);
+  click(document.querySelector('#codexTabs .drawer-tab[data-tab="places"]'));
+  const bridgeOffers = document.querySelectorAll('#codexBody .codex-bridge');
+  check('every place offers its reconstruction', bridgeOffers.length === 6, String(bridgeOffers.length));
+  check('the offer names the plate honestly', text('codexBody').includes('Po odbudowie (archiwum miasta)'), text('codexBody').slice(0, 120));
+  const firstOffer = bridgeOffers[0];
+  click(firstOffer);
+  check('the offer opens the atlas instead', document.getElementById('atlasDrawer').hidden === false && codexDrawer.hidden === true);
+  check('the atlas shows the plate for that place', document.getElementById('bridgeSection').hidden === false);
+  check('the atlas repeats the honest source', text('bridgeCopy').includes('archiwum miasta'), text('bridgeCopy'));
+  check('the stage announced the jump', text('toast').includes('CITY REBORN'), text('toast'));
+  click(document.querySelector('[data-close="atlasDrawer"]'));
+  check('the atlas closes again', document.getElementById('atlasDrawer').hidden === true);
+
   // ── evidence chip deep-links into the board ───────────────────────────────
   click(document.getElementById('sitEvidence'));
   check('evidence chip opens the evidence board', document.getElementById('evidenceBoard').hidden === false);
@@ -313,7 +329,8 @@ try {
   check('the music switch is on by default', musicToggle.checked === true);
   musicToggle.checked = false;
   musicToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
-  check('switching music off pauses the score', audioLog.filter(audio => audio.src.endsWith('.mp3')).every(audio => audio.paused === true));
+  // The score is the `music-*` pair; the interface foley is a separate, SFX-governed layer.
+  check('switching music off pauses the score', audioLog.filter(audio => audio.src.includes('music-')).every(audio => audio.paused === true));
   musicToggle.checked = true;
   musicToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
   await sleep(300);
