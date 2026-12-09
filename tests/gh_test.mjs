@@ -1,7 +1,10 @@
 import { JSDOM } from 'jsdom';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-const ROOT = '/home/user/04/universal-website-modifier';
+import { fileURLToPath } from 'node:url';
+/* Ścieżka liczona od pliku testu — wersja z zaszytym `/home/user/04` działała
+   tylko na jednej maszynie i po cichu nie uruchomiłaby się w CI. */
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'universal-website-modifier');
 const dom = new JSDOM('<!doctype html><html><body></body></html>', { runScripts: 'outside-only', url: 'http://localhost/' });
 const { window } = dom;
 window.fetch = (...a) => fetch(...a);

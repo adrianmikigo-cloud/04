@@ -92,12 +92,26 @@ jobs:
         run: node tests/warsaw-map-production.mjs
       - name: Galeria
         run: node tests/gallery.mjs
+      - name: Strona portfolio, FLOW i studio (serwer lokalny)
+        # Te trzy suite'y czytają prawdziwe pliki przez HTTP. Dotąd nie były
+        # w CI, więc ich porażki nikt nie widział — a było ich 10.
+        run: |
+          python3 -m http.server 5300 --bind 127.0.0.1 &
+          SERVER=$!
+          sleep 1
+          node tests/e2e.mjs http://127.0.0.1:5300/
+          node tests/flow.mjs http://127.0.0.1:5300/flow/
+          node tests/studio.mjs http://127.0.0.1:5300/studio/
+          kill $SERVER
       - name: Dostępność gry (kontrast, fokus, plakat)
         run: node --test tests/cinematic-a11y.mjs
       - name: Sterowanie i napisy końcowe gry
         run: |
           node tests/cinematic-controls.mjs
           node tests/cinematic-credits.mjs
+      - name: Universal Website Modifier
+        # Podnosi własny serwer na 5321; wymagał brakującego w jsdom CSS.escape.
+        run: node tests/uwm_test.mjs
       - name: UI gry
         run: node tests/cinematic-ui.mjs
       - name: Deep link gra ↔ archiwum
