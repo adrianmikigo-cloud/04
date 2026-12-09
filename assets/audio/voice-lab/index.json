@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Opisy próbek Voice Lab. Pliki są prawdą (generator skanuje dysk); ten plik dodaje emocję, tekst kwestii i ustawienia syntezy. Nowy plik bez wpisu pojawi się na stronie z plakietką „bez opisu”.",
+  "note": "Opisy próbek Voice Lab i audio projektu. Pliki są prawdą (generator skanuje dysk); ten plik dodaje emocję, tekst kwestii, ustawienie syntezy i ludzki tytuł. Nowy plik bez wpisu pojawi się na stronie z plakietką „bez opisu”.",
   "sessions": [
     {
       "id": "2026-12-09-a",
@@ -92,6 +92,133 @@
       "emotion": "ciekawość",
       "line_pl": "A jeśli ta mapa nie pokazuje miasta, tylko to, co ktoś bardzo chciał zapomnieć?",
       "use_pl": "Antek — pytanie kończące odcinek, zawieszenie w ciszy"
+    }
+  ],
+  "project": [
+    {
+      "path": "book02/audio/game-intro.mp3",
+      "title_pl": "Intro gry",
+      "use_pl": "Ambient rozdziału 1 — Śródmieście, wejście do gry"
+    },
+    {
+      "path": "book02/audio/game-archive.mp3",
+      "title_pl": "Archiwum",
+      "use_pl": "Ambient rozdziału 2A — czytelnia na Miodowej"
+    },
+    {
+      "path": "book02/audio/game-depot.mp3",
+      "title_pl": "Zajezdnia",
+      "use_pl": "Ambient rozdziału 2B — stara zajezdnia tramwajowa"
+    },
+    {
+      "path": "book02/audio/game-puzzle.mp3",
+      "title_pl": "Zagadka",
+      "use_pl": "Ambient zagadki „Rytm starej czwórki”"
+    },
+    {
+      "path": "book02/audio/game-ending.mp3",
+      "title_pl": "Finał",
+      "use_pl": "Ambient finału „Ulica Pięciu Głosów”"
+    },
+    {
+      "path": "book02/audio/ending-bell.mp3",
+      "title_pl": "Dzwon (finał)",
+      "use_pl": "Dźwięk zakończenia — dzwon"
+    },
+    {
+      "path": "book02/audio/ending-map.mp3",
+      "title_pl": "Mapa (finał)",
+      "use_pl": "Dźwięk zakończenia — mapa"
+    },
+    {
+      "path": "book02/audio/ending-photo.mp3",
+      "title_pl": "Fotografia (finał)",
+      "use_pl": "Dźwięk zakończenia — fotografia"
+    },
+    {
+      "path": "book02/audio/ending-token.mp3",
+      "title_pl": "Żeton (finał)",
+      "use_pl": "Dźwięk zakończenia — żeton"
+    },
+    {
+      "path": "story-studio/assets/audio/amb-library-archive.mp3",
+      "title_pl": "Biblioteka (Story Studio)",
+      "use_pl": "Ambient archiwum / biblioteki"
+    },
+    {
+      "path": "story-studio/assets/audio/amb-night-city.mp3",
+      "title_pl": "Nocne miasto (Story Studio)",
+      "use_pl": "Ambient nocnego miasta"
+    },
+    {
+      "path": "story-studio/assets/audio/music-tension-pulse.mp3",
+      "title_pl": "Napięcie (Story Studio)",
+      "use_pl": "Muzyka — puls napięcia"
+    },
+    {
+      "path": "story-studio/assets/audio/music-the-map.mp3",
+      "title_pl": "Motyw mapy (Story Studio)",
+      "use_pl": "Muzyka — motyw mapy"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-door-slide.mp3",
+      "title_pl": "Drzwi (SFX)",
+      "use_pl": "Przesuwane drzwi — wejście do piwnicy"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-footsteps-wet.mp3",
+      "title_pl": "Mokre kroki (SFX)",
+      "use_pl": "Kroki po mokrym bruku"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-paper-turn.mp3",
+      "title_pl": "Kartka (SFX)",
+      "use_pl": "Odwracana kartka — archiwum"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-pencil-scratch.mp3",
+      "title_pl": "Ołówek (SFX)",
+      "use_pl": "Ołówek po papierze — rysowanie mapy"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-rain-loop.mp3",
+      "title_pl": "Deszcz (pętla, SFX)",
+      "use_pl": "Deszcz zapętlony — Story Studio"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-tram-bell.mp3",
+      "title_pl": "Dzwonek tramwaju (SFX)",
+      "use_pl": "Dzwonek „czwórki” — Story Studio"
+    },
+    {
+      "path": "assets/audio/narration/scenes-01-10-lektor.wav",
+      "title_pl": "Lektor PL — sceny 1–10",
+      "use_pl": "Narracja pod film „Sceny 1–10” (18 s)"
+    },
+    {
+      "path": "assets/audio/sfx/rain.wav",
+      "title_pl": "Deszcz (pętla)",
+      "use_pl": "Szum deszczu, 20 s, do zapętlenia"
+    },
+    {
+      "path": "assets/audio/sfx/tram-bell.wav",
+      "title_pl": "Dzwonek tramwaju",
+      "use_pl": "Trzy uderzenia dzwonka nocnej „czwórki”"
+    },
+    {
+      "path": "assets/audio/sfx/knocking.wav",
+      "title_pl": "Pukanie w rytm trasy",
+      "use_pl": "Pukanie jak w scenie „Pod podwórkiem”"
+    },
+    {
+      "path": "assets/audio/sfx/lamp-buzz.wav",
+      "title_pl": "Brzęczenie lampy",
+      "use_pl": "Lampa uliczna + trzaski, 10 s"
+    },
+    {
+      "path": "assets/audio/sfx/city-night.wav",
+      "title_pl": "Nocne miasto (pętla)",
+      "use_pl": "Niskie tło miasta, 20 s, do zapętlenia"
     }
   ]
 }
