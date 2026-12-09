@@ -295,3 +295,9 @@ Podkład mapy to zdjęcia lotnicze **Esri World Imagery** (Maxar / Earthstar Geo
 > „rozwijaj dalej ten projekt”
 
 Faza 7 z master specu: `warsaw-map/admin.html` + `js/admin.js`. Edycja 47 miejsc zapisuje się w `localStorage` jako nakładka `warsaw-map.edits.v1` (`{ locations: { id: pola }, order: [id] }`), a atlas stosuje ją przy każdym starcie — działa na GitHub Pages, bez serwera i bez klucza API. Walidacja tym samym `validateLocation` co atlas (złe współrzędne blokują zapis), cofnięcie miejsca, kolejność ▲ ▼, eksport `warsaw-map.edits.v1.json` i import z walidacją. Test: `node tests/warsaw-map-admin.mjs`. Zasada: repo pozostaje źródłem prawdy, a wyeksportowany JSON scalamy ręcznie z `data/locations.json` i sprawdzamy `python3 tools/check_warsaw_map.py`.
+
+### Panel produkcji KEYFRAME / SHOT / ACTION — 2026-12-08
+
+> „dalej”
+
+Faza 3 z master specu: `warsaw-map/production.html`. Trzy zakładki — **KADRY** (112 kadrów z `assets/data/shots.json`, filtry: z miejscem / bez miejsca / bez mastera, wyszukiwarka, badge „wg tytułu” przy dopasowaniu niepewnym), **SCENY** (29 scen z pól `production.scenes` i obrazów `sc-*`) oraz **POSTACIE** (5 bohaterów z `heroes.json`, wyłącznie zatwierdzone portrety `char-0N-*-v03-arcane-painted.png`). Przypisanie kadru do miejsca zapisuje się w nakładce `warsaw-map.edits.v1.shotLocations`, więc eksport JSON z panelu admina zabiera je ze sobą. Przy okazji naprawiono dane: `locations.json` wskazywał stare id postaci (`char-03-hania`, `char-04-marek`, `char-05-bartek`) — zamieniono na aktualną obsadę (`char-03-mila`, `char-04-antek`, `char-05-nina`). Test: `node tests/warsaw-map-production.mjs`.

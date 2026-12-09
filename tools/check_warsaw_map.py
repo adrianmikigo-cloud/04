@@ -215,6 +215,24 @@ def check_admin(report) -> None:
     report.check("warsaw-map admin", 1, [], "panel administracyjny kompletny")
 
 
+def check_production(report) -> None:
+    page = os.path.join(APP, "production.html")
+    if not os.path.exists(page):
+        report.error("warsaw-map/production.html — brak panelu produkcji")
+        return
+    html = open(page, encoding="utf-8").read()
+    for needle in ["js/store.js", "js/production.js", "css/tokens.css", "css/production.css"]:
+        if needle not in html:
+            report.error(f"production.html nie zawiera {needle}")
+    for path in ["js/production.js", "css/production.css"]:
+        if not os.path.exists(os.path.join(APP, path)):
+            report.error(f"brak pliku {path}")
+    shots = json.load(open(os.path.join(ROOT, "assets/data/shots.json"), encoding="utf-8")).get("shots", [])
+    kf_ids = {i.get("id") for i in load("media.json").get("items", []) if i.get("cat") == "keyframes"}
+    missing = [s.get("id") for s in shots if "kf-" + str(s.get("id")) not in kf_ids]
+    report.check("warsaw-map produkcja", len(shots), missing, "kadrów bez wpisu w media.json")
+
+
 class Report:
     def __init__(self) -> None:
         self.errors: list[str] = []
@@ -242,6 +260,7 @@ def main() -> int:
     check_river(rep)
     check_entry(rep)
     check_admin(rep)
+    check_production(rep)
 
     if args.json:
         print(json.dumps({"ok": not rep.errors, "errors": rep.errors,
