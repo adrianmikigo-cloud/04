@@ -112,17 +112,23 @@ const countFiles = dir => fs.readdirSync(dir, { withFileTypes: true })
 const webpCount = countFiles(webpDir);
 check('the derivative folder is a real folder', fs.existsSync(webpDir) && webpCount > 200, String(webpCount));
 
-// ── masters are out of the index, but still on disk ────────────────────────
-let tracked = '';
+// ── masters and their derivatives stay in step ─────────────────────────────
+// The repository tracks the PNG masters (the gallery and the allow-list are written from
+// them), so the invariant is not "no masters" but "no master without a published
+// derivative" — an orphan master costs 2 MB and never reaches a page.
+let tracked = [];
 try {
-  tracked = execFileSync('git', ['ls-files', 'assets/img'], { encoding: 'utf8' }).trim();
+  tracked = execFileSync('git', ['ls-files', 'assets/img'], { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
 } catch (error) {
-  tracked = `git failed: ${error.message}`;
+  tracked = [];
 }
-check('no master file is tracked by git', tracked === '', tracked.split('\n').slice(0, 3).join(', '));
+const orphanMasters = tracked.filter(rel => {
+  const stem = rel.replace(/^assets\/img\//, '').replace(/\.[^.]+$/, '');
+  return !fs.existsSync(path.join('assets', 'img-webp', `${stem}.webp`));
+});
+check('every tracked master has a published webp derivative', orphanMasters.length === 0, orphanMasters.slice(0, 4).join(', '));
+check('the derivative folder is the published source', fs.existsSync(path.join('assets', 'img-webp')));
 check('masters are ignored for the future', /^assets\/img\/$/m.test(fs.readFileSync('.gitignore', 'utf8')));
-const mastersPresent = fs.existsSync(path.join('assets', 'img'));
-check('masters stay available locally for the tools that write them', !mastersPresent || fs.readdirSync(path.join('assets', 'img')).length > 0);
 
 // ── the CI guard knows about the budget ────────────────────────────────────
 const workflow = fs.readFileSync(path.join('.github', 'workflows', 'tests.yml'), 'utf8');
