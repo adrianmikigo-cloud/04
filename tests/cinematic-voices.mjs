@@ -31,6 +31,22 @@ const speaking = scenes.filter(scene => scene.dialogue);
 
 // ── mapa runtime ↔ cast.json ───────────────────────────────────────────────
 check('każdy mówiący bohater ma rolę w runtime', [...new Set(speaking.map(s => s.dialogue.speaker))].every(speaker => DIALOGUE_CAST[speaker]));
+// Every line a scene can actually show has a recording — base line and every variant, each
+// under its own speaker (a variant may belong to Halina or Kuba inside Zosia's scene).
+const unrecorded = [];
+for (const scene of scenes) {
+  const dialogue = scene.dialogue;
+  if (!dialogue) continue;
+  const lines = [
+    [dialogue.speaker, scene.id, 0],
+    ...(dialogue.variants || []).map((variant, i) => [variant.speaker || dialogue.speaker, scene.id, i + 1]),
+  ];
+  for (const [speaker, id, variantIndex] of lines) {
+    if (!DIALOGUE_CAST[speaker]) continue;
+    if (!dialogueFile(speaker, id, variantIndex)) unrecorded.push(`${speaker} ${dialogueKey(id, variantIndex)}`);
+  }
+}
+check('all lines of the season are recorded', unrecorded.length === 0, unrecorded.join(', '));
 for (const [speaker, entry] of Object.entries(DIALOGUE_CAST)) {
   const role = cast.roles.find(item => item.speaker === speaker);
   check(`${speaker} ma rolę w cast.json`, Boolean(role), speaker);
@@ -72,14 +88,14 @@ check('wariant rozwiązywany jest na głos Haliny', halinaSaid.kind === 'dialogu
 // ── klucz linii i warianty ─────────────────────────────────────────────────
 check('klucz bez wariantu to scena', dialogueKey('dawn-1') === 'dawn-1');
 check('wariant ma własny klucz', dialogueKey('dawn-1', 2) === 'dawn-1#v2');
-check('wariant bez nagrania nie udaje nagrania', dialogueFile('HALINA', 'archive-1', 1) === null, String(dialogueFile('HALINA', 'archive-1', 1)));
+check('wariant bez nagrania nie udaje nagrania', dialogueFile('ZOSIA', 'intro-2', 3) === null, String(dialogueFile('ZOSIA', 'intro-2', 3)));
 
 // ── macierz decyzji ────────────────────────────────────────────────────────
 const spoken = resolveDialogueAudio({ preference: 'ai', speaker: 'ZOSIA', sceneId: 'intro-2' });
 check('nagrana kwestia gra', spoken.kind === 'dialogue' && spoken.file === 'zosia-intro-2.mp3' && spoken.reason === 'dialogue-clip', JSON.stringify(spoken));
 check('kwestia zna swojego aktora', spoken.actor === 'voice-13');
 check('wyłączona narracja wyłącza też postacie', resolveDialogueAudio({ preference: 'off', speaker: 'ZOSIA', sceneId: 'intro-2' }).reason === 'preference-off');
-check('brak nagrania to cisza z powodem', resolveDialogueAudio({ preference: 'ai', speaker: 'ANTEK', sceneId: 'depot-2' }).reason === 'no-clip');
+check('brak nagrania to cisza z powodem', resolveDialogueAudio({ preference: 'ai', speaker: 'ANTEK', sceneId: 'cipher-1' }).reason === 'no-clip');
 check('nieobsadzona postać to cisza z powodem', resolveDialogueAudio({ preference: 'ai', speaker: 'MILA', sceneId: 'intro-1' }).reason === 'uncast');
 check('scena bez dialogu nie ma kwestii', resolveDialogueAudio({ preference: 'ai', speaker: '', sceneId: 'intro-1' }).reason === 'no-dialogue');
 check('każdy powód ma zdanie po polsku', Object.keys(DIALOGUE_REASON).every(key => DIALOGUE_REASON[key].length > 3));

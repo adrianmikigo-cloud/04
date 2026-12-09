@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Jedno miejsce, w którym mieszka obsada. Lnii nie ma tu ani jednej — tekst czytamy zawsze z js/data.js, żeby scena i nagranie nie mogły się rozjechać. Tu są tylko aktorzy, role i to, kto kogo gra.",
+  "note": "Jedno miejsce, w którym mieszka obsada. Linii nie ma tu ani jednej — tekst czytamy zawsze z js/data.js, żeby scena i nagranie nie mogły się rozjechać. Tu są tylko aktorzy, role i to, kto kogo gra.",
   "actors": [
     {
       "id": "voice-00",
@@ -237,7 +237,10 @@
         "archive-1": "halina-archive-1.mp3",
         "archive-2": "halina-archive-2.mp3",
         "dawn-1#v3": "halina-dawn-1-v3.mp3",
-        "dawn-choice#v1": "halina-dawn-choice-v1.mp3"
+        "dawn-choice#v1": "halina-dawn-choice-v1.mp3",
+        "archive-1#v1": "halina-archive-1-v1.mp3",
+        "archive-1#v2": "halina-archive-1-v2.mp3",
+        "archive-2#v1": "halina-archive-2-v1.mp3"
       }
     },
     "kuba": {
@@ -250,7 +253,10 @@
     },
     "antek": {
       "dir": "assets/audio/dialogue",
-      "files": {}
+      "files": {
+        "intro-choice": "antek-intro-choice.mp3",
+        "depot-2": "antek-depot-2.mp3"
+      }
     }
   }
 }

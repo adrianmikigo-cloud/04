@@ -61,12 +61,18 @@ export const DIALOGUE_CAST = {
     'dawn-1#v2': 'zosia-dawn-1-v2.mp3',
     'dawn-1#v5': 'zosia-dawn-1-v5.mp3',
   } },
-  ANTEK: { role: 'antek', actor: 'voice-09', files: {} },
+  ANTEK: { role: 'antek', actor: 'voice-09', files: {
+    'intro-choice': 'antek-intro-choice.mp3',
+    'depot-2': 'antek-depot-2.mp3',
+  } },
   HALINA: { role: 'halina', actor: 'voice-14', files: {
     'archive-1': 'halina-archive-1.mp3',
     'archive-2': 'halina-archive-2.mp3',
     'dawn-1#v3': 'halina-dawn-1-v3.mp3',
     'dawn-choice#v1': 'halina-dawn-choice-v1.mp3',
+    'archive-1#v1': 'halina-archive-1-v1.mp3',
+    'archive-1#v2': 'halina-archive-1-v2.mp3',
+    'archive-2#v1': 'halina-archive-2-v1.mp3',
   } },
   KUBA: { role: 'kuba', actor: 'voice-12', files: {
     'depot-1': 'kuba-depot-1.mp3',
