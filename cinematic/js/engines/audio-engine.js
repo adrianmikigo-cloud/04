@@ -1,4 +1,4 @@
-import { media } from '../data.js?v=6';
+import { media } from '../data.js?v=7';
 export class AudioEngine {
   constructor(audio) { this.audio = audio; this.enabled = false; this.currentPath = ''; }
   // `src` is optional: per-scene narration clips resolve through a different folder than

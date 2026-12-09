@@ -92,9 +92,12 @@
     <span>Linie w sezonie <b>${totalLines}</b></span>
     <span>Aktorzy w puli <b>${cast.actors.length}</b></span>`;
 
+  // A sample lives either in the auditions folder or — once the actor has real lines — at a
+  // repo-relative path such as assets/audio/dialogue/zosia-intro-2.mp3.
+  const sampleUrl = src => (src.includes('/') ? `../../${src}` : `auditions/${src}`);
   const play = (src, button) => {
     document.querySelectorAll('button[aria-pressed="true"]').forEach(other => other.setAttribute('aria-pressed', 'false'));
-    player.src = `auditions/${src}`;
+    player.src = sampleUrl(src);
     player.play().catch(() => {});
     button?.setAttribute('aria-pressed', 'true');
   };

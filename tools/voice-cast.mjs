@@ -44,13 +44,15 @@ export function linesFor(role) {
     }));
   }
   if (role.kind === 'dialogue') {
+    const files = cast.productions?.[role.id]?.files || {};
     const lines = [];
     for (const scene of scenes) {
       const dialogue = scene.dialogue;
       if (!dialogue || dialogue.speaker !== role.speaker) continue;
-      lines.push({ key: scene.id, where: scene.title, text: dialogue.text, file: null });
+      lines.push({ key: scene.id, where: scene.title, text: dialogue.text, file: files[scene.id] || null });
       (dialogue.variants || []).forEach((variant, i) => {
-        lines.push({ key: `${scene.id}#v${i + 1}`, where: `${scene.title} (wariant)`, text: variant.text, file: null });
+        const key = `${scene.id}#v${i + 1}`;
+        lines.push({ key, where: `${scene.title} (wariant)`, text: variant.text, file: files[key] || null });
       });
     }
     return lines;
@@ -74,12 +76,12 @@ function status() {
   console.log('OBSADA');
   console.log('');
   for (const role of cast.roles) {
-    const { lines, ready, missing } = stateOf(role);
+    const { lines, ready, missing, dir } = stateOf(role);
     const actor = role.assigned ? actorById.get(role.assigned) : null;
     const who = actor ? `${actor.id} · ${actor.register}` : '— nieobsadzona —';
-    const counts = role.wired ? `${ready.length}/${lines.length} nagrane` : `${lines.length} linii do nagrania`;
+    const counts = dir ? `${ready.length}/${lines.length} nagrane` : `${lines.length} linii do nagrania`;
     console.log(`  ${pad(role.name, 10)} ${pad(who, 38)} ${counts}`);
-    if (missing.length && role.wired) {
+    if (missing.length && dir) {
       console.log(`             brakuje: ${missing.map(line => line.key).join(', ')}`);
     }
   }
@@ -125,7 +127,8 @@ function verify() {
     seen.add(actor.id);
     for (const file of [actor.sample, ...(actor.takes || [])]) {
       if (!file) { problems.push(`aktor ${actor.id} nie ma próbki`); continue; }
-      if (!fs.existsSync(path.join(ROOT, 'cinematic/voice/auditions', file))) problems.push(`brak próbki ${file} (${actor.id})`);
+      const candidate = file.includes('/') ? path.join(ROOT, file) : path.join(ROOT, 'cinematic/voice/auditions', file);
+      if (!fs.existsSync(candidate)) problems.push(`brak próbki ${file} (${actor.id})`);
     }
   }
   for (const role of cast.roles) {
@@ -147,13 +150,16 @@ function verify() {
     const names = Object.values(production.files || {});
     const dupes = names.filter((name, i) => names.indexOf(name) !== i);
     if (dupes.length) problems.push(`rola ${roleId} pisze dwa razy do ${dupes[0]}`);
-    const sceneIds = new Set(scenes.map(scene => scene.id));
+    const role = roleById.get(roleId);
+    const validKeys = new Set(linesFor(role || { kind: 'scene-text' }).map(line => line.key));
     for (const key of Object.keys(production.files || {})) {
-      if (roleId === 'narrator' && !sceneIds.has(key)) problems.push(`produkcja ${roleId} mapuje nieistniejącą scenę ${key}`);
+      if (!validKeys.has(key)) problems.push(`produkcja ${roleId} mapuje nieistniejącą linię ${key}`);
     }
   }
   // żadna próbka na dysku nie może wisieć bez właściciela
-  const known = new Set(cast.actors.flatMap(actor => [actor.sample, ...(actor.takes || [])]).filter(Boolean));
+  const known = new Set(cast.actors.flatMap(actor => [actor.sample, ...(actor.takes || [])])
+    .filter(Boolean)
+    .filter(file => !file.includes('/')));
   const onDisk = fs.readdirSync(path.join(ROOT, 'cinematic/voice/auditions')).filter(name => /\.(mp3|wav)$/.test(name));
   for (const name of onDisk) {
     if (!known.has(name)) problems.push(`próbka ${name} nie należy do żadnego aktora`);

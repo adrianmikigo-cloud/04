@@ -67,8 +67,11 @@ check('each preference has a label and a hint', NARRATION_PREFERENCES.every(valu
 check('an unknown preference falls back to ai', normalisePreference('shout') === 'ai' && normalisePreference(undefined) === 'ai');
 
 const withClip = scenes.find(scene => narrationFile(scene.id));
-const withoutClip = scenes.find(scene => !narrationFile(scene.id));
-check('the harness has both kinds of scene', Boolean(withClip) && Boolean(withoutClip), `${withClip?.id} / ${withoutClip?.id}`);
+// All twelve scenes are recorded now, so the fallback is proven on an id the map does not
+// know — the same path a newly written scene takes before anyone records it.
+const withoutClip = scenes.find(scene => !narrationFile(scene.id)) || { id: 'scena-bez-nagrania', missionAudio: scenes[0].missionAudio };
+check('the harness covers both the clip and the fallback path', Boolean(withClip) && Boolean(withoutClip), `${withClip?.id} / ${withoutClip?.id}`);
+check('every scene in the season has its own clip', scenes.every(scene => narrationFile(scene.id)), String(scenes.filter(s => !narrationFile(s.id)).length));
 
 const aiWithClip = resolveNarration({ preference: 'ai', sceneId: withClip.id, missionAudio: withClip.missionAudio });
 check('a voiced scene plays its own clip', aiWithClip.kind === 'scene' && aiWithClip.file === narrationFile(withClip.id) && aiWithClip.reason === 'scene-clip', JSON.stringify(aiWithClip));

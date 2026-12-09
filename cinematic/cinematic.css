@@ -421,3 +421,7 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 .projection-actions .text-control:hover { color:var(--accent) }
 body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .scene-nav,body.is-projecting .scene-caption { opacity:.25 }
 @media (max-width:720px) { .projection-screen { grid-template-rows:auto minmax(0,1fr) auto } .projection-note { font-size:13px } }
+.dialogue-play{display:inline-flex;align-items:center;gap:7px;flex:none;margin-left:auto;padding:5px 10px;border:1px solid var(--line);background:rgba(8,11,16,.5);color:#f4d7a2;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.dialogue-play:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
+.dialogue-play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dialogue-play[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}

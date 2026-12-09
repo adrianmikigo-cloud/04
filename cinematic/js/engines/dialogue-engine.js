@@ -7,8 +7,10 @@ function matches(when, state) {
 export function resolveDialogue(scene,state) {
   const line=scene?.dialogue;
   if(!line)return null;
-  const variant=(line.variants||[]).find(item=>matches(item.when,state));
-  return variant ? { ...line, ...variant, variants:undefined } : line;
+  const variants=line.variants||[];
+  const index=variants.findIndex(item=>matches(item.when,state));
+  // variantIndex lets the audio layer pick the recording of the line that is actually shown.
+  return index>=0 ? { ...line, ...variants[index], variants:undefined, variantIndex:index+1 } : { ...line, variantIndex:0 };
 }
 export function presentDialogue(scene, elements, state) {
   const line=resolveDialogue(scene,state);

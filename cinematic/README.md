@@ -94,6 +94,7 @@ node tests/cinematic-projection.mjs    # projekcja aktu I: rozmiar, brak zapisu,
 node tests/cinematic-sfx.mjs           # foley: mapa cue'ów, tłumienie, przełącznik, jsdom
 node tests/cinematic-narration.mjs     # lektor: mapa scen ↔ dysk, trzy tryby, fallback, jsdom
 node tests/cinematic-cast.mjs          # obsada: pula ↔ próbki, role ↔ tekst, runtime ↔ cast.json, CLI
+node tests/cinematic-voices.mjs        # głosy postaci: mapa ↔ cast.json, cisza z powodem, jsdom: przycisk i przekazanie po lektorze
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -149,8 +150,28 @@ node tools/voice-cast.mjs verify          # spójność obsady, próbek i map pl
 - **`voice/casting.html`** to podgląd: karta każdej roli, cała pula do odsłuchania, obecna obsada
   i policzone nagrania. Strona jest tylko czytelnią — edytuje się `cast.json`, nie HTML.
 
-Stan: lektor obsadzony (`voice-11`, 10 z 12 scen nagranych), cztery role postaci czekają na
-głosy. To nie jest brak — to kolejka, którą widać.
+Stan: lektor obsadzony (`voice-11`, 12 z 12 scen), cztery role postaci obsadzone, 8 z 23 kwestii
+nagranych. To nie jest brak — to kolejka, którą widać.
+
+## Głosy postaci (D)
+
+Kwestia w grze to teraz **druga warstwa dźwięku**: narrator czyta scenę, a postać odpowiada
+swoim głosem — po zakończeniu klipu lektora, nie na ślepo w środku zdania.
+
+| Postać | Głos | Kwestie |
+| --- | --- | --- |
+| Zosia | `voice-13` | 5 z 15 (warianty z dowodem i bez — do dogrania) |
+| Halina | `voice-14` | 2 z 5 |
+| Kuba | `voice-12` | 1 z 1 |
+| Antek | `voice-09` | 0 z 2 — obsadzony, jeszcze nie nagrany |
+
+- Klipy leżą w `assets/audio/dialogue/<rola>-<scena>[-v<n>].mp3`. Wariant ma własny plik, bo
+  w grze rozbrzmiewa tylko ten, który jest pokazany na ekranie.
+- Pod dialogiem stoi przycisk **„Usłysz kwestię"** — pojawia się tylko wtedy, gdy kwestia ma
+  nagranie, i znika przy wyłączonej narracji. Bez nagrania nie ma przycisku udającego dźwięk.
+- Wyłączona narracja wyłącza **obie** warstwy. Cisza jest decyzją, nie awarią.
+- Dźwięk kwestii gra też sam z siebie po klipie narratora, ale tylko gdy narracja jest włączona,
+  gra nie jest w pauzie i nie trwa podgląd reżysera.
 
 ## Lektor: scena po scenie (C)
 
@@ -167,10 +188,9 @@ Trzy stany, żadnego udawania:
 
 - Klipy leżą w `assets/audio/narration/scene-NN-<id>.mp3`, obok ludzkiego nagrania
   `scenes-01-10-lektor.wav`, które zostało nietknięte. Głos: `voice-00` (sesja robocza).
-- **Pokrycie: 10 z 12 scen.** Dwie ostatnie (`dawn-1`, `dawn-choice`) nie mają jeszcze klipu
-  i grają z nagrania misji — Ustawienia pokazują to wprost („Wgrane klipy: 10 z 12 scen”),
+- **Pokrycie: 12 z 12 scen.** Ustawienia liczą to z dysku („Wgrane klipy: 12 z 12 scen”),
   a test pilnuje, że mapa scen zgadza się z dyskiem **w obie strony**: ani martwego pliku, ani
-  obietnicy bez pliku.
+  obietnicy bez pliku. Nowa scena bez nagrania nadal uczciwie spadnie na `fallback`.
 - Wybór zapisuje się w `preferences.narration` razem z przebiegiem, więc wraca po odświeżeniu.
 - Miks: partytura schodzi do 55% pod lektorem (istniejący ducking), a przycisk ♫ zatrzymuje
   narrację źródła, które właśnie gra.
@@ -356,8 +376,9 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Typografia self-host: 22 pliki WOFF2, zero zapytań do Google, pierwszeństwo preload | gotowa |
 | Projekcja aktu I: montaż 10 scen z lektorem, strumieniowany, bez wpływu na zapis | gotowa |
 | Foley interfejsu: szuflada, kartka, ołówek, kroki — pod jednym przełącznikiem | gotowy |
-| Lektor AI per scena: 10 klipów, tryb misji i cisza, uczciwy fallback | gotowy (10/12 scen) |
+| Lektor AI per scena: 12 klipów, tryb misji i cisza, uczciwy fallback | gotowy |
 | System obsady: cast.json, generator skryptu do nagrania, verify w CI, strona obsady | gotowy |
+| Głosy postaci: osobny klip na kwestię, przekazanie po lektorze, cisza z powodem | gotowy (8 z 23 kwestii) |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |

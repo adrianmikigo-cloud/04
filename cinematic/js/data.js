@@ -2,6 +2,7 @@ export const media = {
   image: (path) => new URL(`../../assets/img-webp/${path}`, import.meta.url).href,
   audio: (path) => new URL(`../../book02/audio/${path}`, import.meta.url).href,
   narration: (path) => new URL(`../../assets/audio/narration/${path}`, import.meta.url).href,
+  dialogue: (path) => new URL(`../../assets/audio/dialogue/${path}`, import.meta.url).href,
   video: (path) => new URL(`../../assets/media/acts/${path}`, import.meta.url).href,
   sfx: (path) => new URL(`../../assets/audio/sfx/${path}`, import.meta.url).href,
   music: (path) => new URL(`../../story-studio/assets/audio/${path}`, import.meta.url).href,

@@ -36,6 +36,59 @@ export const SCENE_NARRATION = {
   'depot-choice': 'scene-08-depot-choice.mp3',
   'cipher-1': 'scene-09-cipher-1.mp3',
   'cipher-choice': 'scene-10-cipher-choice.mp3',
+  'dawn-1': 'scene-11-dawn-1.mp3',
+  'dawn-choice': 'scene-12-dawn-choice.mp3',
+};
+
+// ── Głosy postaci ───────────────────────────────────────────────────────────
+// Character lines are a second audio layer: the narrator reads the scene, then the
+// character answers in their own voice. Same honesty rule as narration — if the line has no
+// recording, nothing plays and the reason says why (`no-clip`, `uncast`).
+//
+// Keys are scene ids; `#v1`, `#v2`… mean a conditional variant of the same line, because only
+// one variant is ever shown, so only one is ever heard.
+export const DIALOGUE_CAST = {
+  ZOSIA: { role: 'zosia', actor: 'voice-13', files: {
+    'intro-2': 'zosia-intro-2.mp3',
+    'cipher-1': 'zosia-cipher-1.mp3',
+    'cipher-choice': 'zosia-cipher-choice.mp3',
+    'dawn-1': 'zosia-dawn-1.mp3',
+    'dawn-choice': 'zosia-dawn-choice.mp3',
+  } },
+  ANTEK: { role: 'antek', actor: 'voice-09', files: {} },
+  HALINA: { role: 'halina', actor: 'voice-14', files: {
+    'archive-1': 'halina-archive-1.mp3',
+    'archive-2': 'halina-archive-2.mp3',
+  } },
+  KUBA: { role: 'kuba', actor: 'voice-12', files: { 'depot-1': 'kuba-depot-1.mp3' } },
+};
+
+export function dialogueKey(sceneId, variantIndex = 0) {
+  return variantIndex > 0 ? `${sceneId}#v${variantIndex}` : sceneId;
+}
+
+export function dialogueFile(speaker, sceneId, variantIndex = 0) {
+  const entry = DIALOGUE_CAST[String(speaker || '').toUpperCase()];
+  return entry?.files?.[dialogueKey(sceneId, variantIndex)] || null;
+}
+
+export function resolveDialogueAudio({ preference, speaker, sceneId, variantIndex = 0 }) {
+  const who = String(speaker || '').toUpperCase();
+  if (!who) return { kind: 'silent', file: '', speaker: '', reason: 'no-dialogue' };
+  if (normalisePreference(preference) === 'off') return { kind: 'silent', file: '', speaker: who, reason: 'preference-off' };
+  const entry = DIALOGUE_CAST[who];
+  if (!entry) return { kind: 'silent', file: '', speaker: who, reason: 'uncast' };
+  const file = dialogueFile(who, sceneId, variantIndex);
+  if (!file) return { kind: 'silent', file: '', speaker: who, reason: 'no-clip' };
+  return { kind: 'dialogue', file, speaker: who, actor: entry.actor, reason: 'dialogue-clip' };
+}
+
+export const DIALOGUE_REASON = {
+  'dialogue-clip': 'kwestia nagrana',
+  'no-clip': 'ta kwestia nie ma jeszcze nagrania',
+  uncast: 'postać nie ma jeszcze głosu',
+  'preference-off': 'narracja wyłączona',
+  'no-dialogue': 'scena bez dialogu',
 };
 
 export const NARRATION_PREFERENCES = ['ai', 'mission', 'off'];

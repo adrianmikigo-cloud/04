@@ -32,3 +32,4 @@ body { overflow: visible !important; font-family: Georgia, 'Times New Roman', se
 .print-foot { margin-top: 14pt; padding-top: 6pt; border-top: .6pt solid #6b6156; font: 7pt/1.4 'Courier New', monospace; letter-spacing: .05em }
 .print-source b { font-size: 8.5pt }
 a[href]:after { content: '' }
+@media print{.dialogue-play{display:none!important}}

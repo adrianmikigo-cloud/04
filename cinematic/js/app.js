@@ -1,10 +1,10 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js?v=6';
+import { world, layouts, palettes, media, validateWorld } from './data.js?v=7';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
 import { StoryEngine } from './engines/story-engine.js?v=2';
 import { SliderEngine } from './engines/slider-engine.js?v=4';
 import { AudioEngine } from './engines/audio-engine.js?v=3';
-import { presentDialogue } from './engines/dialogue-engine.js?v=2';
+import { presentDialogue, resolveDialogue as resolveSceneDialogue } from './engines/dialogue-engine.js?v=3';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
 import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=2';
 import { canChoose } from './engines/choice-engine.js?v=2';
@@ -15,7 +15,7 @@ import { Reveal } from './engines/reveal-engine.js?v=1';
 import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
 import { PROJECTION, projectionMeta, describeTime } from './engines/projection-engine.js?v=1';
 import { UiSoundEngine } from './engines/ui-sound-engine.js?v=1';
-import { resolveNarration, narrationCoverage, NARRATION_LABEL, NARRATION_HINT, NARRATION_PREFERENCES, normalisePreference } from './engines/narration-engine.js?v=1';
+import { resolveNarration, resolveDialogueAudio, narrationCoverage, NARRATION_LABEL, NARRATION_HINT, NARRATION_PREFERENCES, normalisePreference } from './engines/narration-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
 import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from './engines/city-engine.js?v=2';
 import { buildCredits, endingLine, finalChoiceLabel } from './engines/credits-engine.js?v=1';
@@ -29,7 +29,7 @@ import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewSt
 import { buildDossier } from './engines/dossier-engine.js?v=1';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -691,6 +691,49 @@ const currentNarration = (mission, scene) => resolveNarration({
   missionAudio: mission?.audio || '',
 });
 const narrationSource = (file, kind) => (kind === 'scene' ? media.narration(file) : media.audio(file));
+
+// ── Głos postaci ────────────────────────────────────────────────────────────
+// The character line is a second source, played after the narrator finishes. It follows the
+// same rule as narration: a missing recording means silence and a reason, never a pretend line.
+// `pendingDialogue` remembers the resolved URL for the scene, so the speaker button and the
+// end-of-narration hand-off cannot drift apart.
+let pendingDialogue = '';
+function syncDialogueAudio(scene) {
+  const line = resolveSceneDialogue(scene, engine.state);
+  const spoken = resolveDialogueAudio({
+    preference: engine.state.preferences?.narration,
+    speaker: line?.speaker,
+    sceneId: scene?.id || '',
+    variantIndex: line?.variantIndex || 0,
+  });
+  const url = spoken.kind === 'dialogue' ? media.dialogue(spoken.file) : '';
+  if (url !== pendingDialogue) {
+    pendingDialogue = url;
+    if (el.dialogueAudio) { el.dialogueAudio.pause(); el.dialogueAudio.removeAttribute('src'); }
+  }
+  if (el.dialoguePlay) {
+    el.dialoguePlay.hidden = !pendingDialogue || paused || director.active;
+    el.dialoguePlay.setAttribute('aria-pressed', 'false');
+    el.dialoguePlay.setAttribute('aria-label', pendingDialogue ? `Usłysz kwestię: ${line?.speaker || ''}` : 'Brak nagrania kwestii');
+  }
+  return spoken;
+}
+function playDialogue() {
+  if (!pendingDialogue || !el.dialogueAudio) return false;
+  if (el.dialogueAudio.src !== pendingDialogue) el.dialogueAudio.src = pendingDialogue;
+  el.dialogueAudio.volume = 0.92;
+  const started = el.dialogueAudio.play();
+  if (started?.catch) started.catch(() => { el.dialoguePlay?.setAttribute('aria-pressed', 'false'); });
+  el.dialoguePlay?.setAttribute('aria-pressed', 'true');
+  return true;
+}
+// The narrator hands over to the character when the scene clip ends — but only when the
+// player asked for narration, is not paused, and is actually looking at the story.
+el.narrationAudio?.addEventListener('ended', () => {
+  if (!pendingDialogue || !narrationAuto || paused || el.storyScreen.hidden || director.active) return;
+  playDialogue();
+});
+el.dialogueAudio?.addEventListener('ended', () => el.dialoguePlay?.setAttribute('aria-pressed', 'false'));
 const slider = new SliderEngine({ images:[el.sceneImageA,el.sceneImageB], video:el.sceneVideo, sceneCounter:el.sceneCounter, progressFill:el.progressFill, storyProgressLabel:el.storyProgressLabel, sceneCaption:el.sceneCaption, narrative:el.narrative, status: el.mediaNotice }, () => advance());
 
 // ── Offline: the shell in a cache, so the game boots without a network ──────
@@ -918,6 +961,7 @@ function render() {
     const storyText=conditional || scene.text;
     el.storyText.classList.toggle('has-text',Boolean(conditional));
     presentDialogue(scene,{dialogue:el.dialogue,dialogueSpeaker:el.dialogueSpeaker,dialogueText:el.dialogueText},engine.state);
+    syncDialogueAudio(scene);
     el.choiceList.replaceChildren();
     const choices=scene.choices || [];
     for(const choice of choices){
@@ -1278,7 +1322,7 @@ function exitPreview(silent=false){
   return true;
 }
 function showMissionTab(tab) { uiSound.setEnabled(sfxEnabled()); uiSound.play('paper'); const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
-function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();sfx.pause();score.pause();uiSound.stop();uiSound.setEnabled(false);el.sceneVideo.pause();} else {uiSound.setEnabled(sfxEnabled());render();sfx.resume();score.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
+function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();el.dialogueAudio.pause();sfx.pause();score.pause();uiSound.stop();uiSound.setEnabled(false);el.sceneVideo.pause();} else {uiSound.setEnabled(sfxEnabled());render();sfx.resume();score.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
 function renderControls() {
   const groups = CONTROL_GROUPS.map(group => {
     const section = document.createElement('div');
@@ -1383,6 +1427,7 @@ function bind() {
   document.querySelectorAll('[data-close]').forEach(button=>button.onclick=closeDrawer);el.drawerBackdrop.onclick=closeDrawer;el.endingsBackdrop.onclick=closeDrawer;
   el.pauseButton.onclick=()=>togglePause();el.resumeButton.onclick=()=>togglePause(false);
   el.fullscreenButton.onclick=()=>{ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.(); };
+  el.dialoguePlay.onclick=()=>{ if(!playDialogue()) announce('Ta kwestia nie ma jeszcze nagrania.'); };
   el.audioButton.onclick=async()=>{const mission=getMission(world,engine.state);const scene=getScene(world,engine.state);const narration=currentNarration(mission,scene);const enabled=await audioEngine.toggle(narration.file,narrationSource(narration.file,narration.kind));narrationAuto=enabled;score.duck(enabled);el.audioButton.setAttribute('aria-pressed',String(enabled));el.audioButton.classList.toggle('is-on',enabled);if(!enabled)announce('Narracja zatrzymana lub niedostępna.');};
   el.captionsButton.onclick=()=>{engine.updatePreference('captions',!engine.state.preferences.captions);render();};
   el.autoButton.onclick=()=>{engine.updatePreference('autoPlay',!engine.state.preferences.autoPlay);render();announce(engine.state.preferences.autoPlay?'Automatyczne przewijanie włączone.':'Automatyczne przewijanie wyłączone.');};
@@ -1412,7 +1457,7 @@ function bind() {
     announce(el.musicToggle.checked?'Muzyka włączona.':'Muzyka wyciszona.');
   };
   el.restartButton.onclick=()=>{if(confirm('Usunąć zapis i rozpocząć opowieść od początku?')){if(director.active)exitPreview(true);clearSave();audioEngine.stop();closeDrawer();engine.restart();render();announce('Nowa opowieść gotowa.');}};
-  el.replayButton.onclick=()=>{audioEngine.stop();narrationAuto=false;engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
+  el.replayButton.onclick=()=>{audioEngine.stop();el.dialogueAudio.pause();pendingDialogue='';narrationAuto=false;engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
   document.addEventListener('keydown',event=>{
     const modal = activeModal();
     if (modal && event.key === 'Tab') { trapTab(modal, event); return; }

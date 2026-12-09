@@ -28,7 +28,9 @@ check('każdy aktor ma unikalne id', new Set(cast.actors.map(a => a.id)).size ==
 const auditionsDir = 'cinematic/voice/auditions';
 for (const actor of cast.actors) {
   const files = [actor.sample, ...(actor.takes || [])].filter(Boolean);
-  check(`${actor.id} ma próbkę na dysku`, files.length > 0 && fs.existsSync(path.join(auditionsDir, files[0])), actor.sample);
+  // A sample may live outside the auditions folder once the actor has real lines to show.
+  const samplePath = files.length ? (files[0].includes('/') ? files[0] : path.join(auditionsDir, files[0])) : '';
+  check(`${actor.id} ma próbkę na dysku`, Boolean(samplePath) && fs.existsSync(samplePath), actor.sample);
   check(`${actor.id} opisuje rejestr`, Boolean(actor.register));
 }
 const owned = new Set(cast.actors.flatMap(a => [a.sample, ...(a.takes || [])]).filter(Boolean));
