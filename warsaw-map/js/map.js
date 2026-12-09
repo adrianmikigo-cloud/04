@@ -142,6 +142,10 @@
       L.control.scale({ imperial: false, position: "bottomright" }).addTo(this.map);
 
       this.map.on("moveend zoomend", () => this._debouncedRender());
+      this._cancelDescentInput = () => this.stopDescent();
+      this.el.addEventListener("pointerdown", this._cancelDescentInput);
+      this.el.addEventListener("wheel", this._cancelDescentInput, { passive: true });
+      this.map.on("dragstart", this._cancelDescentInput);
       this.map.on("popupopen", (e) => {
         const btn = e.popup.getElement().querySelector("[data-open]");
         if (btn) btn.addEventListener("click", () => WM.ui && WM.ui.openLocation(btn.getAttribute("data-open")));
@@ -485,10 +489,43 @@
     clearRoute() { this.routeLayer.clearLayers(); }
 
     flyTo(l, zoom) {
+      this.stopDescent();
       this.map.flyTo([l.lat, l.lng], zoom || 15, { duration: 1.1 });
     }
 
+    // Pozorna wysokość to wyłącznie zoom płaskiej mapy Leaflet, nie kamera 3D.
+    descendTo(l, onEnd) {
+      this.stopDescent();
+      this.map.stop();
+      const target = [l.lat, l.lng];
+      const max = Math.min(19, this.map.getMaxZoom());
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        this.map.setView(target, max, { animate: false });
+        if (onEnd) onEnd();
+        return false;
+      }
+      this.map.setView(target, Math.min(9, max), { animate: false });
+      this._descentEnd = () => {
+        this._descentEnd = null;
+        if (onEnd) onEnd();
+      };
+      this.map.once("moveend", this._descentEnd);
+      this.map.flyTo(target, max, { duration: 16, easeLinearity: 0.25 });
+      return true;
+    }
+
+    stopDescent() {
+      if (!this._descentEnd || !this.map) return;
+      const done = this._descentEnd;
+      this.map.off("moveend", done);
+      this._descentEnd = null;
+      this.map.stop();
+      done();
+    }
+
     fitAll() {
+      this.stopDescent();
       const list = (this.data || []).filter((l) => !this.opts.filter || this.opts.filter(l));
       if (!list.length) return;
       this.map.fitBounds(L.latLngBounds(list.map((l) => [l.lat, l.lng])), { padding: [48, 48], maxZoom: 13 });
@@ -502,6 +539,9 @@
     }
 
     destroy() {
+      this.stopDescent();
+      this.el.removeEventListener("pointerdown", this._cancelDescentInput);
+      this.el.removeEventListener("wheel", this._cancelDescentInput);
       if (this.map) { this.map.remove(); this.map = null; }
     }
   }

@@ -23,6 +23,10 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   Wszystkie są płaskie: nie ma tu budynków 3D ani
   możliwości pochylenia kamery. Przycisk ◐ wyłącza standardowy kolor kinowy;
   stylizacje Noc, Arcane, Oil, Retro i warianty Relief pozostają aktywne do zmiany podkładu.
+- **Powolny zjazd** — na karcie miejsca przycisk uruchamia 16-sekundowe zbliżenie
+  od szerokiego ujęcia do maksymalnego dostępnego zoomu. Przycisk ■, Escape lub
+  interakcja z mapą zatrzymuje ruch; ustawienie ograniczenia ruchu pomija animację.
+  To zoom mapy 2D, nie lot kamery 3D ani ujęcie z poziomu ulicy.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
 - **Trasy** — 5 tras (Trakt królewski, Praga i Wisła, Śladami mapy, Nad Wisłą, Praga: świat bohaterów) z przystankami,

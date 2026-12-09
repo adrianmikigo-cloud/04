@@ -45,13 +45,20 @@ function marker() {
   const m = { on() { return m; }, bindPopup() { return m; }, addTo() { return m; }, getElement() { return null; } };
   return m;
 }
+const fakeMaps = [];
 function fakeMap() {
+  const events = {};
   const map = {
     _zoom: 12,
     on() { return map; },
     getZoom() { return map._zoom; },
     setView(la, z) { map._zoom = z || map._zoom; return map; },
-    flyTo() { return map; },
+    flyTo(ll, z, opts) { map.lastFlight = { ll, z, opts }; return map; },
+    stop() { map.stopped = (map.stopped || 0) + 1; return map; },
+    getMaxZoom() { return 19; },
+    once(name, fn) { events[name] = fn; return map; },
+    off(name, fn) { if (events[name] === fn) delete events[name]; return map; },
+    finish(name) { const fn = events[name]; delete events[name]; if (fn) fn(); },
     fitBounds() { return map; },
     invalidateSize() { return map; },
     latLngToContainerPoint(ll) { return { x: (ll[1] - 20.9) * 4000, y: (52.4 - ll[0]) * 4000 }; },
@@ -59,6 +66,7 @@ function fakeMap() {
     createPane() { return { style: {}, appendChild() {} }; },
     remove() {},
   };
+  fakeMaps.push(map);
   return map;
 }
 let lastTiles;
@@ -133,6 +141,21 @@ for (const id of ["relief", "arcane", "oil", "retro", "relief-arcane", "relief-o
 }
 q('#baseSwitch [data-base="satellite"]').click();
 ok(q("#map").classList.contains("base-satellite") && !q("#map").classList.contains("base-relief-pastel"), "powrót na satelitę usuwa poprzedni styl");
+
+/* Powolny zjazd jest dostępny na żądanie i daje się przerwać. */
+w.WM.ui.openLocation("pkin", { focus: false });
+q('[data-act="descent"]').click();
+ok(fakeMaps[0].lastFlight.z === 19 && fakeMaps[0].lastFlight.opts.duration === 16, "zjazd do miejsca trwa 16 sekund i osiąga dostępny zoom");
+ok(!q("#descentStop").hidden, "przycisk zatrzymania widoczny w trakcie zjazdu");
+q("#descentStop").click();
+ok(q("#descentStop").hidden, "zatrzymanie ukrywa przycisk");
+w.WM.ui.openLocation("pkin", { focus: false }); q('[data-act="descent"]').click();
+fakeMaps[0].finish("moveend");
+ok(q("#descentStop").hidden, "koniec zjazdu ukrywa przycisk");
+w.matchMedia = () => ({ matches: true });
+w.WM.ui.openLocation("pkin", { focus: false }); q('[data-act="descent"]').click();
+ok(q("#descentStop").hidden && fakeMaps[0]._zoom === 19, "ograniczenie ruchu pomija animację");
+delete w.matchMedia;
 
 /* kolor kinowy podkładu */
 ok(!!q("#gradeBtn"), "przycisk koloru kinowego istnieje");
