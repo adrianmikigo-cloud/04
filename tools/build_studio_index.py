@@ -344,6 +344,17 @@ def fmt_bytes(n: int) -> str:
     return f"{n} B"
 
 
+def stable_stamp(fresh: dict) -> str:
+    """Keep the previous `generated` when the new payload is otherwise identical."""
+    now = datetime.now(tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        current = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return now
+    strip = lambda data: {k: v for k, v in data.items() if k != "generated"}
+    return current.get("generated") or now if strip(current) == strip(fresh) else now
+
+
 def main() -> int:
     captions = gather_caption_maps()
     by_src, video_by_src = gather_manifest_maps()
@@ -545,7 +556,9 @@ def main() -> int:
             common = ti & kept[j]
             if not common:
                 continue
-            score = sum(idf(t) for t in common)
+            # iterate sorted: a set's order depends on PYTHONHASHSEED, and float
+            # summation is order-sensitive — that made `related` differ run to run
+            score = sum(idf(t) for t in sorted(common))
             # hero / scene / cap tokens are the strongest signal
             if HERO_TOKENS & common:
                 score += 2.0
@@ -555,7 +568,8 @@ def main() -> int:
                 score += 0.8
             if score >= 2.6:
                 scores[j] = score
-        top = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:12]
+        # ties break on the item id, never on dict insertion order
+        top = sorted(scores.items(), key=lambda kv: (-kv[1], id_by_index[kv[0]]))[:12]
         it["related"] = [id_by_index[j] for j, _ in top]
 
     # force-link videos with same-stem posters (both directions)
@@ -628,7 +642,7 @@ def main() -> int:
     ]
 
     out = {
-        "generated": datetime.now(tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated": "",
         "version": 1,
         "source": "tools/build_studio_index.py",
         "stats": {
@@ -645,6 +659,7 @@ def main() -> int:
         "items": items,
     }
 
+    out["generated"] = stable_stamp(out)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"studio-index.json: {len(items)} items "

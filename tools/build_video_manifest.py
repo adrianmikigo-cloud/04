@@ -484,6 +484,35 @@ def probe_mp4(path: pathlib.Path) -> dict:
     return info
 
 
+_PREV_ADDED_CACHE: dict[str, str] | None = None
+
+
+def prev_added_map() -> dict[str, str]:
+    """`added` stamps already published in video-manifest.json.
+
+    `git_added_iso()` dates a file by its first commit — truthful in a linear
+    history, wrong after a squash (every file then shares the squash date).
+    The published manifest is the better record, so it wins.
+    """
+    global _PREV_ADDED_CACHE
+    if _PREV_ADDED_CACHE is not None:
+        return _PREV_ADDED_CACHE
+    out: dict[str, str] = {}
+    try:
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception:
+        prev = {}
+    for bucket in ("films", "additionalFiles"):
+        for it in prev.get(bucket) or []:
+            src, added = it.get("src"), it.get("added")
+            # keep empty stamps empty: a file with no recorded date must not
+            # inherit the squash commit's date just because git only knows that
+            if isinstance(src, str) and isinstance(added, str):
+                out.setdefault(src, added)
+    _PREV_ADDED_CACHE = out
+    return out
+
+
 _GIT_ADDED_CACHE: dict[str, str] | None = None
 
 
@@ -708,7 +737,8 @@ def build_manifest() -> dict:
                 if "s01-" in stem_low or "tram-chase" in rp:
                     act, episode, scene = 1, 1, "tram-chase"
 
-        added = cap.get("added") or git_added_iso(rp)
+        known = prev_added_map()
+        added = cap.get("added") or (known[rp] if rp in known else git_added_iso(rp))
         rec = {
             "id": (
                 test["id"] if (test and role == "primary")

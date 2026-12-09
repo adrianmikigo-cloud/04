@@ -148,6 +148,28 @@ def load_existing_added() -> dict[str, str]:
     return out
 
 
+def load_branch_added() -> dict[str, str]:
+    """`branchVideos` keeps its own `added` — reuse it instead of re-deriving.
+
+    `load_existing_added()` reads acts/episodes/scenes, logos, characters and
+    `latest`, but not `branchVideos`; without this map every video is dated by
+    git, and in a squashed history that is the squash commit, not the file.
+    """
+    if not OUT.is_file():
+        return {}
+    try:
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out: dict[str, str] = {}
+    for it in prev.get("branchVideos") or []:
+        src = it.get("src")
+        added = it.get("added")
+        if isinstance(src, str) and isinstance(added, str) and added:
+            out.setdefault(src, added)
+    return out
+
+
 def load_git_added_map() -> dict[str, str]:
     """Collect first-added commit UTC timestamps for assets/media via git log."""
     try:
@@ -409,6 +431,7 @@ def main() -> int:
     by_num_unique = {k: v[0] for k, v in num_counts.items() if len(v) == 1}
 
     prev_added = load_existing_added()
+    prev_added.update({k: v for k, v in load_branch_added().items() if k not in prev_added})
     git_added = load_git_added_map()
 
     act_numbers = set(KNOWN_ACTS)
@@ -742,7 +765,11 @@ def main() -> int:
             "act": f.get("act"),
             "episode": f.get("episode"),
             "scene": f.get("scene"),
-            "added": f.get("added") or "",
+            # the video manifest re-derives `added` from git; in a squashed
+            # history that is the squash date, so the media manifest keeps the
+            # older, more truthful stamp it already published
+            "added": (load_existing_added().get(f["src"]) or load_branch_added().get(f["src"])
+                      or f.get("added") or ""),
             "videoId": f["id"],
             "videoCategory": f["category"],
             "canonicalSrc": f["src"],
