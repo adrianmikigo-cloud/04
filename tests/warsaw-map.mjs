@@ -106,7 +106,7 @@ console.log("\nWARSAW MAP — app");
 ok(qa("#resultsBody .result-row").length === w.WM.store.db.locations.length, "lista miejsc", qa("#resultsBody .result-row").length + " wierszy");
 ok(qa("#legend li").length === 12, "legenda kategorii", qa("#legend li").length);
 ok(qa("#stripTrack a").length > 0, "pasek kadrów", qa("#stripTrack a").length);
-ok(qa(".route-card").length === 3, "karty tras", qa(".route-card").length);
+ok(qa(".route-card").length === w.WM.store.db.routes.length, "karty tras", qa(".route-card").length);
 /* podkład mapy: satelita (bez klucza) / wektor / noc */
 ok(qa("#baseSwitch [data-base]").length === 3, "przełącznik podkładu ma 3 tryby", qa("#baseSwitch [data-base]").length);
 ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "true", "domyślny podkład: satelita (bez klucza)");
@@ -176,7 +176,7 @@ if (toggle) {
 
 /* selektor trasy */
 const sel = q("#routeSel");
-ok(!!sel && sel.options.length === 4, "selektor trasy", sel ? sel.options.length + " opcji" : "brak");
+ok(!!sel && sel.options.length === w.WM.store.db.routes.length + 1, "selektor trasy", sel ? sel.options.length + " opcji" : "brak");
 if (sel) {
   sel.value = "praga-i-wisla";
   sel.dispatchEvent(new w.Event("change", { bubbles: true }));
@@ -195,6 +195,19 @@ ok(gpx.includes("Fikcja") && gpx.includes("nie nawigacja"), "GPX oznacza fikcję
 ok(q("#gpxBtn").disabled, "GPX nieaktywny bez wybranej trasy");
 sel.value = route.id; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
 ok(!q("#gpxBtn").disabled, "GPX aktywny po wybraniu trasy");
+sel.value = ""; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+
+/* Trasy tematyczne i wprowadzenie do wybranej trasy. */
+for (const id of ["nad-wisla", "praga-swiat-bohaterow"]) {
+  const r = w.WM.store.db.routes.find(x => x.id === id);
+  ok(!!r && r.stops.every(s => w.WM.store.byId(s.locationId)) && r.stops.every(s => s.camera && s.note_pl), "kompletna trasa: " + id);
+}
+sel.value = "praga-swiat-bohaterow"; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(!q("#routeInfo").hidden && q("#routeInfoTheme").textContent.includes("Fikcyjne"), "opis ostrzega o fikcyjnych przystankach");
+q("#tourBtn").click();
+ok(q("#tourRoute").textContent.includes("świat bohaterów"), "tour uruchamia wybraną nową trasę");
+q("#tourClose").click(); q("#routeInfoClose").click();
+ok(q("#routeInfo").hidden && sel.value === "praga-swiat-bohaterow", "ukrycie opisu nie usuwa wyboru");
 sel.value = ""; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
 
 /* karta miejsca + pasek multimediów */

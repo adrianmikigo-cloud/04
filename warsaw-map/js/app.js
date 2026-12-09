@@ -364,7 +364,7 @@
     $("#customRouteMap").addEventListener("click", () => {
       if (!map || state.customRoute.length < 2) return;
       state.customRouteShown = true; map.showRoute(customRouteData());
-      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true;
+      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true; $("#routeInfo").hidden = true;
       $("#customRoute").hidden = true;
       toast("Moja trasa: połączenia w linii prostej");
     });
@@ -799,7 +799,7 @@
     if (!box) return;
     const routes = WM.store.db.routes.map((r) =>
       '<div class="route-card"><button type="button" class="route-btn" data-route="' + r.id + '">' +
-        "<b>" + esc(r.name_pl) + "</b><small>" + esc(r.tag_pl) + "</small>" +
+        "<b>" + esc(r.name_pl) + "</b><small>" + esc(r.tag_pl) + "</small><small>" + esc(r.theme_pl) + "</small>" +
         '<span class="go">Pokaż na mapie →</span></button>' +
         '<button type="button" class="btn" data-start-tour="' + r.id + '">▶ CINEMATIC TOUR</button></div>').join("");
     box.innerHTML =
@@ -830,9 +830,8 @@
     $$("[data-start-tour]", box).forEach((b) => b.addEventListener("click", () => startTour(b.dataset.startTour)));
     $$("[data-route]", box).forEach((b) => b.addEventListener("click", () => {
       const r = WM.store.db.routes.find((x) => x.id === b.dataset.route);
-      state.customRouteShown = false;
-      map && map.showRoute(r);
-      toast("Trasa na mapie: " + r.name_pl);
+      const select = $("#routeSel");
+      if (r && select) { select.value = r.id; select.dispatchEvent(new Event("change", { bubbles: true })); }
     }));
   }
 
@@ -1097,6 +1096,7 @@
         toast(on ? "Kolor kinowy podkładu: włączony" : "Kolor kinowy podkładu: wyłączony");
       });
     }
+    $("#routeInfoClose").addEventListener("click", () => { $("#routeInfo").hidden = true; });
     const sel = $("#routeSel");
     if (sel) {
       sel.innerHTML = '<option value="">Trasa: brak</option>' +
@@ -1107,6 +1107,11 @@
         state.customRouteShown = false;
         $("#gpxBtn").disabled = !r;
         $("#gpxNote").hidden = !r;
+        $("#routeInfo").hidden = !r;
+        if (r) {
+          $("#routeInfoTitle").textContent = r.name_pl;
+          $("#routeInfoTheme").textContent = r.theme_pl;
+        }
         if (state.selected) openLocation(state.selected, { focus: false });
         if (!r) { map && map.clearRoute(); return; }
         map && map.showRoute(r);

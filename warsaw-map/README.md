@@ -18,7 +18,7 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   kolor kinowy podkładu.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
-- **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
+- **Trasy** — 5 tras (Trakt królewski, Praga i Wisła, Śladami mapy, Nad Wisłą, Praga: świat bohaterów) z przystankami,
   czasem postoju i opisem ruchu kamery. Selektor trasy w narzędziach mapy działa
   w każdym układzie, nie tylko w panelu sterowania.
 - **Świat gry i księga** (`world.html`) — GAME WORLD: 5 misji FIVE VOICES i 6 miejsc gry
@@ -60,7 +60,7 @@ warsaw-map/
 ├─ js/app.js               UI: filtry, karta, prezentacja, tour, przełączniki
 ├─ data/locations.json     56 miejsc + 12 kategorii
 ├─ data/districts.json     18 dzielnic
-├─ data/routes.json        3 trasy
+├─ data/routes.json        5 tras
 ├─ data/schema.json        kontrakt danych (JSON Schema)
 ├─ data/media.json         218 multimediów (generowany: tools/build_warsaw_media.py)
 ├─ gallery.html            centrum multimediów (8 trybów prezentacji)
@@ -194,3 +194,7 @@ Nazwę zapisanej kopii można zmienić. Przycisk „Aktualizuj” zastępuje jej
 ### Cinematic Tour własnej trasy
 
 Po dodaniu co najmniej dwóch miejsc w panelu „Moja trasa” wybierz „Cinematic Tour”. Prezentacja odtwarza kopię bieżącej kolejności, pokazuje opis i oznacza miejsca fikcyjne lub orientacyjne. Dostępne są przyciski pauzy, następnego i poprzedniego przystanku oraz Escape. To prezentacja mapy, nie nawigacja piesza ani gotowy film.
+
+### Trasy tematyczne
+
+„Nad Wisłą: dwa brzegi” i „Praga: świat bohaterów” to wirtualne prezentacje punktów atlasu. Ich opisy wyświetlają się po wybraniu trasy na mapie; dostępne są także w CINEMATIC TOUR. Trasa praska miesza miejsca rzeczywiste i fikcyjne, które są oznaczone na przystankach. Linie nie są wyznaczoną drogą, a czas w danych ma charakter orientacyjny.
