@@ -95,6 +95,7 @@ node tests/cinematic-sfx.mjs           # foley: mapa cue'ów, tłumienie, przeł
 node tests/cinematic-narration.mjs     # lektor: mapa scen ↔ dysk, trzy tryby, fallback, jsdom
 node tests/cinematic-cast.mjs          # obsada: pula ↔ próbki, role ↔ tekst, runtime ↔ cast.json, CLI
 node tests/cinematic-voices.mjs        # głosy postaci: mapa ↔ cast.json, cisza z powodem, jsdom: przycisk i przekazanie po lektorze
+node tests/cinematic-axe.mjs           # axe-core na żywym DOM: 6 stanów gry + 2 strony obsady, WCAG 2.1 A/AA
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -154,6 +155,24 @@ node tools/voice-cast.mjs verify          # spójność obsady, próbek i map pl
 
 Stan: lektor obsadzony (`voice-11`, 12 z 12 scen), cztery role postaci obsadzone, **35 z 35 linii**
 nagranych. Obsada jest domknięta — kolejną pracą jest budżet publikacji, nie kolejne klipy.
+
+## Dostępność mierzona, nie deklarowana (5)
+
+`tests/cinematic-axe.mjs` puszcza **axe-core** na żywy DOM w sześciu stanach gry — ekran
+startowy, scena, szuflada misji, ustawienia, zakończenia, kodeks — oraz na dwie strony
+obsady. Reguły: WCAG 2.1 A/AA. Zero naruszeń, zero wyjątków poza jednym świadomym:
+
+- **`color-contrast` jest wyłączony**, bo jsdom nie liczy układu ani kolorów. Test, który
+  udawałby, że widzi kontrast, byłby gorszy niż jego brak. Kontrast palety pilnuje osobno,
+  wąsko, `tests/cinematic-a11y.mjs`.
+- **Kontrola negatywna**: test wstrzykuje przycisk bez dostępnej nazwy i sprawdza, że axe go
+  łapie. Bez tego cały plik mógłby przechodzić na zielono, gdyby axe przestał cokolwiek
+  widzieć.
+
+Pierwszy przebieg znalazł realny błąd: mapa misji miała `aria-label` bez części widocznego
+tekstu (miejsca akcji), a dwa glify w przycisku nie były oznaczone jako dekoracyjne — czytnik
+ekranu czytał nazwę inną niż napis. Teraz nazwa bierze się z treści przycisku, status dopisuje
+`.sr-only`, a glify mają `aria-hidden`.
 
 ## Głosy postaci (D)
 
@@ -387,6 +406,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Lektor AI per scena: 12 klipów, tryb misji i cisza, uczciwy fallback | gotowy |
 | System obsady: cast.json, generator skryptu do nagrania, verify w CI, strona obsady | gotowy |
 | Głosy postaci: osobny klip na kwestię, przekazanie po lektorze, cisza z powodem | gotowy (35 z 35 linii) |
+| Dostępność: axe-core w CI na sześciu stanach gry i obu stronach obsady | gotowy |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
