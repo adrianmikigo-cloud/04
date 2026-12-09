@@ -233,6 +233,27 @@ def check_production(report) -> None:
     report.check("warsaw-map produkcja", len(shots), missing, "kadrów bez wpisu w media.json")
 
 
+def check_world(report) -> None:
+    page = os.path.join(APP, "world.html")
+    if not os.path.exists(page):
+        report.error("warsaw-map/world.html — brak modułu świata gry i księgi")
+        return
+    html = open(page, encoding="utf-8").read()
+    for needle in ["js/world.js", "css/tokens.css", "css/world.css", "../book/js/chapters.js"]:
+        if needle not in html:
+            report.error(f"world.html nie zawiera {needle}")
+    for path in ["js/world.js", "css/world.css", "data/world.json"]:
+        if not os.path.exists(os.path.join(APP, path)):
+            report.error(f"brak pliku {path}")
+            return
+    world = load("world.json")
+    ids = {l["id"] for l in load("locations.json")["locations"]}
+    bad = [p.get("map", {}).get("id") for p in world.get("places", []) if p.get("map", {}).get("id") not in ids]
+    report.check("warsaw-map świat", len(world.get("places", [])), bad, "miejsc gry bez atlasu")
+    if len(world.get("missions", [])) != 5:
+        report.error(f"world.json: oczekiwano 5 misji, jest {len(world.get('missions', []))}")
+
+
 class Report:
     def __init__(self) -> None:
         self.errors: list[str] = []
@@ -261,6 +282,7 @@ def main() -> int:
     check_entry(rep)
     check_admin(rep)
     check_production(rep)
+    check_world(rep)
 
     if args.json:
         print(json.dumps({"ok": not rep.errors, "errors": rep.errors,

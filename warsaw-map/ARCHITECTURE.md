@@ -270,7 +270,7 @@ Zasady:
 | 3 | system KEYFRAME / SHOT / ACTION powiązany z miejscami | **gotowe**: `production.html` — 112 kadrów, 29 scen, 5 postaci, przypisywanie miejsc |
 | 4 | Google Flow: prompt, klip, status generowania | prompt istnieje w `PROMPTY.md §B5`; integracja UI nie ruszona |
 | 5 | trasy i CINEMATIC TOUR | **działa**: 3 trasy, przystanki, ruch kamery, auto-odtwarzanie |
-| 6 | Game World i Book | dane gotowe (kategoria `fiction`), moduły do zbudowania |
+| 6 | Game World i Book | **gotowe**: `world.html` — 5 misji, 6 miejsc w atlasie, 42 rozkładówki |
 | 7 | panel administracyjny | **gotowe**: `admin.html` — edycja, walidacja, eksport/import JSON |
 | 8 | optymalizacja, portfolio, publikacja | publikacja i panel admina działają; pełna galeria — dalej |
 
@@ -291,6 +291,22 @@ Przypisanie kadru do miejsca zapisuje się w tej samej nakładce
 `warsaw-map.edits.v1.shotLocations` co panel admina — bez backendu; eksport JSON z panelu
 administracyjnego zabiera je ze sobą. Drawer kadru prowadzi też do atlasu, galerii i modułu
 kadrów. Test: `node tests/warsaw-map-production.mjs`.
+
+### Świat gry i księga (Faza 6 — gotowe)
+
+`warsaw-map/world.html` + `js/world.js` + `css/world.css` + `data/world.json`.
+
+- **GAME WORLD** — migawka z `cinematic/js/data.js` (FIVE VOICES · Sezon 01): 5 misji
+  (numer, tytuł, rozdział, lokalizacja, opis, obsada) i 6 miejsc gry. Każde miejsce ma
+  `map.id` wskazujące na miejsce w atlasie — link prowadzi do `index.html?place=<id>`,
+  a przy miejscu widać precyzję (`exact` / `approx` / `fiction`). Dzięki temu gra i atlas
+  mówią o tej samej Warszawie.
+- **OBSADA** — 6 postaci; piątka głównych używa wyłącznie zatwierdzonych portretów
+  `char-0N-*-v03-arcane-painted.png`, Halina (postać drugoplanowa) — portret z modułu gry.
+- **BOOK/COMIC** — 42 rozkładówki z `book/js/chapters.js` (`window.BOOK_SPREADS`),
+  pogrupowane wg akt, z linkami `../book/index.html#s=<index>`.
+- Test: `node tests/warsaw-map-world.mjs`; spójność `map.id` z `locations.json` sprawdza
+  `check_world` w `tools/check_warsaw_map.py`.
 
 ### Panel administracyjny (Faza 7 — gotowe)
 

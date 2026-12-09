@@ -301,3 +301,9 @@ Faza 7 z master specu: `warsaw-map/admin.html` + `js/admin.js`. Edycja 47 miejsc
 > „dalej”
 
 Faza 3 z master specu: `warsaw-map/production.html`. Trzy zakładki — **KADRY** (112 kadrów z `assets/data/shots.json`, filtry: z miejscem / bez miejsca / bez mastera, wyszukiwarka, badge „wg tytułu” przy dopasowaniu niepewnym), **SCENY** (29 scen z pól `production.scenes` i obrazów `sc-*`) oraz **POSTACIE** (5 bohaterów z `heroes.json`, wyłącznie zatwierdzone portrety `char-0N-*-v03-arcane-painted.png`). Przypisanie kadru do miejsca zapisuje się w nakładce `warsaw-map.edits.v1.shotLocations`, więc eksport JSON z panelu admina zabiera je ze sobą. Przy okazji naprawiono dane: `locations.json` wskazywał stare id postaci (`char-03-hania`, `char-04-marek`, `char-05-bartek`) — zamieniono na aktualną obsadę (`char-03-mila`, `char-04-antek`, `char-05-nina`). Test: `node tests/warsaw-map-production.mjs`.
+
+### Świat gry i księga — 2026-12-08
+
+> „jedz dalej”
+
+Faza 6 z master specu: `warsaw-map/world.html`. **GAME WORLD** to migawka z `cinematic/js/data.js` (FIVE VOICES · Sezon 01): 5 misji i 6 miejsc gry, z których każde ma `map.id` wskazujące na miejsce w atlasie — link `index.html?place=<id>` i badge precyzji (`exact` / `approx` / `fiction`). **BOOK/COMIC** to 42 rozkładówki z `book/js/chapters.js` (`window.BOOK_SPREADS`) z linkami `../book/index.html#s=<index>`. Piątka głównych postaci używa wyłącznie zatwierdzonych portretów `char-0N-*-v03-arcane-painted.png`; Halina (postać drugoplanowa) ma portret z modułu gry. Dane gry są w `warsaw-map/data/world.json` (migawka — przy zmianie `cinematic/js/data.js` trzeba ją odświeżyć), a `check_world` pilnuje, by każde `map.id` istniało w `locations.json`. Test: `node tests/warsaw-map-world.mjs`.
