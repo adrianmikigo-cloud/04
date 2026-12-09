@@ -13,8 +13,8 @@ klawisze `0`–`9` wybierają głos, spacja pauzuje.
 > i cztery. Zosia szepnęła, żeby nie odwracać kodu.”
 
 Ten sam tekst dla każdego głosu, żeby porównanie było uczciwe — inaczej ocenia się treść,
-nie barwę. Wpis `00-voice-00-prolog.mp3` to wyjątek: pierwsze zdanie prologu, dla sprawdzenia
-głosu w innym rejestrze.
+nie barwę. Wpisy `00-voice-00-prolog.mp3` i `11-voice-11-scena-01.mp3` to wyjątki: prawdziwe zdanie
+z gry, dla sprawdzenia głosu na tekście, który naprawdę czyta.
 
 ## Pliki
 
@@ -31,6 +31,10 @@ głosu w innym rejestrze.
 | `07-voice-07-napiecie.mp3` | voice-07 | męski, filmowy |
 | `08-voice-08-napiecie.mp3` | voice-08 | męski, głęboki |
 | `09-voice-09-napiecie.mp3` | voice-09 | męski, bardzo niski |
+| `10-voice-10-napiecie.mp3` | voice-10 | męski, nowa runda |
+| `11-voice-11-napiecie.mp3` | voice-11 | męski — **wybrany w przesłuchaniu** |
+| `12-voice-12-napiecie.mp3` | voice-12 | męski, nowa runda |
+| `11-voice-11-scena-01.mp3` | voice-11 | ten sam głos na prawdziwym zdaniu sceny 1 |
 
 Kolejne przesłuchania: numer z przodu rośnie, `voice-XX` to identyfikator z sesji, w której
 próbka powstała.
