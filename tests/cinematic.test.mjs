@@ -16,6 +16,7 @@ import { getSituation, getStoryboard, getAtlasPlaces, phaseFor, parseLocation, t
 import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/reveal-engine.js';
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
+import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -400,4 +401,69 @@ test('the soundscape switch and the bridge panel are wired into the screen', () 
   assert.match(app, /loadBridge\(\)/);
   assert.match(app, /sfx\.pause\(\)/);
   for (const rule of ['.bridge-stage {', '.bridge-mode {', '.bridge-after {', '.bridge-slider {']) assert.ok(css.includes(rule), `missing style ${rule}`);
+});
+
+// ── Dynamic score ──────────────────────────────────────────────────────────
+
+function fakeAudio(src) {
+  return { src, paused: true, volume: 0, loop: false, preload: '', plays: 0, play() { this.paused = false; this.plays += 1; return Promise.resolve(); }, pause() { this.paused = true; } };
+}
+
+test('the score file names are real and both stems exist in the studio audio folder', () => {
+  const score = world.score;
+  assert.ok(score.calm && score.tense && score.volume > 0);
+  for (const file of [score.calm, score.tense]) assert.ok(fs.existsSync(path.join('story-studio/assets/audio', file)), `missing music ${file}`);
+  assert.ok(score.volume < (world.soundscape?.volume ?? 0.16) + 0.001, 'the score sits under the ambience');
+});
+
+test('the mix follows the tension step and falls silent at the ending card', () => {
+  const state = createInitialState();
+  const levels = [1, 2, 3, 4, 5].map(level => resolveScore(world, state, { tension: { level } }));
+  assert.deepEqual(levels.map(mix => mix.level), [1, 2, 3, 4, 5]);
+  assert.deepEqual([levels[0].calm, levels[0].tense], [1, 0]);
+  assert.deepEqual([levels[2].calm, levels[2].tense], [0.5, 0.5], 'the middle is a real blend');
+  assert.deepEqual([levels[4].calm, levels[4].tense], [0, 1]);
+  for (const mix of levels) assert.deepEqual([mix.calm, mix.tense], [SCORE_MIX[mix.level].calm, SCORE_MIX[mix.level].tense]);
+  const finished = resolveScore(world, { ...state, flags: { story_complete: true } }, { tension: { level: 5 } });
+  assert.equal(finished.finished, true);
+  assert.deepEqual([finished.calm, finished.tense], [0, 0], 'the score leaves before the credits');
+  assert.equal(resolveScore(world, state, null).level, 1, 'a missing situation falls back to the calm opening');
+});
+
+test('the two stems crossfade by steps, duck under narration and stop when disabled', () => {
+  const made = [];
+  const engine = new ScoreEngine({ createAudio: src => { const audio = fakeAudio(src); made.push(audio); return audio; }, volume: 0.12, stepSize: 0.02 });
+  const stem = name => made.find(audio => audio.src === name);
+
+  engine.setEnabled(true);
+  engine.play({ calm: 1, tense: 0 });
+  const calm = stem('calm');
+  assert.equal(calm.paused, false, 'the calm stem starts');
+  assert.equal(engine.tracks.size, 1, 'the silent stem is not created');
+  for (let step = 0; step < 10; step += 1) engine.tick();
+  assert.ok(Math.abs(calm.volume - 0.12) < 0.001, `calm volume ${calm.volume}`);
+
+  engine.play({ calm: 0.5, tense: 0.5 });
+  for (let step = 0; step < 20; step += 1) engine.tick();
+  const tense = stem('tense');
+  assert.equal(tense.paused, false, 'the tension stem joins the blend');
+  assert.ok(Math.abs(calm.volume - 0.06) < 0.005 && Math.abs(tense.volume - 0.06) < 0.005, `mix ${calm.volume}/${tense.volume}`);
+
+  assert.equal(engine.duck(true), true);
+  for (let step = 0; step < 20; step += 1) engine.tick();
+  assert.ok(calm.volume <= 0.12 * NARRATION_MIX + 0.005 && calm.volume > 0.02, `narration mix ${calm.volume}`);
+  assert.equal(engine.duck(true), false, 'ducking twice is a no-op');
+  engine.duck(false);
+  for (let step = 0; step < 20; step += 1) engine.tick();
+  assert.ok(calm.volume >= 0.05, 'the mix returns after the narration stops');
+
+  engine.play({ calm: 0, tense: 0 });
+  for (let step = 0; step < 30; step += 1) engine.tick();
+  assert.equal(calm.volume, 0);
+  assert.equal(calm.paused, true, 'silent stems stop instead of burning CPU');
+
+  engine.setEnabled(false);
+  assert.equal(tense.paused, true);
+  assert.equal(engine.play({ calm: 1, tense: 1 }), undefined);
+  assert.equal(engine.tracks.size, 2, 'a disabled engine never creates new audio');
 });
