@@ -18,10 +18,11 @@ import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHr
 import { buildCredits, endingLine } from './engines/credits-engine.js?v=1';
 import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, readCollection, serializeSave, parseSave } from './engines/endings-engine.js?v=1';
 import { buildTrailer, TRAILER_BEAT_MS } from './engines/trailer-engine.js?v=1';
+import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=1';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -45,7 +46,6 @@ let lastTension = null;
 let lastSfxOn = null;
 const cityState = { places: null, loading: false };
 const bridgeState = { plates: null, plate: null, matched: 'none', variant: 'historical', loading: false, placeId: '' };
-const PRECISION_LABEL = { exact: 'dokładne', approx: 'rejon', fiction: 'fikcja' };
 function cityAnchor(place) {
   if (!place?.map?.id) return '';
   return `<span>W atlasie miasta</span> <b>${place.map.label}</b> <small>${PRECISION_LABEL[place.map.precision] || place.map.precision}</small>`
@@ -98,6 +98,7 @@ async function loadCity() {
     || getAtlasPlaces(world, engine.state).find(item => item.active);
   if (selected) renderCityShot(selected);
   renderSceneArchive(getScene(world, engine.state));
+  if (activeDrawer === 'codexDrawer') renderCodex();
   return cityState.places;
 }
 function renderCityShot(place) {
@@ -367,6 +368,111 @@ function nextTrailerBeat() {
   clearTimeout(trailerTimer);
   if (trailerIndex >= trailer.beats.length - 1) { showTrailerEnding(); return; }
   showTrailerBeat(trailerIndex + 1);
+}
+let codexTab = 'people';
+let codexQuery = '';
+function codexData() {
+  return buildCodex(world, engine.state, cityState.places || []);
+}
+function codexCard(tag, className, children) {
+  const card = document.createElement('article');
+  card.className = `codex-card${className ? ` ${className}` : ''}`;
+  card.dataset.entry = tag;
+  card.append(...children);
+  return card;
+}
+function codexLine(text, className = '') {
+  const node = document.createElement('p');
+  if (className) node.className = className;
+  node.textContent = text;
+  return node;
+}
+function codexCaption(text) {
+  const node = document.createElement('small');
+  node.textContent = text;
+  return node;
+}
+function codexTitle(text) {
+  const node = document.createElement('b');
+  node.textContent = text;
+  return node;
+}
+function codexLink(href, label) {
+  const link = document.createElement('a');
+  link.href = href; link.target = '_blank'; link.rel = 'noopener'; link.textContent = label;
+  return link;
+}
+function renderCodexPeople(codex, entries) {
+  const nodes = entries.map(person => {
+    const parts = [];
+    if (person.image) { const img = document.createElement('img'); img.src = mediaURL(person.image); img.alt = ''; parts.push(img); }
+    const body = document.createElement('div');
+    const trust = person.met ? `zaufanie ${person.trust} · ${person.chapterCount} rozdziałów` : 'głos jeszcze się nie odezwał';
+    body.append(codexTitle(person.name), codexCaption(trust));
+    if (person.met) body.append(codexLine(person.chapters.join(' · '), 'codex-chapters'));
+    parts.push(body);
+    return codexCard(person.id, `is-person${person.met ? ' is-met' : ' is-unknown'}`, parts);
+  });
+  return nodes.length ? nodes : [codexLine('Nikt taki nie występuje w tej opowieści.', 'codex-empty')];
+}
+function renderCodexPlaces(codex, entries) {
+  const nodes = entries.map(place => {
+    const parts = [];
+    if (place.photo) { const img = document.createElement('img'); img.src = media.asset(place.photo); img.alt = `Archiwum miasta: ${place.anchor?.label || place.name}`; parts.push(img); }
+    const body = document.createElement('div');
+    const anchor = place.anchor ? `${place.anchor.label} · ${PRECISION_LABEL[place.anchor.precision] || place.anchor.precision}` : 'bez kotwicy w atlasie miasta';
+    body.append(codexTitle(place.name), codexCaption(`${place.district || 'Warszawa'} · ${place.visited ? 'odwiedzone' : place.locked ? 'zablokowane' : 'przed tobą'}`));
+    body.append(codexLine(place.anchor ? anchor : 'To miejsce nie ma odpowiednika w atlasie miasta.', 'codex-anchor'));
+    if (place.anchor) {
+      const links = document.createElement('div');
+      links.className = 'codex-links';
+      links.append(codexLink(cityHref(place.anchor.id), 'Karta w atlasie ↗'), codexLink(galleryHref(place.anchor.id), 'Galeria miasta ↗'));
+      body.append(links);
+    }
+    parts.push(body);
+    return codexCard(place.id, `is-place${place.visited ? ' is-met' : ' is-unknown'}`, parts);
+  });
+  return nodes.length ? nodes : [codexLine('Brak miejsc spełniających to kryterium.', 'codex-empty')];
+}
+function renderCodexClues(codex, entries) {
+  const nodes = entries.map(clue => {
+    const body = document.createElement('div');
+    body.append(codexTitle(clue.found ? clue.title : 'Trop nieodkryty'), codexCaption(clue.found ? 'odkryty' : 'przed tobą'));
+    body.append(codexLine(clue.found ? clue.text : 'Zbadaj ślady w scenach, żeby go odsłonić.'));
+    return codexCard(clue.id, clue.found ? 'is-met' : 'is-unknown', [body]);
+  });
+  return nodes.length ? nodes : [codexLine('Brak tropów spełniających to kryterium.', 'codex-empty')];
+}
+function renderCodexDeductions(codex, entries) {
+  const nodes = entries.map(item => {
+    const body = document.createElement('div');
+    body.append(codexTitle(item.solved ? item.title : 'Dedukcja nieodkryta'), codexCaption(item.solved ? 'połączona' : 'przed tobą'));
+    const requires = item.requires.map(requirement => (requirement.found ? requirement.title : '???' )).join(' · ');
+    body.append(codexLine(`Wymaga: ${requires}`, 'codex-anchor'));
+    return codexCard(item.id, item.solved ? 'is-met' : 'is-unknown', [body]);
+  });
+  return nodes.length ? nodes : [codexLine('Brak dedukcji spełniających to kryterium.', 'codex-empty')];
+}
+function renderCodex() {
+  const codex = codexData();
+  const tabs = codexTabs(codex);
+  el.codexTabs.replaceChildren(...tabs.map(tab => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `drawer-tab${codexTab === tab.key ? ' is-active' : ''}`;
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-selected', String(codexTab === tab.key));
+    button.dataset.tab = tab.key;
+    button.textContent = `${tab.label} ${tab.count.found} / ${tab.count.total}`;
+    button.onclick = () => { codexTab = tab.key; renderCodex(); };
+    return button;
+  }));
+  const entries = searchCodex(codex, codexTab, codexQuery);
+  const renderers = { people: renderCodexPeople, places: renderCodexPlaces, clues: renderCodexClues, deductions: renderCodexDeductions };
+  el.codexBody.replaceChildren(...(renderers[codexTab] || renderCodexPeople)(codex, entries));
+  const total = tabs.map(tab => `${tab.label.toLowerCase()} ${tab.count.found} / ${tab.count.total}`).join(' · ');
+  el.codexSummary.textContent = `${total}. Kodeks pokazuje tylko to, co wydarzyło się w tej opowieści.`;
+  el.codexFoot.textContent = codexQuery ? `filtr: „${codexQuery}”` : 'bez filtra';
 }
 function setBridgeSplit(value) {
   const split = Math.max(0, Math.min(100, Math.round(value) || 0));
@@ -710,7 +816,7 @@ function inspect() {
 }
 const drawerBackdrop = id => (id === 'endingsDrawer' ? el.endingsBackdrop : el.drawerBackdrop);
 function openDrawer(id) {
-  closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; drawerBackdrop(id).hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); else if(id==='endingsDrawer')renderEndings(); drawer.querySelector('.close-button')?.focus();
+  closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; drawerBackdrop(id).hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); else if(id==='endingsDrawer')renderEndings(); else if(id==='codexDrawer')renderCodex(); drawer.querySelector('.close-button')?.focus();
 }
 function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); }
 function showMissionTab(tab) { const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
@@ -726,6 +832,8 @@ function bind() {
   el.trailerPause.onclick = toggleTrailerPause;
   el.trailerNext.onclick = nextTrailerBeat;
   el.trailerCredits.onclick = () => { closeTrailer(); openCredits(); };
+  el.openCodex.onclick = () => openDrawer('codexDrawer');
+  el.codexSearch.oninput = () => { codexQuery = el.codexSearch.value.trim(); renderCodex(); };
   el.openEndings.onclick = () => openDrawer('endingsDrawer');
   el.galleryButton.onclick = () => openDrawer('endingsDrawer');
   el.exportSave.onclick = exportRunSave;
@@ -793,6 +901,7 @@ function bind() {
     if(event.key==='ArrowLeft'||event.key==='Backspace'){event.preventDefault();if(engine.back())render();}
     if(event.key==='m'||event.key==='M')openDrawer('missionDrawer');
     if(event.key==='a'||event.key==='A')openDrawer('atlasDrawer');
+    if(event.key==='k'||event.key==='K')openDrawer('codexDrawer');
     if(event.key==='p'||event.key==='P')togglePause();
   });
   slider.bindGestures(el.storyScreen,()=>{if(engine.back())render();},advance);
