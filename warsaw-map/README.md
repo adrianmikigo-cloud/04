@@ -25,6 +25,11 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   Wszystkie są płaskie: nie ma tu budynków 3D ani
   możliwości pochylenia kamery. Przycisk ◐ wyłącza standardowy kolor kinowy;
   stylizacje Noc, Arcane, Oil, Oil Toon, Retro i warianty Relief pozostają aktywne do zmiany podkładu.
+- **Oznaczenia** — przycisk na głównej mapie ukrywa lub przywraca granice i nazwy
+  dzielnic, lokalizacje, znaczniki przystanków i linie tras. Wybór jest zapamiętany
+  w przeglądarce, a dane tras nie są usuwane. Napisy i elementy wbudowane w kafelki
+  zewnętrznego podkładu pozostają widoczne. Bez oznaczeń podkład Wektor będzie pusty,
+  ponieważ jego geometria pochodzi z nakładek atlasu. Cinematic Tour ma osobną mapę.
 - **Powolny zjazd** — na karcie miejsca przycisk uruchamia 16-sekundowe zbliżenie
   od szerokiego ujęcia do maksymalnego dostępnego zoomu. Przycisk ■, Escape lub
   interakcja z mapą zatrzymuje ruch; ustawienie ograniczenia ruchu pomija animację.

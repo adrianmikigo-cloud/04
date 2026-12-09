@@ -145,6 +145,7 @@
       this.labels = L.layerGroup().addTo(this.map);
       this.layer.addTo(this.map);
       this.routeLayer.addTo(this.map);
+      this.overlaysVisible = true;
       this._initGrade();
       L.control.scale({ imperial: false, position: "bottomright" }).addTo(this.map);
 
@@ -163,6 +164,16 @@
       this._applyTheme((document.documentElement.dataset.theme) || "midnight");
       const startCfg = BASES.find((b) => b.id === this.base) || BASES[0];
       this._note(startCfg.note, 4200);
+    }
+
+    // Ukrywamy wyłącznie warstwy atlasu; kafelki i ich atrybucja pozostają.
+    setOverlaysVisible(visible) {
+      this.overlaysVisible = !!visible;
+      [this.vector, this.labels, this.layer, this.routeLayer].forEach((layer) => {
+        if (this.overlaysVisible) layer.addTo(this.map);
+        else this.map.removeLayer(layer);
+      });
+      if (!this.overlaysVisible) this.map.closePopup();
     }
 
     /* ── winieta / kolor kinowy podkładu ─────────────────────────────── */

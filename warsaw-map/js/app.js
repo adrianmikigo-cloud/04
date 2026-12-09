@@ -1138,6 +1138,25 @@
       startTour((picked || WM.store.db.routes[0]).id);
     });
 
+    // Preferencja dotyczy tylko głównej mapy, nie osobnego Cinematic Tour.
+    const overlayToggle = $("#overlayToggle");
+    if (overlayToggle && map) {
+      let visible = true;
+      try { visible = localStorage.getItem("wm.overlays") !== "off"; } catch (e) { /* domyślnie pokazuj */ }
+      const syncOverlays = () => {
+        map.setOverlaysVisible(visible);
+        overlayToggle.setAttribute("aria-pressed", String(visible));
+        overlayToggle.title = visible ? "Ukryj oznaczenia atlasu" : "Pokaż oznaczenia atlasu";
+      };
+      syncOverlays();
+      overlayToggle.addEventListener("click", () => {
+        visible = !visible;
+        syncOverlays();
+        try { localStorage.setItem("wm.overlays", visible ? "on" : "off"); } catch (e) { /* ignore */ }
+        toast(visible ? "Oznaczenia atlasu widoczne" : "Oznaczenia atlasu ukryte; napisy podkładu pozostają");
+      });
+    }
+
     // podkład mapy: satelita (zdjęcia lotnicze, bez klucza) / wektor / noc
     const baseSwitch = $("#baseSwitch");
     const syncBase = (id) => {
