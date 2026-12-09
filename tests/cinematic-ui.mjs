@@ -189,6 +189,23 @@ try {
   check('opening the journal closes the atlas', atlas.hidden === true);
   check('journal renders objectives', nodes('objectiveList') === 3, String(nodes('objectiveList')));
 
+  // ── the open drawer owns the keyboard and the screen reader ───────────────
+  const narrativeRegion = document.getElementById('narrative');
+  const drawerNode = document.getElementById('missionDrawer');
+  check('the page behind the drawer is inert', narrativeRegion.hasAttribute('inert'));
+  check('the drawer itself is not inert', !drawerNode.hasAttribute('inert'));
+  check('focus moved into the drawer', drawerNode.contains(document.activeElement), document.activeElement?.id || document.activeElement?.tagName);
+  const drawerFocusables = [...drawerNode.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(node => !node.closest('[hidden]'));
+  const lastInDrawer = drawerFocusables[drawerFocusables.length - 1];
+  lastInDrawer.focus();
+  document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+  check('Tab wraps back to the top of the drawer', document.activeElement === drawerFocusables[0], document.activeElement?.className || '');
+  drawerFocusables[0].focus();
+  document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+  check('Shift+Tab wraps to the bottom', document.activeElement === lastInDrawer, document.activeElement?.className || '');
+  click(document.querySelector('[data-close="missionDrawer"]'));
+  check('closing the drawer frees the page again', !narrativeRegion.hasAttribute('inert'));
+
   // ── kodeks: the case file of this run ─────────────────────────────────────
   click(document.getElementById('openCodex'));
   const codexDrawer = document.getElementById('codexDrawer');

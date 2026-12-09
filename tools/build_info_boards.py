@@ -147,7 +147,7 @@ for t in thumbs:
 img.save(OUT / "plansza-03-grafiki-fullhd.png")
 
 # ---------- 4. HISTORIA ----------
-img, d = base("HISTORIA — strony i publikacje", "Utworzenie / aktualizacja stron + oś czasu deployów na Pages (ostatnie 12)")
+img, d = base("HISTORIA — strony i publikacje", "Utworzenie / aktualizacja stron + oś czasu deployów na Pages (ostatnie 12, stan 2026-12-09 05:21 UTC+1)")
 pages = [
     ("index.html", "2026-12-05", "2026-12-09"),
     ("catalog.html", "2026-12-09", "2026-12-09"),
@@ -165,18 +165,18 @@ pages = [
 rows = [("Strona", "Utworzono", "Ostatnia aktualizacja")] + pages
 table(d, 60, 150, [700, 400, 700], rows, row_h=40, fsize=17)
 deploys = [
-    ("2026-12-09 03:42", "PR #149 (w trakcie)"),
-    ("2026-12-09 03:28", "PR #148 OK"),
-    ("2026-12-09 03:27", "PR #147 OK"),
-    ("2026-12-09 03:15", "PR #146 OK"),
-    ("2026-12-09 03:14", "PR #145 OK"),
-    ("2026-12-09 02:40", "PR #144 OK"),
-    ("2026-12-09 02:26", "PR #143 OK"),
-    ("2026-12-09 01:54", "PR #142 OK"),
-    ("2026-12-09 01:49", "Deploy reczny OK"),
-    ("2026-12-09 01:42", "PR #141 failure"),
-    ("2026-12-09 01:37", "PR #140 OK"),
-    ("2026-12-09 00:25", "PR #139 OK"),
+    ("2026-12-09 05:21", "PR #161 · 4a96d97d OK"),
+    ("2026-12-09 05:19", "PR #160 · 37f18a23 OK"),
+    ("2026-12-09 05:18", "PR #159 · 77069c45 OK"),
+    ("2026-12-09 05:06", "PR #158 · 4a96d97d OK"),
+    ("2026-12-09 05:05", "PR #157 · 77069c45 OK"),
+    ("2026-12-09 04:56", "PR #156 · 4a96d97d OK"),
+    ("2026-12-09 04:44", "PR #155 · 4a96d97d OK"),
+    ("2026-12-09 04:39", "PR #154 · 77069c45 OK"),
+    ("2026-12-09 04:32", "PR #153 · 4a96d97d OK"),
+    ("2026-12-09 04:24", "PR #152 · 77069c45 OK"),
+    ("2026-12-09 03:58", "PR #151 · 77069c45 OK"),
+    ("2026-12-09 03:52", "PR #150 · 4a96d97d OK"),
 ]
 rows2 = [("Data publikacji", "Co opublikowano")] + deploys
 table(d, 60, 690, [400, 1400], rows2, row_h=26, fsize=14)

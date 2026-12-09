@@ -5,6 +5,7 @@ export class SliderEngine {
   setScene(scene, state, mission) {
     const image = getSceneImage(scene);
     const video = scene?.video ? media.video(scene.video) : '';
+    this.el.video.poster = image || '';
     if (video) {
       if (this.el.video.dataset.src !== video) { this.el.video.src = video; this.el.video.dataset.src = video; }
       this.el.video.classList.add('is-active'); this.el.video.play().catch(() => {});
