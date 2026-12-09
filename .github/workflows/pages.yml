@@ -57,6 +57,13 @@ jobs:
       - name: Build WARSAW MAP media index
         # Reads city-reborn/data/index.json, so it runs after CITY REBORN publish.
         run: python3 tools/build_warsaw_media.py
+      - name: Build WARSAW MAP place pages
+        # One permanent page per location, generated from locations.json,
+        # media.json and the CITY REBORN catalogue (anchored plates only).
+        # --check fails the deploy when a checked-in page is stale.
+        run: |
+          python3 tools/build_place_pages.py
+          python3 tools/build_place_pages.py --check
       - name: Check WARSAW MAP media index
         # media.json jest generowane z istniejących zasobów; jeśli ktoś doda
         # plik bez przebudowy indeksu, galeria pokaże go dopiero po buildzie.

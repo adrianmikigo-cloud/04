@@ -79,16 +79,22 @@
       const thumb = l.image
         ? '<img class="thumb" src="' + l.image + '" alt="" loading="lazy">'
         : '<span class="thumb-empty">' + (cat.glyph || "·") + "</span>";
+      // the row opens the card; the "↗" inside it is the place's own, shareable page
       return '<article class="result-row" data-id="' + l.id + '" tabindex="0" role="button">' +
         thumb +
         '<div><h4>' + esc(l.name_pl) + "</h4>" +
         "<small>" + esc(cat.name_pl || "") + " · " + esc(l.district) + "</small></div>" +
+        '<a class="row-page" href="miejsce/' + encodeURIComponent(l.id) + '/" title="Stała strona miejsca" aria-label="Stała strona: ' + esc(l.name_pl) + '">↗</a>' +
         "</article>";
     }).join("");
 
     box.querySelectorAll(".result-row").forEach((row) => {
       const open = () => openLocation(row.dataset.id, { focus: true });
-      row.addEventListener("click", open);
+      row.addEventListener("click", (e) => {
+        // "↗" idzie na własną stronę miejsca — nie otwiera karty
+        if (e.target.closest(".row-page")) return;
+        open();
+      });
       row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     });
   }
@@ -184,6 +190,7 @@
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
         '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
         '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
+        '<a class="btn" href="miejsce/' + encodeURIComponent(l.id) + '/" title="Stały adres tego miejsca — do udostępniania">Strona miejsca</a>' +
       "</div>";
 
     // pasek multimediów powiązanych z miejscem (z data/media.json)

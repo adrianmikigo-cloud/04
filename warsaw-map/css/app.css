@@ -249,6 +249,12 @@ img{max-width:100%;display:block}
   border:1px solid var(--line)}
 .result-row .thumb-empty{width:38px;height:38px;border-radius:7px;flex:0 0 auto;
   border:1px dashed var(--line-2);display:grid;place-items:center;color:var(--ink-4);font-size:.7rem}
+/* "↗" w wierszu wyników: stała, udostępnialna strona miejsca — nie otwiera karty */
+.result-row .row-page{margin-left:auto;flex:0 0 auto;width:24px;height:24px;border-radius:6px;
+  display:grid;place-items:center;text-decoration:none;color:var(--ink-3);font-size:.8rem;
+  transition:background .16s,color .16s}
+.result-row .row-page:hover,.result-row .row-page:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent);
+  color:var(--accent)}
 .results-foot{padding:.55rem .7rem;border-top:1px solid var(--line);font-size:.66rem;color:var(--ink-4);
   display:flex;justify-content:space-between;gap:.5rem}
 .results-foot button{appearance:none;background:none;border:0;color:var(--accent);cursor:pointer;font-size:.66rem;padding:0}

@@ -31,6 +31,10 @@ jobs:
           python-version: "3.12"
       - name: Testy bramki CITY REBORN
         run: python3 tests/city-reborn-check.py
+      - name: Testy stron miejsc
+        run: python3 tests/place-pages.py
+      - name: Build idempotentny
+        run: python3 tests/build-idempotent.py
       - name: Bramka na prawdziwym archiwum
         run: python3 tools/check_city_reborn.py --json > gate.json
       - name: Kontrakt publiczny aktualny
@@ -38,6 +42,8 @@ jobs:
           python3 tools/city_reborn.py verify
           python3 tools/build_city_pages.py --check
           python3 tools/build_warsaw_media.py --check
+      - name: Strony miejsc aktualne
+        run: python3 tools/build_place_pages.py --check
 
   engine:
     name: Node — silniki gry

@@ -171,6 +171,25 @@ ok(qa("#detail h3").length >= 4, "sekcje karty", qa("#detail h3").length);
 ok(qa("#detail .card-strip-row a").length > 0, "pasek multimediów w karcie",
   qa("#detail .card-strip-row a").length + " miniature");
 
+/* stała strona miejsca: link w karcie i "↗" w wierszu idą na ten sam adres */
+const pageHref = row.querySelector(".row-page")?.getAttribute("href") || "";
+ok(/^miejsce\/[^/]+\/$/.test(pageHref), "wiersz wyników linkuje do strony miejsca", pageHref || "brak linku");
+const cardPage = q('#detail .detail-actions a[href^="miejsce/"]');
+ok(cardPage !== null, "karta miejsca ma przycisk \"Strona miejsca\"",
+  cardPage ? cardPage.getAttribute("href") : "brak linku");
+ok(pageHref === (cardPage && cardPage.getAttribute("href")),
+  "karta i wiersz wskazują tę samą stronę", pageHref);
+/* klik w "↗" nie może otworzyć karty (bąbelkowanie) — sprawdzamy po zamknięciu */
+q("#detail .detail-close")?.click();
+await new Promise((r) => setTimeout(r, 120));
+const link = row.querySelector(".row-page");
+let navigated = false;
+row.addEventListener("click", (e) => { if (e.target.closest(".row-page")) navigated = true; }, { once: true });
+link?.click();
+await new Promise((r) => setTimeout(r, 120));
+ok(navigated && !q("#detail").classList.contains("is-open"),
+  "klik w \"↗\" nie otwiera karty (link idzie na stronę miejsca)");
+
 /* 8 układów i 8 motywów */
 let layoutsOk = true;
 for (const id of ["atlas", "explorer", "dashboard", "magazine", "portfolio", "immersive", "control", "map-full"]) {
