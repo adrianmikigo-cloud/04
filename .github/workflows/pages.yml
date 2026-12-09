@@ -43,6 +43,12 @@ jobs:
         # all city-reborn PNGs on the Pages allow-list (build_pages_artifact.py
         # skips unlisted PNGs).
         run: python3 tools/city_reborn.py publish
+      - name: Check gallery data
+        # Galeria w podglad-galezi.html ma listę grafik generowaną z dysku
+        # (S-34). Jeśli ktoś doda grafikę i nie przebuduje listy, deploy staje.
+        run: |
+          python3 tools/build_gallery_data.py --check
+          python3 tools/build_plansze_page.py --check
       - name: Build shot registry
         # Kanon kadrów czytany przez keyframes/ — generowany z project.json,
         # żeby nowy kadr pojawiał się na stronie bez edycji HTML.
