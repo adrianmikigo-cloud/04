@@ -146,8 +146,13 @@
   <header><h2>Moja trasa</h2><button type="button" id="customRouteClose" aria-label="Zamknij moją trasę">×</button></header>
   <p>Dodawaj miejsca z ich kart i ustaw kolejność przystanków. Trasa zapisuje się w tej przeglądarce.</p>
   <p class="custom-route-note">Linie łączą punkty wprost, nie są drogą do przejścia. Fikcja i lokalizacje przybliżone nie są dokładnymi celami nawigacji.</p>
+  <div id="sharedRoutePreview" class="shared-route-preview" hidden>
+    <h3>Otrzymana trasa</h3><p id="sharedRouteMessage"></p><ol id="sharedRouteStops"></ol>
+    <div class="custom-route-actions"><button type="button" id="sharedRouteAccept">Zastąp moją trasę</button><button type="button" id="sharedRouteDismiss">Odrzuć</button></div>
+  </div>
   <ol id="customRouteStops"></ol>
-  <div class="custom-route-actions"><button type="button" id="customRouteMap">Pokaż na mapie</button><button type="button" id="customRouteGPX">Pobierz GPX</button><button type="button" id="customRouteClear">Wyczyść</button></div>
+  <label id="customRouteShareBox" class="custom-route-share" hidden>Link do trasy <input id="customRouteShareURL" readonly></label>
+  <div class="custom-route-actions"><button type="button" id="customRouteMap">Pokaż na mapie</button><button type="button" id="customRouteGPX">Pobierz GPX</button><button type="button" id="customRouteShare">Udostępnij</button><button type="button" id="customRouteClear">Wyczyść</button></div>
 </section>
 
 <!-- PREZENTACJA PEŁNOEKRANOWA -->

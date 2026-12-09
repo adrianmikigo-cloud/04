@@ -176,3 +176,5 @@ Przycisk „Udostępnij” na karcie miejsca otwiera systemowy dialog lub kopiuj
 ### Moja trasa
 
 W karcie miejsca wybierz „Dodaj do mojej trasy”, a następnie otwórz „Moja trasa” w narzędziach mapy. Możesz zmieniać kolejność, usuwać przystanki, pokazać je na mapie lub wyeksportować co najmniej dwa punkty do GPX. Lista jest przechowywana lokalnie w przeglądarce, nie synchronizuje się między urządzeniami. Połączenia są liniami prostymi, nie pieszą nawigacją.
+
+W panelu własnej trasy przycisk „Udostępnij” tworzy link do przystanków w ich kolejności (min. 2). Odbiorca widzi podgląd i może go odrzucić albo świadomie zastąpić trasę zapisaną lokalnie; nieznane i powtórzone identyfikatory są odrzucane. Link zawiera identyfikatory miejsc, a nie dane osobowe ani edycje z panelu admina.

@@ -829,3 +829,7 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 .custom-route .custom-route-note{padding:.6rem;border:1px solid var(--line-2);border-radius:6px}.custom-route ol{padding-left:1.7rem}.custom-route li{padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.8rem}.custom-route li:not(.custom-route-empty){display:list-item}.custom-route li>span{display:inline-block;max-width:65%;vertical-align:middle}.custom-route li small{display:block;color:var(--ink-3)}.custom-route li>div{float:right}.custom-route button{cursor:pointer;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);border-radius:6px;padding:.35rem .5rem}.custom-route button:disabled{opacity:.45;cursor:not-allowed}.custom-route-actions{display:flex;gap:.4rem;flex-wrap:wrap}
 
 .map-tools .custom-route-open{width:auto;height:auto;min-height:36px;padding:.4rem .5rem;font-size:.65rem;display:block}
+.shared-route-preview{padding:.7rem;margin:1rem 0;border:1px solid var(--accent);border-radius:8px;background:var(--panel-2)}
+.shared-route-preview h3{margin:0;font-size:1rem}.shared-route-preview ol{max-height:10rem;overflow:auto}.shared-route-preview li{padding:.25rem 0}
+.custom-route-share:not([hidden]){display:block;margin:.8rem 0;font-size:.75rem;color:var(--ink-2)}
+.custom-route-share input{display:block;width:100%;box-sizing:border-box;margin-top:.3rem;padding:.5rem;border:1px solid var(--line-2);border-radius:6px;background:var(--panel-2);color:var(--ink)}
