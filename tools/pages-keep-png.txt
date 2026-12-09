@@ -180,3 +180,13 @@ city-reborn/restored/warsaw-1945-street-01/future.png
 city-reborn/restored/warsaw-1945-street-01/historical.png
 city-reborn/restored/warsaw-1945-street-01/modern.png
 city-reborn/source/warsaw/inne/warsaw-1945-street-01.png
+assets/media/boards/keyframes-arcane-oil-fullhd.png
+assets/media/boards/plansza-01-skill-fullhd.png
+assets/media/boards/plansza-02-projekty-fullhd.png
+assets/media/boards/plansza-03-grafiki-fullhd.png
+assets/media/boards/plansza-04-historia-fullhd.png
+assets/media/boards/plansza-05-style-fullhd.png
+assets/media/boards/plansza-06-wallpapery-fullhd.png
+assets/media/boards/plansza-07-keyframe-fullhd.png
+assets/media/boards/plansza-08-workflow-fullhd.png
+assets/media/boards/plansza-09-linki-fullhd.png

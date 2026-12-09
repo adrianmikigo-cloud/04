@@ -93,6 +93,16 @@ Po każdej partii powstaje plansza kontrolna: miniatury w siatce 4 kolumny, pod 
 - Slug z `project.json` = slug pliku. Zmiana slugu = zmiana pliku + wpisu + `shots.json`.
 - Partie produkujemy po **5–10 kadrów**, zawsze z jednym motywem (np. „mapy odc. 11–12”), żeby styl nie rozjechał się w trakcie serii.
 
+## 6a. Publikacja na Pages — allow-lista (pułapka)
+
+Artefakt Pages **pomija każdy PNG**, którego nie ma w `tools/pages-keep-png.txt`. Plik może leżeć w repo i być w manifestach, a mimo to dać 404 na stronie. Nowy kadr, plansza albo wzorzec stylu dopisujemy do allow-listy **w tym samym PR-ze**, w którym wchodzi grafika:
+
+```bash
+grep -c "assets/img/keyframes" tools/pages-keep-png.txt   # co jest publikowane
+python3 tools/build_pages_artifact.py                     # sprawdź drzewo publikacji
+du -sh .pages-out                                          # budżet < 1 GiB
+```
+
 ## 7. Definicja ukończenia (DoD) partii
 
 - [ ] każdy plik 1920×1080 w `assets/img/keyframes/`
@@ -101,6 +111,7 @@ Po każdej partii powstaje plansza kontrolna: miniatury w siatce 4 kolumny, pod 
 - [ ] `keyframe_fullhd.py check` → wszystkie „HD OK”
 - [ ] siatka kontrolna wygenerowana i podlinkowana w PR
 - [ ] `check_site.py` → 0 błędów
+- [ ] plik dopisany do `tools/pages-keep-png.txt` (inaczej 404 na Pages)
 - [ ] PR scalony do `main`, deploy Pages `success`
 
 ## 8. Stan na 2026-12-09 (po partii 106–112)
