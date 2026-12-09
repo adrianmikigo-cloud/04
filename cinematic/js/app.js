@@ -136,6 +136,7 @@ function syncChapterCard(mission) {
   el.chapterCardCopy.textContent = mission.title;
   el.chapterCardMeta.textContent = [mission.location, `${mission.scenes.length} scen`].filter(Boolean).join(' · ');
   el.chapterCard.hidden = false;
+  syncModalState();
   clearTimeout(chapterTimer);
   chapterTimer = setTimeout(hideChapterCard, prefersReducedMotion() ? 1500 : 3600);
 }
@@ -143,6 +144,7 @@ function hideChapterCard() {
   clearTimeout(chapterTimer);
   if (el.chapterCard.hidden) return;
   el.chapterCard.hidden = true;
+  syncModalState();
 }
 function renderCredits(credits) {
   const inner = document.createElement('div');
@@ -180,6 +182,7 @@ function openCredits() {
   if (source && el.creditsVideo.dataset.src !== source) { el.creditsVideo.src = source; el.creditsVideo.dataset.src = source; }
   try { el.creditsVideo.play?.(); } catch {}
   el.creditsClose.focus?.();
+  syncModalState();
 }
 function closeCredits() {
   if (el.creditsScreen.hidden) return;
@@ -187,6 +190,7 @@ function closeCredits() {
   el.creditsVideo.pause?.();
   if (!paused) { score.resume(); sfx.resume(); }
   el.creditsButton.focus?.();
+  syncModalState();
 }
 function endingCatalog() {
   return buildEndingCatalog(world, readCollection());
@@ -348,12 +352,14 @@ function openTrailer() {
   el.trailerScreen.hidden = false;
   showTrailerBeat(0);
   el.trailerClose.focus?.();
+  syncModalState();
 }
 function closeTrailer() {
   clearTimeout(trailerTimer);
   if (el.trailerScreen.hidden) return;
   el.trailerScreen.hidden = true;
   el.trailerShot.classList.remove('is-changing');
+  syncModalState();
 }
 function toggleTrailerPause() {
   if (el.trailerScreen.hidden) return;
@@ -473,6 +479,45 @@ function renderCodex() {
   const total = tabs.map(tab => `${tab.label.toLowerCase()} ${tab.count.found} / ${tab.count.total}`).join(' · ');
   el.codexSummary.textContent = `${total}. Kodeks pokazuje tylko to, co wydarzyło się w tej opowieści.`;
   el.codexFoot.textContent = codexQuery ? `filtr: „${codexQuery}”` : 'bez filtra';
+}
+// ── Modal etiquette: one layer at a time, focus stays inside, background inert ──
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+let modalReturnFocus = null;
+function activeModal() {
+  if (!el.trailerScreen.hidden) return el.trailerScreen;
+  if (!el.creditsScreen.hidden) return el.creditsScreen;
+  if (!el.chapterCard.hidden) return el.chapterCard;
+  if (activeDrawer) return $(activeDrawer);
+  return null;
+}
+function syncModalState() {
+  const modal = activeModal();
+  const regions = document.querySelectorAll('.top-hud, .side-rail, .scene-nav, .scene-caption, #narrative, .inspect-button, #introScreen, #storyScreen');
+  for (const region of regions) {
+    const inside = Boolean(modal) && (region === modal || region.contains(modal));
+    if (modal && !inside) region.setAttribute('inert', '');
+    else region.removeAttribute('inert');
+  }
+  if (modal && !modal.contains(document.activeElement)) {
+    // The layer takes focus; the opener is remembered so closing can restore it.
+    if (!modalReturnFocus && document.activeElement && document.activeElement !== document.body) modalReturnFocus = document.activeElement;
+    (modal.querySelector(FOCUSABLE) || modal).focus?.();
+  }
+  if (!modal && modalReturnFocus) { modalReturnFocus.focus?.(); modalReturnFocus = null; }
+}
+function focusableIn(root) {
+  return [...root.querySelectorAll(FOCUSABLE)].filter(node => !node.hidden && !node.closest('[hidden]'));
+}
+function trapTab(modal, event) {
+  const items = focusableIn(modal);
+  if (!items.length) { event.preventDefault(); modal.focus?.(); return; }
+  const first = items[0], last = items[items.length - 1];
+  const active = document.activeElement;
+  if (event.shiftKey) {
+    if (active === first || !modal.contains(active)) { event.preventDefault(); last.focus(); }
+  } else if (active === last || !modal.contains(active)) {
+    event.preventDefault(); first.focus();
+  }
 }
 function setBridgeSplit(value) {
   const split = Math.max(0, Math.min(100, Math.round(value) || 0));
@@ -817,8 +862,9 @@ function inspect() {
 const drawerBackdrop = id => (id === 'endingsDrawer' ? el.endingsBackdrop : el.drawerBackdrop);
 function openDrawer(id) {
   closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; drawerBackdrop(id).hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); else if(id==='endingsDrawer')renderEndings(); else if(id==='codexDrawer')renderCodex(); drawer.querySelector('.close-button')?.focus();
+  syncModalState();
 }
-function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); }
+function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); syncModalState(); }
 function showMissionTab(tab) { const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
 function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();sfx.pause();score.pause();el.sceneVideo.pause();} else {render();sfx.resume();score.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
 function populateSettings() {
@@ -891,6 +937,8 @@ function bind() {
   el.restartButton.onclick=()=>{if(confirm('Usunąć zapis i rozpocząć opowieść od początku?')){clearSave();audioEngine.stop();closeDrawer();engine.restart();render();announce('Nowa opowieść gotowa.');}};
   el.replayButton.onclick=()=>{audioEngine.stop();narrationAuto=false;engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
   document.addEventListener('keydown',event=>{
+    const modal = activeModal();
+    if (modal && event.key === 'Tab') { trapTab(modal, event); return; }
     if(!el.trailerScreen.hidden){ if(event.key==='Escape'){event.preventDefault();closeTrailer();} else if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();nextTrailerBeat();} else if(event.key==='p'||event.key==='P'){toggleTrailerPause();} return; }
     if(!el.creditsScreen.hidden){ if(event.key==='Escape'){event.preventDefault();closeCredits();} return; }
     if(!el.chapterCard.hidden){ if([' ','Enter','Escape','ArrowRight'].includes(event.key)){event.preventDefault();hideChapterCard();} return; }
