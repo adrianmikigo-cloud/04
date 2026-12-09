@@ -289,3 +289,9 @@ Nazwa strony i projektu to **WARSAW MAP**. Używaj zatwierdzonego przezroczysteg
 > „z google maps z lotu ptaka i przerobic”
 
 Podkład mapy to zdjęcia lotnicze **Esri World Imagery** (Maxar / Earthstar Geographics) — publiczne kafelki bez klucza API, z atrybucją w rogu mapy. Google nie udostępnia kafelków satelitarnych bez klucza ani poza własnym API, więc „Google Maps z lotu ptaka” zastępuje się legalnym źródłem o zbliżonym wyglądzie. Zdjęcia dostają winietę i redukcję nasycenia (przycisk ◐ wyłącza kolor kinowy), a kontury dzielnic — ciemną obwódkę pod złotą linią, żeby były czytelne na zdjęciach. Fallback: `satellite → night → osm → vector`; wektor działa bez sieci i bez klucza. Przełącznik **Satelita / Wektor / Noc** zapamiętuje wybór w `localStorage`.
+
+### Panel administracyjny bez backendu — 2026-12-08
+
+> „rozwijaj dalej ten projekt”
+
+Faza 7 z master specu: `warsaw-map/admin.html` + `js/admin.js`. Edycja 47 miejsc zapisuje się w `localStorage` jako nakładka `warsaw-map.edits.v1` (`{ locations: { id: pola }, order: [id] }`), a atlas stosuje ją przy każdym starcie — działa na GitHub Pages, bez serwera i bez klucza API. Walidacja tym samym `validateLocation` co atlas (złe współrzędne blokują zapis), cofnięcie miejsca, kolejność ▲ ▼, eksport `warsaw-map.edits.v1.json` i import z walidacją. Test: `node tests/warsaw-map-admin.mjs`. Zasada: repo pozostaje źródłem prawdy, a wyeksportowany JSON scalamy ręcznie z `data/locations.json` i sprawdzamy `python3 tools/check_warsaw_map.py`.

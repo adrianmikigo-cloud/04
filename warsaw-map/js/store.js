@@ -25,6 +25,29 @@
     return res.json();
   }
 
+  /** Pola, które wolno nadpisać nakładką edycji (panel administracyjny). */
+  const EDITABLE = ["name_pl", "name", "category", "address_pl", "district", "lat", "lng",
+    "precision", "image", "summary_pl", "history_pl", "architecture_pl", "related"];
+
+  /**
+   * Walidacja jednego miejsca — ten sam kontrakt dla atlasu i panelu admina.
+   * `ids` (opcjonalny) włącza sprawdzanie referencji `related`.
+   */
+  function validateLocation(l, catIds, ids) {
+    const errs = [];
+    const where = "locations[" + (l.id || "?") + "]";
+    ["id", "name_pl", "name", "category", "address_pl", "district", "lat", "lng",
+     "precision", "summary_pl", "history_pl", "architecture_pl"].forEach((k) => {
+      if (l[k] === undefined || l[k] === null || l[k] === "") errs.push(where + ": brak " + k);
+    });
+    if (!catIds.has(l.category)) errs.push(where + ": nieznana kategoria " + l.category);
+    if (!(l.lat > 52 && l.lat < 52.5 && l.lng > 20.5 && l.lng < 21.5)) errs.push(where + ": współrzędne poza Warszawą");
+    if (!Array.isArray(l.history_pl) || !l.history_pl.length) errs.push(where + ": history_pl musi być niepustą tablicą");
+    if (!["exact", "approx", "fiction"].includes(l.precision)) errs.push(where + ": precision poza enum");
+    if (ids) (l.related || []).forEach((r) => { if (!ids.has(r)) errs.push(where + ".related → brak " + r); });
+    return errs;
+  }
+
   /**
    * Minimalna walidacja kontraktu — sprawdza pola wymagane przez schema.json
    * oraz spójność referencji (related, locationId w trasach).
@@ -36,16 +59,9 @@
 
     (db.locations || []).forEach((l) => {
       const where = "locations[" + (l.id || "?") + "]";
-      ["id", "name_pl", "name", "category", "address_pl", "district", "lat", "lng",
-       "precision", "summary_pl", "history_pl", "architecture_pl"].forEach((k) => {
-        if (l[k] === undefined || l[k] === null || l[k] === "") errs.push(where + ": brak " + k);
-      });
       if (ids.has(l.id)) errs.push(where + ": powtórzony id");
       ids.add(l.id);
-      if (!catIds.has(l.category)) errs.push(where + ": nieznana kategoria " + l.category);
-      if (!(l.lat > 52 && l.lat < 52.5 && l.lng > 20.5 && l.lng < 21.5)) errs.push(where + ": współrzędne poza Warszawą");
-      if (!Array.isArray(l.history_pl) || !l.history_pl.length) errs.push(where + ": history_pl musi być niepustą tablicą");
-      if (!["exact", "approx", "fiction"].includes(l.precision)) errs.push(where + ": precision poza enum");
+      errs.push.apply(errs, validateLocation(l, catIds, null));
     });
 
     (db.locations || []).forEach((l) => (l.related || []).forEach((r) => {
@@ -59,6 +75,41 @@
     });
 
     return errs;
+  }
+
+  /* ── nakładka edycji (panel administracyjny, bez backendu) ──────────────
+     Zmiany zapisują się w localStorage i działają na GitHub Pages; repozest
+     pozostaje źródłem prawdy, a eksport JSON trafia z powrotem do data/. */
+  const EDITS_KEY = "warsaw-map.edits.v1";
+
+  function readEdits() {
+    try {
+      const raw = localStorage.getItem(EDITS_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      return o && typeof o === "object" ? o : {};
+    } catch (e) { return {}; }
+  }
+
+  function writeEdits(edits) {
+    try { localStorage.setItem(EDITS_KEY, JSON.stringify(edits || {})); } catch (e) { /* prywatny tryb */ }
+  }
+
+  /** Nakłada zmiany z localStorage na wczytaną bazę (na miejscu, przed indeksami). */
+  function applyEdits(db) {
+    const edits = readEdits();
+    const patches = edits.locations && typeof edits.locations === "object" ? edits.locations : {};
+    Object.keys(patches).forEach((id) => {
+      const l = (db.locations || []).find((x) => x.id === id);
+      const patch = patches[id];
+      if (!l || !patch || typeof patch !== "object") return;
+      EDITABLE.forEach((k) => { if (patch[k] !== undefined) l[k] = patch[k]; });
+    });
+    if (Array.isArray(edits.order) && edits.order.length) {
+      const rank = new Map(edits.order.map((id, i) => [id, i]));
+      db.locations.sort((a, b) =>
+        (rank.has(a.id) ? rank.get(a.id) : 1e9) - (rank.has(b.id) ? rank.get(b.id) : 1e9));
+    }
+    return db;
   }
 
   const store = {
@@ -81,6 +132,8 @@
         routes: routes.routes,
         note_pl: locations.note_pl,
       };
+
+      applyEdits(db);   // nakładka z panelu administracyjnego (jeśli jest)
 
       // liczba miejsc w dzielnicy — liczona, nie wpisana na sztywno
       db.districts.forEach((d) => {
@@ -110,6 +163,7 @@
     },
 
     byId(id) { return (store.db && store.db.locations.find((l) => l.id === id)) || null; },
+    norm, validateLocation, applyEdits, readEdits, writeEdits, EDITABLE, EDITS_KEY,
     category(id) { return (store.db && store.db.categories.find((c) => c.id === id)) || null; },
 
     /** Wyszukiwanie: miejsca, dzielnice i kategorie. Zwraca posortowane trafienia. */
