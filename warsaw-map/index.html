@@ -151,6 +151,13 @@
     <div class="custom-route-actions"><button type="button" id="sharedRouteAccept">Zastąp moją trasę</button><button type="button" id="sharedRouteDismiss">Odrzuć</button></div>
   </div>
   <ol id="customRouteStops"></ol>
+  <details class="route-library" id="routeLibrary">
+    <summary>Biblioteka tras</summary>
+    <p>Zapisz kopię bieżącej trasy. Wczytanie zastępuje tylko bieżący szkic po potwierdzeniu.</p>
+    <form id="routeLibraryForm"><label for="routeLibraryName">Nazwa trasy</label><div><input id="routeLibraryName" maxlength="80" required placeholder="Np. spacer nad Wisłą"><button type="submit">Zapisz kopię</button></div></form>
+    <p id="routeLibraryStatus" role="status" aria-live="polite"></p>
+    <ul id="routeLibraryList"></ul>
+  </details>
   <label id="customRouteShareBox" class="custom-route-share" hidden>Link do trasy <input id="customRouteShareURL" readonly></label>
   <div class="custom-route-actions"><button type="button" id="customRouteMap">Pokaż na mapie</button><button type="button" id="customRouteGPX">Pobierz GPX</button><button type="button" id="customRouteShare">Udostępnij</button><button type="button" id="customRouteClear">Wyczyść</button></div>
 </section>

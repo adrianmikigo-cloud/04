@@ -184,3 +184,7 @@ Audyt źródeł i punktów dziewięciu nowych miejsc: [`AUDIT_MIEJSC.md`](AUDIT_
 ### Filtry danych
 
 W panelu listy miejsc rozwiń „Dokładność i zdjęcia”, aby zawęzić listę i mapę według oznaczenia lokalizacji oraz obecności obrazu karty. Filtry łączą się z dzielnicą, kategoriami i przełącznikiem fikcji; przycisk „Wyczyść filtry” przywraca całość. Oznaczenie dokładności jest deklaracją w danych, nie potwierdzeniem audytu, a obraz może być ilustracją. Panel listy jest dostępny w układach MAP, MIN i 3D (oraz MGZ na większym ekranie).
+
+### Biblioteka własnych tras
+
+W panelu „Moja trasa” rozwiń „Biblioteka tras” i zapisz bieżącą trasę pod unikalną nazwą. Można przechowywać do 30 kopii. Wczytanie po potwierdzeniu zastępuje bieżący szkic; późniejsza edycja szkicu nie zmienia kopii w bibliotece. Usunięcie kopii wymaga potwierdzenia. Biblioteka i szkic są wyłącznie w tej przeglądarce: wyczyszczenie danych przeglądarki może je usunąć; nie synchronizują się między urządzeniami.
