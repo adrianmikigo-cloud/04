@@ -41,6 +41,27 @@
       opts: { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
     },
     {
+      id: "relief",
+      name: "Relief",
+      note: "Relief: cieniowana mapa topograficzna Esri — płaski podkład, nie model 3D",
+      url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+      opts: { maxZoom: 19, maxNativeZoom: 19, attribution: 'Mapa topograficzna: <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, USGS, OpenStreetMap contributors, GIS User Community' },
+    },
+    {
+      id: "arcane",
+      name: "Arcane",
+      note: "Arcane: artystyczny filtr kolorów na ciemnej mapie CARTO — widok 2D",
+      url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      opts: { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
+    },
+    {
+      id: "oil",
+      name: "Oil",
+      note: "Oil: malarska stylizacja zdjęć Esri — filtr 2D, nie obraz olejny ani model 3D",
+      url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      opts: { maxZoom: 19, maxNativeZoom: 19, attribution: 'Zdjęcia lotnicze: <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, GIS User Community' },
+    },
+    {
       id: "osm",
       name: "OSM",
       note: "Podkład: OpenStreetMap — bez klucza API",
@@ -249,7 +270,7 @@
       this.base = cfg.id;
       this.tileErrors = 0;
       this.tilesOk = false;
-      this.el.classList.remove("base-satellite", "base-vector", "base-night", "base-osm");
+      this.el.classList.remove(...BASES.map((b) => "base-" + b.id));
       this.el.classList.add("base-" + cfg.id);
       this.el.classList.toggle("is-offline", cfg.id === "vector");
       this._mountTiles();
@@ -298,6 +319,11 @@
       if (this.tileErrors < 6) return;
       // padnięty podkład → następny z listy awaryjnej; ostatni to wektor z repo
       const i = FALLBACK.indexOf(this.base);
+      if (i < 0) {
+        this.setBase("night", true, false);
+        this._note("Podkład artystyczny niedostępny — przełączono na mapę nocną", 3600);
+        return;
+      }
       if (i >= 0 && i < FALLBACK.length - 1) {
         const next = FALLBACK[i + 1];
         this.setBase(next, true, false);

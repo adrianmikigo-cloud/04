@@ -798,19 +798,29 @@ html[data-theme="ivory"] .wm-pin{background:var(--panel);color:var(--ink)}
 }
 html[data-grade="on"] .wm-grade{opacity:1}
 html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) brightness(.94)}
+/* Stylizujemy tylko kafelki: znaczniki, napisy i interakcje pozostają czytelne. */
+#map.base-arcane .leaflet-tile-pane, html[data-grade="on"] #map.base-arcane .leaflet-tile-pane{filter:sepia(.55) hue-rotate(210deg) saturate(2.3) contrast(1.18) brightness(.9)}
+#map.base-oil .leaflet-tile-pane, html[data-grade="on"] #map.base-oil .leaflet-tile-pane{filter:sepia(.35) saturate(1.5) contrast(1.22) brightness(.9)}
+#map.base-arcane .wm-grade{opacity:1;background:radial-gradient(ellipse at 25% 25%,rgba(126,75,188,.28),transparent 60%),radial-gradient(ellipse at 80% 75%,rgba(221,143,54,.18),transparent 55%)}
+#map.base-oil .wm-grade{opacity:1;background:linear-gradient(135deg,rgba(124,72,29,.16),transparent 50%,rgba(47,77,74,.2)),radial-gradient(ellipse at center,transparent 40%,rgba(38,21,12,.38))}
+
 
 /* etykiety dzielnic muszą być czytelne na zdjęciach lotniczych */
 #map.base-satellite .wm-district-label span,
-#map.base-night .wm-district-label span{
+#map.base-night .wm-district-label span,
+#map.base-arcane .wm-district-label span,
+#map.base-oil .wm-district-label span{
   color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.65);
 }
 #map.base-satellite .wm-district-tip,
-#map.base-night .wm-district-tip{
+#map.base-night .wm-district-tip,
+#map.base-arcane .wm-district-tip,
+#map.base-oil .wm-district-tip{
   background:rgba(10,12,16,.92) !important;border-color:rgba(255,255,255,.14) !important;
 }
 
 @media (max-width:860px){
-  .map-tools .base-switch{position:static;flex-direction:column;margin-bottom:.15rem;white-space:normal}
+  .map-tools .base-switch{position:static;display:grid;grid-template-columns:repeat(2,1fr);margin-bottom:.15rem;white-space:normal;border-radius:12px}
   .map-tools .base-switch button{text-align:center;padding:.3rem .4rem}
 }
 
