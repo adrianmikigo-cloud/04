@@ -103,7 +103,7 @@ const q = (s) => d.querySelector(s);
 const qa = (s) => [...d.querySelectorAll(s)];
 
 console.log("\nWARSAW MAP — app");
-ok(qa("#resultsBody .result-row").length === 47, "lista miejsc", qa("#resultsBody .result-row").length + " wierszy");
+ok(qa("#resultsBody .result-row").length === w.WM.store.db.locations.length, "lista miejsc", qa("#resultsBody .result-row").length + " wierszy");
 ok(qa("#legend li").length === 12, "legenda kategorii", qa("#legend li").length);
 ok(qa("#stripTrack a").length > 0, "pasek kadrów", qa("#stripTrack a").length);
 ok(qa(".route-card").length === 3, "karty tras", qa(".route-card").length);
@@ -128,6 +128,13 @@ if (q("#gradeBtn")) {
   q("#gradeBtn").click();
   ok(q("html").dataset.grade === "on", "włączanie koloru kinowego");
 }
+
+/* Fikcja jest niezależnym filtrem listy i mapy. */
+q("#fictionBtn").click();
+ok(qa("#resultsBody .result-row").length === w.WM.store.db.locations.filter(l => l.precision !== "fiction").length, "ukrywanie fikcji");
+ok(q("#fictionBtn").getAttribute("aria-pressed") === "false", "stan przycisku fikcji");
+q("#fictionBtn").click();
+ok(qa("#resultsBody .result-row").length === w.WM.store.db.locations.length, "przywracanie fikcji");
 
 /* wyszukiwarka */
 const input = q("#q");
@@ -170,6 +177,12 @@ ok(qa("#detail .facts div").length === 4, "fakty w karcie", qa("#detail .facts d
 ok(qa("#detail h3").length >= 4, "sekcje karty", qa("#detail h3").length);
 ok(qa("#detail .card-strip-row a").length > 0, "pasek multimediów w karcie",
   qa("#detail .card-strip-row a").length + " miniature");
+
+ok(q(".flow-prompt textarea").value.includes("Pałac Kultury"), "prompt Flow zawiera miejsce");
+ok(q(".flow-prompt textarea").value.includes("Camera direction"), "prompt zawiera kierunek kamery");
+q('[data-act="copy-prompt"]').click();
+await new Promise((r) => setTimeout(r, 10));
+ok(d.activeElement === q(".flow-prompt textarea"), "fallback ręcznego kopiowania");
 
 /* 8 układów i 8 motywów */
 let layoutsOk = true;

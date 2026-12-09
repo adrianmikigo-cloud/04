@@ -40,6 +40,7 @@
     district: "",
     query: "",
     selected: null,
+    showFiction: true,
     tour: { routeId: null, idx: 0, timer: null, playing: true },
   };
 
@@ -49,6 +50,7 @@
 
   /* ── narzędzia ─────────────────────────────────────────────────────── */
   function matches(l) {
+    if (!state.showFiction && l.precision === "fiction") return false;
     if (state.categories.size && !state.categories.has(l.category)) return false;
     if (state.district && l.district !== state.district) return false;
     if (state.query) {
@@ -74,7 +76,7 @@
       return;
     }
 
-    box.innerHTML = list.slice(0, 60).map((l) => {
+    box.innerHTML = list.map((l) => {
       const cat = l._cat || {};
       const thumb = l.image
         ? '<img class="thumb" src="' + l.image + '" alt="" loading="lazy">'
@@ -105,6 +107,9 @@
 
   function resetFilters() {
     state.categories.clear();
+    state.showFiction = true;
+    const fictionBtn = $("#fictionBtn");
+    if (fictionBtn) fictionBtn.setAttribute("aria-pressed", "true");
     state.district = "";
     state.query = "";
     $("#q").value = "";
@@ -177,6 +182,8 @@
         "<h3>Historia</h3><ul>" + (l.history_pl || []).map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul>" +
         "<h3>Architektura</h3><p>" + esc(l.architecture_pl) + "</p>" +
         prodHTML +
+        '<h3>Warszawa w czasie</h3><p class="muted">Historia powyżej opisuje to miejsce; obecny podkład nie jest mapą historyczną. Zobacz artystyczne rekonstrukcje w <a href="../city-reborn/">CITY REBORN</a>.</p>' +
+        '<section class="flow-prompt" aria-label="Prompt do Flow"><h3>Prompt do Flow / Veo</h3><p class="muted">Szkic do skopiowania — generowanie klipu odbywa się poza atlasem.</p><textarea aria-label="Prompt do Flow" rows="7" readonly></textarea><button class="btn" type="button" data-act="copy-prompt">Kopiuj prompt</button> <a href="../flow/">Otwórz FLOW →</a></section>' +
         (related ? '<h3>Powiązane miejsca</h3><div class="chips">' + related + "</div>" : "") +
         '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map((s) => esc(s)).join(" · ") + "</p>" +
       "</div>" +
@@ -204,6 +211,29 @@
 
     detail.classList.add("is-open");
     detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+    const routeId = $("#routeSel") && $("#routeSel").value;
+    const route = WM.store.db.routes.find((r) => r.id === routeId);
+    const stop = route && route.stops.find((s) => s.locationId === l.id);
+    const prompt = [
+      "Cinematic video, Warsaw: " + l.name_pl + ", " + l.district + ".",
+      l.summary_pl,
+      l.precision === "fiction" ? "Fictional location in the WARSAW FIVE universe; not a documentary reconstruction." : "Respect the recognizable architecture and geography of the location.",
+      stop && stop.camera ? "Camera direction: " + stop.camera : "Camera direction: slow cinematic movement, 35 mm lens.",
+      "Atmosphere: cinematic natural light, detailed urban textures, coherent perspective.",
+      l.image ? "Reference image available in the place card; attach it manually in Flow if desired." : "No reference image is available in the atlas."
+    ].join("\n");
+    const promptField = detail.querySelector(".flow-prompt textarea");
+    promptField.value = prompt;
+    detail.querySelector('[data-act="copy-prompt"]').addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+        await navigator.clipboard.writeText(prompt);
+        toast("Prompt skopiowany");
+      } catch (e) {
+        promptField.focus(); promptField.select();
+        toast("Zaznaczono prompt — skopiuj go ręcznie");
+      }
+    });
     detail.querySelector('[data-act="present"]').addEventListener("click", () => present(l));
     detail.querySelector('[data-act="fly"]').addEventListener("click", () => {
       map && map.flyTo(l, 16);
@@ -653,7 +683,7 @@
     renderResults();
 
     try {
-      map = new WM.MapView($("#map"), {});
+      map = new WM.MapView($("#map"), { filter: matches });
       map.setData(db.locations);
       map.map.fitBounds([
         [db.city.bounds.southWest[0], db.city.bounds.southWest[1]],
@@ -671,7 +701,7 @@
       map = null;
     }
 
-    $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
+    if (map) $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
 
     // statystyki w stopce
     const foot = $(".foot");
@@ -687,7 +717,7 @@
       const b = e.currentTarget;
       const on = b.getAttribute("aria-pressed") === "true";
       b.setAttribute("aria-pressed", String(!on));
-      if (on) state.categories.add("fiction"); else state.categories.delete("fiction");
+      state.showFiction = !on;
       syncFilterUI(); renderResults(); map && map.render();
       toast(on ? "Ukryto miejsca fikcyjne" : "Pokazano miejsca fikcyjne");
     });
@@ -735,8 +765,9 @@
           '<option value="' + r.id + '">' + esc(r.name_pl) + " (" + r.stops.length + ")</option>").join("");
       sel.addEventListener("change", () => {
         const r = WM.store.db.routes.find((x) => x.id === sel.value);
-        if (!r) { map.clearRoute(); return; }
-        map.showRoute(r);
+        if (state.selected) openLocation(state.selected, { focus: false });
+        if (!r) { map && map.clearRoute(); return; }
+        map && map.showRoute(r);
         toast("Trasa: " + r.name_pl);
       });
     }

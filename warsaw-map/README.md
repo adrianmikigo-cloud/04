@@ -26,7 +26,7 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 - **Panel produkcji** (`production.html`) — 112 kadrów KEYFRAME, 29 scen i 5 postaci
   powiązanych z miejscami; filtry (z miejscem / bez miejsca / bez mastera), wyszukiwarka
   i przypisywanie kadru do miejsca zapisywane w nakładce.
-- **Panel administracyjny** (`admin.html`) — edycja 47 miejsc bez backendu: nakładka w
+- **Panel administracyjny** (`admin.html`) — edycja 56 miejsc bez backendu: nakładka w
   `localStorage` (`warsaw-map.edits.v1`) stosowana od razu przez atlas, walidacja tym samym
   kontraktem, cofnięcie zmian, eksport/import JSON i zmiana kolejności miejsc.
 - **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
@@ -58,7 +58,7 @@ warsaw-map/
 ├─ js/store.js             dane, walidacja, wyszukiwanie, preferencje
 ├─ js/map.js               Leaflet: kafelki, fallback, markery, trasy
 ├─ js/app.js               UI: filtry, karta, prezentacja, tour, przełączniki
-├─ data/locations.json     47 miejsc + 12 kategorii
+├─ data/locations.json     56 miejsc + 12 kategorii
 ├─ data/districts.json     18 dzielnic
 ├─ data/routes.json        3 trasy
 ├─ data/schema.json        kontrakt danych (JSON Schema)
@@ -161,7 +161,7 @@ mapa otwiera się normalnie.
 
 ## Rozwój
 
-Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): Google Flow (Faza 4).
+W karcie miejsca można przygotować i skopiować szkic promptu Flow / Veo; dla wybranej trasy używany jest opis kamery przystanku, o ile miejsce do niej należy. Generowanie klipu i załączenie obrazu odbywają się ręcznie poza atlasem. Kontekst historyczny na karcie prowadzi do CITY REBORN; obecny podkład nie jest mapą historyczną. Dalsze etapy opisano w [`ARCHITECTURE.md §8`](ARCHITECTURE.md).
 Gotowe moduły: [`production.html`](production.html) (Faza 3), [`world.html`](world.html)
 (Faza 6), [`admin.html`](admin.html) (Faza 7).
 
