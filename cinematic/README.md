@@ -88,11 +88,34 @@ node tests/cinematic-share.mjs         # linki głębokie do misji i finału, ud
 node tests/cinematic-director.mjs      # tryb reżysera: podgląd scen bez ruszania zapisu
 node tests/cinematic-print.mjs         # dziennik sprawy: arkusz wydruku, PDF, print.css
 node tests/cinematic-preview-link.mjs  # link do jednej sceny (?view=preview)
+node tests/cinematic-offline.mjs       # manifest, sw.js (uruchomiony w sandboxie), cache offline
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
 Testy `cinematic.test.mjs` nie potrzebują przeglądarki — importują silniki bezpośrednio.
 Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
+
+## Offline i instalacja (PWA)
+
+Gra działa na telefonie jak aplikacja: `manifest.webmanifest` + service worker `sw.js`
+(scope `/cinematic/`, więc reszta portfolio zostaje nietknięta).
+
+- **Powłoka w cache** — przy pierwszym wejściu worker zapisuje `index.html`, oba arkusze,
+  `manifest`, ikony i **wszystkie** moduły (25 silników + `data.js` + `app.js`). Start bez
+  sieci bootuje całą grę, nie połowę. Lista jest sprawdzana testem: każdy wpis musi istnieć
+  na dysku, a każdy import z `app.js` musi być w liście.
+- **Trzy zasady** — JSON miasta i rekonstrukcji: *network first* (offline z kopii, żeby liczby
+  nie zamarzły na zawsze); klipy, plakaty i narracja: *cache first* z limitem 40 plików
+  (najstarsze wypadają); reszta powłoki: *stale-while-revalidate*.
+- **Nawigacja offline** — każde wejście w scope kończy się na zapisanej powłoce, więc
+  odświeżenie strony w tunelu nie daje ekranu „brak internetu”.
+- **Czego nie cache'ujemy** — fontów Google i niczego z innych domen; offline gra używa
+  fontów systemowych (napis narracji i tak jest czytelny).
+- **Uczciwy komunikat** — *Ustawienia → Offline* mówi wprost, czy ta przeglądarka zapisała grę
+  („Gra jest zapisana w pamięci przeglądarki…”), czy nie (HTTP, brak service workera), a przy
+  utracie sieci pojawia się toast. Ikony (`icons/*.png`) są generowane z tego samego znaku `V`,
+  co `brand-symbol`.
+- **Zmiana powłoki** = podbicie `const CACHE = 'fv-v…'`; stare cache usuwają się w `activate`.
 
 ## Dziennik sprawy (PDF / druk)
 
@@ -189,7 +212,9 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
    powrót do własnej sceny, wejście z intro, Ustawień i klawisza `D`.
 8. **Dziennik sprawy do druku / PDF** — ✅ gotowy: jeden dokument z przebiegu (zakończenie,
    statystyki, decyzje, tropy, dedukcje, głosy, źródła, karta PNG), osobny `print.css`.
-9. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
+9. **Offline / instalacja (PWA)** — ✅ gotowe: manifest, ikony 192/512/maskable + 180 dla iOS,
+   service worker z trzema cache i uczciwym komunikatem w Ustawieniach.
+10. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
    zamiast nagrań per misja, wersja EN interfejsu, sezon 02.
 
 ## Stan
@@ -222,6 +247,8 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Tryb reżysera (przegląd wszystkich scen, podgląd bez zapisu, powrót) | gotowy |
 | Dziennik sprawy do druku / PDF (`printSheet` + `print.css`) | gotowy |
 | Link do jednej sceny (`?view=preview`) + kopiowanie z przeglądarki scen | gotowy |
+| PWA: manifest, ikony, service worker (powłoka + dane + media z limitem) | gotowe |
+| Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
 | Most kodeks → CITY REBORN (przycisk przy miejscu, uczciwy dobór płyty) | gotowy |
