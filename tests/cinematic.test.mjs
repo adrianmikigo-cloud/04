@@ -15,7 +15,7 @@ import { AudioEngine } from '../cinematic/js/engines/audio-engine.js';
 import { getSituation, getStoryboard, getAtlasPlaces, phaseFor, parseLocation, titleCase, tensionFor, PHASES } from '../cinematic/js/engines/situation-engine.js';
 import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/reveal-engine.js';
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
-import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
+import { normalizeCatalog, pickPlate, variantOf, plateCaption, archiveDeepLink, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
 import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
 import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
@@ -506,6 +506,23 @@ test('the bridge prefers a district plate, then the city archive, then anything 
   assert.equal(pickPlate([plate('p-only', 'praga', 'praga')], { city: 'warsaw' }).matched, 'archive');
   assert.equal(pickPlate([], { city: 'warsaw' }).matched, 'none');
   assert.equal(MATCH_LABEL.district, 'płyta dzielnicy');
+});
+
+test('the bridge panel deep-links into the plate dossier it is showing', () => {
+  assert.equal(archiveDeepLink({ id: 'warsaw-1945-street-01' }), '../city-reborn/#/plate/warsaw-1945-street-01');
+  assert.equal(archiveDeepLink({ id: 'a b' }), '../city-reborn/#/plate/a%20b', 'the id is escaped');
+  assert.equal(archiveDeepLink(null), '../city-reborn/', 'no plate, no fake deep link');
+  const app = fs.readFileSync('cinematic/js/app.js', 'utf8');
+  assert.match(app, /el\.bridgeLink\.href = archiveDeepLink\(plate\)/, 'the panel must use it');
+  assert.match(app, /URLSearchParams\(search\)\.get\('place'\)/, 'the game must read ?place=');
+});
+
+test('the archive links back to the story place only when a plate records one', () => {
+  const app = fs.readFileSync('city-reborn/app.js', 'utf8');
+  assert.match(app, /if \(plate\.storyPlace\)/, 'the link is opt-in');
+  assert.match(app, /\.\.\/cinematic\/\?place=/, 'the link points at the game atlas');
+  const html = fs.readFileSync('city-reborn/index.html', 'utf8');
+  assert.match(html, /id="dStory"[^>]*hidden/, 'the link starts hidden');
 });
 
 test('WARSAW MAP accepts a deep link to a place from the game atlas', () => {

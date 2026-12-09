@@ -210,6 +210,22 @@ check('city pack is offered', Boolean(doc.getElementById('cityPackLink')) &&
 const historyBox = doc.getElementById('historyBox');
 check('variant history is present in the UI', historyBox !== null);
 
+/* deep link from the game: #/plate/<id> opens that plate */
+const dlPlate = catalog.plates[0];
+window.history.pushState({}, '', `#/plate/${encodeURIComponent(dlPlate.id)}`);
+window.dispatchEvent(new window.PopStateEvent('popstate'));
+await sleep(80);
+check('a #/plate/<id> deep link opens the plate',
+  doc.getElementById('detail').classList.contains('open') &&
+  doc.getElementById('dTitle').textContent === (dlPlate.title.pl || dlPlate.title.en),
+  doc.getElementById('dTitle').textContent);
+check('the story link stays hidden when a plate records no storyPlace',
+  doc.getElementById('dStory').hidden === true && !dlPlate.storyPlace);
+window.history.pushState({}, '', `${window.location.pathname}#library`);
+window.dispatchEvent(new window.PopStateEvent('popstate'));
+await sleep(60);
+check('leaving the plate link closes the detail', !doc.getElementById('detail').classList.contains('open'));
+
 /* filters + language */
 doc.getElementById('back').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 await sleep(60);

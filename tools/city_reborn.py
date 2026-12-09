@@ -500,6 +500,7 @@ def publish(db: dict) -> dict:
         entry = dict(plate)
         entry["title"] = plate.get("title") if isinstance(plate.get("title"), dict) else {
             "pl": plate.get("title") or plate["id"], "en": plate.get("title") or plate["id"]}
+        entry["storyPlace"] = plate.get("storyPlace", "")
         entry["sourceMeta"] = enrich(source)
         entry["sourceThumb"] = thumb_of(source, 640)
         entry["place"] = place_label(db, plate)
@@ -536,8 +537,9 @@ def publish(db: dict) -> dict:
         entry["history"] = history
         entry["historyCount"] = sum(len(v) for v in history.values())
         entry["ready"] = sum(1 for v in variants if v["status"] == "ready")
-        write_dossier(db, plate)
-        entry["dossier"] = rel(PROVENANCE / f"{plate['id']}.json")
+        dossier_path = write_dossier(db, plate)
+        entry["dossier"] = rel(dossier_path)
+        entry["dossierSha256"] = sha256_file(dossier_path)
         plates.append(entry)
 
     catalog = {
@@ -594,7 +596,7 @@ def cmd_list(args) -> int:
 def ingest_file(src: pathlib.Path, *, city="warsaw", district="inne", district_note="", date="",
                 title_pl="", title_en="", note_pl="", note_en="", horizon=None, vanishing=None,
                 plate_id=None, db=None, source_url="", source_archive="", source_credit="",
-                source_license="") -> tuple[str, str, dict]:
+                source_license="", story_place="") -> tuple[str, str, dict]:
     """Copy a photograph into the archive and register it. Returns (id, rel_path, image_meta)."""
     if not src.is_file():
         raise FileNotFoundError(src)
@@ -628,6 +630,7 @@ def ingest_file(src: pathlib.Path, *, city="warsaw", district="inne", district_n
         "sourceArchive": source_archive,
         "sourceCredit": source_credit,
         "sourceLicense": source_license,
+        "storyPlace": story_place,
         "guides": ({"horizon": horizon, "vanishingX": vanishing} if (horizon is not None or vanishing is not None) else {}),
         "added": now_iso(),
         "variants": {},
@@ -647,7 +650,8 @@ def cmd_ingest(args) -> int:
         title_pl=args.title_pl, title_en=args.title_en, note_pl=args.note_pl, note_en=args.note_en,
         horizon=args.horizon, vanishing=args.vanishing, plate_id=args.id,
         source_url=args.source_url, source_archive=args.source_archive,
-        source_credit=args.source_credit, source_license=args.source_license)
+        source_credit=args.source_credit, source_license=args.source_license,
+        story_place=args.story_place)
     print(f"ingested {plate_id}: {meta['width']}×{meta['height']} {meta['format']} → {target}")
     print(f"next: python3 tools/city_reborn.py generate {plate_id} --variant all")
     return 0
@@ -906,6 +910,7 @@ def build_dossier(db: dict, plate: dict) -> dict:
             "note": plate.get("note"),
             "placed": place_label(db, plate),
             "added": plate.get("added"),
+            "storyPlace": plate.get("storyPlace", ""),
             "source": {
                 "file": plate.get("source"),
                 "url": plate.get("sourceUrl", ""),
@@ -926,11 +931,41 @@ def build_dossier(db: dict, plate: dict) -> dict:
 
 
 def write_dossier(db: dict, plate: dict) -> pathlib.Path:
+    """Write the dossier and sign it.
+
+    The signature is the sha256 of the dossier body *without* the signature
+    field, so a dossier can be verified by anyone with a shell: delete the
+    `signature.sha256` line, hash the file, compare. It answers "has this record
+    been edited after the fact?" without needing this tool.
+    """
     dossier = build_dossier(db, plate)
     target = PROVENANCE / f"{plate['id']}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
+    body = json.dumps({k: v for k, v in dossier.items() if k != "signature"},
+                      ensure_ascii=False, indent=2) + "\n"
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    dossier["signature"] = {
+        "algorithm": "sha256",
+        "scope": "this file without the signature field",
+        "sha256": digest,
+        "bytes": len(body.encode("utf-8")),
+    }
     target.write_text(json.dumps(dossier, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return target
+
+
+def dossier_signature_ok(target: pathlib.Path) -> bool:
+    """Re-derive the signature from the file on disk (used by the gate)."""
+    try:
+        dossier = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    recorded = (dossier.get("signature") or {}).get("sha256")
+    if not recorded:
+        return False
+    body = json.dumps({k: v for k, v in dossier.items() if k != "signature"},
+                      ensure_ascii=False, indent=2) + "\n"
+    return hashlib.sha256(body.encode("utf-8")).hexdigest() == recorded
 
 
 def plates_to_generate(db: dict, args) -> list[dict]:
@@ -969,6 +1004,51 @@ def cmd_generate(args) -> int:
     print(f"catalog: {rel(CATALOG)} — {result['catalog']['stats']['readyVariants']} variants ready "
           f"(generated {total['ready']}, skipped {total['skipped']}, failed {total['failed']})")
     return 1 if total["failed"] else 0
+
+
+def cmd_verify(args) -> int:
+    """Verify the archive like a stranger would: hashes, signatures, prompts."""
+    db = load()
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8")) if CATALOG.is_file() else {}
+    by_id = {p["id"]: p for p in catalog.get("plates", [])}
+    problems = []
+    checked = 0
+    for plate in db["plates"]:
+        pid = plate["id"]
+        source = ROOT / plate["source"]
+        if not source.is_file():
+            problems.append(f"{pid}: brak zdjęcia źródłowego")
+        elif sha256_file(source) != plate.get("sourceHash"):
+            problems.append(f"{pid}: hash zdjęcia źródłowego nie zgadza się")
+        for key, record in (plate.get("variants") or {}).items():
+            if record.get("status") != "ready":
+                continue
+            file = ROOT / record.get("file", "")
+            if not file.is_file():
+                problems.append(f"{pid}/{key}: brak pliku wariantu")
+                continue
+            checked += 1
+            if record.get("outputSha256") and sha256_file(file) != record["outputSha256"]:
+                problems.append(f"{pid}/{key}: hash wyniku nie zgadza się")
+            if record.get("promptFile") and not (ROOT / record["promptFile"]).is_file():
+                problems.append(f"{pid}/{key}: brak zamrożonego promptu")
+        dossier = PROVENANCE / f"{pid}.json"
+        if not dossier.is_file():
+            problems.append(f"{pid}: brak dossier")
+        elif not dossier_signature_ok(dossier):
+            problems.append(f"{pid}: sygnatura dossier nie zgadza się (plik edytowany po publikacji?)")
+        published = (by_id.get(pid) or {}).get("dossierSha256")
+        if published and dossier.is_file() and sha256_file(dossier) != published:
+            problems.append(f"{pid}: dossier w katalogu ma inny hash niż plik")
+    if args.json:
+        print(json.dumps({"ok": not problems, "checkedVariants": checked, "plates": len(db["plates"]),
+                          "problems": problems}, ensure_ascii=False, indent=1))
+    else:
+        print(f"płyty: {len(db['plates'])}   warianty sprawdzone: {checked}")
+        for problem in problems:
+            print(f"  ! {problem}")
+        print("OK — każdy hash i podpis się zgadza" if not problems else f"{len(problems)} problem(ów)")
+    return 1 if problems else 0
 
 
 def cmd_history(args) -> int:
@@ -1042,6 +1122,8 @@ def main(argv=None) -> int:
     p.add_argument("--source-archive", default="", help="archive name, e.g. NAC / szukajwarchiwach")
     p.add_argument("--source-credit", default="", help="author / collection credit line")
     p.add_argument("--source-license", default="", help="licence of the archival photograph")
+    p.add_argument("--story-place", default="",
+                   help="atlas place id in FIVE VOICES (cinematic/), e.g. most or zajezdnia")
     p.set_defaults(func=cmd_ingest)
 
     p = sub.add_parser("assign", help="assign a plate to a city / district")
@@ -1064,6 +1146,10 @@ def main(argv=None) -> int:
     p.add_argument("--force", action="store_true", help="regenerate even if a file exists (skips the cache)")
     p.add_argument("--reason", default="", help="why this regeneration happens (kept in the history)")
     p.set_defaults(func=cmd_generate)
+
+    p = sub.add_parser("verify", help="verify hashes and dossier signatures")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_verify)
 
     p = sub.add_parser("history", help="show superseded variant generations")
     p.add_argument("plate", nargs="?")

@@ -38,7 +38,7 @@ def make_copy() -> pathlib.Path:
     for rel in ("city-reborn/data", "city-reborn/miasto", "city-reborn/restored",
                 "city-reborn/source", "city-reborn/style.css", "city-reborn/index.html",
                 "assets/favicon.svg", "index.html", "warsaw-map/index.html",
-                "tools/check_city_reborn.py"):
+                "tools/check_city_reborn.py", "cinematic/js/data.js"):
         src = ROOT / rel
         if not src.exists():
             continue
@@ -150,7 +150,22 @@ def main() -> int:
           any("zniknął" in e for e in section(report, "historia")["errors"]),
           json.dumps(section(report, "historia"))[:220])
 
-    # ── 8. an unexpected dossier schema is a warning
+    # ── 8. editing the dossier after publish breaks its signature
+    dossier_path = copy / "city-reborn" / "data" / "provenance" / "warsaw-1945-street-01.json"
+    original_dossier = dossier_path.read_text(encoding="utf-8")
+    tampered = json.loads(original_dossier)
+    tampered["plate"]["note"]["pl"] = "notka podmieniona po publikacji"
+    dossier_path.write_text(json.dumps(tampered, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    code, report = run_gate(copy)
+    check("a dossier edited after publish fails its signature",
+          any("sygnatura" in e for e in section(report, "proweniencja")["errors"]),
+          json.dumps(section(report, "proweniencja"))[:220])
+    dossier_path.write_text(original_dossier, encoding="utf-8")
+    code, report = run_gate(copy)
+    check("restoring the dossier clears the signature error",
+          not any("sygnatura" in e for e in section(report, "proweniencja")["errors"]))
+
+    # ── 9. an unexpected dossier schema is a warning
     dossier = copy / "city-reborn" / "data" / "provenance" / "warsaw-1945-street-01.json"
     dossier_data = json.loads(dossier.read_text(encoding="utf-8"))
     dossier_data["schema"] = "city-reborn/dossier@0"
@@ -158,6 +173,32 @@ def main() -> int:
     code, report = run_gate(copy)
     check("an unexpected dossier schema is a warning",
           any("schemat" in w for w in section(report, "proweniencja")["warnings"]))
+
+    # ── 10. a story link must point at a real atlas place
+    edit_json(plates, lambda d: d["plates"][0].update({"storyPlace": "nie-ma-takiego-miejsca"}))
+    code, report = run_gate(copy)
+    check("a storyPlace the atlas does not know is an error",
+          any("nie istnieje w atlasie" in e for e in section(report, "powiązania z grą")["errors"]),
+          json.dumps(section(report, "powiązania z grą"))[:200])
+    edit_json(plates, lambda d: d["plates"][0].update({"storyPlace": "most"}))
+    code, report = run_gate(copy)
+    check("a real atlas place is accepted as a story link",
+          not any("most" in e for e in section(report, "powiązania z grą")["errors"]))
+    edit_json(plates, lambda d: d["plates"][0].update({"storyPlace": ""}))
+    code, report = run_gate(copy)
+    check("a plate without a story link stays valid",
+          section(report, "powiązania z grą")["errors"] == [])
+
+    # ── 11. --online adds its own section only when asked (offline-safe wiring)
+    code, report = run_gate(copy)
+    check("external links are not contacted by default",
+          section(report, "linki archiwów")["errors"] == []
+          and section(report, "linki archiwów")["warnings"] == [])
+    proc = subprocess.run([sys.executable, str(copy / "tools" / "check_city_reborn.py"), "--online", "--json"],
+                          capture_output=True, text=True, cwd=copy)
+    online_report = json.loads(proc.stdout)
+    check("--online reports a link section without breaking the run",
+          any(s["name"] == "linki archiwów" for s in online_report["sections"]))
 
     shutil.rmtree(copy, ignore_errors=True)
 

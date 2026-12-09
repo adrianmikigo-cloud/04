@@ -46,6 +46,7 @@ const I18N = {
     'detail.dossier': 'Pobierz dossier',
     'detail.pack': 'Pobierz paczkę 3 wariantów',
     'detail.cityPage': 'Strona miasta ↗',
+    'detail.story': 'Zobacz w FIVE VOICES ↗',
     'cmp.modeOriginal': 'Oryginał ↔ wariant',
     'cmp.modeVariants': 'Wariant ↔ wariant',
     'city.page': 'Miasto',
@@ -131,6 +132,7 @@ const I18N = {
     'detail.dossier': 'Download dossier',
     'detail.pack': 'Download the 3-variant pack',
     'detail.cityPage': 'City page ↗',
+    'detail.story': 'See it in FIVE VOICES ↗',
     'cmp.modeOriginal': 'Original ↔ variant',
     'cmp.modeVariants': 'Variant ↔ variant',
     'city.page': 'City',
@@ -497,6 +499,14 @@ function renderDetail() {
   if (cityLink) {
     cityLink.href = new URL(`miasto/${encodeURIComponent(plate.city)}/`, location.href).href;
     cityLink.hidden = false;
+  }
+  // story link: only when the plate records the atlas place it belongs to
+  const storyLink = $('#dStory');
+  if (storyLink) {
+    if (plate.storyPlace) {
+      storyLink.href = new URL(`../cinematic/?place=${encodeURIComponent(plate.storyPlace)}`, location.href).href;
+      storyLink.hidden = false;
+    } else { storyLink.hidden = true; storyLink.removeAttribute('href'); }
   }
   const pack = $('#dPack');
   if (pack) {

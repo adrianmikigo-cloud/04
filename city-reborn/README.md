@@ -130,6 +130,26 @@ Nic nie leci na serwer — pliki składają się z tego, co strona już ma.
 
 ## 2c. Historia wariantów i bramka jakości
 
+**Podpis dossier.** `publish` pisze dossier i podpisuje je: `signature.sha256`
+to hash treści pliku bez pola `signature`. Katalog trzyma dodatkowo `dossierSha256`
+całego pliku. Sprawdzenie nie wymaga naszego kodu — usuń w edytorze blok `signature`,
+policz `sha256sum` pliku i porównaj z zapisaną wartością. `verify` robi to samo:
+
+```bash
+python3 tools/city_reborn.py verify          # hashe źródeł i wariantów + sygnatury dossier + katalog
+python3 tools/city_reborn.py verify --json   # dla CI/skryptów
+```
+
+**Powiązanie z grą.** Płyta może zadeklarować `storyPlace` (id miejsca z atlasu
+FIVE VOICES, np. `most`). Wtedy:
+
+- w archiwum pojawia się „Zobacz w FIVE VOICES ↗” → `../cinematic/?place=most`,
+- gra otwiera atlas na tym miejscu,
+- panel mostka w grze linkuje wprost do dossier płyty (`#/plate/<id>`).
+
+Brak `storyPlace` = brak linku. Bramka ma sekcję „powiązania z grą” i odrzuca
+`storyPlace` wskazujący na miejsce, którego w atlasie nie ma.
+
 **Historia.** Nadpisanie wariantu (`generate --force`) nie kasuje poprzedniej pracy:
 stary PNG i jego zamrożony prompt lądują w `restored/<id>/history/<wariant>-<czas>.png|json`,
 a `plates.json#history` dostaje wpis z modelem, hashem, datą i **powodem**
@@ -148,9 +168,10 @@ python3 tools/city_reborn.py history <id>        # lista nadpisanych generacji
 | dane | id-slogi, unikalność, zadeklarowane miasta i dzielnice, tytuły PL/EN |
 | pliki | każdy PNG istnieje, a zapisany `sha256` zgadza się z plikiem (podmiana = błąd) |
 | podglądy | każdy WebP istnieje i jest mniejszy od PNG |
-| proweniencja | dossier istnieje, hash źródła się zgadza, każdy gotowy wariant ma prompt |
+| proweniencja | dossier istnieje i ma ważną sygnaturę, hash źródła się zgadza, każdy gotowy wariant ma prompt |
 | historia | zarchiwizowane pliki istnieją, nie duplikują bieżącego, mają powód i datę |
 | źródła | `sourceUrl` http(s) z allowlisty archiwów; link bez licencji = błąd |
+| powiązania z grą | `storyPlace` musi istnieć w atlasie FIVE VOICES |
 | katalog | `catalog.json` odpowiada `plates.json` (liczniki, komplet płyt) |
 | strony miast | każda strona istnieje, nie ma martwych linków ani osieroconych miast |
 
@@ -158,11 +179,14 @@ python3 tools/city_reborn.py history <id>        # lista nadpisanych generacji
 python3 tools/check_city_reborn.py            # raport (ostrzeżenia nie blokują)
 python3 tools/check_city_reborn.py --strict   # ostrzeżenie = błąd
 python3 tools/check_city_reborn.py --json     # dla CI
-python3 tests/city-reborn-check.py            # 10 testów samej bramki
+python3 tools/check_city_reborn.py --online   # + HEAD do linków archiwalnych (404/410 = błąd)
+python3 tests/city-reborn-check.py            # 17 testów samej bramki
 ```
 
 Bramka działa w workflow Pages przed deployem — ale bez `--strict`, bo jedyna płyta
 wciąż czeka na rekord archiwalny i to ostrzeżenie ma być widoczne, nie ukryte.
+`--online` jest świadomie **poza CI**: sieć w CI bywa niedostępna, a sprawdzenie linku
+to czynność człowieka przed publikacją nowej płyty.
 
 ## 3. Podłączenie modelu generowania (wymagane do `generate`)
 
@@ -265,8 +289,9 @@ porównanie ORIGINAL/RESTORED, przełączanie wariantów (klik i klawisze 1–3)
 pobieranie, **dossier** (istnieje, ma hash źródła i trzy warianty), sekcję źródła
 (uczciwy brak linku), cache-busting podglądów, oba tryby porównania, stronę miasta
 (istnieje i zawiera płytę), paczkę ZIP oraz filtry, zmianę języka i to, czy tryb
-pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany. Razem 56 asercji.
-Bramkę archiwum testuje osobno `python3 tests/city-reborn-check.py` (10 przypadków).
+pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany, a także deep-link
+`#/plate/<id>` z gry. Razem 59 asercji.
+Bramkę archiwum testuje osobno `python3 tests/city-reborn-check.py` (17 przypadków).
 
 ## 8. Ograniczenia — czytaj przed użyciem
 

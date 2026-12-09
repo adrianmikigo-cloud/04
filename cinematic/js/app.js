@@ -20,7 +20,7 @@ import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, rea
 import { buildTrailer, TRAILER_BEAT_MS } from './engines/trailer-engine.js?v=1';
 import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=1';
 import { CONTROL_GROUPS, aliasKey, introHint } from './engines/controls-engine.js?v=1';
-import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
+import { normalizeCatalog, pickPlate, variantOf, plateCaption, archiveDeepLink, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=3';
 
 const $ = id => document.getElementById(id);
 const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint'].map(id => [id, $(id)]));
@@ -539,7 +539,7 @@ function renderBridge() {
   el.bridgeAfter.src = media.asset(variant.file);
   el.bridgeAfter.alt = `Rekonstrukcja (${variant.label}): ${plate.title}`;
   el.bridgeNote.textContent = [plate.note, BRIDGE_NOTE].filter(Boolean).join(' ');
-  el.bridgeLink.href = BRIDGE_HREF;
+  el.bridgeLink.href = archiveDeepLink(plate);
   el.bridgeModes.replaceChildren(...plate.variants.map(item => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -697,6 +697,9 @@ function selectPlace(id) {
   if (!place) return;
   atlasSelected = id;
   bridgeState.placeId = place.id;
+  for (const button of el.atlasPlaces.querySelectorAll('[data-place]')) {
+    button.setAttribute('aria-current', button.dataset.place === id ? 'true' : 'false');
+  }
   const mission = world.missions[place.missionId];
   const sceneIndex = mission.scenes.findIndex(scene => scene.id === place.sceneId);
   const scene = mission.scenes[sceneIndex];
@@ -734,6 +737,8 @@ function renderAtlas() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `atlas-place${place.active ? ' is-current' : ''}${place.visited ? ' is-visited' : ''}${place.locked ? ' is-locked' : ''}`;
+    button.dataset.place = place.id;
+    button.setAttribute('aria-current', atlasSelected === place.id ? 'true' : 'false');
     if (place.locked) button.title = 'Miejsce otworzy się po wybraniu tropu, który do niego prowadzi.';
     button.innerHTML = `<span class="atlas-place-dot" aria-hidden="true">${place.active ? '⌖' : place.visited ? '✓' : '○'}</span><span class="atlas-place-copy"><b>${place.name}</b><small>${place.sub}${place.locked ? ' · zablokowane' : place.visited ? ' · odwiedzone' : ''}</small></span>`;
     button.onclick = () => selectPlace(place.id);
@@ -990,4 +995,16 @@ const errors=validateWorld();
 if(errors.length) console.error('[cinematic] Invalid story graph',errors);
 const cover=mediaURL('cover/key-art-warsaw-dusk.webp');el.introImage.style.backgroundImage=`linear-gradient(90deg,rgba(5,8,13,.76),rgba(5,8,13,.08)),url("${cover}")`;
 populateSettings();renderControls();bind();
+
+// Deep link from CITY REBORN: ?place=<atlas id> opens the atlas on that place,
+// so a plate can send a reader back to the story location it belongs to.
+(() => {
+  const search = (typeof window !== 'undefined' && window.location?.search) || '';
+  const wanted = new URLSearchParams(search).get('place');
+  if (!wanted) return;
+  const place = (world.atlas?.places || []).find(item => item.id === wanted);
+  if (!place) return;
+  openDrawer('atlasDrawer');
+  selectPlace(place.id);
+})();
 if(hasSavedRun){el.continueButton.hidden=false;el.continueButton.textContent=`Kontynuuj · ${world.missions[initial.missionId]?.title || 'zapis'}`;}

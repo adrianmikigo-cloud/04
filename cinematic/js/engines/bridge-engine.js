@@ -7,6 +7,14 @@
 
 export const BRIDGE_SOURCE = '../../city-reborn/data/catalog.json';
 export const BRIDGE_HREF = '../city-reborn/';
+
+// The bridge panel links straight into a plate's dossier in CITY REBORN, not
+// just at the archive door. The archive understands `#/plate/<id>`.
+export function archiveDeepLink(plate, archiveHref = BRIDGE_HREF) {
+  if (!plate?.id) return archiveHref;
+  const base = archiveHref.replace(/\/?$/, '/');
+  return `${base}#/plate/${encodeURIComponent(plate.id)}`;
+}
 export const BRIDGE_NOTE = 'Rekonstrukcje to hipotezy odbudowy, nie dokumentacja. Lokalizacja archiwum pozostaje do potwierdzenia.';
 
 export function normalizeCatalog(payload) {
@@ -22,6 +30,8 @@ export function normalizeCatalog(payload) {
     note: plate.note?.pl || '',
     place: plate.place || '',
     source: plate.source || '',
+    storyPlace: plate.storyPlace || '',      // explicit link to an atlas place, when recorded
+    dossier: plate.dossier || '',
     variants: (plate.variants || [])
       .filter(variant => variant.status === 'ready' && variant.file)
       .map(variant => ({ key: variant.key, label: variant.label, file: variant.file })),

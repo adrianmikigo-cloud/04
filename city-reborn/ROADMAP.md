@@ -95,7 +95,7 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 - [x] **Paczka per miasto**: `index.json` + foldery `<płyta>/{3 warianty, dossier.json}` + `README.txt`
 - [x] **Sortowanie archiwum**: rok ↑/↓, dzielnica, liczba gotowych wariantów
 
-### Etap 4 — wiarygodność jako funkcja ✅ (zrobione 2026-12-09, poza linkami zewnętrznymi)
+### Etap 4 — wiarygodność jako funkcja ✅ (zrobione 2026-12-09, poza linkiem do planu z epoki)
 
 - [x] `tools/check_city_reborn.py` — bramka archiwum: 8 sekcji, `--strict` (ostrzeżenie = błąd), `--json`;
       uruchamiana w CI przed deployem
@@ -106,9 +106,15 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
       `city_reborn.py history` + panel w UI; brak zarchiwizowanego pliku = błąd bramki
 - [x] **Testy samej bramki**: `tests/city-reborn-check.py` — 10 przypadków (zdrowa archiwum, podmiana pliku,
       link bez licencji, nieznana domena, nieaktualny katalog, brak archiwum historii, obcy schemat dossier)
-- [ ] Żywy HEAD do `sourceUrl` w CI (dziś: format + domena; sieć w CI bywa niedostępna — świadomie zostawione)
-- [ ] Podpis dossier: `sha256` pliku dossier w katalogu (warianty już mają `outputSha256`, brak sumy całości)
+- [x] **Podpis dossier**: `publish` zapisuje `signature {algorithm, scope, sha256, bytes}` (hash treści dossier bez pola
+      `signature`), a katalog — `dossierSha256` całego pliku. Edycja dossier po publikacji = błąd bramki i `verify`.
+      Każdy sprawdzi to bez naszego kodu: usuń blok `signature`, policz `sha256sum` pliku, porównaj
+- [x] **`city_reborn.py verify [--json]`**: ponownie liczy hashe źródła i wariantów, sprawdza obecność promptów,
+      sygnaturę dossier i zgodność z katalogiem; kod wyjścia 1 = problem (odtąd „zaufaj, ale sprawdź” jest komendą)
+- [x] **Żywy HEAD do `sourceUrl`**: `check_city_reborn.py --online` — 404/410 to błąd, inna awaria sieci to ostrzeżenie.
+      **Świadomie poza CI** (sieć w CI bywa niedostępna); w CI zostaje format + domena
 - [ ] Porównanie z rekonstrukcją historyczną: link do planu/zdjęcia z epoki, jeśli istnieje w rekordzie
+      (wymaga danych: potwierdzonego planu w rejestrze — bez danych nie zmyślamy adresu)
 
 ### Etap 5 — produkcyjne skalowanie (dopiero po 10+ płytach)
 
@@ -122,10 +128,15 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 
 ### Etap 6 — połączenie z ekosystemem WARSAW FIVE
 
-- [ ] Deep-link zwrotny: z płyty CITY REBORN → miejsce w kodeksie FIVE VOICES (dziś most jest jednostronny)
+- [x] **Deep-link zwrotny**: płyta deklaruje `storyPlace` (id miejsca z atlasu gry), a UI pokazuje
+      „Zobacz w FIVE VOICES ↗” → `../cinematic/?place=<id>`. Gra czyta `?place=` i otwiera atlas na tym miejscu
+      (`selectPlace`), z `aria-current` na wybranej pozycji. Płyta bez `storyPlace` nie dostaje linku — nie zgadujemy miejsca
+- [x] **Link mostka w drugą stronę**: panel w grze prowadzi prosto do dossier płyty (`../city-reborn/#/plate/<id>`),
+      nie tylko do drzwi archiwum. Archiwum rozumie `#/plate/<id>` (także przy wejściu z adresu)
+- [x] **Bramka pilnuje powiązań**: `check_story_links` — `storyPlace` musi istnieć w atlasie gry (sekcja „powiązania z grą”)
 - [ ] `districtKey` w `plates.json` zgodny z `warsaw-map/data/districts.json` (wspólny słownik)
 - [ ] Płyty jako warstwa w WARSAW MAP (marker „tu było, tu jest rekonstrukcja”)
-- [ ] Sceny gry ze zdjęciem archiwalnym i rekonstrukcją obok siebie (już jest panel mostu — dodać deep-link do płyty)
+- [ ] Więcej płyt z `storyPlace` — dziś jedyna płyta nie ma potwierdzonego miejsca (świadomie puste)
 
 ---
 
@@ -135,7 +146,8 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 2. ✅ **Etap 3, wariant ↔ wariant, strony miast, paczka ZIP** — kolekcja zaczyna się „czytać”.
 3. **Etap 3b, ścieżka czasu + paczka per miasto** — tanie, domyka produkt.
 4. ✅ **Etap 4, bramka `check_city_reborn.py`** — hashe, licencje, domeny archiwów, historia.
-5. **Etap 5/6** — dopiero gdy kolekcja ma ≥ 10 płyt i źródła są potwierdzone.
+5. ✅ **Etap 6 (część kodowa)** — deep-link w obie strony, bramka powiązań; reszta (warstwa w mapie) po danych.
+6. **Etap 5** — dopiero gdy kolekcja ma ≥ 10 płyt i źródła są potwierdzone.
 
 ## 5. Czego świadomie NIE robimy
 

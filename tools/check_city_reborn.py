@@ -191,7 +191,21 @@ def check_thumbs(catalog: dict | None) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def check_provenance(db: dict) -> tuple[list[str], list[str]]:
+def dossier_signature_ok(path: pathlib.Path) -> bool:
+    """Recompute the dossier signature exactly as tools/city_reborn.py writes it."""
+    try:
+        dossier = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    recorded = (dossier.get("signature") or {}).get("sha256")
+    if not recorded:
+        return False
+    body = json.dumps({k: v for k, v in dossier.items() if k != "signature"},
+                      ensure_ascii=False, indent=2) + "\n"
+    return hashlib.sha256(body.encode("utf-8")).hexdigest() == recorded
+
+
+def check_provenance(db: dict, catalog: dict | None = None) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
     for plate in db.get("plates", []):
         pid = plate["id"]
@@ -205,6 +219,14 @@ def check_provenance(db: dict) -> tuple[list[str], list[str]]:
             errors.append(f"{pid}: dossier ma inny hash źródła niż plates.json")
         if dossier.get("schema") != "city-reborn/dossier@1":
             warnings.append(f"{pid}: nieznany schemat dossier {dossier.get('schema')!r}")
+        if not (dossier.get("signature") or {}).get("sha256"):
+            errors.append(f"{pid}: dossier bez podpisu (uruchom publish)")
+        elif not dossier_signature_ok(dossier_path):
+            errors.append(f"{pid}: sygnatura dossier nie zgadza się — plik edytowany po publikacji")
+        published = next((p.get("dossierSha256") for p in (catalog or {}).get("plates", [])
+                          if p.get("id") == pid), None)
+        if published and sha256(dossier_path) != published:
+            errors.append(f"{pid}: dossier ma inny hash niż opublikowany w katalogu")
         prepared = {v.get("key") for v in dossier.get("variants", [])}
         for key, record in (plate.get("variants") or {}).items():
             if record.get("status") == "ready" and key not in prepared:
@@ -242,6 +264,66 @@ def check_history(db: dict) -> tuple[list[str], list[str]]:
                     warnings.append(f"{pid}/{key}: wpis historii bez powodu")
                 if not item.get("supersededAt"):
                     warnings.append(f"{pid}/{key}: wpis historii bez daty")
+    return errors, warnings
+
+
+def known_atlas_places() -> set[str]:
+    """Atlas place ids from FIVE VOICES — the only valid `storyPlace` targets."""
+    app = ROOT / "cinematic" / "js" / "data.js"
+    try:
+        text = app.read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    return set(re.findall(r"\{ id: '([a-z0-9-]+)', name: '[^']*', sub:", text))
+
+
+def check_story_links(db: dict) -> tuple[list[str], list[str]]:
+    """`storyPlace` must name a real atlas place, and only if it is recorded.
+
+    The link is opt-in: a plate without it is honest, a plate pointing at a
+    place that does not exist is a broken promise.
+    """
+    errors, warnings = [], []
+    places = known_atlas_places()
+    for plate in db.get("plates", []):
+        value = plate.get("storyPlace") or ""
+        if not value:
+            continue
+        if not places:
+            warnings.append(f"{plate['id']}: nie można sprawdzić storyPlace (brak cinematic/js/data.js)")
+        elif value not in places:
+            errors.append(f"{plate['id']}: storyPlace '{value}' nie istnieje w atlasie FIVE VOICES")
+    return errors, warnings
+
+
+def check_external_links(db: dict, timeout: int = 8) -> tuple[list[str], list[str]]:
+    """Opt-in: is the archival record still answering? (--online)
+
+    Off by default: CI runs without reliable network, and a museum's server
+    being down must not fail our deploy. When it is on, a 404 is an error
+    (the record is gone) and any other network problem is a warning (we could
+    not tell).
+    """
+    import urllib.error
+    import urllib.request
+    errors, warnings = [], []
+    for plate in db.get("plates", []):
+        url = (plate.get("sourceUrl") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        request = urllib.request.Request(url, method="HEAD",
+                                         headers={"User-Agent": "city-reborn-verify/1.0"})
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                if response.status >= 400:
+                    errors.append(f"{plate['id']}: rekord archiwalny odpowiada {response.status}: {url}")
+        except urllib.error.HTTPError as exc:
+            if exc.code in (404, 410):
+                errors.append(f"{plate['id']}: rekord archiwalny zniknął ({exc.code}): {url}")
+            else:
+                warnings.append(f"{plate['id']}: nie można potwierdzić rekordu ({exc.code}): {url}")
+        except Exception as exc:  # noqa: BLE001 — network shape is not ours to predict
+            warnings.append(f"{plate['id']}: sieć nie odpowiedziała ({type(exc).__name__}): {url}")
     return errors, warnings
 
 
@@ -309,7 +391,7 @@ def check_city_pages(catalog: dict | None) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def run(strict: bool = False) -> Report:
+def run(strict: bool = False, online: bool = False) -> Report:
     report = Report()
     db: dict = {}
     try:
@@ -331,9 +413,12 @@ def run(strict: bool = False) -> Report:
     report.add("dane", *check_data(db))
     report.add("pliki", *check_files(db))
     report.add("podglądy", *check_thumbs(catalog))
-    report.add("proweniencja", *check_provenance(db))
+    report.add("proweniencja", *check_provenance(db, catalog))
     report.add("historia", *check_history(db))
     report.add("źródła", *check_sources(db))
+    report.add("powiązania z grą", *check_story_links(db))
+    if online:
+        report.add("linki archiwów", *check_external_links(db))
     report.add("katalog", *check_catalog_current(db, catalog))
     report.add("strony miast", *check_city_pages(catalog))
     return report
@@ -344,8 +429,10 @@ def main(argv=None) -> int:
                                      description="CITY REBORN — integrity gate for the archive")
     parser.add_argument("--strict", action="store_true", help="warnings also fail the check")
     parser.add_argument("--json", action="store_true", help="machine-readable report")
+    parser.add_argument("--online", action="store_true",
+                        help="also check that every sourceUrl still answers (needs network)")
     args = parser.parse_args(argv)
-    report = run(strict=args.strict)
+    report = run(strict=args.strict, online=args.online)
     if args.json:
         print(json.dumps(report.as_dict(), ensure_ascii=False, indent=1))
     else:
