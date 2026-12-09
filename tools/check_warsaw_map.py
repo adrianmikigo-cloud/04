@@ -112,6 +112,79 @@ def check_styles(report) -> None:
         report.error(f"JS oferuje układy bez CSS: {sorted(js_layouts - layouts)}")
 
 
+def check_media(report) -> None:
+    """Indeks multimediów generowany z repo — każdy plik musi istnieć."""
+    path = os.path.join(DATA, "media.json")
+    if not os.path.exists(path):
+        report.error("data/media.json — brak; uruchom tools/build_warsaw_media.py")
+        return
+    with open(path, encoding="utf-8") as fh:
+        media = json.load(fh)
+    ids = {l["id"] for l in load("locations.json")["locations"]}
+    items = media.get("items", [])
+    bad_src = [i["id"] for i in items
+               if i["type"] == "image" and not os.path.exists(os.path.join(APP, i["src"]))]
+    bad_thumb = [i["id"] for i in items
+                 if i.get("thumb") and not os.path.exists(os.path.join(APP, i["thumb"]))]
+    bad_loc = [i["id"] for i in items if i.get("locationId") and i["locationId"] not in ids]
+    bad_cat = [i["id"] for i in items if i["cat"] not in {c["id"] for c in media["categories"]}]
+    bad_match = [i["id"] for i in items
+                 if i.get("locationMatch") not in (None, "exact", "scene", "title")]
+    report.check("media.json pliki", len(items), sorted(set(bad_src + bad_thumb))[:4],
+                 "ścieżek bez pliku")
+    report.check("media.json miejsca", len([i for i in items if i.get("locationId")]), bad_loc[:4],
+                 "linków do nieistniejących miejsc")
+    report.check("media.json kategorie", len(media["categories"]), bad_cat[:4],
+                 "elementów poza kategoriami")
+    report.check("media.json dopasowania", len([i for i in items if i.get("locationMatch")]),
+                 bad_match[:4], "nieznanych typów dopasowania")
+    for needle in ["css/tokens.css", "css/gallery.css", "js/store.js", "js/gallery.js"]:
+        if not os.path.exists(os.path.join(APP, needle)):
+            report.error(f"galeria: brak pliku {needle}")
+
+
+def check_geojson(report) -> None:
+    """Granice dzielnic — podkład mapy działający bez sieci i bez klucza API."""
+    path = os.path.join(DATA, "warszawa-dzielnice.geojson")
+    if not os.path.exists(path):
+        report.error("data/warszawa-dzielnice.geojson — brak; mapa offline nie ma podkładu")
+        return
+    with open(path, encoding="utf-8") as fh:
+        gj = json.load(fh)
+    feats = gj.get("features", [])
+    names = {f["properties"]["name"] for f in feats} - {"Warszawa"}
+    ours = {d["name_pl"] for d in load("districts.json")["districts"]}
+    report.check("granice dzielnic", len(feats), sorted(ours - names),
+                 "dzielnic bez geometrii")
+    bad = [f["properties"].get("name") for f in feats
+           if f.get("geometry", {}).get("type") not in ("Polygon", "MultiPolygon")]
+    if bad:
+        report.error(f"granice: geometrie inne niż Polygon/MultiPolygon: {bad[:4]}")
+
+
+def check_river(report) -> None:
+    """Wisła — drugi element podkładu offline (Natural Earth, domena publiczna)."""
+    path = os.path.join(DATA, "wisla.geojson")
+    if not os.path.exists(path):
+        report.error("data/wisla.geojson — brak; podkład offline bez rzeki")
+        return
+    with open(path, encoding="utf-8") as fh:
+        gj = json.load(fh)
+    feats = gj.get("features", [])
+    bad = [f for f in feats if f.get("geometry", {}).get("type") not in ("LineString", "MultiLineString")]
+    if bad:
+        report.error(f"wisla: geometrie inne niż linie: {len(bad)}")
+    pts = [p for f in feats for p in f["geometry"]["coordinates"]]
+    if not pts:
+        report.error("wisla: brak współrzędnych")
+    else:
+        lons = [p[0] for p in pts]
+        lats = [p[1] for p in pts]
+        if not (20.7 < min(lons) and max(lons) < 21.4 and 52.0 < min(lats) and max(lats) < 52.45):
+            report.error("wisla: współrzędne poza obwiednią Warszawy")
+    report.check("Wisła", len(feats), [], "segmentów rzeki")
+
+
 def check_entry(report) -> None:
     index = os.path.join(APP, "index.html")
     if not os.path.exists(index):
@@ -125,6 +198,39 @@ def check_entry(report) -> None:
         if not os.path.exists(os.path.join(APP, path)):
             report.error(f"brak pliku {path}")
     report.check("warsaw-map wejście", 1, [], "index.html kompletny")
+
+
+def check_admin(report) -> None:
+    page = os.path.join(APP, "admin.html")
+    if not os.path.exists(page):
+        report.error("warsaw-map/admin.html — brak panelu administracyjnego")
+        return
+    html = open(page, encoding="utf-8").read()
+    for needle in ["js/store.js", "js/admin.js", "css/tokens.css", "css/admin.css", 'id="adminForm"']:
+        if needle not in html:
+            report.error(f"admin.html nie zawiera {needle}")
+    for path in ["js/admin.js", "css/admin.css"]:
+        if not os.path.exists(os.path.join(APP, path)):
+            report.error(f"brak pliku {path}")
+    report.check("warsaw-map admin", 1, [], "panel administracyjny kompletny")
+
+
+def check_production(report) -> None:
+    page = os.path.join(APP, "production.html")
+    if not os.path.exists(page):
+        report.error("warsaw-map/production.html — brak panelu produkcji")
+        return
+    html = open(page, encoding="utf-8").read()
+    for needle in ["js/store.js", "js/production.js", "css/tokens.css", "css/production.css"]:
+        if needle not in html:
+            report.error(f"production.html nie zawiera {needle}")
+    for path in ["js/production.js", "css/production.css"]:
+        if not os.path.exists(os.path.join(APP, path)):
+            report.error(f"brak pliku {path}")
+    shots = json.load(open(os.path.join(ROOT, "assets/data/shots.json"), encoding="utf-8")).get("shots", [])
+    kf_ids = {i.get("id") for i in load("media.json").get("items", []) if i.get("cat") == "keyframes"}
+    missing = [s.get("id") for s in shots if "kf-" + str(s.get("id")) not in kf_ids]
+    report.check("warsaw-map produkcja", len(shots), missing, "kadrów bez wpisu w media.json")
 
 
 class Report:
@@ -149,7 +255,12 @@ def main() -> int:
     rep = Report()
     stats = check_data(rep)
     check_styles(rep)
+    check_media(rep)
+    check_geojson(rep)
+    check_river(rep)
     check_entry(rep)
+    check_admin(rep)
+    check_production(rep)
 
     if args.json:
         print(json.dumps({"ok": not rep.errors, "errors": rep.errors,

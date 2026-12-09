@@ -43,6 +43,10 @@ WARSAW-FIVE/
 │   ├── data/locations.json       # 47 places, 12 categories, production links (schema.json = contract)
 │   ├── data/districts.json       # 18 districts with camera anchors
 │   ├── data/routes.json          # 3 routes with camera moves per stop
+│   ├── data/media.json           # 218 media files indexed from existing assets (generated)
+│   ├── gallery.html              # media centre: 8 presentation modes + lightbox
+│   ├── css/gallery.css           # gallery modes, lightbox
+│   ├── js/gallery.js             # filters, modes, keyboard lightbox
 │   ├── css/tokens.css            # 8 colour themes as CSS variables
 │   ├── css/app.css               # components + 8 layout grids
 │   ├── js/store.js               # load + validate + search index

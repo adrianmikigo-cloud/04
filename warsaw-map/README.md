@@ -9,20 +9,38 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 
 ## Co jest w środku
 
-- **Mapa** — pełnoekranowa, z płynnym zoomem i przesuwaniem, 47 miejsc w 12 kategoriach,
-  wyszukiwarką (ulice, dzielnice, zabytki), warstwami i klastrowaniem.
+- **Mapa bez klucza API** — domyślny podkład to zdjęcia lotnicze **Esri World Imagery**
+  (Maxar / Earthstar Geographics): publiczne kafelki, zero kluczy. Na zdjęciach leżą
+  kontury 18 dzielnic z repo (`data/warszawa-dzielnice.geojson`, 79 KB) i etykiety.
+  Gdy zdjęcia nie odpowiadają, podkład sam przechodzi na CARTO → OSM → **wektor**
+  (granice dzielnic + Wisła), który działa całkowicie bez sieci.
+  Przełącznik **Satelita / Wektor / Noc** jest w rogu mapy, a przycisk ◐ wyłącza
+  kolor kinowy podkładu.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
 - **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
-  czasem postoju i opisem ruchu kamery.
+  czasem postoju i opisem ruchu kamery. Selektor trasy w narzędziach mapy działa
+  w każdym układzie, nie tylko w panelu sterowania.
+- **Panel produkcji** (`production.html`) — 112 kadrów KEYFRAME, 29 scen i 5 postaci
+  powiązanych z miejscami; filtry (z miejscem / bez miejsca / bez mastera), wyszukiwarka
+  i przypisywanie kadru do miejsca zapisywane w nakładce.
+- **Panel administracyjny** (`admin.html`) — edycja 47 miejsc bez backendu: nakładka w
+  `localStorage` (`warsaw-map.edits.v1`) stosowana od razu przez atlas, walidacja tym samym
+  kontraktem, cofnięcie zmian, eksport/import JSON i zmiana kolejności miejsc.
 - **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
   przystanków, napisy zmieniają się automatycznie, można pauzować i ręcznie przechodzić.
 - **8 układów i 8 motywów** — przełączniki w pasku górnym, zapamiętywane w przeglądarce.
-- **Galeria kadrów** — pas z 14 kadrami produkcji, prowadzący do `keyframes/`.
+- **Zwijana lista miejsc** — na małych ekranach lista nie zasłania mapy; przycisk ✕ zwija,
+  ☰ w narzędziach mapy przywraca.
+- **Centrum multimediów** (`gallery.html`) — **218 plików** w 8 kategoriach: zdjęcia Warszawy,
+  kadry, ujęcia, postacie, filmy, zwiastuny, loga i rekonstrukcje. Osiem trybów prezentacji
+  (masonry, siatka, 4 i 5 kolumn, taśma filmowa, suwak, magazyn edytorialny, portfolio filmowe),
+  lightbox ze zdjęciami i wideo, filtry, wyszukiwarka i linki „otwórz miejsce na mapie".
 
 ### Co jest celowo poza zakresem tej wersji
 
-Panel administracyjny, pełna galeria multimedialna i edytor scen (Fazy 7–8).
+Edytor scen (Faza 3) i pełna galeria multimedialna (Faza 8). Panel administracyjny
+(`admin.html`) jest gotowy — patrz niżej.
 Karty pokazują prawdziwy stan danych — jeśli miejsce nie ma zdjęcia, widać glif kategorii,
 a nie atrapę.
 
@@ -42,6 +60,9 @@ warsaw-map/
 ├─ data/districts.json     18 dzielnic
 ├─ data/routes.json        3 trasy
 ├─ data/schema.json        kontrakt danych (JSON Schema)
+├─ data/media.json         218 multimediów (generowany: tools/build_warsaw_media.py)
+├─ gallery.html            centrum multimediów (8 trybów prezentacji)
+├─ css/gallery.css         tryby prezentacji + lightbox
 └─ assets/vendor/leaflet/  Leaflet 1.9.4 (lokalnie)
 ```
 
@@ -56,6 +77,7 @@ Nie wymaga instalacji ani builda:
 ```bash
 python3 -m http.server 8080
 # otwórz http://localhost:8080/warsaw-map/
+# galeria: http://localhost:8080/warsaw-map/gallery.html
 ```
 
 (Można też otworzyć plik bezpośrednio, ale przeglądarki blokują wtedy `fetch` dla JSON —
@@ -72,7 +94,8 @@ to `https://adrianmikigo-cloud.github.io/04/warsaw-map/`.
 Kontrola przed publikacją:
 
 ```bash
-python3 tools/check_warsaw_map.py     # kontrakt danych, zasoby, 8×8 stylów
+python3 tools/build_warsaw_media.py   # indeks multimediów (po dodaniu plików)
+python3 tools/check_warsaw_map.py     # kontrakt danych, media, 8×8 stylów
 python3 tools/check_site.py           # spójność całej strony
 ```
 
@@ -99,6 +122,21 @@ Zasady, których pilnuje skrypt:
 
 ---
 
+## Testy
+
+Testy używają jsdom i zaślepki Leaflet (jsdom nie ma silnika layoutu), więc sprawdzają
+dane, panele, filtry i nawigację — nie renderowanie kafelków mapy.
+
+```bash
+npm i jsdom                     # tylko lokalnie, nie jest w repo
+node tests/warsaw-map.mjs       # mapa, karty, trasy, układy, tour (zaślepka Leaflet)
+node tests/warsaw-map-real.mjs  # PRAWDZIWY Leaflet — łapie błędy inicjalizacji mapy
+node tests/gallery.mjs          # 218 plików, 8 trybów, lightbox, filtry
+```
+
+Test z prawdziwym Leafletem jest ważny: zaślepka nie widzi błędów typu „warstwa dodana
+przed utworzeniem mapy”, a taki błąd potrafi zostawić cały ekran pusty.
+
 ## Deep link do miejsca
 
 `warsaw-map/?place=<id>` (albo `warsaw-map/#<id>`) otwiera od razu kartę miejsca —
@@ -121,7 +159,10 @@ mapa otwiera się normalnie.
 
 ## Rozwój
 
-Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): system KEYFRAME / SHOT /
-ACTION (Faza 3), Google Flow (Faza 4), Game World i Book (Faza 6), panel administracyjny (Faza 7).
+Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): Google Flow (Faza 4)
+i Game World / Book (Faza 6). Panele produkcji (Faza 3) i administracyjny (Faza 7) są gotowe:
+[`production.html`](production.html) · [`admin.html`](admin.html).
 
-Licencja mapy: dane i kafelki © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
+Licencja mapy: zdjęcia lotnicze © Esri, Maxar, Earthstar Geographics, GIS User Community;
+kafelki alternatywne © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
+Wszystkie źródła są publiczne i nie wymagają klucza API.

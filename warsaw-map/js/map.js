@@ -1,7 +1,8 @@
 /* ============================================================================
    WARSAW MAP — warstwa mapy
-   Leaflet 1.9.4 (lokalnie w assets/vendor/leaflet). Trzy źródła kafelków
-   z automatycznym fallbackiem, własne markery, klastrowanie w JS, trasy.
+   Leaflet 1.9.4 (lokalnie w assets/vendor/leaflet). Podkład: zdjęcia lotnicze
+   Esri World Imagery (bez klucza API), z automatycznym fallbackiem na CARTO,
+   OSM i wektor. Własne markery, klastrowanie w JS, trasy.
    Ujawnia window.WM.MapView.
    ========================================================================== */
 (function () {
@@ -9,26 +10,46 @@
   const WM = (window.WM = window.WM || {});
   const L = window.L;
 
-  const TILES = [
+  /* Podkłady mapy — wszystkie bez klucza API.
+     „satellite” to zdjęcia lotnicze Esri World Imagery (Maxar / Earthstar);
+     to legalne, publiczne źródło kafelków z wymaganą atrybucją.
+     „vector” nie potrzebuje sieci — rysuje granice dzielnic z repo. */
+  const BASES = [
+    {
+      id: "satellite",
+      name: "Satelita",
+      note: "Podkład: zdjęcia lotnicze Esri · Maxar — bez klucza API",
+      url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      opts: {
+        maxZoom: 19,
+        maxNativeZoom: 19,
+        attribution: 'Zdjęcia lotnicze: <a href="https://www.esri.com/">Esri</a>, Maxar, ' +
+          'Earthstar Geographics, GIS User Community',
+      },
+    },
+    {
+      id: "vector",
+      name: "Wektor",
+      note: "Podkład wektorowy — granice dzielnic z repo, bez sieci i bez klucza",
+      url: null,
+    },
+    {
+      id: "night",
+      name: "Noc",
+      note: "Podkład: ciemna mapa CARTO — bez klucza API",
+      url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{y}{r}.png",
+      opts: { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
+    },
     {
       id: "osm",
-      name: "OpenStreetMap",
+      name: "OSM",
+      note: "Podkład: OpenStreetMap — bez klucza API",
       url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       opts: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
     },
-    {
-      id: "carto-dark",
-      name: "CARTO dark",
-      url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-      opts: { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
-    },
-    {
-      id: "carto-light",
-      name: "CARTO light",
-      url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-      opts: { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
-    },
   ];
+  // kolejność awaryjnego przełączania, gdy kafelki danego podkładu nie odpowiadają
+  const FALLBACK = ["satellite", "night", "osm", "vector"];
 
   function pinIcon(cat, opts) {
     const o = opts || {};
@@ -51,8 +72,16 @@
       this.layer = L.layerGroup();
       this.routeLayer = L.layerGroup();
       this.tileErrors = 0;
-      this.tileIdx = 0;
+      this.tilesOk = false;
       this.active = null;
+      this.districtLayer = null;
+      this.districtHalo = null;
+      // podkład zapamiętany z poprzedniej wizyty; domyślnie zdjęcia lotnicze
+      this.base = "satellite";
+      try {
+        const saved = localStorage.getItem("wm.base");
+        if (BASES.some((b) => b.id === saved)) this.base = saved;
+      } catch (e) { /* localStorage bywa zablokowany — zostaje podkład domyślny */ }
 
       const center = (WM.store.db && WM.store.db.city.center) || [52.2297, 21.0122];
       this.map = L.map(el, {
@@ -63,8 +92,11 @@
         preferCanvas: false,
         scrollWheelZoom: true,
       });
+      this.vector = L.layerGroup().addTo(this.map);
+      this.labels = L.layerGroup().addTo(this.map);
       this.layer.addTo(this.map);
       this.routeLayer.addTo(this.map);
+      this._initGrade();
       L.control.scale({ imperial: false, position: "bottomright" }).addTo(this.map);
 
       this.map.on("moveend zoomend", () => this._debouncedRender());
@@ -73,38 +105,205 @@
         if (btn) btn.addEventListener("click", () => WM.ui && WM.ui.openLocation(btn.getAttribute("data-open")));
       });
 
+      this.setBase(this.base, true);
+      this._loadDistricts();
       this._applyTheme((document.documentElement.dataset.theme) || "midnight");
+      const startCfg = BASES.find((b) => b.id === this.base) || BASES[0];
+      this._note(startCfg.note, 4200);
+    }
+
+    /* ── winieta / kolor kinowy podkładu ─────────────────────────────── */
+    _initGrade() {
+      // osobny pane między kafelkami (200) a wektorami (400) — winieta nie
+      // przygasza znaczników ani konturów dzielnic
+      const pane = this.map.createPane("wm-grade");
+      pane.style.zIndex = 350;
+      pane.style.pointerEvents = "none";
+      const g = document.createElement("div");
+      g.className = "wm-grade";
+      pane.appendChild(g);
+    }
+
+    /* ── granice dzielnic (działają bez sieci i bez klucza) ────────── */
+    _colors() {
+      const cs = getComputedStyle(document.documentElement);
+      const v = (n, fb) => (cs.getPropertyValue(n) || "").trim() || fb;
+      return { accent: v("--accent", "#d4a44c"), ink: v("--ink-3", "#8b867c"),
+               panel: v("--panel", "#11141a") };
+    }
+
+    _styleVector(feature) {
+      const c = this._colors();
+      const vector = this.base === "vector";
+      const n = feature && feature.__wmIndex != null ? feature.__wmIndex : 0;
+      return {
+        color: c.accent,
+        weight: vector ? 1.2 : 1.3,
+        opacity: vector ? 0.9 : 0.85,
+        fillColor: c.accent,
+        // naprzemienne wypełnienie — dzielnice czytelnie się rozdzielają
+        fillOpacity: vector ? (n % 2 ? 0.1 : 0.05) : 0.0,
+        fillRule: "evenodd",
+      };
+    }
+
+    /** Ciemna obwódka pod złotą linią — kontury dzielnic czytelne na zdjęciach. */
+    _styleHalo() {
+      const on = this.base !== "vector";
+      return { color: "#06080c", weight: on ? 4.5 : 0, opacity: on ? 0.5 : 0, fill: false };
+    }
+
+    /** Rzeka tylko na podkładzie wektorowym — na zdjęciach widać prawdziwą Wisłę. */
+    _styleRiver() {
+      const on = this.base === "vector";
+      return { color: "#3f7fa6", weight: on ? 7 : 0, opacity: on ? 0.5 : 0, lineCap: "round", lineJoin: "round" };
+    }
+
+    _syncVectorStyles() {
+      if (this.districtLayer) this.districtLayer.setStyle((f) => this._styleVector(f));
+      if (this.districtHalo) this.districtHalo.setStyle(() => this._styleHalo());
+      if (this.riverLayer) this.riverLayer.setStyle(() => this._styleRiver());
+    }
+
+    async _loadDistricts() {
+      try {
+        const [resDistricts, resRiver] = await Promise.all([
+          fetch("data/warszawa-dzielnice.geojson", { cache: "force-cache" }),
+          fetch("data/wisla.geojson", { cache: "force-cache" }),
+        ]);
+        if (!resDistricts.ok) throw new Error("dzielnice: HTTP " + resDistricts.status);
+        const gj = await resDistricts.json();
+        this.districtsGeo = gj;
+
+        // rzeka pod dzielnicami — czytelny punkt orientacyjny bez kafelków
+        if (resRiver.ok) {
+          const river = await resRiver.json();
+          this.riverLayer = L.geoJSON(river, {
+            style: () => this._styleRiver(),
+            interactive: false,
+            pane: "overlayPane",
+          }).addTo(this.vector);
+        }
+
+        gj.features.forEach((f, i) => { f.__wmIndex = i; });
+        // najpierw ciemna obwódka, potem złota linia — czytelność na zdjęciach
+        this.districtHalo = L.geoJSON(gj, {
+          style: () => this._styleHalo(),
+          interactive: false,
+          pane: "overlayPane",
+        }).addTo(this.vector);
+        this.districtLayer = L.geoJSON(gj, {
+          style: (f) => this._styleVector(f),
+          pane: "overlayPane",
+          onEachFeature: (f, layer) => {
+            const name = f.properties && f.properties.name;
+            if (!name || name === "Warszawa") return;
+            layer.bindTooltip(name, { sticky: true, className: "wm-district-tip" });
+            layer.on("click", () => {
+              const b = layer.getBounds();
+              if (b && b.isValid()) this.map.fitBounds(b, { padding: [24, 24], maxZoom: 13 });
+            });
+          },
+        }).addTo(this.vector);
+        this._drawLabels();
+        this._syncVectorStyles();
+      } catch (err) {
+        console.warn("[WARSAW MAP] granice dzielnic niedostępne:", err.message);
+      }
+    }
+
+    _drawLabels() {
+      const c = this._colors();
+      const feats = (this.districtsGeo && this.districtsGeo.features) || [];
+      this.labels.clearLayers();
+      feats.forEach((f) => {
+        const name = f.properties && f.properties.name;
+        if (!name || name === "Warszawa") return;
+        const geom = f.geometry;
+        if (!geom || !geom.coordinates) return;
+        // środek największego pierścienia — wystarczy do etykiety
+        let best = null, bestLen = 0;
+        const rings = (geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates).flat();
+        rings.forEach((ring) => {
+          if (ring.length > bestLen) { best = ring; bestLen = ring.length; }
+        });
+        if (!best) return;
+        let lat = 0, lng = 0;
+        best.forEach((pt) => { lat += pt[1]; lng += pt[0]; });
+        lat /= best.length; lng /= best.length;
+        const icon = L.divIcon({
+          className: "wm-district-label",
+          html: "<span>" + name + "</span>",
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+        });
+        L.marker([lat, lng], { icon, interactive: false, keyboard: false }).addTo(this.labels);
+      });
+    }
+
+    /** Ustawia podkład mapy: "satellite" | "vector" | "night" | "osm".
+        `persist=false` przy przełączeniu awaryjnym — nie zapisujemy go na stałe. */
+    setBase(id, silent, persist) {
+      const cfg = BASES.find((b) => b.id === id) || BASES[0];
+      const changed = cfg.id !== this.base;
+      this.base = cfg.id;
+      this.tileErrors = 0;
+      this.tilesOk = false;
+      this.el.classList.remove("base-satellite", "base-vector", "base-night", "base-osm");
+      this.el.classList.add("base-" + cfg.id);
+      this.el.classList.toggle("is-offline", cfg.id === "vector");
+      this._mountTiles();
+      this._syncVectorStyles();
+      if (persist !== false) {
+        try { localStorage.setItem("wm.base", cfg.id); } catch (e) { /* ignore */ }
+      }
+      if (this.onBaseChange) this.onBaseChange(cfg.id);
+      if (!silent && changed) this._note(cfg.note, 3000);
+      return cfg.id;
+    }
+
+    /** Wsteczna zgodność: offline = podkład wektorowy, online = satelita. */
+    setOffline(on, silent) {
+      return this.setBase(on ? "vector" : "satellite", silent);
     }
 
     /* ── kafelki + fallback ─────────────────────────────────────────── */
-    _applyTheme(theme) {
-      const light = theme === "warm" || theme === "ivory";
-      this.tileIdx = light ? 2 : 1;
+    _applyTheme() {
+      // motyw zmienia tylko kolory wektorów; podkład wybiera użytkownik
       this.tileErrors = 0;
-      this._mountTiles();
+      this._syncVectorStyles();
     }
 
     _mountTiles() {
       if (this.tiles) { this.map.removeLayer(this.tiles); this.tiles = null; }
-      const cfg = TILES[this.tileIdx];
-      this.tiles = L.tileLayer(cfg.url, Object.assign({ detectRetina: true }, cfg.opts));
+      const cfg = BASES.find((b) => b.id === this.base) || BASES[0];
+      if (!cfg.url) return;                     // wektor — bez kafelków
+      this.tiles = L.tileLayer(cfg.url, Object.assign({ detectRetina: false }, cfg.opts));
       this.tiles.on("tileerror", () => this._onTileError());
+      this.tiles.on("tileload", () => this._onTileLoad());
       this.tiles.addTo(this.map);
     }
 
+    _onTileLoad() {
+      if (this.tilesOk) return;
+      this.tilesOk = true;
+      const box = this.el.parentElement;
+      if (box) box.classList.remove("tiles-failed");
+      this.el.classList.remove("leaflet-tiles-failed");
+    }
+
     _onTileError() {
+      if (this.base === "vector") return;      // stare żądania po przełączeniu ignorujemy
       this.tileErrors++;
-      if (this.tileErrors === 6) {
-        // pierwsze źródło pada — próba zapasowego
-        if (this.tileIdx !== 0) {
-          this.tileIdx = 0;
-          this.tileErrors = 0;
-          this._mountTiles();
-          this._note("Kafelki mapy: przełączono na OpenStreetMap", 2600);
-        } else {
-          this._fail();
-        }
-      } else if (this.tileErrors > 18 && this.tileIdx === 0) {
+      if (this.tileErrors < 6) return;
+      // padnięty podkład → następny z listy awaryjnej; ostatni to wektor z repo
+      const i = FALLBACK.indexOf(this.base);
+      if (i >= 0 && i < FALLBACK.length - 1) {
+        const next = FALLBACK[i + 1];
+        this.setBase(next, true, false);
+        this._note("Podkład „" + (BASES.find((b) => b.id === next) || {}).name +
+          "” — zdjęcia niedostępne", 3600);
+      } else {
         this._fail();
       }
     }
@@ -113,7 +312,8 @@
       const box = this.el.parentElement;
       if (box) box.classList.add("tiles-failed");
       this.el.classList.add("leaflet-tiles-failed");
-      this._note("Kafelki mapy niedostępne — działa tryb wektorowy (markery i trasy)", 9000);
+      if (this.base !== "vector") this.setBase("vector", true, false);
+      this._note("Podkład niedostępny — pracuję na granicach dzielnic z repo (bez klucza API)", 9000);
     }
 
     _note(text, ms) {
@@ -247,7 +447,12 @@
       this.map.fitBounds(L.latLngBounds(list.map((l) => [l.lat, l.lng])), { padding: [48, 48], maxZoom: 13 });
     }
 
-    setTheme(theme) { this._applyTheme(theme); }
+    setTheme(theme) {
+      this._applyTheme(theme);
+      if (this.districtLayer) this.districtLayer.setStyle((f) => this._styleVector(f));
+      if (this.riverLayer) this.riverLayer.setStyle(this._styleRiver());
+      if (this.labels) this.labels.eachLayer((l) => { const el = l.getElement && l.getElement(); if (el) el.style.color = ""; });
+    }
 
     destroy() {
       if (this.map) { this.map.remove(); this.map = null; }
@@ -255,5 +460,5 @@
   }
 
   WM.MapView = MapView;
-  WM.TILES = TILES;
+  WM.BASES = BASES;
 })();

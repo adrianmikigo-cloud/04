@@ -93,6 +93,16 @@
     });
   }
 
+  function setResultsCollapsed(on) {
+    const box = $("#results");
+    if (!box) return;
+    box.classList.toggle("is-collapsed", !!on);
+    const t = $("#resultsToggle");
+    if (t) t.setAttribute("aria-expanded", String(!on));
+    const o = $("#resultsOpen");
+    if (o) o.hidden = !on;
+  }
+
   function resetFilters() {
     state.categories.clear();
     state.district = "";
@@ -173,7 +183,24 @@
       '<div class="detail-actions">' +
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
         '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
+        '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
       "</div>";
+
+    // pasek multimediów powiązanych z miejscem (z data/media.json)
+    if (state.media) {
+      const media = state.media.filter((m) => m.locationId === l.id).slice(0, 8);
+      if (media.length) {
+        const h3 = detail.querySelector(".detail-body h3");
+        const strip = document.createElement("div");
+        strip.className = "card-strip";
+        strip.innerHTML = "<h3>Galeria miejsca</h3><div class=\"card-strip-row\">" +
+          media.map((m) => '<a href="gallery.html#loc=' + l.id + '" title="' + esc(m.title_pl) + '">' +
+            '<img src="' + m.thumb + '" alt="' + esc(m.title_pl) + '" loading="lazy"></a>').join("") +
+          "</div>" +
+          '<a class="card-strip-more" href="gallery.html#loc=' + l.id + '">Zobacz w galerii →</a>';
+        if (h3 && h3.parentNode) h3.parentNode.insertBefore(strip, h3);
+      }
+    }
 
     detail.classList.add("is-open");
     detail.querySelector(".detail-close").addEventListener("click", closeDetail);
@@ -307,7 +334,9 @@
     if (!box) return;
     box.innerHTML =
       '<div class="results-head">' +
-        '<div class="row"><h3>Miejsca</h3><span class="count" id="resultsCount">0</span></div>' +
+        '<div class="row"><h3>Miejsca</h3><span class="count" id="resultsCount">0</span>' +
+          '<button class="results-toggle" id="resultsToggle" type="button" aria-expanded="true" ' +
+          'aria-controls="resultsBody" aria-label="Zwiń listę miejsc">✕</button></div>' +
         '<p>Wybierz punkt na mapie albo z listy.</p>' +
         '<select id="districtSel" aria-label="Dzielnica" style="margin-top:.45rem;width:100%;height:30px;border-radius:7px;' +
           'border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink-2);font-size:.7rem;padding:0 .4rem">' +
@@ -319,6 +348,9 @@
       '<div class="results-body" id="resultsBody"></div>' +
       '<div class="results-foot"><span>Warstwa: kategorie + dzielnica</span>' +
       '<button type="button" id="fitAll">Dopasuj mapę</button></div>';
+    $("#resultsToggle").addEventListener("click", () => setResultsCollapsed(true));
+    $("#resultsOpen").addEventListener("click", () => setResultsCollapsed(false));
+    setResultsCollapsed(window.innerWidth < 860);
     $("#districtSel").addEventListener("change", (e) => {
       state.district = e.target.value;
       renderResults();
@@ -614,14 +646,30 @@
     buildGrid();
     buildKPI();
     buildStrip();
+    try {
+      const res = await fetch("data/media.json", { cache: "force-cache" });
+      if (res.ok) state.media = (await res.json()).items || [];
+    } catch (e) { state.media = null; }
     renderResults();
 
-    map = new WM.MapView($("#map"), {});
-    map.setData(db.locations);
-    map.map.fitBounds([
-      [db.city.bounds.southWest[0], db.city.bounds.southWest[1]],
-      [db.city.bounds.northEast[0], db.city.bounds.northEast[1]],
-    ], { padding: [24, 24] });
+    try {
+      map = new WM.MapView($("#map"), {});
+      map.setData(db.locations);
+      map.map.fitBounds([
+        [db.city.bounds.southWest[0], db.city.bounds.southWest[1]],
+        [db.city.bounds.northEast[0], db.city.bounds.northEast[1]],
+      ], { padding: [24, 24] });
+    } catch (err) {
+      // Awaria mapy nie może zostawić pustego ekranu — pokazujemy przyczynę.
+      console.error("[WARSAW MAP] inicjalizacja mapy nie powiodła się:", err);
+      const note = $("#mapNote");
+      if (note) {
+        note.innerHTML = "<b>BŁĄD MAPY</b> " + esc(err.message) +
+          " — odśwież stronę (Ctrl+Shift+R). Lista miejsc poniżej nadal działa.";
+        note.classList.add("show");
+      }
+      map = null;
+    }
 
     $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
 
@@ -644,16 +692,54 @@
       toast(on ? "Ukryto miejsca fikcyjne" : "Pokazano miejsca fikcyjne");
     });
     $("#tourBtn") && $("#tourBtn").addEventListener("click", () => {
-      const r = WM.store.db.routes[0];
-      startTour(r.id);
+      const sel = $("#routeSel");
+      const picked = sel && sel.value ? WM.store.db.routes.find((r) => r.id === sel.value) : null;
+      startTour((picked || WM.store.db.routes[0]).id);
     });
-    $("#routeBtn") && $("#routeBtn").addEventListener("click", (e) => {
-      const b = e.currentTarget;
-      const on = b.getAttribute("aria-pressed") === "true";
-      b.setAttribute("aria-pressed", String(!on));
-      if (on) map.clearRoute();
-      else { map.showRoute(WM.store.db.routes[0]); toast("Trasa: " + WM.store.db.routes[0].name_pl); }
-    });
+
+    // podkład mapy: satelita (zdjęcia lotnicze, bez klucza) / wektor / noc
+    const baseSwitch = $("#baseSwitch");
+    const syncBase = (id) => {
+      $$("#baseSwitch [data-base]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.base === id));
+      });
+    };
+    if (baseSwitch && map) {
+      map.onBaseChange = syncBase;
+      syncBase(map.base);
+      baseSwitch.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-base]");
+        if (!b || !map) return;
+        map.setBase(b.dataset.base);
+      });
+    }
+
+    // kolor kinowy podkładu: winieta + redukcja nasycenia zdjęć
+    const gradeBtn = $("#gradeBtn");
+    if (gradeBtn) {
+      const syncGrade = (on) => {
+        gradeBtn.setAttribute("aria-pressed", String(on));
+        document.documentElement.dataset.grade = on ? "on" : "off";
+      };
+      syncGrade(gradeBtn.getAttribute("aria-pressed") === "true");
+      gradeBtn.addEventListener("click", () => {
+        const on = gradeBtn.getAttribute("aria-pressed") !== "true";
+        syncGrade(on);
+        toast(on ? "Kolor kinowy podkładu: włączony" : "Kolor kinowy podkładu: wyłączony");
+      });
+    }
+    const sel = $("#routeSel");
+    if (sel) {
+      sel.innerHTML = '<option value="">Trasa: brak</option>' +
+        WM.store.db.routes.map((r) =>
+          '<option value="' + r.id + '">' + esc(r.name_pl) + " (" + r.stops.length + ")</option>").join("");
+      sel.addEventListener("change", () => {
+        const r = WM.store.db.routes.find((x) => x.id === sel.value);
+        if (!r) { map.clearRoute(); return; }
+        map.showRoute(r);
+        toast("Trasa: " + r.name_pl);
+      });
+    }
     $("#tourClose").addEventListener("click", stopTour);
     $("#tourPrev").addEventListener("click", () => { tourStep(state.tour.idx - 1); scheduleTour(); });
     $("#tourNext").addEventListener("click", () => { tourStep(state.tour.idx + 1); scheduleTour(); });
@@ -684,6 +770,9 @@
       d.innerHTML = '<div class="detail-empty"><div><div class="g">◈</div>' +
         "Wybierz miejsce na mapie lub na liście,<br>albo wyszukaj ulicę powyżej.</div></div>";
     }
+
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (hash.get("loc")) openLocation(hash.get("loc"), { focus: true });
 
     if (WM.store.errors.length) {
       toast("Ostrzeżenie danych: " + WM.store.errors.length + " — szczegóły w konsoli");
