@@ -41,6 +41,12 @@ Wg ANIMATION_WORKFLOW.md: Test 02 — wybierz najlepszy ciąg 20–30 s z istnie
 # Sama publikacja zmian na GitHub Pages
 commit, PR, merge i deploy na pages + link
 
+# Jeden build całego site'u (manifesty + katalogi + kontrola integralności)
+python3 tools/build_all.py            # wszystko oprócz artefaktu Pages
+python3 tools/build_all.py --publish  # + .pages-out (ciężkie, ~1 GiB)
+python3 tools/build_all.py --only media,check
+python3 tools/check_site.py           # same kontrole: manifesty, linki, budżet, sieroty
+
 # Publikacja gotowego MP4 do katalogu + Pages (sekcja 8a)
 Wg WORKFLOW.md: nowy MP4 do catalog.html — skopiuj do assets/media/acts/act-<A>/<stem-poster>.png + .mp4, build_media, PR + Pages.
 ```
@@ -278,6 +284,42 @@ WORKFLOW.md pozostaje schematem **grafik**, ale łańcuch publikacji jest wspól
 5. **Awaria deployu Pages („Deployment failed, try again later”):** build i upload artefaktu mogą zakończyć się sukcesem, a krok deploy odpaść po stronie GitHuba — to nie blokada paczki. **Nie zgłaszaj „gotowe”** bez zweryfikowanego żywego URL; ponów (`gh run rerun <run-id> --failed`), sprawdź ponownie przez `fetch_page`; po kilku nieudanych próbach raportuj uczciwie i pozostaw re-run użytkownikowi / administratorowi repo.
 
 **MP4 w katalogu ≠ zamiennik odtwarzacza testu:** pełna strona odtwarzacza (rozdziały, raport, weryfikacja) zostaje w `ANIMATION_TEST/<NN>-<slug>/` — katalog pokazuje ten sam film inline jako kartę auto-media.
+
+---
+
+## 8b. Jeden build i kontrola integralności (Faza 0 systemu)
+
+Od 2026-12-08 cały site buduje się jedną komendą, a deploy nie ruszy, dopóki
+kontrole nie przejdą. To zastępuje pamięć o pięciu osobnych skryptach.
+
+```bash
+python3 tools/build_all.py            # media → video → flow → city-reborn → studio → shots → check
+python3 tools/build_all.py --publish  # + .pages-out (artefakt Pages, ~1 GiB)
+python3 tools/build_all.py --list     # lista kroków
+python3 tools/build_all.py --only media,check --dry-run
+```
+
+- **`tools/build_all.py`** — wywołuje generatory w tej samej kolejności co
+  `.github/workflows/pages.yml`. Krok `studio-thumbs` jest opcjonalny (wymaga
+  Pillow, którego nie ma na runnerze CI) — jego brak nie blokuje publikacji.
+- **`tools/check_site.py`** — kontrola przed uploadem: każdy `src`/`poster`
+  manifestu istnieje na dysku, wpisy `captions.json` wskazują na pliki, allow-lista
+  nie ma martwych pozycji, lokalne linki w HTML prowadzą do istniejących plików,
+  budżet Pages < 1 GiB, a każda opublikowana strona jest zarejestrowana w
+  `assets/data/nav.json` (inaczej jest sierotą). Błędy przerywają deploy,
+  ostrzeżenia nie.
+- **`assets/data/nav.json`** — kanon modułów site'u (23 strony). Każda nowa
+  strona musi tu dostać wpis; inaczej `check_site` zgłosi sierotę.
+- **`tools/build_shots.py`** → **`assets/data/shots.json`** — kanon kadrów
+  generowany z `project.json#keyframes` (112 wpisów: tytuły PL/EN, opisy, WebP
+  i master PNG). Strona `keyframes/` **nie trzyma już listy w HTML** — 63 KB
+  markupu zastąpione jednym `fetch()`. Analogicznie `heroes/` czyta
+  `assets/data/heroes.json` (5 postaci + cechy PL). Nowy kadr dodany do
+  `project.json` pojawia się na stronie po samym `build_all`.
+
+Szum, nie regresja: `build_video_manifest.py` zapisuje znacznik czasu, więc
+`assets/data/video-manifest.json` zawsze pojawia się w `git status`. Jeśli poza
+timestampem nic się nie zmieniło — `git checkout -- assets/data/video-manifest.json`.
 
 ---
 

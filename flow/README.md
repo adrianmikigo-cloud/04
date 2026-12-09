@@ -3,7 +3,7 @@
 Dwie rzeczy w jednym folderze:
 
 1. **`flow/index.html`** — trailer room („FLOW — Cinematic Trailer Showcase”): 18 filmów
-   z archiwum + **10 klipów z tego folderu** w kategorii **FLOW CLIPS**, 8 motywów × 8 układów,
+   z archiwum + **13 klipów z tego folderu** w kategorii **FLOW CLIPS**, 8 motywów × 8 układów,
    pełnoekranowy odtwarzacz.
 2. **`flow/*.mp4` + `flow/*.jpg`** — źródło prawdy dla klipów produkcyjnych, które nie należą
    do drop-zone aktów (`assets/media/acts/`).
@@ -24,6 +24,16 @@ Teraz:
 - `flow.js` tylko **dokłada** funkcje (filtry, układy, lightbox); jeśli nie wystartuje, siatka zostaje,
   a po 2,5 s pojawia się krótka informacja,
 - `<noscript>` mówi to samo przy wyłączonym JS.
+
+## Indywidualne linki / Item share links
+
+- Każdy kafelek w interaktywnym katalogu ma przycisk **LINK** kopiujący własny adres
+  `flow/?media=<unikalne-id>`. Otwiera on konkretną pozycję, a nie sam katalog.
+- Otwarty odtwarzacz pokazuje też **FILE ↗** z bezpośrednim adresem pliku. Statyczne kafelki
+  nadal prowadzą wprost do MP4, więc dotychczasowe linki do filmów pozostają bez zmian.
+- Rodzaj pliku jest rozpoznawany po rozszerzeniu: obraz i audio otwierają się jako bezpośredni
+  plik przeglądarki, a pozycje wideo — w odtwarzaczu FLOW. Katalog ma teraz pozycje filmowe;
+  zdjęcia w nim pełnią rolę plakatów, a osobnych nagrań audio jeszcze nie ma.
 
 ## Konwencja / Convention
 
@@ -74,6 +84,7 @@ python3 -m http.server 5300            # z katalogu repo
 node tests/flow.mjs http://127.0.0.1:5300/flow/
 ```
 
-Test sprawdza trzy warstwy: statyczne kafelki bez JS, start odtwarzacza z danych inline
-(z siecią wyłączoną) oraz zachowanie siatki, gdy katalog i sieć zawiodą. Dodatkowo weryfikuje,
-że każdy plik MP4 i każdy plakat da się pobrać (HEAD) i że w katalogu nie ma `*_silent.mp4`.
+Test sprawdza statyczne kafelki bez JS, start odtwarzacza z danych inline (z siecią wyłączoną),
+każdy układ z linkami SHARE, kopiowanie adresu, wejście z deep-linku oraz fallback po awarii
+katalogu. Dodatkowo weryfikuje, że każdy plik MP4 i plakat da się pobrać (HEAD) i że nie ma
+`*_silent.mp4`.

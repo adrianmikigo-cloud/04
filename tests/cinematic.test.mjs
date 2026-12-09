@@ -142,6 +142,6 @@ test('project identity: FIVE VOICES, stable URL, registered in PROJECTS.md', () 
 
   const registry = fs.readFileSync('PROJECTS.md', 'utf8');
   assert.match(registry, /\|\s*\*\*FIVE VOICES\*\*\s*\|\s*\*Ulica Pięciu Głosów\*\s*\|\s*`cinematic\/`/, 'FIVE VOICES missing from the project registry');
-  const folders = [...registry.matchAll(/\|\s*`([a-z0-9-]+)\/`\s*\|/g)].map(m => m[1]);
+  const folders = [...registry.matchAll(/\|\s*`([a-z0-9_-]+)\/`\s*\|/g)].map(m => m[1]);
   for (const folder of folders) assert.ok(fs.existsSync(folder), `registry points at a missing folder: ${folder}`);
 });

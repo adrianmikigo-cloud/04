@@ -43,6 +43,14 @@ jobs:
         # all city-reborn PNGs on the Pages allow-list (build_pages_artifact.py
         # skips unlisted PNGs).
         run: python3 tools/city_reborn.py publish
+      - name: Build shot registry
+        # Kanon kadrów czytany przez keyframes/ — generowany z project.json,
+        # żeby nowy kadr pojawiał się na stronie bez edycji HTML.
+        run: python3 tools/build_shots.py
+      - name: Check site integrity
+        # Manifests vs disk, captions, allow-list, dead links, Pages budget,
+        # orphan pages. Errors stop the deploy before a broken tree is uploaded.
+        run: python3 tools/check_site.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare Pages artifact

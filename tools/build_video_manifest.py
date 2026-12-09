@@ -187,6 +187,27 @@ FLOW_CLIPS = {
         "note": "Push-in with parallax, tested for the trailer montage.",
         "note_pl": "Najazd z paralaksą testowany pod montaż trailera.",
     },
+    "Trailer_transition_camera_movement_Cinematic_trailer_transition_merged": {
+        "order": 11,
+        "title": "Trailer Transition — Camera Movement + Cinematic Trailer — Transition",
+        "title_pl": "Przejście trailera — ruch kamery + Kinowy trailer — przejście",
+        "note": "Joined cut: the camera-movement clip followed by the city-road opening of the cinematic transition; cut before the boxing scene. The source clips are unchanged.",
+        "note_pl": "Połączony montaż: najpierw klip z ruchem kamery, potem otwarcie z miejską drogą; scena bokserska została wycięta. Oryginały pozostają bez zmian.",
+    },
+    "Cinematic_trailer_transition_70ef71b0_city_scene_edit": {
+        "order": 12,
+        "title": "Cinematic Trailer — City Scene (Edit Cut)",
+        "title_pl": "Kinowy trailer — scena miejska (do montażu)",
+        "note": "Standalone edit copy of the city-road opening, ending before the boxing-scene transition at 3.25 seconds.",
+        "note_pl": "Samodzielna kopia do montażu z miejskim otwarciem; kończy się przed przejściem do sali bokserskiej (3,25 s).",
+    },
+    "Cinematic_trailer_transition_70ef71b0_boxing_scene_edit": {
+        "order": 13,
+        "title": "Cinematic Trailer — Boxing Scene (Edit Cut)",
+        "title_pl": "Kinowy trailer — scena bokserska (do montażu)",
+        "note": "Standalone edit copy of the boxing scene, including its transition, starting at 3.25 seconds in the original.",
+        "note_pl": "Samodzielna kopia ujęcia bokserskiego wraz z przejściem do sali; zaczyna się w 3,25 s oryginału.",
+    },
     "Train_moving_on_bridge_4d0a1deb": {
         "order": 9,
         "title": "Train Moving on the Bridge",

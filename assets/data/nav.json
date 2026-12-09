@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "site": "WARSAW MAP",
+  "baseUrl": "https://adrianmikigo-cloud.github.io/04/",
+  "note": "Kanon modułów site'u. Każda opublikowana strona musi tu mieć wpis — tools/check_site.py zgłasza sieroty. `href` jest względem korzenia repo (Pages serwuje repo jako /04/).",
+  "modules": [
+    {
+      "id": "home",
+      "href": "index.html",
+      "title_pl": "Start",
+      "title": "Home",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Animated series · visual development — akty, galeria, postacie, biblioteka scenariusza"
+    },
+    {
+      "id": "library",
+      "href": "library/index.html",
+      "title_pl": "Biblioteka",
+      "title": "Library",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Jedna biblioteka projektu: kadry, sceny, filmy i loga z filtrami i wyszukiwarką"
+    },
+    {
+      "id": "catalog",
+      "href": "catalog.html",
+      "title_pl": "Katalog grafik",
+      "title": "Artwork Catalogue",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Nowe kadry, slider i przegląd wszystkich grafik"
+    },
+    {
+      "id": "video",
+      "href": "video.html",
+      "title_pl": "Kino wideo",
+      "title": "Video Cinema",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Filmy, testy animacji i zwiastuny"
+    },
+    {
+      "id": "wallpaper",
+      "href": "wallpaper.html",
+      "title_pl": "Wallpapery",
+      "title": "Wallpapers",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Kolekcja tapet Arcane / Fortiche z logo"
+    },
+    {
+      "id": "wallpapers-arcane-oil",
+      "href": "wallpapers_arcane_oil/index.html",
+      "title_pl": "Kolekcja Arcane oil",
+      "title": "Arcane Oil Collection",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "12 kompozycji „Zespół” w stylu olejnym"
+    },
+    {
+      "id": "keyframes",
+      "href": "keyframes/index.html",
+      "title_pl": "Keyframe'y",
+      "title": "Keyframes",
+      "group": "core",
+      "status": "legacy",
+      "desc_pl": "Pokaz filmowy z kadrów kluczowych (kandydat do scalenia z biblioteką)"
+    },
+    {
+      "id": "heroes",
+      "href": "heroes/index.html",
+      "title_pl": "Bohaterowie",
+      "title": "Heroes",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Piątka bohaterów projektu"
+    },
+    {
+      "id": "cinematic",
+      "href": "cinematic/index.html",
+      "title_pl": "Ulica Pięciu Głosów",
+      "title": "Street of Five Voices",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Cinematic story"
+    },
+    {
+      "id": "flow",
+      "href": "flow/index.html",
+      "title_pl": "FLOW",
+      "title": "FLOW",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Cinematic trailer showcase"
+    },
+    {
+      "id": "studio",
+      "href": "studio/index.html",
+      "title_pl": "Biblioteka mediów",
+      "title": "Media Library",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Cinematic media library — indeks i miniatury"
+    },
+    {
+      "id": "story-studio",
+      "href": "story-studio/index.html",
+      "title_pl": "Story Studio",
+      "title": "Story Studio",
+      "group": "core",
+      "status": "legacy",
+      "desc_pl": "Film & story production (kandydat do scalenia z biblioteką)"
+    },
+    {
+      "id": "city-reborn",
+      "href": "city-reborn/index.html",
+      "title_pl": "City Reborn",
+      "title": "City Reborn",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Rekonstrukcje miast zniszczonych wojną"
+    },
+    {
+      "id": "book",
+      "href": "book/index.html",
+      "title_pl": "Księga · Tom I",
+      "title": "Book · Volume I",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Interaktywna książka ilustrowana"
+    },
+    {
+      "id": "book2",
+      "href": "book02/index.html",
+      "title_pl": "Księga · Tom I (ed. 2)",
+      "title": "Book · Volume I (ed. 2)",
+      "group": "core",
+      "status": "legacy",
+      "desc_pl": "Druga edycja książki (kandydat do scalenia z book/)"
+    },
+    {
+      "id": "book-game",
+      "href": "book02/game/index.html",
+      "title_pl": "Gra: Ulica, której nie ma",
+      "title": "Game: The Street That Isn't There",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Gra przeglądarkowa osadzona w świecie książki"
+    },
+    {
+      "id": "demo",
+      "href": "demo/index.html",
+      "title_pl": "Demo multimedialne",
+      "title": "Multimedia Demo",
+      "group": "demo",
+      "status": "legacy",
+      "desc_pl": "Wcześniejsze demo (kandydat do scalenia z anim/demo)"
+    },
+    {
+      "id": "serial-studio-demo",
+      "href": "anim/demo/index.html",
+      "title_pl": "Serial Studio 2D — demo",
+      "title": "Serial Studio 2D — Demo",
+      "group": "demo",
+      "status": "final",
+      "desc_pl": "Live demo pakietu produkcyjnego"
+    },
+    {
+      "id": "website-modifier",
+      "href": "universal-website-modifier/index.html",
+      "title_pl": "Konfigurator strony",
+      "title": "Website Modifier",
+      "group": "tool",
+      "status": "final",
+      "desc_pl": "Visual configurator & prompt generator"
+    },
+    {
+      "id": "anim-room",
+      "href": "ANIMATION_TEST/index.html",
+      "title_pl": "Pokój map — test 2D",
+      "title": "Map Room — 2D Test",
+      "group": "tests",
+      "status": "final",
+      "desc_pl": "Test animacji 2D, 28 s"
+    },
+    {
+      "id": "anim-02",
+      "href": "ANIMATION_TEST/02-unmapped-bridge/index.html",
+      "title_pl": "The Unmapped Bridge",
+      "title": "The Unmapped Bridge",
+      "group": "tests",
+      "status": "final",
+      "desc_pl": "Test animacji 2D, 6 s"
+    },
+    {
+      "id": "anim-03",
+      "href": "ANIMATION_TEST/03-stadion-druga-mapa/index.html",
+      "title_pl": "Druga mapa / Stadion",
+      "title": "Second Map / Stadium",
+      "group": "tests",
+      "status": "final",
+      "desc_pl": "Test animacji 03, 28 s"
+    },
+    {
+      "id": "anim-04",
+      "href": "ANIMATION_TEST/04-nocny-tramwaj-czworka/index.html",
+      "title_pl": "Nocny tramwaj „Czwórka”",
+      "title": "Night Tram “Four”",
+      "group": "tests",
+      "status": "final",
+      "desc_pl": "Test animacji 04, 28 s"
+    },
+    {
+      "id": "anim-05",
+      "href": "ANIMATION_TEST/05-warszawa-w-swietle/index.html",
+      "title_pl": "Warszawa w świetle",
+      "title": "Warsaw in Light",
+      "group": "tests",
+      "status": "final",
+      "desc_pl": "Pokaz zoomów i przejść, 28 s"
+    },
+    {
+      "id": "anim-06",
+      "href": "ANIMATION_TEST/06-keyframe-zoom-transitions/index.html",
+      "title_pl": "Keyframe Cinema",
+      "title": "Keyframe Cinema",
+      "group": "tests",
+      "status": "final",
+      "desc_pl": "Zoomy, pane i tekst pisany"
+    },
+    {
+      "id": "flow-test",
+      "href": "flow-test/index.html",
+      "title_pl": "Test Google Flow · 24 → 25",
+      "title": "Google Flow Test · 24 → 25",
+      "group": "tool",
+      "status": "final",
+      "desc_pl": "Zestaw testowy Veo: para kadrów, pre-flight, prompt z kopiowaniem i lista kontroli"
+    }
+  ],
+  "groups": {
+    "core": "Moduły główne",
+    "demo": "Dema",
+    "tool": "Narzędzia",
+    "tests": "Testy animacji"
+  }
+}

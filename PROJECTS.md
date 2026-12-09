@@ -29,11 +29,14 @@ powstaje folder) — dzięki temu nazwy nie rozjeżdżają się między stroną,
 | **FLOW** | *Trailer room* | `flow/` | [/04/flow/](https://adrianmikigo-cloud.github.io/04/flow/) | kino: 28 cięć (18 filmów + 10 klipów `flow/`) | live |
 | **CITY REBORN** | *Miasto, które wraca* | `city-reborn/` | [/04/city-reborn/](https://adrianmikigo-cloud.github.io/04/city-reborn/) | AI rekonstrukcja miast (historical / modern / future) | live |
 | **FIVE VOICES** | *Ulica Pięciu Głosów* | `cinematic/` | [/04/cinematic/](https://adrianmikigo-cloud.github.io/04/cinematic/) | gra filmowa (interactive film), Sezon 01 | live |
+| **LIBRARY** | *Biblioteka* | `library/` | [/04/library/](https://adrianmikigo-cloud.github.io/04/library/) | jedno wejście do kadrów, scen, filmów i logotypów (filtry + wyszukiwanie) | live |
+| **FLOW TEST** | *Test Google Flow · kadr 24 → 25* | `flow-test/` | [/04/flow-test/](https://adrianmikigo-cloud.github.io/04/flow-test/) | zestaw testowy Flow/Veo: pre-flight, prompt, lista kontroli | live |
 | **STUDIO** | *Cinematic Media Library* | `studio/` | [/04/studio/](https://adrianmikigo-cloud.github.io/04/studio/) | biblioteka mediów (799 pozycji, 11 katalogów) | live |
 | **BOOK** | *Księga* | `book/`, `book02/` | [/04/book/](https://adrianmikigo-cloud.github.io/04/book/) | interaktywna książka (42 rozkładówki) | live |
 | **CATALOG** | *Katalog i slider* | `catalog.html` | [/04/catalog.html](https://adrianmikigo-cloud.github.io/04/catalog.html) | przegląd grafik i wideo | live |
 | **VIDEO** | *Kino wideo* | `video.html` | [/04/video.html](https://adrianmikigo-cloud.github.io/04/video.html) | biblioteka filmów i wariantów | live |
 | **WALLPAPER** | *Arcane / Fortiche* | `wallpaper.html` | [/04/wallpaper.html](https://adrianmikigo-cloud.github.io/04/wallpaper.html) | galeria wallpaperów | live |
+| **WALLPAPERS ARCANE OIL** | *Cinematic Character Wallpapers* | `wallpapers_arcane_oil/` | [/04/wallpapers_arcane_oil/](https://adrianmikigo-cloud.github.io/04/wallpapers_arcane_oil/) | galeria wallpaperów 16:9 (3840×2160) | live |
 | **STORY STUDIO** | *Warsztat opowieści* | `story-studio/` | [/04/story-studio/](https://adrianmikigo-cloud.github.io/04/story-studio/) | narzędzie do budowy scen | live |
 
 ## Hierarchia marek
@@ -42,6 +45,7 @@ powstaje folder) — dzięki temu nazwy nie rozjeżdżają się między stroną,
 WARSAW FIVE  (franczyza, świat)
 ├── FLOW            kino i trailery
 ├── FIVE VOICES     gra filmowa — „Ulica Pięciu Głosów” (Sezon 01)
+├── LIBRARY         jedno wejście do kadrów, scen i filmów
 ├── BOOK            interaktywna książka
 ├── STUDIO          biblioteka mediów
 └── CITY REBORN     osobny projekt dokumentacyjny (odbudowa miast) — łączy się z grą przez codex

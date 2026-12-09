@@ -50,3 +50,45 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 3. Dla workflow generującego serię — wpis w **sekcji B** (dziennik) z datą, serią, liczbą kompozycji i wynikiem.
 4. Status: `aktywny` (używany), `zamknięty` (nieużywany), `przerwany` (wstrzymany).
 5. Rejestr jest zawsze aktualizowany po każdej zakończonej paczce.
+
+---
+
+## C. Rejestr narzędzi (skille)
+
+Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_all` (S-01) łączy je w jeden build, a `check_site` (S-02) pilnuje, żeby nic nie rozjechało się przed publikacją. Dodano 2026-12-08 (Faza 0–1 scalania site'u w jeden system).
+
+| # | Skill | Co robi | Wywołanie |
+|---|---|---|---|
+| **Build i publikacja** | | | |
+| S-01 | Jeden build | manifesty → katalogi → shots → kontrola; `--publish` dokłada artefakt Pages | `python3 tools/build_all.py` |
+| S-02 | Kontrola integralności | manifest↔dysk, podpisy, allow-lista, martwe linki, budżet < 1 GiB, strony-sieroty | `python3 tools/check_site.py` |
+| S-03 | Kanon kadrów | `assets/data/shots.json` z `project.json#keyframes` (112 kadrów) | `python3 tools/build_shots.py` |
+| S-04 | Manifest aktów | `media-manifest.json` ze scen w `assets/media/acts/` | `python3 tools/build_media.py` |
+| S-05 | Manifest wideo | `video-manifest.json` — każdy MP4 w repo | `python3 tools/build_video_manifest.py` |
+| S-06 | Artefakt Pages | przycina repo do < 1 GiB wg allow-listy | `python3 tools/build_pages_artifact.py` |
+| S-07 | Allow-lista | przepisuje `pages-keep-png.txt` z pomiaru realnych requestów | `python3 tools/build_pages_keep_list.py` |
+| S-08 | Scenariusz | `SCENARIUSZ.md` + `SCENARIO.md` z `project.json` | `python3 tools/build_scenario.py` |
+| **Grafika** | | | |
+| S-09 | Normalizacja kadrów | doprowadza PNG/JPG do zablokowanych formatów | `python3 tools/fit_frame.py` |
+| S-10 | Pochodne WebP | miniatury 720/1400 + `image-manifest.json` | `python3 tools/build_assets.py` |
+| S-11 | Plansze castingowe | hi-res plansze porównawcze postaci | `python3 tools/build_character_boards.py` |
+| S-12 | Plansze logo | plansze prezentacyjne z samodzielnych PNG logo | `python3 tools/build_logo_boards.py` |
+| S-13 | Logo RGBA | wyciąga prawdziwe 32-bitowe przezroczyste PNG | `python3 tools/extract_transparent_logos.py` |
+| **Katalogi modułów** | | | |
+| S-14 | FLOW — manifest | `flow/flow.json` z klipów | `python3 tools/build_flow_manifest.py` |
+| S-15 | FLOW — strona | statyczne karty wygenerowane z katalogu | `python3 tools/build_flow_page.py` |
+| S-16 | Biblioteka mediów | `studio/studio-index.json` | `python3 tools/build_studio_index.py` |
+| S-17 | Miniatury biblioteki | WebP (96 szt.) | `python3 tools/build_studio_thumbs.py` |
+| S-18 | CITY REBORN | pomiar płyt + katalog + dopisanie do allow-listy | `python3 tools/city_reborn.py publish` |
+| **Wideo i audio** | | | |
+| S-19 | Film z kadrów | Ken Burns + fade + ambient/lektor → MP4 | `python3 tools/make_keyframe_film.py` |
+| S-20 | Smoke test renderera | test ścieżki MP4 (MoviePy) | `python3 tools/anim_smoke_kenburns.py` |
+| S-21 | SFX proceduralne | syntetyczne efekty bez zewnętrznych sampli | `python3 tools/synth_sfx.py` |
+| S-22 | Audyt PDF | 30-stronicowy audyt możliwości | `python3 tools/build_audit_pdf.py` |
+| **QC** | | | |
+| S-23 | Kompletność assetów | PNG + WebP ×2 dla każdego wpisu `project.json` | `node tools/check_assets.mjs` |
+| S-24 | Pomiar requestów | które PNG-i strona faktycznie pobiera | `node tools/measure_pages_requests.mjs` |
+| S-25 | Dodawanie keyframes | skrypty wsadowe dla partii 36–75 | `node tools/add_keyframes_36_45.mjs` |
+| S-26 | Pre-flight pary pod Flow | sprawdza proporcje, skok jasności/koloru, przepalenia — zanim wyślesz kadry do Veo | `python3 tools/flow_precheck.py A.png B.png` |
+
+> Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.
