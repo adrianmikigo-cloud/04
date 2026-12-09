@@ -329,6 +329,30 @@
       "base": "02-strach-szept.mp3",
       "preset": "robot-cold",
       "gender": "male"
+    },
+    {
+      "file": "04-czulosc__grandmother-soft.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Czułość, uspokojenie — Babcia — miękko",
+      "emotion": "czułość",
+      "line_pl": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+      "use_pl": "Jadwiga: ciepło, wolno, z uśmiechem w barwie.",
+      "setting": "pitch -3.3 · formant ×1.02 · tempo ×0.93 · ciepło 60% · obecność 18% · pogłos 8% · kompresja 40%",
+      "base": "04-czulosc.mp3",
+      "preset": "grandmother-soft",
+      "gender": "male"
+    },
+    {
+      "file": "04-czulosc__radio-warm.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Czułość, uspokojenie — Radio — ciepły wieczór",
+      "emotion": "ciepło",
+      "line_pl": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+      "use_pl": "Głos z radia o 22:00: ciepło, równo, bez dynamiki ponad wszystko.",
+      "setting": "pitch -2.3 · formant ×0.98 · tempo ×0.98 · ciepło 55% · obecność 35% · pogłos 5% · kompresja 75%",
+      "base": "04-czulosc.mp3",
+      "preset": "radio-warm",
+      "gender": "male"
     }
   ],
   "project": [

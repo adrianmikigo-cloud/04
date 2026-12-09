@@ -71,13 +71,13 @@
       albo pobierz plik. Lista jest generowana z dysku (<code>tools/build_voice_lab.py</code>) — nowa próbka
       pojawia się tutaj sama.</p>
     <div class="stats">
-      <span class="stat">próbki głosu <b>29</b></span>
+      <span class="stat">próbki głosu <b>31</b></span>
       <span class="stat">audio projektu <b>25</b></span>
       <span class="stat">emocje <b>19</b></span>
       <span class="stat">presety <b>16</b></span>
-      <span class="stat">warianty silnika <b>19</b></span>
+      <span class="stat">warianty silnika <b>21</b></span>
       <span class="stat">katalogi <b>5</b></span>
-      <span class="stat">razem <b>8.0 MB</b></span>
+      <span class="stat">razem <b>8.1 MB</b></span>
     </div>
   </div>
 </header>
@@ -105,7 +105,7 @@
   </section>
 
   <div class="filters" role="group" aria-label="Filtr próbek">
-    <button class="chip on" data-f="all">Wszystko <b>54</b></button><button class="chip" data-f="lab">Voice Lab <b>29</b></button><button class="chip" data-f="project">Audio projektu <b>25</b></button><button class="chip emo" data-f="emo:ciekawość">ciekawość</button><button class="chip emo" data-f="emo:ciepło">ciepło</button><button class="chip emo" data-f="emo:czułość">czułość</button><button class="chip emo" data-f="emo:dystans">dystans</button><button class="chip emo" data-f="emo:naglenie">naglenie</button><button class="chip emo" data-f="emo:neutralnie">neutralnie</button><button class="chip emo" data-f="emo:niepokój">niepokój</button><button class="chip emo" data-f="emo:obcość">obcość</button><button class="chip emo" data-f="emo:opanowanie">opanowanie</button><button class="chip emo" data-f="emo:podekscytowanie">podekscytowanie</button><button class="chip emo" data-f="emo:pogarda">pogarda</button><button class="chip emo" data-f="emo:powaga">powaga</button><button class="chip emo" data-f="emo:radość">radość</button><button class="chip emo" data-f="emo:smutek">smutek</button><button class="chip emo" data-f="emo:strach">strach</button><button class="chip emo" data-f="emo:tło">tło</button><button class="chip emo" data-f="emo:wspomnienie">wspomnienie</button><button class="chip emo" data-f="emo:zmęczenie">zmęczenie</button><button class="chip emo" data-f="emo:złość">złość</button><button class="chip" data-f="engine">Warianty silnika <b>19</b></button><button class="chip" data-f="undescribed">Bez opisu <b>0</b></button>
+    <button class="chip on" data-f="all">Wszystko <b>56</b></button><button class="chip" data-f="lab">Voice Lab <b>31</b></button><button class="chip" data-f="project">Audio projektu <b>25</b></button><button class="chip emo" data-f="emo:ciekawość">ciekawość</button><button class="chip emo" data-f="emo:ciepło">ciepło</button><button class="chip emo" data-f="emo:czułość">czułość</button><button class="chip emo" data-f="emo:dystans">dystans</button><button class="chip emo" data-f="emo:naglenie">naglenie</button><button class="chip emo" data-f="emo:neutralnie">neutralnie</button><button class="chip emo" data-f="emo:niepokój">niepokój</button><button class="chip emo" data-f="emo:obcość">obcość</button><button class="chip emo" data-f="emo:opanowanie">opanowanie</button><button class="chip emo" data-f="emo:podekscytowanie">podekscytowanie</button><button class="chip emo" data-f="emo:pogarda">pogarda</button><button class="chip emo" data-f="emo:powaga">powaga</button><button class="chip emo" data-f="emo:radość">radość</button><button class="chip emo" data-f="emo:smutek">smutek</button><button class="chip emo" data-f="emo:strach">strach</button><button class="chip emo" data-f="emo:tło">tło</button><button class="chip emo" data-f="emo:wspomnienie">wspomnienie</button><button class="chip emo" data-f="emo:zmęczenie">zmęczenie</button><button class="chip emo" data-f="emo:złość">złość</button><button class="chip" data-f="engine">Warianty silnika <b>21</b></button><button class="chip" data-f="undescribed">Bez opisu <b>0</b></button>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -611,6 +611,58 @@ const ITEMS = [
   "rate": 44100,
   "bytes": 41187,
   "size": "40 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/04-czulosc__grandmother-soft.mp3",
+  "name": "04-czulosc__grandmother-soft.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Czułość, uspokojenie — Babcia — miękko",
+  "emotion": "czułość",
+  "line": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+  "use": "Jadwiga: ciepło, wolno, z uśmiechem w barwie.",
+  "context": "pitch -3.3 · formant ×1.02 · tempo ×0.93 · ciepło 60% · obecność 18% · pogłos 8% · kompresja 40%",
+  "preset": "grandmother-soft",
+  "base": "04-czulosc.mp3",
+  "gender": "male",
+  "session": "2026-12-09-engine",
+  "sessionNote": "Warianty presetu z jednego nagrania: ta sama kwestia w różnych barwach, tonach i ustawieniach prezentera — do porównania i wyboru.",
+  "voiceId": "voice-00",
+  "engine": "voice_engine.py (DSP: rubberband + EQ + kompresja + pogłos)",
+  "described": true,
+  "seconds": 5.54,
+  "time": "5.5 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 48884,
+  "size": "48 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/04-czulosc__radio-warm.mp3",
+  "name": "04-czulosc__radio-warm.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Czułość, uspokojenie — Radio — ciepły wieczór",
+  "emotion": "ciepło",
+  "line": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+  "use": "Głos z radia o 22:00: ciepło, równo, bez dynamiki ponad wszystko.",
+  "context": "pitch -2.3 · formant ×0.98 · tempo ×0.98 · ciepło 55% · obecność 35% · pogłos 5% · kompresja 75%",
+  "preset": "radio-warm",
+  "base": "04-czulosc.mp3",
+  "gender": "male",
+  "session": "2026-12-09-engine",
+  "sessionNote": "Warianty presetu z jednego nagrania: ta sama kwestia w różnych barwach, tonach i ustawieniach prezentera — do porównania i wyboru.",
+  "voiceId": "voice-00",
+  "engine": "voice_engine.py (DSP: rubberband + EQ + kompresja + pogłos)",
+  "described": true,
+  "seconds": 5.26,
+  "time": "5.3 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 47300,
+  "size": "46 KB",
   "dir": "assets/audio/voice-lab"
  },
  {
