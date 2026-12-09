@@ -190,6 +190,10 @@ Zasady:
 
 - **Brak duplikacji** — galeria wskazuje istniejące pliki; nowe miniatury powstają tylko
   dla PNG/JPG (postacie, loga, rekonstrukcje) w `assets/thumbs/`.
+- **Dopasowania miejsc mają trzy poziomy pewności** — `exact` (zdjęcie miejsca),
+  `scene` (scena produkcji z mapowaniem na miejsce) i `title` (miejsce wynika z tytułu
+  kadru; 58 ze 112 kadrów). Lightbox oznacza dopasowanie `title` jako „wg tytułu”
+  i dopisuje, że wymaga potwierdzenia — nie udaje pewności, której dane nie dają.
 - **Linkowanie zwrotne** — elementy z `locationId` mają w lightboxie przycisk
   „Otwórz miejsce na mapie”; karta miejsca ma link „Galeria” do `gallery.html#loc=<id>`.
 - **Osiem trybów** to różne sposoby czytania tego samego zbioru: masonry, siatka,

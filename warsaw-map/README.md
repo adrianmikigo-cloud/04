@@ -14,10 +14,13 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
 - **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
-  czasem postoju i opisem ruchu kamery.
+  czasem postoju i opisem ruchu kamery. Selektor trasy w narzędziach mapy działa
+  w każdym układzie, nie tylko w panelu sterowania.
 - **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
   przystanków, napisy zmieniają się automatycznie, można pauzować i ręcznie przechodzić.
 - **8 układów i 8 motywów** — przełączniki w pasku górnym, zapamiętywane w przeglądarce.
+- **Zwijana lista miejsc** — na małych ekranach lista nie zasłania mapy; przycisk ✕ zwija,
+  ☰ w narzędziach mapy przywraca.
 - **Centrum multimediów** (`gallery.html`) — **218 plików** w 8 kategoriach: zdjęcia Warszawy,
   kadry, ujęcia, postacie, filmy, zwiastuny, loga i rekonstrukcje. Osiem trybów prezentacji
   (masonry, siatka, 4 i 5 kolumn, taśma filmowa, suwak, magazyn edytorialny, portfolio filmowe),
@@ -106,6 +109,17 @@ Zasady, których pilnuje skrypt:
 - współrzędne muszą mieścić się w obwiedni Warszawy.
 
 ---
+
+## Testy
+
+Testy używają jsdom i zaślepki Leaflet (jsdom nie ma silnika layoutu), więc sprawdzają
+dane, panele, filtry i nawigację — nie renderowanie kafelków mapy.
+
+```bash
+npm i jsdom                     # tylko lokalnie, nie jest w repo
+node tests/warsaw-map.mjs       # mapa, karty, trasy, układy, tour
+node tests/gallery.mjs          # 218 plików, 8 trybów, lightbox, filtry
+```
 
 ## Klawiatura
 

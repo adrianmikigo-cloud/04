@@ -128,12 +128,16 @@ def check_media(report) -> None:
                  if i.get("thumb") and not os.path.exists(os.path.join(APP, i["thumb"]))]
     bad_loc = [i["id"] for i in items if i.get("locationId") and i["locationId"] not in ids]
     bad_cat = [i["id"] for i in items if i["cat"] not in {c["id"] for c in media["categories"]}]
+    bad_match = [i["id"] for i in items
+                 if i.get("locationMatch") not in (None, "exact", "scene", "title")]
     report.check("media.json pliki", len(items), sorted(set(bad_src + bad_thumb))[:4],
                  "ścieżek bez pliku")
     report.check("media.json miejsca", len([i for i in items if i.get("locationId")]), bad_loc[:4],
                  "linków do nieistniejących miejsc")
     report.check("media.json kategorie", len(media["categories"]), bad_cat[:4],
                  "elementów poza kategoriami")
+    report.check("media.json dopasowania", len([i for i in items if i.get("locationMatch")]),
+                 bad_match[:4], "nieznanych typów dopasowania")
     for needle in ["css/tokens.css", "css/gallery.css", "js/store.js", "js/gallery.js"]:
         if not os.path.exists(os.path.join(APP, needle)):
             report.error(f"galeria: brak pliku {needle}")
