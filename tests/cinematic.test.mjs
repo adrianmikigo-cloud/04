@@ -22,6 +22,7 @@ import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, cast
 import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
 import { visitedPath, sampleStops, shorten, buildTrailer, TRAILER_MAX_BEATS } from '../cinematic/js/engines/trailer-engine.js';
 import { buildCodex, codexTabs, searchCodex, filterCodex, normalizeText, PRECISION_LABEL } from '../cinematic/js/engines/codex-engine.js';
+import { buildDossier, dossierText, polishDate } from '../cinematic/js/engines/dossier-engine.js';
 import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, PREVIEW_FLAG } from '../cinematic/js/engines/director-engine.js';
 import { buildEndingCard, renderEndingCard, parseDeepLink, seedDeepLinkState, missionOrderUpTo, ENDING_SEEDS, CARD_WIDTH, CARD_HEIGHT } from '../cinematic/js/engines/ending-card-engine.js';
 
@@ -951,7 +952,10 @@ test('deep links are accepted only for real missions and scenes', () => {
   assert.equal(parseDeepLink('?mission=atlantis', world), null);
   assert.equal(parseDeepLink('?mission=dawn&scene=nope', world), null);
   const link = parseDeepLink('?mission=dawn&scene=dawn-choice&ending=shared', world);
-  assert.deepEqual(link, { missionId: 'dawn', sceneId: 'dawn-choice', ending: 'shared' });
+  assert.deepEqual(link, { missionId: 'dawn', sceneId: 'dawn-choice', ending: 'shared', view: 'play' });
+  assert.equal(parseDeepLink('?mission=dawn&scene=dawn-1&view=preview', world).view, 'preview');
+  assert.equal(parseDeepLink('?mission=dawn&view=director', world), null, 'only known views are accepted');
+  assert.equal(parseDeepLink('?mission=dawn&view=play', world).view, 'play');
   const bare = parseDeepLink('?mission=cipher', world);
   assert.equal(bare.missionId, 'cipher');
   assert.equal(bare.sceneId, world.missions.cipher.scenes[0].id, 'a mission without a scene starts at its first scene');
@@ -1080,4 +1084,78 @@ test('a silent StoryEngine advances the stage without writing the save', () => {
     engine.advance();
     assert.notEqual(memory.get(SAVE_KEY), saved, 'a real run writes again');
   } finally { delete globalThis.localStorage; }
+});
+
+// ── Case dossier: the run as a printable document ──────────────────────────
+test('a fresh run produces an honest, nearly empty dossier', () => {
+  const dossier = buildDossier(world, createInitialState(), { now: '2026-12-09T09:00:00Z' });
+  assert.equal(dossier.statusLabel, 'przebieg w trakcie');
+  assert.equal(dossier.ending.reached, false);
+  assert.equal(dossier.ending.label, 'decyzja własna');
+  assert.deepEqual(dossier.decisions, []);
+  assert.deepEqual(dossier.evidence, []);
+  assert.deepEqual(dossier.deductions, []);
+  assert.equal(dossier.dateLabel, '9 grudnia 2026');
+  assert.deepEqual(dossier.route.map(mission => mission.status), ['available', 'locked', 'locked', 'locked', 'locked']);
+  assert.equal(dossier.route[1].statusLabel, 'zablokowana');
+  assert.equal(dossier.voices.length, Object.keys(world.characters).length);
+  assert.ok(dossier.sources.length >= 4);
+  assert.equal(dossier.run.find(([label]) => label === 'DECYZJE')[1], '0');
+});
+
+test('a finished dossier repeats the credits, not a nicer version of them', () => {
+  const state = {
+    ...createInitialState(),
+    missionId: 'dawn',
+    sceneIndex: 1,
+    completedMissions: ['prologue', 'archive', 'cipher'],
+    clues: ['Skasowany bilet'],
+    flags: { route: 'archive', archive_evidence: 'map', found_stop: true, found_map_line: true, cipher_solved: true, cipher_method: 'deduced', deduction_route: true, final_choice: 'archive-record', story_complete: true },
+    choices: [
+      { missionId: 'archive', sceneIndex: 1, choiceId: 'copy-map' },
+      { missionId: 'dawn', sceneIndex: 1, choiceId: 'archive-record' },
+    ],
+    inventory: ['Kopia planu'],
+    relationships: { ...createInitialState().relationships, halina: 3 },
+  };
+  const dossier = buildDossier(world, state, { now: new Date('2026-12-09T12:00:00Z') });
+  const credits = buildCredits(world, state);
+  assert.equal(dossier.statusLabel, 'przebieg ukończony');
+  assert.equal(dossier.ending.reached, true);
+  assert.equal(dossier.ending.label, credits.ending.label);
+  assert.equal(dossier.ending.line, credits.ending.line);
+  assert.deepEqual(dossier.run.map(([label]) => label), ['MISJE', 'DECYZJE', 'TROPY', 'DEDUKCJE', 'CELE POBOCZNE', 'TRASA', 'SZYFR']);
+  assert.equal(dossier.run.find(([label]) => label === 'MISJE')[1], `${credits.stats.missions} / ${credits.stats.totalMissions}`);
+  assert.equal(dossier.run.find(([label]) => label === 'TRASA')[1], 'archiwum');
+  assert.deepEqual(dossier.decisions.map(decision => decision.label), [
+    'Przepisać plan i zostawić zdjęcie.',
+    'Ujawnić archiwalny oryginał razem z Haliną.',
+  ]);
+  assert.equal(dossier.decisions[0].mission, 'MISJA 02A · Archiwum, które nie śpi');
+  assert.equal(dossier.decisions[0].scene, 'Fotografia sprzed siedemdziesięciu lat');
+  assert.deepEqual(dossier.evidence.map(clue => clue.title), ['Bilet na przystanku', 'Nazwa wymazanej ulicy']);
+  assert.deepEqual(dossier.deductions.map(item => item.title), ['Przystanek wskazuje ulicę']);
+  assert.equal(dossier.voices.find(voice => voice.id === 'halina').tier, 'zaufanie');
+  assert.deepEqual(dossier.inventory, ['Kopia planu']);
+});
+
+test('old saves with a bare choice id still print a real decision', () => {
+  const state = { ...createInitialState(), choices: [{ id: 'share-map' }] };
+  const dossier = buildDossier(world, state);
+  assert.equal(dossier.decisions.length, 1);
+  assert.equal(dossier.decisions[0].label, 'Opublikować mapę i oddać historię mieszkańcom.');
+  assert.equal(dossier.decisions[0].mission, 'MISJA 04 · Ulica Pięciu Głosów', 'the graph is searched when the log has no mission');
+  assert.equal(dossier.decisions[0].scene, 'Co zostawimy po sobie?');
+});
+
+test('the dossier can be read as text without losing a line', () => {
+  const state = { ...createInitialState(), flags: { final_choice: 'shared', story_complete: true }, completedMissions: ['prologue'] };
+  const text = dossierText(buildDossier(world, state, { now: '2026-12-09' }));
+  assert.match(text, /FIVE VOICES/);
+  assert.match(text, /ZAKOŃCZENIE: mapa opublikowana/);
+  assert.match(text, /PRZEBIEG/);
+  assert.match(text, /DROGA/);
+  assert.match(text, /GŁOSY/);
+  assert.equal(/undefined|null|NaN/.test(text), false, text.slice(0, 200));
+  assert.equal(polishDate('nope'), '');
 });

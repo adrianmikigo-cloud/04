@@ -57,19 +57,23 @@ export function buildEndingCard(world, state, options = {}) {
 // A link is only honoured when it points at a real mission and a real scene
 // inside it. Anything else is ignored, so a shared link can never land the
 // player in a place the story does not have.
+export const LINK_VIEWS = ['play', 'preview'];
+
 export function parseDeepLink(search, world) {
   const params = new URLSearchParams(String(search || '').replace(/^\?/, ''));
   const missionId = params.get('mission');
   const sceneId = params.get('scene');
   const ending = params.get('ending');
+  const view = params.get('view');
   if (!missionId || !world?.missions?.[missionId]) return null;
+  if (view && !LINK_VIEWS.includes(view)) return null;
   const mission = world.missions[missionId];
   let scene = null;
   if (sceneId) {
     scene = (mission.scenes || []).find(item => item.id === sceneId) || null;
     if (!scene) return null;
   }
-  return { missionId, sceneId: scene ? scene.id : (mission.scenes?.[0]?.id || null), ending };
+  return { missionId, sceneId: scene ? scene.id : (mission.scenes?.[0]?.id || null), ending, view: view || 'play' };
 }
 
 export function missionOrderUpTo(world, missionId) {

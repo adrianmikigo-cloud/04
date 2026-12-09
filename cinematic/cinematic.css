@@ -376,3 +376,8 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 .setting-action { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; margin:16px 0 8px; padding:11px 12px; border:1px solid #8fd8de40; background:rgba(105,200,209,.07); color:#dff2f4; font:10px var(--mono); letter-spacing:.07em; text-align:left; cursor:pointer }
 .setting-action:hover { border-color:#69c8d1; background:rgba(105,200,209,.14) }
 .setting-action span { color:#8fd8de }
+
+/* ── Case dossier: the same run on paper ───────────────────────────────────
+   The sheet only exists for the printer. On screen it is display:none, so it
+   never joins the tab order (and it carries aria-hidden for the same reason). */
+.print-sheet { display: none }

@@ -21,11 +21,12 @@ import { buildTrailer, TRAILER_BEAT_MS } from './engines/trailer-engine.js?v=1';
 import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=1';
 import { CONTROL_GROUPS, aliasKey, introHint } from './engines/controls-engine.js?v=1';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
-import { buildEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
-import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing } from './engines/director-engine.js?v=1';
+import { buildEndingCard, renderEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
+import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, sceneAt } from './engines/director-engine.js?v=1';
+import { buildDossier } from './engines/dossier-engine.js?v=1';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -909,6 +910,131 @@ function openDrawer(id) {
   syncModalState();
 }
 function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); syncModalState(); }
+// ── Case dossier: the run as a printable document ──────────────────────────
+function printSection(title, body, className = ''){
+  const section=document.createElement('section'); section.className=`print-section ${className}`.trim();
+  if(title){const heading=document.createElement('h2'); heading.textContent=title; section.append(heading);}
+  section.append(body);
+  return section;
+}
+function printList(items, render){
+  const list=document.createElement('ul'); list.className='print-list';
+  for(const item of items){const row=document.createElement('li'); row.append(render(item)); list.append(row);}
+  return list;
+}
+function renderPrintSheet(){
+  const dossier=buildDossier(world,engine.state);
+  const sheet=el.printSheet;
+  const header=document.createElement('header'); header.className='print-head';
+  const brand=document.createElement('p'); brand.className='print-eyebrow'; brand.textContent=`${dossier.brand} · ${dossier.season} · ${dossier.subtitle}`;
+  const title=document.createElement('h1'); title.textContent=dossier.work;
+  const meta=document.createElement('p'); meta.className='print-meta';
+  meta.textContent=`Dziennik sprawy · ${dossier.dateLabel} · ${dossier.statusLabel} · ${runLink()}`;
+  header.append(brand,title,meta);
+
+  const endingText=document.createElement('p'); endingText.className='print-ending';
+  const endingLabel=document.createElement('b'); endingLabel.textContent=dossier.ending.reached?dossier.ending.label:'zakończenie jeszcze nie wybrane';
+  endingText.append(endingLabel);
+  if(dossier.ending.reached){const line=document.createElement('span'); line.textContent=dossier.ending.line; endingText.append(line);}
+
+  const stats=document.createElement('dl'); stats.className='print-stats';
+  for(const [label,value] of dossier.run){
+    const term=document.createElement('dt'); term.textContent=label;
+    const detail=document.createElement('dd'); detail.textContent=value;
+    stats.append(term,detail);
+  }
+
+  const routeList=printList(dossier.route,mission=>{
+    const row=document.createElement('span'); row.className='print-route';
+    const mark=document.createElement('i'); mark.textContent=mission.status==='completed'?'✓':mission.status==='available'?'○':'·';
+    const name=document.createElement('b'); name.textContent=`MISJA ${mission.number} · ${mission.title}`;
+    const note=document.createElement('small'); note.textContent=`${mission.chapter} · ${mission.location} · ${mission.statusLabel}`;
+    row.append(mark,name,note);
+    return row;
+  });
+
+  const decisions=dossier.decisions.length
+    ? printList(dossier.decisions,decision=>{
+        const row=document.createElement('span'); row.className='print-decision';
+        const name=document.createElement('b'); name.textContent=`${decision.index}. ${decision.label}`;
+        const note=document.createElement('small'); note.textContent=`${decision.mission} · ${decision.scene}`;
+        row.append(name,note); return row;
+      })
+    : Object.assign(document.createElement('p'),{className:'print-empty',textContent:'Żadna decyzja nie została jeszcze podjęta.'});
+
+  const clues=dossier.evidence.length
+    ? printList(dossier.evidence,clue=>{
+        const row=document.createElement('span'); row.className='print-clue';
+        const name=document.createElement('b'); name.textContent=clue.title;
+        const note=document.createElement('small'); note.textContent=clue.text;
+        row.append(name,note); return row;
+      })
+    : Object.assign(document.createElement('p'),{className:'print-empty',textContent:'Żaden trop nie został jeszcze znaleziony.'});
+
+  const deductions=dossier.deductions.length
+    ? printList(dossier.deductions,item=>{
+        const row=document.createElement('span'); row.className='print-clue';
+        const name=document.createElement('b'); name.textContent=item.title;
+        const note=document.createElement('small'); note.textContent=item.clue;
+        row.append(name,note); return row;
+      })
+    : Object.assign(document.createElement('p'),{className:'print-empty',textContent:'Żadna dedukcja nie została jeszcze domknięta.'});
+
+  const voices=printList(dossier.voices,voice=>{
+    const row=document.createElement('span'); row.className='print-voice';
+    const name=document.createElement('b'); name.textContent=voice.name;
+    const note=document.createElement('small'); note.textContent=`${voice.role?voice.role+' · ':''}${voice.tier} · ${voice.value>0?'+':''}${voice.value}`;
+    row.append(name,note); return row;
+  });
+
+  const sources=printList(dossier.sources,source=>{
+    const row=document.createElement('span'); row.className='print-source';
+    const name=document.createElement('b'); name.textContent=source.label;
+    const note=document.createElement('small'); note.textContent=source.value;
+    row.append(name,note); return row;
+  });
+
+  const footer=document.createElement('footer'); footer.className='print-foot';
+  footer.textContent=`Wygenerowano lokalnie z zapisu gry · ${dossier.dateLabel} · bez serwera i bez konta.`;
+  const inventory=dossier.inventory.length
+    ? Object.assign(document.createElement('p'),{className:'print-inventory',textContent:dossier.inventory.join(' · ')})
+    : null;
+  const cards=[header,printSection('Zakończenie',endingText),printSection('Przebieg',stats)];
+  if(inventory) cards.push(printSection('Ekwipunek',inventory));
+  const clueLead=Object.assign(document.createElement('p'),{className:'print-lead',textContent:`Dowody w aktach: ${dossier.evidence.length} · wskazówki zapisane w scenach: ${(engine.state.clues||[]).length}`});
+  const cluesBody=document.createElement('div'); cluesBody.append(clueLead,clues);
+  cards.push(
+    printSection('Droga',routeList),
+    printSection('Decyzje',decisions),
+    printSection('Tropy',cluesBody),
+    printSection('Dedukcje',deductions),
+    printSection('Głosy',voices),
+    printSection('Źródła',sources),
+    footer,
+  );
+  // The ending card travels with the dossier when the browser can draw it.
+  if(dossier.ending.reached){
+    const canvas=document.createElement('canvas');
+    if(renderEndingCard(canvas,buildEndingCard(world,engine.state,{baseUrl:shareBase()}))&&typeof canvas.toDataURL==='function'){
+      try{
+        const figure=document.createElement('figure'); figure.className='print-card';
+        const image=document.createElement('img'); image.src=canvas.toDataURL('image/png'); image.alt='Karta zakończenia tego przebiegu';
+        figure.append(image); cards.splice(2,0,figure);
+      }catch{}
+    }
+  }
+  sheet.replaceChildren(...cards);
+  return dossier;
+}
+function printDossier(){
+  const dossier=renderPrintSheet();
+  const previousTitle=document.title;
+  document.title=`FIVE VOICES — dziennik sprawy — ${dossier.ending.reached?dossier.ending.label:'przebieg w trakcie'}`;
+  try{ window.print?.(); }catch{}
+  setTimeout(()=>{document.title=previousTitle;},2000);
+  announce('Dziennik gotowy — w oknie druku wybierz „Zapisz jako PDF”.');
+}
+
 // ── Director mode: preview any scene, record nothing ───────────────────────
 function syncDirectorBar(){
   const info=director.active?describePreview(world,director.target):null;
@@ -969,6 +1095,20 @@ function enterPreview(missionId,scene=0){
   el.directorBar.querySelector('button')?.focus({preventScroll:true});
   announce('Podgląd sceny — zapis i archiwum zakończeń zostają nietknięte.');
   return true;
+}
+function previewLink(link=director.target){
+  if(!link) return '';
+  const params=new URLSearchParams({mission:link.missionId});
+  const scene=sceneAt(world,link);
+  if(scene?.id) params.set('scene',scene.id);
+  params.set('view','preview');
+  return `${shareBase()}?${params}`;
+}
+async function copyPreviewLink(){
+  if(!director.active) return;
+  const url=previewLink();
+  try{await globalThis.navigator.clipboard.writeText(url);announce('Link do tej sceny skopiowany.');}
+  catch{announce(`Link do sceny: ${url}`);}
 }
 function stepPreviewBy(delta){
   if(!director.active) return false;
@@ -1057,7 +1197,10 @@ function bind() {
   el.startButton.onclick=()=>begin(false,pendingLink);
   el.continueButton.onclick=()=>{if(pendingLink&&!confirm('Kontynuować własny zapis zamiast odtwarzać trasę z linku?'))return;begin(true);};
   el.linkReplayButton.onclick=()=>begin(false,pendingLink);
+  el.linkPreviewButton.onclick=()=>{if(pendingLink&&enterPreview(pendingLink.missionId,pendingLink.sceneId))announce('Podgląd z linku — zapis zostaje nietknięty.');};
   el.linkIgnoreButton.onclick=()=>{pendingLink=null;el.introLink.hidden=true;el.introScreen.classList.remove('has-link');globalThis.history?.replaceState(null,'',globalThis.location?.pathname||'');announce('Link pominięty — zagrasz własną wersję.');};
+  el.printDossierButton.onclick=printDossier;
+  el.codexPrintButton.onclick=printDossier;
   el.endingCardButton.onclick=()=>{const file=downloadEndingCard(world,engine.state,{baseUrl:shareBase()});announce(file?`Karta zakończenia zapisana: ${file}`:'Przeglądarka nie pozwoliła zapisać karty.');};
   el.shareRunButton.onclick=async()=>{
     const card=buildEndingCard(world,engine.state,{baseUrl:shareBase()});
@@ -1075,6 +1218,7 @@ function bind() {
   el.openAtlas.onclick=()=>openDrawer('atlasDrawer');
   el.openDirector.onclick=()=>openDrawer('directorDrawer');
   el.directorBrowse.onclick=()=>openDrawer('directorDrawer');
+  el.directorShare.onclick=copyPreviewLink;
   // From the intro: open the scene browser over a silent prologue preview; leaving
   // the preview puts the intro back exactly as it was.
   el.introDirector.onclick=()=>{if(enterPreview('prologue',0))openDrawer('directorDrawer');};
@@ -1136,6 +1280,12 @@ function bind() {
     if(event.key==='p'||event.key==='P')togglePause();
   });
   slider.bindGestures(el.storyScreen,()=>{if(engine.back())render();},advance);
+  if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){
+    window.addEventListener('beforeprint',()=>renderPrintSheet());
+    // The ending card is embedded as a data URL; drop it once the sheet is done
+    // so a long session does not keep a megabyte of PNG in the DOM.
+    window.addEventListener('afterprint',()=>el.printSheet.querySelector('.print-card')?.remove());
+  }
   document.addEventListener('visibilitychange',()=>{if(document.hidden){slider.stopAuto();audioEngine.pause();}else if(narrationAuto&&!paused&&!el.storyScreen.hidden)render();});
   document.addEventListener('fullscreenchange',()=>{el.fullscreenButton.setAttribute('aria-pressed',String(Boolean(document.fullscreenElement)));});
 }
@@ -1145,4 +1295,5 @@ if(errors.length) console.error('[cinematic] Invalid story graph',errors);
 const cover=mediaURL('cover/key-art-warsaw-dusk.webp');el.introImage.style.backgroundImage=`linear-gradient(90deg,rgba(5,8,13,.76),rgba(5,8,13,.08)),url("${cover}")`;
 populateSettings();renderControls();bind();
 showSharedLink(pendingLink);
+if(pendingLink?.view==='preview') enterPreview(pendingLink.missionId,pendingLink.sceneId);
 if(hasSavedRun){el.continueButton.hidden=false;el.continueButton.textContent=`Kontynuuj · ${world.missions[initial.missionId]?.title || 'zapis'}`;}

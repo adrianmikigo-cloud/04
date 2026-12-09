@@ -86,11 +86,32 @@ node tests/cinematic-a11y.mjs          # kontrast, inert, pułapka fokusu, poste
 node tests/cinematic-credits.mjs       # napisy końcowe, zwiastun, karta zakończenia
 node tests/cinematic-share.mjs         # linki głębokie do misji i finału, udostępnianie
 node tests/cinematic-director.mjs      # tryb reżysera: podgląd scen bez ruszania zapisu
+node tests/cinematic-print.mjs         # dziennik sprawy: arkusz wydruku, PDF, print.css
+node tests/cinematic-preview-link.mjs  # link do jednej sceny (?view=preview)
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
 Testy `cinematic.test.mjs` nie potrzebują przeglądarki — importują silniki bezpośrednio.
 Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
+
+## Dziennik sprawy (PDF / druk)
+
+`Dziennik sprawy (PDF) ↓` w karcie finału (oraz *Drukuj dziennik ↓* w stopce kodeksu, a także
+zwykłe `Ctrl+P`) składa z zapisu dokument do wydruku albo do „Zapisz jako PDF”.
+
+- **Co zawiera** — nagłówek z linkiem do przebiegu, wybrane zakończenie z jego zdaniem,
+  tabelę przebiegu (te same liczby co napisy), trasę misji ze statusami (`ukończona / otwarta /
+  zablokowana`), wszystkie podjęte decyzje z misją i sceną, znalezione dowody i domknięte
+  dedukcje, głosy z progiem zaufania, ekwipunek, źródła i stopkę „wygenerowano lokalnie”.
+- **Uczciwość** — dokument buduje `dossier-engine.js` wyłącznie ze stanu: przebieg bez tropów
+  drukuje „Żaden trop nie został jeszcze znaleziony.”, a nie listę tego, czego gracz nie odkrył.
+  Liczby są te same, co w napisach końcowych, więc karta i papier nie mogą się różnić.
+- **Karta zakończenia w komplecie** — jeśli przeglądarka umie rysować canvas, do dziennika
+  trafia też karta PNG (1080 × 1350) jako obraz; po wydruku obraz jest usuwany z DOM.
+- **Papier, nie scena** — arkusz `#printSheet` jest `display:none` na ekranie (i `aria-hidden`),
+  a style druku żyją w osobnym `print.css` ładowanym z `media="print"`, więc ekran nigdy nie
+  płaci za reguły druku, a test kontrastu sceny ich nie widzi. Druk jest czarno-biały,
+  z marginesami `@page` i zakazem dzielenia sekcji (`break-inside: avoid`).
 
 ## Tryb reżysera (podgląd scen bez zapisu)
 
@@ -123,10 +144,14 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 2. **Link do przebiegu** — `Kopiuj link do przebiegu` zapisuje `?mission=&scene=&ending=`
    w schowku (na telefonie otwiera systemowe udostępnianie), a po skończonym finale ten sam
    link trafia do paska adresu.
-3. **Cudzy przebieg** — wejście z takim linkiem pokazuje na starcie kartę „Link do przebiegu”
+3. **Link do jednej sceny** — `?mission=&scene=&view=preview` otwiera od razu podgląd reżyserski
+   tej sceny (bez zapisu, bez archiwum), a *Kopiuj link do sceny ↓* w przeglądarce scen tworzy
+   taki link z aktualnego kadru. Na karcie „Link do przebiegu” jest też trzeci przycisk:
+   *Podgląd tej sceny*.
+4. **Cudzy przebieg** — wejście z takim linkiem pokazuje na starcie kartę „Link do przebiegu”
    z nazwą cudzego zakończenia i dwoma wyjściami: **Odtwórz tę trasę** albo **Zacznij własną
    wersję**. Link nigdy nie nadpisuje zapisu bez kliknięcia.
-4. **Uczciwe odtworzenie** — `seedDeepLinkState()` odblokowuje misje do wskazanej i dokłada
+5. **Uczciwe odtworzenie** — `seedDeepLinkState()` odblokowuje misje do wskazanej i dokłada
    tylko te flagi i relacje, których wymaga finał z linku (`ENDING_SEEDS`), więc każdy z czterech
    finałów jest grywalny od pierwszej sceny, a pozostałe zostają zablokowane z podanym warunkiem.
    Przebieg z linku ma flagę `run_preview`, widoczną w zapisie, i nie podmienia adresu po finale.
@@ -159,8 +184,10 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
    karta „cudzy przebieg” na starcie i uczciwe odtworzenie trasy z linku.
 7. **Tryb reżysera** — ✅ gotowy: przegląd wszystkich scen sezonu, podgląd bez zapisu,
    powrót do własnej sceny, wejście z intro, Ustawień i klawisza `D`.
-8. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
-   zamiast nagrań per misja, dziennik sprawy w formacie PDF, wersja EN interfejsu.
+8. **Dziennik sprawy do druku / PDF** — ✅ gotowy: jeden dokument z przebiegu (zakończenie,
+   statystyki, decyzje, tropy, dedukcje, głosy, źródła, karta PNG), osobny `print.css`.
+9. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
+   zamiast nagrań per misja, wersja EN interfejsu, sezon 02.
 
 ## Stan
 
@@ -190,6 +217,8 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Karta zakończenia PNG (1080 × 1350, liczby z napisów) | gotowa |
 | Link do przebiegu (`?mission=&scene=&ending=`) + karta „cudzy przebieg” | gotowe |
 | Tryb reżysera (przegląd wszystkich scen, podgląd bez zapisu, powrót) | gotowy |
+| Dziennik sprawy do druku / PDF (`printSheet` + `print.css`) | gotowy |
+| Link do jednej sceny (`?view=preview`) + kopiowanie z przeglądarki scen | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
 | Dostępność: `inert` tła, pułapka fokusu, powrót fokusu | gotowe |
