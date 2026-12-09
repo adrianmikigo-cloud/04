@@ -12,6 +12,7 @@ pory wykrywaliśmy dopiero po deployu (albo wcale):
   5. budżet     — szacowany rozmiar artefaktu Pages (limit 1 GiB)
   6. sieroty    — opublikowane strony, do których nikt nie linkuje
   7. styl domu  — ARCANE OIL (W-06): wzorzec, wpis w `styles`, dokument
+  8. kadry webp — każdy kadr z shots.json ma plik, który strona naprawdę ładuje
 
     python3 tools/check_site.py            # pełny raport
     python3 tools/check_site.py --quiet    # tylko problemy
@@ -48,6 +49,18 @@ def _read_json(rel, default=None):
             return json.load(fh)
     except FileNotFoundError:
         return default
+
+
+def check_shots_media(report):
+    """Czy każdy kadr z shots.json ma plik webp, który strona faktycznie ładuje."""
+    data = _read_json("assets/data/shots.json", {}) or {}
+    broken = []
+    for s in data.get("shots", []):
+        webp = s.get("webp") or ""
+        if not webp or not os.path.exists(_p(webp)):
+            broken.append(f"kadr {s.get('n')} ({s.get('id')}): brak {webp or 'webp'}")
+    report.check("kadry webp", len(data.get("shots", [])), broken,
+                 "kadrów bez pliku webp — strona keyframes/ pokaże pustą klatkę")
 
 
 def check_style_lock(report):
@@ -362,6 +375,7 @@ def main():
         check_budget(report, keep)
     check_orphans(report)
     check_style_lock(report)
+    check_shots_media(report)
 
     if args.json:
         print(json.dumps({
