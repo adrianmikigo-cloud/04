@@ -271,19 +271,26 @@ Zasady:
 | 4 | Google Flow: prompt, klip, status generowania | prompt istnieje w `PROMPTY.md §B5`; integracja UI nie ruszona |
 | 5 | trasy i CINEMATIC TOUR | **działa**: 3 trasy, przystanki, ruch kamery, auto-odtwarzanie |
 | 6 | Game World i Book | dane gotowe (kategoria `fiction`), moduły do zbudowania |
-| 7 | panel administracyjny | do zrobienia; patrz niżej |
-| 8 | optymalizacja, portfolio, publikacja | publikacja działa; panel admina i pełna galeria — dalej |
+| 7 | panel administracyjny | **gotowe**: `admin.html` — edycja, walidacja, eksport/import JSON |
+| 8 | optymalizacja, portfolio, publikacja | publikacja i panel admina działają; pełna galeria — dalej |
 
-### Panel administracyjny (plan, Faza 7)
+### Panel administracyjny (Faza 7 — gotowe)
 
-Bez backendu: edycja w `localStorage` jako **nakładka** na `locations.json`
-(`warsaw-map.edits.v1`), z eksportem/imprezem JSON do pobrania. Dzięki temu:
+`warsaw-map/admin.html` + `js/admin.js` + `css/admin.css`. Bez backendu: edycja zapisuje
+się w `localStorage` jako **nakładka** na `locations.json` (`warsaw-map.edits.v1`), a atlas
+stosuje ją przy każdym starcie (`WM.store.applyEdits`). Dzięki temu:
 
-- zmiany działają na GitHub Pages (nie ma serwera),
+- zmiany działają na GitHub Pages (nie ma serwera) i widać je od razu na mapie,
 - pliki w repo pozostają źródłem prawdy,
 - `check_warsaw_map.py` można uruchomić na wyeksportowanym pliku przed commitem.
 
 Struktura nakładki: `{ "locations": { "<id>": { …nadpisane pola… } }, "order": ["…"] }`.
+
+Funkcje: lista 47 miejsc z wyszukiwarką i filtrami (wszystkie / zmienione / fikcja),
+kolejność ▲ ▼, edytor pól kontraktu, walidacja tym samym `validateLocation` co atlas
+(złe współrzędne blokują zapis), cofnięcie pojedynczego miejsca, eksport JSON
+(`warsaw-map.edits.v1.json`), import z walidacją i reset nakładki. Test:
+`node tests/warsaw-map-admin.mjs`.
 
 ---
 

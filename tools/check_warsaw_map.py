@@ -200,6 +200,21 @@ def check_entry(report) -> None:
     report.check("warsaw-map wejście", 1, [], "index.html kompletny")
 
 
+def check_admin(report) -> None:
+    page = os.path.join(APP, "admin.html")
+    if not os.path.exists(page):
+        report.error("warsaw-map/admin.html — brak panelu administracyjnego")
+        return
+    html = open(page, encoding="utf-8").read()
+    for needle in ["js/store.js", "js/admin.js", "css/tokens.css", "css/admin.css", 'id="adminForm"']:
+        if needle not in html:
+            report.error(f"admin.html nie zawiera {needle}")
+    for path in ["js/admin.js", "css/admin.css"]:
+        if not os.path.exists(os.path.join(APP, path)):
+            report.error(f"brak pliku {path}")
+    report.check("warsaw-map admin", 1, [], "panel administracyjny kompletny")
+
+
 class Report:
     def __init__(self) -> None:
         self.errors: list[str] = []
@@ -226,6 +241,7 @@ def main() -> int:
     check_geojson(rep)
     check_river(rep)
     check_entry(rep)
+    check_admin(rep)
 
     if args.json:
         print(json.dumps({"ok": not rep.errors, "errors": rep.errors,

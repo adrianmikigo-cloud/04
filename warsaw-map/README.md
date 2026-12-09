@@ -21,6 +21,9 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 - **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
   czasem postoju i opisem ruchu kamery. Selektor trasy w narzędziach mapy działa
   w każdym układzie, nie tylko w panelu sterowania.
+- **Panel administracyjny** (`admin.html`) — edycja 47 miejsc bez backendu: nakładka w
+  `localStorage` (`warsaw-map.edits.v1`) stosowana od razu przez atlas, walidacja tym samym
+  kontraktem, cofnięcie zmian, eksport/import JSON i zmiana kolejności miejsc.
 - **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
   przystanków, napisy zmieniają się automatycznie, można pauzować i ręcznie przechodzić.
 - **8 układów i 8 motywów** — przełączniki w pasku górnym, zapamiętywane w przeglądarce.
@@ -33,7 +36,8 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 
 ### Co jest celowo poza zakresem tej wersji
 
-Panel administracyjny, pełna galeria multimedialna i edytor scen (Fazy 7–8).
+Edytor scen (Faza 3) i pełna galeria multimedialna (Faza 8). Panel administracyjny
+(`admin.html`) jest gotowy — patrz niżej.
 Karty pokazują prawdziwy stan danych — jeśli miejsce nie ma zdjęcia, widać glif kategorii,
 a nie atrapę.
 
@@ -153,7 +157,8 @@ mapa otwiera się normalnie.
 ## Rozwój
 
 Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): system KEYFRAME / SHOT /
-ACTION (Faza 3), Google Flow (Faza 4), Game World i Book (Faza 6), panel administracyjny (Faza 7).
+ACTION (Faza 3), Google Flow (Faza 4) i Game World / Book (Faza 6). Panel administracyjny
+(Faza 7) jest gotowy: [`admin.html`](admin.html).
 
 Licencja mapy: zdjęcia lotnicze © Esri, Maxar, Earthstar Geographics, GIS User Community;
 kafelki alternatywne © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
