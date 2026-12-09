@@ -9,3 +9,18 @@ tools/__pycache__/
 
 # local scratch (never part of the build)
 .cache/
+
+# ── render outputs ───────────────────────────────────────────────────────────
+# Renders are deliverables, not source: they belong in Releases. Keeping them out
+# of the index stops the repository from doubling every time a shot is re-cut.
+# Files already in history are untouched — removing those is a rewrite, which is a
+# separate, explicit decision (see docs/REPO_WEIGHT.md).
+ANIMATION_TEST/**/05_RENDER/
+ANIMATION_TEST/05_RENDER/
+**/*_silent.mp4
+
+# Full-resolution masters. The site loads webp versions from assets/img-webp/,
+# so these are archive material too — uncomment *after* approving an untracking
+# commit, never on their own.
+# assets/img/
+# wallpapers_arcane_oil/

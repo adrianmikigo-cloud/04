@@ -42,6 +42,10 @@ jobs:
       - name: Unit tests and every cinematic suite
         run: node tests/run-all.mjs
 
+      - name: Repository weight guard
+        # A committed 200 MB render is invisible until someone tries to clone. Fail first.
+        run: node tools/check_repo_weight.mjs
+
       - name: Offline shell stays honest
         # The service worker precaches whatever it lists; if a face, a stylesheet or an
         # engine is missing there, the offline test fails above. This step only keeps
