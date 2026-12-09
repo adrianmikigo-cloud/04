@@ -162,6 +162,29 @@ def check_geojson(report) -> None:
         report.error(f"granice: geometrie inne niż Polygon/MultiPolygon: {bad[:4]}")
 
 
+def check_river(report) -> None:
+    """Wisła — drugi element podkładu offline (Natural Earth, domena publiczna)."""
+    path = os.path.join(DATA, "wisla.geojson")
+    if not os.path.exists(path):
+        report.error("data/wisla.geojson — brak; podkład offline bez rzeki")
+        return
+    with open(path, encoding="utf-8") as fh:
+        gj = json.load(fh)
+    feats = gj.get("features", [])
+    bad = [f for f in feats if f.get("geometry", {}).get("type") not in ("LineString", "MultiLineString")]
+    if bad:
+        report.error(f"wisla: geometrie inne niż linie: {len(bad)}")
+    pts = [p for f in feats for p in f["geometry"]["coordinates"]]
+    if not pts:
+        report.error("wisla: brak współrzędnych")
+    else:
+        lons = [p[0] for p in pts]
+        lats = [p[1] for p in pts]
+        if not (20.7 < min(lons) and max(lons) < 21.4 and 52.0 < min(lats) and max(lats) < 52.45):
+            report.error("wisla: współrzędne poza obwiednią Warszawy")
+    report.check("Wisła", len(feats), [], "segmentów rzeki")
+
+
 def check_entry(report) -> None:
     index = os.path.join(APP, "index.html")
     if not os.path.exists(index):
@@ -201,6 +224,7 @@ def main() -> int:
     check_styles(rep)
     check_media(rep)
     check_geojson(rep)
+    check_river(rep)
     check_entry(rep)
 
     if args.json:
