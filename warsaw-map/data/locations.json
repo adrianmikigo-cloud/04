@@ -1776,15 +1776,15 @@
       "category": "parks",
       "address_pl": "Rejon: Las Bielański, Warszawa",
       "district": "Bielany",
-      "lat": 52.291,
-      "lng": 20.976,
+      "lat": 52.28929,
+      "lng": 20.966716,
       "precision": "approx",
       "image": null,
       "summary_pl": "Rezerwat leśny na skarpie wiślanej.",
       "history_pl": [
         "Rezerwat chroni fragment dawnej Puszczy Mazowieckiej."
       ],
-      "architecture_pl": "Leśne ścieżki i naturalna skarpa wiślana.",
+      "architecture_pl": "Leśne ścieżki i naturalna skarpa wiślana. W rezerwacie poruszaj się po wyznaczonych szlakach.",
       "production": {
         "scenes": [],
         "characters": [],
@@ -1792,8 +1792,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://www.lasymiejskie.waw.pl/lasy-miejskie/lasy-warszawy/las-bielany",
+        "https://mazowsze.szlaki.pttk.pl/337-pttk-mazowsze-rezerwat-las-bielanski"
       ]
     },
     {
@@ -1803,8 +1803,8 @@
       "category": "parks",
       "address_pl": "Rejon: Park Bródnowski, Warszawa",
       "district": "Targówek",
-      "lat": 52.284,
-      "lng": 21.039,
+      "lat": 52.290556,
+      "lng": 21.036389,
       "precision": "approx",
       "image": null,
       "summary_pl": "Park miejski na Bródnie, z przestrzenią rekreacyjną i dziełami sztuki.",
@@ -1819,8 +1819,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://artmuseum.pl/park-rzezby-na-brodnie",
+        "https://pl.wikipedia.org/wiki/Park_Br%C3%B3dnowski_w_Warszawie"
       ]
     },
     {
@@ -1828,10 +1828,10 @@
       "name_pl": "Akademia Sztuki Wojennej",
       "name": "War Studies University",
       "category": "history",
-      "address_pl": "Rejon: Akademia Sztuki Wojennej, Warszawa",
+      "address_pl": "al. gen. Antoniego Chruściela „Montera” 103, Warszawa",
       "district": "Rembertów",
-      "lat": 52.259,
-      "lng": 21.168,
+      "lat": 52.268611,
+      "lng": 21.174722,
       "precision": "approx",
       "image": null,
       "summary_pl": "Kampus wojskowej uczelni w Rembertowie.",
@@ -1846,8 +1846,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://www.wojsko-polskie.pl/aszwoj/wydzial-wojskowy-kontakt/",
+        "https://pl.wikipedia.org/wiki/Akademia_Sztuki_Wojennej"
       ]
     },
     {
@@ -1855,13 +1855,13 @@
       "name_pl": "Stacja Warszawa Falenica",
       "name": "Warszawa Falenica railway station",
       "category": "transport",
-      "address_pl": "Rejon: Stacja Warszawa Falenica, Warszawa",
+      "address_pl": "ul. Patriotów 40, Warszawa",
       "district": "Wawer",
-      "lat": 52.169,
-      "lng": 21.218,
+      "lat": 52.1620569,
+      "lng": 21.2108664,
       "precision": "approx",
       "image": null,
-      "summary_pl": "Przystanek kolejowy w Falenicy, na linii otwockiej.",
+      "summary_pl": "Stacja kolejowa w Falenicy, na linii otwockiej.",
       "history_pl": [
         "Kolej wpłynęła na rozwój miejscowości położonych wzdłuż linii otwockiej."
       ],
@@ -1873,8 +1873,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://portalpasazera.pl/KatalogStacji?stacja=warszawa+falenica",
+        "https://pl.m.wikipedia.org/wiki/Warszawa_Falenica"
       ]
     },
     {
@@ -1884,13 +1884,13 @@
       "category": "parks",
       "address_pl": "Rejon: Park Czechowicki, Warszawa",
       "district": "Ursus",
-      "lat": 52.194,
-      "lng": 20.892,
+      "lat": 52.19208,
+      "lng": 20.88443,
       "precision": "approx",
       "image": null,
       "summary_pl": "Park w Ursusie, w pobliżu dawnej osady Czechowice.",
       "history_pl": [
-        "Nazwa nawiązuje do Czechowic, części dzisiejszego Ursusa."
+        "Park znajduje się między ulicami Spisaka, Żurawicką, Malinową i Drzymały."
       ],
       "architecture_pl": "Teren zieleni z alejkami spacerowymi.",
       "production": {
@@ -1900,8 +1900,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://ursus.um.warszawa.pl/parki1",
+        "https://hymek.pl/podroze-i-wycieczki/na-ludowa-nute-czyli-rodzinny-dzien-dziecka-w-parku-czechowickim/"
       ]
     },
     {
@@ -1911,8 +1911,8 @@
       "category": "history",
       "address_pl": "Rejon: Fort Bema, Warszawa",
       "district": "Bemowo",
-      "lat": 52.254,
-      "lng": 20.947,
+      "lat": 52.256389,
+      "lng": 20.938889,
       "precision": "approx",
       "image": null,
       "summary_pl": "Dawny fort Twierdzy Warszawa otoczony zielenią.",
@@ -1927,8 +1927,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://zielona.um.warszawa.pl/tereny-zielone/parki/fort-bema",
+        "https://pl.wikipedia.org/wiki/Fort_P_Twierdzy_Warszawa"
       ]
     },
     {
@@ -1938,13 +1938,13 @@
       "category": "river",
       "address_pl": "Rejon: Most Marii Skłodowskiej-Curie, Warszawa",
       "district": "Białołęka",
-      "lat": 52.316,
-      "lng": 20.98,
+      "lat": 52.306778,
+      "lng": 20.951611,
       "precision": "approx",
       "image": null,
       "summary_pl": "Przeprawa przez Wisłę łącząca Białołękę z Bielanami.",
       "history_pl": [
-        "Most otwarto w 2012 roku."
+        "Część drogową otwarto w 2012 roku, a przeprawę tramwajową w 2013 roku."
       ],
       "architecture_pl": "Współczesna przeprawa drogowa z trasą tramwajową.",
       "production": {
@@ -1954,8 +1954,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://mwfc.pl/lokacja/most-polnocny-im-marii-sklodowskiej-curie-w-warszawie/",
+        "https://en.wikipedia.org/wiki/Maria_Sk%C5%82odowska-Curie_Bridge,_Warsaw"
       ]
     },
     {
@@ -1965,13 +1965,13 @@
       "category": "history",
       "address_pl": "Rejon: Filtry Lindleya, Warszawa",
       "district": "Ochota",
-      "lat": 52.223,
-      "lng": 20.987,
+      "lat": 52.22028,
+      "lng": 20.995,
       "precision": "approx",
       "image": null,
       "summary_pl": "Zabytkowy kompleks Stacji Filtrów warszawskich wodociągów.",
       "history_pl": [
-        "Warszawskie wodociągi zaprojektowane przez Williama Lindleya uruchomiono w XIX wieku."
+        "Pierwsze filtry uruchomiono w 1886 roku. Projekt wodociągów przygotował William Lindley; budową kierował jego syn William Heerlein Lindley."
       ],
       "architecture_pl": "Ceglany kompleks infrastruktury wodociągowej; dostęp do obiektu jest ograniczony.",
       "production": {
@@ -1981,8 +1981,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://um.warszawa.pl/-/warszawskie-filtry-pomnikiem-historii",
+        "https://en.wikipedia.org/wiki/Filter_Plant_Complex"
       ]
     },
     {
@@ -1992,8 +1992,8 @@
       "category": "transport",
       "address_pl": "Rejon: Stacja Warszawa Wesoła, Warszawa",
       "district": "Wesoła",
-      "lat": 52.254,
-      "lng": 21.225,
+      "lat": 52.2539683,
+      "lng": 21.2261019,
       "precision": "approx",
       "image": null,
       "summary_pl": "Przystanek kolejowy w centrum Wesołej.",
@@ -2008,8 +2008,8 @@
       },
       "related": [],
       "sources": [
-        "OpenStreetMap (lokalizacja orientacyjna)",
-        "Wikipedia (informacje ogólne)"
+        "https://portalpasazera.pl/KatalogStacji?stacja=WARSZAWA+WESO%C5%81A",
+        "https://pl.wikipedia.org/wiki/Warszawa_Weso%C5%82a_(przystanek_kolejowy)"
       ]
     }
   ]

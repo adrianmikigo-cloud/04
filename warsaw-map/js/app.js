@@ -11,6 +11,16 @@
   const esc = (s) => String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+  // Stare rekordy mają etykiety tekstowe; linkujemy tylko jawne adresy HTTPS.
+  function sourceHTML(source) {
+    const value = String(source || "");
+    try {
+      const url = new URL(value);
+      if (url.protocol === "https:") return '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">' + esc(url.hostname) + ' ↗</a>';
+    } catch (e) { /* etykieta źródła bez adresu */ }
+    return esc(value);
+  }
+
   const LAYOUTS = [
     { id: "map-full", label: "MAP", name: "Cinematic Fullscreen Map", name_pl: "Pełnoekranowa mapa" },
     { id: "atlas", label: "ATL", name: "Dark Editorial Atlas", name_pl: "Edytorialny atlas" },
@@ -338,7 +348,7 @@
         '<h3>Warszawa w czasie</h3><p class="muted">Historia powyżej opisuje to miejsce; obecny podkład nie jest mapą historyczną. Zobacz artystyczne rekonstrukcje w <a href="../city-reborn/">CITY REBORN</a>.</p>' +
         '<section class="flow-prompt" aria-label="Prompt do Flow"><h3>Prompt do Flow / Veo</h3><p class="muted">Szkic do skopiowania — generowanie klipu odbywa się poza atlasem.</p><textarea aria-label="Prompt do Flow" rows="7" readonly></textarea><button class="btn" type="button" data-act="copy-prompt">Kopiuj prompt</button> <a href="../flow/">Otwórz FLOW →</a></section>' +
         (related ? '<h3>Powiązane miejsca</h3><div class="chips">' + related + "</div>" : "") +
-        '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map((s) => esc(s)).join(" · ") + "</p>" +
+        '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map(sourceHTML).join(" · ") + "</p>" +
       "</div>" +
       '<div class="detail-actions">' +
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
