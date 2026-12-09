@@ -423,6 +423,16 @@
       return r ? '<a href="#" data-related="' + r.id + '">' + esc(r.name_pl) + "</a>" : "";
     }).join("");
 
+    const placeRoutes = WM.store.db.routes.filter((r) => r.stops.some((s) => s.locationId === l.id));
+    const routesHTML = placeRoutes.length ? placeRoutes.map((r) => {
+      const stopIndex = r.stops.findIndex((s) => s.locationId === l.id);
+      const hasFiction = r.stops.some((s) => { const place = WM.store.byId(s.locationId); return place && place.precision === "fiction"; });
+      return '<li class="place-route"><div><b>' + esc(r.name_pl) + '</b><small>Przystanek ' + (stopIndex + 1) + ' / ' + r.stops.length +
+        (hasFiction ? ' · zawiera fikcję' : '') + '</small></div><div class="place-route-actions">' +
+        '<button class="btn" type="button" data-place-route-map="' + esc(r.id) + '">Pokaż trasę</button>' +
+        '<button class="btn" type="button" data-place-route-tour="' + esc(r.id) + '">Cinematic Tour</button></div></li>';
+    }).join("") : '';
+
     detail.innerHTML =
       '<div class="detail-hero">' + hero + '<div class="veil"></div>' +
         '<div class="badge"><span>' + esc(cat.name_pl || "") + "</span>" +
@@ -445,6 +455,9 @@
         "<h3>Historia</h3><ul>" + (l.history_pl || []).map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul>" +
         "<h3>Architektura</h3><p>" + esc(l.architecture_pl) + "</p>" +
         prodHTML +
+        '<section class="place-routes" aria-label="Trasy z tym miejscem"><h3>Trasy z tym miejscem</h3>' +
+          (routesHTML ? '<p class="muted">Gotowe trasy atlasu. Linie na mapie nie wyznaczają drogi.</p><ul>' + routesHTML + '</ul>' : '<p class="muted">To miejsce nie występuje w gotowych trasach atlasu. Możesz dodać je do własnej trasy.</p>') +
+        '</section>' +
         '<h3>Warszawa w czasie</h3><p class="muted">Historia powyżej opisuje to miejsce; obecny podkład nie jest mapą historyczną. Zobacz artystyczne rekonstrukcje w <a href="../city-reborn/">CITY REBORN</a>.</p>' +
         '<section class="flow-prompt" aria-label="Prompt do Flow"><h3>Prompt do Flow / Veo</h3><p class="muted">Szkic do skopiowania — generowanie klipu odbywa się poza atlasem.</p><textarea aria-label="Prompt do Flow" rows="7" readonly></textarea><button class="btn" type="button" data-act="copy-prompt">Kopiuj prompt</button> <a href="../flow/">Otwórz FLOW →</a></section>' +
         (related ? '<h3>Powiązane miejsca</h3><div class="chips">' + related + "</div>" : "") +
@@ -476,6 +489,16 @@
 
     detail.classList.add("is-open");
     detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+    $$("[data-place-route-map]", detail).forEach((button) => button.addEventListener("click", () => {
+      const select = $("#routeSel");
+      if (!select || !WM.store.db.routes.some((r) => r.id === button.dataset.placeRouteMap)) return;
+      select.value = button.dataset.placeRouteMap;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      closeDetail();
+      if (select.focus) select.focus();
+    }));
+    $$("[data-place-route-tour]", detail).forEach((button) => button.addEventListener("click", () => startTour(button.dataset.placeRouteTour)));
+
     detail.querySelector('[data-act="add-route"]').addEventListener("click", () => {
       if (state.customRoute.includes(l.id)) { toast("To miejsce jest już na trasie"); return; }
       state.customRoute.push(l.id);
@@ -1112,7 +1135,7 @@
           $("#routeInfoTitle").textContent = r.name_pl;
           $("#routeInfoTheme").textContent = r.theme_pl;
         }
-        if (state.selected) openLocation(state.selected, { focus: false });
+        if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
         if (!r) { map && map.clearRoute(); return; }
         map && map.showRoute(r);
         toast("Trasa: " + r.name_pl);

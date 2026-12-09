@@ -198,3 +198,5 @@ Po dodaniu co najmniej dwóch miejsc w panelu „Moja trasa” wybierz „Cinema
 ### Trasy tematyczne
 
 „Nad Wisłą: dwa brzegi” i „Praga: świat bohaterów” to wirtualne prezentacje punktów atlasu. Ich opisy wyświetlają się po wybraniu trasy na mapie; dostępne są także w CINEMATIC TOUR. Trasa praska miesza miejsca rzeczywiste i fikcyjne, które są oznaczone na przystankach. Linie nie są wyznaczoną drogą, a czas w danych ma charakter orientacyjny.
+
+Na karcie miejsca sekcja „Trasy z tym miejscem” pokazuje gotowe trasy atlasu, numer przystanku oraz informację, czy trasa zawiera fikcję. Można pokazać trasę na mapie albo uruchomić Cinematic Tour. Własne trasy zapisane w przeglądarce nie są tu wyliczane.
