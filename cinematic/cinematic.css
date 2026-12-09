@@ -149,3 +149,49 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 @media (max-height:760px) { .scene-archive img { width:76px;height:50px } .scene-archive { margin-top:11px;padding-top:10px } .scene-archive span { font-size:10px } }
 @media (max-height:620px) { .scene-archive { display:none } }
 @media (max-width:720px) { .scene-archive img { width:68px;height:44px } .scene-archive a { display:none } .clue-photo img { width:84px;height:54px } .city-shot img { width:76px;height:50px } }
+
+/* ── Film pack: letterbox, chapter cards, end credits ─────────────────────── */
+.story-screen { --bar: 0px }
+.letterbox { position:absolute;z-index:6;left:0;right:0;height:0;background:#04060a;pointer-events:none;transition:height .55s cubic-bezier(.2,.8,.2,1) }
+.letterbox-top { top:0 } .letterbox-bottom { bottom:0 }
+.story-screen.is-cinema { --bar: clamp(26px,6.4vh,68px) }
+.story-screen.is-cinema .letterbox { height:var(--bar) }
+.story-screen.is-cinema .top-hud { padding-top:calc(var(--bar) + clamp(10px,2vw,24px)) }
+.story-screen.is-cinema .narrative { bottom:calc(var(--bar) + clamp(18px,5vh,58px)) }
+.story-screen.is-cinema .scene-caption { top:calc(21% + var(--bar)) }
+.story-screen.is-cinema .inspect-button { top:calc(53% + var(--bar) / 2) }
+.story-screen.is-cinema .scene-grain { opacity:.13 }
+.story-screen.is-cinema .scene-image.is-active { filter:brightness(.76) saturate(.94) contrast(1.04) }
+.reduced-motion .letterbox { transition:none }
+
+.chapter-card { position:absolute;z-index:13;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,rgba(7,10,16,.9),rgba(3,5,9,.975));backdrop-filter:blur(7px);animation:caption-in .65s cubic-bezier(.2,.8,.2,1) both;cursor:pointer }
+.chapter-card-inner { width:min(580px,84vw);text-align:center;padding:0 12px }
+.chapter-card .eyebrow { margin:0 0 16px;color:var(--accent);font-size:9px }
+.chapter-card h2 { margin:0;color:var(--paper);font:500 clamp(38px,6.2vw,76px)/.96 var(--serif);letter-spacing:-.025em }
+.chapter-card-rule { width:72px;height:1px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--accent),transparent) }
+.chapter-card-copy { margin:0;color:#e9dfc9;font:italic 500 clamp(17px,2vw,22px)/1.4 var(--serif) }
+.chapter-card-meta { margin:16px 0 0;color:#cfc3ab8f;font:8px/1.8 var(--mono);letter-spacing:.2em;text-transform:uppercase }
+.chapter-card .text-control { margin-top:24px;color:#cdbfa5a8 }
+
+.credits-screen { position:absolute;z-index:14;inset:0;overflow:hidden;background:#04060a;color:#efe8d8 }
+.credits-video { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;filter:brightness(.45) saturate(.72) }
+.credits-veil { position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,5,9,.97),rgba(3,5,9,.6) 46%,rgba(3,5,9,.97)) }
+.credits-scroll { position:absolute;inset:0;overflow:auto;padding:0 6vw 120px }
+.credits-inner { width:min(720px,88vw);margin:0 auto;padding-top:16vh;text-align:left }
+.credits-inner.is-rolling { animation:credits-roll 52s linear both }
+.credits-scroll:hover .credits-inner, .credits-scroll:focus-within .credits-inner { animation-play-state:paused }
+.credits-brand { margin:0;color:var(--accent);font:400 10px var(--mono);letter-spacing:.42em;text-transform:uppercase }
+.credits-work { margin:14px 0 0;color:var(--paper);font:500 clamp(38px,6.4vw,78px)/.94 var(--serif);letter-spacing:-.03em }
+.credits-sub { margin:16px 0 0;color:#cbbfa7a8;font:9px var(--mono);letter-spacing:.22em;text-transform:uppercase }
+.credits-section { margin:46px 0 0 }
+.credits-section h3 { margin:0 0 14px;color:var(--accent);font:400 8px var(--mono);letter-spacing:.26em;text-transform:uppercase }
+.credits-line { display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin:0;padding:7px 0;border-bottom:1px solid rgba(242,237,223,.08);font:400 12px/1.5 var(--sans) }
+.credits-line small { flex:none;color:#c8bca5a3;font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase }
+.credits-line b { color:#f2ebdb;text-align:right;font-weight:500 }
+.credits-ending { max-width:640px;margin:52px 0 0;color:#f7edd9;font:italic 500 clamp(19px,2.2vw,26px)/1.45 var(--serif) }
+.credits-thanks { margin:26px 0 0;color:#d9cdb5a8;font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase }
+.credits-actions { position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;z-index:2 }
+@keyframes credits-roll { from { transform:translateY(28vh) } to { transform:translateY(calc(-100% - 6vh)) } }
+@media (prefers-reduced-motion: reduce) { .credits-inner.is-rolling { animation:none } }
+@media (max-width:720px) { .story-screen.is-cinema { --bar:22px } .chapter-card h2 { font-size:clamp(30px,9vw,44px) } .chapter-card-rule { margin:18px auto } .credits-inner { padding-top:10vh } .credits-work { font-size:clamp(30px,9vw,48px) } .credits-line b { text-align:left } }
+@media (max-height:700px) { .story-screen.is-cinema { --bar:20px } .chapter-card-rule { margin:14px auto } .chapter-card .text-control { margin-top:14px } }

@@ -97,8 +97,10 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 
 ## Roadmapa multimediów (kolejność wg stosunku efektu do pracy)
 
-1. **Pakiet filmowy** — beaty FMV na przejściach misji (slot `video` już istnieje), karty
-   rozdziałów, napisy końcowe ze statystykami przebiegu, opcjonalny tryb kinowy (letterbox + ziarno).
+1. **Pakiet filmowy** — ✅ gotowy: tryb kinowy (letterbox + mocniejsze ziarno), karty rozdziałów
+   przy wejściu w misję, napisy końcowe liczone z zapisu, klipy w scenach tunelu i finału.
+   Świadomie poza pakietem: dwa masters (24 MB i 22 MB) oraz materiały robocze (logo sting,
+   keyframe cinema) — scena nigdy nie ładuje klipu cięższego niż 8 MB.
 2. **ScoreEngine + SFX bus** — 3–4 stem'y muzyki crossfadowane wg napięcia (dowody, relacje, finał),
    stingle wyborów i dowodów, ambience per lokacja, ducking pod narracją.
 3. **Trailer Twojego przebiegu** — z `history` wyborów budowany 20-sekundowy montaż (ffmpeg w `tools/`),
@@ -122,6 +124,9 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Zdjęcia z archiwum miasta w scenie, karcie miejsca i wskazówce | gotowe |
 | Atlas: mapa 6 miejsc + karta miejsca + kadry misji | gotowy |
 | Animacja tekstu (słowo po słowie, skip, reduced motion) | gotowa |
-| Wideo w scenach | 1 scena z 32 dostępnych klipów |
+| Wideo w scenach | 3 sceny + karta końcowa (4 z 8 klipów aktu I; masters 24/22 MB poza pakietem) |
+| Tryb kinowy (letterbox, ziarno, przełącznik w ustawieniach) | gotowy |
+| Karty rozdziałów przy wejściu w misję | gotowe |
+| Napisy końcowe ze statystykami przebiegu | gotowe (liczone z zapisu, bez wymyślonych liczb) |
 | Dynamiczna muzyka / SFX | gotowe: tło per akt, stingle, dwuwarstwowa muzyka z miksem |
 | Trailer przebiegu, galeria zakończeń | brak |

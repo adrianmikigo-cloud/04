@@ -18,6 +18,7 @@ import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
 import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
+import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -583,3 +584,81 @@ test('the archive photograph is credited as the archive, never as the scene', ()
   // The clue notice keeps its own node: the slider engine may write its errors.
   assert.match(app, /status: el\.mediaNotice/, 'media errors must not overwrite the clue card');
 });
+
+
+// ── Film pack: the credits repeat the run, they do not invent it ───────────
+
+test('a finished run gets credits made only of what really happened', () => {
+  const state = {
+    ...createInitialState(),
+    missionId: 'dawn',
+    completedMissions: ['prologue', 'archive', 'cipher'],
+    choices: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+    clues: ['trop 1', 'trop 2'],
+    flags: { route: 'archive', cipher_solved: true, cipher_method: 'deduced', deduction_timing: true, final_choice: 'shared' },
+    relationships: { zosia: 2, kuba: 0, antek: 1, nina: 3, mila: 0, halina: 1 },
+  };
+  const credits = buildCredits(world, state);
+  assert.deepEqual(credits.stats, {
+    missions: 3, totalMissions: 5, choices: 3, clues: 2,
+    // one optional objective is already satisfied by the crafted state
+    deductions: 1, totalDeductions: world.deductions.length, optional: 1,
+    bonds: ['Zosia', 'Nina'],
+  });
+  const lines = Object.fromEntries(credits.sections[0].lines);
+  assert.equal(lines.MISJE, '3 / 5');
+  assert.equal(lines.DECYZJE, '3');
+  assert.equal(lines.TROPY, '2');
+  assert.equal(lines.DEDUKCJE, `1 / ${world.deductions.length}`);
+  assert.equal(lines.TRASA, 'archiwum');
+  assert.equal(lines.SZYFR, '3–2–4 — odczytany z rytmu i zegara');
+  assert.equal(lines.ZAUFANIE, 'Zosia · Nina');
+  assert.equal(credits.ending.line, endingLine('shared'));
+  assert.equal(credits.ending.label, 'mapa opublikowana');
+  const text = creditsText(credits);
+  for (const line of ['FIVE VOICES', 'Ulica Pięciu Głosów', 'TWÓJ PRZEBIEG', 'GŁOSY', 'ŹRÓDŁA', endingLine('shared')]) {
+    assert.ok(text.includes(line), `credits miss ${line}`);
+  }
+});
+
+test('credits never promise an ending the player did not reach', () => {
+  const empty = buildCredits(world, createInitialState());
+  assert.equal(empty.ending.line, ENDING_DEFAULT);
+  assert.equal(empty.ending.label, 'decyzja własna');
+  assert.equal(empty.stats.missions, 0);
+  assert.equal(empty.stats.choices, 0);
+  assert.match(empty.sections[0].lines.find(([label]) => label === 'ZAUFANIE')[1], /żadna relacja/);
+  assert.equal(endingLine('archive-record'), ENDING_TEXT_ARCHIVE);
+  assert.equal(finalChoiceLabel('nonsense'), 'decyzja własna');
+  assert.equal(cipherLine({}), 'własna droga — rytm nie został powtórzony');
+  assert.equal(cipherLine({ cipher_solved: true }), '3–2–4 — powtórzony z kasety Niny');
+  assert.equal(routeLine({ route: 'depot' }), 'zajezdnia');
+  assert.equal(routeLine({}), 'droga wspólna');
+});
+
+test('the cast is listed in the order the story gives it a voice', () => {
+  const names = castInOrder(world);
+  assert.deepEqual(names, ['Zosia', 'Antek', 'Nina', 'Halina', 'Kuba', 'Mila']);
+  const credits = buildCredits(world, createInitialState());
+  const voices = credits.sections.find(section => section.key === 'cast');
+  assert.deepEqual(voices.lines.map(([name]) => name), names);
+});
+
+test('the film pack uses only clips light enough to ride on a scene', () => {
+  const oversized = [];
+  const check = clip => {
+    const file = path.join('assets/media/acts', clip);
+    assert.ok(fs.existsSync(file), `missing clip ${clip}`);
+    const mb = fs.statSync(file).size / (1024 * 1024);
+    if (mb > 8) oversized.push(`${clip} (${mb.toFixed(1)} MB)`);
+  };
+  for (const mission of Object.values(world.missions)) for (const scene of mission.scenes) if (scene.video) check(scene.video);
+  assert.ok(world.film?.creditsVideo, 'the credits need their own clip');
+  check(world.film.creditsVideo);
+  assert.deepEqual(oversized, [], 'no scene may preload a master heavier than 8 MB');
+  const clips = Object.values(world.missions).flatMap(mission => mission.scenes.map(scene => scene.video).filter(Boolean));
+  assert.equal(new Set(clips).size, clips.length, 'two scenes must not share one clip by accident');
+  assert.ok(clips.length >= 3, `only ${clips.length} scenes carry a clip`);
+});
+
+const ENDING_TEXT_ARCHIVE = 'Halina zaufała wam na tyle, by wspólnie ujawnić oryginalny rejestr. Ulica nie może już zniknąć z oficjalnej mapy.';

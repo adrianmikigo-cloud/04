@@ -1,0 +1,129 @@
+// The ending screen and the credits, booted from a real save file.
+//
+// jsdom has no endings of its own, so the test writes the save a finished run
+// would leave behind and then lets the real app read it — no mocked UI.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { JSDOM } from 'jsdom';
+
+const html = fs.readFileSync(path.join('cinematic', 'index.html'), 'utf8');
+const dom = new JSDOM(html, { url: 'http://localhost/cinematic/', pretendToBeVisual: true });
+const { window } = dom;
+
+globalThis.window = window;
+globalThis.document = window.document;
+globalThis.localStorage = window.localStorage;
+globalThis.HTMLElement = window.HTMLElement;
+globalThis.Element = window.Element;
+globalThis.Node = window.Node;
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+globalThis.innerWidth = 1440;
+globalThis.innerHeight = 900;
+globalThis.requestAnimationFrame = callback => setTimeout(callback, 0);
+globalThis.Image = class {
+  constructor() { this.complete = false; this.naturalWidth = 0; }
+  set src(value) { this._src = value; }
+  get src() { return this._src; }
+};
+
+window.HTMLMediaElement.prototype.play = () => Promise.resolve();
+window.HTMLMediaElement.prototype.pause = () => {};
+
+const audioLog = [];
+globalThis.Audio = class {
+  constructor(src = '') { this.src = src; this.paused = true; this.volume = 1; this.loop = false; this.preload = ''; this.currentTime = 0; audioLog.push(this); }
+  play() { this.paused = false; return Promise.resolve(); }
+  pause() { this.paused = true; }
+};
+
+const locations = JSON.parse(fs.readFileSync(path.join('warsaw-map', 'data', 'locations.json'), 'utf8'));
+globalThis.fetch = async url => {
+  if (String(url).includes('locations.json')) return { ok: true, status: 200, json: async () => locations };
+  return { ok: false, status: 404, json: async () => ({}) };
+};
+
+// A run that went through the archive, solved the cipher with a deduction and
+// published the map.
+localStorage.setItem('warsaw-cinematic-story-v1', JSON.stringify({
+  version: 1,
+  missionId: 'dawn',
+  sceneIndex: 1,
+  completedMissions: ['prologue', 'archive', 'cipher'],
+  unlockedMissions: ['prologue', 'archive', 'depot', 'cipher', 'dawn'],
+  flags: {
+    route: 'archive', trusted_halina: true, archive_open: true,
+    cipher_solved: true, cipher_method: 'deduced', deduction_timing: true,
+    final_choice: 'shared', story_complete: true,
+  },
+  choices: [{ id: 'trust-halina' }, { id: 'code-324-deduced' }, { id: 'share-map' }],
+  inventory: ['Mosiężny żeton'],
+  clues: ['Skasowany bilet', 'Nazwa ulicy'],
+  relationships: { zosia: 2, kuba: 0, antek: 1, nina: 3, mila: 0, halina: 2 },
+  missionProgress: {},
+  history: [],
+  preferences: { layout: 'cinema', palette: 'nocturne', captions: true, autoPlay: false, autoSpeed: 11000, reducedMotion: false, sfx: true, music: true, cinema: true },
+}));
+
+const failures = [];
+const check = (name, condition, detail = '') => {
+  if (condition) { console.log(`ok   ${name}`); return; }
+  failures.push(`${name}${detail ? ` — ${detail}` : ''}`);
+  console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`);
+};
+const click = element => element.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+const text = id => document.getElementById(id)?.textContent?.trim() ?? '';
+const linesOf = section => Object.fromEntries(
+  [...document.querySelectorAll(`.credits-section[data-section="${section}"] .credits-line`)]
+    .map(line => [line.querySelector('small')?.textContent?.trim(), line.querySelector('b')?.textContent?.trim()]),
+);
+
+try {
+  await import('../cinematic/js/app.js');
+
+  click(document.getElementById('continueButton'));
+  check('the saved run opens on the final scene', text('sceneTitle') === 'Co zostawimy po sobie?', text('sceneTitle'));
+  check('the ending card is shown', document.getElementById('endingActions').hidden === false);
+
+  const creditsButton = document.getElementById('creditsButton');
+  check('the ending offers end credits', Boolean(creditsButton) && creditsButton.hidden === false);
+
+  click(creditsButton);
+  const screen = document.getElementById('creditsScreen');
+  check('the credits screen opens', screen.hidden === false);
+  check('the credits open as a dialog', screen.getAttribute('role') === 'dialog' && screen.getAttribute('aria-modal') === 'true');
+  check('the credits carry the work title', text('creditsScroll').includes('Ulica Pięciu Głosów'), text('creditsScroll').slice(0, 60));
+  check('the credits carry the brand', text('creditsScroll').includes('FIVE VOICES'));
+
+  const run = linesOf('run');
+  check('the credits count the missions actually finished', run.MISJE === '3 / 5', run.MISJE);
+  check('the credits count the decisions', run.DECYZJE === '3', run.DECYZJE);
+  check('the credits count the clues', run.TROPY === '2', run.TROPY);
+  check('the credits count the deductions', run.DEDUKCJE === '1 / 3', run.DEDUKCJE);
+  check('the credits name the bonds', run.ZAUFANIE === 'Zosia · Nina · Halina', run.ZAUFANIE);
+  check('the credits state the route', run.TRASA === 'archiwum', run.TRASA);
+  check('the credits state how the cipher was solved', String(run.SZYFR).includes('rytmu i zegara'), run.SZYFR);
+
+  const ending = linesOf('ending');
+  check('the credits name the decision', ending.DECYZJA === 'mapa opublikowana', ending.DECYZJA);
+  check('the credits end with the ending the player reached', text('creditsEnding').includes('Oddaliście mapę mieszkańcom'), text('creditsEnding'));
+  check('the credits do not advertise an ending that was not reached', !text('creditsScroll').includes('rejestr Haliny ujawniony'));
+
+  const cast = linesOf('cast');
+  check('the credits give every voice a line', Object.keys(cast).length === 6, String(Object.keys(cast).length));
+  check('the credits credit the city archive', text('creditsScroll').includes('warsaw-map'));
+
+  const video = document.getElementById('creditsVideo');
+  check('the credits roll over a real clip', video.src.includes('endcard') || video.dataset.src?.includes('endcard'), video.src || video.dataset.src || 'no clip');
+  check('the music stops under the credits', audioLog.every(audio => audio.paused === true));
+
+  click(document.getElementById('creditsClose'));
+  check('the credits close back to the ending card', screen.hidden === true);
+  check('the ending card is still there', document.getElementById('endingActions').hidden === false);
+} catch (error) {
+  failures.push(`threw: ${error?.stack || error}`);
+  console.log('FAIL threw', error);
+}
+
+console.log(`\n${failures.length ? `${failures.length} failed` : 'all checks passed'}`);
+process.exit(failures.length ? 1 : 0);
