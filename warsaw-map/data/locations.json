@@ -1768,6 +1768,249 @@
       "sources": [
         "project"
       ]
+    },
+    {
+      "id": "las-bielanski",
+      "name_pl": "Las Bielański",
+      "name": "Bielany Forest",
+      "category": "parks",
+      "address_pl": "Rejon: Las Bielański, Warszawa",
+      "district": "Bielany",
+      "lat": 52.291,
+      "lng": 20.976,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Rezerwat leśny na skarpie wiślanej.",
+      "history_pl": [
+        "Rezerwat chroni fragment dawnej Puszczy Mazowieckiej."
+      ],
+      "architecture_pl": "Leśne ścieżki i naturalna skarpa wiślana.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "brodno-park",
+      "name_pl": "Park Bródnowski",
+      "name": "Bródno Park",
+      "category": "parks",
+      "address_pl": "Rejon: Park Bródnowski, Warszawa",
+      "district": "Targówek",
+      "lat": 52.284,
+      "lng": 21.039,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Park miejski na Bródnie, z przestrzenią rekreacyjną i dziełami sztuki.",
+      "history_pl": [
+        "W parku działa Park Rzeźby na Bródnie."
+      ],
+      "architecture_pl": "Aleje, zieleń i współczesne instalacje plenerowe.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "akademia-sztuki-wojennej",
+      "name_pl": "Akademia Sztuki Wojennej",
+      "name": "War Studies University",
+      "category": "history",
+      "address_pl": "Rejon: Akademia Sztuki Wojennej, Warszawa",
+      "district": "Rembertów",
+      "lat": 52.259,
+      "lng": 21.168,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Kampus wojskowej uczelni w Rembertowie.",
+      "history_pl": [
+        "Rembertów jest związany z historią polskiego szkolnictwa wojskowego."
+      ],
+      "architecture_pl": "Rozległy kampus; dostęp do części terenu może być ograniczony.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "stacja-falenica",
+      "name_pl": "Stacja Warszawa Falenica",
+      "name": "Warszawa Falenica railway station",
+      "category": "transport",
+      "address_pl": "Rejon: Stacja Warszawa Falenica, Warszawa",
+      "district": "Wawer",
+      "lat": 52.169,
+      "lng": 21.218,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Przystanek kolejowy w Falenicy, na linii otwockiej.",
+      "history_pl": [
+        "Kolej wpłynęła na rozwój miejscowości położonych wzdłuż linii otwockiej."
+      ],
+      "architecture_pl": "Perony kolejowe i otaczająca je zabudowa Falenicy.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "park-czechowicki",
+      "name_pl": "Park Czechowicki",
+      "name": "Czechowicki Park",
+      "category": "parks",
+      "address_pl": "Rejon: Park Czechowicki, Warszawa",
+      "district": "Ursus",
+      "lat": 52.194,
+      "lng": 20.892,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Park w Ursusie, w pobliżu dawnej osady Czechowice.",
+      "history_pl": [
+        "Nazwa nawiązuje do Czechowic, części dzisiejszego Ursusa."
+      ],
+      "architecture_pl": "Teren zieleni z alejkami spacerowymi.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "fort-bema",
+      "name_pl": "Fort Bema",
+      "name": "Fort Bema",
+      "category": "history",
+      "address_pl": "Rejon: Fort Bema, Warszawa",
+      "district": "Bemowo",
+      "lat": 52.254,
+      "lng": 20.947,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Dawny fort Twierdzy Warszawa otoczony zielenią.",
+      "history_pl": [
+        "Fort powstał jako element rosyjskiej Twierdzy Warszawa."
+      ],
+      "architecture_pl": "Ceglane fortyfikacje, wały ziemne i fosa.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "most-sklodowskiej-curie",
+      "name_pl": "Most Marii Skłodowskiej-Curie",
+      "name": "Maria Skłodowska-Curie Bridge",
+      "category": "river",
+      "address_pl": "Rejon: Most Marii Skłodowskiej-Curie, Warszawa",
+      "district": "Białołęka",
+      "lat": 52.316,
+      "lng": 20.98,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Przeprawa przez Wisłę łącząca Białołękę z Bielanami.",
+      "history_pl": [
+        "Most otwarto w 2012 roku."
+      ],
+      "architecture_pl": "Współczesna przeprawa drogowa z trasą tramwajową.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "filtry-lindleya",
+      "name_pl": "Filtry Lindleya",
+      "name": "Lindley Filters",
+      "category": "history",
+      "address_pl": "Rejon: Filtry Lindleya, Warszawa",
+      "district": "Ochota",
+      "lat": 52.223,
+      "lng": 20.987,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Zabytkowy kompleks Stacji Filtrów warszawskich wodociągów.",
+      "history_pl": [
+        "Warszawskie wodociągi zaprojektowane przez Williama Lindleya uruchomiono w XIX wieku."
+      ],
+      "architecture_pl": "Ceglany kompleks infrastruktury wodociągowej; dostęp do obiektu jest ograniczony.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
+    },
+    {
+      "id": "wesola-stacja",
+      "name_pl": "Stacja Warszawa Wesoła",
+      "name": "Warszawa Wesoła railway station",
+      "category": "transport",
+      "address_pl": "Rejon: Stacja Warszawa Wesoła, Warszawa",
+      "district": "Wesoła",
+      "lat": 52.254,
+      "lng": 21.225,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Przystanek kolejowy w centrum Wesołej.",
+      "history_pl": [
+        "Kolej stanowi ważne połączenie Wesołej z centrum Warszawy."
+      ],
+      "architecture_pl": "Perony kolejowe w otoczeniu zabudowy dzielnicy.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "OpenStreetMap (lokalizacja orientacyjna)",
+        "Wikipedia (informacje ogólne)"
+      ]
     }
   ]
 }

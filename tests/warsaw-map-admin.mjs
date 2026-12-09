@@ -1,7 +1,7 @@
 /**
  * Panel administracyjny WARSAW MAP (warsaw-map/admin.html) w jsdom.
  *
- * Sprawdza: listę 47 miejsc, wyszukiwarkę i filtry, edycję pola, walidację
+ * Sprawdza: listę miejsc, wyszukiwarkę i filtry, edycję pola, walidację
  * kontraktu (złe współrzędne blokują zapis), nakładkę w localStorage,
  * cofnięcie zmian, eksport i import JSON oraz to, że atlas faktycznie
  * czyta nakładkę przy starcie.
@@ -67,8 +67,8 @@ w.eval(read("js/store.js"));
 w.eval(read("js/admin.js"));
 await sleep(900);
 
-ok(qa("#adminRows .row").length === 47, "lista miejsc", qa("#adminRows .row").length + " wierszy");
-ok(q("#cAll").textContent === "47", "licznik: wszystkie", q("#cAll").textContent);
+ok(qa("#adminRows .row").length === w.WM.store.db.locations.length, "lista miejsc", qa("#adminRows .row").length + " wierszy");
+ok(q("#cAll").textContent === String(w.WM.store.db.locations.length), "licznik: wszystkie", q("#cAll").textContent);
 ok(q("#cFiction").textContent === "8", "licznik: fikcja", q("#cFiction").textContent);
 ok(q("#cEdited").textContent === "0", "licznik: zmienione na starcie", q("#cEdited").textContent);
 ok(q("#adminForm").hidden === true, "formularz ukryty przed wyborem miejsca");
@@ -78,7 +78,7 @@ ok(q("#adminStatus").textContent.includes("0 zmienionych"), "pasek stanu: brak n
 const input = q("#adminQ");
 input.value = "zabkowska";
 input.dispatchEvent(new w.Event("input", { bubbles: true }));
-ok(qa("#adminRows .row").length >= 1 && qa("#adminRows .row").length < 47,
+ok(qa("#adminRows .row").length >= 1 && qa("#adminRows .row").length < w.WM.store.db.locations.length,
   "wyszukiwarka zawęża listę", qa("#adminRows .row").length + " wierszy");
 input.value = "";
 input.dispatchEvent(new w.Event("input", { bubbles: true }));

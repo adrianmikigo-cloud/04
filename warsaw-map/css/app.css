@@ -813,3 +813,7 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
   .map-tools .base-switch{position:static;flex-direction:column;margin-bottom:.15rem;white-space:normal}
   .map-tools .base-switch button{text-align:center;padding:.3rem .4rem}
 }
+
+/* Szkic promptu pozostaje dostępny także bez dostępu do schowka. */
+.flow-prompt{margin:1rem 0;padding:.8rem;border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2)}
+.flow-prompt textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;margin:.6rem 0;padding:.65rem;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:.75rem;line-height:1.5}
