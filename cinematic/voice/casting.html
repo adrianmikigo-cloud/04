@@ -56,6 +56,7 @@
   <p class="lede">Pięć ról, jedna pula aktorów. Odsłuchajcie próbkę, wybierzcie głos — narzędzie w repo przeliczy linie i powie, czego jeszcze brakuje na dysku. Karta roli jest tylko podglądem: źródłem prawdy jest <code>cinematic/voice/cast.json</code>.</p>
   <div class="summary" id="summary"></div>
   <div id="roles"></div>
+  <p class="note"><strong>Archiwum przesłuchań:</strong> wszystkie próbki obok siebie — <a href="auditions/index.html" style="color:#c9a961">odsłuchiwacz</a>.</p>
   <p class="note"><strong>Jak to się nagrywa:</strong> <code>node tools/voice-cast.mjs status</code> pokazuje obsadę i braki, <code>script &lt;rola&gt;</code> pisze gotowy tekst do nagrania (numer, klucz sceny, docelowa nazwa pliku), a <code>verify</code> pilnuje, żeby żadna próbka nie wisiała bez właściciela. Test <code>tests/cinematic-cast.mjs</code> sprawdza to samo w CI.</p>
 </div>
 <audio id="player" preload="metadata"></audio>

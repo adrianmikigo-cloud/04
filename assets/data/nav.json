@@ -255,6 +255,24 @@
       "group": "core",
       "status": "final",
       "desc_pl": "218 plików: kadry, ujęcia, zdjęcia Warszawy, postacie, filmy i zwiastuny w 8 trybach prezentacji"
+    },
+    {
+      "id": "cinematic-casting",
+      "href": "cinematic/voice/casting.html",
+      "title_pl": "Obsada głosów",
+      "title": "Voice Cast",
+      "group": "tool",
+      "status": "final",
+      "desc_pl": "Kto mówi w historii: role, pula aktorów z próbkami i policzone nagrania"
+    },
+    {
+      "id": "cinematic-auditions",
+      "href": "cinematic/voice/auditions/index.html",
+      "title_pl": "Przesłuchania lektora",
+      "title": "Narrator Auditions",
+      "group": "tool",
+      "status": "final",
+      "desc_pl": "Archiwum próbek głosu: to samo zdanie, różne barwy — materiał do decyzji"
     }
   ],
   "groups": {
