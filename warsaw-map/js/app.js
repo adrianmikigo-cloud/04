@@ -425,6 +425,7 @@
   function openLocation(id, opts) {
     const l = WM.store.byId(id);
     if (!l) return;
+    if (map && state.selected !== id) map.stopDescent();
     state.selected = id;
     const detail = $("#detail");
     const cat = l._cat || {};
@@ -503,6 +504,7 @@
       '<div class="detail-actions">' +
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
         '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
+        '<button class="btn" type="button" data-act="descent">Powolny zjazd ↓</button>' +
         '<button class="btn" type="button" data-act="share">Udostępnij</button>' +
         '<button class="btn" type="button" data-act="add-route">Dodaj do mojej trasy</button>' +
         '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
@@ -626,6 +628,15 @@
       }
     });
     detail.querySelector('[data-act="present"]').addEventListener("click", () => present(l));
+    detail.querySelector('[data-act="descent"]').addEventListener("click", () => {
+      if (!map) return;
+      closeDetail();
+      map.setActive(l.id);
+      const stop = $("#descentStop");
+      stop.hidden = false;
+      const animated = map.descendTo(l, () => { stop.hidden = true; });
+      toast(animated ? "Powolny zjazd: przeciągnij mapę lub naciśnij ■, aby zatrzymać" : "Ruch ograniczony: pokazano miejsce bez animacji");
+    });
     detail.querySelector('[data-act="fly"]').addEventListener("click", () => {
       map && map.flyTo(l, 16);
       if (state.layout === "map-full" || state.layout === "immersive") closeDetail();
@@ -666,6 +677,7 @@
 
   /* ── CINEMATIC TOUR ────────────────────────────────────────────────── */
   function startTour(routeOrId, fromCustom) {
+    if (map) map.stopDescent();
     const original = typeof routeOrId === "string" ? WM.store.db.routes.find((r) => r.id === routeOrId) : routeOrId;
     if (!original || !Array.isArray(original.stops) || original.stops.length < 2 || original.stops.some((s) => !WM.store.byId(s.locationId))) return false;
     // Kopia kolejności: późniejsza edycja szkicu nie zmienia trwającego przejazdu.
@@ -1154,8 +1166,9 @@
     }
 
     // events globalne
-    $("#zoomIn") && $("#zoomIn").addEventListener("click", () => map && map.map.zoomIn());
-    $("#zoomOut") && $("#zoomOut").addEventListener("click", () => map && map.map.zoomOut());
+    $("#descentStop").addEventListener("click", () => map && map.stopDescent());
+    $("#zoomIn") && $("#zoomIn").addEventListener("click", () => { if (map) { map.stopDescent(); map.map.zoomIn(); } });
+    $("#zoomOut") && $("#zoomOut").addEventListener("click", () => { if (map) { map.stopDescent(); map.map.zoomOut(); } });
     $("#fitBtn") && $("#fitBtn").addEventListener("click", () => map && map.fitAll());
     $("#fictionBtn") && $("#fictionBtn").addEventListener("click", (e) => {
       const b = e.currentTarget;
@@ -1250,7 +1263,7 @@
     $("#presentClose").addEventListener("click", closePresent);
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { if (!$("#customRoute").hidden) { $("#customRouteClose").click(); return; } closeDetail(); closePresent(); stopTour(); }
+      if (e.key === "Escape") { if (map) map.stopDescent(); if (!$("#customRoute").hidden) { $("#customRouteClose").click(); return; } closeDetail(); closePresent(); stopTour(); }
       if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) {
         e.preventDefault(); $("#q").focus();
       }
