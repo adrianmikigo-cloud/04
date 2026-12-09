@@ -39,15 +39,23 @@ const files = walk();
 const read = file => fs.readFileSync(file, 'utf8');
 
 // ── no master references ───────────────────────────────────────────────────
-// Only quoted or parenthesised paths count: comments are allowed to *mention*
-// `assets/img/` when they explain where the masters went.
-const MASTER = /["'(]assets\/img\//g;
-const masterHits = [];
+// A master in an attribute or a CSS url() is a broken image in production — that fails.
+// A manifest or a data array may *name* the original next to its derivative; that is only
+// honest while the webp for the same stem appears in the same file.
+const DIRECT_LOAD = /(?:src|href)\s*=\s*["']assets\/img\/|url\(\s*["']?assets\/img\//g;
+const direct = [];
+const unpaired = [];
 for (const file of files) {
-  const hits = read(file).match(MASTER);
-  if (hits) masterHits.push(`${file} (${hits.length})`);
+  const body = read(file);
+  const hits = body.match(DIRECT_LOAD);
+  if (hits) direct.push(`${file} (${hits.length})`);
+  for (const match of body.matchAll(/assets\/img\/([^"')\s\\]+?)\.png/g)) {
+    const stem = path.basename(match[1]);
+    if (!body.includes(`${stem.replace(/\.png$/, '')}.webp`)) unpaired.push(`${file}: ${stem}`);
+  }
 }
-check('no page, script or manifest loads a PNG master', masterHits.length === 0, masterHits.slice(0, 6).join(', '));
+check('no page, script or stylesheet loads a PNG master', direct.length === 0, direct.slice(0, 6).join(', '));
+check('every master a file names has its webp named too', unpaired.length === 0, unpaired.slice(0, 4).join(', '));
 
 // ── every webp the site asks for exists ────────────────────────────────────
 const WEBP = /assets\/img-webp\/([^"')\s\\]+?\.webp)/g;
@@ -55,8 +63,9 @@ const missing = new Map();
 let webpRefs = 0;
 for (const file of files) {
   for (const match of read(file).matchAll(WEBP)) {
-    webpRefs += 1;
     const rel = match[1];
+    if (rel.includes('${')) continue; // template fragments are not paths
+    webpRefs += 1;
     const base = path.dirname(file);
     const candidates = [
       path.join('assets', 'img-webp', rel),
