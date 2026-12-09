@@ -63,6 +63,8 @@ STEPS = [
      "podglad-galezi.html", "lista grafik w galerii z dysku + allow-listy", False),
     ("boards-page", ["python3", "tools/build_plansze_page.py"],
      "plansze.html", "galeria plansz (statyczna, z manifestu plansz)", False),
+    ("voice-lab", ["python3", "tools/build_voice_lab.py"],
+     "glos.html", "Voice Lab: audio z całego repo + próbki głosu na stronę", False),
     ("check", ["python3", "tools/check_site.py"],
      None, "integralność: manifesty, linki, budżet Pages", False),
 ]

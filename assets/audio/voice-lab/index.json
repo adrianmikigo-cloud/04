@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "note": "Opisy próbek Voice Lab. Pliki są prawdą (generator skanuje dysk); ten plik dodaje emocję, tekst kwestii i ustawienia syntezy. Nowy plik bez wpisu pojawi się na stronie z plakietką „bez opisu”.",
+  "sessions": [
+    {
+      "id": "2026-12-09-a",
+      "date": "2026-12-09",
+      "voice_id": "voice-00",
+      "language": "pl",
+      "use_case": "narration",
+      "engine": "Arena speech (generate_speech)",
+      "note": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania."
+    }
+  ],
+  "clips": [
+    {
+      "file": "01-narracja-neutralna.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Narracja neutralna",
+      "emotion": "neutralnie",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Lektor otwierający, spokojny ton dokumentu"
+    },
+    {
+      "file": "02-strach-szept.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Strach, półszept",
+      "emotion": "strach",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Scena w archiwum — Zosia odkrywa brak ulicy"
+    },
+    {
+      "file": "03-zlosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Złość, oskarżenie",
+      "emotion": "złość",
+      "line_pl": "Nie mów mi, że to przypadek. Ktoś kseruje te akta od siedemdziesięciu lat i myśli, że nikt tego nie zauważy.",
+      "use_pl": "Kuba w archiwum miejskim — konfrontacja z Haliną"
+    },
+    {
+      "file": "04-czulosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Czułość, uspokojenie",
+      "emotion": "czułość",
+      "line_pl": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+      "use_pl": "Babcia Jadwiga — scena pocieszenia po pierwszym rysunku"
+    },
+    {
+      "file": "05-naglenie.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Naglenie, wołanie",
+      "emotion": "naglenie",
+      "line_pl": "Biegnij! Tramwaj nie zatrzyma się na tym przystanku, a my musimy być w środku!",
+      "use_pl": "Pościg do nocnego tramwaju — najgłośniejszy punkt partii"
+    },
+    {
+      "file": "06-smutek.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Smutek, wyznanie",
+      "emotion": "smutek",
+      "line_pl": "Dom jest cichy. I nie chodzi o to, że nikt nie krzyczy. Chodzi o to, że nikt już nic nie mówi.",
+      "use_pl": "Mila u lekarki — kwestia z podtekstem"
+    },
+    {
+      "file": "07-trailer-energia.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Trailer, energia",
+      "emotion": "podekscytowanie",
+      "line_pl": "Tej zimy Warszawa pokaże ci ulicę, której nie ma na żadnej mapie. Pięć głosów. Jedno miasto. Prawda.",
+      "use_pl": "Zwiastun sezonu — krótkie zdania, mocne akcenty"
+    },
+    {
+      "file": "08-dokument-spokoj.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Dokument, spokój",
+      "emotion": "opanowanie",
+      "line_pl": "Sto dwadzieścia siedem kamienic. Siedemdziesiąt lat. Jedna mapa, którą ktoś cierpliwie wymazywał, ulica po ulicy.",
+      "use_pl": "Narracja CITY REBORN — liczenie, wyliczenie, cisza po zdaniu"
+    },
+    {
+      "file": "09-radosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Radość, triumf",
+      "emotion": "radość",
+      "line_pl": "Udało się! Mamy to! Cała trasa, wszystkie przystanki, cały plan na jednej kartce!",
+      "use_pl": "Punkt zwrotny aktu I — pierwsze wspólne zwycięstwo"
+    },
+    {
+      "file": "10-pytanie-ciekawosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Pytanie, ciekawość",
+      "emotion": "ciekawość",
+      "line_pl": "A jeśli ta mapa nie pokazuje miasta, tylko to, co ktoś bardzo chciał zapomnieć?",
+      "use_pl": "Antek — pytanie kończące odcinek, zawieszenie w ciszy"
+    }
+  ]
+}

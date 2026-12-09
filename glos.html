@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Lab — próbki głosu · WARSAW FIVE / 04</title>
+<meta name="description" content="Laboratorium głosu: wszystkie próbki audio projektu w jednym miejscu — emocje, ustawienia syntezy, czas trwania, odsłuch i pobieranie.">
+<style>
+  :root{--bg:#0a0c0f;--bg2:#11151a;--card:#161a20;--line:#262e38;--ink:#f0eade;--soft:#b6b4ae;
+        --mut:#7d858f;--amber:#e5a340;--teal:#4e9d95;--ok:#78c88c;--bad:#e06c5a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  header{padding:2.6rem 1.2rem 1.8rem;border-bottom:1px solid var(--line);
+    background:radial-gradient(90% 120% at 85% -20%,rgba(229,163,64,.13),transparent 60%),
+               radial-gradient(80% 100% at 0% 0%,rgba(78,157,149,.10),transparent 60%)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 1.1rem}
+  .eyebrow{color:var(--amber);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:700;margin:0}
+  h1{margin:.5rem 0 .35rem;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.05;font-family:Georgia,"Times New Roman",serif}
+  .sub{color:var(--soft);max-width:74ch;margin:.2rem 0 1.1rem}
+  .stats{display:flex;flex-wrap:wrap;gap:.55rem}
+  .stat{font-size:.76rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--soft)}
+  .stat b{color:var(--amber)}
+  .panel{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:1rem 1.1rem;margin:1.4rem 0}
+  .panel h2{margin:.1rem 0 .6rem;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--amber)}
+  .panel ul{margin:.2rem 0 0;padding-left:1.1rem;color:var(--soft);font-size:.86rem}
+  .panel li{margin-bottom:.4rem}
+  .panel code{background:rgba(255,255,255,.06);padding:.05rem .35rem;border-radius:5px;font-size:.82em}
+  .filters{display:flex;flex-wrap:wrap;gap:.45rem;padding:.4rem 0 .6rem}
+  .chip{font:inherit;font-size:.79rem;padding:.42rem .85rem;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--soft)}
+  .chip b{color:var(--amber);margin-left:.25rem}
+  .chip.on{background:var(--amber);color:#1a1208;border-color:var(--amber);font-weight:700}
+  .chip.on b{color:#1a1208}
+  .chip.emo{border-color:rgba(78,157,149,.5);color:var(--teal)}
+  .grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));padding:.2rem 0 3rem}
+  .card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem}
+  .card.playing{border-color:var(--amber);box-shadow:0 0 0 1px rgba(229,163,64,.35) inset}
+  .row{display:flex;align-items:center;gap:.6rem}
+  .play{flex:0 0 auto;width:2.35rem;height:2.35rem;border-radius:50%;border:1px solid var(--line);
+    background:rgba(229,163,64,.14);color:var(--amber);cursor:pointer;display:grid;place-items:center}
+  .play svg{width:1.05rem;height:1.05rem}
+  .ttl{font-weight:700;font-size:.95rem;line-height:1.25}
+  .meta{font-size:.72rem;color:var(--mut);letter-spacing:.03em}
+  .badge{display:inline-block;font-size:.68rem;padding:.14rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+  .badge.emo{color:var(--teal);border-color:rgba(78,157,149,.45)}
+  .badge.warn{color:var(--bad);border-color:rgba(224,108,90,.45)}
+  .line{font-size:.84rem;color:var(--ink);opacity:.92;border-left:2px solid rgba(229,163,64,.5);padding-left:.6rem}
+  .use{font-size:.76rem;color:var(--mut)}
+  audio{width:100%;height:2.1rem;filter:invert(.92) hue-rotate(180deg)}
+  .dl{font-size:.74rem;color:var(--teal);text-decoration:none}
+  .dl:hover{text-decoration:underline}
+  .empty{display:none;color:var(--mut);text-align:center;padding:2rem 0 3rem}
+  footer{border-top:1px solid var(--line);padding:1.2rem;color:var(--mut);font-size:.8rem;text-align:center}
+  footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">WARSAW FIVE · 04 · laboratorium</p>
+    <h1>Voice Lab</h1>
+    <p class="sub">Wszystkie próbki głosu i całe audio projektu w jednym miejscu: krótkie kwestie z emocjami,
+      różne ustawienia syntezy, lektor filmowy, efekty i ambienty. Kliknij <b>▶</b>, żeby odsłuchać,
+      albo pobierz plik. Lista jest generowana z dysku (<code>tools/build_voice_lab.py</code>) — nowa próbka
+      pojawia się tutaj sama.</p>
+    <div class="stats">
+      <span class="stat">próbki głosu <b>10</b></span>
+      <span class="stat">audio projektu <b>25</b></span>
+      <span class="stat">emocje <b>10</b></span>
+      <span class="stat">katalogi <b>5</b></span>
+      <span class="stat">razem <b>7.1 MB</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>Sesje syntezy</h2>
+    <ul><li><b>2026-12-09-a</b> · 2026-12-09 · głos <code>voice-00</code> · Arena speech (generate_speech)<br><span>Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.</span></li></ul>
+    <p class="use" style="margin-top:.6rem">Katalogi źródłowe audio projektu: <code>assets/audio/narration/</code><code>assets/audio/sfx/</code><code>book02/audio/</code><code>story-studio/assets/audio/</code></p>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filtr próbek">
+    <button class="chip on" data-f="all">Wszystko <b>35</b></button><button class="chip" data-f="lab">Voice Lab <b>10</b></button><button class="chip" data-f="project">Audio projektu <b>25</b></button><button class="chip emo" data-f="emo:ciekawość">ciekawość</button><button class="chip emo" data-f="emo:czułość">czułość</button><button class="chip emo" data-f="emo:naglenie">naglenie</button><button class="chip emo" data-f="emo:neutralnie">neutralnie</button><button class="chip emo" data-f="emo:opanowanie">opanowanie</button><button class="chip emo" data-f="emo:podekscytowanie">podekscytowanie</button><button class="chip emo" data-f="emo:radość">radość</button><button class="chip emo" data-f="emo:smutek">smutek</button><button class="chip emo" data-f="emo:strach">strach</button><button class="chip emo" data-f="emo:złość">złość</button><button class="chip" data-f="undescribed">Bez opisu <b>25</b></button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Brak pozycji w tym filtrze.</p>
+</main>
+
+<footer>
+  <div class="wrap">WARSAW FIVE · Voice Lab · <a href="./">strona główna</a> · <a href="plansze.html">plansze Full HD</a> ·
+  <a href="podglad-galezi.html">galeria grafik</a></div>
+</footer>
+
+<script>
+const ITEMS = [
+ {
+  "rel": "assets/audio/voice-lab/01-narracja-neutralna.mp3",
+  "name": "01-narracja-neutralna.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Narracja neutralna",
+  "emotion": "neutralnie",
+  "line": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+  "use": "Lektor otwierający, spokojny ton dokumentu",
+  "context": "spokojny ton dokumentu",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 5.2,
+  "time": "5.2 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 41813,
+  "size": "41 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/02-strach-szept.mp3",
+  "name": "02-strach-szept.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Strach, półszept",
+  "emotion": "strach",
+  "line": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+  "use": "Scena w archiwum — Zosia odkrywa brak ulicy",
+  "context": "cichy oddech, krótkie zdania",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 5.15,
+  "time": "5.1 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 41395,
+  "size": "40 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/03-zlosc.mp3",
+  "name": "03-zlosc.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Złość, oskarżenie",
+  "emotion": "złość",
+  "line": "Nie mów mi, że to przypadek. Ktoś kseruje te akta od siedemdziesięciu lat i myśli, że nikt tego nie zauważy.",
+  "use": "Kuba w archiwum miejskim — konfrontacja z Haliną",
+  "context": "mocny akcent na „nie mów mi”",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 7.0,
+  "time": "7.0 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 56233,
+  "size": "55 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/04-czulosc.mp3",
+  "name": "04-czulosc.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Czułość, uspokojenie",
+  "emotion": "czułość",
+  "line": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+  "use": "Babcia Jadwiga — scena pocieszenia po pierwszym rysunku",
+  "context": "wolno, z pauzą po imieniu",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 5.12,
+  "time": "5.1 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 41187,
+  "size": "40 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/05-naglenie.mp3",
+  "name": "05-naglenie.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Naglenie, wołanie",
+  "emotion": "naglenie",
+  "line": "Biegnij! Tramwaj nie zatrzyma się na tym przystanku, a my musimy być w środku!",
+  "use": "Pościg do nocnego tramwaju — najgłośniejszy punkt partii",
+  "context": "głośno, tempo wysokie",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 4.68,
+  "time": "4.7 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 37634,
+  "size": "37 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/06-smutek.mp3",
+  "name": "06-smutek.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Smutek, wyznanie",
+  "emotion": "smutek",
+  "line": "Dom jest cichy. I nie chodzi o to, że nikt nie krzyczy. Chodzi o to, że nikt już nic nie mówi.",
+  "use": "Mila u lekarki — kwestia z podtekstem",
+  "context": "zdanie urywane, dużo ciszy",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 5.69,
+  "time": "5.7 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 45784,
+  "size": "45 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/07-trailer-energia.mp3",
+  "name": "07-trailer-energia.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Trailer, energia",
+  "emotion": "podekscytowanie",
+  "line": "Tej zimy Warszawa pokaże ci ulicę, której nie ma na żadnej mapie. Pięć głosów. Jedno miasto. Prawda.",
+  "use": "Zwiastun sezonu — krótkie zdania, mocne akcenty",
+  "context": "trzy krótkie ciosy, potem tytuł",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 6.87,
+  "time": "6.9 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 55188,
+  "size": "54 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/08-dokument-spokoj.mp3",
+  "name": "08-dokument-spokoj.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Dokument, spokój",
+  "emotion": "opanowanie",
+  "line": "Sto dwadzieścia siedem kamienic. Siedemdziesiąt lat. Jedna mapa, którą ktoś cierpliwie wymazywał, ulica po ulicy.",
+  "use": "Narracja CITY REBORN — liczenie, wyliczenie, cisza po zdaniu",
+  "context": "liczby jako rytm zdania",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 7.76,
+  "time": "7.8 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 62293,
+  "size": "61 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/09-radosc.mp3",
+  "name": "09-radosc.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Radość, triumf",
+  "emotion": "radość",
+  "line": "Udało się! Mamy to! Cała trasa, wszystkie przystanki, cały plan na jednej kartce!",
+  "use": "Punkt zwrotny aktu I — pierwsze wspólne zwycięstwo",
+  "context": "trzy wykrzyknienia pod rząd",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 5.75,
+  "time": "5.7 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 46202,
+  "size": "45 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "assets/audio/voice-lab/10-pytanie-ciekawosc.mp3",
+  "name": "10-pytanie-ciekawosc.mp3",
+  "group": "lab",
+  "sub": "voice",
+  "title": "Pytanie, ciekawość",
+  "emotion": "ciekawość",
+  "line": "A jeśli ta mapa nie pokazuje miasta, tylko to, co ktoś bardzo chciał zapomnieć?",
+  "use": "Antek — pytanie kończące odcinek, zawieszenie w ciszy",
+  "context": "pytanie zawieszone na końcu",
+  "session": "2026-12-09-a",
+  "sessionNote": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania.",
+  "voiceId": "voice-00",
+  "engine": "Arena speech (generate_speech)",
+  "described": true,
+  "seconds": 4.99,
+  "time": "5.0 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 40142,
+  "size": "39 KB",
+  "dir": "assets/audio/voice-lab"
+ },
+ {
+  "rel": "book02/audio/ending-map.mp3",
+  "name": "ending-map.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "ending map",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 11.26,
+  "time": "11.3 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 90297,
+  "size": "88 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "book02/audio/ending-photo.mp3",
+  "name": "ending-photo.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "ending photo",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 12.49,
+  "time": "12.5 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 100119,
+  "size": "98 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "book02/audio/ending-token.mp3",
+  "name": "ending-token.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "ending token",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 12.56,
+  "time": "12.6 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 100746,
+  "size": "98 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "book02/audio/game-archive.mp3",
+  "name": "game-archive.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "game archive",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 25.68,
+  "time": "25.7 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 205653,
+  "size": "201 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "book02/audio/game-depot.mp3",
+  "name": "game-depot.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "game depot",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 25.36,
+  "time": "25.4 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 203146,
+  "size": "198 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "book02/audio/game-ending.mp3",
+  "name": "game-ending.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "game ending",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 25.31,
+  "time": "25.3 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 202728,
+  "size": "198 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "book02/audio/game-intro.mp3",
+  "name": "game-intro.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "game intro",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 24.56,
+  "time": "24.6 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 196667,
+  "size": "192 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "book02/audio/game-puzzle.mp3",
+  "name": "game-puzzle.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "game puzzle",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 13.9,
+  "time": "13.9 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 111404,
+  "size": "109 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/amb-library-archive.mp3",
+  "name": "amb-library-archive.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "amb library archive",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 16.04,
+  "time": "16.0 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 192470,
+  "size": "188 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/amb-night-city.mp3",
+  "name": "amb-night-city.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "amb night city",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 20.04,
+  "time": "20.0 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 240431,
+  "size": "235 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/music-tension-pulse.mp3",
+  "name": "music-tension-pulse.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "music tension pulse",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 22.05,
+  "time": "22.0 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 264568,
+  "size": "258 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/music-the-map.mp3",
+  "name": "music-the-map.mp3",
+  "group": "project",
+  "sub": "ambient",
+  "title": "music the map",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 26.04,
+  "time": "26.0 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 312529,
+  "size": "305 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "assets/audio/narration/scenes-01-10-lektor.wav",
+  "name": "scenes-01-10-lektor.wav",
+  "group": "project",
+  "sub": "lektor",
+  "title": "scenes 01 10 lektor",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 18.43,
+  "time": "18.4 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 1625166,
+  "size": "1.5 MB",
+  "dir": "assets/audio/narration"
+ },
+ {
+  "rel": "assets/audio/sfx/city-night.wav",
+  "name": "city-night.wav",
+  "group": "project",
+  "sub": "sfx",
+  "title": "city night",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 20.0,
+  "time": "20.0 s",
+  "channels": 1,
+  "rate": 22050,
+  "bytes": 882044,
+  "size": "861 KB",
+  "dir": "assets/audio/sfx"
+ },
+ {
+  "rel": "assets/audio/sfx/knocking.wav",
+  "name": "knocking.wav",
+  "group": "project",
+  "sub": "sfx",
+  "title": "knocking",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 6.0,
+  "time": "6.0 s",
+  "channels": 1,
+  "rate": 22050,
+  "bytes": 264644,
+  "size": "258 KB",
+  "dir": "assets/audio/sfx"
+ },
+ {
+  "rel": "assets/audio/sfx/lamp-buzz.wav",
+  "name": "lamp-buzz.wav",
+  "group": "project",
+  "sub": "sfx",
+  "title": "lamp buzz",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 10.0,
+  "time": "10.0 s",
+  "channels": 1,
+  "rate": 22050,
+  "bytes": 441044,
+  "size": "431 KB",
+  "dir": "assets/audio/sfx"
+ },
+ {
+  "rel": "assets/audio/sfx/rain.wav",
+  "name": "rain.wav",
+  "group": "project",
+  "sub": "sfx",
+  "title": "rain",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 20.0,
+  "time": "20.0 s",
+  "channels": 1,
+  "rate": 22050,
+  "bytes": 882044,
+  "size": "861 KB",
+  "dir": "assets/audio/sfx"
+ },
+ {
+  "rel": "assets/audio/sfx/tram-bell.wav",
+  "name": "tram-bell.wav",
+  "group": "project",
+  "sub": "sfx",
+  "title": "tram bell",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 5.0,
+  "time": "5.0 s",
+  "channels": 1,
+  "rate": 22050,
+  "bytes": 220544,
+  "size": "215 KB",
+  "dir": "assets/audio/sfx"
+ },
+ {
+  "rel": "book02/audio/ending-bell.mp3",
+  "name": "ending-bell.mp3",
+  "group": "project",
+  "sub": "sfx",
+  "title": "ending bell",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 11.81,
+  "time": "11.8 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 94685,
+  "size": "92 KB",
+  "dir": "book02/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/sfx-door-slide.mp3",
+  "name": "sfx-door-slide.mp3",
+  "group": "project",
+  "sub": "sfx",
+  "title": "sfx door slide",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 1.83,
+  "time": "1.8 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 21943,
+  "size": "21 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/sfx-footsteps-wet.mp3",
+  "name": "sfx-footsteps-wet.mp3",
+  "group": "project",
+  "sub": "sfx",
+  "title": "sfx footsteps wet",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 4.65,
+  "time": "4.6 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 55798,
+  "size": "54 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/sfx-paper-turn.mp3",
+  "name": "sfx-paper-turn.mp3",
+  "group": "project",
+  "sub": "sfx",
+  "title": "sfx paper turn",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 1.23,
+  "time": "1.2 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 14733,
+  "size": "14 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/sfx-pencil-scratch.mp3",
+  "name": "sfx-pencil-scratch.mp3",
+  "group": "project",
+  "sub": "sfx",
+  "title": "sfx pencil scratch",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 3.45,
+  "time": "3.4 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 41378,
+  "size": "40 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/sfx-rain-loop.mp3",
+  "name": "sfx-rain-loop.mp3",
+  "group": "project",
+  "sub": "sfx",
+  "title": "sfx rain loop",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 14.03,
+  "time": "14.0 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 168333,
+  "size": "164 KB",
+  "dir": "story-studio/assets/audio"
+ },
+ {
+  "rel": "story-studio/assets/audio/sfx-tram-bell.mp3",
+  "name": "sfx-tram-bell.mp3",
+  "group": "project",
+  "sub": "sfx",
+  "title": "sfx tram bell",
+  "emotion": "",
+  "line": "",
+  "use": "",
+  "context": "",
+  "session": "",
+  "sessionNote": "",
+  "voiceId": "",
+  "engine": "",
+  "described": false,
+  "seconds": 2.64,
+  "time": "2.6 s",
+  "channels": 1,
+  "rate": 44100,
+  "bytes": 31660,
+  "size": "31 KB",
+  "dir": "story-studio/assets/audio"
+ }
+];
+
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v10H7z"/></svg>';
+let current = null;
+
+function card(it) {
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.dataset.group = it.group;
+  el.dataset.emotion = it.emotion || '';
+  el.dataset.described = it.described ? '1' : '0';
+  const badges = [];
+  if (it.emotion) badges.push(`<span class="badge emo">${it.emotion}</span>`);
+  if (!it.described) badges.push('<span class="badge warn">bez opisu</span>');
+  badges.push(`<span class="badge">${it.time}</span>`);
+  if (it.channels) badges.push(`<span class="badge">${it.channels === 1 ? 'mono' : 'stereo'} ${(it.rate/1000).toFixed(1)} kHz</span>`);
+  el.innerHTML = `
+    <div class="row">
+      <button class="play" aria-label="Odtwórz ${it.title}">${PLAY}</button>
+      <div>
+        <div class="ttl">${it.title}</div>
+        <div class="meta">${it.dir}/ · ${it.size}</div>
+      </div>
+    </div>
+    <div>${badges.join(' ')}</div>
+    ${it.line ? `<p class="line">„${it.line}”</p>` : ''}
+    ${it.use ? `<p class="use"><b>Zastosowanie:</b> ${it.use}</p>` : ''}
+    ${it.context ? `<p class="use"><b>Ustawienie:</b> ${it.context}</p>` : ''}
+    <audio preload="none" src="${encodeURI(it.rel)}"></audio>
+    <a class="dl" href="${encodeURI(it.rel)}" download>Pobierz ${it.name.split('.').pop().toUpperCase()} ↓</a>`;
+  const audio = el.querySelector('audio');
+  const btn = el.querySelector('.play');
+  btn.addEventListener('click', () => {
+    if (current === audio && !audio.paused) { audio.pause(); return; }
+    if (current && current !== audio) { current.pause(); }
+    current = audio;
+    audio.play();
+  });
+  audio.addEventListener('play', () => {
+    document.querySelectorAll('.card.playing').forEach(c => c.classList.remove('playing'));
+    el.classList.add('playing');
+    btn.innerHTML = STOP;
+  });
+  audio.addEventListener('pause', () => { btn.innerHTML = PLAY; el.classList.remove('playing'); });
+  audio.addEventListener('ended', () => { btn.innerHTML = PLAY; el.classList.remove('playing'); });
+  return el;
+}
+
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+ITEMS.forEach(it => grid.appendChild(card(it)));
+
+let filter = 'all';
+function apply() {
+  let shown = 0;
+  grid.querySelectorAll('.card').forEach((el, idx) => {
+    const it = ITEMS[idx];
+    let ok = true;
+    if (filter === 'lab' || filter === 'project') ok = it.group === filter;
+    else if (filter === 'undescribed') ok = !it.described;
+    else if (filter.startsWith('emo:')) ok = it.emotion === filter.slice(4);
+    el.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  empty.style.display = shown ? 'none' : 'block';
+}
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+    filter = chip.dataset.f;
+    apply();
+  });
+});
+apply();
+</script>
+</body>
+</html>
