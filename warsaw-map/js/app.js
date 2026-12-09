@@ -183,12 +183,56 @@
     if (!state.customRoute.length) list.innerHTML = '<li class="custom-route-empty">Trasa jest pusta. Otwórz kartę miejsca i wybierz „Dodaj do mojej trasy”.</li>';
     $("#customRouteMap").disabled = state.customRoute.length < 2 || !map;
     $("#customRouteGPX").disabled = state.customRoute.length < 2;
+    $("#customRouteShare").disabled = state.customRoute.length < 2;
+    $("#customRouteShareBox").hidden = true;
     $("#customRouteClear").disabled = !state.customRoute.length;
   }
   function updateCustomRouteMap() {
     if (!map || !state.customRouteShown) return;
     if (state.customRoute.length >= 2) map.showRoute(customRouteData());
     else { map.clearRoute(); state.customRouteShown = false; }
+  }
+  function routeShareURL() {
+    const url = new URL(location.href);
+    url.search = ""; url.hash = "";
+    url.searchParams.set("route", state.customRoute.join(","));
+    return url.href;
+  }
+  function parseSharedRoute(raw) {
+    if (!raw || raw.length > 1800) return null;
+    const ids = raw.split(",");
+    if (ids.length < 2 || ids.length > 100 || new Set(ids).size !== ids.length || ids.some((id) => !WM.store.byId(id))) return null;
+    return ids;
+  }
+  function clearSharedRouteURL() {
+    const url = new URL(location.href);
+    url.searchParams.delete("route");
+    try { history.replaceState(history.state, "", url.href); } catch (e) { /* adres pozostaje bez zmian */ }
+  }
+  function previewSharedRoute() {
+    const raw = new URLSearchParams(location.search).get("route");
+    if (raw === null) return;
+    const preview = $("#sharedRoutePreview");
+    const ids = parseSharedRoute(raw);
+    $("#customRoute").hidden = false;
+    preview.hidden = false;
+    $("#sharedRouteAccept").disabled = !ids;
+    $("#sharedRouteMessage").textContent = ids
+      ? "Podgląd " + ids.length + " przystanków. Import zastąpi trasę zapisaną w tej przeglądarce."
+      : "Link jest nieprawidłowy lub zawiera nieznane miejsca. Nie można go zaimportować.";
+    $("#sharedRouteStops").innerHTML = ids ? ids.map((id) => {
+      const l = WM.store.byId(id);
+      const label = l.precision === "fiction" ? " · fikcja" : l.precision === "approx" ? " · rejon" : "";
+      return "<li>" + esc(l.name_pl + label) + "</li>";
+    }).join("") : "";
+    $("#sharedRouteAccept").onclick = () => {
+      if (!ids) return;
+      state.customRoute = ids.slice();
+      const saved = saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+      preview.hidden = true; clearSharedRouteURL();
+      if (saved) toast("Zaimportowano trasę");
+    };
+    $("#sharedRouteDismiss").onclick = () => { preview.hidden = true; clearSharedRouteURL(); toast("Odrzucono trasę z linku"); };
   }
   function initCustomRoute() {
     try {
@@ -218,6 +262,17 @@
       $("#customRoute").hidden = true;
       toast("Moja trasa: połączenia w linii prostej");
     });
+    $("#customRouteShare").addEventListener("click", async () => {
+      if (state.customRoute.length < 2) return;
+      const url = routeShareURL();
+      const field = $("#customRouteShareURL");
+      $("#customRouteShareBox").hidden = false; field.value = url;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+        await navigator.clipboard.writeText(url); toast("Link do trasy skopiowany");
+      } catch (e) { field.focus(); field.select(); toast("Skopiuj zaznaczony link ręcznie"); }
+    });
+    previewSharedRoute();
     $("#customRouteGPX").addEventListener("click", () => { if (state.customRoute.length >= 2) downloadGPX(customRouteData(), "warsaw-map-moja-trasa.gpx"); });
   }
 
@@ -959,6 +1014,9 @@
     state,
     routeGPX,
     placeURL,
+    routeShareURL,
+    parseSharedRoute,
+    previewSharedRoute,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
