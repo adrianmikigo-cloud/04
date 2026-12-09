@@ -343,6 +343,26 @@ ok(!q("#tour").classList.contains("is-open") && !q("#customRoute").hidden && d.a
 ok(!w.WM.ui.state.tour.playing, "timer zatrzymany po zamknięciu");
 q("#customRouteClear").click(); q("#customRouteClose").click();
 
+/* Przystanki własnej trasy na mapie i w kartach. */
+q("#customRouteOpen").click();
+w.WM.ui.openLocation("pkin", { focus: false }); q('[data-act="add-route"]').click();
+w.WM.ui.openLocation("zajezdnia", { focus: false }); q('[data-act="add-route"]').click();
+q("#customRouteMap").click();
+ok(!q("#routeInfo").hidden && q("#routeInfoTitle").textContent === "Moja trasa" && qa("#routeInfoStops li").length === 2, "własna trasa ma panel przystanków");
+q('#routeInfoStops [data-route-location="pkin"]').click();
+ok(q(".place-route-nav").textContent.includes("1 / 2"), "nawigacja na karcie dla własnej trasy");
+q('.place-route-nav [data-route-stop="zajezdnia"]').click();
+ok(q("#detail h2").textContent.includes("Zajezdnia") && q(".place-route-nav").textContent.includes("2 / 2"), "kolejny własny przystanek");
+q("#routeInfoClose").click(); q("#routeInfoOpen").click();
+ok(!q("#routeInfo").hidden, "ponowne otwarcie panelu własnej trasy");
+q("#tourBtn").click();
+ok(q("#tourRoute").textContent === "Moja trasa", "przycisk tour odtwarza wyświetlaną własną trasę"); q("#tourClose").click();
+q("#customRouteOpen").click(); q('#customRouteStops [data-move="down"]').click();
+ok(q("#routeInfoStops li:first-child").textContent.includes("Zajezdnia"), "lista przystanków aktualizuje kolejność");
+q("#customRouteClear").click();
+ok(q("#routeInfo").hidden && q("#routeInfoOpen").hidden && !w.WM.ui.state.customRouteShown, "wyczyszczenie własnej trasy usuwa jej panel");
+q("#customRouteClose").click();
+
 /* Gotowe trasy w karcie miejsca. */
 w.WM.ui.openLocation("zabkowska", { focus: false });
 const expectedRoutes = w.WM.store.db.routes.filter(r => r.stops.some(stop => stop.locationId === "zabkowska"));
