@@ -199,3 +199,5 @@ W panelu listy miejsc rozwiń „Dokładność i zdjęcia”, aby zawęzić list
 ### Biblioteka własnych tras
 
 W panelu „Moja trasa” rozwiń „Biblioteka tras” i zapisz bieżącą trasę pod unikalną nazwą. Można przechowywać do 30 kopii. Wczytanie po potwierdzeniu zastępuje bieżący szkic; późniejsza edycja szkicu nie zmienia kopii w bibliotece. Usunięcie kopii wymaga potwierdzenia. Biblioteka i szkic są wyłącznie w tej przeglądarce: wyczyszczenie danych przeglądarki może je usunąć; nie synchronizują się między urządzeniami.
+
+Nazwę zapisanej kopii można zmienić. Przycisk „Aktualizuj” zastępuje jej przystanki bieżącym szkicem po potwierdzeniu; nie zmienia innych kopii.

@@ -38,6 +38,11 @@ jobs:
         run: |
           python3 tools/build_flow_manifest.py
           python3 tools/build_flow_page.py
+      - name: Publish CITY REBORN catalogue
+        # Measures every plate, rebuilds city-reborn/data/catalog.json and keeps
+        # all city-reborn PNGs on the Pages allow-list (build_pages_artifact.py
+        # skips unlisted PNGs).
+        run: python3 tools/city_reborn.py publish
       - name: Check CITY REBORN evidence
         # Every plate: source hash, thumbs, dossier, frozen prompt, history.
         # Not --strict yet: the one plate still waits for its archival record,
@@ -47,9 +52,14 @@ jobs:
         # One page per city from the published catalogue; --check fails the
         # deploy when the checked-in pages are stale (data changed, page not).
         run: |
-          python3 tools/city_reborn.py publish
           python3 tools/build_city_pages.py
           python3 tools/build_city_pages.py --check
+      - name: Check gallery data
+        # Galeria w podglad-galezi.html ma listę grafik generowaną z dysku
+        # (S-34). Jeśli ktoś doda grafikę i nie przebuduje listy, deploy staje.
+        run: |
+          python3 tools/build_gallery_data.py --check
+          python3 tools/build_plansze_page.py --check
       - name: Build shot registry
         # Kanon kadrów czytany przez keyframes/ — generowany z project.json,
         # żeby nowy kadr pojawiał się na stronie bez edycji HTML.

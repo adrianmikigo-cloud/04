@@ -167,4 +167,6 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 
 | S-33 | **Galeria plansz Full HD** | skanuje `assets/media/boards/`, dokłada tytuł/opis/kategorię i generuje statyczną stronę `plansze.html` (filtry, lightbox, pobieranie PNG); `--check` pilnuje aktualności w CI | `python3 tools/build_plansze_page.py` |
 
+| S-34 | **Dane galerii grafik** | czyta `assets/img/` + allow-listę Pages i przepisuje listę `GRAFIKI` w `podglad-galezi.html` (ścieżki webp/thumb, flaga „PNG na Pages”); `--check` pilnuje, żeby galeria nie została w tyle za dyskiem | `python3 tools/build_gallery_data.py` |
+
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.

@@ -245,6 +245,8 @@
       const valid = r.stops.every((id) => WM.store.byId(id)) && new Set(r.stops).size === r.stops.length;
       return '<li><span><b>' + esc(r.name) + '</b><small>' + r.stops.length + ' przystanków' + (valid ? '' : ' · zawiera nieznane lub powtórzone miejsca') + '</small></span>' +
         '<div><button type="button" data-library-action="load" data-index="' + i + '" aria-label="Wczytaj: ' + esc(r.name) + '"' + (valid ? '' : ' disabled') + '>Wczytaj</button> ' +
+        '<button type="button" data-library-action="rename" data-index="' + i + '" aria-label="Zmień nazwę: ' + esc(r.name) + '">Zmień nazwę</button> ' +
+        '<button type="button" data-library-action="update" data-index="' + i + '" aria-label="Zastąp zawartość bieżącą trasą: ' + esc(r.name) + '">Aktualizuj</button> ' +
         '<button type="button" data-library-action="delete" data-index="' + i + '" aria-label="Usuń: ' + esc(r.name) + '">Usuń</button></div></li>';
     }).join("") : '<li class="custom-route-empty">Brak zapisanych tras.</li>';
   }
@@ -275,6 +277,23 @@
         state.customRoute = r.stops.slice();
         const saved = saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
         $("#routeLibraryStatus").textContent = saved ? "Wczytano: " + r.name : "Wczytano w tej sesji, ale nie udało się zapisać bieżącej trasy.";
+      } else if (button.dataset.libraryAction === "rename") {
+        const value = window.prompt("Nowa nazwa trasy (maksymalnie 80 znaków):", r.name);
+        if (value === null) return;
+        const name = value.trim();
+        const status = $("#routeLibraryStatus");
+        if (!name || name.length > 80) { status.textContent = "Wpisz nazwę trasy (maksymalnie 80 znaków)."; return; }
+        if (library.some((other, index) => index !== i && other.name.toLocaleLowerCase("pl") === name.toLocaleLowerCase("pl"))) {
+          status.textContent = "Taka nazwa już istnieje. Wybierz inną nazwę."; return;
+        }
+        const oldName = r.name; r.name = name;
+        if (writeRouteLibrary(library)) { status.textContent = "Zmieniono nazwę: " + oldName + " → " + name; renderRouteLibrary(); }
+      } else if (button.dataset.libraryAction === "update") {
+        const status = $("#routeLibraryStatus");
+        if (!state.customRoute.length) { status.textContent = "Dodaj przynajmniej jedno miejsce do bieżącej trasy."; return; }
+        if (!window.confirm('Zastąpić zapisane przystanki trasy „' + r.name + '” bieżącą trasą (' + state.customRoute.length + ' miejsc)?')) return;
+        r.stops = state.customRoute.slice();
+        if (writeRouteLibrary(library)) { status.textContent = "Zaktualizowano kopię: " + r.name; renderRouteLibrary(); }
       } else if (button.dataset.libraryAction === "delete") {
         if (!window.confirm('Usunąć z biblioteki trasę „' + r.name + '”?')) return;
         library.splice(i, 1);

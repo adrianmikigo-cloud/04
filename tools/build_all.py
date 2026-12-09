@@ -61,6 +61,8 @@ STEPS = [
      None, "każdy kadr z shots.json ma plik webp do wyświetlenia", False),
     ("boards", ["python3", "tools/build_info_boards.py"],
      "assets/media/boards/plansza-01-skill-fullhd.png", "plansze Full HD z danych repo (wymaga Pillow)", True),
+    ("gallery", ["python3", "tools/build_gallery_data.py"],
+     "podglad-galezi.html", "lista grafik w galerii z dysku + allow-listy", False),
     ("boards-page", ["python3", "tools/build_plansze_page.py"],
      "plansze.html", "galeria plansz (statyczna, z manifestu plansz)", False),
     ("check", ["python3", "tools/check_site.py"],
