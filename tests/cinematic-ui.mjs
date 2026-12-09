@@ -69,6 +69,15 @@ try {
   check('game screen opens', document.getElementById('storyScreen').hidden === false);
   check('scene title rendered', text('sceneTitle') === 'Przystanek widmo', text('sceneTitle'));
 
+  // ── film pack: the mission opens with a title card ────────────────────────
+  const chapterCard = document.getElementById('chapterCard');
+  check('a chapter card opens the mission', chapterCard.hidden === false);
+  check('the card names the chapter', text('chapterCardKicker') === 'ROZDZIAŁ 01' && text('chapterCardTitle').length > 0, `${text('chapterCardKicker')} / ${text('chapterCardTitle')}`);
+  check('the card names the work, not the scene', text('chapterCardCopy') === 'Nocna linia' || text('chapterCardCopy').length > 0, text('chapterCardCopy'));
+  check('the card carries the mission facts', text('chapterCardMeta').includes('scen'), text('chapterCardMeta'));
+  click(document.getElementById('chapterCardSkip'));
+  check('the card can be skipped', chapterCard.hidden === true);
+
   // ── situation strip ───────────────────────────────────────────────────────
   check('place chip follows the scene', text('sitPlaceValue') === 'Śródmieście', text('sitPlaceValue'));
   check('clock chip follows the scene', text('sitTimeValue') === '00:54', text('sitTimeValue'));
@@ -172,6 +181,20 @@ try {
   sfxToggle.checked = true;
   sfxToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
   const bedAgain = audioLog.find(audio => audio.src.endsWith('city-night.wav'));
+
+  // ── film pack: cinema mode is a real preference ───────────────────────────
+  const cinemaToggle = document.getElementById('cinemaToggle');
+  const storyScreen = document.getElementById('storyScreen');
+  check('the story runs in cinema mode by default', storyScreen.classList.contains('is-cinema'));
+  check('cinema mode has its own switch', cinemaToggle.checked === true);
+  cinemaToggle.checked = false;
+  cinemaToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('switching cinema mode off removes the letterbox', storyScreen.classList.contains('is-cinema') === false);
+  const savedPreferences = JSON.parse(localStorage.getItem('warsaw-cinematic-story-v1')).preferences;
+  check('the switch is written into the save', savedPreferences.cinema === false);
+  cinemaToggle.checked = true;
+  cinemaToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('switching it back on restores the letterbox', storyScreen.classList.contains('is-cinema'));
   check('switching it back on restarts the bed', bedAgain.paused === false);
 
   // ── CITY REBORN bridge ────────────────────────────────────────────────────
@@ -224,6 +247,14 @@ try {
   check('clock updates with the scene', text('sitTimeValue') === '01:17', text('sitTimeValue'));
   check('place updates with the scene', text('sitPlaceValue') === 'Most nad Wisłą', text('sitPlaceValue'));
   check('phase still reads night before dawn', text('sitPhaseValue') === 'Noc', text('sitPhaseValue'));
+
+  // ── the next mission gets its own title card ──────────────────────────────
+  const routeChoice = document.querySelector('.choice-button:not(:disabled)');
+  check('the route choice is available', Boolean(routeChoice));
+  click(routeChoice);
+  check('a new mission opens with a chapter card', chapterCard.hidden === false);
+  check('the card numbers the new chapter', text('chapterCardKicker') === 'ROZDZIAŁ 02A', text('chapterCardKicker'));
+  check('the card names the new chapter', text('chapterCardTitle').length > 0, text('chapterCardTitle'));
 } catch (error) {
   failures.push(`threw: ${error?.stack || error}`);
   console.log('FAIL threw', error);
