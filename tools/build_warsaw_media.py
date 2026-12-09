@@ -91,12 +91,24 @@ def load_json(path: str):
         return json.load(fh)
 
 
-def dimensions(path: str):
+def dimensions(path: str, fallback_json: str | None = None):
+    """Pixel size, measured with Pillow or read from the catalogue's own record.
+
+    The CI runner has no Pillow, and an item with `w: 0` renders without a
+    height — so the CITY REBORN thumbnails fall back to the size `publish`
+    already measured and recorded (`sourceMeta`/`meta`), never to a guess.
+    """
     try:
         from PIL import Image  # opcjonalnie: bez Pillow pole w/h = 0
         with Image.open(path) as im:
             return im.size
     except Exception:
+        if fallback_json:
+            try:
+                data = load_json(fallback_json)
+                return int(data.get("width") or 0), int(data.get("height") or 0)
+            except Exception:
+                pass
         return (0, 0)
 
 
@@ -261,8 +273,18 @@ def build() -> dict:
         variant = os.path.splitext(os.path.basename(path))[0]
         plate = os.path.basename(os.path.dirname(path))
         thumb = thumb_for(path, 900)
-        w, h = dimensions(path)
         anchor = (cr_index.get(plate) or {}).get("mapPlace") or None
+        meta_file = "city-reborn/data/provenance/" + plate + ".json"
+        w, h = dimensions(path, None)
+        if not w:
+            try:
+                dossier = load_json(meta_file)
+                record = next((v for v in dossier.get("variants", [])
+                               if v.get("key") == variant), {})
+                meta = record.get("meta") or {}
+                w, h = int(meta.get("width") or 0), int(meta.get("height") or 0)
+            except Exception:
+                w, h = 0, 0
         items.append({
             "id": "cr-" + plate + "-" + variant, "type": "image", "cat": "reconstruction",
             "title_pl": "CITY REBORN · " + variant,
