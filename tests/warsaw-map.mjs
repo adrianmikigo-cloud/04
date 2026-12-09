@@ -35,7 +35,7 @@ const ok = (cond, label, extra) => {
 /* ── zaślepka Leaflet ─────────────────────────────────────────────────── */
 function group() {
   return {
-    addTo() { return this; },
+    addTo(target) { if (target && target.layers) target.layers.add(this); return this; },
     clearLayers() { return this; },
     eachLayer() { return this; },
     setStyle() { return this; },
@@ -50,6 +50,8 @@ function fakeMap() {
   const events = {};
   const map = {
     _zoom: 12,
+    layers: new Set(),
+    closePopup() { return map; },
     on() { return map; },
     getZoom() { return map._zoom; },
     setView(la, z) { map._zoom = z || map._zoom; return map; },
@@ -62,7 +64,7 @@ function fakeMap() {
     fitBounds() { return map; },
     invalidateSize() { return map; },
     latLngToContainerPoint(ll) { return { x: (ll[1] - 20.9) * 4000, y: (52.4 - ll[0]) * 4000 }; },
-    removeLayer() { return map; },
+    removeLayer(layer) { map.layers.delete(layer); return map; },
     createPane() { return { style: {}, appendChild() {} }; },
     remove() {},
   };
@@ -145,6 +147,20 @@ for (const id of ["relief", "arcane", "oil", "oil-cartoon", "retro", "relief-arc
 }
 q('#baseSwitch [data-base="satellite"]').click();
 ok(q("#map").classList.contains("base-satellite") && !q("#map").classList.contains("base-relief-pastel"), "powrót na satelitę usuwa poprzedni styl");
+
+/* Nakładki można ukryć bez usuwania zawartości ani podkładu. */
+const overlayCount = fakeMaps[0].layers.size;
+const beforeBase = w.localStorage.getItem("wm.base");
+q("#overlayToggle").click();
+ok(q("#overlayToggle").getAttribute("aria-pressed") === "false", "wyłączanie oznaczeń");
+ok(fakeMaps[0].layers.size === overlayCount - 4, "cztery grupy nakładek usunięte z mapy");
+ok(w.localStorage.getItem("wm.overlays") === "off" && w.localStorage.getItem("wm.base") === beforeBase, "preferencja zapisana bez zmiany podkładu");
+q('#baseSwitch [data-base="relief"]').click();
+ok(fakeMaps[0].layers.size === overlayCount - 4, "zmiana podkładu nie przywraca oznaczeń");
+q("#overlayToggle").click();
+ok(q("#overlayToggle").getAttribute("aria-pressed") === "true" && fakeMaps[0].layers.size === overlayCount, "przywracanie nakładek");
+ok(w.localStorage.getItem("wm.overlays") === "on", "przywrócenie zapamiętane");
+q('#baseSwitch [data-base="satellite"]').click();
 
 /* Powolny zjazd jest dostępny na żądanie i daje się przerwać. */
 w.WM.ui.openLocation("pkin", { focus: false });

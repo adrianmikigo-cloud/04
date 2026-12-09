@@ -911,3 +911,6 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 .place-route-nav{padding:.6rem;margin:.7rem 0;border:1px solid var(--line-2);border-radius:8px}.place-route-nav div{display:flex;flex-wrap:wrap;gap:.35rem}.place-route-nav .btn{font-size:.7rem;padding:.35rem .5rem}
 @media (max-width:640px){.route-info:not([hidden]){max-height:40vh}}
 .map-tools button[hidden]{display:none}
+
+/* Przełącznik nakładek ma czytelną etykietę również na małych ekranach. */
+.map-tools #overlayToggle{width:auto;height:auto;min-height:36px;padding:.4rem .5rem;font-size:.62rem}
