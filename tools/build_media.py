@@ -56,6 +56,7 @@ LOGOS_ROOT = ROOT / "assets" / "media" / "logos"
 CHARS_ROOT = ROOT / "assets" / "media" / "characters"
 PROJECT_JSON = ROOT / "assets" / "data" / "project.json"
 OUT = ROOT / "assets" / "data" / "media-manifest.json"
+KEEP_PNG: set[str] = set()   # filled in main() from tools/pages-keep-png.txt
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg"}
 VIDEO_EXTS = {".mp4", ".webm", ".mov", ".m4v", ".ogv"}
@@ -87,6 +88,50 @@ def natural_key(text: str):
 
 def rel(path: pathlib.Path) -> str:
     return path.relative_to(ROOT).as_posix()
+
+
+def load_keep_png() -> set[str]:
+    """PNG masters the Pages artifact actually publishes (tools/pages-keep-png.txt).
+
+    A PNG outside this list stays in the repository but 404s on the website.
+    The catalogue uses the same contract as /studio/: point "open original" at
+    the published derivative instead of a dead master, and say so in the title.
+    """
+    keep: set[str] = set()
+    list_path = ROOT / "tools" / "pages-keep-png.txt"
+    if list_path.is_file():
+        for line in list_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                keep.add(line)
+    return keep
+
+
+def light_paths(path: pathlib.Path) -> tuple[str | None, str | None]:
+    """Light WebP derivatives for a published PNG, or (None, None).
+
+    The catalogue grid and the lightbox do not need a multi-megabyte PNG
+    master: `tools/build_studio_thumbs.py` already writes a 480 px `thumb` and
+    a 1500 px `big` WebP for every artwork (that is what /studio/ shows). The
+    same files serve the catalogue, so a fully scrolled catalogue page stops
+    pulling ~300 MB of PNG masters. `src` keeps pointing at the original, which
+    stays the "open the master" target.
+
+    Paths follow build_studio_index.thumb_paths(): assets/img/... maps to
+    assets/thumbs/..., everything else to assets/studio/thumbs/...
+    """
+    if path.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+        return None, None
+    rp = rel(path)
+    if rp.startswith("assets/img/"):
+        stem = rp[len("assets/img/"):].rsplit(".", 1)[0]
+        thumb, big = f"assets/thumbs/{stem}.webp", f"assets/thumbs/{stem}@2x.webp"
+    else:
+        stem = rp.rsplit(".", 1)[0]
+        thumb, big = f"assets/studio/thumbs/{stem}.webp", f"assets/studio/thumbs/{stem}@2x.webp"
+    ok_thumb = (ROOT / thumb).is_file()
+    ok_big = (ROOT / big).is_file()
+    return (thumb if ok_thumb else None), (big if ok_big else None)
 
 
 def title_from_name(path: pathlib.Path, strip_code: bool = True) -> str:
@@ -145,6 +190,28 @@ def load_existing_added() -> dict[str, str]:
         added = it.get("added")
         if isinstance(src, str) and isinstance(added, str) and added and src not in out:
             out[src] = added
+    return out
+
+
+def load_branch_added() -> dict[str, str]:
+    """`branchVideos` keeps its own `added` — reuse it instead of re-deriving.
+
+    `load_existing_added()` reads acts/episodes/scenes, logos, characters and
+    `latest`, but not `branchVideos`; without this map every video is dated by
+    git, and in a squashed history that is the squash commit, not the file.
+    """
+    if not OUT.is_file():
+        return {}
+    try:
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out: dict[str, str] = {}
+    for it in prev.get("branchVideos") or []:
+        src = it.get("src")
+        added = it.get("added")
+        if isinstance(src, str) and isinstance(added, str) and added:
+            out.setdefault(src, added)
     return out
 
 
@@ -396,6 +463,9 @@ def resolve_meta(
 
 
 def main() -> int:
+    global KEEP_PNG
+    KEEP_PNG = load_keep_png()
+
     scenes, ep_to_act = load_scene_index()
     by_id = {s["id"].lower(): s for s in scenes if s["id"]}
     scene_order = {s["id"]: s["order"] for s in scenes if s["id"]}
@@ -409,6 +479,7 @@ def main() -> int:
     by_num_unique = {k: v[0] for k, v in num_counts.items() if len(v) == 1}
 
     prev_added = load_existing_added()
+    prev_added.update({k: v for k, v in load_branch_added().items() if k not in prev_added})
     git_added = load_git_added_map()
 
     act_numbers = set(KNOWN_ACTS)
@@ -504,6 +575,12 @@ def main() -> int:
             dims = read_image_size(p)
             if dims:
                 item["width"], item["height"] = dims
+            thumb, big = light_paths(p)
+            if thumb:
+                item["thumb"] = thumb
+            if big:
+                item["big"] = big
+            item["origPublished"] = rp in KEEP_PNG
         else:
             poster = images_by_key.get((p.parent, p.stem))
             if poster is None:
@@ -570,6 +647,12 @@ def main() -> int:
                 "category": "logo",
                 "isBoard": is_board,
             }
+            thumb, big = light_paths(p)
+            if thumb:
+                item["thumb"] = thumb
+            if big:
+                item["big"] = big
+            item["origPublished"] = rp in KEEP_PNG
             if cap.get("title_pl"):
                 item["title_pl"] = cap["title_pl"]
             if cap.get("note"):
@@ -620,6 +703,12 @@ def main() -> int:
                 "category": "character",
                 "isBoard": is_board,
             }
+            thumb, big = light_paths(p)
+            if thumb:
+                item["thumb"] = thumb
+            if big:
+                item["big"] = big
+            item["origPublished"] = rp in KEEP_PNG
             if cap.get("title_pl"):
                 item["title_pl"] = cap["title_pl"]
             if cap.get("note"):
@@ -742,7 +831,11 @@ def main() -> int:
             "act": f.get("act"),
             "episode": f.get("episode"),
             "scene": f.get("scene"),
-            "added": f.get("added") or "",
+            # the video manifest re-derives `added` from git; in a squashed
+            # history that is the squash date, so the media manifest keeps the
+            # older, more truthful stamp it already published
+            "added": (load_existing_added().get(f["src"]) or load_branch_added().get(f["src"])
+                      or f.get("added") or ""),
             "videoId": f["id"],
             "videoCategory": f["category"],
             "canonicalSrc": f["src"],

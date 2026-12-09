@@ -102,6 +102,32 @@ ok(withPlace > 0, "pliki powiązane z miejscami", withPlace);
 const titleMatches = media.items.filter((i) => i.locationMatch === "title").length;
 ok(titleMatches > 0, "kadry z miejscem wg tytułu", titleMatches);
 
+/* rekonstrukcja CITY REBORN: wymiar z dossier, karta otwiera podgląd z linkiem do płyty */
+const crItem = media.items.find((i) => i.cat === "reconstruction");
+if (crItem) {
+  ok(crItem.w > 0 && crItem.h > 0, "rekonstrukcja ma wymiar (z dossier, bez Pillow)", `${crItem.w}×${crItem.h}`);
+  ok(/^#\/plate\/[^/]+$/.test((crItem.link || "").split("#")[1] ? "#" + crItem.link.split("#")[1] : ""),
+     "karta prowadzi do dossier płyty", crItem.link);
+}
+const chips = qa("#chips .chip");
+const crChip = chips.find((b) => /Rekonstrukcje/.test(b.textContent));
+if (crChip) {
+  crChip.click();
+  await new Promise((r) => setTimeout(r, 120));
+  const cards = qa(".card");
+  ok(cards.length === media.items.filter((i) => i.cat === "reconstruction").length,
+     "filtr Rekonstrukcje", cards.length + " kart");
+  if (cards.length) {
+    cards[0].click();
+    await new Promise((r) => setTimeout(r, 120));
+    ok(q("#lb .side a[href*='#/plate/']") !== null, "podgląd linkuje do dossier płyty");
+    ok(/Dossier płyty/.test(q("#lb .side").textContent), "przycisk nazwany wprost");
+    q("#lb .close").click();
+  }
+  chips[0].click();
+  await new Promise((r) => setTimeout(r, 80));
+}
+
 ok(errors.length === 0, "brak błędów konsoli", errors.slice(0, 2).join(" | "));
 
 console.log(failed ? `\n✗ ${failed} asercji nie przeszło` : "\n✓ wszystkie asercje przeszły");

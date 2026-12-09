@@ -38,8 +38,39 @@ const I18N = {
     'lib.title': 'Płyty <em>zdjęciowe</em>',
     'lib.search': 'Szukaj: miasto, dzielnica, tytuł…',
     'lib.empty': 'Brak płyt dla tego filtra.',
+    'lib.onlySourced': 'Tylko potwierdzone źródła',
+    'lib.cityPages': 'Strony miast ↗',
+    'lib.sourced': 'potwierdzone źródło',
+    'lib.unsourced': 'źródło do potwierdzenia',
     'detail.download': 'Pobierz najwyższą rozdzielczość',
+    'detail.dossier': 'Pobierz dossier',
+    'detail.pack': 'Pobierz paczkę 3 wariantów',
+    'detail.cityPage': 'Strona miasta ↗',
+    'detail.story': 'Zobacz w FIVE VOICES ↗',
+    'detail.map': 'Zobacz na mapie miasta ↗',
+    'cmp.modeOriginal': 'Oryginał ↔ wariant',
+    'cmp.modeVariants': 'Wariant ↔ wariant',
+    'city.page': 'Miasto',
+    'lib.cityPack': 'Paczka miasta ↓',
+    'sort.default': 'Kolejność archiwum',
+    'sort.yearAsc': 'Rok ↑',
+    'sort.yearDesc': 'Rok ↓',
+    'sort.district': 'Dzielnica',
+    'sort.variants': 'Warianty ↓',
+    'meta.history': 'Historia wariantów',
+    'history.entry': '{model} · {when}',
+    'history.reason': 'powód: {r}',
+    'history.open': 'Zobacz zarchiwizowany plik',
+    'history.none': 'Ten wariant nie był jeszcze nadpisywany.',
+    'timeline.original': 'Zdjęcie {date}',
+    'timeline.count': '{n} generacji',
     'detail.open': 'Otwórz plik ↗',
+    'meta.source': 'Zdjęcie źródłowe',
+    'meta.promptFile': 'Pobierz zamrożony prompt (JSON)',
+    'source.open': 'Zobacz rekord w archiwum ↗',
+    'source.known': 'Archiwum: {a} · {c}',
+    'source.none': 'Brak potwierdzonego rekordu archiwalnego. To zdjęcie dostarczone przez użytkownika — link do archiwum dopiszemy, gdy tylko będzie znane. Dossier zawiera hash i pełną proweniencję.',
+    'source.file': '{w}×{h} · {f} · {b}',
     'cmp.original': 'ORYGINAŁ',
     'cmp.hint': 'Przeciągnij suwak (lub użyj ← →), aby porównać. Klawisze 1–3 zmieniają wariant.',
     'meta.plate': 'Płyta',
@@ -94,8 +125,39 @@ const I18N = {
     'lib.title': 'The <em>plates</em>',
     'lib.search': 'Search: city, district, title…',
     'lib.empty': 'No plates for this filter.',
+    'lib.onlySourced': 'Confirmed sources only',
+    'lib.cityPages': 'City pages ↗',
+    'lib.sourced': 'confirmed source',
+    'lib.unsourced': 'source to be confirmed',
     'detail.download': 'Download highest resolution',
+    'detail.dossier': 'Download dossier',
+    'detail.pack': 'Download the 3-variant pack',
+    'detail.cityPage': 'City page ↗',
+    'detail.story': 'See it in FIVE VOICES ↗',
+    'detail.map': 'Open in the city map ↗',
+    'cmp.modeOriginal': 'Original ↔ variant',
+    'cmp.modeVariants': 'Variant ↔ variant',
+    'city.page': 'City',
+    'lib.cityPack': 'City pack ↓',
+    'sort.default': 'Archive order',
+    'sort.yearAsc': 'Year ↑',
+    'sort.yearDesc': 'Year ↓',
+    'sort.district': 'District',
+    'sort.variants': 'Variants ↓',
+    'meta.history': 'Variant history',
+    'history.entry': '{model} · {when}',
+    'history.reason': 'reason: {r}',
+    'history.open': 'Open the archived file',
+    'history.none': 'This variant has not been overwritten yet.',
+    'timeline.original': 'Photo {date}',
+    'timeline.count': '{n} generations',
     'detail.open': 'Open file ↗',
+    'meta.source': 'Source photograph',
+    'meta.promptFile': 'Download frozen prompt (JSON)',
+    'source.open': 'See the archive record ↗',
+    'source.known': 'Archive: {a} · {c}',
+    'source.none': 'No confirmed archival record yet. This photograph was supplied by the user — the archive link will be added as soon as it is known. The dossier carries the hash and the full provenance.',
+    'source.file': '{w}×{h} · {f} · {b}',
     'cmp.original': 'ORIGINAL',
     'cmp.hint': 'Drag the handle (or use ← →) to compare. Keys 1–3 switch variant.',
     'meta.plate': 'Plate',
@@ -129,9 +191,11 @@ const state = {
   lang: 'pl',
   catalog: null,
   bridge: { online: false, providers: [], ready: 0 },
-  filter: { city: '', district: '', q: '' },
+  filter: { city: '', district: '', q: '', onlySourced: false, sort: 'default' },
   current: { plate: null, variant: 'historical' },
   compare: 50,
+  compareMode: 'original',          // original | variants
+  sides: { left: 'historical', right: 'modern' },
   pending: { file: null, meta: null, url: null },
 };
 
@@ -142,7 +206,10 @@ const t = (key, vars = {}) => {
   return out;
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const asset = (rel) => (rel ? new URL(/^https?:/.test(rel) ? rel : '../' + rel.replace(/^\.?\//, ''), location.href).href : '');
+const asset = (rel, version = '') => (rel ? new URL(/^https?:/.test(rel) ? rel : '../' + rel.replace(/^\.?\//, ''), location.href).href + (version ? `?v=${version}` : '') : '');
+// the catalogue timestamp busts the image cache; links that point at a *file*
+// (downloads, "open file", tests) stay clean — only <img> sources get the tag
+const imgSrc = (rel) => asset(rel, cacheVer());
 const fmtDur = (s) => (s == null ? '—' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`);
 const fmtBytes = (b) => (!b ? '—' : b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
 const placeOf = (plate, lang = state.lang) => {
@@ -219,14 +286,24 @@ function renderFilters() {
 function filteredPlates() {
   const { city, district, q } = state.filter;
   const needle = q.trim().toLowerCase();
-  return state.catalog.plates.filter((p) => {
+  const plates = state.catalog.plates.filter((p) => {
     if (city && p.city !== city) return false;
     if (district && p.district !== district) return false;
+    if (state.filter.onlySourced && !p.sourceUrl) return false;
     if (!needle) return true;
-    return [p.id, titleOf(p, 'pl'), titleOf(p, 'en'), placeOf(p), p.date]
+    return [p.id, titleOf(p, 'pl'), titleOf(p, 'en'), placeOf(p), p.date, p.sourceArchive]
       .join(' ').toLowerCase().includes(needle);
   });
+  const year = (p) => Number(String(p.date || '').match(/\d{4}/)?.[0] || 0);
+  const sorted = [...plates];
+  if (state.filter.sort === 'year-asc') sorted.sort((a, b) => year(a) - year(b));
+  if (state.filter.sort === 'year-desc') sorted.sort((a, b) => year(b) - year(a));
+  if (state.filter.sort === 'district') sorted.sort((a, b) => String(a.district).localeCompare(String(b.district), 'pl'));
+  if (state.filter.sort === 'variants') sorted.sort((a, b) => (b.ready || 0) - (a.ready || 0));
+  return sorted;
 }
+
+const cacheVer = () => (state.catalog && state.catalog.generated ? state.catalog.generated.replace(/[^0-9]/g, '').slice(0, 12) : '');
 
 function renderGrid() {
   if (!state.catalog) return;
@@ -234,15 +311,20 @@ function renderGrid() {
   $('#libCount').textContent = `${plates.length} / ${state.catalog.plates.length}`;
   $('#empty').hidden = plates.length > 0;
   $('#grid').innerHTML = plates.map((p) => {
-    const thumb = asset(p.source);
+    const thumb = imgSrc(p.sourceThumb || p.source);
+    const strip = p.variants.filter((v) => v.status === 'ready' && (v.thumb || v.file))
+      .map((v) => `<span class="card-variant" data-key="${esc(v.key)}">
+        <img src="${esc(imgSrc(v.thumb || v.file))}" alt="${esc(titleOf(p))} — ${esc(v.label)}" loading="lazy" decoding="async">
+        <small>${esc(t('var.' + v.key))}</small></span>`).join('');
     return `<button class="card" data-plate="${esc(p.id)}" aria-label="${esc(titleOf(p))}">
       <span class="card-media">
         <span class="card-year">${esc(p.date || '—')}</span>
         <img src="${esc(thumb)}" alt="${esc(titleOf(p))} — ${esc(p.date || '')}" loading="lazy" decoding="async">
         <span class="card-badge">${esc(t('card.variants', { n: p.ready }))}</span>
       </span>
+      ${strip ? `<span class="card-variants">${strip}</span>` : ''}
       <span class="card-body">
-        <span class="card-place">${esc(placeOf(p))}</span>
+        <span class="card-place">${esc(placeOf(p))}<span class="src-dot ${p.sourceUrl ? 'ok' : ''}" title="${esc(t(p.sourceUrl ? 'lib.sourced' : 'lib.unsourced'))}" aria-label="${esc(t(p.sourceUrl ? 'lib.sourced' : 'lib.unsourced'))}"></span></span>
         <span class="card-title">${esc(titleOf(p))}</span>
         <span class="card-meta"><span>${esc(p.sourceMeta.width)}×${esc(p.sourceMeta.height)}</span><span>${esc(p.sourceMeta.orientation)}</span><span>${esc(p.id)}</span></span>
       </span>
@@ -277,6 +359,100 @@ function closePlate() {
 
 function variantOf(plate, key) { return plate.variants.find((v) => v.key === key) || plate.variants[0]; }
 
+function readyVariants(plate) {
+  return (plate?.variants || []).filter((v) => v.status === 'ready' && v.file);
+}
+
+function compareSides(plate) {
+  // variant ↔ variant needs two ready restorations; fall back to original ↔ variant
+  const ready = readyVariants(plate);
+  if (state.compareMode !== 'variants' || ready.length < 2) {
+    const variant = variantOf(plate, state.current.variant);
+    return { mode: 'original', base: variant, over: null };
+  }
+  const pick = (preferred) => ready.find((v) => v.key === preferred) || null;
+  let left = pick(state.sides.left) || ready[0];
+  let right = pick(state.sides.right) || ready.find((v) => v.key !== left.key) || ready[1];
+  if (right.key === left.key) right = ready.find((v) => v.key !== left.key) || right;
+  return { mode: 'variants', base: right, over: left };
+}
+
+function renderTimeline(plate) {
+  const host = $('#timeline');
+  if (!host) return;
+  const ready = readyVariants(plate);
+  const steps = [
+    { key: 'original', label: t('timeline.original', { date: plate.date || '—' }), state: 'original' },
+    ...ready.map((v) => ({ key: v.key, label: t('var.' + v.key), state: 'ready' })),
+  ];
+  host.innerHTML = steps.map((step, i) => `
+    <button class="tl-step" data-step="${esc(step.key)}" data-state="${step.state}"
+      aria-current="${step.key === state.current.variant ? 'true' : 'false'}"
+      title="${esc(step.label)}">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <span class="tl-label">${esc(step.label)}</span>
+      ${i < steps.length - 1 ? '<span class="tl-line" aria-hidden="true"></span>' : ''}
+    </button>`).join('');
+  const generations = Object.values(plate.history || {}).reduce((n, list) => n + (list?.length || 0), 0);
+  host.setAttribute('title', t('timeline.count', { n: generations }));
+}
+
+function renderHistory(plate) {
+  const box = $('#historyBox');
+  const host = $('#dHistory');
+  if (!box || !host) return;
+  const history = plate.history || {};
+  const keys = Object.keys(history).filter((k) => history[k]?.length);
+  if (!keys.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  host.innerHTML = keys.map((key) => `
+    <div class="hist-group">
+      <b>${esc(t('var.' + key))}</b>
+      <ol>${history[key].map((item) => `
+        <li>
+          <span class="hist-meta">${esc(t('history.entry', { model: item.model || '—', when: (item.supersededAt || '').replace('T', ' ').replace('Z', ' UTC') }))}</span>
+          ${item.reason ? `<span class="hist-reason">${esc(t('history.reason', { r: item.reason }))}</span>` : ''}
+          ${item.archived ? `<a class="hist-link" href="${esc(asset(item.archived))}" target="_blank" rel="noopener" data-i18n="history.open">${esc(t('history.open'))}</a>` : ''}
+        </li>`).join('')}
+      </ol>
+    </div>`).join('');
+}
+
+function renderCmpModes(plate) {
+  const ready = readyVariants(plate);
+  const modes = $('#cmpModes');
+  if (!modes) return;
+  modes.querySelectorAll('.mode').forEach((b) => {
+    const allowed = b.dataset.mode === 'original' || ready.length >= 2;
+    b.hidden = !allowed;
+    b.setAttribute('aria-pressed', String(state.compareMode === b.dataset.mode || (!allowed && b.dataset.mode === 'original')));
+  });
+  const both = state.compareMode === 'variants' && ready.length >= 2;
+  const opts = (selected, exclude) => ready.map((v) => {
+    const disabled = exclude && v.key === exclude ? ' disabled' : '';
+    return `<option value="${esc(v.key)}"${v.key === selected ? ' selected' : ''}${disabled}>${esc(t('var.' + v.key))}</option>`;
+  }).join('');
+  const sides = compareSides(plate);
+  const leftSel = $('#cmpLeft');
+  const rightSel = $('#cmpRight');
+  if (leftSel && rightSel) {
+    leftSel.hidden = !both; rightSel.hidden = !both;
+    if (both) {
+      leftSel.innerHTML = opts(sides.over?.key, sides.base?.key);
+      rightSel.innerHTML = opts(sides.base?.key, sides.over?.key);
+      leftSel.setAttribute('aria-label', state.lang === 'pl' ? 'Lewy wariant' : 'Left variant');
+      rightSel.setAttribute('aria-label', state.lang === 'pl' ? 'Prawy wariant' : 'Right variant');
+    }
+  }
+  const cmpBody = $('#cmp');
+  cmpBody.setAttribute('aria-label', both
+    ? (state.lang === 'pl' ? 'Porównanie wariantów odbudowy' : 'Comparison of rebuilding variants')
+    : (state.lang === 'pl' ? 'Porównanie ORIGINAL / RESTORED' : 'ORIGINAL / RESTORED comparison'));
+}
+
 function renderDetail() {
   const plate = state.current.plate;
   if (!plate) return;
@@ -287,14 +463,27 @@ function renderDetail() {
   const restored = variant.status === 'ready' ? asset(variant.file) : '';
   const source = asset(plate.source);
   const cmp = $('#cmp');
+  const sides = compareSides(plate);
+  const both = sides.mode === 'variants';
   const aspect = plate.sourceMeta.aspect || 1.5;
   cmp.style.setProperty('--cmp-aspect', String(aspect));
-  $('#cmpBase').src = restored || source;
-  $('#cmpBase').alt = `${titleOf(plate)} — ${variant.label}`;
-  $('#cmpSource').src = source;
-  $('#cmpSource').alt = `${titleOf(plate)} — original`;
-  $('#cmpTagRight').textContent = variant.status === 'ready' ? variant.label.toUpperCase() : 'NO VARIANT';
-  cmp.classList.toggle('no-compare', variant.status !== 'ready');
+  if (both) {
+    $('#cmpBase').src = imgSrc(sides.base.file);
+    $('#cmpBase').alt = `${titleOf(plate)} — ${sides.base.label}`;
+    $('#cmpSource').src = imgSrc(sides.over.file);
+    $('#cmpSource').alt = `${titleOf(plate)} — ${sides.over.label}`;
+    $('#cmpTagLeft').textContent = sides.over.label.toUpperCase();
+    $('#cmpTagRight').textContent = sides.base.label.toUpperCase();
+  } else {
+    $('#cmpBase').src = restored ? imgSrc(variant.file) : imgSrc(plate.source);
+    $('#cmpBase').alt = `${titleOf(plate)} — ${variant.label}`;
+    $('#cmpSource').src = imgSrc(plate.source);
+    $('#cmpSource').alt = `${titleOf(plate)} — original`;
+    $('#cmpTagLeft').textContent = t('cmp.original');
+    $('#cmpTagRight').textContent = variant.status === 'ready' ? variant.label.toUpperCase() : 'NO VARIANT';
+  }
+  cmp.classList.toggle('no-compare', both ? false : variant.status !== 'ready');
+  renderCmpModes(plate);
   setCompare(state.compare);
 
   $('#variants').innerHTML = plate.variants.map((v) => `
@@ -308,6 +497,66 @@ function renderDetail() {
   if (restored) { dl.href = restored; dl.setAttribute('download', `${plate.id}-${variant.key}.png`); dl.removeAttribute('aria-disabled'); }
   else { dl.removeAttribute('href'); dl.setAttribute('aria-disabled', 'true'); }
   $('#dOpen').href = restored || source;
+  const cityLink = $('#dCityPage');
+  if (cityLink) {
+    cityLink.href = new URL(`miasto/${encodeURIComponent(plate.city)}/`, location.href).href;
+    cityLink.hidden = false;
+  }
+  // story link: only when the plate records the atlas place it belongs to
+  const storyLink = $('#dStory');
+  if (storyLink) {
+    if (plate.storyPlace) {
+      storyLink.href = new URL(`../cinematic/?place=${encodeURIComponent(plate.storyPlace)}`, location.href).href;
+      storyLink.hidden = false;
+    } else { storyLink.hidden = true; storyLink.removeAttribute('href'); }
+  }
+  // map link: only when the plate is anchored in WARSAW MAP's locations
+  const mapLink = $('#dMap');
+  if (mapLink) {
+    if (plate.mapPlace) {
+      mapLink.href = new URL(`../warsaw-map/?place=${encodeURIComponent(plate.mapPlace)}`, location.href).href;
+      mapLink.hidden = false;
+    } else { mapLink.hidden = true; mapLink.removeAttribute('href'); }
+  }
+  const pack = $('#dPack');
+  if (pack) {
+    pack.setAttribute('download', packFileName(plate));
+    pack.classList.toggle('disabled', readyVariants(plate).length === 0);
+    pack.classList.toggle('busy', false);
+  }
+
+  renderTimeline(plate);
+  renderHistory(plate);
+
+  // provenance: the dossier is written by `publish`, the prompt file by `generate`
+  const dossierHref = asset(plate.dossier || `data/provenance/${plate.id}.json`);
+  for (const id of ['#dDossier', '#dDossier2']) { const a = $(id); if (a) a.href = dossierHref; }
+  const promptFile = $('#dPromptFile');
+  if (promptFile) {
+    if (variant.promptFile || variant.status === 'ready') {
+      promptFile.href = asset(variant.promptFile || `data/prompts/${plate.id}/${variant.key}.json`);
+      promptFile.hidden = false;
+    } else { promptFile.hidden = true; promptFile.removeAttribute('href'); }
+  }
+
+  // source photograph + archive record (only what is actually recorded)
+  const src = $('#dSource');
+  if (src) {
+    const sMeta = plate.sourceMeta || {};
+    src.innerHTML = `
+      <img src="${esc(imgSrc(plate.sourceThumb || plate.source))}" alt="${esc(titleOf(plate))} — ${esc(state.lang === 'pl' ? 'zdjęcie źródłowe' : 'source photograph')}" loading="lazy" decoding="async">
+      <p class="mono">${esc(t('source.file', { w: sMeta.width, h: sMeta.height, f: String(sMeta.format || '').toUpperCase(), b: fmtBytes(sMeta.bytes) }))}</p>`;
+  }
+  const srcLink = $('#dSourceLink');
+  const srcNote = $('#dSourceNote');
+  if (srcLink && srcNote) {
+    if (plate.sourceUrl) {
+      srcLink.href = plate.sourceUrl; srcLink.hidden = false;
+      srcNote.textContent = plate.sourceArchive || plate.sourceCredit
+        ? t('source.known', { a: plate.sourceArchive || '—', c: plate.sourceCredit || '—' }) : '';
+    } else { srcLink.hidden = true; srcLink.removeAttribute('href'); srcNote.textContent = t('source.none'); }
+    if (plate.sourceLicense) srcNote.textContent = `${srcNote.textContent} · ${plate.sourceLicense}`.trim();
+  }
 
   const rows = [
     ['miasto / city', (state.catalog.cities[plate.city] || {})[state.lang] || plate.city],
@@ -397,6 +646,191 @@ function wireCompare() {
     if (e.key === 'ArrowLeft') { e.preventDefault(); setCompare(state.compare - 4); }
     if (e.key === 'ArrowRight') { e.preventDefault(); setCompare(state.compare + 4); }
   });
+}
+
+/* ── export pack (client-side ZIP, no dependencies) ─────────── */
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function zipStore(files) {
+  // files: [{ name, data: Uint8Array }] → a valid store-only ZIP (no compression)
+  // The buffer is built with the page's own constructors: a Uint8Array from
+  // another realm (an iframe, a test harness) writes through a different
+  // DataView and silently corrupts offsets, so nothing is taken from outside.
+  const Buf = Uint8Array;
+  const encoder = new TextEncoder();
+  const names = files.map((file) => encoder.encode(file.name));
+  const localSize = files.reduce((n, f, i) => n + 30 + names[i].length + f.data.byteLength, 0);
+  const centralSize = files.reduce((n, f, i) => n + 46 + names[i].length, 0);
+  const out = new Buf(localSize + centralSize + 22);
+  const view = new DataView(out.buffer);
+  const dosTime = 0;
+  const dosDate = ((2026 - 1980) << 9) | (12 << 5) | 9;
+  let cursor = 0;
+  const offsets = [];
+  files.forEach((file, i) => {
+    const name = names[i];
+    const data = file.data;
+    offsets.push(cursor);
+    view.setUint32(cursor, 0x04034b50, true);
+    view.setUint16(cursor + 4, 20, true);      // version needed
+    view.setUint16(cursor + 6, 0x0800, true);  // UTF-8 names
+    view.setUint16(cursor + 8, 0, true);       // stored
+    view.setUint16(cursor + 10, dosTime, true);
+    view.setUint16(cursor + 12, dosDate, true);
+    view.setUint32(cursor + 14, crc32(data), true);
+    view.setUint32(cursor + 18, data.byteLength, true);
+    view.setUint32(cursor + 22, data.byteLength, true);
+    view.setUint16(cursor + 26, name.length, true);
+    out.set(name, cursor + 30);
+    out.set(data, cursor + 30 + name.length);
+    cursor += 30 + name.length + data.byteLength;
+  });
+  const cdStart = cursor;
+  files.forEach((file, i) => {
+    const name = names[i];
+    const data = file.data;
+    view.setUint32(cursor, 0x02014b50, true);
+    view.setUint16(cursor + 4, 20, true);      // version made by
+    view.setUint16(cursor + 6, 20, true);      // version needed
+    view.setUint16(cursor + 8, 0x0800, true);  // UTF-8 names
+    view.setUint16(cursor + 10, 0, true);      // stored
+    view.setUint16(cursor + 12, dosTime, true);
+    view.setUint16(cursor + 14, dosDate, true);
+    view.setUint32(cursor + 16, crc32(data), true);
+    view.setUint32(cursor + 20, data.byteLength, true);
+    view.setUint32(cursor + 24, data.byteLength, true);
+    view.setUint16(cursor + 28, name.length, true);
+    view.setUint16(cursor + 30, 0, true);      // extra length
+    view.setUint16(cursor + 32, 0, true);      // comment length
+    view.setUint16(cursor + 34, 0, true);      // disk start
+    view.setUint16(cursor + 36, 0, true);      // internal attributes
+    view.setUint32(cursor + 38, 0, true);      // external attributes
+    view.setUint32(cursor + 42, offsets[i], true);  // local header offset
+    out.set(name, cursor + 46);
+    cursor += 46 + name.length;
+  });
+  const cdSize = cursor - cdStart;
+  view.setUint32(cursor, 0x06054b50, true);
+  view.setUint16(cursor + 8, files.length, true);
+  view.setUint16(cursor + 10, files.length, true);
+  view.setUint32(cursor + 12, cdSize, true);
+  view.setUint32(cursor + 16, cdStart, true);
+  return new Blob([out], { type: 'application/zip' });
+}
+
+function packFileName(plate) {
+  return `${plate.id}-pack.zip`;
+}
+
+function cityPackFileName(city) {
+  return `${city}-city-pack.zip`;
+}
+
+async function buildCityPack(city) {
+  const plates = state.catalog.plates.filter((p) => p.city === city);
+  const index = {
+    schema: 'city-reborn/city-pack@1',
+    city,
+    cityLabel: (state.catalog.cities[city] || {})[state.lang] || city,
+    generated: new Date().toISOString(),
+    disclaimer: 'AI reconstructions are hypotheses of rebuilding, not conservation documentation.',
+    plates: plates.map((p) => ({
+      id: p.id,
+      title: p.title,
+      place: p.place,
+      date: p.date,
+      source: p.source,
+      sourceUrl: p.sourceUrl || '',
+      sourceArchive: p.sourceArchive || '',
+      sourceLicense: p.sourceLicense || '',
+      variants: readyVariants(p).map((v) => ({ key: v.key, file: v.file, model: v.model, generated: v.generated })),
+      dossier: p.dossier || `data/provenance/${p.id}.json`,
+    })),
+  };
+  const files = [{ name: 'index.json', data: new TextEncoder().encode(JSON.stringify(index, null, 2)) }];
+  for (const plate of plates) {
+    for (const variant of readyVariants(plate)) {
+      const res = await fetch(asset(variant.file));
+      if (!res.ok) continue;
+      files.push({ name: `${plate.id}/${variant.key}.png`, data: new Uint8Array(await res.arrayBuffer()) });
+    }
+    const dossierHref = asset(plate.dossier || `data/provenance/${plate.id}.json`);
+    const res = await fetch(dossierHref);
+    if (res.ok) files.push({ name: `${plate.id}/dossier.json`, data: new Uint8Array(await res.arrayBuffer()) });
+  }
+  files.push({
+    name: 'README.txt',
+    data: new TextEncoder().encode(
+      `CITY REBORN — ${index.cityLabel} (${plates.length} płyt)\n\n` +
+      `Każdy folder to jedna płyta: 3 warianty odbudowy + dossier.json z hashami, modelami i promprami.\n` +
+      `index.json zbiera rekordy źródłowe całego miasta.\n\n` +
+      `Wizualizacje AI to hipotezy odbudowy, nie dokumentacja konserwatorska.\n` +
+      `AI reconstructions are hypotheses of rebuilding, not conservation documentation.\n`),
+  });
+  return zipStore(files);
+}
+
+async function buildPack(plate) {
+  const files = [];
+  const ready = readyVariants(plate);
+  for (const variant of ready) {
+    const res = await fetch(asset(variant.file));
+    if (!res.ok) continue;
+    files.push({ name: `${plate.id}-${variant.key}.png`, data: new Uint8Array(await res.arrayBuffer()) });
+  }
+  const res = await fetch(asset(plate.dossier || `data/provenance/${plate.id}.json`));
+  if (res.ok) {
+    files.push({ name: `${plate.id}-dossier.json`, data: new Uint8Array(await res.arrayBuffer()) });
+  }
+  files.push({
+    name: 'README.txt',
+    data: new TextEncoder().encode(
+      `${plate.title?.pl || plate.id}\n${plate.title?.en || ''}\n\n` +
+      `Miasto / city: ${plate.place || plate.city}\nRok / year: ${plate.date || '—'}\n` +
+      `Zdjęcie źródłowe / source: ${plate.source}\n` +
+      (plate.sourceUrl ? `Rekord w archiwum / archive record: ${plate.sourceUrl}\n` : '') +
+      (plate.sourceArchive ? `Archiwum / archive: ${plate.sourceArchive}\n` : '') +
+      (plate.sourceLicense ? `Licencja / licence: ${plate.sourceLicense}\n` : '') +
+      `\nWarianty / variants: ${ready.map((v) => v.key).join(', ')}\n` +
+      `\nDossier (${plate.id}-dossier.json) zawiera hashe, modele i zamrożone prompty.\n` +
+      `Wizualizacje AI to hipotezy odbudowy, nie dokumentacja konserwatorska.\n` +
+      `AI reconstructions are hypotheses of rebuilding, not conservation documentation.\n`),
+  });
+  return zipStore(files);
+}
+
+async function downloadPack(link, plate) {
+  const original = link.textContent;
+  link.removeAttribute('href');
+  link.setAttribute('aria-busy', 'true');
+  link.textContent = state.lang === 'pl' ? 'Pakuję…' : 'Packing…';
+  try {
+    const blob = await buildPack(plate);
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', packFileName(plate));
+    link.textContent = original;
+    link.removeAttribute('aria-busy');
+    link.click?.();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (err) {
+    link.textContent = state.lang === 'pl' ? 'Paczka nieudana' : 'Pack failed';
+    console.error('[city-reborn] pack', err);
+  }
 }
 
 /* ── bridge ─────────────────────────────────────────────────── */
@@ -525,21 +959,85 @@ function wire() {
     applyLang();
   });
 
-  $('#filterCity').addEventListener('change', (e) => { state.filter.city = e.target.value; renderGrid(); });
+  $('#filterCity').addEventListener('change', (e) => {
+    state.filter.city = e.target.value;
+    const link = $('#cityPagesLink');
+    if (link) link.href = state.filter.city ? `miasto/${encodeURIComponent(state.filter.city)}/` : 'miasto/warsaw/';
+    renderGrid();
+  });
   $('#filterDistrict').addEventListener('change', (e) => { state.filter.district = e.target.value; renderGrid(); });
   $('#search').addEventListener('input', (e) => { state.filter.q = e.target.value; renderGrid(); });
+  $('#onlySourced').addEventListener('change', (e) => { state.filter.onlySourced = e.target.checked; renderGrid(); });
+  $('#sortBy').addEventListener('change', (e) => { state.filter.sort = e.target.value; renderGrid(); });
+  $('#cityPackLink').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const city = state.filter.city || (state.catalog.plates[0] || {}).city;
+    if (!city) return;
+    const link = e.currentTarget;
+    if (link.getAttribute('aria-busy') === 'true') return;
+    const original = link.textContent;
+    link.setAttribute('aria-busy', 'true');
+    link.textContent = state.lang === 'pl' ? 'Pakuję miasto…' : 'Packing city…';
+    try {
+      const blob = await buildCityPack(city);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = cityPackFileName(city);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      link.textContent = original;
+    } catch (err) {
+      link.textContent = state.lang === 'pl' ? 'Paczka nieudana' : 'Pack failed';
+      console.error('[city-reborn] city pack', err);
+    } finally {
+      link.removeAttribute('aria-busy');
+    }
+  });
 
   $('#grid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-plate]');
     if (card) openPlate(card.dataset.plate);
   });
   $('#back').addEventListener('click', closePlate);
+  $('#dPack').addEventListener('click', async (e) => {
+    if (!state.current.plate) return;
+    e.preventDefault();
+    const link = e.currentTarget;
+    if (link.getAttribute('aria-busy') === 'true') return;
+    await downloadPack(link, state.current.plate);
+  });
   $('#detail').addEventListener('click', (e) => { if (e.target.id === 'detail') closePlate(); });
 
   $('#variants').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-variant]');
-    if (btn) setVariant(btn.dataset.variant);
+    if (btn) { setVariant(btn.dataset.variant); }
   });
+  $('#timeline').addEventListener('click', (e) => {
+    const step = e.target.closest('[data-step]');
+    if (!step || !state.current.plate) return;
+    if (step.dataset.step === 'original') {
+      // show the original full-frame: compare mode original with 0% restoration
+      state.compareMode = 'original';
+      setCompare(0);
+      renderDetail();
+      return;
+    }
+    state.compareMode = 'original';
+    setVariant(step.dataset.step);
+  });
+  $('#cmpModes').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mode]');
+    if (!btn || btn.hidden) return;
+    state.compareMode = btn.dataset.mode;
+    renderDetail();
+  });
+  const onSide = (key) => (e) => {
+    state.sides[key] = e.target.value;
+    renderDetail();
+  };
+  $('#cmpLeft').addEventListener('change', onSide('left'));
+  $('#cmpRight').addEventListener('change', onSide('right'));
   $('#dGenerate').addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-generate]');
     if (btn && state.current.plate) await generateVariants(state.current.plate.id, btn.dataset.generate);
@@ -578,6 +1076,15 @@ function wire() {
     if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     if ($('#detail').classList.contains('open')) {
       if (e.key === 'Escape') closePlate();
+      if (e.key === 'o' || e.key === 'O') {
+        state.compareMode = 'original';
+        setCompare(0);
+        renderDetail();
+      }
+      if (e.key === 'c' || e.key === 'C') {
+        const ready = readyVariants(state.current.plate);
+        if (ready.length >= 2) { state.compareMode = state.compareMode === 'variants' ? 'original' : 'variants'; renderDetail(); }
+      }
       if (['1', '2', '3'].includes(e.key) && state.current.plate) {
         const v = state.current.plate.variants[Number(e.key) - 1];
         if (v) setVariant(v.key);

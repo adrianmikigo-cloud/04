@@ -25,6 +25,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    # Deploy buduje cały site i pakuje artefakt (16 kroków, ~3 min).
+    # Limit chroni przed zawieszonym krokiem, który blokowałby publikację.
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,6 +46,17 @@ jobs:
         # all city-reborn PNGs on the Pages allow-list (build_pages_artifact.py
         # skips unlisted PNGs).
         run: python3 tools/city_reborn.py publish
+      - name: Check CITY REBORN evidence
+        # Every plate: source hash, thumbs, dossier, frozen prompt, history.
+        # Not --strict yet: the one plate still waits for its archival record,
+        # and that warning must stay visible instead of blocking the deploy.
+        run: python3 tools/check_city_reborn.py
+      - name: Build CITY REBORN city pages
+        # One page per city from the published catalogue; --check fails the
+        # deploy when the checked-in pages are stale (data changed, page not).
+        run: |
+          python3 tools/build_city_pages.py
+          python3 tools/build_city_pages.py --check
       - name: Check gallery data
         # Galeria w podglad-galezi.html ma listę grafik generowaną z dysku
         # (S-34). Jeśli ktoś doda grafikę i nie przebuduje listy, deploy staje.
@@ -52,6 +66,20 @@ jobs:
         # Kanon kadrów czytany przez keyframes/ — generowany z project.json,
         # żeby nowy kadr pojawiał się na stronie bez edycji HTML.
         run: python3 tools/build_shots.py
+      - name: Build WARSAW MAP media index
+        # Reads city-reborn/data/index.json, so it runs after CITY REBORN publish.
+        run: python3 tools/build_warsaw_media.py
+      - name: Build studio index
+        # Index of every asset in assets/ (836 items) — the studio browser reads
+        # it instead of walking the tree at runtime.
+        run: python3 tools/build_studio_index.py
+      - name: Build WARSAW MAP place pages
+        # One permanent page per location, generated from locations.json,
+        # media.json and the CITY REBORN catalogue (anchored plates only).
+        # --check fails the deploy when a checked-in page is stale.
+        run: |
+          python3 tools/build_place_pages.py
+          python3 tools/build_place_pages.py --check
       - name: Check WARSAW MAP media index
         # media.json jest generowane z istniejących zasobów; jeśli ktoś doda
         # plik bez przebudowy indeksu, galeria pokaże go dopiero po buildzie.

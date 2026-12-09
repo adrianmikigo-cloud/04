@@ -52,6 +52,12 @@ const dom = await JSDOM.fromURL('http://127.0.0.1:5321/index.html', {
   beforeParse(window) {
     window.fetch = (...a) => fetch(...a);
     window.navigator.clipboard = { writeText: async () => {} };
+    /* `CSS.escape` jest w każdej przeglądarce, ale jsdom go nie ma —
+       panle buduje selektory z danych, więc bez tego pada każdy kontrol. */
+    if (!window.CSS) window.CSS = {};
+    if (typeof window.CSS.escape !== 'function') {
+      window.CSS.escape = (v) => String(v).replace(/[^a-zA-Z0-9_-]/g, (c) => '\\' + c);
+    }
   },
 });
 

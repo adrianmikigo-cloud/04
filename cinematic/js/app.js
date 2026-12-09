@@ -23,7 +23,7 @@ import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, rea
 import { buildTrailer, TRAILER_BEAT_MS } from './engines/trailer-engine.js?v=1';
 import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=2';
 import { CONTROL_GROUPS, aliasKey, introHint } from './engines/controls-engine.js?v=1';
-import { normalizeCatalog, pickPlate, bridgeOffer, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=3';
+import { normalizeCatalog, pickPlate, bridgeOffer, archiveDeepLink, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=3';
 import { buildEndingCard, renderEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
 import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, sceneAt } from './engines/director-engine.js?v=1';
 import { buildDossier } from './engines/dossier-engine.js?v=1';
@@ -636,7 +636,9 @@ function renderBridge() {
   el.bridgeAfter.src = media.asset(variant.file);
   el.bridgeAfter.alt = `Rekonstrukcja (${variant.label}): ${plate.title}`;
   el.bridgeNote.textContent = [plate.note, BRIDGE_NOTE].filter(Boolean).join(' ');
-  el.bridgeLink.href = BRIDGE_HREF;
+  // The bridge panel must land on *this plate*, not on the archive front door:
+  // the plate dossier is what shows the archival record next to the restoration.
+  el.bridgeLink.href = archiveDeepLink(plate);
   el.bridgeModes.replaceChildren(...plate.variants.map(item => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -923,6 +925,12 @@ function renderAtlas() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `atlas-place${place.active ? ' is-current' : ''}${place.visited ? ' is-visited' : ''}${place.locked ? ' is-locked' : ''}`;
+    // data-place lets a deep link (?place=<id>) find and highlight its row, and
+    // gives the atlas list a stable hook for tests and assistive tech.
+    button.dataset.place = place.id;
+    // The selected row must say so: a deep link has to show which place it
+    // landed on, and a screen reader has to hear it.
+    button.setAttribute('aria-current', place.id === atlasSelected ? 'true' : 'false');
     if (place.locked) button.title = 'Miejsce otworzy się po wybraniu tropu, który do niego prowadzi.';
     button.innerHTML = `<span class="atlas-place-dot" aria-hidden="true">${place.active ? '⌖' : place.visited ? '✓' : '○'}</span><span class="atlas-place-copy"><b>${place.name}</b><small>${place.sub}${place.locked ? ' · zablokowane' : place.visited ? ' · odwiedzone' : ''}</small></span>`;
     button.onclick = () => selectPlace(place.id);
@@ -1502,4 +1510,23 @@ if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){
   window.addEventListener('online',()=>{el.offlineNote&&(el.offlineNote.textContent='Sieć wróciła — nowe pliki pobiorą się same.');});
 }
 if(pendingLink?.view==='preview') enterPreview(pendingLink.missionId,pendingLink.sceneId);
+
+// Deep link from CITY REBORN: ?place=<atlas id> opens the atlas on that place,
+// so a plate can send a reader back to the story location it belongs to.
+// (main's parseDeepLink handles ?mission=; this handles ?place=.)
+(() => {
+  const search = (typeof window !== 'undefined' && window.location?.search) || '';
+  const wanted = new URLSearchParams(search).get('place');
+  if (!wanted) return;
+  const place = (world.atlas?.places || []).find(item => item.id === wanted);
+  if (!place) return;
+  // Order matters: renderAtlas() re-selects the current scene at its end, so the
+  // link has to set the target first and render afterwards. Calling selectPlace()
+  // before the first render would be overwritten and the atlas would land on the
+  // scene the player happens to be in.
+  atlasSelected = place.id;
+  openDrawer('atlasDrawer');
+  renderAtlas();
+})();
+
 if(hasSavedRun){el.continueButton.hidden=false;el.continueButton.textContent=`Kontynuuj · ${world.missions[initial.missionId]?.title || 'zapis'}`;}

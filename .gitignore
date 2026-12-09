@@ -28,3 +28,5 @@ assets/img/
 # JPG previews from assets/media/wallpapers/ (53 MB); the PNG masters are archive
 # material in the Release `wallpapers-v1` and stay in git history.
 wallpapers_arcane_oil/*.png
+# agent workspace (test tooling, never committed)
+.arena/

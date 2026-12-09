@@ -34,13 +34,18 @@ WARSAW-FIVE/
 ├── cinematic/                    # FIVE VOICES — gra filmowa „Ulica Pięciu Głosów" (silniki: story/mission/evidence/save/audio)
 ├── city-reborn/                  # CITY REBORN: archival photo → historical / modern / future reconstruction
 │   ├── index.html                # archive + ORIGINAL/RESTORED comparison + upload (bridge) + downloads
+│   ├── ROADMAP.md                # development path: collection → sources → products → ecosystem
 │   ├── data/plates.json          # source of truth: cities, districts, plates, provenance (tools/city_reborn.py)
-│   ├── data/catalog.json         # derived: dimensions, hashes, counts — what the app loads
+│   ├── data/catalog.json         # derived: dimensions, hashes, counts, thumbs — what the app loads
+│   ├── data/provenance/<id>.json # dossier per plate: source record, frozen prompts, output hashes
+│   ├── data/prompts/<id>/        # frozen prompt per variant with cacheKey (generation cache)
+│   ├── miasto/<city>/            # one page per city, built from the catalogue (tools/build_city_pages.py)
+│   ├── restored/<plate>/history/ # superseded generations kept with their prompts (never overwritten)
 │   ├── source/<city>/<district>/ # the archival photographs (reference only, never the subject)
 │   └── restored/<plate>/         # {historical,modern,future}.png + provenance
 ├── warsaw-map/                   # WARSAW MAP — interactive city atlas (Leaflet, 8 layouts × 8 themes)
 │   ├── index.html                # one DOM, eight layouts; map + places + routes + CINEMATIC TOUR
-│   ├── data/locations.json       # 47 places, 12 categories, production links (schema.json = contract)
+│   ├── data/locations.json       # 56 places, 12 categories, production links (schema.json = contract)
 │   ├── data/districts.json       # 18 districts with camera anchors
 │   ├── data/routes.json          # 3 routes with camera moves per stop
 │   ├── data/media.json           # 218 media files indexed from existing assets (generated)
@@ -498,6 +503,50 @@ cd WARSAW-FIVE
 python3 -m http.server 5300 --bind 0.0.0.0
 # open http://localhost:5300/
 ```
+
+### Tests
+
+Every suite runs without a browser. `jsdom` is needed only by the DOM tests; the
+workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) installs it
+on the runner, and runs the same commands on every push and pull request.
+
+```bash
+python3 tests/city-reborn-check.py        # the evidence gate's own tests (24)
+python3 tests/place-pages.py              # permanent place pages (24)
+python3 tests/build-idempotent.py         # a second build must not touch the tree (5)
+python3 tools/check_city_reborn.py        # the gate on the real archive
+python3 tools/check_site.py               # manifests, dead links, orphan pages
+node --test tests/cinematic.test.mjs      # FIVE VOICES engines (59)
+npm i jsdom                               # only for the DOM suites below
+node tests/warsaw-map.mjs                 # WARSAW MAP app (map, card, reconstructions)
+node tests/warsaw-map-real.mjs            # same map with the real Leaflet 1.9.4
+node tests/warsaw-map-production.mjs      # production panel: frames, assignments
+node tests/gallery.mjs                    # gallery: dossier links, dimensions
+node --test tests/cinematic-a11y.mjs      # game contrast, focus, poster frame
+node tests/cinematic-controls.mjs         # game controls and credits
+node tests/cinematic-ui.mjs               # the game interface
+node tests/cinematic-deeplink.mjs         # ?place=<id> from CITY REBORN into the game
+node tests/uwm_test.mjs                  # Universal Website Modifier (66)
+python3 -m http.server 5310 &
+node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/    # archive e2e (60)
+python3 -m http.server 5300 &
+node tests/e2e.mjs http://127.0.0.1:5300/          # the portfolio page (153)
+node tests/flow.mjs http://127.0.0.1:5300/flow/    # FLOW catalogue (38)
+node tests/studio.mjs http://127.0.0.1:5300/studio/ # asset studio (86)
+```
+
+The numbers in those suites are read from the data (`studio-index.json`,
+`project.json`, `shots.json`), not written into the test — adding a frame or
+a style is supposed to change the count, not break the suite.
+
+`tests/build-idempotent.py` is worth a word: it copies the repo through
+`git archive` into a temp directory, runs the six catalogue builders twice and
+fails if the second run changes a single byte. It exists because the builders
+used to re-date published files and rank ties by `PYTHONHASHSEED`.
+
+The archive test also runs with `CITY_REBORN_ANCHOR=pkin`, which boots the page
+against a copy of the catalogue where the plate is anchored in the city map —
+that is how the map link is checked without editing published data.
 
 ### Rebuilding image derivatives
 

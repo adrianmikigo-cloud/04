@@ -17,6 +17,7 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | W-05 | Gra filmowa FIVE VOICES — produkcja i publikacja | [`cinematic/README.md`](cinematic/README.md) | aktywny | Scenariusz i graf misji w `cinematic/js/data.js`, silniki (`story`, `mission`, `evidence`, `save`, `audio`), walidacja grafu i testy `node --test tests/cinematic.test.mjs`, publikacja pod `/04/cinematic/` (Pages). Nazwa marki i adres: [`PROJECTS.md`](PROJECTS.md). |
 | W-06 | **ARCANE OIL — zablokowany styl domu** | [`STYLE_ARCANE_OIL.md`](STYLE_ARCANE_OIL.md) | aktywny | Jeden kanoniczny styl dla **wszystkich** grafik: postacie, wallpapery, keyframe'y, lokacje, tła, rekwizyty, plakaty. Paleta (amber/teal/ink), kanoniczny blok promptu, przepisy per typ, pipeline upscale + logo, QC palety (`style_lock --audit`). Wzorzec: `assets/img/styles/style-11-arcane-oil.png`, lock w `project.json#styleLock`. |
 | W-07 | **Keyframe w Arcane Oil do Full HD** | [`KEYFRAME_WORKFLOW.md`](KEYFRAME_WORKFLOW.md) | aktywny | Ścieżka kadru: prompt wg W-06 → generacja 1376×768 → **1920×1080** (crop 16:9 + Lanczos + UnsharpMask) → pochodne WebP 1400/720 → QC palety ≥ 12% → `shots.json` → siatka kontrolna → Pages. Definicja ukończenia partii w §7. |
+| W-08 | CITY REBORN — rekonstrukcja z fotografii archiwalnej | [`city-reborn/README.md`](city-reborn/README.md) · plan: [`city-reborn/ROADMAP.md`](city-reborn/ROADMAP.md) | aktywny | `ingest` (zdjęcie + źródło archiwalne) → `generate` (3 warianty, cache, historia) → `publish` (katalog + podglądy WebP + dossier) → `build_city_pages` (strona miasta) → `check_city_reborn` (bramka: hashe, sygnatura dossier, licencje, historia, powiązania z grą) → mostek lokalny. Testy: `node tests/city-reborn.mjs` (59) + `python3 tests/city-reborn-check.py` (24) + `node tests/cinematic-deeplink.mjs` (10). |
 
 ---
 
@@ -90,6 +91,20 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 
 **Stan aktualny (W-04):** workflow aktywny, gotowy na serię ujec ze scenariusza. Ujęcia trafiają do `assets/img/scenes/` + `project.json` → biblioteka `#library` i katalog `catalog.html`.
 
+### W-08 — CITY REBORN
+
+| # | Data | Etap | Wynik |
+|---|---|---|---|
+| 1 | 2026-12-09 | Rdzeń + proweniencja | dossier per płyta, zamrożone prompty, źródło archiwalne, podglądy WebP, batch `--city/--all`, cache generowania; test e2e 28 → 38 |
+| 2 | 2026-12-09 | Produkty | wariant ↔ wariant, strony miast z katalogu (`--check` w CI), paczka ZIP per płyta, filtr źródeł; test e2e 38 → 48 |
+| 3 | 2026-12-09 | Wiarygodność | ścieżka czasu, sortowanie, paczka per miasto, historia wariantów z archiwum poprzednich PNG, bramka `check_city_reborn.py` (8 sekcji) + testy bramki; test e2e 48 → 56 |
+| 4 | 2026-12-09 | Weryfikowalność + most zwrotny | podpis dossier (`signature` = sha256 treści bez podpisu) i `dossierSha256` w katalogu, komenda `verify`, bramka 9 sekcji + `--online` (HEAD do archiwów), link płyta ↔ miejsce w atlasie gry (`storyPlace`), deep-linki `?place=` i `#/plate=`; testy: e2e 59, bramka 17, silniki 59 |
+| 5 | 2026-12-09 | Kontrakt publiczny + warstwa w mapie | `data/index.json` (`city-reborn/index@1`, 1,4 KB), `mapPlace` w rdzeniu, `districtKeys` (wspólny słownik dzielnic), sekcja „Tu było, tu jest rekonstrukcja” w karcie miejsca WARSAW MAP, `media.json` z `locationId`/`plateId` z kontraktu, link „Zobacz na mapie miasta” z płyty (tryb testu `CITY_REBORN_ANCHOR`); bramka 11 sekcji; `publish` idempotentny (dwa uruchomienia = czyste drzewo); testy: bramka 24, e2e 60, warsaw-map +5, galeria +4 |
+| 6 | 2026-12-09 | Most do gry i mapy | deep-link gra ↔ archiwum w obie strony, wspólny słownik dzielnic, karta mapy z sekcją rekonstrukcji i linkiem zwrotnym; e2e 60 |
+| 7 | 2026-12-09 | Strony miejsc + higiena buildu | `warsaw-map/miejsce/<id>/` (47 stron + indeks + sitemap + JSON-LD), idempotentny `build_all` (daty z manifestów, stabilny `generated`, deterministyczne `related`); testy stron 24, test idempotencji |
+
+**Stan aktualny (W-08):** 1 płyta / 3 warianty / 1 miasto; archiwum gotowe na kolekcję,
+czeka na rekordy archiwalne (Etap 2).
 
 ---
 

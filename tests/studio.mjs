@@ -4,6 +4,7 @@
  * Exit code 0 = all checks passed.
  */
 import { JSDOM } from 'jsdom';
+import fs from 'node:fs';
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4321/studio/').replace(/\/?$/, '/');
 
@@ -65,8 +66,15 @@ await import(pathToFileURL(path.resolve('studio/js/app.js')).href);
 for (let i = 0; i < 60 && !document.querySelector('#stage').children.length; i++) await sleep(100);
 await sleep(120);
 
+/* Liczby bierzemy z `studio-index.json`, nie z pamięci autora testu:
+   katalog rośnie z każdym dodanym plikiem, a test ma to zauważać, nie blokować. */
+const studioIndex = JSON.parse(
+  fs.readFileSync(path.resolve('assets/studio/studio-index.json'), 'utf8'));
+const countOf = (id) => studioIndex.stats.byCatalog[id];
+const totalItems = studioIndex.stats.total;
+
 check('boot: sidebar rendered with 9 nav entries (8 catalogs + ALL MEDIA)', document.querySelectorAll('#catalogNav .side-item').length === 9, String(document.querySelectorAll('#catalogNav .side-item').length));
-check('boot: stat total shows 799', document.querySelector('#statTotalN')?.textContent === '799', document.querySelector('#statTotalN')?.textContent);
+check(`boot: stat total shows ${totalItems}`, document.querySelector('#statTotalN')?.textContent === String(totalItems), document.querySelector('#statTotalN')?.textContent);
 check('boot: stage renders cards/items', document.querySelectorAll('#stage [data-open], #stage .vw-card, #stage .dl').length > 10, String(document.querySelectorAll('#stage [data-open]').length));
 check('boot: layout menu has 11 options', document.querySelectorAll('#layoutMenu .layout-option').length === 11, String(document.querySelectorAll('#layoutMenu .layout-option').length));
 check('boot: no window errors', errors.length === 0, errors.join(' | '));
@@ -77,26 +85,26 @@ const setHash = async (h) => { window.location.hash = h; window.dispatchEvent(ne
 // catalog switching
 await setHash('#/heroes');
 check('heroes: title set', document.querySelector('#stageTitle')?.textContent.includes('HEROES'));
-check('heroes: count 428', document.querySelector('#stageCount')?.textContent === '428', document.querySelector('#stageCount')?.textContent);
+check(`heroes: count ${countOf('heroes')}`, document.querySelector('#stageCount')?.textContent === String(countOf('heroes')), document.querySelector('#stageCount')?.textContent);
 check('heroes: toolbar subfilter populated', document.querySelectorAll('#subFilter option').length > 5, String(document.querySelectorAll('#subFilter option').length));
 await setHash('#/keyframes');
-check('keyframes: count 179', document.querySelector('#stageCount')?.textContent === '179', document.querySelector('#stageCount')?.textContent);
+check(`keyframes: count ${countOf('keyframes')}`, document.querySelector('#stageCount')?.textContent === String(countOf('keyframes')), document.querySelector('#stageCount')?.textContent);
 await setHash('#/video');
-check('video: count 33', document.querySelector('#stageCount')?.textContent === '33', document.querySelector('#stageCount')?.textContent);
+check(`video: count ${countOf('video')}`, document.querySelector('#stageCount')?.textContent === String(countOf('video')), document.querySelector('#stageCount')?.textContent);
 await setHash('#/trailer');
-check('trailer: count 16', document.querySelector('#stageCount')?.textContent === '16', document.querySelector('#stageCount')?.textContent);
+check(`trailer: count ${countOf('trailer')}`, document.querySelector('#stageCount')?.textContent === String(countOf('trailer')), document.querySelector('#stageCount')?.textContent);
 await setHash('#/logos');
-check('logos: count 45', document.querySelector('#stageCount')?.textContent === '45', document.querySelector('#stageCount')?.textContent);
+check(`logos: count ${countOf('logos')}`, document.querySelector('#stageCount')?.textContent === String(countOf('logos')), document.querySelector('#stageCount')?.textContent);
 await setHash('#/scenerie');
-check('scenerie: count 59', document.querySelector('#stageCount')?.textContent === '59', document.querySelector('#stageCount')?.textContent);
+check(`scenerie: count ${countOf('scenerie')}`, document.querySelector('#stageCount')?.textContent === String(countOf('scenerie')), document.querySelector('#stageCount')?.textContent);
 await setHash('#/cinematic');
-check('cinematic: count 67', document.querySelector('#stageCount')?.textContent === '67', document.querySelector('#stageCount')?.textContent);
+check(`cinematic: count ${countOf('cinematic')}`, document.querySelector('#stageCount')?.textContent === String(countOf('cinematic')), document.querySelector('#stageCount')?.textContent);
 await setHash('#/flow');
-check('flow: count 10 clips', document.querySelector('#stageCount')?.textContent === '10', document.querySelector('#stageCount')?.textContent);
+check(`flow: count ${countOf('flow')} clips`, document.querySelector('#stageCount')?.textContent === String(countOf('flow')), document.querySelector('#stageCount')?.textContent);
 check('flow: title set', document.querySelector('#stageTitle')?.textContent.includes('FLOW'), document.querySelector('#stageTitle')?.textContent);
-check('flow: gallery shows flow media', document.querySelectorAll('#stage [data-open]').length >= 10, String(document.querySelectorAll('#stage [data-open]').length));
+check('flow: gallery shows flow media', document.querySelectorAll('#stage [data-open]').length >= countOf('flow'), String(document.querySelectorAll('#stage [data-open]').length));
 const flowSubs = [...document.querySelectorAll('#stage .card-sub')].map((el) => el.textContent);
-check('flow: 10 clip cards present', flowSubs.filter((s) => s === 'Klip FLOW').length === 10, flowSubs.join(','));
+check(`flow: ${countOf('flow')} clip cards present`, flowSubs.filter((s) => s === 'Klip FLOW').length === countOf('flow'), flowSubs.join(','));
 await setHash('#/all');
 
 // layout switching — every layout renders something without errors

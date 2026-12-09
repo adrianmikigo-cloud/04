@@ -256,7 +256,10 @@
           ? '<p class="muted" style="font-size:.68rem">Miejsce wynika z tytułu kadru — do potwierdzenia w panelu produkcji.</p>'
           : "")
       : "";
-    const link = it.link && !it.locationId ? '<a class="btn" href="' + it.link + '">Moduł źródłowy</a>' : "";
+    const link = it.link
+      ? '<a class="btn" href="' + it.link + '">' +
+        (it.plateId ? "Dossier płyty" : "Moduł źródłowy") + "</a>"
+      : "";
 
     $(".stage", box).innerHTML = media +
       '<button class="close" type="button" aria-label="Zamknij">×</button>' +

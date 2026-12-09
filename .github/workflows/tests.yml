@@ -16,7 +16,122 @@ concurrency:
   group: "tests-${{ github.ref }}"
   cancel-in-progress: true
 
+# Dwa zestawy testów w jednym pliku:
+#   cinematic — silniki FIVE VOICES i wszystkie suite jsdom (node --test, run-all.mjs)
+#   python    — bramka CITY REBORN i archiwum (tylko stdlib)
+#   engine    — silniki gry bez jsdom
+#   dom       — suite jsdom strony, mapy, galerii, archiwum i UWM
+
 jobs:
+  python:
+    name: Python — bramka i archiwum
+    runs-on: ubuntu-latest
+    # zmierzone: ~80 s. Limit jest po to, żeby zawieszony test nie blokował
+    # kolejki przez domyślne 6 godzin — nie po to, żeby ciąć normalną pracę.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testy bramki CITY REBORN
+        run: python3 tests/city-reborn-check.py
+      - name: Testy stron miejsc
+        run: python3 tests/place-pages.py
+      - name: Build idempotentny
+        run: python3 tests/build-idempotent.py
+      - name: Bramka na prawdziwym archiwum
+        run: python3 tools/check_city_reborn.py --json > gate.json
+      - name: Kontrakt publiczny aktualny
+        run: |
+          python3 tools/city_reborn.py verify
+          python3 tools/build_city_pages.py --check
+          python3 tools/build_warsaw_media.py --check
+      - name: Strony miejsc aktualne
+        run: python3 tools/build_place_pages.py --check
+
+  engine:
+    name: Node — silniki gry
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testy silników FIVE VOICES
+        run: node --test tests/cinematic.test.mjs
+      - name: Składnia modułów
+        run: |
+          for f in cinematic/js/*.js cinematic/js/engines/*.js city-reborn/app.js warsaw-map/js/*.js; do
+            node --check "$f"
+          done
+
+  dom:
+    name: Node — jsdom (mapa, galeria, archiwum, gra)
+    runs-on: ubuntu-latest
+    needs: [python, engine]
+    # zmierzone: ~110 s (16 kroków, w tym serwer lokalny i trzy suite'y e2e).
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: jsdom
+        run: npm install --no-save --no-audit --no-fund jsdom@26
+      - name: E2E archiwum (statyczny serwer, tryb archiwum)
+        run: |
+          python3 -m http.server 5310 --bind 127.0.0.1 &
+          sleep 1
+          node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/
+      - name: E2E archiwum z kotwicą mapy
+        run: |
+          python3 -m http.server 5310 --bind 127.0.0.1 &
+          sleep 1
+          CITY_REBORN_ANCHOR=pkin node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/
+      - name: Mapa Warszawy
+        run: node tests/warsaw-map.mjs
+      - name: Mapa Warszawy — prawdziwy Leaflet
+        # jsdom + prawdziwy Leaflet 1.9.4: granice dzielnic, etykiety, kafelki.
+        # Test łapał realną awarię warstw wektorowych, dopóki nie był w CI.
+        run: node tests/warsaw-map-real.mjs
+      - name: Panel produkcji — kadry i przypisania
+        run: node tests/warsaw-map-production.mjs
+      - name: Galeria
+        run: node tests/gallery.mjs
+      - name: Strona portfolio, FLOW i studio (serwer lokalny)
+        # Te trzy suite'y czytają prawdziwe pliki przez HTTP. Dotąd nie były
+        # w CI, więc ich porażki nikt nie widział — a było ich 10.
+        run: |
+          # `tee` into the job log: these suites print a scoreboard, not a TAP
+          # stream, and a bare failure line does not say which assertion broke.
+          python3 -m http.server 5300 --bind 127.0.0.1 &
+          SERVER=$!
+          sleep 1
+          node tests/e2e.mjs http://127.0.0.1:5300/ 2>&1 | tee e2e.log
+          node tests/flow.mjs http://127.0.0.1:5300/flow/ 2>&1 | tee flow.log
+          node tests/studio.mjs http://127.0.0.1:5300/studio/ 2>&1 | tee studio.log
+          kill $SERVER || true
+      - name: Dostępność gry (kontrast, fokus, plakat)
+        run: node --test tests/cinematic-a11y.mjs
+      - name: Sterowanie i napisy końcowe gry
+        run: |
+          node tests/cinematic-controls.mjs
+          node tests/cinematic-credits.mjs
+      - name: Universal Website Modifier
+        # Podnosi własny serwer na 5321; wymagał brakującego w jsdom CSS.escape.
+        run: node tests/uwm_test.mjs
+      - name: Integracja z GitHub API (UWM)
+        # Jedyny test, który wychodzi do sieci: czyta drzewo tego repo przez API.
+        # GITHUB_TOKEN podnosi limit z 60 do 5000 zapytań na godzinę.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tests/gh_test.mjs
+      - name: UI gry
+        run: node tests/cinematic-ui.mjs
+      - name: Deep link gra ↔ archiwum
+        run: CINEMATIC_DEEPLINK="?place=most" node tests/cinematic-deeplink.mjs
   cinematic:
     name: unit + jsdom suites
     runs-on: ubuntu-latest

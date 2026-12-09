@@ -241,6 +241,7 @@ ok(qa("#detail h3").length >= 4, "sekcje karty", qa("#detail h3").length);
 ok(qa("#detail .card-strip-row a").length > 0, "pasek multimediów w karcie",
   qa("#detail .card-strip-row a").length + " miniature");
 
+
 ok(q(".flow-prompt textarea").value.includes("Pałac Kultury"), "prompt Flow zawiera miejsce");
 ok(q(".flow-prompt textarea").value.includes("Camera direction"), "prompt zawiera kierunek kamery");
 q('[data-act="copy-prompt"]').click();
@@ -399,6 +400,32 @@ w.WM.ui.openLocation("stacja-falenica", { focus: false });
 ok(!q('#detail a[href^="javascript:"]') && !q('#detail script'), "niebezpieczne źródła nie są wykonywane");
 place.sources = oldSources;
 
+/* stała strona miejsca: link w karcie i "↗" w wierszu idą na ten sam adres */
+/* otwórz to samo miejsce, które reprezentuje wiersz — karta mogła wcześniej
+   przejść na inne miejsce (testy trasy, audytu i Flow otwierają własne) */
+row.click();
+await new Promise((r) => setTimeout(r, 200));
+const pageHref = row.querySelector(".row-page")?.getAttribute("href") || "";
+ok(/^miejsce\/[^/]+\/$/.test(pageHref), "wiersz wyników linkuje do strony miejsca", pageHref || "brak linku");
+const cardPage = q('#detail .detail-actions a[href^="miejsce/"]');
+ok(cardPage !== null, "karta miejsca ma przycisk \"Strona miejsca\"",
+  cardPage ? cardPage.getAttribute("href") : "brak linku");
+ok(pageHref === (cardPage && cardPage.getAttribute("href")),
+  "karta i wiersz wskazują tę samą stronę", pageHref);
+/* klik w "↗" nie może otworzyć karty (bąbelkowanie) — sprawdzamy po zamknięciu */
+q("#detail .detail-close")?.click();
+await new Promise((r) => setTimeout(r, 120));
+const link = row.querySelector(".row-page");
+let navigated = false;
+row.addEventListener("click", (e) => { if (e.target.closest(".row-page")) navigated = true; }, { once: true });
+/* jsdom nie umie nawigować — blokujemy domyślną akcję linku, samo zdarzenie zostaje */
+link?.addEventListener("click", (e) => e.preventDefault(), { once: true });
+link?.click();
+await new Promise((r) => setTimeout(r, 120));
+ok(navigated && !q("#detail").classList.contains("is-open"),
+  "klik w \"↗\" nie otwiera karty (link idzie na stronę miejsca)");
+
+
 /* 8 układów i 8 motywów */
 let layoutsOk = true;
 for (const id of ["atlas", "explorer", "dashboard", "magazine", "portfolio", "immersive", "control", "map-full"]) {
@@ -421,6 +448,38 @@ q("#tourNext").click();
 await new Promise((r) => setTimeout(r, 120));
 ok(/2 \//.test(q("#tourStep").textContent), "tour przechodzi do kroku 2", q("#tourStep").textContent);
 q("#tourClose").click();
+
+/* CITY REBORN: płyty zakotwiczone w miejscu (data/index.json → karta miejsca) */
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, "city-reborn/data/index.json"), "utf8"));
+const anchored = (index.plates || []).filter((p) => p.mapPlace);
+if (anchored.length) {
+  const target = anchored[0].mapPlace;
+  w.WM.ui.openLocation(target);
+  await new Promise((r) => setTimeout(r, 80));
+  const box = q("#detail .detail-reborn");
+  ok(Boolean(box), "karta miejsca pokazuje sekcję rekonstrukcji", target);
+  ok(box && box.querySelectorAll(".reborn-plate").length === anchored.filter((p) => p.mapPlace === target).length,
+     "każda zakotwiczona płyta ma własny wpis");
+  ok(box && /hipoteza, nie dokumentacja/.test(box.textContent), "sekcja mówi, że to hipoteza");
+  ok(box && box.querySelector('.reborn-link[href*="#/plate/"]') !== null, "wpis linkuje do dossier płyty");
+} else {
+  /* Brak zakotwiczonych płyt to poprawny stan, ale kod musi być gotowy:
+     sprawdzamy stub wstrzyknięty do state i czysty stan bez płyt. */
+  const fake = [{ id: "x", mapPlace: "pkin", date: "1945", title: { pl: "Test" }, sourceThumb: "x.webp",
+                  variants: [{ key: "historical", status: "ready", file: "a.png", label: "A" }], sourceUrl: "" }];
+  w.WM.ui.state.cityReborn = fake;
+  w.WM.ui.openLocation("pkin");
+  await new Promise((r) => setTimeout(r, 80));
+  const box = q("#detail .detail-reborn");
+  ok(Boolean(box), "sekcja rekonstrukcji gotowa (stub)");
+  ok(box && /Tu było, tu jest rekonstrukcja/.test(box.textContent), "sekcja ma własny nagłówek");
+  ok(box && /hipoteza, nie dokumentacja/.test(box.textContent), "sekcja mówi, że to hipoteza");
+  ok(box && /Rekord archiwalny: brak potwierdzenia/.test(box.textContent), "brak linku nie jest zmyślany");
+  w.WM.ui.state.cityReborn = [];
+  w.WM.ui.openLocation("pkin");
+  await new Promise((r) => setTimeout(r, 80));
+  ok(!q("#detail .detail-reborn"), "bez płyt sekcja się nie pojawia");
+}
 
 ok(errors.length === 0, "brak błędów konsoli", errors.slice(0, 2).join(" | "));
 

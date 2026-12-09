@@ -81,7 +81,18 @@ function unifiedCharArt(key) {
   }
   const src = map[kind] || map.portrait;
   const dims = CHAR_DIMS[kind] || [896, 1200];
-  return { src, thumb: src, thumb2x: src, webp: src, width: dims[0], height: dims[1], direct: true };
+  // The canonical character art lives under assets/media/characters/, never
+  // assets/img/, so `art()` cannot derive a WebP for it. studio thumbs already
+  // exist for every file (tools/build_studio_thumbs.py); prefer them so a
+  // portrait card does not pull a multi-megabyte PNG. `direct` keeps the <img>
+  // path (no srcset) — src itself is now the light file.
+  const erp = src.startsWith('assets/') ? src.slice('assets/'.length) : null;
+  const light = erp ? 'assets/studio/thumbs/assets/' + erp.replace(/\.[a-z0-9]+$/i, '.webp') : null;
+  const light2x = erp ? 'assets/studio/thumbs/assets/' + erp.replace(/\.[a-z0-9]+$/i, '@2x.webp') : null;
+  return {
+    src, thumb: light || src, thumb2x: light2x || light || src, webp: light || src,
+    width: dims[0], height: dims[1], direct: true, light: light || src,
+  };
 }
 
 /** @type {any} */
@@ -1221,8 +1232,9 @@ function renderLogoBoards() {
       <figure class="logo-hero-card reveal">
         <div class="logo-card-frame" data-art="logo:${heroBoard.idx}" tabindex="0" role="button"
           aria-label="${esc(t('alt.viewFull', { name: pickTxt(heroBoard.im, 'title') }))}">
-          <img src="${esc(heroBoard.im.src)}" alt="${esc(pickTxt(heroBoard.im, 'title'))}"
-            width="${heroBoard.im.width || 3200}" height="${heroBoard.im.height || 1420}" loading="lazy" decoding="async" />
+          <img src="${esc(heroBoard.im.thumb || heroBoard.im.src)}" alt="${esc(pickTxt(heroBoard.im, 'title'))}"
+            width="${heroBoard.im.width || 3200}" height="${heroBoard.im.height || 1420}" loading="lazy" decoding="async"
+            data-full="${esc(heroBoard.im.big || heroBoard.im.src)}" />
         </div>
         <figcaption class="logo-card-cap">
           <strong>${esc(pickTxt(heroBoard.im, 'title'))}</strong>
@@ -1237,8 +1249,9 @@ function renderLogoBoards() {
           <figure class="logo-mini-card reveal">
             <div class="logo-card-frame" data-art="logo:${idx}" tabindex="0" role="button"
               aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
-              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
-                width="${im.width || 2560}" height="${im.height || 1620}" loading="lazy" decoding="async" />
+              <img src="${esc(im.thumb || im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 2560}" height="${im.height || 1620}" loading="lazy" decoding="async"
+                data-full="${esc(im.big || im.src)}" />
             </div>
             <figcaption class="logo-card-cap">
               <strong>${esc(pickTxt(im, 'title'))}</strong>
@@ -1254,8 +1267,9 @@ function renderLogoBoards() {
           <figure class="logo-mini-card reveal">
             <div class="logo-card-frame${im.transparent ? ' is-transparent' : ''}" data-art="logo:${idx}" tabindex="0" role="button"
               aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
-              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
-                width="${im.width || 1376}" height="${im.height || 768}" loading="lazy" decoding="async" />
+              <img src="${esc(im.thumb || im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 1376}" height="${im.height || 768}" loading="lazy" decoding="async"
+                data-full="${esc(im.big || im.src)}" />
             </div>
             <figcaption class="logo-card-cap">
               <strong>${esc(pickTxt(im, 'title'))}</strong>
@@ -1325,8 +1339,9 @@ function renderCharBoards() {
       <figure class="logo-hero-card reveal">
         <div class="logo-card-frame" data-art="char:${heroBoard.idx}" tabindex="0" role="button"
           aria-label="${esc(t('alt.viewFull', { name: pickTxt(heroBoard.im, 'title') }))}">
-          <img src="${esc(heroBoard.im.src)}" alt="${esc(pickTxt(heroBoard.im, 'title'))}"
-            width="${heroBoard.im.width || 3000}" height="${heroBoard.im.height || 2010}" loading="lazy" decoding="async" />
+          <img src="${esc(heroBoard.im.thumb || heroBoard.im.src)}" alt="${esc(pickTxt(heroBoard.im, 'title'))}"
+            width="${heroBoard.im.width || 3000}" height="${heroBoard.im.height || 2010}" loading="lazy" decoding="async"
+            data-full="${esc(heroBoard.im.big || heroBoard.im.src)}" />
         </div>
         <figcaption class="logo-card-cap">
           <strong>${esc(pickTxt(heroBoard.im, 'title'))}</strong>
@@ -1341,8 +1356,9 @@ function renderCharBoards() {
           <figure class="logo-mini-card reveal">
             <div class="logo-card-frame" data-art="char:${idx}" tabindex="0" role="button"
               aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
-              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
-                width="${im.width || 2640}" height="${im.height || 2120}" loading="lazy" decoding="async" />
+              <img src="${esc(im.thumb || im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 2640}" height="${im.height || 2120}" loading="lazy" decoding="async"
+                data-full="${esc(im.big || im.src)}" />
             </div>
             <figcaption class="logo-card-cap">
               <strong>${esc(pickTxt(im, 'title'))}</strong>
@@ -1358,8 +1374,9 @@ function renderCharBoards() {
           <figure class="logo-mini-card reveal">
             <div class="logo-card-frame" data-art="char:${idx}" tabindex="0" role="button"
               aria-label="${esc(t('alt.viewFull', { name: pickTxt(im, 'title') }))}">
-              <img src="${esc(im.src)}" alt="${esc(pickTxt(im, 'title'))}"
-                width="${im.width || 896}" height="${im.height || 1200}" loading="lazy" decoding="async" />
+              <img src="${esc(im.thumb || im.src)}" alt="${esc(pickTxt(im, 'title'))}"
+                width="${im.width || 896}" height="${im.height || 1200}" loading="lazy" decoding="async"
+                data-full="${esc(im.big || im.src)}" />
             </div>
             <figcaption class="logo-card-cap">
               <strong>${esc(pickTxt(im, 'title'))}</strong>
@@ -1481,9 +1498,11 @@ function mediaToEntry(im, fallbackCaption, category) {
     title: mediaTitle(im),
     caption,
     category,
-    thumb: im.src,
-    thumb2x: im.src,
-    webp: im.src,
+    // Strip thumbnails and the inline slide use the light WebP; `src` stays the
+    // PNG master for the "open original" link (same split as the catalogue).
+    thumb: im.thumb || im.src,
+    thumb2x: im.big || im.thumb || im.src,
+    webp: im.big || im.thumb || im.src,
     src: im.src,
     width: im.width || 1600,
     height: im.height || 672,

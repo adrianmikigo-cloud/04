@@ -94,6 +94,17 @@ def thumb_pair(item):
     return item.get("thumb"), item.get("big")
 
 
+def stable_stamp(fresh: dict) -> str:
+    """Keep the previous `generated` when the new payload is otherwise identical."""
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        current = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return now
+    strip = lambda data: {k: v for k, v in data.items() if k != "generated"}
+    return current.get("generated") or now if strip(current) == strip(fresh) else now
+
+
 def main():
     data = json.loads(INDEX.read_text(encoding="utf-8"))
     by_id = {it["id"]: it for it in data["items"] if it["kind"] == "video"}
@@ -183,12 +194,13 @@ def main():
         cats[it["category"]] = cats.get(it["category"], 0) + 1
 
     out = {
-        "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated": "",
         "project": "FLOW — Cinematic Trailer Showcase · WARSAW FIVE",
         "hero": [it["id"] for it in sorted((i for i in items if i["heroRank"]), key=lambda i: i["heroRank"])],
         "categories": [{"id": c, "count": cats[c]} for c in CATEGORY_ORDER],
         "items": items,
     }
+    out["generated"] = stable_stamp(out)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"flow/flow.json: {len(items)} items → {OUT.relative_to(ROOT)}")

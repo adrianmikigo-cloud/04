@@ -152,6 +152,17 @@ Korzysta z tego gra FIVE VOICES: każde miejsce w jej atlasie linkuje tutaj
 (`id` pochodzi z `data/locations.json`). Nieznany identyfikator jest ignorowany —
 mapa otwiera się normalnie.
 
+## Rekonstrukcje CITY REBORN
+
+Płyty CITY REBORN, które deklarują `mapPlace` (`city-reborn/data/plates.json`),
+pojawiają się w karcie tego miejsca jako sekcja **„Tu było, tu jest
+rekonstrukcja”**: zdjęcie źródłowe obok trzech wariantów AI, z jawnym
+„hipoteza, nie dokumentacja” i linkiem do pełnego dossier. Kotwica pochodzi
+z publicznego kontraktu `city-reborn/data/index.json` — nie z domysłu. Płyta bez
+`mapPlace` nie pojawi się w żadnej karcie, bo nie ma dokumentu, który wiąże
+fotografię z tym adresem. W galerii i pasku multimediów rekonstrukcje mają
+stałą etykietę `AI`.
+
 ## Klawiatura
 
 | Klawisz | Działanie |

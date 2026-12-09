@@ -98,16 +98,22 @@
       const thumb = l.image
         ? '<img class="thumb" src="' + l.image + '" alt="" loading="lazy">'
         : '<span class="thumb-empty">' + (cat.glyph || "·") + "</span>";
+      // the row opens the card; the "↗" inside it is the place's own, shareable page
       return '<article class="result-row" data-id="' + l.id + '" tabindex="0" role="button">' +
         thumb +
         '<div><h4>' + esc(l.name_pl) + "</h4>" +
         "<small>" + esc(cat.name_pl || "") + " · " + esc(l.district) + "</small></div>" +
+        '<a class="row-page" href="miejsce/' + encodeURIComponent(l.id) + '/" title="Stała strona miejsca" aria-label="Stała strona: ' + esc(l.name_pl) + '">↗</a>' +
         "</article>";
     }).join("");
 
     box.querySelectorAll(".result-row").forEach((row) => {
       const open = () => openLocation(row.dataset.id, { focus: true });
-      row.addEventListener("click", open);
+      row.addEventListener("click", (e) => {
+        // "↗" idzie na własną stronę miejsca — nie otwiera karty
+        if (e.target.closest(".row-page")) return;
+        open();
+      });
       row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     });
   }
@@ -500,6 +506,7 @@
         '<button class="btn" type="button" data-act="share">Udostępnij</button>' +
         '<button class="btn" type="button" data-act="add-route">Dodaj do mojej trasy</button>' +
         '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
+        '<a class="btn" href="miejsce/' + encodeURIComponent(l.id) + '/" title="Stały adres tego miejsca — do udostępniania">Strona miejsca</a>' +
       "</div>";
 
     // pasek multimediów powiązanych z miejscem (z data/media.json)
@@ -509,12 +516,43 @@
         const h3 = detail.querySelector(".detail-body h3");
         const strip = document.createElement("div");
         strip.className = "card-strip";
+        const isReborn = (m) => m.cat === "reconstruction";
         strip.innerHTML = "<h3>Galeria miejsca</h3><div class=\"card-strip-row\">" +
-          media.map((m) => '<a href="gallery.html#loc=' + l.id + '" title="' + esc(m.title_pl) + '">' +
-            '<img src="' + m.thumb + '" alt="' + esc(m.title_pl) + '" loading="lazy"></a>').join("") +
+          media.map((m) => '<a href="' + esc(m.link || ("gallery.html#loc=" + l.id)) + '" title="' + esc(m.title_pl) +
+            '"' + (isReborn(m) ? ' class="is-reborn"' : '') + '>' +
+            '<img src="' + m.thumb + '" alt="' + esc(m.title_pl) + '" loading="lazy">' +
+            (isReborn(m) ? '<span class="ai-tag">AI</span>' : '') + "</a>").join("") +
           "</div>" +
           '<a class="card-strip-more" href="gallery.html#loc=' + l.id + '">Zobacz w galerii →</a>';
         if (h3 && h3.parentNode) h3.parentNode.insertBefore(strip, h3);
+      }
+
+      // Every published CITY REBORN plate anchored at this place, as its own
+      // labelled section: the archival source next to the reconstruction, with
+      // the AI status stated, never blended into "the gallery".
+      const plates = (state.cityReborn || []).filter((p) => p.mapPlace === l.id);
+      if (plates.length) {
+        const box = document.createElement("div");
+        box.className = "detail-reborn";
+        box.innerHTML = "<h3>Tu było, tu jest rekonstrukcja</h3>" +
+          plates.map((p) => {
+            const report = p.sourceThumb
+              ? '<img src="../' + esc(p.sourceThumb) + '" alt="Zdjęcie źródłowe: ' + esc(p.title.pl) + '" loading="lazy">'
+              : '<span class="noimg">◈</span>';
+            const variants = (p.variants || []).filter((v) => v.status === "ready").slice(0, 3)
+              .map((v) => '<img src="../' + esc(v.thumb || v.file) + '" alt="' + esc(p.title.pl) + ' — ' + esc(v.label) + '" loading="lazy">')
+              .join("");
+            return '<article class="reborn-plate">' +
+              '<div class="reborn-head"><b>' + esc(p.title.pl) + '</b><span>' + esc(p.date || '') + '</span></div>' +
+              '<div class="reborn-pair">' + report + '<div class="reborn-variants">' + variants + '</div></div>' +
+              '<p class="reborn-note">Zdjęcie źródłowe po lewej, obok trzy warianty AI. Rekonstrukcja to hipoteza, nie dokumentacja.' +
+              (p.sourceUrl ? ' <a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener">Rekord archiwalny ↗</a>'
+                           : ' <span class="muted">Rekord archiwalny: brak potwierdzenia.</span>') + '</p>' +
+              '<a class="reborn-link" href="../city-reborn/#/plate/' + esc(p.id) + '">Pełne dossier płyty →</a>' +
+              '</article>';
+          }).join("");
+        const where = detail.querySelector(".detail-body h3");
+        if (where && where.parentNode) where.parentNode.insertBefore(box, where);
       }
     }
 
@@ -1076,6 +1114,15 @@
       const res = await fetch("data/media.json", { cache: "force-cache" });
       if (res.ok) state.media = (await res.json()).items || [];
     } catch (e) { state.media = null; }
+    // The published CITY REBORN catalogue: plates anchored at a place are shown
+    // in that place's card. A failed fetch only means "no plates", never a crash.
+    try {
+      const res = await fetch("../city-reborn/data/catalog.json", { cache: "no-cache" });
+      if (res.ok) {
+        const catalog = await res.json();
+        state.cityReborn = (catalog.plates || []).filter((p) => p.mapPlace);
+      }
+    } catch (e) { state.cityReborn = []; }
     renderResults();
 
     try {

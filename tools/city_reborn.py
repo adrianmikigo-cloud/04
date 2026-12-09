@@ -44,7 +44,9 @@ import mimetypes
 import os
 import pathlib
 import re
+import shutil
 import struct
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -55,8 +57,11 @@ APP = ROOT / "city-reborn"
 DATA = APP / "data"
 PLATES = DATA / "plates.json"
 CATALOG = DATA / "catalog.json"
+INDEX = DATA / "index.json"          # light public contract: no variants, no thumbs
 SOURCE = APP / "source"
 RESTORED = APP / "restored"
+PROVENANCE = DATA / "provenance"      # one dossier per plate: provenance/<plate-id>.json
+PROMPTS = DATA / "prompts"            # one frozen prompt file per plate/variant
 
 VARIANTS = {
     "historical": "Historical Restoration",
@@ -186,6 +191,50 @@ def enrich(path: pathlib.Path) -> dict:
     return meta
 
 
+def build_thumbs(db: dict | None = None) -> dict:
+    """WebP previews next to every published PNG (the full PNG stays the master).
+
+    The gallery grid otherwise downloads 2.7 MB per card. With ImageMagick the
+    previews are built here; without it the app simply falls back to the PNG,
+    so a missing `convert` never breaks the build (Pages has no reachable CDN
+    budget to spend on thumbnails).
+    """
+    converter = shutil.which("convert")
+    made, sizes = 0, {320: 0, 640: 0, 1280: 0}
+    if not converter:
+        return {"converter": None, "made": 0, "sizes": sizes, "reused": 0,
+                "note": "ImageMagick not found — catalog.json records no thumbs; the app uses the PNGs"}
+    pngs = [ROOT / p["source"] for p in (db or {}).get("plates", []) if p.get("source")]
+    pngs += [path for path in RESTORED.rglob("*.png")]
+    for png in pngs:
+        if not png.is_file():
+            continue
+        for width in sizes:
+            out = png.with_name(f"{png.stem}-{width}.webp")
+            if out.is_file() and out.stat().st_mtime >= png.stat().st_mtime:
+                sizes[width] += 1
+                continue
+            proc = subprocess.run(
+                [converter, str(png), "-resize", f"{width}x", "-quality", "82",
+                 "-define", "webp:method=6", str(out)],
+                capture_output=True, text=True)
+            if proc.returncode == 0 and out.is_file():
+                made += 1
+                sizes[width] += 1
+            else:
+                print(f"  ! thumb failed: {rel(png)} @{width}: {proc.stderr.strip()[:160]}",
+                      file=sys.stderr)
+    return {"converter": "imagemagick", "made": made, "reused": sum(sizes.values()) - made,
+            "sizes": {k: v for k, v in sizes.items() if v},
+            "note": "suffix -<width>.webp is derived, never edited; rebuild with tools/city_reborn.py publish"}
+
+
+def thumb_of(path: pathlib.Path, width: int = 640) -> str:
+    """The -<width>.webp twin of a published PNG, or '' when it was not built."""
+    candidate = path.with_name(f"{path.stem}-{width}.webp")
+    return rel(candidate) if candidate.is_file() else ""
+
+
 def translit(text: str) -> str:
     table = str.maketrans({
         "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n", "ó": "o", "ś": "s", "ź": "z", "ż": "z",
@@ -225,6 +274,16 @@ def title_of(plate: dict, lang: str = "pl") -> str:
     return value or plate["id"]
 
 
+def district_key(db: dict, key: str) -> str:
+    """CITY REBORN district key → WARSAW MAP district id (empty = no claim).
+
+    The two projects keep their own vocabularies; `districtNote` explains
+    `inne`. This is the *only* translation table, and it is explicit — a key
+    that is not listed here stays empty rather than being guessed.
+    """
+    return (db.get("districtKeys") or {}).get(key, "")
+
+
 def place_label(db: dict, plate: dict, lang: str = "pl") -> str:
     city = db["cities"].get(plate.get("city", ""), {})
     district = db["districts"].get(plate.get("district", ""), {})
@@ -234,9 +293,21 @@ def place_label(db: dict, plate: dict, lang: str = "pl") -> str:
 
 
 # ── prompts ──────────────────────────────────────────────────────────────────
-def build_prompt(db: dict, plate: dict, variant: str) -> str:
-    if variant not in STYLE:
-        raise SystemExit(f"ERROR: unknown variant {variant!r} (choose: {', '.join(VARIANTS)})")
+def compose_prompt(style: str, camera: str = CAMERA, preserve: str = PRESERVE,
+                   perspective: str = "", context: str = "", extra: str = "",
+                   variant_label: str = "") -> str:
+    """Deterministic prompt assembly — the single place prompts are born.
+
+    A frozen prompt file (data/prompts/<plate>/<variant>.json) stores the same
+    blocks, so a dossier can be replayed with the exact words even after the
+    global STYLE / CAMERA text changes.
+    """
+    tail = f" Variant: {variant_label}." if variant_label else ""
+    return f"{preserve}{perspective}{context}{extra} {style} {camera}{tail}"
+
+
+def prompt_parts(db: dict, plate: dict) -> dict:
+    """The plate-specific blocks that a frozen prompt stores alongside the copy."""
     place = place_label(db, plate, "en")
     when = plate.get("date") or ""
     guides = plate.get("guides") or {}
@@ -252,8 +323,17 @@ def build_prompt(db: dict, plate: dict, variant: str) -> str:
     note = (plate.get("note") or {}).get("en") if isinstance(plate.get("note"), dict) else plate.get("note")
     context = f" Location: {place}, {when}." if place or when else ""
     extra = f" Archival note: {note}." if note else ""
-    return (f"{PRESERVE}{perspective}{context}{extra} "
-            f"{STYLE[variant]} {CAMERA} Variant: {VARIANTS[variant]}.")
+    return {"preserve": PRESERVE, "perspective": perspective, "context": context,
+            "extra": extra, "camera": CAMERA}
+
+
+def build_prompt(db: dict, plate: dict, variant: str) -> str:
+    if variant not in STYLE:
+        raise SystemExit(f"ERROR: unknown variant {variant!r} (choose: {', '.join(VARIANTS)})")
+    parts = prompt_parts(db, plate)
+    return compose_prompt(STYLE[variant], parts["camera"], parts["preserve"],
+                          parts["perspective"], parts["context"], parts["extra"],
+                          VARIANTS[variant])
 
 
 # ── providers ────────────────────────────────────────────────────────────────
@@ -416,17 +496,97 @@ def sync_pages_allowlist() -> int:
     base = head.rstrip("\n")
     # wpisy spoza bloku CITY REBORN (plansze, kadry HD, wzorzec stylu) muszą przeżyć
     # regenerację — wcześniej ten krok je kasował i deploy publikował 404.
-    keep_other = [ln for ln in tail.splitlines()
+    tail_lines = tail.splitlines()
+    # Komentarze i wpisy trzymamy osobno: sortowanie razem przestawiało komentarz
+    # między nazwami plików. Komentarze niosą powód zmian w budżecie Pages,
+    # więc każdy deploy je przepisywał i mieszał. Wpisy CITY REBORN idą na koniec.
+    tail_comments = [ln for ln in tail_lines if ln.startswith("#")]
+    keep_other = [ln for ln in tail_lines
                   if ln.strip() and not ln.startswith("#") and not ln.startswith("city-reborn/")]
     pngs = sorted(set(rel(path) for path in APP.rglob("*.png")) | set(keep_other))
-    block = [ALLOW_MARKER] + pngs
+    block = [ALLOW_MARKER] + tail_comments + pngs
+    # Pusta linia oddziela blok CITY REBORN od wpisów reszty serwisu. Bez tego
+    # każdy deploy dopisywał/usował jedną linię i lista drgała w git status.
+    base = base.rstrip("\n")
     ALLOW_LIST.write_text(base + "\n\n" + "\n".join(block) + "\n", encoding="utf-8")
     return len(pngs)
+
+
+def stable_stamp(target: pathlib.Path, fresh: dict) -> str:
+    """Keep the previous `generated` when the new payload is otherwise identical."""
+    if not target.is_file():
+        return ""
+    try:
+        current = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    def strip(data: dict) -> dict:
+        # `publishedPngs` is added by sync_pages_allowlist after the file is
+        # written, so it is not part of the payload we compare.
+        body = {k: v for k, v in data.items() if k != "generated"}
+        if isinstance(body.get("stats"), dict):
+            body["stats"] = {k: v for k, v in body["stats"].items() if k != "publishedPngs"}
+        return body
+
+    def canonical(data: dict) -> str:
+        # The payload goes through the same serialisation as the file itself
+        # (int thumb sizes become strings on disk), so the comparison is exact.
+        return json.dumps(json.loads(json.dumps(strip(data))), sort_keys=True, ensure_ascii=False)
+
+    return (current.get("generated") or "") if canonical(current) == canonical(fresh) else ""
+
+
+def build_index(catalog: dict, db: dict) -> dict:
+    """The light public contract: what exists, where, and how much of it.
+
+    `catalog.json` is for the archive UI (variants, thumbs, dossiers). This file
+    is for *other* projects — WARSAW MAP, the game, a paper — that need the list
+    of plates and their anchors without downloading the heavy payload.
+    Nothing here is invented: an empty field stays empty.
+    """
+    plates = []
+    for plate in catalog.get("plates", []):
+        variants = [v for v in plate.get("variants", []) if v.get("status") == "ready"]
+        plates.append({
+            "id": plate["id"],
+            "city": plate.get("city", ""),
+            "district": plate.get("district", ""),
+            "districtKey": district_key(db, plate.get("district", "")),
+            "date": plate.get("date", ""),
+            "title": plate.get("title"),
+            "place": plate.get("place", ""),
+            "ready": len(variants),
+            "variants": [v["key"] for v in variants],
+            "storyPlace": plate.get("storyPlace", ""),
+            "mapPlace": plate.get("mapPlace", ""),
+            "sourceUrl": plate.get("sourceUrl", ""),
+        })
+    keys = {}
+    for key, label in (db.get("districts") or {}).items():
+        keys[key] = {"pl": label.get("pl", key), "en": label.get("en", key),
+                     "districtKey": district_key(db, key)}
+    return {
+        "schema": "city-reborn/index@1",
+        "generated": catalog.get("generated"),
+        "project": catalog.get("project", "CITY REBORN"),
+        "note": catalog.get("note"),
+        "cities": catalog.get("cities", {}),
+        "districts": keys,
+        "plates": plates,
+        "stats": {
+            "plates": len(plates),
+            "readyVariants": sum(p["ready"] for p in plates),
+            "withSource": sum(1 for p in plates if p["sourceUrl"]),
+            "withMapPlace": sum(1 for p in plates if p["mapPlace"]),
+            "withStoryPlace": sum(1 for p in plates if p["storyPlace"]),
+        },
+    }
 
 
 def publish(db: dict) -> dict:
     plates = []
     problems = []
+    thumbs = build_thumbs(db)
     for plate in db["plates"]:
         source = ROOT / plate["source"]
         if not source.is_file():
@@ -435,7 +595,10 @@ def publish(db: dict) -> dict:
         entry = dict(plate)
         entry["title"] = plate.get("title") if isinstance(plate.get("title"), dict) else {
             "pl": plate.get("title") or plate["id"], "en": plate.get("title") or plate["id"]}
+        entry["storyPlace"] = plate.get("storyPlace", "")
+        entry["mapPlace"] = plate.get("mapPlace", "")
         entry["sourceMeta"] = enrich(source)
+        entry["sourceThumb"] = thumb_of(source, 640)
         entry["place"] = place_label(db, plate)
         variants = []
         for key, label in VARIANTS.items():
@@ -446,11 +609,15 @@ def publish(db: dict) -> dict:
                 if target.is_file():
                     item.update({
                         "file": record["file"],
+                        "thumb": thumb_of(target, 640),
                         "meta": enrich(target),
                         "generated": record.get("generated"),
                         "provider": record.get("provider"),
                         "model": record.get("model"),
                         "prompt": record.get("prompt"),
+                        "promptVersion": record.get("promptVersion", 1),
+                        "promptFile": record.get("promptFile"),
+                        "outputSha256": record.get("outputSha256"),
                     })
                     item["status"] = "ready"
                 else:
@@ -458,7 +625,17 @@ def publish(db: dict) -> dict:
                     item["status"] = "missing"
             variants.append(item)
         entry["variants"] = variants
+        history = {}
+        for key, items in (plate.get("history") or {}).items():
+            kept = [h for h in items if not h.get("archived") or (ROOT / h["archived"]).is_file()]
+            if kept:
+                history[key] = kept
+        entry["history"] = history
+        entry["historyCount"] = sum(len(v) for v in history.values())
         entry["ready"] = sum(1 for v in variants if v["status"] == "ready")
+        dossier_path = write_dossier(db, plate)
+        entry["dossier"] = rel(dossier_path)
+        entry["dossierSha256"] = sha256_file(dossier_path)
         plates.append(entry)
 
     catalog = {
@@ -475,10 +652,19 @@ def publish(db: dict) -> dict:
             "cities": len({p.get("city") for p in plates if p.get("city")}),
         },
     }
+    catalog["thumbs"] = thumbs
     DATA.mkdir(parents=True, exist_ok=True)
+    stamp = stable_stamp(CATALOG, catalog)
+    if stamp:
+        catalog["generated"] = stamp
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    index = build_index(catalog, db)
+    stamp = stable_stamp(INDEX, index)
+    if stamp:
+        index["generated"] = stamp
+    INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     catalog["stats"]["publishedPngs"] = sync_pages_allowlist()
-    return {"catalog": catalog, "problems": problems}
+    return {"catalog": catalog, "problems": problems, "thumbs": thumbs}
 
 
 # ── commands ─────────────────────────────────────────────────────────────────
@@ -513,7 +699,8 @@ def cmd_list(args) -> int:
 
 def ingest_file(src: pathlib.Path, *, city="warsaw", district="inne", district_note="", date="",
                 title_pl="", title_en="", note_pl="", note_en="", horizon=None, vanishing=None,
-                plate_id=None, db=None) -> tuple[str, str, dict]:
+                plate_id=None, db=None, source_url="", source_archive="", source_credit="",
+                source_license="", story_place="", map_place="") -> tuple[str, str, dict]:
     """Copy a photograph into the archive and register it. Returns (id, rel_path, image_meta)."""
     if not src.is_file():
         raise FileNotFoundError(src)
@@ -543,6 +730,12 @@ def ingest_file(src: pathlib.Path, *, city="warsaw", district="inne", district_n
         "note": {"pl": note_pl, "en": note_en},
         "source": rel(target),
         "sourceHash": sha256_file(target),
+        "sourceUrl": source_url,
+        "sourceArchive": source_archive,
+        "sourceCredit": source_credit,
+        "sourceLicense": source_license,
+        "storyPlace": story_place,
+        "mapPlace": map_place,
         "guides": ({"horizon": horizon, "vanishingX": vanishing} if (horizon is not None or vanishing is not None) else {}),
         "added": now_iso(),
         "variants": {},
@@ -560,7 +753,10 @@ def cmd_ingest(args) -> int:
     plate_id, target, meta = ingest_file(
         src, city=args.city, district=args.district, district_note=args.district_note, date=args.date,
         title_pl=args.title_pl, title_en=args.title_en, note_pl=args.note_pl, note_en=args.note_en,
-        horizon=args.horizon, vanishing=args.vanishing, plate_id=args.id)
+        horizon=args.horizon, vanishing=args.vanishing, plate_id=args.id,
+        source_url=args.source_url, source_archive=args.source_archive,
+        source_credit=args.source_credit, source_license=args.source_license,
+        story_place=args.story_place, map_place=args.map_place)
     print(f"ingested {plate_id}: {meta['width']}×{meta['height']} {meta['format']} → {target}")
     print(f"next: python3 tools/city_reborn.py generate {plate_id} --variant all")
     return 0
@@ -596,7 +792,122 @@ def cmd_prompts(args) -> int:
     return 0
 
 
-def generate_one(db: dict, plate: dict, variant: str, provider: str | None, force: bool) -> dict:
+def provider_model(provider: str) -> str:
+    """The model name a provider would use right now (for the cache key)."""
+    if provider == "gemini":
+        return os.environ.get("CITY_REBORN_GEMINI_MODEL", "gemini-2.5-flash-image")
+    if provider == "openai":
+        return os.environ.get("CITY_REBORN_OPENAI_MODEL", "gpt-image-1")
+    return "workflow"
+
+
+def cache_key(db: dict, plate: dict, variant: str) -> str:
+    """Content key for the generation cache: the photograph + variant + exact prompt.
+
+    Same photo, same variant, same words → the previous output is reused, so a
+    rebuild never burns tokens. The model that produced it stays recorded in the
+    frozen prompt and in the dossier; `generate --force` asks for a fresh render
+    with the currently connected model instead of the cache.
+    """
+    payload = json.dumps({
+        "source": plate.get("sourceHash") or "",
+        "variant": variant,
+        "promptVersion": 1,
+        "prompt": build_prompt(db, plate, variant),
+    }, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def find_cached(db: dict, plate: dict, variant: str, force: bool = False) -> pathlib.Path | None:
+    """A previous output with the same content key, read from its frozen prompt."""
+    if force or not PROMPTS.is_dir():
+        return None
+    key = cache_key(db, plate, variant)
+    for frozen in PROMPTS.glob(f"*/{variant}.json"):
+        try:
+            record = json.loads(frozen.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if record.get("cacheKey") != key:
+            continue
+        output = record.get("output")
+        if output and (ROOT / output).is_file():
+            return ROOT / output
+    return None
+
+
+def write_frozen_prompt(db: dict, plate: dict, variant: str, provider: str, model: str,
+                        output: pathlib.Path) -> dict:
+    """Freeze the exact prompt + blocks of a finished variant next to its dossier."""
+    parts = prompt_parts(db, plate)
+    meta = enrich(output)
+    frozen = {
+        "plate": plate["id"],
+        "variant": variant,
+        "label": VARIANTS[variant],
+        "promptVersion": 1,
+        "cacheKey": cache_key(db, plate, variant),
+        "prompt": build_prompt(db, plate, variant),
+        "blocks": {"style": STYLE[variant], **parts},
+        "source": plate["source"],
+        "sourceHash": plate.get("sourceHash"),
+        "provider": provider,
+        "model": model,
+        "output": rel(output),
+        "outputMeta": {k: v for k, v in meta.items() if k != "sha256"},
+        "outputSha256": meta["sha256"],
+        "generated": now_iso(),
+    }
+    target = PROMPTS / plate["id"] / f"{variant}.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(frozen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return frozen
+
+
+def archive_output(plate: dict, variant: str, target: pathlib.Path, record: dict) -> str:
+    """Keep the previous PNG + its frozen prompt when a variant is overwritten.
+
+    A regeneration never destroys evidence: the old file moves to
+    restored/<plate>/history/<variant>-<timestamp>.png and its dossier entry
+    keeps pointing at it. Returns the archived path ("" when there was nothing).
+    """
+    if not target.is_file() or not record.get("file"):
+        return ""
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    history_dir = RESTORED / plate["id"] / "history"
+    history_dir.mkdir(parents=True, exist_ok=True)
+    archived = history_dir / f"{variant}-{stamp}.png"
+    shutil.copy2(target, archived)
+    frozen = record.get("promptFile")
+    if frozen:
+        frozen_path = ROOT / frozen
+        if frozen_path.is_file():
+            shutil.copy2(frozen_path, history_dir / f"{variant}-{stamp}.json")
+    return rel(archived)
+
+
+def history_entry(record: dict, *, archived: str, reason: str) -> dict:
+    return {
+        "generated": record.get("generated"),
+        "provider": record.get("provider"),
+        "model": record.get("model"),
+        "promptVersion": record.get("promptVersion", 1),
+        "sha256": record.get("outputSha256"),
+        "file": record.get("file"),
+        "archived": archived,
+        "promptFile": record.get("promptFile"),
+        "reason": reason,
+        "supersededAt": now_iso(),
+    }
+
+
+def append_history(plate: dict, variant: str, entry: dict) -> None:
+    bucket = plate.setdefault("history", {}).setdefault(variant, [])
+    bucket.append(entry)
+
+
+def generate_one(db: dict, plate: dict, variant: str, provider: str | None, force: bool,
+                 reason: str = "") -> dict:
     record = (plate.setdefault("variants", {})).get(variant) or {}
     target = RESTORED / plate["id"] / f"{variant}.png"
     if record.get("status") == "ready" and target.is_file() and not force:
@@ -609,37 +920,289 @@ def generate_one(db: dict, plate: dict, variant: str, provider: str | None, forc
         raise SystemExit(f"ERROR: unknown provider {chosen!r}")
     if chosen not in available:
         raise SystemExit(f"ERROR: provider {chosen!r} is not configured (have: {', '.join(available)})")
-    timeout = int(os.environ.get("CITY_REBORN_TIMEOUT", "180"))
-    prompt = build_prompt(load(), plate, variant)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    print(f"  · {variant}: {chosen} → {rel(target)}")
-    info = PROVIDERS[chosen](prompt, ROOT / plate["source"], target, timeout)
+    model = provider_model(chosen)
+    cache_hit = False
+    cached = find_cached(db, plate, variant, force)
+    overwritten = bool(record.get("file")) and target.is_file()
+    archived = archive_output(plate, variant, target, record) if (overwritten and force) else ""
+    if overwritten and force:
+        append_history(plate, variant, history_entry(record, archived=archived,
+                                                     reason=reason or "force regenerate"))
+    if cached:
+        print(f"  · {variant}: cache hit → {rel(cached)}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(cached.read_bytes())
+        info = {"provider": chosen, "model": model, "cache": True}
+        cache_hit = True
+    else:
+        timeout = int(os.environ.get("CITY_REBORN_TIMEOUT", "180"))
+        prompt = build_prompt(db, plate, variant)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        print(f"  · {variant}: {chosen} → {rel(target)}")
+        info = PROVIDERS[chosen](prompt, ROOT / plate["source"], target, timeout)
+        if info.get("provider") not in (None, chosen):
+            chosen = info["provider"]
+        model = info.get("model") or model
+    frozen = write_frozen_prompt(db, plate, variant, chosen, model, target)
+    if not overwritten:
+        # first generation of this variant: nothing was replaced, just dated
+        pass
     plate["variants"][variant] = {
         "file": rel(target),
         "status": "ready",
-        "generated": now_iso(),
-        "provider": info["provider"],
-        "model": info["model"],
-        "prompt": prompt,
+        "generated": frozen["generated"],
+        "provider": chosen,
+        "model": model,
+        "prompt": frozen["prompt"],
+        "promptVersion": frozen["promptVersion"],
+        "promptFile": rel(PROMPTS / plate["id"] / f"{variant}.json"),
+        "outputSha256": frozen["outputSha256"],
     }
-    return {"variant": variant, "status": "ready", "file": rel(target), "provider": info["provider"]}
+    return {"variant": variant, "status": "ready", "file": rel(target),
+            "provider": chosen, "cacheKey": frozen["cacheKey"],
+            "cached": cache_hit, "archived": archived}
+
+
+def build_dossier(db: dict, plate: dict) -> dict:
+    """The portable record of one plate: what went in, what came out, how, when.
+
+    Written by `publish` and downloadable from the app ("Pobierz dossier").
+    It carries only repo-relative paths and the frozen prompts, so it can be
+    archived next to the images and audited without this tool.
+    """
+    variants = []
+    for key in VARIANTS:
+        record = (plate.get("variants") or {}).get(key) or {}
+        entry = {"key": key, "label": VARIANTS[key], "status": record.get("status", "pending")}
+        if record.get("file") and (ROOT / record["file"]).is_file():
+            target = ROOT / record["file"]
+            entry.update({
+                "file": record["file"],
+                "meta": enrich(target),
+                "generated": record.get("generated"),
+                "provider": record.get("provider"),
+                "model": record.get("model"),
+                "promptVersion": record.get("promptVersion", 1),
+                "prompt": record.get("prompt"),
+                "promptFile": record.get("promptFile"),
+                "outputSha256": record.get("outputSha256") or enrich(target)["sha256"],
+            })
+        variants.append(entry)
+    frozen = {}
+    for key, record in (plate.get("variants") or {}).items():
+        path = record.get("promptFile")
+        if path and (ROOT / path).is_file():
+            try:
+                frozen[key] = json.loads((ROOT / path).read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                pass
+    return {
+        "schema": "city-reborn/dossier@1",
+        "project": db.get("project", "CITY REBORN"),
+        "disclaimer": ("AI reconstructions are hypotheses of rebuilding, not conservation "
+                       "documentation. The archival photograph remains the reference and "
+                       "the subject of record."),
+        "generated": now_iso(),
+        "plate": {
+            "id": plate["id"],
+            "city": plate.get("city"),
+            "cityLabel": (db.get("cities", {}).get(plate.get("city", "")) or {}).get("pl"),
+            "district": plate.get("district"),
+            "districtLabel": (db.get("districts", {}).get(plate.get("district", "")) or {}).get("pl"),
+            "districtNote": plate.get("districtNote", ""),
+            "date": plate.get("date", ""),
+            "title": plate.get("title"),
+            "note": plate.get("note"),
+            "placed": place_label(db, plate),
+            "added": plate.get("added"),
+            "storyPlace": plate.get("storyPlace", ""),
+            "mapPlace": plate.get("mapPlace", ""),
+            "source": {
+                "file": plate.get("source"),
+                "url": plate.get("sourceUrl", ""),
+                "archive": plate.get("sourceArchive", ""),
+                "credit": plate.get("sourceCredit", ""),
+                "license": plate.get("sourceLicense", ""),
+                "hash": plate.get("sourceHash"),
+                "meta": enrich(ROOT / plate["source"]) if (ROOT / plate["source"]).is_file() else None,
+            },
+            "guides": plate.get("guides") or {},
+        },
+        "variants": variants,
+        "history": plate.get("history") or {},
+        "frozenPrompts": frozen,
+        "promptVersions": 1,
+        "tool": "tools/city_reborn.py",
+    }
+
+
+def write_dossier(db: dict, plate: dict) -> pathlib.Path:
+    """Write the dossier and sign it.
+
+    The signature is the sha256 of the dossier body *without* the signature
+    field, so a dossier can be verified by anyone with a shell: delete the
+    `signature.sha256` line, hash the file, compare. It answers "has this record
+    been edited after the fact?" without needing this tool.
+    """
+    dossier = build_dossier(db, plate)
+    target = PROVENANCE / f"{plate['id']}.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Publish is idempotent: a re-run that changes nothing keeps the old stamp,
+    # so the signature — and the whole working tree — stays exactly the same.
+    if target.is_file():
+        try:
+            current = json.loads(target.read_text(encoding="utf-8"))
+            if current.get("signature"):
+                pinned = {k: v for k, v in current.items() if k not in ("signature", "generated")}
+                fresh = {k: v for k, v in dossier.items() if k not in ("signature", "generated")}
+                if pinned == fresh:
+                    return target
+                dossier["generated"] = current.get("generated") or dossier.get("generated")
+        except (OSError, json.JSONDecodeError):
+            pass
+    body = json.dumps({k: v for k, v in dossier.items() if k != "signature"},
+                      ensure_ascii=False, indent=2) + "\n"
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    dossier["signature"] = {
+        "algorithm": "sha256",
+        "scope": "this file without the signature field",
+        "sha256": digest,
+        "bytes": len(body.encode("utf-8")),
+    }
+    target.write_text(json.dumps(dossier, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def dossier_signature_ok(target: pathlib.Path) -> bool:
+    """Re-derive the signature from the file on disk (used by the gate)."""
+    try:
+        dossier = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    recorded = (dossier.get("signature") or {}).get("sha256")
+    if not recorded:
+        return False
+    body = json.dumps({k: v for k, v in dossier.items() if k != "signature"},
+                      ensure_ascii=False, indent=2) + "\n"
+    return hashlib.sha256(body.encode("utf-8")).hexdigest() == recorded
+
+
+def plates_to_generate(db: dict, args) -> list[dict]:
+    """Which plates `generate` works on: one id, one city, or all of them."""
+    if getattr(args, "all", False):
+        return list(db["plates"])
+    if getattr(args, "city", None):
+        chosen = [p for p in db["plates"] if p.get("city") == args.city]
+        if not chosen:
+            raise SystemExit(f"ERROR: no plates in city {args.city!r}")
+        return chosen
+    return [find_plate(db, args.plate)]
 
 
 def cmd_generate(args) -> int:
     db = load()
-    plate = find_plate(db, args.plate)
+    plates = plates_to_generate(db, args)
     wanted = list(VARIANTS) if args.variant == "all" else [args.variant]
-    print(f"generating {len(wanted)} variant(s) for {plate['id']}")
-    done = []
-    for key in wanted:
-        done.append(generate_one(db, plate, key, args.provider, args.force))
-        save(db)
+    total = {"ready": 0, "skipped": 0, "failed": 0}
+    for plate in plates:
+        print(f"{plate['id']}: {len(wanted)} variant(s)")
+        for key in wanted:
+            try:
+                item = generate_one(db, plate, key, args.provider, args.force, args.reason)
+            except SystemExit:
+                raise
+            except Exception as exc:  # noqa: BLE001 — one broken variant must not kill the batch
+                total["failed"] += 1
+                print(f"  ! {plate['id']}/{key}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                continue
+            total["ready" if item["status"] == "ready" else "skipped"] += 1
+            save(db)
     result = publish(db)
-    for item in done:
-        print(f"  {item['status']:8} {item['variant']}")
     for problem in result["problems"]:
         print(f"  ! {problem}", file=sys.stderr)
-    print(f"catalog: {rel(CATALOG)} ({result['catalog']['stats']['readyVariants']} variants ready)")
+    print(f"catalog: {rel(CATALOG)} — {result['catalog']['stats']['readyVariants']} variants ready "
+          f"(generated {total['ready']}, skipped {total['skipped']}, failed {total['failed']})")
+    return 1 if total["failed"] else 0
+
+
+def cmd_verify(args) -> int:
+    """Verify the archive like a stranger would: hashes, signatures, prompts."""
+    db = load()
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8")) if CATALOG.is_file() else {}
+    by_id = {p["id"]: p for p in catalog.get("plates", [])}
+    problems = []
+    checked = 0
+    for plate in db["plates"]:
+        pid = plate["id"]
+        source = ROOT / plate["source"]
+        if not source.is_file():
+            problems.append(f"{pid}: brak zdjęcia źródłowego")
+        elif sha256_file(source) != plate.get("sourceHash"):
+            problems.append(f"{pid}: hash zdjęcia źródłowego nie zgadza się")
+        for key, record in (plate.get("variants") or {}).items():
+            if record.get("status") != "ready":
+                continue
+            file = ROOT / record.get("file", "")
+            if not file.is_file():
+                problems.append(f"{pid}/{key}: brak pliku wariantu")
+                continue
+            checked += 1
+            if record.get("outputSha256") and sha256_file(file) != record["outputSha256"]:
+                problems.append(f"{pid}/{key}: hash wyniku nie zgadza się")
+            if record.get("promptFile") and not (ROOT / record["promptFile"]).is_file():
+                problems.append(f"{pid}/{key}: brak zamrożonego promptu")
+        dossier = PROVENANCE / f"{pid}.json"
+        if not dossier.is_file():
+            problems.append(f"{pid}: brak dossier")
+        elif not dossier_signature_ok(dossier):
+            problems.append(f"{pid}: sygnatura dossier nie zgadza się (plik edytowany po publikacji?)")
+        published = (by_id.get(pid) or {}).get("dossierSha256")
+        if published and dossier.is_file() and sha256_file(dossier) != published:
+            problems.append(f"{pid}: dossier w katalogu ma inny hash niż plik")
+    if args.json:
+        print(json.dumps({"ok": not problems, "checkedVariants": checked, "plates": len(db["plates"]),
+                          "problems": problems}, ensure_ascii=False, indent=1))
+    else:
+        print(f"płyty: {len(db['plates'])}   warianty sprawdzone: {checked}")
+        for problem in problems:
+            print(f"  ! {problem}")
+        print("OK — każdy hash i podpis się zgadza" if not problems else f"{len(problems)} problem(ów)")
+    return 1 if problems else 0
+
+
+def cmd_history(args) -> int:
+    db = load()
+    plates = ([p for p in db["plates"] if p.get("city") == args.city] if args.city
+              else [find_plate(db, args.plate)])
+    for plate in plates:
+        print(f"{plate['id']}")
+        any_entry = False
+        for key in VARIANTS:
+            items = (plate.get("history") or {}).get(key) or []
+            if not items:
+                continue
+            any_entry = True
+            print(f"  {key}")
+            for item in items:
+                archived = item.get("archived") or "—"
+                print(f"    {item.get('supersededAt', '?')}  {item.get('model') or '—':22}"
+                      f"  {item.get('reason') or '—'}  → {archived}")
+        if not any_entry:
+            print("  (brak historii — wariant nie był jeszcze nadpisywany)")
+    return 0
+
+
+def cmd_dossier(args) -> int:
+    db = load()
+    if getattr(args, "all", False):
+        plates = db["plates"]
+    elif getattr(args, "city", None):
+        plates = [p for p in db["plates"] if p.get("city") == args.city]
+    else:
+        plates = [find_plate(db, args.plate)]
+    for plate in plates:
+        target = write_dossier(db, plate)
+        print(f"dossier: {rel(target)}")
     return 0
 
 
@@ -674,6 +1237,14 @@ def main(argv=None) -> int:
     p.add_argument("--note-en", default="")
     p.add_argument("--horizon", type=float, help="0..1 — horizon line in the frame")
     p.add_argument("--vanishing", type=float, help="0..1 — vanishing point across the frame")
+    p.add_argument("--source-url", default="", help="link to the public archive record")
+    p.add_argument("--source-archive", default="", help="archive name, e.g. NAC / szukajwarchiwach")
+    p.add_argument("--source-credit", default="", help="author / collection credit line")
+    p.add_argument("--source-license", default="", help="licence of the archival photograph")
+    p.add_argument("--story-place", default="",
+                   help="atlas place id in FIVE VOICES (cinematic/), e.g. most or zajezdnia")
+    p.add_argument("--map-place", default="",
+                   help="location id in WARSAW MAP (warsaw-map/data/locations.json), e.g. pkin")
     p.set_defaults(func=cmd_ingest)
 
     p = sub.add_parser("assign", help="assign a plate to a city / district")
@@ -687,12 +1258,30 @@ def main(argv=None) -> int:
     p.add_argument("plate")
     p.set_defaults(func=cmd_prompts)
 
-    p = sub.add_parser("generate", help="generate restoration variants")
-    p.add_argument("plate")
+    p = sub.add_parser("generate", help="generate restoration variants (one plate, a city, or all)")
+    p.add_argument("plate", nargs="?", help="plate id (omit with --city or --all)")
+    p.add_argument("--city", help="every plate of this city")
+    p.add_argument("--all", action="store_true", help="every plate in the archive")
     p.add_argument("--variant", choices=[*VARIANTS, "all"], default="all")
     p.add_argument("--provider", default="auto")
-    p.add_argument("--force", action="store_true", help="regenerate even if a file exists")
+    p.add_argument("--force", action="store_true", help="regenerate even if a file exists (skips the cache)")
+    p.add_argument("--reason", default="", help="why this regeneration happens (kept in the history)")
     p.set_defaults(func=cmd_generate)
+
+    p = sub.add_parser("verify", help="verify hashes and dossier signatures")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_verify)
+
+    p = sub.add_parser("history", help="show superseded variant generations")
+    p.add_argument("plate", nargs="?")
+    p.add_argument("--city")
+    p.set_defaults(func=cmd_history)
+
+    p = sub.add_parser("dossier", help="write provenance/<plate>.json (one plate, a city, or all)")
+    p.add_argument("plate", nargs="?")
+    p.add_argument("--city")
+    p.add_argument("--all", action="store_true")
+    p.set_defaults(func=cmd_dossier)
 
     args = parser.parse_args(argv)
     try:

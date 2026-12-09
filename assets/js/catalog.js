@@ -551,9 +551,14 @@ function buildDataset() {
     const rec = {
       uid: im.src,
       src: im.src,
-      display: im.src,
-      thumb: im.src,
-      thumb2x: im.src,
+      // The grid and the inline viewer paint `display`/`thumb`; the lightbox
+      // zoom swaps in `src`. media-manifest.json now carries the light WebP
+      // derivatives build_studio_thumbs.py already made for /studio/, so the
+      // catalogue shows the same picture from tens of KB instead of an 8 MB
+      // PNG master. `src` stays the master: "open original" still opens it.
+      display: im.big || im.thumb || im.src,
+      thumb: im.thumb || im.src,
+      thumb2x: im.big || im.thumb || im.src,
       width: im.width || 1600,
       height: im.height || 672,
       filename: im.src.split('/').pop() || im.src,
@@ -1197,9 +1202,17 @@ function renderSlider(animate = false) {
   setVideoLink($(isLb ? '#lbPlayerLink' : '#sliderPlayerLink'), it.video ? it.playerUrl : '', '');
   setVideoLink($(isLb ? '#lbCinemaLink' : '#sliderCinemaLink'), it.video ? cinemaHref : '', '');
 
+  // Same contract as /studio/ (studio/js/app.js): when the PNG master is not
+  // published, hand out the published WebP derivative instead of a dead link.
+  // `origPublished` comes from tools/build_media.py (tools/pages-keep-png.txt).
+  const light = it.display || it.thumb || it.src;
+  const dlSrc = it.video ? it.src : (it.origPublished === false ? light : it.src);
   const dl = $('#sliderDownload');
-  dl.href = it.src;
+  dl.href = dlSrc;
   dl.download = it.filename;
+  dl.title = it.origPublished === false && !it.video
+    ? 'Oryginalny PNG nie jest publikowany — pobierasz pochodną WebP'
+    : '';
 
   // Update active thumb without rebuilding the rail unless length/deck changed
   const thumbs = $$('.rail-thumb', $('#sliderRail'));
@@ -1663,7 +1676,11 @@ function lbShow(idx) {
       vid.load();
     }
     img.hidden = false;
-    img.src = it.src;
+    // Preview is the light WebP (1500 px @2x); `it.src` (the PNG master) stays
+    // on the download button and on "open original". A browser cannot tell the
+    // difference at lightbox size, and a fully browsed catalogue no longer
+    // pulls hundreds of megabytes of masters.
+    img.src = it.display || it.src;
     img.width = it.width;
     img.height = it.height;
     img.alt = title;
@@ -1728,9 +1745,13 @@ function lbShow(idx) {
   setVideoLink($(isLb ? '#lbPlayerLink' : '#sliderPlayerLink'), it.video ? it.playerUrl : '', '');
   setVideoLink($(isLb ? '#lbCinemaLink' : '#sliderCinemaLink'), it.video ? cinemaHref : '', '');
 
+  const lightSrc = it.display || it.thumb || it.src;
   const dl = $('#lbDownload');
-  dl.href = it.src;
+  dl.href = it.video ? it.src : (it.origPublished === false ? lightSrc : it.src);
   dl.download = it.filename;
+  dl.title = it.origPublished === false && !it.video
+    ? 'Oryginalny PNG nie jest publikowany — pobierasz pochodną WebP'
+    : '';
 
   const many = LB.items.length > 1;
   $('#lbPrev').hidden = !many;

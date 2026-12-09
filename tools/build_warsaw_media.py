@@ -91,12 +91,24 @@ def load_json(path: str):
         return json.load(fh)
 
 
-def dimensions(path: str):
+def dimensions(path: str, fallback_json: str | None = None):
+    """Pixel size, measured with Pillow or read from the catalogue's own record.
+
+    The CI runner has no Pillow, and an item with `w: 0` renders without a
+    height — so the CITY REBORN thumbnails fall back to the size `publish`
+    already measured and recorded (`sourceMeta`/`meta`), never to a guess.
+    """
     try:
         from PIL import Image  # opcjonalnie: bez Pillow pole w/h = 0
         with Image.open(path) as im:
             return im.size
     except Exception:
+        if fallback_json:
+            try:
+                data = load_json(fallback_json)
+                return int(data.get("width") or 0), int(data.get("height") or 0)
+            except Exception:
+                pass
         return (0, 0)
 
 
@@ -250,17 +262,37 @@ def build() -> dict:
         })
 
     # 8 ── CITY REBORN: rekonstrukcje (jawnie oznaczone jako AI)
+    # The anchor comes from the public contract (data/index.json, written by
+    # `city_reborn.py publish`): a plate with `mapPlace` attaches to that WARSAW
+    # MAP location, a plate without it stays unanchored. Never inferred.
+    try:
+        cr_index = {p["id"]: p for p in load_json("city-reborn/data/index.json").get("plates", [])}
+    except Exception:
+        cr_index = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "city-reborn", "restored", "*", "*.png"))):
         variant = os.path.splitext(os.path.basename(path))[0]
         plate = os.path.basename(os.path.dirname(path))
         thumb = thumb_for(path, 900)
-        w, h = dimensions(path)
+        anchor = (cr_index.get(plate) or {}).get("mapPlace") or None
+        meta_file = "city-reborn/data/provenance/" + plate + ".json"
+        w, h = dimensions(path, None)
+        if not w:
+            try:
+                dossier = load_json(meta_file)
+                record = next((v for v in dossier.get("variants", [])
+                               if v.get("key") == variant), {})
+                meta = record.get("meta") or {}
+                w, h = int(meta.get("width") or 0), int(meta.get("height") or 0)
+            except Exception:
+                w, h = 0, 0
         items.append({
             "id": "cr-" + plate + "-" + variant, "type": "image", "cat": "reconstruction",
             "title_pl": "CITY REBORN · " + variant,
             "title": "CITY REBORN · " + variant,
             "src": rel(path), "thumb": thumb or rel(path), "w": w, "h": h,
-            "locationId": None, "link": "../city-reborn/index.html",
+            "locationId": anchor,
+            "plateId": plate,
+            "link": "../city-reborn/#/plate/" + plate,
             "source": "city-reborn/restored",
             "note_pl": "Rekonstrukcja AI — hipoteza, nie dokumentacja",
         })
@@ -292,7 +324,10 @@ def main() -> int:
             return 1
         with open(OUT, encoding="utf-8") as fh:
             current = json.load(fh)
-        if current.get("counts") != data["counts"] or len(current.get("items", [])) != len(data["items"]):
+        cur_anchor = [(i.get("id"), i.get("locationId"), i.get("link")) for i in current.get("items", [])]
+        new_anchor = [(i.get("id"), i.get("locationId"), i.get("link")) for i in data["items"]]
+        if (current.get("counts") != data["counts"] or len(current.get("items", [])) != len(data["items"])
+                or cur_anchor != new_anchor):
             print("media.json nieaktualny — uruchom build_warsaw_media.py")
             return 1
         print(f"media.json aktualny: {len(data['items'])} elementów")

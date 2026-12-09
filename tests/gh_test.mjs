@@ -1,13 +1,22 @@
 import { JSDOM } from 'jsdom';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-const ROOT = '/home/user/04/universal-website-modifier';
+import { fileURLToPath } from 'node:url';
+/* Ścieżka liczona od pliku testu — wersja z zaszytym `/home/user/04` działała
+   tylko na jednej maszynie i po cichu nie uruchomiłaby się w CI. */
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'universal-website-modifier');
 const dom = new JSDOM('<!doctype html><html><body></body></html>', { runScripts: 'outside-only', url: 'http://localhost/' });
 const { window } = dom;
 window.fetch = (...a) => fetch(...a);
 // load config.js (defines UWM.getToken) then github.js
 const cfg = await readFile(path.join(ROOT, 'js/config.js'), 'utf8');
 const gh = await readFile(path.join(ROOT, 'js/github.js'), 'utf8');
+/* `UWM.getToken()` czyta localStorage. W CI token przychodzi ze zmiennej
+   środowiska GITHUB_TOKEN (Actions podaje go bez konfiguracji), więc bez
+   tego wiersza test zawsze działałby anonimowo i odbijał się od limitu. */
+if (process.env.GITHUB_TOKEN) {
+  window.localStorage.setItem('uwm.ghtoken.v1', process.env.GITHUB_TOKEN);
+}
 window.eval(cfg); window.eval(gh);
 const UWM = window.UWM;
 let pass=0, fail=[];
