@@ -43,6 +43,32 @@ PROD_TO_PLACE = {
     "ochota-track": None, "sklad-ze-slizgawka": None,
 }
 
+# Kadry nie mają w danych pola „scene”, więc miejsce wyprowadzamy z tytułu
+# tylko wtedy, gdy słowo jest jednoznaczne. Takie dopasowanie jest oznaczane
+# jako "title" i w galerii opisane jako „wg tytułu”, nie jako fakt.
+KEYFRAME_PLACE = [
+    ("depot", "zajezdnia"), ("stadium", "stadion"), ("bakery", "piekarnia"),
+    ("bridge", "most-slasko-dabrowski"), ("river", "bulwary"), ("vistula", "bulwary"),
+    ("old-town", "rynek"), ("metro", "metro-centrum"), ("centrum", "metro-centrum"),
+    ("lazienki", "lazienki"), ("map-room", "pokoj-map"),
+    ("rooftop", "taras-widokowy"), ("roofs", "taras-widokowy"),
+    ("courtyard", "plac-grzybowski"),
+    ("archive", "archiwum-pomiarow"), ("ledger", "archiwum-pomiarow"),
+    ("drawer", "archiwum-pomiarow"), ("printing-house", "archiwum-pomiarow"),
+    ("photocopied", "archiwum-pomiarow"),
+    ("tram-stop", "plac-zbawiciela"), ("night-tram", "plac-zbawiciela"),
+    ("tram-number", "plac-zbawiciela"), ("tram-ride", "plac-zbawiciela"),
+    ("the-old-stand", "stadion"), ("empty-seats", "stadion"),
+]
+
+
+def keyframe_place(kf_id: str):
+    for needle, place in KEYFRAME_PLACE:
+        if needle in kf_id:
+            return place
+    return None
+
+
 CATS = [
     ("photo", "Warsaw Photography", "Zdjęcia Warszawy"),
     ("keyframes", "Keyframes", "Kadry"),
@@ -112,7 +138,8 @@ def build() -> dict:
             "id": "photo-" + l["id"], "type": "image", "cat": "photo",
             "title_pl": l["name_pl"], "title": l["name"],
             "src": l["image"], "thumb": l["image"], "w": w, "h": h,
-            "locationId": l["id"], "link": "index.html#loc=" + l["id"],
+            "locationId": l["id"], "locationMatch": "exact",
+            "link": "index.html#loc=" + l["id"],
             "source": "locations.json",
             "note_pl": l.get("summary_pl", "")[:160],
         })
@@ -126,11 +153,14 @@ def build() -> dict:
         if not os.path.exists(src):
             continue
         w, h = dimensions(src)
+        place = keyframe_place(s["id"])
         items.append({
             "id": "kf-" + s["id"], "type": "image", "cat": "keyframes",
             "title_pl": s.get("title_pl") or s["title"], "title": s["title"],
             "src": "../" + s["webp"], "thumb": "../" + s["webp"], "w": w, "h": h,
-            "locationId": None, "link": "../keyframes/index.html",
+            "locationId": place,
+            "locationMatch": "title" if place else None,
+            "link": "index.html#loc=" + place if place else "../keyframes/index.html",
             "source": "shots.json", "note_pl": (s.get("note_pl") or "")[:160],
         })
 
@@ -147,7 +177,7 @@ def build() -> dict:
             "id": "sc-" + sc["id"], "type": "image", "cat": "shots",
             "title_pl": sc.get("title_pl") or sc["title"], "title": sc["title"],
             "src": rel(webp), "thumb": rel(webp), "w": w, "h": h,
-            "locationId": place,
+            "locationId": place, "locationMatch": "scene" if place else None,
             "link": "index.html#loc=" + place if place else "../index.html#scenes",
             "source": "project.json", "note_pl": (sc.get("caption_pl") or sc.get("caption") or "")[:160],
         })

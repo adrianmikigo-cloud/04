@@ -145,7 +145,8 @@
       ? '<img src="' + it.thumb + '" alt="' + esc(it.title_pl) + '" loading="lazy">'
       : '<div style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--ink-4);font-family:var(--font-display);font-size:1.4rem">◉</div>';
     const loc = it.locationId
-      ? '<span class="loc">' + esc(it.locationId.replace(/-/g, " ")) + "</span>" : "";
+      ? '<span class="loc">' + (it.locationMatch === "title" ? "≈ " : "") +
+        esc(it.locationId.replace(/-/g, " ")) + "</span>" : "";
     return '<article class="card ' + (extraClass || "") + '" data-i="' + i + '" tabindex="0" role="button" ' +
       'aria-label="' + esc(it.title_pl) + '">' +
       '<div class="ph">' + ph + loc +
@@ -249,7 +250,12 @@
       : '<img src="' + it.src + '" alt="' + esc(it.title_pl) + '">';
 
     const locBtn = it.locationId
-      ? '<a class="btn primary" href="index.html#loc=' + it.locationId + '">Otwórz miejsce na mapie</a>' : "";
+      ? '<a class="btn primary" href="index.html#loc=' + it.locationId + '">Otwórz miejsce na mapie' +
+        (it.locationMatch === "title" ? " (wg tytułu)" : "") + "</a>" +
+        (it.locationMatch === "title"
+          ? '<p class="muted" style="font-size:.68rem">Miejsce wynika z tytułu kadru — do potwierdzenia w panelu produkcji.</p>'
+          : "")
+      : "";
     const link = it.link && !it.locationId ? '<a class="btn" href="' + it.link + '">Moduł źródłowy</a>' : "";
 
     $(".stage", box).innerHTML = media +

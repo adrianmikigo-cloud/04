@@ -715,3 +715,31 @@ html[data-theme="ivory"] .wm-pin{background:var(--panel);color:var(--ink)}
 /* karty tras w panelu kontrolnym */
 .route-card{display:grid;gap:.4rem}
 .route-card .btn{justify-content:center;font-size:.68rem;padding:.45rem .6rem}
+
+/* ── zwijanie listy miejsc ────────────────────────────────────────────── */
+.results-toggle{
+  margin-left:.35rem;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--line-2);background:transparent;color:var(--ink-3);
+  cursor:pointer;font-size:.72rem;line-height:1;display:grid;place-items:center;
+  transition:color .16s,border-color .16s;
+}
+.results-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.app[data-layout="explorer"] .results-toggle{display:none}
+
+/* selektor trasy w narzędziach mapy */
+.map-tools select{
+  height:34px;border-radius:9px;border:1px solid var(--line-2);
+  background:var(--glass);color:var(--ink);font-family:var(--font-body);
+  font-size:.68rem;padding:0 .3rem;max-width:132px;backdrop-filter:var(--blur);
+  cursor:pointer;
+}
+.map-tools select option{background:var(--panel);color:var(--ink)}
+
+/* ── pasek multimediów w karcie miejsca ───────────────────────────────── */
+.card-strip{margin:.9rem 0 1rem}
+.card-strip h3{margin:0 0 .45rem}
+.card-strip-row{display:flex;gap:.35rem;overflow-x:auto;padding-bottom:.2rem}
+.card-strip-row a{flex:0 0 74px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.card-strip-row a:hover{border-color:var(--accent)}
+.card-strip-row img{width:74px;height:46px;object-fit:cover;display:block}
+.card-strip-more{display:inline-block;margin-top:.4rem;font-size:.68rem;color:var(--accent)}

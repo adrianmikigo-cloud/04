@@ -67,6 +67,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "pkin",
+      "locationMatch": "exact",
       "link": "index.html#loc=pkin",
       "source": "locations.json",
       "note_pl": "237 metrów stali i betonu, podarunek ZSRR z 1955 roku. Najwyższy budynek Polski i najczęstszy punkt odniesienia w produkcji — zegar na wieży patrzy w cztery str"
@@ -82,6 +83,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "rynek",
+      "locationMatch": "exact",
       "link": "index.html#loc=rynek",
       "source": "locations.json",
       "note_pl": "Kwiatowski rynek z 1827 roku, Syrenka pośrodku i cztery kamienice-bryły odbudowane po 1945. W produkcji — pierwszy plac, na którym piątka spotyka się po raz pie"
@@ -97,6 +99,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "lazienki",
+      "locationMatch": "exact",
       "link": "index.html#loc=lazienki",
       "source": "locations.json",
       "note_pl": "76 hektarów ogrodów i Pałac na Wyspie — letnia rezydencja ostatniego króla Polski. W produkcji: miejsce, w którym grupa odnajduje pierwszy fragment mapy pod lod"
@@ -112,6 +115,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "metro-centrum",
+      "locationMatch": "exact",
       "link": "index.html#loc=metro-centrum",
       "source": "locations.json",
       "note_pl": "Najgłębsza stacja linii M1, z peronem w kształcie wyspy. W produkcji — nocna scena ucieczki, w której mapa w telefonie pokazuje inny tunel."
@@ -127,6 +131,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "bulwary",
+      "locationMatch": "exact",
       "link": "index.html#loc=bulwary",
       "source": "locations.json",
       "note_pl": "Promenada na obu brzegach Wisły, otwarta w 2013. W produkcji — scena spotkania o zachodzie, w którym grupa po raz pierwszy widzi mapę w całej okazałości."
@@ -142,6 +147,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "stadion",
+      "locationMatch": "exact",
       "link": "index.html#loc=stadion",
       "source": "locations.json",
       "note_pl": "Stadion na 58 500 widzów, wybudowany na EURO 2012 na terenie Stadionu Dziesięciolecia. W produkcji — scena finałowa, w której mapa rozświetla trybuny."
@@ -157,6 +163,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "zabkowska",
+      "locationMatch": "exact",
       "link": "index.html#loc=zabkowska",
       "source": "locations.json",
       "note_pl": "Kamienny Bruk Pragi, z kamienicami z XIX i początku XX wieku. W produkcji — ulica Kuby, miejsce pierwszego pościgu i pierwszego argumenu."
@@ -172,6 +179,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "biblioteka-uw",
+      "locationMatch": "exact",
       "link": "index.html#loc=biblioteka-uw",
       "source": "locations.json",
       "note_pl": "Biblioteka z dachowym ogrodem, jednym z największych w Europie. W produkcji — scena, w której grupa znajduje w katalogu kartę, której nie ma w systemie."
@@ -187,6 +195,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "rakowiecka",
+      "locationMatch": "exact",
       "link": "index.html#loc=rakowiecka",
       "source": "locations.json",
       "note_pl": "Ulica na Mokotowie, łącząca Rakowiec z Służewem. W produkcji — miejsce, w którym Kuba mieszka i w którym mapa sama wychodzi z mieszkania."
@@ -202,6 +211,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "plaza-nad-wisla",
+      "locationMatch": "exact",
       "link": "index.html#loc=plaza-nad-wisla",
       "source": "locations.json",
       "note_pl": "Sztuczna plaża na prawym brzegu Wisły przy moście Śląsko-Dąbrowskim. W produkcji — scena, w której grupa odpoczywa i odkrywa, że mapa reaguje na wodę."
@@ -217,6 +227,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "zajezdnia",
+      "locationMatch": "exact",
       "link": "index.html#loc=zajezdnia",
       "source": "locations.json",
       "note_pl": "Fikcyjna zajezdnia z odcinka 1 — miejsce, w którym tramwaj numer 4 wraca po nocnej trasie. Nie ma odpowiednika w rzeczywistości."
@@ -232,6 +243,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "warsztat-kuby",
+      "locationMatch": "exact",
       "link": "index.html#loc=warsztat-kuby",
       "source": "locations.json",
       "note_pl": "Warsztat na Pradze, w którym Kuba mieszka i naprawia wszystko, co da się naprawić. Fikcja produkcyjna."
@@ -247,6 +259,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "neonowe-podworze",
+      "locationMatch": "exact",
       "link": "index.html#loc=neonowe-podworze",
       "source": "locations.json",
       "note_pl": "Podwórko z neonami, w którym mapa po raz pierwszy reaguje na światło. Fikcja produkcyjna."
@@ -262,6 +275,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "pokoj-map",
+      "locationMatch": "exact",
       "link": "index.html#loc=pokoj-map",
       "source": "locations.json",
       "note_pl": "Piwnica z mapą Warszawy na całej ścianie — centralne miejsce produkcji. Fikcja."
@@ -277,6 +291,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "sciana-map",
+      "locationMatch": "exact",
       "link": "index.html#loc=sciana-map",
       "source": "locations.json",
       "note_pl": "Ściana budowy z mapą, która pojawia się tylko nocą. Fikcja produkcyjna."
@@ -292,6 +307,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "archiwum-pomiarow",
+      "locationMatch": "exact",
       "link": "index.html#loc=archiwum-pomiarow",
       "source": "locations.json",
       "note_pl": "Archiwum, w którym przechowywane są pomiary miasta sprzed 1939. Fikcja."
@@ -307,6 +323,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "piekarnia",
+      "locationMatch": "exact",
       "link": "index.html#loc=piekarnia",
       "source": "locations.json",
       "note_pl": "Piekarnia na Pradze, otwarta o 4:00 — miejsce spotkań grupy przed świtem. Fikcja."
@@ -322,6 +339,7 @@
       "w": 1600,
       "h": 672,
       "locationId": "taras-widokowy",
+      "locationMatch": "exact",
       "link": "index.html#loc=taras-widokowy",
       "source": "locations.json",
       "note_pl": "Taras na dachu, z którego grupa patrzy na miasto nocą. Fikcja produkcyjna."
@@ -336,8 +354,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-01-the-depot-at-dawn.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "zajezdnia",
+      "locationMatch": "title",
+      "link": "index.html#loc=zajezdnia",
       "source": "shots.json",
       "note_pl": "Pierwsze światło nad zajezdnią tramwajową: rzędy śpiących wagonów, jeden już oświetlony, samotny pracownik przechodzący między torami. Miasto rysuje pierwszą li"
     },
@@ -352,6 +371,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Grupa zatrzymuje się tam, gdzie kończy się ulica: dalszy koniec kwartału traci kolor i detal w białą pustkę — ktoś ściera, dom po domu."
@@ -366,8 +386,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-03-bikes-on-the-bridge.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "Pięcioro nastolatków przejeżdża mokrym mostem nocą, szyny lśnią, stadion i most wantowy płoną na drugim brzegu."
     },
@@ -382,6 +403,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Zegar na Pałacu nocą: cztery tarcze, pięć par oczu. Nastolatki stoją na tarasie widokowym, a pod nimi świeci cała siatka miasta."
@@ -396,8 +418,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-05-the-courtyard-neon.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-grzybowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-grzybowski",
       "source": "shots.json",
       "note_pl": "Praskie podwórko pod gołą żarówką i migoczącym neonem: sznury prania, rowery, kot na parapecie i mapa rozłożona na skrzynce."
     },
@@ -412,6 +435,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Długi zjazd pod rzeką: panele reklamowe zastąpione świecącymi liniami mapy, piątka zjeżdża w ciszy."
@@ -427,6 +451,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Pierwszy śnieg nad Starym Miastem: żółty tramwaj przejeżdża przez rzekę, pięć sylwetek nad mapą na stoliku dachowym, a płatki osiadają na dachówce."
@@ -442,6 +467,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Kiosk z prasą świeci jak lampa po północy: trójka pod markizą czyta ręcznie rysowaną mapę, a pada dalej."
@@ -457,6 +483,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Zmierzch na dachu: las anten i talerzy, nastolatki na masztach, gołębie rozlatują się wokół iglicy Pałacu."
@@ -471,8 +498,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-10-the-old-town-at-two.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "rynek",
+      "locationMatch": "title",
+      "link": "index.html#loc=rynek",
       "source": "shots.json",
       "note_pl": "Druga w nocy na Rynku: mokry bruk, światło latarni, pięć małych sylwetek przez pusty plac z zwiniętą mapą."
     },
@@ -486,8 +514,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-11-the-fog-on-the-vistula.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "bulwary",
+      "locationMatch": "title",
+      "link": "index.html#loc=bulwary",
       "source": "shots.json",
       "note_pl": "Poranna mgła na schodkach na Powiślu: Zosia szkicuje obok Antka, stadion rozpływa się po drugiej stronie rzeki, a pod wodą lśnią złote linie dawnych ulic."
     },
@@ -501,8 +530,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-12-the-midnight-bakery.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "piekarnia",
+      "locationMatch": "title",
+      "link": "index.html#loc=piekarnia",
       "source": "shots.json",
       "note_pl": "Deszcz przed świtem na Pradze: para unosi się z kratki piwnicznej, a Kuba i Jadwiga pochylają się nad rozłożoną mapą w ciepłym świetle witryny piekarni."
     },
@@ -517,6 +547,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Późna noc pod śródmiejską aleją: Nina klęka przy wyłożonej kafelkami ścianie i przykłada magnetofon do świecącej rysy, by nagrać to, co słychać po drugiej stron"
@@ -532,6 +563,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Mokra, ceglana ulica na Woli po północy: wagon linii 4 z 1948 roku sunie przez mgłę obok świetlistego zarysu wiaty rozebranej przed dekadami."
@@ -547,6 +579,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Za kwadrans szósta na bieżni na Ochocie: Mila łapie oddech nad stoperem w świetle jupiterów, a za jej plecami z mokrej kredy torów wyłamują się nikłe złote lini"
@@ -561,8 +594,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-16-the-archive-ladders.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "Po godzinach w miejskim archiwum: stojąc na wysuniętych szufladach obok wysokiej drabiny, Antek wyciąga tubę z planami, a Zosia świeci mu z dołu latarką."
     },
@@ -577,6 +611,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Niebieska godzina na dachu biblioteki: jesienne pnącza, ciepłe świetliki pod stopami i cała piątka przy balustradzie z mapą naprzeciwko rzeki, mostu i stadionu."
@@ -592,6 +627,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Pod wolską kamienicą: kilkanaście wyjętych cegieł na mokrej posadzce — Kuba i Mila zaglądają w wyłom zamurowanej bramy, z której bije ciepłe światło zapomnianeg"
@@ -607,6 +643,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Zmierzchowa cisza w Łazienkach: Pałac na Wyspie ociepla na wpół zamarznięty staw, ślady nikną wzdłuż latarni, a paw pilnuje mapy zostawionej na zaśnieżonej ławc"
@@ -622,6 +659,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Wysoko na kładce dachowej Stadionu Narodowego o burzowym zmierzchu: cała piątka patrzy na rozświetloną Warszawę ponad łuną reflektorów, a Zosia unosi mosiężny k"
@@ -636,8 +674,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-21-metro-last-train-gone.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "metro-centrum",
+      "locationMatch": "title",
+      "link": "index.html#loc=metro-centrum",
       "source": "shots.json",
       "note_pl": "Otwarcie odcinka 1: czerwone światła ostatniego pociągu znikają w tunelu Centrum o 00:47, zostawiając pięcioro obcych sobie nastolatków rozrzuconych po mokrym p"
     },
@@ -652,6 +691,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Przy podświetlanym schemacie na słupie stacji Centrum: Antek wskazuje świecącą złotą odnogę biegnącą pod rzeką, której nie powinno być na mapie, a Zosia zatrzym"
@@ -666,8 +706,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-23-gates-closing-at-centrum.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "metro-centrum",
+      "locationMatch": "title",
+      "link": "index.html#loc=metro-centrum",
       "source": "shots.json",
       "note_pl": "Stalowa roleta nocna opada nad zamglonymi schodami na antresoli metra Centrum: Kuba ogląda się za siebie przy bramkach w stronę ciepłego wyjścia, a Nina nagrywa"
     },
@@ -682,6 +723,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Wyjście na mokrą od deszczu „Patelnię” pod Pałacem Kultury: Mila przystaje w biegu na granitowych schodach, gdy górną krawędź mgły przecina ciepły reflektor nad"
@@ -697,6 +739,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Wnętrze nocnej „czwórki” o 1:00 (Scena 01): Zosia unosi ręce w niedowierzaniu, gdy jej ołówek sam kreśli w szkicowniku świecący most łukowy, a pozostała czwórka"
@@ -712,6 +755,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Rozwijająca się i świecąca stara mapa Warszawy nad dachami, linie tuszu żyjące w tle."
@@ -726,8 +770,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-27-the-missing-bridge-at-dawn.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "Zabytkowy tramwaj przekracza rzekę po mostu, którego nie ma, okna świcą w zimnym świetle świtania."
     },
@@ -741,8 +786,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-28-five-on-the-rooftop.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "taras-widokowy",
+      "locationMatch": "title",
+      "link": "index.html#loc=taras-widokowy",
       "source": "shots.json",
       "note_pl": "Pięciu nastolatków stoi sylwetkami na dachu Warszawy o świcie, patrząc na wielki panoramę, jeden z szkicownikiem."
     },
@@ -757,6 +803,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Ocalona przez deszcz ulica Warszawy w nocy, mokre chodniki odzwierciedlają ciepłe światło przejeżdżającego tramwaju."
@@ -771,8 +818,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-30-archive-floating-pages.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "Ogromny zakład archiwalny o zmroku, stare kartki map unoszące się w ciepłych światłach między szafami."
     },
@@ -786,8 +834,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-31-stadium-gates-first-light.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "stadion",
+      "locationMatch": "title",
+      "link": "index.html#loc=stadion",
       "source": "shots.json",
       "note_pl": "Wielkie bramy stadionu Warszawy otwierają się o świcie, odsłaniając pustą arenę i niebo nad nią."
     },
@@ -801,8 +850,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-32-the-courtyard-map-drawn.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-grzybowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-grzybowski",
       "source": "shots.json",
       "note_pl": "Podwórze Warszawy o zmroku, na którym kredowo narysowano mapę, linie lekko świecące."
     },
@@ -816,8 +866,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-33-the-river-carries-the-bridge.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "W nocy rzeka zanosi narysowany most, linie tuszu unoszące się i rozpuszczające na ciemnej wodzie."
     },
@@ -832,6 +883,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Stacja metra Warszawy, która nie powinna istnieć, pusta i cicha, załamujące się tynkowane ściany."
@@ -847,6 +899,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Pięciu nastolatków zdąża ku horyzontowi Warszawy w złotym świetle, w powietrzu poczucie podróży i odwagi."
@@ -861,8 +914,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-36-zosia-sketches-the-bridge.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "W nocy Zosia rysuje most, którego nie ma, przez który przejeżdża tramwaj, a jej ołówek się porusza."
     },
@@ -876,8 +930,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-37-kuba-at-the-tram-stop.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Kuba czekający na przystanku z tubą mapy, podchodzi nocny tramwaj, świecące okna."
     },
@@ -892,6 +947,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Wewnątrz nocnego tramwaju Mila liczy na palcach powtarzające się zakręty w ciepłym świetle."
@@ -906,8 +962,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-39-antek-records-at-the-river.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "bulwary",
+      "locationMatch": "title",
+      "link": "index.html#loc=bulwary",
       "source": "shots.json",
       "note_pl": "Przy rzece Warszawy w nocy Antek nagrywa przeprawę magnetofonem, za mostem i światłami miasta."
     },
@@ -922,6 +979,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Na dachu o świcie Nina rozwija świecącą mapę miasta na parapecie, za sobą panorama."
@@ -936,8 +994,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-41-five-on-the-night-tram.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Pięciu nastolatków siedzi razem w ciepłym wnętrzu nocnego tramwaju, miasto mija za oknami."
     },
@@ -951,8 +1010,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-42-zosia-kuba-archive-map-table.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "W archiwum Warszawy o zmroku Zosia i Kuba wspólnie badają stare mapy pod ciepłym lampą."
     },
@@ -966,8 +1026,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-43-mila-antek-rooftop-dawn.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "taras-widokowy",
+      "locationMatch": "title",
+      "link": "index.html#loc=taras-widokowy",
       "source": "shots.json",
       "note_pl": "Na dachu o świcie Mila i Antek patrzą na otwierającą się panorama, licząc i nagrywając moment."
     },
@@ -982,6 +1043,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "W złotym świetle Nina i Zosia spacerują ulicą, opierając się kredowej mapie na chodniku."
@@ -996,8 +1058,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-45-five-at-the-stadium-gates.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "stadion",
+      "locationMatch": "title",
+      "link": "index.html#loc=stadion",
       "source": "shots.json",
       "note_pl": "O świcie pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi."
     },
@@ -1011,8 +1074,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "O zmroku Zosia rysuje most w swoim świetliku, za nią przebiegający w amber świetle tramwaj."
     },
@@ -1027,6 +1091,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "W deszczowa noc Kuba czekający na przystanku pod lampą z tubą mapy, podchodzi tramwaj."
@@ -1041,8 +1106,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-48-mila-counts-the-rooftop-turns.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "taras-widokowy",
+      "locationMatch": "title",
+      "link": "index.html#loc=taras-widokowy",
       "source": "shots.json",
       "note_pl": "Na dachu o zmroku Mila liczy na palcach zakręty miasta, za nią dachy w kształtach mapy."
     },
@@ -1056,8 +1122,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-49-antek-records-the-river-night.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "bulwary",
+      "locationMatch": "title",
+      "link": "index.html#loc=bulwary",
       "source": "shots.json",
       "note_pl": "Przy rzece Warszawy w nocy Antek nagrywa przeprawę magnetofonem, na wodzie biją światła miasta."
     },
@@ -1072,6 +1139,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "W archiwalnej sali o zmroku Nina rozwija na długiej szóstej świecącą mapę miasta, na twarzy ciepłe światło lampy."
@@ -1086,8 +1154,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-51-five-the-courtyard-at-dusk.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-grzybowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-grzybowski",
       "source": "shots.json",
       "note_pl": "O zmroku pięciu stoi wokół kredowej mapy na podwórkowym chodniku, wspólnie badając miasto."
     },
@@ -1101,8 +1170,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "O zmroku Zosia i Kuba spacerują wspólnie starym mostem, za nimi amber światło miasta."
     },
@@ -1116,8 +1186,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-53-mila-antek-the-night-tram.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Wewnątrz nocnego tramwaju Mila liczy zakręty, a Antek nagrywa, za oknami mija miasto w ciepłych odbicjach."
     },
@@ -1131,8 +1202,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "taras-widokowy",
+      "locationMatch": "title",
+      "link": "index.html#loc=taras-widokowy",
       "source": "shots.json",
       "note_pl": "Na dachu o świcie Nina rozwija mapę, a Zosia rysuje, przed nimi otwierając się panorama w amber świetle."
     },
@@ -1146,8 +1218,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-55-five-at-the-stadium-at-dusk.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "stadion",
+      "locationMatch": "title",
+      "link": "index.html#loc=stadion",
       "source": "shots.json",
       "note_pl": "O zmroku pięciu staje przed otwartymi bramami stadionu Warszawy, z poczuciem przybycia i odwagi."
     },
@@ -1161,8 +1234,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-56-zosia-draws-the-night-bridge.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "W nocy Zosia rysuje stary most z amber świetlistymi lampami na przejeździe, za nią mżawka miasta."
     },
@@ -1177,6 +1251,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "W deszczowa noc Kuba przechodzi trasę na mapie na skrzyżowaniu, amber lampy malowają mokrą ulicę."
@@ -1192,6 +1267,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "W starym warszawskim domu Mila liczy zakręty krętych klatek, które świecą jak zakręty mapy."
@@ -1206,8 +1282,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-59-antek-records-the-courtyard-echo.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-grzybowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-grzybowski",
       "source": "shots.json",
       "note_pl": "W cichą nocną podwórkową podwórkowo z kredowej mapą na ścianie Antek nagrywa echo podwórka magnetofonem."
     },
@@ -1222,6 +1299,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Na warszawskim ławeczka w nocy Nina czyta dużą mapę miasta pod ciepłym światłem lampy, linie mapy świecą."
@@ -1236,8 +1314,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-61-five-on-the-rooftop-under-the-stars.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "taras-widokowy",
+      "locationMatch": "title",
+      "link": "index.html#loc=taras-widokowy",
       "source": "shots.json",
       "note_pl": "Pod nocnym niebem pięciu zbiera się na dachu, patrząc na świecące miasto, poniżej mapę dachów."
     },
@@ -1252,6 +1331,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "O zmroku Zosia i Mila podążają kredowej mapy na chodniku, Zosia rysuje, a Mila liczy zakręty."
@@ -1266,8 +1346,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-63-kuba-antek-the-night-bridge.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "Na mostu w nocy Kuba wskazuje mapę, a Antek nagrywa przeprawę, amber lampoświetlisty most."
     },
@@ -1281,8 +1362,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-64-nina-antek-the-archive-table.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "W archiwalnej sali w nocy Nina i Antek badają razem rozwiązaną mapę miasta przy długiej szóstej pod ciepłym lampą."
     },
@@ -1297,6 +1379,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Warszawską nocną ulicą pięciu spaceruje razem w ciepłych kałużach światła lamp, mapa miasta świeci na ścianach."
@@ -1311,8 +1394,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-66-zosia-draws-the-missing-bridge.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "Na nocnym peronie tramwajowym Zosia rysuje na papierze most, którego nie ma, za nią świecące amber lampoświetlisty."
     },
@@ -1326,8 +1410,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-67-kuba-and-the-tram-number.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Na przystanku nocnego tramwaju Kuba czekający na podchodzący tramwaj, numer świecący w jego oczach, trzyma tubę mapy."
     },
@@ -1342,6 +1427,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Na warszawskim rogu w nocy Mila liczy na palcach zakręty ulic, krawędzie ulicy świecą jak mapa."
@@ -1356,8 +1442,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-69-antek-records-the-tram-ride.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Wewnątrz jadącego nocnego tramwaju Antek nagrywa jazdę magnetofonem, za oknem mija miasto w paskach amber."
     },
@@ -1372,6 +1459,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "W przygasłym pomieszczeniu archiwalnym w nocy Nina przypina świecącą mapę miasta do cegły, linie mapy świecą w ciepłym świetle lampy."
@@ -1386,8 +1474,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-71-five-at-the-night-tram-stop.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Na przystanku nocnego tramwaju pięciu razem czekają na podchodzący tramwaj, ciepłe amber okna świecą w mroku."
     },
@@ -1402,6 +1491,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Na cichej nocnej ławeczce Zosia rysuje w świetliku, a Antek nagrywa obok, amber lampa świeci na oboje."
@@ -1417,6 +1507,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Przy archiwalnym stole w nocy Kuba wskazuje świecącą mapę, a Nina przygotowuje spinki, oboje badając miasto."
@@ -1431,8 +1522,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-74-mila-zosia-the-rooftop-count.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "taras-widokowy",
+      "locationMatch": "title",
+      "link": "index.html#loc=taras-widokowy",
       "source": "shots.json",
       "note_pl": "Na dachu o zmroku Mila liczy zakręty, a Zosia rysuje dachy, przed nimi rozłożone świecące miasto."
     },
@@ -1446,8 +1538,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-75-five-walking-to-the-bridge-at-night.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "Warszawską nocną ulicą pięciu idzie wspólnie ku mostu w dalu, amber lampoświetlisty na drodze."
     },
@@ -1461,8 +1554,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-76-the-night-tram.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Odcinek 1, „Nocny tramwaj” — Śródmieście → Powiśle, godz. 1:00. Wnętrze tramwaju, który nie powinien jeździć: pięcioro nieznajomych, którzy poznali się tej nocy"
     },
@@ -1477,6 +1571,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 1, „Stół w kuchni” — kuchnia Kuby na Pradze, świt. Zosia, Kuba i Antek pochylają się nad stroną z tramwaju, wciąż otwartą na kuchennym stole Jadwigi: ma"
@@ -1491,8 +1586,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-78-the-ledger.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "Odcinek 2, „Księga” — warsztat Kuby, noc. Jadwiga otwiera szufladę dziadka: siedemdziesiąt lat Warszawy narysowanych ręcznie w jednym zeszycie, ostatnia strona "
     },
@@ -1507,6 +1603,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 2, „Stara fotografia” — warsztat Kuby, noc. Z puszki po ciastkach Jadwiga wyjmuje fotografię swojej ulicy z dzieciństwa, kamienicę obwiedzioną jednym at"
@@ -1521,8 +1618,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-80-the-archive-drawer.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "Odcinek 3, „Archiwum” — archiwum akt w Śródmieściu, dzień. Halina otwiera szufladę, która nie powinna być odblokowana, i znajduje akta rodziny Nowaków z adresem"
     },
@@ -1536,8 +1634,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-81-the-empty-drawer.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "Odcinek 3, „Sala akt” — archiwum miasta, noc. Indeks jest kompletny, a szuflada z etykietą stoi otwarta — pusta, z naruszonym kurzem: opróżniono ją w tym tygodn"
     },
@@ -1552,6 +1651,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 4, „Pięcioro przeciw panoramie” — dachy Pragi, zmierzch. Pierwsza prawdziwa kłótnia na dachu warsztatu: pięć wersji tego samego miasta, a poniżej nich j"
@@ -1566,8 +1666,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-83-the-rainy-tram-stop.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-zbawiciela",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-zbawiciela",
       "source": "shots.json",
       "note_pl": "Odcinek 4, „Deszczowy przystanek” — przystanek Miodowa, Śródmieście, deszczowa noc. Mila, Nina, Kuba i Antek patrzą, jak ciemny tramwaj przejeżdża bez zatrzyman"
     },
@@ -1582,6 +1683,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 5, „Pierwszy rysunek” — pokój Zosi, noc. Zosia rysuje ulicę, której nie ma na żadnej mapie, a Mila patrzy jej przez ramię; za oknem, między budynkami sp"
@@ -1596,8 +1698,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-85-the-stadium-gate.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "stadion",
+      "locationMatch": "title",
+      "link": "index.html#loc=stadion",
       "source": "shots.json",
       "note_pl": "Odcinek 5, „Brama stadionu” — Stadion Narodowy, Praga, noc. Stadion jest pusty od dziewięciu dni, żaden mecz się nie odbywa, a mimo to brama stoi otwarta i świe"
     },
@@ -1612,6 +1715,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 5, „Łapy” — sala Kaczmarka, Brzeska, Praga, godz. 23:00. Bohaterem kadru są wyświechtane czerwone łapy treningowe trenera, trzymane blisko kamery; Mila "
@@ -1626,8 +1730,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-87-the-door-under-the-courtyard.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "plac-grzybowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=plac-grzybowski",
       "source": "shots.json",
       "note_pl": "Odcinek 6, „Pod podwórkiem” — podwórko w Śródmieściu, noc. Antek, Nina, Zosia i Mila kopią pod drzewem i znajdują drzwi, których nie ma na żadnym planie, oświet"
     },
@@ -1641,8 +1746,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-88-the-printing-house.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "Odcinek 6, „Drukarnia” — drukarnia na Woli, noc. Bohaterem jest zabytkowa prasa płaska i świeży arkusz mapy wychodzący spod niej z jedną ulicą więcej, której ni"
     },
@@ -1656,8 +1762,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-89-the-map-room.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "pokoj-map",
+      "locationMatch": "title",
+      "link": "index.html#loc=pokoj-map",
       "source": "shots.json",
       "note_pl": "Odcinek 7, „Pokój map” — pod podwórkiem. Bohaterem są same ściany: każda Warszawa, jaką kiedykolwiek narysowano, przypięta warstwa na warstwie — 1938 na 1970 na"
     },
@@ -1672,6 +1779,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 7, „Stary domofon” — klatka schodowa Brzeska 24, adres nieobecny na mapach, noc. Bohaterem jest martwy od 1968 roku panel domofonu z mosiężnymi guzikami"
@@ -1686,8 +1794,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-91-the-empty-seats.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "stadion",
+      "locationMatch": "title",
+      "link": "index.html#loc=stadion",
       "source": "shots.json",
       "note_pl": "Odcinek 8, „Puste miejsca” — trybuna stadionu, noc. Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc; bohaterem między nimi jest magnetofon k"
     },
@@ -1702,6 +1811,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 8, „Nocna zmiana” — szpital na Ochocie, noc. Dr Wolska zszywa rozciętą brew Zosi i o nic nie pyta; bohaterem pierwszego planu jest otwarte pudełko po bu"
@@ -1717,6 +1827,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 8, „Plany w piwnicy” — piwnica kamienicy na Woli, noc. Bohaterem jest rozłożony na stole plan pomiarowy Woli z 1944 roku; Tomasz i Kuba pochylają się na"
@@ -1731,8 +1842,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-95-beneath-the-stadium.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "stadion",
+      "locationMatch": "title",
+      "link": "index.html#loc=stadion",
       "source": "shots.json",
       "note_pl": "Odcinek 9, „Pod stadionem” — Stadion Narodowy, noc. Cała piątka stoi przy balustradzie nad pustą, oświetloną płytą; bohaterem na balustradzie jest otwarty szkic"
     },
@@ -1747,6 +1859,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 9, „Zaplecze piekarni” — ujęcie mapy na cały ekran w stylu kartografii z gry. Mapa Pragi zaznaczana ręcznie: ulice przekreślone czerwoną kredką i jedna "
@@ -1761,8 +1874,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-97-the-old-stand.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "stadion",
+      "locationMatch": "title",
+      "link": "index.html#loc=stadion",
       "source": "shots.json",
       "note_pl": "Odcinek 9, „Pusta trybuna” — ujęcie mapy na cały ekran. Owal stadionu na mapie Warszawy z kreskowaną sylwetą zburzonej starej trybuny i czerwoną pinezką w miejs"
     },
@@ -1776,8 +1890,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-98-the-photocopied-map.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "archiwum-pomiarow",
+      "locationMatch": "title",
+      "link": "index.html#loc=archiwum-pomiarow",
       "source": "shots.json",
       "note_pl": "Odcinek 9, „Siłownia” — ujęcie mapy na cały ekran. Wysokokontrastowa kserokopia mapy Warszawy w stylu z gry, czysty tusz na bladym papierze — ulica odbita z dup"
     },
@@ -1792,6 +1907,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 9, „Dwa nazwiska na karcie” — ujęcie mapy na cały ekran. Dwa miejsca świecą na czerwono zakreślone daleko od siebie na mapie Warszawy — przy stadionie i"
@@ -1807,6 +1923,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 10, „Druga mapa” — ujęcie mapy na cały ekran. Nowa ulica rysuje się na drukowanej mapie Warszawy świetlistą bursztynową linią z jasnym, ruchomym końcem "
@@ -1822,6 +1939,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 10, „Ostatnia ulica” — ujęcie mapy na cały ekran, zbliżenie na boczną ulicę Pragi. W centrum mapy jedna ulica rozpada się na fragmenty cegieł i ciepłe i"
@@ -1837,6 +1955,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 10, „Trybuna i spadkobierca” — ujęcie mapy na cały ekran. Owal stadionu na mapie Warszawy z dwiema czerwonymi pinezkami obok siebie na łuku starej trybu"
@@ -1851,8 +1970,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-103-the-bakery-bench.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "piekarnia",
+      "locationMatch": "title",
+      "link": "index.html#loc=piekarnia",
       "source": "shots.json",
       "note_pl": "Odcinek 10, „Ława w piekarni” — ujęcie mapy na cały ekran, dyptyk. Dwie mapy Warszawy obok siebie — wyblakły arkusz drukowany i rysowana z pamięci mapa — z dokł"
     },
@@ -1866,8 +1986,9 @@
       "thumb": "../assets/img-webp/keyframes/keyframe-104-the-river-returns-it.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "bulwary",
+      "locationMatch": "title",
+      "link": "index.html#loc=bulwary",
       "source": "shots.json",
       "note_pl": "Odcinek 11, „Rzeka to zatrzymuje” — ujęcie mapy na cały ekran. Lewa połowa to papierowa mapa Warszawy rozpływająca się w Wiśle; po prawej, na wodzie, jedna ulic"
     },
@@ -1882,6 +2003,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 11, „Papierowy rozkład” — ujęcie mapy na cały ekran. Mapa sieci tramwajowej Warszawy w stylu z gry: wiele tuszowych tras, ale jedna świecąca bursztynowa"
@@ -1897,6 +2019,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 8, „Drzwi w piwnicy” — piwnica kamienicy na Woli, noc. Tomasz oświetla latarnią zamurowane przejście, którego szew widać w tynku, a nad nim starą emalio"
@@ -1912,6 +2035,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 11, „Taśma i motornicza” — ujęcie mapy na cały ekran. Świecąca bursztynowa trasa tramwajowa zatacza łuk na mapie sieci Warszawy; jeden przystanek zakreś"
@@ -1927,6 +2051,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 11, „Kopia urzędniczki” — ujęcie mapy na cały ekran. Dwie nachodzące na siebie karty mapy Warszawy, wierzchnia blada kserokopia przesunięta względem ory"
@@ -1941,8 +2066,9 @@
       "thumb": "../assets/img-webp/media/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "taras-widokowy",
+      "locationMatch": "title",
+      "link": "index.html#loc=taras-widokowy",
       "source": "shots.json",
       "note_pl": "Odcinek 12, „Dach o świcie” — ujęcie mapy na cały ekran. Plan dachów Pragi o świcie: prostokąty dachów w ciepłym bursztynowym świetle, ulice jeszcze w niebieski"
     },
@@ -1956,8 +2082,9 @@
       "thumb": "../assets/img-webp/media/keyframes/keyframe-109-the-bridge-at-dawn.webp",
       "w": 1600,
       "h": 672,
-      "locationId": null,
-      "link": "../keyframes/index.html",
+      "locationId": "most-slasko-dabrowski",
+      "locationMatch": "title",
+      "link": "index.html#loc=most-slasko-dabrowski",
       "source": "shots.json",
       "note_pl": "Odcinek 12, „Most o świcie” — ujęcie mapy na cały ekran. Most rysowany podwójnymi tuszowymi liniami przekracza Wisłę w poświacie świtu, ale jego daleki koniec u"
     },
@@ -1972,6 +2099,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 12, „Bieżnia o szóstej” — ujęcie mapy na cały ekran. Bieżnia lekkoatletyczna jako czerwono-brązowy owal w rogu mapy Warszawy, jeden tor świeci bursztyno"
@@ -1987,6 +2115,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 12, „Objazd” — ujęcie mapy na cały ekran. Świecące morskie linie rur przedwojennych biegną pod tuszowymi ulicami Warszawy najstarszymi przebiegami, a kr"
@@ -2002,6 +2131,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../keyframes/index.html",
       "source": "shots.json",
       "note_pl": "Odcinek 12, „Taras” — ujęcie mapy na cały ekran, ostatni kadr sezonu. Cała siatka ulic Warszawy oświetlona jak sieć drobnych ciepłych świateł widziana z góry — "
@@ -2017,6 +2147,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Tramwaj numer 4, który o 1:00 w nocy nie powinien jeździć, prowadzi ich przez rzekę."
@@ -2032,6 +2163,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Świt w kuchni Kuby: strona zabrana z nocnego tramwaju leży na stole przyciśnięta ciężarkami do chleba, jedna ulica wciąż pusta."
@@ -2047,6 +2179,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Kuba otwiera szufladę warsztatu po dziadku i znajduje siedemdziesiąt lat map w jednym zeszycie."
@@ -2062,6 +2195,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Dwie pary rąk nad fotografią Marszałkowskiej z lat 50., zniszczona kamienica obwiedziona tuszem, pod spodem plan miasta z 1956 roku."
@@ -2077,6 +2211,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Halina wyciąga szufladę, która nie powinna być odblokowana, i znajduje adres rodziny Kuby pod ulicą, która już nie istnieje."
@@ -2092,6 +2227,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Ogromna sala archiwum nocą: drewniane katalogi po sufit, jedna zielona lampka i otwarta teczka planów na podłodze."
@@ -2107,6 +2243,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Pierwsza prawdziwa kłótnia, na dachu, z całym miastem udającym, że nie słucha."
@@ -2122,6 +2259,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Zalany deszczem warszawski przystanek nocą: żeliwna wiata w złotym świetle, rozmyty czerwono-kremowy tramwaj i mosiężny klucz na wstążce na bruku."
@@ -2137,6 +2275,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Zosia rysuje ulicę, której nie ma na mapie, i ona zostaje narysowana. Moment, w którym serial skręca."
@@ -2152,6 +2291,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Czworo z nich idzie w stronę bramy stadionu, której mapa nigdy nie narysowała — a ktoś w środku już ją otworzył."
@@ -2167,6 +2307,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Kaczmarek trzyma łapy, Mila bije, a Kuba patrzy z drzwi biura."
@@ -2182,6 +2323,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Drzewo się podnosi. To, co jest pod nim, czekało dłużej niż ktokolwiek z nich."
@@ -2197,6 +2339,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Stara zecernia nocą: papier schodzący z prasy, ściana kaszt z czcionkami, jedna żarówka i mapa miasta z jedną ulicą w niewłaściwym tuszu."
@@ -2212,6 +2355,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Pod podwórkiem: każda wersja Warszawy, jaką kiedykolwiek narysowano, przypięta jedna na drugą."
@@ -2227,6 +2371,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Odrapana niebiesko-zielona klatka schodowa nocą: mosiężny panel domofonu z lat 70., jeden świecący guzik i Kuba przysłuchujący się z bliska."
@@ -2242,6 +2387,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Nina i Antek siedzą sami w całym sektorze pustych czerwonych miejsc, podczas gdy pozostali wciąż kłócą się gdzieś powyżej."
@@ -2257,6 +2403,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Pod kamienicą na Woli, za dwiema warstwami tynku, zamurowane przejście, a nad nim emaliowana tablica z nazwą ulicy — Tomasz jest pierwszą osobą, która widzi to "
@@ -2272,6 +2419,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Szpitalna izba na Ochocie o 3:00: lekarka, folia termiczna i otwarte pudełko po butach ze starymi rysunkami tych samych ulic."
@@ -2287,6 +2435,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Tomasz rozkłada plan z 1944 roku na dwóch skrzynkach; Kuba go trzyma, Antek świeci latarką od spodu."
@@ -2302,6 +2451,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Pięcioro przy balustradzie, patrzących w dół na pustą płytę, decyduje, czy wyjść na dach."
@@ -2317,6 +2467,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Zaplecze piekarni o świcie: stygnący chleb, jedna żarówka, stary plan miasta pod ciężarkami i dwoje nastolatków nad nim, podczas gdy Jadwiga w końcu siada."
@@ -2332,6 +2483,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Pusta trybuna po meczu: czerwone krzesełka, stalowa balustrada, jeden mężczyzna i puszka po ciastkach z biletami i złożonymi planami."
@@ -2347,6 +2499,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Bokserska sala na Brzeskiej nocą: dwoje nastolatków, jeden trener i mapa na podłodze między nimi."
@@ -2362,6 +2515,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Dr Wolska pisze na karcie, Zosia rysuje na łóżku, a dwie pozostałe stoją w drzwiach jak na pogrzebie."
@@ -2377,6 +2531,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Na podłodze poziomu pod trybunami mapa rysuje ulicę, której na niej nie wydrukowano — i tym razem to nie Zosia rysuje."
@@ -2392,6 +2547,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Pusta boczna ulica w Warszawie nocą, środek jezdni rozpadający się na unoszące się cegły i bursztynowe linie mapy, hulajnoga zostawiona na bliskim chodniku."
@@ -2407,6 +2563,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Sowa i Wiktor, trzy rzędy od siebie na pustej trybunie, a między nimi puszka po ciastkach z biletami."
@@ -2422,6 +2579,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Jadwiga na szczycie piekarnianego stołu, Kaczmarek naprzeciwko, Kuba za jej krzesłem, cztery ciężarki na planie."
@@ -2437,6 +2595,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Oddają mapę wodzie, a woda oddaje coś w zamian."
@@ -2452,6 +2611,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "W kabinie zabytkowego tramwaju o świcie: motornicza, pęknięta szyba i linia w rozkładzie, której nikt nie podpisał."
@@ -2467,6 +2627,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Wanda przy dźwigniach, Nina w drzwiach z magnetofonem między nimi, o świcie w zajezdni."
@@ -2482,6 +2643,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Halina puszcza przez ksero kruszącą się teczkę z 1953, Zosia trzyma szkicownik, a Antek porządkuje kopie."
@@ -2497,6 +2659,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Ostatni kadr sezonu. Nikt nic nie mówi. Nikt nie musi."
@@ -2512,6 +2675,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Stalowy most kratownicowy przez Wisłę o pierwszym świetle, Zosia rysująca przy balustradzie, miasto blade we mgle."
@@ -2527,6 +2691,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Dr Wolska klęczy na zimnej bieżni, Mila siedzi na krawężniku, między nimi leży stoper."
@@ -2542,6 +2707,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Tomasz kredą rysuje bieg rur na ceglanej ścianie Kuby, a Kuba trzyma latarkę i notes."
@@ -2557,6 +2723,7 @@
       "w": 1600,
       "h": 672,
       "locationId": null,
+      "locationMatch": null,
       "link": "../index.html#scenes",
       "source": "project.json",
       "note_pl": "Piątka nastolatków i troje dorosłych przy szklanej balustradzie tarasu widokowego, a pod nimi cała Warszawa."
