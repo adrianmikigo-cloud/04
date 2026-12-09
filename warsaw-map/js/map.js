@@ -55,8 +55,6 @@
       this.active = null;
       this.mode = "offline";   // start offline: granice dzielnic renderują się bez sieci
       this.forced = false;     // użytkownik wymusił tryb ręcznie
-      this.vector = L.layerGroup().addTo(this.map);
-      this.labels = L.layerGroup().addTo(this.map);
       this.districtLayer = null;
 
       const center = (WM.store.db && WM.store.db.city.center) || [52.2297, 21.0122];
@@ -68,6 +66,8 @@
         preferCanvas: false,
         scrollWheelZoom: true,
       });
+      this.vector = L.layerGroup().addTo(this.map);
+      this.labels = L.layerGroup().addTo(this.map);
       this.layer.addTo(this.map);
       this.routeLayer.addTo(this.map);
       L.control.scale({ imperial: false, position: "bottomright" }).addTo(this.map);

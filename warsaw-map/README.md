@@ -118,9 +118,13 @@ dane, panele, filtry i nawigację — nie renderowanie kafelków mapy.
 
 ```bash
 npm i jsdom                     # tylko lokalnie, nie jest w repo
-node tests/warsaw-map.mjs       # mapa, karty, trasy, układy, tour
+node tests/warsaw-map.mjs       # mapa, karty, trasy, układy, tour (zaślepka Leaflet)
+node tests/warsaw-map-real.mjs  # PRAWDZIWY Leaflet — łapie błędy inicjalizacji mapy
 node tests/gallery.mjs          # 218 plików, 8 trybów, lightbox, filtry
 ```
+
+Test z prawdziwym Leafletem jest ważny: zaślepka nie widzi błędów typu „warstwa dodana
+przed utworzeniem mapy”, a taki błąd potrafi zostawić cały ekran pusty.
 
 ## Deep link do miejsca
 

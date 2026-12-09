@@ -652,12 +652,24 @@
     } catch (e) { state.media = null; }
     renderResults();
 
-    map = new WM.MapView($("#map"), {});
-    map.setData(db.locations);
-    map.map.fitBounds([
-      [db.city.bounds.southWest[0], db.city.bounds.southWest[1]],
-      [db.city.bounds.northEast[0], db.city.bounds.northEast[1]],
-    ], { padding: [24, 24] });
+    try {
+      map = new WM.MapView($("#map"), {});
+      map.setData(db.locations);
+      map.map.fitBounds([
+        [db.city.bounds.southWest[0], db.city.bounds.southWest[1]],
+        [db.city.bounds.northEast[0], db.city.bounds.northEast[1]],
+      ], { padding: [24, 24] });
+    } catch (err) {
+      // Awaria mapy nie może zostawić pustego ekranu — pokazujemy przyczynę.
+      console.error("[WARSAW MAP] inicjalizacja mapy nie powiodła się:", err);
+      const note = $("#mapNote");
+      if (note) {
+        note.innerHTML = "<b>BŁĄD MAPY</b> " + esc(err.message) +
+          " — odśwież stronę (Ctrl+Shift+R). Lista miejsc poniżej nadal działa.";
+        note.classList.add("show");
+      }
+      map = null;
+    }
 
     $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
 
