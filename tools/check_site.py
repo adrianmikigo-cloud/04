@@ -11,6 +11,7 @@ pory wykrywaliśmy dopiero po deployu (albo wcale):
   4. linki      — lokalne `href`/`src` w HTML prowadzą do istniejących plików
   5. budżet     — szacowany rozmiar artefaktu Pages (limit 1 GiB)
   6. sieroty    — opublikowane strony, do których nikt nie linkuje
+  7. styl domu  — ARCANE OIL (W-06): wzorzec, wpis w `styles`, dokument
 
     python3 tools/check_site.py            # pełny raport
     python3 tools/check_site.py --quiet    # tylko problemy
@@ -47,6 +48,25 @@ def _read_json(rel, default=None):
             return json.load(fh)
     except FileNotFoundError:
         return default
+
+
+def check_style_lock(report):
+    """ARCANE OIL — czy lock stylu domu jest kompletny (STYLE_ARCANE_OIL.md, W-06)."""
+    proj = _read_json("assets/data/project.json", {}) or {}
+    lock = proj.get("styleLock") or {}
+    problems = []
+    if not lock:
+        problems.append("brak `styleLock` w assets/data/project.json")
+    else:
+        sid = lock.get("id")
+        styles = {s.get("id") for s in proj.get("styles", [])}
+        if sid not in styles:
+            problems.append(f"styl `{sid}` nie ma wpisu w project.json#styles")
+        for rel in (f"assets/img/styles/{sid}.png", lock.get("doc") or ""):
+            if rel and not os.path.exists(_p(rel)):
+                problems.append(f"brak pliku {rel}")
+    report.check("styl domu", len(lock), problems,
+                 "ARCANE OIL (W-06) — wzorzec, wpis w styles i dokument muszą istnieć")
 
 
 def _walk_html():
@@ -341,6 +361,7 @@ def main():
     if keep:
         check_budget(report, keep)
     check_orphans(report)
+    check_style_lock(report)
 
     if args.json:
         print(json.dumps({

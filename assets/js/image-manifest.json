@@ -2190,5 +2190,13 @@
     "webp": "assets/img-webp/media/keyframes/keyframe-112-the-terrace-map.webp",
     "width": 1600,
     "height": 672
+  },
+  "styles/style-11-arcane-oil.png": {
+    "src": "assets/img/styles/style-11-arcane-oil.png",
+    "thumb": "assets/thumbs/styles/style-11-arcane-oil.webp",
+    "thumb2x": "assets/thumbs/styles/style-11-arcane-oil@2x.webp",
+    "webp": "assets/img-webp/styles/style-11-arcane-oil.webp",
+    "width": 1376,
+    "height": 768
   }
 }
