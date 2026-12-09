@@ -142,10 +142,18 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 - [x] **Publiczny kontrakt** `data/index.json` (`city-reborn/index@1`): 1,4 KB listy płyt bez wariantów
       i podglądów — dla WARSAW MAP, gry i artykułów; bramka porównuje pole w pole z katalogiem
 - [ ] Więcej płyt z `storyPlace` — dziś jedyna płyta nie ma potwierdzonego miejsca (świadomie puste)
+- [x] **Strona miejsca w WARSAW MAP**: osobny adres `warsaw-map/miejsce/<id>/` na 47 miejsc —
+      własne zdjęcie albo glif kategorii (nigdy cudze), sekcja rekonstrukcji tylko dla płyty
+      z jawnym `mapPlace` i `status: "ready"`, warianty A/B/C z linkiem do dossier; generuje
+      `tools/build_place_pages.py`, `--check` pilnuje świeżości, `tests/place-pages.py` ma 18 przypadków
+- [x] **Indeks miejsc** `warsaw-map/miejsce/index.html` — 47 pozycji w grupach dzielnicowych,
+      link w topnavie mapy („Miejsca”)
+- [x] **Idempotentny build**: drugi `build_all.py` nie rusza drzewa — `added` bierze się z opublikowanego
+      manifestu, nie z gita (squash podmieniał daty na datę scalenia), `generated` zostaje przy niezmienionej
+      treści, a `related` w studio-index nie zależy już od `PYTHONHASHSEED`; pilnuje tego
+      `tests/build-idempotent.py`
 - [ ] Wersjonowanie kontraktu: `index@2` + pole `compat.minVersion` dopiero, gdy zmiana schematu
       naprawdę będzie potrzebna (dziś `@1` jest zamknięty i sprawdzany przez bramkę)
-- [ ] Strona miejsca w WARSAW MAP: osobny adres (`warsaw-map/miejsce/<id>`) dla udostępniania
-      pojedynczej karty z rekonstrukcjami (dziś karta żyje tylko w `?place=`)
 - [ ] Kolejka testów wizualnych: zrzuty ekranu kart (Playwright) dopiero, gdy CI będzie miało
       przeglądarkę; dziś jsdom sprawdza strukturę, nie piksele
 
