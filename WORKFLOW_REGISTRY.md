@@ -15,6 +15,7 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | W-03 | Generowanie wallpaper Arcane / Fortiche | [`WALLPAPER_WORKFLOW.md`](WALLPAPER_WORKFLOW.md) | aktywny | Połączenie charactery × scenerie w stylu Arcane/Fortiche, nowe efekty atmosferyczne, upscale 1920px, logo, web-JPEG, galeria `wallpaper.html`, deploy Pages. |
 | W-04 | Generowanie ujec ze scenariusza | [`SCENARIO_SCENE_WORKFLOW.md`](SCENARIO_SCENE_WORKFLOW.md) | aktywny | Ujęcia scen z `SCENARIUSZ.md`/`SCENARIO.md` w identitety WARSAW FIVE (cinematic digital realism), rejestr w `project.json`, manifest, biblioteka `#library` i katalog, deploy Pages. |
 | W-05 | Gra filmowa FIVE VOICES — produkcja i publikacja | [`cinematic/README.md`](cinematic/README.md) | aktywny | Scenariusz i graf misji w `cinematic/js/data.js`, silniki (`story`, `mission`, `evidence`, `save`, `audio`), walidacja grafu i testy `node --test tests/cinematic.test.mjs`, publikacja pod `/04/cinematic/` (Pages). Nazwa marki i adres: [`PROJECTS.md`](PROJECTS.md). |
+| W-06 | **ARCANE OIL — zablokowany styl domu** | [`STYLE_ARCANE_OIL.md`](STYLE_ARCANE_OIL.md) | aktywny | Jeden kanoniczny styl dla **wszystkich** grafik: postacie, wallpapery, keyframe'y, lokacje, tła, rekwizyty, plakaty. Paleta (amber/teal/ink), kanoniczny blok promptu, przepisy per typ, pipeline upscale + logo, QC palety (`style_lock --audit`). Wzorzec: `assets/img/styles/style-11-arcane-oil.png`, lock w `project.json#styleLock`. |
 
 ---
 
@@ -38,6 +39,43 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | # | Data | Scena / odcinek | Liczba ujec | Wynik |
 |---|---|---|---|---|
 | 1 | 2026-12-07 | Bazowe ujęcia scen (Nocny tramwaj, Księga, Archiwum, Pięcioro przeciw panoramie, Pierwszy rysunek, Pod podwórkiem, Pokój map, …) | — | workflow utworzony i zarejestrowany; ujęcia generowane zgodnie z SCENARIUSZ.md |
+
+### W-06 — ARCANE OIL (styl domu)
+
+| # | Data | Efekt / seria | Zakres | Wynik |
+|---|---|---|---|---|
+| 1 | 2026-12-09 | Wzorzec stylu `style-11-arcane-oil` + kanon promptu + paleta | 1 plansza 1376×768 wzorcowa | `STYLE_ARCANE_OIL.md`, `project.json#styleLock`, `tools/style_lock.py`, audyt palety 267 plików (69 w stylu / 198 do przegenerowania) |
+
+**Stan aktualny (W-06):** styl zablokowany i obowiązkowy. Nowa grafika bez przejścia `python3 tools/style_lock.py --audit` nie wchodzi do repo. Reguła domu: ambra + teal ≥ 12% próbek palety.
+
+### W-01 — dziennik odtworzony z historii gita
+
+| # | Data | Seria | Liczba | Wynik |
+|---|---|---|---|---|
+| 1 | 2026-12-06 | Keyframes 11–25 + `fit_frame.py` | 15 | `WORKFLOW.md` powstał, kadry w `project.json` |
+| 2 | 2026-12-07 | Keyframes 26–35 (mapa/miasto, akt II/III) | 10 | seria W-01, katalog + biblioteka |
+| 3 | 2026-12-07 | Keyframes 36–45 (postacie, DNA cinema-3d) | 10 | seria W-01 |
+| 4 | 2026-12-07 | Keyframes 46–55 (postacie, Arcane/Fortiche) | 10 | seria W-01, początek stylu malarskiego |
+| 5 | 2026-12-07 | Keyframes 56–65 (postacie, Arcane/Fortiche) | 10 | seria W-01 |
+| 6 | 2026-12-07 | Keyframes 66–75 (postacie, Arcane/Fortiche) | 10 | seria W-01 |
+
+### W-02 — dziennik odtworzony z historii gita
+
+| # | Data | Test | Wynik |
+|---|---|---|---|
+| 1 | 2026-12-06 | Test 01 — Pokój map (28 s, 1080p24) | odtwarzacz + wpis w katalogu |
+| 2 | 2026-12-06 | Test 02 — Stadion Narodowy / Druga mapa (28 s) | score + foley, QC, dokumentacja PL |
+| 3 | 2026-12-06 | Test 04 — Night Tram Four (28 s) | QC + odtwarzacz PL/EN |
+| 4 | 2026-12-06 | Test 05 — Warszawa w świetle (zoom & transitions, 28 s) | showcase przejść |
+| 5 | 2026-12-07 | Test 06 — Keyframe Cinema (zoom, ruchy boczne, tekst odręczny) | domknięcie serii testów |
+
+### W-05 — dziennik odtworzony z historii gita
+
+| # | Data | Etap | Wynik |
+|---|---|---|---|
+| 1 | 2026-12-09 00:52 | Nazwa, marka i wpis rejestrowy FIVE VOICES | `PROJECTS.md` + sekcja A |
+| 2 | 2026-12-09 | Silniki gry (story, mission, evidence, save, audio) + graf misji | `cinematic/js/`, testy `node --test` |
+
 
 **Stan aktualny (W-04):** workflow aktywny, gotowy na serię ujec ze scenariusza. Ujęcia trafiają do `assets/img/scenes/` + `project.json` → biblioteka `#library` i katalog `catalog.html`.
 
@@ -92,5 +130,7 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 | S-26 | Pre-flight pary pod Flow | sprawdza proporcje, skok jasności/koloru, przepalenia — zanim wyślesz kadry do Veo | `python3 tools/flow_precheck.py A.png B.png` |
 | S-27 | Kontrola aplikacji WARSAW MAP | waliduje kontrakt danych (schema.json), relacje `related`/`locationId`, pliki zdjęć, dzielnice oraz komplet 8 motywów i 8 układów — zatrzymuje deploy przed publikacją pustej mapy | `python3 tools/check_warsaw_map.py` |
 | S-28 | Indeks multimediów galerii | skanuje istniejące zasoby repo (kadry, sceny, zdjęcia lokacji, portrety, plakaty, klipy Flow, loga, rekonstrukcje) i generuje `warsaw-map/data/media.json` + miniatury WebP; `--check` pilnuje aktualności w CI | `python3 tools/build_warsaw_media.py` |
+
+| S-29 | **Lock stylu ARCANE OIL** | jedno źródło prawdy o wyglądzie: wypisuje typy grafik i paletę, generuje kanoniczny blok promptu dla typu (postać/wallpaper/keyframe/lokacja/rekwizyt/plakat), audytuje paletę gotowych PNG (ambra+teal ≥ 12%) i sprawdza kompletność locka (`--status`) | `python3 tools/style_lock.py --prompt keyframe` · `--audit` · `--status` |
 
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.

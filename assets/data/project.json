@@ -3427,6 +3427,15 @@
       "file": "styles/style-10-photorealistic-original.png",
       "title_pl": "Fotorealistyczny oryginał",
       "note_pl": "Sama plansza fotograficzna, trzymana w pakiecie jako prawda, wobec której mierzy się każdy styl."
+    },
+    {
+      "id": "style-11-arcane-oil",
+      "title": "Arcane Oil (locked)",
+      "title_pl": "Arcane Oil (zablokowany)",
+      "image": "styles/style-11-arcane-oil.png",
+      "file": "styles/style-11-arcane-oil.png",
+      "note": "The locked house style: Fortiche-style oil paint — thick visible brushwork, impasto highlights, deep teal shadows against warm amber light, painterly faces and believable materials. Every character, wallpaper, keyframe and location plate must be generated in this style.",
+      "note_pl": "Zablokowany styl domu: malarstwo olejne w duchu Fortiche — grube, widoczne pociągnięcia pędzla, impasto w światłach, głębokie morskie cienie przeciw ciepłej ambry, malarskie twarze i wiarygodne materiały. W tym stylu generujemy każdą postać, wallpaper, keyframe i planszę lokacji."
     }
   ],
   "props": [
@@ -3757,5 +3766,23 @@
       "logline_pl": "Od trzydziestu jeden lat prowadzi czwórkę i ani raz nie było jej w rozkładzie.",
       "bio_pl": "Trzydzieści jeden lat w zajezdni, najpierw konduktorka, potem motornicza, teraz ta, którą woła się, gdy trzeba przestawić zabytkowy wagon. Po dźwięku w wiadukcie poznaje, który tramwaj jest na torach. Na papierowym rozkładzie jest linia 22 o 4:50, której nikt nie podpisał; i tak ją prowadzi, co rano, i nigdy nie pytała, kto ją tam wpisuje."
     }
-  ]
+  ],
+  "styleLock": {
+    "id": "style-11-arcane-oil",
+    "title": "Arcane Oil",
+    "since": "2026-12-09",
+    "appliesTo": [
+      "characters",
+      "wallpapers",
+      "keyframes",
+      "locations",
+      "backgrounds",
+      "scenes",
+      "props",
+      "concept-art",
+      "poster"
+    ],
+    "doc": "STYLE_ARCANE_OIL.md",
+    "workflow": "W-06"
+  }
 }
