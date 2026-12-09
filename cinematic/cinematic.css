@@ -425,3 +425,4 @@ body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .sc
 .dialogue-play:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
 .dialogue-play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .dialogue-play[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}

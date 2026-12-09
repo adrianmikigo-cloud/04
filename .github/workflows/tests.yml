@@ -31,10 +31,10 @@ jobs:
           node-version: "22"
 
       - name: Test dependency
-        # The repository deliberately keeps `package.json` and `package-lock.json` out of
-        # git (.gitignore: "test tooling is installed locally, never committed"), so the
-        # single dependency is installed here, at a pinned major version.
-        run: npm install --no-save --no-package-lock --no-audit --no-fund jsdom@31
+        # Test tooling is installed here, at pinned major versions: jsdom renders the film
+        # without a browser, axe-core checks the same DOM against WCAG 2.1 A/AA. Nothing is
+        # saved to package.json and no lockfile is written — the tools are pinned in this file.
+        run: npm install --no-save --no-package-lock --no-audit --no-fund jsdom@31 axe-core@4
 
       - name: Syntax of the scripts the browser loads
         run: node --check cinematic/js/app.js && node --check cinematic/sw.js
