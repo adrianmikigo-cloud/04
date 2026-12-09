@@ -123,8 +123,8 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 - [ ] `--variant modern --provider openai` + `--provider gemini` → wariant „kontrolny” w dossier
 - [ ] Analiza zmian (co doszło: zieleń, tramwaj, elewacja) jako tekstowe `changes[]` w dossier,
       generowane przez model wizji; **zawsze oznaczone jako interpretacja**
-- [ ] Publiczne API statyczne: `data/catalog.json` już jest kontraktem — dodać `data/index.json`
-      (lista miast/dzielnic/płyt bez wariantów) dla integracji z WARSAW MAP i grą
+- [x] ~~Publiczne API statyczne: dodać `data/index.json`~~ — **zrobione w Etapie 6**;
+      zostaje wersjonowanie kontraktu (`@2`), gdy zmieni się schemat (patrz niżej)
 
 ### Etap 6 — połączenie z ekosystemem WARSAW FIVE
 
@@ -142,6 +142,12 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 - [x] **Publiczny kontrakt** `data/index.json` (`city-reborn/index@1`): 1,4 KB listy płyt bez wariantów
       i podglądów — dla WARSAW MAP, gry i artykułów; bramka porównuje pole w pole z katalogiem
 - [ ] Więcej płyt z `storyPlace` — dziś jedyna płyta nie ma potwierdzonego miejsca (świadomie puste)
+- [ ] Wersjonowanie kontraktu: `index@2` + pole `compat.minVersion` dopiero, gdy zmiana schematu
+      naprawdę będzie potrzebna (dziś `@1` jest zamknięty i sprawdzany przez bramkę)
+- [ ] Strona miejsca w WARSAW MAP: osobny adres (`warsaw-map/miejsce/<id>`) dla udostępniania
+      pojedynczej karty z rekonstrukcjami (dziś karta żyje tylko w `?place=`)
+- [ ] Kolejka testów wizualnych: zrzuty ekranu kart (Playwright) dopiero, gdy CI będzie miało
+      przeglądarkę; dziś jsdom sprawdza strukturę, nie piksele
 
 ---
 
@@ -151,8 +157,9 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 2. ✅ **Etap 3, wariant ↔ wariant, strony miast, paczka ZIP** — kolekcja zaczyna się „czytać”.
 3. **Etap 3b, ścieżka czasu + paczka per miasto** — tanie, domyka produkt.
 4. ✅ **Etap 4, bramka `check_city_reborn.py`** — hashe, licencje, domeny archiwów, historia.
-5. ✅ **Etap 6 (część kodowa)** — deep-link w obie strony, bramka powiązań; reszta (warstwa w mapie) po danych.
-6. **Etap 5** — dopiero gdy kolekcja ma ≥ 10 płyt i źródła są potwierdzone.
+5. ✅ **Etap 6** — deep-link w obie strony, kontrakt publiczny (`data/index.json`), wspólny słownik
+   dzielnic, warstwa płyt w karcie miejsca WARSAW MAP; bramka 11 sekcji.
+6. **Etap 5** — dopiero gdy kolekcja ma ≥ 10 płyt i źródła są potwierdzone (kolejka, drugi model).
 
 ## 5. Czego świadomie NIE robimy
 
