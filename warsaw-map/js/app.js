@@ -680,9 +680,21 @@
       toast(on ? "Ukryto miejsca fikcyjne" : "Pokazano miejsca fikcyjne");
     });
     $("#tourBtn") && $("#tourBtn").addEventListener("click", () => {
-      const sel = $("#routeSel");
+      $("#baseBtn") && $("#baseBtn").addEventListener("click", (e) => {
+      const b = e.currentTarget;
+      const goOffline = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(goOffline));
+      map.setOffline(goOffline);
+    });
+    const sel = $("#routeSel");
       const picked = sel && sel.value ? WM.store.db.routes.find((r) => r.id === sel.value) : null;
       startTour((picked || WM.store.db.routes[0]).id);
+    });
+    $("#baseBtn") && $("#baseBtn").addEventListener("click", (e) => {
+      const b = e.currentTarget;
+      const goOffline = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(goOffline));
+      map.setOffline(goOffline);
     });
     const sel = $("#routeSel");
     if (sel) {

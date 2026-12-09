@@ -53,6 +53,11 @@
       this.tileErrors = 0;
       this.tileIdx = 0;
       this.active = null;
+      this.mode = "offline";   // start offline: granice dzielnic renderują się bez sieci
+      this.forced = false;     // użytkownik wymusił tryb ręcznie
+      this.vector = L.layerGroup().addTo(this.map);
+      this.labels = L.layerGroup().addTo(this.map);
+      this.districtLayer = null;
 
       const center = (WM.store.db && WM.store.db.city.center) || [52.2297, 21.0122];
       this.map = L.map(el, {
@@ -73,7 +78,90 @@
         if (btn) btn.addEventListener("click", () => WM.ui && WM.ui.openLocation(btn.getAttribute("data-open")));
       });
 
+      this._loadDistricts();
       this._applyTheme((document.documentElement.dataset.theme) || "midnight");
+      this._note("Tryb offline — granice dzielnic z repo, bez klucza API", 4200);
+    }
+
+    /* ── granice dzielnic (działają bez sieci i bez klucza) ────────── */
+    _colors() {
+      const cs = getComputedStyle(document.documentElement);
+      const v = (n, fb) => (cs.getPropertyValue(n) || "").trim() || fb;
+      return { accent: v("--accent", "#d4a44c"), ink: v("--ink-3", "#8b867c"),
+               panel: v("--panel", "#11141a") };
+    }
+
+    _styleVector() {
+      const c = this._colors();
+      const offline = this.mode === "offline";
+      return {
+        color: c.accent,
+        weight: offline ? 1.2 : 0.8,
+        opacity: offline ? 0.85 : 0.45,
+        fillColor: c.accent,
+        fillOpacity: offline ? 0.07 : 0.0,
+        fillRule: "evenodd",
+      };
+    }
+
+    async _loadDistricts() {
+      try {
+        const res = await fetch("data/warszawa-dzielnice.geojson", { cache: "force-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const gj = await res.json();
+        this.districtsGeo = gj;
+        this.districtLayer = L.geoJSON(gj, {
+          style: () => this._styleVector(),
+          interactive: false,
+          pane: "tilePane",
+        }).addTo(this.vector);
+        this._drawLabels();
+        this.setOffline(this.mode === "offline", true);
+      } catch (err) {
+        console.warn("[WARSAW MAP] granice dzielnic niedostępne:", err.message);
+      }
+    }
+
+    _drawLabels() {
+      const c = this._colors();
+      const feats = (this.districtsGeo && this.districtsGeo.features) || [];
+      this.labels.clearLayers();
+      feats.forEach((f) => {
+        const name = f.properties && f.properties.name;
+        if (!name || name === "Warszawa") return;
+        const geom = f.geometry;
+        if (!geom || !geom.coordinates) return;
+        // środek największego pierścienia — wystarczy do etykiety
+        let best = null, bestLen = 0;
+        const rings = (geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates).flat();
+        rings.forEach((ring) => {
+          if (ring.length > bestLen) { best = ring; bestLen = ring.length; }
+        });
+        if (!best) return;
+        let lat = 0, lng = 0;
+        best.forEach((pt) => { lat += pt[1]; lng += pt[0]; });
+        lat /= best.length; lng /= best.length;
+        const icon = L.divIcon({
+          className: "wm-district-label",
+          html: "<span>" + name + "</span>",
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+        });
+        L.marker([lat, lng], { icon, interactive: false, keyboard: false }).addTo(this.labels);
+      });
+    }
+
+    /** Włącza/wyłącza tryb offline (granice zamiast kafelków). */
+    setOffline(on, silent) {
+      this.mode = on ? "offline" : "online";
+      if (on) {
+        if (this.tiles) this.map.removeLayer(this.tiles);
+      } else if (this.tiles) {
+        this.tiles.addTo(this.map);
+      }
+      if (this.districtLayer) this.districtLayer.setStyle(this._styleVector());
+      if (this.labels) this.labels.eachLayer((l) => { if (l.getElement) { const el = l.getElement(); if (el) el.style.opacity = on ? "1" : ".55"; } });
+      if (!silent) this._note(on ? "Mapa offline — granice dzielnic z repo" : "Kafelki online — OpenStreetMap / CARTO", 2600);
     }
 
     /* ── kafelki + fallback ─────────────────────────────────────────── */
@@ -89,7 +177,16 @@
       const cfg = TILES[this.tileIdx];
       this.tiles = L.tileLayer(cfg.url, Object.assign({ detectRetina: true }, cfg.opts));
       this.tiles.on("tileerror", () => this._onTileError());
+      this.tiles.on("tileload", () => this._onTileLoad());
+      if (this.mode === "online") this.tiles.addTo(this.map);
+    }
+
+    _onTileLoad() {
+      if (this.mode !== "offline" || this.forced) return;
+      this.mode = "online";
       this.tiles.addTo(this.map);
+      if (this.districtLayer) this.districtLayer.setStyle(this._styleVector());
+      this._note("Kafelki załadowane — tryb online", 2400);
     }
 
     _onTileError() {
@@ -113,7 +210,8 @@
       const box = this.el.parentElement;
       if (box) box.classList.add("tiles-failed");
       this.el.classList.add("leaflet-tiles-failed");
-      this._note("Kafelki mapy niedostępne — działa tryb wektorowy (markery i trasy)", 9000);
+      this.setOffline(true);
+      this._note("Kafelki niedostępne — pracuję na granicach dzielnic z repo (bez klucza API)", 9000);
     }
 
     _note(text, ms) {
@@ -247,7 +345,11 @@
       this.map.fitBounds(L.latLngBounds(list.map((l) => [l.lat, l.lng])), { padding: [48, 48], maxZoom: 13 });
     }
 
-    setTheme(theme) { this._applyTheme(theme); }
+    setTheme(theme) {
+      this._applyTheme(theme);
+      if (this.districtLayer) this.districtLayer.setStyle(this._styleVector());
+      if (this.labels) this.labels.eachLayer((l) => { const el = l.getElement && l.getElement(); if (el) el.style.color = ""; });
+    }
 
     destroy() {
       if (this.map) { this.map.remove(); this.map = null; }

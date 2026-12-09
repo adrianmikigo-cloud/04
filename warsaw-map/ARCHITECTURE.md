@@ -212,9 +212,14 @@ Zasady:
 ## 6. Mapa
 
 - **Leaflet 1.9.4** vendored w `assets/vendor/leaflet/` — brak zależności od CDN w runtime.
-- **Trzy źródła kafelków:** OSM, CARTO dark, CARTO light. Wybór zależy od motywu;
-  po 6 błędach kafelka aplikacja przechodzi na zapasowe źródło, a gdy padnie i ono —
-  włącza siatkę wektorową i komunikat. Markery, trasy i wyszukiwanie działają dalej.
+- **Podkład offline (domyślny):** granice 18 dzielnic z `data/warszawa-dzielnice.geojson`
+  (79 KB, współrzędne zaokrąglone do 5 miejsc, źródło: społecznościowy zbiór
+  `andilabs/warszawa-dzielnice-geojson`). Rysuje się natychmiast, bez sieci i bez klucza.
+- **Kafelki jako ulepszenie, nie warunek:** OSM / CARTO dark / CARTO light. Po pierwszym
+  załadowanym kafelku aplikacja przechodzi w tryb online i przyciemnia granice;
+  gdy kafelki padają (6 błędów → zapasowe źródło, potem rezygnacja), wraca do granic
+  i pokazuje komunikat. Przycisk ◈ w narzędziach mapy wymusza tryb offline/online.
+  **Żadne z tych źródeł nie wymaga klucza API.**
 - **Klastrowanie** własne, w JS: poniżej zoom 15 markery w promieniu ~54 px łączą się
   w licznik; klik przybliża o 2 poziomy. Bez wtyczki, bez zależności.
 - **Markery** to `divIcon` z glifem kategorii; miejsca fikcyjne mają przerywaną obwódkę.
@@ -230,7 +235,7 @@ Zasady:
 | zdjęcia kart | webp 1600 px z istniejącego pipeline'u repo |
 | podgląd kadrów | 14 elementów, `loading="lazy"` |
 | błąd danych | komunikat w liście + log do konsoli; strona nie jest pusta |
-| błąd kafelków | fallback źródła → tryb wektorowy z komunikatem |
+| błąd kafelków | fallback źródła → podkład z granic dzielnic (offline) z komunikatem |
 | błąd `shots.json` | pasek kadrów pokazuje „niedostępne”, KPI pomija kategorię |
 | `localStorage` zablokowany | preferencje po prostu nie są pamiętane |
 | zmiana układu | `map.invalidateSize()` po 60 ms (Leaflet musi przeliczyć rozmiar) |

@@ -9,8 +9,9 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 
 ## Co jest w środku
 
-- **Mapa** — pełnoekranowa, z płynnym zoomem i przesuwaniem, 47 miejsc w 12 kategoriach,
-  wyszukiwarką (ulice, dzielnice, zabytki), warstwami i klastrowaniem.
+- **Mapa bez klucza API i bez sieci** — podkład to granice 18 dzielnic zapisane w repo
+  (`data/warszawa-dzielnice.geojson`, 79 KB). Markery, trasy i wyszukiwanie działają offline.
+  Kafelki OpenStreetMap/CARTO włączają się same, gdy się załadują — i nigdy nie wymagają klucza.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
 - **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,

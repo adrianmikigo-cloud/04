@@ -33,7 +33,14 @@ const ok = (cond, label, extra) => {
 };
 
 /* ── zaślepka Leaflet ─────────────────────────────────────────────────── */
-function group() { return { addTo() { return this; }, clearLayers() { return this; } }; }
+function group() {
+  return {
+    addTo() { return this; },
+    clearLayers() { return this; },
+    eachLayer() { return this; },
+    setStyle() { return this; },
+  };
+}
 function marker() {
   const m = { on() { return m; }, bindPopup() { return m; }, addTo() { return m; }, getElement() { return null; } };
   return m;
@@ -59,6 +66,7 @@ const L = {
   tileLayer: () => ({ on() { return this; }, addTo() { return this; } }),
   marker,
   divIcon: (o) => o,
+  geoJSON: () => group(),
   polyline: group,
   latLngBounds: (a) => ({ a }),
   control: { zoom: () => ({ addTo() { return this; } }), scale: () => ({ addTo() { return this; } }) },
@@ -98,6 +106,13 @@ ok(qa("#resultsBody .result-row").length === 47, "lista miejsc", qa("#resultsBod
 ok(qa("#legend li").length === 12, "legenda kategorii", qa("#legend li").length);
 ok(qa("#stripTrack a").length > 0, "pasek kadrów", qa("#stripTrack a").length);
 ok(qa(".route-card").length === 3, "karty tras", qa(".route-card").length);
+ok(!!q("#baseBtn"), "przełącznik mapy offline/online istnieje");
+ok(q("#baseBtn").getAttribute("aria-pressed") === "true", "domyślnie tryb offline (bez klucza)");
+if (q("#baseBtn")) {
+  q("#baseBtn").click();
+  ok(q("#baseBtn").getAttribute("aria-pressed") === "false", "przełączanie na tryb online");
+  q("#baseBtn").click();
+}
 
 /* wyszukiwarka */
 const input = q("#q");

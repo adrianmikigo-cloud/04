@@ -143,6 +143,25 @@ def check_media(report) -> None:
             report.error(f"galeria: brak pliku {needle}")
 
 
+def check_geojson(report) -> None:
+    """Granice dzielnic — podkład mapy działający bez sieci i bez klucza API."""
+    path = os.path.join(DATA, "warszawa-dzielnice.geojson")
+    if not os.path.exists(path):
+        report.error("data/warszawa-dzielnice.geojson — brak; mapa offline nie ma podkładu")
+        return
+    with open(path, encoding="utf-8") as fh:
+        gj = json.load(fh)
+    feats = gj.get("features", [])
+    names = {f["properties"]["name"] for f in feats} - {"Warszawa"}
+    ours = {d["name_pl"] for d in load("districts.json")["districts"]}
+    report.check("granice dzielnic", len(feats), sorted(ours - names),
+                 "dzielnic bez geometrii")
+    bad = [f["properties"].get("name") for f in feats
+           if f.get("geometry", {}).get("type") not in ("Polygon", "MultiPolygon")]
+    if bad:
+        report.error(f"granice: geometrie inne niż Polygon/MultiPolygon: {bad[:4]}")
+
+
 def check_entry(report) -> None:
     index = os.path.join(APP, "index.html")
     if not os.path.exists(index):
@@ -181,6 +200,7 @@ def main() -> int:
     stats = check_data(rep)
     check_styles(rep)
     check_media(rep)
+    check_geojson(rep)
     check_entry(rep)
 
     if args.json:
