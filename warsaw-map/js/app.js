@@ -364,7 +364,7 @@
     $("#customRouteMap").addEventListener("click", () => {
       if (!map || state.customRoute.length < 2) return;
       state.customRouteShown = true; map.showRoute(customRouteData());
-      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true; $("#routeInfo").hidden = true;
+      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true; $("#routeInfo").hidden = true; $("#routeInfoOpen").hidden = true;
       $("#customRoute").hidden = true;
       toast("Moja trasa: połączenia w linii prostej");
     });
@@ -423,6 +423,15 @@
       return r ? '<a href="#" data-related="' + r.id + '">' + esc(r.name_pl) + "</a>" : "";
     }).join("");
 
+    const selectedRoute = WM.store.db.routes.find((r) => r.id === ($("#routeSel") && $("#routeSel").value));
+    const selectedIndex = selectedRoute ? selectedRoute.stops.findIndex((s) => s.locationId === l.id) : -1;
+    const prevStop = selectedIndex > 0 ? WM.store.byId(selectedRoute.stops[selectedIndex - 1].locationId) : null;
+    const nextStop = selectedIndex >= 0 && selectedIndex < selectedRoute.stops.length - 1 ? WM.store.byId(selectedRoute.stops[selectedIndex + 1].locationId) : null;
+    const routeNav = selectedIndex < 0 ? "" : '<section class="place-route-nav" aria-label="Przystanki wybranej trasy"><h3>' + esc(selectedRoute.name_pl) + '</h3>' +
+      '<p>Przystanek ' + (selectedIndex + 1) + ' / ' + selectedRoute.stops.length + '</p><div>' +
+      (prevStop ? '<button class="btn" type="button" data-route-stop="' + esc(prevStop.id) + '">← ' + esc(prevStop.name_pl) + '</button>' : '') +
+      (nextStop ? '<button class="btn" type="button" data-route-stop="' + esc(nextStop.id) + '">' + esc(nextStop.name_pl) + ' →</button>' : '') + '</div></section>';
+
     const placeRoutes = WM.store.db.routes.filter((r) => r.stops.some((s) => s.locationId === l.id));
     const routesHTML = placeRoutes.length ? placeRoutes.map((r) => {
       const stopIndex = r.stops.findIndex((s) => s.locationId === l.id);
@@ -455,6 +464,7 @@
         "<h3>Historia</h3><ul>" + (l.history_pl || []).map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul>" +
         "<h3>Architektura</h3><p>" + esc(l.architecture_pl) + "</p>" +
         prodHTML +
+        routeNav +
         '<section class="place-routes" aria-label="Trasy z tym miejscem"><h3>Trasy z tym miejscem</h3>' +
           (routesHTML ? '<p class="muted">Gotowe trasy atlasu. Linie na mapie nie wyznaczają drogi.</p><ul>' + routesHTML + '</ul>' : '<p class="muted">To miejsce nie występuje w gotowych trasach atlasu. Możesz dodać je do własnej trasy.</p>') +
         '</section>' +
@@ -489,6 +499,11 @@
 
     detail.classList.add("is-open");
     detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+    $$("[data-route-stop]", detail).forEach((button) => button.addEventListener("click", () => {
+      openLocation(button.dataset.routeStop, { focus: true });
+      const heading = $("#detail .detail-body h2");
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    }));
     $$("[data-place-route-map]", detail).forEach((button) => button.addEventListener("click", () => {
       const select = $("#routeSel");
       if (!select || !WM.store.db.routes.some((r) => r.id === button.dataset.placeRouteMap)) return;
@@ -1119,7 +1134,20 @@
         toast(on ? "Kolor kinowy podkładu: włączony" : "Kolor kinowy podkładu: wyłączony");
       });
     }
-    $("#routeInfoClose").addEventListener("click", () => { $("#routeInfo").hidden = true; });
+    $("#routeInfoClose").addEventListener("click", () => {
+      $("#routeInfo").hidden = true; $("#routeInfoOpen").hidden = false; $("#routeInfoOpen").focus();
+    });
+    $("#routeInfoOpen").addEventListener("click", () => {
+      if (!$("#routeSel").value) return;
+      $("#routeInfo").hidden = false; $("#routeInfoOpen").hidden = true; $("#routeInfoClose").focus();
+    });
+    $("#routeInfoStops").addEventListener("click", (e) => {
+      const button = e.target.closest("button[data-route-location]");
+      if (!button || !WM.store.byId(button.dataset.routeLocation)) return;
+      openLocation(button.dataset.routeLocation, { focus: true });
+      const heading = $("#detail .detail-body h2");
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    });
     const sel = $("#routeSel");
     if (sel) {
       sel.innerHTML = '<option value="">Trasa: brak</option>' +
@@ -1131,10 +1159,17 @@
         $("#gpxBtn").disabled = !r;
         $("#gpxNote").hidden = !r;
         $("#routeInfo").hidden = !r;
+        $("#routeInfoOpen").hidden = true;
         if (r) {
           $("#routeInfoTitle").textContent = r.name_pl;
           $("#routeInfoTheme").textContent = r.theme_pl;
-        }
+          $("#routeInfoStops").innerHTML = r.stops.map((stop) => {
+            const place = WM.store.byId(stop.locationId);
+            if (!place) return "";
+            const precision = place.precision === "fiction" ? " · fikcja" : place.precision === "approx" ? " · rejon" : "";
+            return '<li><button type="button" data-route-location="' + esc(place.id) + '">' + esc(place.name_pl) + '<small>' + esc(precision.replace(/^ · /, "")) + '</small></button></li>';
+          }).join("");
+        } else { $("#routeInfoStops").innerHTML = ""; }
         if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
         if (!r) { map && map.clearRoute(); return; }
         map && map.showRoute(r);

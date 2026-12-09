@@ -204,10 +204,22 @@ for (const id of ["nad-wisla", "praga-swiat-bohaterow"]) {
 }
 sel.value = "praga-swiat-bohaterow"; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
 ok(!q("#routeInfo").hidden && q("#routeInfoTheme").textContent.includes("Fikcyjne"), "opis ostrzega o fikcyjnych przystankach");
+const themed = w.WM.store.db.routes.find(r => r.id === "praga-swiat-bohaterow");
+ok(qa("#routeInfoStops li").length === themed.stops.length && q("#routeInfoStops").textContent.includes("fikcja"), "uporządkowana lista przystanków i oznaczenie fikcji");
+q('#routeInfoStops [data-route-location="koneser"]').click();
+ok(q("#detail h2").textContent.includes("Koneser") && q(".place-route-nav").textContent.includes("2 / 5"), "karta wybranego przystanku i jego pozycja");
+q('.place-route-nav [data-route-stop="warsztat-kuby"]').click();
+ok(q("#detail h2").textContent.includes("Warsztat Kuby") && q(".place-route-nav").textContent.includes("3 / 5"), "przejście do następnego przystanku");
+q('.place-route-nav [data-route-stop="koneser"]').click();
+ok(q("#detail h2").textContent.includes("Koneser"), "przejście do poprzedniego przystanku");
+
 q("#tourBtn").click();
 ok(q("#tourRoute").textContent.includes("świat bohaterów"), "tour uruchamia wybraną nową trasę");
 q("#tourClose").click(); q("#routeInfoClose").click();
 ok(q("#routeInfo").hidden && sel.value === "praga-swiat-bohaterow", "ukrycie opisu nie usuwa wyboru");
+ok(!q("#routeInfoOpen").hidden, "można ponownie otworzyć listę przystanków");
+q("#routeInfoOpen").click();
+ok(!q("#routeInfo").hidden && q("#routeInfoOpen").hidden, "ponowne otwarcie listy");
 sel.value = ""; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
 
 /* karta miejsca + pasek multimediów */
