@@ -16,6 +16,13 @@ Ten sam tekst dla każdego głosu, żeby porównanie było uczciwe — inaczej o
 nie barwę. Wpisy `00-voice-00-prolog.mp3` i `11-voice-11-scena-01.mp3` to wyjątki: prawdziwe zdanie
 z gry, dla sprawdzenia głosu na tekście, który naprawdę czyta.
 
+## Co dalej z wybranym głosem
+
+`voice-11` czyta teraz wszystkie dwanaście scen gry (dziesięć nagranych, dwie ostatnie w kolejce).
+Dalsza praca nie dzieje się w tym katalogu, tylko w systemie obsady: `cinematic/voice/casting.html`
+(podgląd ról) i `node tools/voice-cast.mjs status` (co zostało do nagrania). Ten katalog zostaje
+archiwum przesłuchań — nic tu nie jest precache'owane ani importowane przez grę.
+
 ## Pliki
 
 | Plik | Głos | Charakter zgłoszony przy przesłuchaniu |
@@ -32,7 +39,7 @@ z gry, dla sprawdzenia głosu na tekście, który naprawdę czyta.
 | `08-voice-08-napiecie.mp3` | voice-08 | męski, głęboki |
 | `09-voice-09-napiecie.mp3` | voice-09 | męski, bardzo niski |
 | `10-voice-10-napiecie.mp3` | voice-10 | męski, nowa runda |
-| `11-voice-11-napiecie.mp3` | voice-11 | męski — **wybrany w przesłuchaniu** |
+| `11-voice-11-napiecie.mp3` | voice-11 | męski — **wybrany na lektora** |
 | `12-voice-12-napiecie.mp3` | voice-12 | męski, nowa runda |
 | `11-voice-11-scena-01.mp3` | voice-11 | ten sam głos na prawdziwym zdaniu sceny 1 |
 

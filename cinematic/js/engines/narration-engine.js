@@ -13,12 +13,15 @@
 // no clever autoplay.
 
 export const NARRATION_VOICE = {
-  id: 'voice-00',
-  label: 'lektor AI · voice-00',
+  id: 'voice-11',
+  label: 'lektor AI · voice-11',
   recorded: '2026-12-09',
-  note: 'Zarejestrowany w sesji roboczej; identyfikator głosu nie przenosi się między sesjami.',
+  note: 'Wybrany w przesłuchaniu, zarejestrowany w sesji roboczej; identyfikator głosu nie przenosi się między sesjami. Obsada żyje w cinematic/voice/cast.json.',
 };
 
+// The cast lives in cinematic/voice/cast.json and the line sheet is generated from data.js by
+// `node tools/voice-cast.mjs script narrator` — this map stays the runtime view, kept short.
+//
 // Scene id → clip. Only scenes that actually have a file are listed; the test compares
 // this map with the disk in both directions, so a missing file fails the build instead of
 // silently degrading in production.

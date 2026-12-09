@@ -93,6 +93,7 @@ node tests/cinematic-offline.mjs       # manifest, sw.js (uruchomiony w sandboxi
 node tests/cinematic-projection.mjs    # projekcja aktu I: rozmiar, brak zapisu, strumień z sieci
 node tests/cinematic-sfx.mjs           # foley: mapa cue'ów, tłumienie, przełącznik, jsdom
 node tests/cinematic-narration.mjs     # lektor: mapa scen ↔ dysk, trzy tryby, fallback, jsdom
+node tests/cinematic-cast.mjs          # obsada: pula ↔ próbki, role ↔ tekst, runtime ↔ cast.json, CLI
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -124,6 +125,32 @@ Gra działa na telefonie jak aplikacja: `manifest.webmanifest` + service worker 
   utracie sieci pojawia się toast. Ikony (`icons/*.png`) są generowane z tego samego znaku `V`,
   co `brand-symbol`.
 - **Zmiana powłoki** = podbicie `const CACHE = 'fv-v…'`; stare cache usuwają się w `activate`.
+
+## System obsady (głos dla każdego aktora)
+
+Pytanie „kto to mówi” ma jedną odpowiedź w jednym pliku: **`voice/cast.json`**. Są tam aktorzy
+(13 głosów z próbkami), role (lektor, Zosia, Antek, Halina, Kuba) i to, kto kogo gra. **Tekstu
+nie ma tam ani jednej linii** — linie zawsze pochodzą z `js/data.js`, więc scena i nagranie nie
+mogą się rozjechać.
+
+Trzy komendy, cała obsługa:
+
+```
+node tools/voice-cast.mjs status          # kto gra, ile linii, czego brakuje
+node tools/voice-cast.mjs script zosia    # gotowy tekst do nagrania: numer, klucz, plik, zdanie
+node tools/voice-cast.mjs verify          # spójność obsady, próbek i map plików (exit 1 przy błędzie)
+```
+
+- `script` pisze `voice/scripts/<rola>-<aktor>.txt` — ten sam plik jest wejściem dla syntezy
+  i dla człowieka przy mikrofonie. Warianty dialogu (np. Zosia z dowodem / bez dowodu) liczą się
+  jako osobne nagrania, bo w grze rozbrzmiewa tylko jeden z nich.
+- `verify` pilnuje rzeczy, które psują się cicho: aktor bez próbki, próbka bez właściciela, rola
+  obsadzona spoza puli, dwóch aktorów na jednego speakera, duplikat nazwy pliku.
+- **`voice/casting.html`** to podgląd: karta każdej roli, cała pula do odsłuchania, obecna obsada
+  i policzone nagrania. Strona jest tylko czytelnią — edytuje się `cast.json`, nie HTML.
+
+Stan: lektor obsadzony (`voice-11`, 10 z 12 scen nagranych), cztery role postaci czekają na
+głosy. To nie jest brak — to kolejka, którą widać.
 
 ## Lektor: scena po scenie (C)
 
@@ -330,6 +357,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Projekcja aktu I: montaż 10 scen z lektorem, strumieniowany, bez wpływu na zapis | gotowa |
 | Foley interfejsu: szuflada, kartka, ołówek, kroki — pod jednym przełącznikiem | gotowy |
 | Lektor AI per scena: 10 klipów, tryb misji i cisza, uczciwy fallback | gotowy (10/12 scen) |
+| System obsady: cast.json, generator skryptu do nagrania, verify w CI, strona obsady | gotowy |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
