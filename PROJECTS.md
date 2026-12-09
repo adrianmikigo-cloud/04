@@ -29,6 +29,7 @@ powstaje folder) — dzięki temu nazwy nie rozjeżdżają się między stroną,
 | **FLOW** | *Trailer room* | `flow/` | [/04/flow/](https://adrianmikigo-cloud.github.io/04/flow/) | kino: 28 cięć (18 filmów + 10 klipów `flow/`) | live |
 | **CITY REBORN** | *Miasto, które wraca* | `city-reborn/` | [/04/city-reborn/](https://adrianmikigo-cloud.github.io/04/city-reborn/) | AI rekonstrukcja miast (historical / modern / future) | live |
 | **FIVE VOICES** | *Ulica Pięciu Głosów* | `cinematic/` | [/04/cinematic/](https://adrianmikigo-cloud.github.io/04/cinematic/) | gra filmowa (interactive film), Sezon 01 | live |
+| **WARSAW MAP** | *Atlas miasta* | `warsaw-map/` | [/04/warsaw-map/](https://adrianmikigo-cloud.github.io/04/warsaw-map/) | interaktywny atlas Warszawy (47 miejsc, 18 dzielnic, 3 trasy, deep link `?place=`) | live |
 | **LIBRARY** | *Biblioteka* | `library/` | [/04/library/](https://adrianmikigo-cloud.github.io/04/library/) | jedno wejście do kadrów, scen, filmów i logotypów (filtry + wyszukiwanie) | live |
 | **FLOW TEST** | *Test Google Flow · kadr 24 → 25* | `flow-test/` | [/04/flow-test/](https://adrianmikigo-cloud.github.io/04/flow-test/) | zestaw testowy Flow/Veo: pre-flight, prompt, lista kontroli | live |
 | **STUDIO** | *Cinematic Media Library* | `studio/` | [/04/studio/](https://adrianmikigo-cloud.github.io/04/studio/) | biblioteka mediów (799 pozycji, 11 katalogów) | live |
@@ -43,6 +44,7 @@ powstaje folder) — dzięki temu nazwy nie rozjeżdżają się między stroną,
 
 ```
 WARSAW FIVE  (franczyza, świat)
+├── WARSAW MAP      atlas miasta — źródło prawdziwych miejsc dla gry, filmu i książki
 ├── FLOW            kino i trailery
 ├── FIVE VOICES     gra filmowa — „Ulica Pięciu Głosów” (Sezon 01)
 ├── LIBRARY         jedno wejście do kadrów, scen i filmów

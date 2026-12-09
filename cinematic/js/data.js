@@ -64,12 +64,12 @@ export const world = {
     city: 'warsaw',
     note: 'Sześć miejsc, przez które prowadzi sezon. Mapa jest stylizowana: pokazuje kolejność tropów, nie rzeczywiste odległości.',
     places: [
-      { id: 'srodmiescie', name: 'Śródmieście', sub: 'Przystanek widmo', note: 'Mokry przystanek, którego nie pokazuje żaden telefon.', x: 176, y: 150, mission: 'prologue', scene: 'intro-1' },
-      { id: 'most', name: 'Most nad Wisłą', sub: 'Dwa tropy', note: 'Żeton wskazuje archiwum albo zajezdnię.', x: 262, y: 126, mission: 'prologue', scene: 'intro-choice' },
-      { id: 'miodowa', name: 'Miodowa', sub: 'Archiwum po godzinach', note: 'Czytelnia, w której pachnie kurzem i mokrym papierem.', x: 203, y: 92, mission: 'archive', scene: 'archive-1' },
-      { id: 'zajezdnia', name: 'Stara zajezdnia', sub: 'Dzwonek w tunelu', note: 'Tramwaj, który nie powinien już jeździć.', x: 336, y: 150, mission: 'depot', scene: 'depot-1' },
-      { id: 'tunel', name: 'Tunel pod brukiem', sub: 'Rytm 3–2–4', note: 'Echo powtarza numer ukrytej linii.', x: 252, y: 186, mission: 'cipher', scene: 'cipher-1' },
-      { id: 'powisle', name: 'Powiśle', sub: 'Pierwsze światło', note: 'Brzeg Wisły, na którym mapa zmienia się w ulicę.', x: 212, y: 214, mission: 'dawn', scene: 'dawn-choice' },
+      { id: 'srodmiescie', name: 'Śródmieście', sub: 'Przystanek widmo', note: 'Mokry przystanek, którego nie pokazuje żaden telefon.', x: 176, y: 150, mission: 'prologue', scene: 'intro-1', districtKey: 'srodmiescie', map: { id: 'metro-centrum', label: 'Stacja metra Centrum', precision: 'approx' } },
+      { id: 'most', name: 'Most nad Wisłą', sub: 'Dwa tropy', note: 'Żeton wskazuje archiwum albo zajezdnię.', x: 262, y: 126, mission: 'prologue', scene: 'intro-choice', districtKey: 'srodmiescie', map: { id: 'most-slasko-dabrowski', label: 'Most Śląsko-Dąbrowski', precision: 'exact' } },
+      { id: 'miodowa', name: 'Miodowa', sub: 'Archiwum po godzinach', note: 'Czytelnia, w której pachnie kurzem i mokrym papierem.', x: 203, y: 92, mission: 'archive', scene: 'archive-1', districtKey: 'stare-miasto', map: { id: 'pokoj-map', label: 'Pokój map', precision: 'fiction' } },
+      { id: 'zajezdnia', name: 'Stara zajezdnia', sub: 'Dzwonek w tunelu', note: 'Tramwaj, który nie powinien już jeździć.', x: 336, y: 150, mission: 'depot', scene: 'depot-1', districtKey: 'wola', map: { id: 'zajezdnia', label: 'Zajezdnia tramwajowa', precision: 'fiction' } },
+      { id: 'tunel', name: 'Tunel pod brukiem', sub: 'Rytm 3–2–4', note: 'Echo powtarza numer ukrytej linii.', x: 252, y: 186, mission: 'cipher', scene: 'cipher-1', districtKey: 'praga', map: { id: 'archiwum-pomiarow', label: 'Archiwum pomiarów', precision: 'fiction' } },
+      { id: 'powisle', name: 'Powiśle', sub: 'Pierwsze światło', note: 'Brzeg Wisły, na którym mapa zmienia się w ulicę.', x: 212, y: 214, mission: 'dawn', scene: 'dawn-choice', districtKey: 'srodmiescie', map: { id: 'bulwary', label: 'Bulwary Wiślane', precision: 'approx' } },
     ],
   },
   missions: {
@@ -154,6 +154,7 @@ export function validateWorld(data = world) {
     const mission = data.missions[place.mission];
     if (!mission) errors.push(`atlas ${place.id}: unknown mission ${place.mission}`);
     else if (!mission.scenes.some(scene => scene.id === place.scene)) errors.push(`atlas ${place.id}: unknown scene ${place.scene}`);
+    if (place.map && (!place.map.id || !place.map.label)) errors.push(`atlas ${place.id}: city link needs an id and a label`);
   }
   for (const [id, mission] of Object.entries(data.missions)) {
     if (!mission.title || !mission.scenes?.length) errors.push(`${id}: missing title/scenes`);

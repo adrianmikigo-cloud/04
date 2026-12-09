@@ -36,6 +36,9 @@ Sześć warstw, które sprawiają, że ekran opisuje dokładnie tę scenę, któ
    zablokowane `○`. Pod mapą: karta „teraz na ekranie", lista miejsc i **kadry bieżącej misji**
    (aktywny / zapamiętany / jeszcze przed tobą) z podglądem grafiki i tekstem sceny.
    Atlas tylko pokazuje — wybór miejsca ani kadru nie zmienia stanu opowieści.
+   Każde miejsce ma **kotwicę w prawdziwym mieście**: link `../warsaw-map/?place=<id>`
+   otwiera tę samą lokalizację w module WARSAW MAP (karta miejsca, współrzędne, historia),
+   a precyzja jest podana wprost: `dokładne` / `rejon` / `fikcja`.
 3. **Dźwięk sceny** — tło zależy od aktu (`city-night`, `lamp-buzz`, `rain`), a sygnał od sytuacji:
    wzrost napięcia = dzwonek tramwaju, scena z niezbadanym śladem = stukanie w drzwi. Włącznik
    w *Ustawieniach*, tło zmiksowane na 0,16, więc narracja zawsze jest na wierzchu.
@@ -46,6 +49,9 @@ Sześć warstw, które sprawiają, że ekran opisuje dokładnie tę scenę, któ
 5. **Most CITY REBORN** (w atlasie) — zdjęcie archiwalne obok rekonstrukcji AI z suwakiem
    porównania i trzema wariantami (historyczna / współczesna / przyszłość). Oba obrazy pochodzą
    z opublikowanego katalogu; przy pustym katalogu panel **znika**, żeby gra nie udawała odbudowy.
+   Płyta jest wybierana **po dzielnicy wybranego miejsca** (`districtKey`), potem po mieście,
+   potem jako archiwum ogólne — i panel mówi, który to przypadek („płyta dzielnicy" /
+   „archiwum miasta"), więc nic nie udaje konkretnej ulicy.
 6. **Animacja tekstu** — narracja i dialogi wchodzą słowo po słowie, ale wyrazy są w DOM
    od pierwszej klatki (animuje się tylko `opacity`), więc czytnik ekranu dostaje całe zdanie,
    a układ nie skacze. Pierwsze naciśnięcie *Dalej* (albo klik w tekst) dopełnia zdanie,
@@ -112,6 +118,7 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Dźwięk sceny (tło per akt + dzwonek/stukanie, przełącznik) | gotowy |
 | Muzyka dynamiczna (2 warstwy, miks z napięcia, ducking pod lektora) | gotowa |
 | Most CITY REBORN w atlasie (archiwum vs rekonstrukcja, 3 warianty) | gotowy |
+| Deep linki do atlasu miasta (`?place=`) + kotwice miejsc | gotowe |
 | Atlas: mapa 6 miejsc + karta miejsca + kadry misji | gotowy |
 | Animacja tekstu (słowo po słowie, skip, reduced motion) | gotowa |
 | Wideo w scenach | 1 scena z 32 dostępnych klipów |

@@ -99,6 +99,14 @@ Zasady, których pilnuje skrypt:
 
 ---
 
+## Deep link do miejsca
+
+`warsaw-map/?place=<id>` (albo `warsaw-map/#<id>`) otwiera od razu kartę miejsca —
+na przykład [`?place=pkin`](https://adrianmikigo-cloud.github.io/04/warsaw-map/?place=pkin).
+Korzysta z tego gra FIVE VOICES: każde miejsce w jej atlasie linkuje tutaj
+(`id` pochodzi z `data/locations.json`). Nieznany identyfikator jest ignorowany —
+mapa otwiera się normalnie.
+
 ## Klawiatura
 
 | Klawisz | Działanie |
