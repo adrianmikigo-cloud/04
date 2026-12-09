@@ -14,10 +14,11 @@ import { getSituation, getStoryboard, getAtlasPlaces } from './engines/situation
 import { Reveal } from './engines/reveal-engine.js?v=1';
 import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
+import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, CITY_SOURCE } from './engines/city-engine.js?v=1';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -39,6 +40,7 @@ const scoreTicker = setInterval(() => score.tick(), 90);
 let lastSceneKey = '';
 let lastTension = null;
 let lastSfxOn = null;
+const cityState = { places: null, loading: false };
 const bridgeState = { plates: null, plate: null, matched: 'none', variant: 'historical', loading: false, placeId: '' };
 const PRECISION_LABEL = { exact: 'dokładne', approx: 'rejon', fiction: 'fikcja' };
 function cityAnchor(place) {
@@ -71,6 +73,46 @@ function applySoundscape(mission, scene, situation) {
   lastTension = situation.tension.level;
   sfx.ambient(cue.ambient);
   if (cue.sting) sfx.sting(cue.sting);
+}
+async function loadCity() {
+  if (cityState.loading || cityState.places) return cityState.places;
+  if (typeof fetch !== 'function') { cityState.places = []; return cityState.places; }
+  cityState.loading = true;
+  try {
+    const response = await fetch(CITY_SOURCE, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    cityState.places = normalizeCity(await response.json());
+  } catch {
+    cityState.places = [];
+  }
+  cityState.loading = false;
+  const selected = getAtlasPlaces(world, engine.state).find(item => item.id === atlasSelected)
+    || getAtlasPlaces(world, engine.state).find(item => item.active);
+  if (selected) renderCityShot(selected);
+  renderSceneArchive(getScene(world, engine.state));
+  return cityState.places;
+}
+function renderCityShot(place) {
+  const entry = photoFor(place, cityState.places);
+  el.atlasCityShot.hidden = !entry;
+  if (!entry) return;
+  el.atlasCityShotImage.src = media.asset(entry.image);
+  el.atlasCityShotImage.alt = `Archiwum miasta: ${entry.name}`;
+  const coords = coordinates(entry);
+  el.atlasCityShotMeta.textContent = `Archiwum miasta · ${entry.district}`;
+  el.atlasCityShotCaption.textContent = `${photoCaption(entry)}${coords ? ` · ${coords}` : ''}`;
+}
+function renderSceneArchive(scene) {
+  const place = getAtlasPlaces(world, engine.state).find(item => item.sceneId === scene?.id);
+  const entry = photoFor(place, cityState.places);
+  el.sceneArchive.hidden = !entry;
+  if (!entry) return;
+  el.sceneArchiveImage.src = media.asset(entry.image);
+  el.sceneArchiveImage.alt = `Archiwum miasta: ${entry.name}`;
+  el.sceneArchiveMeta.textContent = `Zdjęcie z archiwum miasta · ${entry.district}`;
+  const coords = coordinates(entry);
+  el.sceneArchiveCaption.textContent = `${entry.name}${coords ? ` · ${coords}` : ''} — kadr dokumentalny, nie scena gry`;
+  el.sceneArchiveLink.href = cityHref(entry.id);
 }
 function setBridgeSplit(value) {
   const split = Math.max(0, Math.min(100, Math.round(value) || 0));
@@ -134,7 +176,7 @@ function syncBridge() {
   renderBridge();
 }
 const audioEngine = new AudioEngine(el.narrationAudio);
-const slider = new SliderEngine({ images:[el.sceneImageA,el.sceneImageB], video:el.sceneVideo, sceneCounter:el.sceneCounter, progressFill:el.progressFill, storyProgressLabel:el.storyProgressLabel, sceneCaption:el.sceneCaption, narrative:el.narrative, status:el.clueNotice }, () => advance());
+const slider = new SliderEngine({ images:[el.sceneImageA,el.sceneImageB], video:el.sceneVideo, sceneCounter:el.sceneCounter, progressFill:el.progressFill, storyProgressLabel:el.storyProgressLabel, sceneCaption:el.sceneCaption, narrative:el.narrative, status: el.mediaNotice }, () => advance());
 
 function announce(message) { el.toast.textContent = message; el.toast.classList.add('is-visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove('is-visible'), 2600); }
 function saveChanged(state, ok) { el.saveStatus.textContent = ok ? 'Zapisano automatycznie' : 'Zapis lokalny niedostępny'; el.continueButton.hidden = !ok || state.missionId === 'prologue' && state.sceneIndex === 0 && !state.choices.length; }
@@ -238,6 +280,8 @@ function showFrame(frame) {
   const anchor = cityAnchor(frame.mapPlace);
   el.atlasFrameCity.hidden = !anchor;
   el.atlasFrameCity.innerHTML = anchor;
+  // A storyboard frame is not a place, so it never borrows a place photograph.
+  if (!frame.mapPlace) el.atlasCityShot.hidden = true;
 }
 function selectPlace(id) {
   const places = getAtlasPlaces(world, engine.state);
@@ -251,6 +295,8 @@ function selectPlace(id) {
   const state = place.locked ? 'zablokowane' : place.visited ? 'odwiedzone' : 'jeszcze przed tobą';
   showFrame({ mapPlace: place, title: scene?.title || place.sub, text: place.locked ? 'To miejsce otworzy się po wybraniu tropu, który do niego prowadzi.' : (scene?.text || place.note), image: place.locked ? '' : place.image, missionTitle: mission.title, meta: `MIEJSCE ${String(places.indexOf(place) + 1).padStart(2, '0')} · ${place.name.toLocaleUpperCase('pl')} · ${state.toLocaleUpperCase('pl')}` });
   if (bridgeState.plates) syncBridge();
+  renderCityShot(place);
+  loadCity();
 }
 function renderAtlas() {
   const mission = getMission(world, engine.state), scene = getScene(world, engine.state);
@@ -300,6 +346,7 @@ function renderAtlas() {
   const target = atlasSelected && places.some(place => place.id === atlasSelected) ? atlasSelected : current?.id;
   if (target) selectPlace(target);
   loadBridge();
+  loadCity();
 }
 function emptyLabel(text) { const node=document.createElement('span'); node.className='empty-label'; node.textContent=text; return node; }
 function render() {
@@ -310,6 +357,7 @@ function render() {
     el.chapterName.textContent=mission.chapter;
     el.sceneLocation.textContent=scene.location || mission.location;
     el.sceneTitle.textContent=scene.title;
+  renderSceneArchive(scene);
     el.captionKicker.textContent=scene.kicker || mission.chapter;
     const conditional=resolveConditionalText(scene.conditionText,engine.state);
     el.captionText.textContent=scene.caption || '';
@@ -370,6 +418,7 @@ function render() {
   setTheme();
 }
 function begin(continueRun=false) {
+  loadCity();
   if(!continueRun){engine.restart();engine.start();}
   narrationAuto=true;
   if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -389,7 +438,20 @@ function selectChoice(choice) {
 }
 function inspect() {
   const clue=engine.inspect(); if(!clue) return;
-  render(); el.clueNotice.textContent=`ŚLAD ODKRYTY · ${clue.clue}${clue.item?` · EKWIPUNEK: ${clue.item}`:''}`; el.clueNotice.hidden=false; setTimeout(()=>{el.clueNotice.hidden=true;},4200); announce('Wskazówka dodana do dziennika.');
+  render();
+  el.clueNoticeText.textContent=`ŚLAD ODKRYTY · ${clue.clue}${clue.item?` · EKWIPUNEK: ${clue.item}`:''}`;
+  const place=getAtlasPlaces(world,engine.state).find(item=>item.active);
+  const photo=photoFor(place,cityState.places);
+  el.cluePhoto.hidden=!photo;
+  if(photo){
+    el.cluePhotoImage.src=media.asset(photo.image);
+    el.cluePhotoImage.alt=`Archiwum miasta: ${photo.name}`;
+    el.cluePhotoCaption.textContent=`Zdjęcie archiwum miasta · ${photo.name}`;
+  }
+  el.clueNotice.hidden=false;
+  setTimeout(()=>{el.clueNotice.hidden=true;},photo?6200:4200);
+  if(!cityState.places) loadCity();
+  announce('Wskazówka dodana do dziennika.');
 }
 function openDrawer(id) {
   closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; el.drawerBackdrop.hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); drawer.querySelector('.close-button')?.focus();

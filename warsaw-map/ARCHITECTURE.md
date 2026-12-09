@@ -57,6 +57,10 @@ Zasoby repozytorium używane przez aplikację:
 
 ---
 
+## 2b. Wyjście: zdjęcia miejsc w grze
+
+`locations.json` jest jedynym źródłem zdjęć dla modułu `cinematic/`: gra ładuje ten plik (`js/engines/city-engine.js`), łączy miejsca po `id` kotwicy i pokazuje zdjęcie tylko wtedy, gdy `image` istnieje. Nowe zdjęcie dodane tutaj pojawia się w grze bez zmian w kodzie gry — ale tylko dla miejsc, które mają kotwicę w atlasie (`cinematic/js/data.js` → `atlas.places[].map.id`).
+
 ## 2a. Wejście z innych modułów (deep link)
 
 `boot()` czyta `?place=<id>` (lub `#<id>`), waliduje identyfikator przez

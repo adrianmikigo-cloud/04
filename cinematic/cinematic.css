@@ -126,3 +126,26 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 .atlas-real small { color:var(--accent) }
 .atlas-real a { margin-left:auto;padding-bottom:2px;border-bottom:1px solid rgba(232,173,96,.4);color:var(--accent);text-decoration:none }
 .atlas-real a:hover { border-color:var(--paper);color:var(--paper) }
+
+/* ── City photographs (archive of the city, joined from WARSAW MAP data) ───── */
+.clue-photo { display:flex;gap:9px;align-items:center;margin:11px 0 0;padding-top:10px;border-top:1px solid rgba(242,237,223,.14) }
+.clue-photo img { width:104px;height:66px;object-fit:cover;border:1px solid rgba(232,173,96,.3);border-radius:6px }
+.clue-photo figcaption { color:#c2c0b7a8;font:400 7px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase }
+.city-shot { display:flex;gap:10px;align-items:center;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(242,237,223,.1) }
+.city-shot img { flex:0 0 auto;width:96px;height:62px;object-fit:cover;border:1px solid rgba(232,173,96,.28);border-radius:6px }
+.city-shot figcaption { display:flex;flex-direction:column;gap:3px;min-width:0 }
+.city-shot small { color:var(--accent);font:400 7px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase }
+.city-shot span { color:#e0dccfd0;font:400 11px/1.45 var(--sans) }
+
+/* ── Scene archive strip: the real city photo under the fictional scene ───── */
+.scene-archive { display:flex;gap:11px;align-items:flex-start;margin:16px 0 0;padding-top:13px;border-top:1px solid rgba(242,237,223,.12);animation:caption-in .6s cubic-bezier(.18,.7,.25,1) both }
+.scene-archive img { flex:0 0 auto;width:92px;height:60px;object-fit:cover;border:1px solid rgba(232,173,96,.3);border-radius:6px }
+.scene-archive figcaption { display:flex;flex-direction:column;gap:3px;min-width:0 }
+.scene-archive small { color:var(--accent);font:400 7px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase }
+.scene-archive span { color:#e0dccfd0;font:400 11px/1.45 var(--sans) }
+.scene-archive a { align-self:flex-start;margin-top:2px;color:#c2c0b7a8;font:400 7px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(232,173,96,.35) }
+.scene-archive a:hover,.scene-archive a:focus-visible { color:var(--accent);border-bottom-color:var(--accent) }
+
+@media (max-height:760px) { .scene-archive img { width:76px;height:50px } .scene-archive { margin-top:11px;padding-top:10px } .scene-archive span { font-size:10px } }
+@media (max-height:620px) { .scene-archive { display:none } }
+@media (max-width:720px) { .scene-archive img { width:68px;height:44px } .scene-archive a { display:none } .clue-photo img { width:84px;height:54px } .city-shot img { width:76px;height:50px } }

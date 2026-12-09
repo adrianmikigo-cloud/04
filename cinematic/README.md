@@ -119,6 +119,7 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Muzyka dynamiczna (2 warstwy, miks z napięcia, ducking pod lektora) | gotowa |
 | Most CITY REBORN w atlasie (archiwum vs rekonstrukcja, 3 warianty) | gotowy |
 | Deep linki do atlasu miasta (`?place=`) + kotwice miejsc | gotowe |
+| Zdjęcia z archiwum miasta w scenie, karcie miejsca i wskazówce | gotowe |
 | Atlas: mapa 6 miejsc + karta miejsca + kadry misji | gotowy |
 | Animacja tekstu (słowo po słowie, skip, reduced motion) | gotowa |
 | Wideo w scenach | 1 scena z 32 dostępnych klipów |
