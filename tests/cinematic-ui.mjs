@@ -125,7 +125,7 @@ try {
   check('the soundscape switch is on by default', sfxToggle.checked === true);
   sfxToggle.checked = false;
   sfxToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
-  check('switching it off silences every track', audioLog.every(audio => audio.paused === true));
+  check('switching it off silences every ambience track', audioLog.filter(audio => audio.src.endsWith('.wav')).every(audio => audio.paused === true));
   sfxToggle.checked = true;
   sfxToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
   const bedAgain = audioLog.find(audio => audio.src.endsWith('city-night.wav'));
@@ -150,6 +150,30 @@ try {
   click(document.querySelectorAll('.bridge-mode')[2]);
   check('choosing a variant swaps the reconstruction', document.getElementById('bridgeAfter').src.includes('future.png'), document.getElementById('bridgeAfter').src);
   check('the chosen variant stays pressed', document.querySelectorAll('.bridge-mode[aria-pressed="true"]').length === 1);
+
+  // ── dynamic score ─────────────────────────────────────────────────────────
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  await sleep(700);
+  const calm = audioLog.find(audio => audio.src.endsWith('music-the-map.mp3'));
+  check('the calm stem starts with the story', Boolean(calm) && calm.paused === false, calm ? calm.src : 'no music');
+  check('the score is mixed under the ambience', calm ? calm.volume > 0.02 && calm.volume <= 0.13 : false, calm ? calm.volume.toFixed(3) : '');
+  check('the tension stem stays silent in the calm opening', !audioLog.some(audio => audio.src.endsWith('music-tension-pulse.mp3') && audio.paused === false));
+
+  // jsdom cannot report real playback state, so the narration transition itself
+  // is covered by the engine test; here we check the level the app actually sets.
+  check('narration keeps the score at its lower mix', calm.volume <= 0.12 * 0.55 + 0.005, calm.volume.toFixed(3));
+  check('the score never rises above its master volume', calm.volume <= 0.12, calm.volume.toFixed(3));
+
+  click(document.getElementById('openSettings'));
+  const musicToggle = document.getElementById('musicToggle');
+  check('the music switch is on by default', musicToggle.checked === true);
+  musicToggle.checked = false;
+  musicToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('switching music off pauses the score', audioLog.filter(audio => audio.src.endsWith('.mp3')).every(audio => audio.paused === true));
+  musicToggle.checked = true;
+  musicToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  await sleep(300);
+  check('switching music back on restarts the blend', calm.paused === false);
 
   // ── moving on updates the strip live ──────────────────────────────────────
   click(document.getElementById('nextButton'));

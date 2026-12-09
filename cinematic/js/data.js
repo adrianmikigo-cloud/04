@@ -3,6 +3,7 @@ export const media = {
   audio: (path) => new URL(`../../book02/audio/${path}`, import.meta.url).href,
   video: (path) => new URL(`../../assets/media/acts/${path}`, import.meta.url).href,
   sfx: (path) => new URL(`../../assets/audio/sfx/${path}`, import.meta.url).href,
+  music: (path) => new URL(`../../story-studio/assets/audio/${path}`, import.meta.url).href,
   asset: (path) => new URL(`../../${path}`, import.meta.url).href,
 };
 
@@ -40,6 +41,11 @@ export const world = {
     { id:'tomorrow-proof', title:'Fotografia ostrzega przed jutrem', requires:['future_date','cipher_hint'], flag:'deduction_future', clue:'Data na fotografii zgadza się z rytmem zapisanym przy tunelu — zdjęcie ostrzega przed jutrzejszym zniknięciem.', item:'Hipoteza o jutrze', relationships:{halina:1}, response:'Halina przestaje ukrywać kopię. „Skoro sami połączyliście datę z rytmem, zasługujecie na całą historię.”' },
     { id:'rhythm-clock', title:'Dzwonek jest godziną', requires:['bell_rhythm','clock_found'], flag:'deduction_timing', clue:'Rytm tramwaju odpowiada godzinie 3:24 — kod należy powtórzyć, nie odwracać.', item:'Zsynchronizowany kod 3–2–4', relationships:{antek:1}, response:'Antek wybija rytm palcami. Zegar odpowiada dokładnie na ostatnim uderzeniu.' },
   ],
+  score: {
+    calm: 'music-the-map.mp3',
+    tense: 'music-tension-pulse.mp3',
+    volume: 0.12,
+  },
   soundscape: {
     base: 'city-night.wav',
     byMission: {
@@ -134,6 +140,10 @@ export function validateWorld(data = world) {
   const errors = [];
   const evidenceFlags=new Set((data.evidence||[]).map(item=>item.flag));
   for(const item of data.deductions||[]) for(const flag of item.requires||[]) if(!evidenceFlags.has(flag)) errors.push(`${item.id}: unknown evidence ${flag}`);
+  const score = data.score || {};
+  for (const file of [score.calm, score.tense].filter(Boolean)) {
+    if (!/^[a-z0-9-]+\.mp3$/.test(file)) errors.push(`score: unexpected file name ${file}`);
+  }
   const sound = data.soundscape || {};
   for (const file of [sound.base, sound.tensionCue, sound.inspectCue, ...Object.values(sound.byMission || {})].filter(Boolean)) {
     if (!/^[a-z0-9-]+\.wav$/.test(file)) errors.push(`soundscape: unexpected file name ${file}`);
