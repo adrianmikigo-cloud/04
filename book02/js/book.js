@@ -1023,7 +1023,7 @@
           </section>
           <section class="page page--right">
             <div class="page-running"><span>KOLOFON &amp; ZAPOWIEDŹ</span><span class="run-stamp">KONIEC TOMU I</span></div>
-            <img src="../assets/media/logos/logo-pl-02b-transparent.png" alt="WARSZAWA MAPA" style="width:200px;margin:4px 0 12px;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));" />
+            <img src="../assets/studio/thumbs/assets/media/logos/logo-pl-02b-transparent@2x.webp" alt="WARSZAWA MAPA" style="width:200px;margin:4px 0 12px;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));" />
             <h2 class="ch-title" style="font-size:27px;">Koniec Tomu Pierwszego</h2>
             <div class="prose">
               <p><em>„Siedemdziesiąt lat tuszu”</em> zamyka pierwszy sezon opowieści o piątce nastolatków i ośmiorgu dorosłych, którzy nie pozwolili Warszawie zapomnieć własnych adresów. Druga mapa jest otwarta — a <strong>Tom II</strong> rozpocznie się dokładnie za ścianą warsztatu dziadka Kuby, za odsuniętym regałem.</p>

@@ -19,5 +19,47 @@
     "note": "Cinematic effect built from 10 existing character keyframes (Arcane/Fortiche, keyframe-46..55): each shot carries a signature camera move — zoom-in, zoom-out or a lateral pan — and the shot title rises in as handwritten text (Kalam font) with fade-in and slide-up. 1280x540, 24 fps, H.264 + silent AAC, no watermark, zero new AI frames.",
     "note_pl": "Efekt filmowy zbudowany z 10 istniejących keyframe'ów postaci (Arcane/Fortiche, keyframe-46..55): w każdym kadrze kamera wykonuje charakterystyczny ruch — zoom-in, zoom-out lub przesunięcie boczne — a tytuł kadru wchodzi pisanym tekstem (czcionka Kalam) z fade-in i slide-up. 1280×540, 24 fps, H.264 + bezgłośny AAC, bez znaku wodnego, 0 nowych klatek AI.",
     "added": "2026-12-07T00:00:00Z"
+  },
+  "act1-e01-s01-05-the-unmapped-bridge.png": {
+    "title": "Act One · E01·S01·05 — The Unmapped Bridge",
+    "title_pl": "Akt I · E01·S01·05 — Niezmapowany most",
+    "note": "Red and cream 1948-style tram crossing a steel truss bridge above the Vistula at blue dusk, the Palace of Culture lit in the background; fog swallows the far span. The plate the bridge teaser was cut from (Test 02).",
+    "note_pl": "Czerwono-kremowy tramwaj w stylu 1948 na stalowym moście kratownicowym nad Wisłą o błękitnym zmierzchu, w tle podświetlony Pałac Kultury; mgła pochłania dalsze przęsło. Z tej planszy powstał teaser mostu (Test 02).",
+    "added": "2026-12-09"
+  },
+  "act1-ep01-tram-interior.png": {
+    "title": "Act One · Tram Interior — Five Over the Map",
+    "title_pl": "Akt I · Wnętrze wagonu — piątka nad mapą",
+    "note": "Interior of the night tram: the five lean over a glowing hand-drawn map on the table — Zosia with her pencil, Kuba in goggles, Antek with both hands on the book, Mila above, Nina holding her cassette recorder. Palace of Culture through the window (Ep. 1, Sc. 01).",
+    "note_pl": "Wnętrze nocnego tramwaju: piątka pochyla się nad świecącą, ręcznie rysowaną mapą na stoliku — Zosia z ołówkiem, Kuba w goglach, Antek z rękami na księdze, Mila nad nimi, Nina z magnetofonem kasetowym. Za szybą Pałac Kultury (odc. 1, sc. 01).",
+    "added": "2026-12-09"
+  },
+  "act1-ep02-ledger-drawer.png": {
+    "title": "Act One · The Ledger Drawer",
+    "title_pl": "Akt I · Szuflada z księgą",
+    "note": "Kuba's workshop on the Praga side, night: an older woman slides open the drawer of the workbench and the leather ledger lies inside, maps and tools around it, a single warm bulb overhead (Ep. 1–2, Sc. 02 cluster).",
+    "note_pl": "Warsztat Kuby na Pradze, noc: starsza kobieta wysuwa szufladę stołu warsztatowego, w środku leży skórzana księga, wokół mapy i narzędzia, nad nimi jedna ciepła żarówka (klaster odc. 1–2, sc. 02).",
+    "added": "2026-12-09"
+  },
+  "act1-ep03-archive-copier.png": {
+    "title": "Act One · Archive Copier",
+    "title_pl": "Akt I · Ksero w archiwum",
+    "note": "The records office: a clerk in glasses stands at a copier under a row of fluorescent tubes, stacks of files on the machine, a boy watching from between the shelves (Ep. 3, Sc. 08/15 — archive cluster).",
+    "note_pl": "Urząd akt: urzędniczka w okularach przy kserokopiarce pod rzędem świetlówek, na maszynie stosy teczek, chłopiec obserwuje ją zza regałów (odc. 3, sc. 08/15 — klaster archiwum).",
+    "added": "2026-12-09"
+  },
+  "act1-group-first-team.png": {
+    "title": "Act One · The Five, First Morning",
+    "title_pl": "Akt I · Piątka, pierwszy poranek",
+    "note": "Group shot at dawn on a cobbled street: Zosia with her notebook, the others walking her way, a yellow-and-red tram waiting at the stop, the Palace of Culture in the mist behind them.",
+    "note_pl": "Zdjęcie grupowe o świcie na brukowanej ulicy: Zosia z zeszytem, pozostali idą w jej stronę, na przystanku czeka żółto-czerwony tramwaj, w mgle za nimi Pałac Kultury.",
+    "added": "2026-12-09"
+  },
+  "flashback-jadwiga-1955.png": {
+    "title": "Flashback · Jadwiga, 1955",
+    "title_pl": "Flashback · Jadwiga, 1955",
+    "note": "Post-war Warsaw seen through a window: a young woman at a lamplit desk draws a street plan, a fountain pen in her hand, the ruined rooftops of the Old Town outside.",
+    "note_pl": "Powojenna Warszawa widziana przez okno: młoda kobieta przy oświetlonym lampką biurku rysuje plan ulicy, w dłoni wieczne pióro, za szybą zniszczone dachy Starówki.",
+    "added": "2026-12-09"
   }
 }

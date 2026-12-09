@@ -239,7 +239,8 @@
             if (!im.src || /logo/i.test(im.title || "")) return;
             push({
               kind:"scene", act:+actNo || 0,
-              img:"../" + im.src,
+              // Light WebP when the manifest has one; im.src stays the master.
+              img:"../" + (im.big || im.thumb || im.src),
               title:im.title_pl || im.title || im.src.split("/").pop(),
               sub:"Akt " + actNo + (im.scene ? " · scena " + im.scene : ""),
               href:KIND_HREF.scene

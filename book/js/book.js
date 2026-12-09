@@ -1,3 +1,24 @@
+
+/** Light WebP preview for a book plate, or the original when none exists.
+ *  build_studio_thumbs.py writes 480/1500 px WebP for every artwork; the book
+ *  reads them for the inline <img> and keeps the PNG master for the zoom
+ *  overlay (data-zoom), so pages stop pulling 2.5 MB PNGs per plate. */
+function lightFor(path) {
+  if (!path || !path.startsWith('../assets/')) return path;
+  const rel = path.slice('../assets/'.length).replace(/\.[a-z0-9]+$/i, '');
+  // build_studio_index.thumb_paths() splits the two roots: assets/img/... maps
+  // to assets/thumbs/..., everything else to assets/studio/thumbs/assets/...
+  return rel.startsWith('img/')
+    ? '../assets/thumbs/' + rel.slice('img/'.length) + '@2x.webp'
+    : '../assets/studio/thumbs/assets/' + rel + '@2x.webp';
+}
+
+/** `onerror` that swaps a missing derivative for the PNG master — the same
+ *  pattern studio/js uses. Keeps the book readable when a plate has no thumb. */
+function onLightError(master) {
+  return `onerror="this.onerror=null;this.src='${esc(master)}'"`;
+}
+
 /* ==========================================================================
    WARSZAWA MAPA — Interactive Illustrated Book Engine
    Uses vendored GSAP 3.15.1 + PixiJS 8.23.0 + Procedural Web Audio API
@@ -590,7 +611,7 @@
     if (!plate) return '';
     return `
       <figure class="plate-box" data-zoom="${esc(plate.src)}" data-title="${esc(plate.title)}" data-cap="${esc(plate.cap)}">
-        <img src="${esc(plate.src)}" alt="${esc(plate.title)}" loading="lazy" decoding="async" />
+        <img src="${esc(lightFor(plate.src))}" ${onLightError(plate.src)} alt="${esc(plate.title)}" loading="lazy" decoding="async" />
         <button class="zoom-badge" type="button" aria-label="Powiększ ilustrację">⤢</button>
         <figcaption><span>${esc(plate.cap)}</span></figcaption>
       </figure>
@@ -677,7 +698,7 @@
       return `
         <div class="spread spread--single" data-spread-id="${esc(s.id)}">
           <div class="fullbleed-wrap" data-parallax-box>
-            <img class="fullbleed-img" src="${esc(s.img)}" alt="${esc(s.title)}" decoding="async" />
+            <img class="fullbleed-img" src="${esc(lightFor(s.img))}" ${onLightError(s.img)} alt="${esc(s.title)}" decoding="async" />
             <div class="${vigClass}"></div>
             <div class="fullbleed-frame" aria-hidden="true"></div>
             <button class="bleed-zoom" type="button" data-zoom="${esc(s.img)}" data-title="${esc(s.title)}" data-cap="${esc(s.quote)}" aria-label="Powiększ pełny obraz">⤢</button>
@@ -694,7 +715,7 @@
             ${
               s.inset
                 ? `<div class="fullbleed-inset" data-zoom="${esc(s.inset.src)}" data-title="${esc(s.inset.title)}" data-cap="${esc(s.inset.label)}">
-                     <img src="${esc(s.inset.src)}" alt="${esc(s.inset.title)}" loading="lazy" />
+                     <img src="${esc(lightFor(s.inset.src))}" ${onLightError(s.inset.src)} alt="${esc(s.inset.title)}" loading="lazy" />
                      <span>${esc(s.inset.label)}</span>
                    </div>`
                 : ''
@@ -991,7 +1012,7 @@
           </section>
           <section class="page page--right">
             <div class="page-running"><span>KOLOFON &amp; ZAPOWIEDŹ</span><span class="run-stamp">KONIEC TOMU I</span></div>
-            <img src="../assets/media/logos/logo-pl-02b-transparent.png" alt="WARSZAWA MAPA" style="width:200px;margin:4px 0 12px;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));" />
+            <img src="../assets/studio/thumbs/assets/media/logos/logo-pl-02b-transparent@2x.webp" alt="WARSZAWA MAPA" style="width:200px;margin:4px 0 12px;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));" />
             <h2 class="ch-title" style="font-size:27px;">Koniec Tomu Pierwszego</h2>
             <div class="prose">
               <p><em>„Siedemdziesiąt lat tuszu”</em> zamyka pierwszy sezon opowieści o piątce nastolatków i ośmiorgu dorosłych, którzy nie pozwolili Warszawie zapomnieć własnych adresów. Druga mapa jest otwarta — a <strong>Tom II</strong> rozpocznie się dokładnie za ścianą warsztatu dziadka Kuby, za odsuniętym regałem.</p>
