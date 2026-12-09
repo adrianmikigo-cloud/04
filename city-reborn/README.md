@@ -130,6 +130,11 @@ Nic nie leci na serwer — pliki składają się z tego, co strona już ma.
 
 ## 2c. Historia wariantów i bramka jakości
 
+**Idempotencja.** `publish` nie zmienia plików, jeśli dane się nie zmieniły:
+znacznik `generated` i sygnatura dossier zostają, więc `git status` po dwóch
+kolejnych uruchomieniach jest czysty, a `publish | verify` w CI nie tworzy
+fałszywego diffu.
+
 **Podpis dossier.** `publish` pisze dossier i podpisuje je: `signature.sha256`
 to hash treści pliku bez pola `signature`. Katalog trzyma dodatkowo `dossierSha256`
 całego pliku. Sprawdzenie nie wymaga naszego kodu — usuń w edytorze blok `signature`,
@@ -207,7 +212,7 @@ python3 tools/check_city_reborn.py            # raport (ostrzeżenia nie blokuj�
 python3 tools/check_city_reborn.py --strict   # ostrzeżenie = błąd
 python3 tools/check_city_reborn.py --json     # dla CI
 python3 tools/check_city_reborn.py --online   # + HEAD do linków archiwalnych (404/410 = błąd)
-python3 tests/city-reborn-check.py            # 17 testów samej bramki
+python3 tests/city-reborn-check.py            # 24 testy samej bramki
 ```
 
 Bramka działa w workflow Pages przed deployem — ale bez `--strict`, bo jedyna płyta
@@ -321,7 +326,7 @@ pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany, a także de
 `CITY_REBORN_ANCHOR=pkin` ten sam zestaw działa na kopii katalogu z zakotwiczoną
 płytą i sprawdza, że link prowadzi dokładnie do `warsaw-map/?place=pkin`
 (wtedy też 60/60).
-Bramkę archiwum testuje osobno `python3 tests/city-reborn-check.py` (17 przypadków).
+Bramkę archiwum testuje osobno `python3 tests/city-reborn-check.py` (24 przypadki).
 
 ## 8. Ograniczenia — czytaj przed użyciem
 

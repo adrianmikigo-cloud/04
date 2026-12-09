@@ -499,6 +499,30 @@ def sync_pages_allowlist() -> int:
     return len(pngs)
 
 
+def stable_stamp(target: pathlib.Path, fresh: dict) -> str:
+    """Keep the previous `generated` when the new payload is otherwise identical."""
+    if not target.is_file():
+        return ""
+    try:
+        current = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    def strip(data: dict) -> dict:
+        # `publishedPngs` is added by sync_pages_allowlist after the file is
+        # written, so it is not part of the payload we compare.
+        body = {k: v for k, v in data.items() if k != "generated"}
+        if isinstance(body.get("stats"), dict):
+            body["stats"] = {k: v for k, v in body["stats"].items() if k != "publishedPngs"}
+        return body
+
+    def canonical(data: dict) -> str:
+        # The payload goes through the same serialisation as the file itself
+        # (int thumb sizes become strings on disk), so the comparison is exact.
+        return json.dumps(json.loads(json.dumps(strip(data))), sort_keys=True, ensure_ascii=False)
+
+    return (current.get("generated") or "") if canonical(current) == canonical(fresh) else ""
+
+
 def build_index(catalog: dict, db: dict) -> dict:
     """The light public contract: what exists, where, and how much of it.
 
@@ -617,8 +641,14 @@ def publish(db: dict) -> dict:
     }
     catalog["thumbs"] = thumbs
     DATA.mkdir(parents=True, exist_ok=True)
+    stamp = stable_stamp(CATALOG, catalog)
+    if stamp:
+        catalog["generated"] = stamp
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     index = build_index(catalog, db)
+    stamp = stable_stamp(INDEX, index)
+    if stamp:
+        index["generated"] = stamp
     INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     catalog["stats"]["publishedPngs"] = sync_pages_allowlist()
     return {"catalog": catalog, "problems": problems, "thumbs": thumbs}
@@ -1004,6 +1034,19 @@ def write_dossier(db: dict, plate: dict) -> pathlib.Path:
     dossier = build_dossier(db, plate)
     target = PROVENANCE / f"{plate['id']}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
+    # Publish is idempotent: a re-run that changes nothing keeps the old stamp,
+    # so the signature — and the whole working tree — stays exactly the same.
+    if target.is_file():
+        try:
+            current = json.loads(target.read_text(encoding="utf-8"))
+            if current.get("signature"):
+                pinned = {k: v for k, v in current.items() if k not in ("signature", "generated")}
+                fresh = {k: v for k, v in dossier.items() if k not in ("signature", "generated")}
+                if pinned == fresh:
+                    return target
+                dossier["generated"] = current.get("generated") or dossier.get("generated")
+        except (OSError, json.JSONDecodeError):
+            pass
     body = json.dumps({k: v for k, v in dossier.items() if k != "signature"},
                       ensure_ascii=False, indent=2) + "\n"
     digest = hashlib.sha256(body.encode("utf-8")).hexdigest()

@@ -38,7 +38,7 @@ def make_copy() -> pathlib.Path:
     for rel in ("city-reborn/data", "city-reborn/miasto", "city-reborn/restored",
                 "city-reborn/source", "city-reborn/style.css", "city-reborn/index.html",
                 "assets/favicon.svg", "index.html", "warsaw-map/index.html",
-                "tools/check_city_reborn.py", "cinematic/js/data.js",
+                "tools/check_city_reborn.py", "tools/city_reborn.py", "cinematic/js/data.js",
                 "warsaw-map/data/locations.json", "warsaw-map/data/districts.json"):
         src = ROOT / rel
         if not src.exists():
@@ -221,7 +221,35 @@ def main() -> int:
     check("a matching index is accepted",
           section(report, "indeks publiczny")["errors"] == [])
 
-    # ── 14. --online adds its own section only when asked (offline-safe wiring)
+    # ── 14. publish is idempotent: running it twice changes nothing
+    # (the earlier cases rewrote the JSON with a different indent, so the first
+    # run normalises the file — the second one is the contract we check)
+    proc = subprocess.run([sys.executable, str(copy / "tools" / "city_reborn.py"), "publish"],
+                          capture_output=True, text=True, cwd=copy)
+    check("publish runs in the fixture copy", proc.returncode == 0, proc.stderr.strip()[:160])
+    def payload(raw: bytes) -> str:
+        """The catalogue without per-run build metrics (thumbs made/reused)."""
+        data = json.loads(raw.decode("utf-8"))
+        thumbs = data.get("thumbs") or {}
+        for key in ("made", "reused"):
+            thumbs.pop(key, None)
+        return json.dumps(data, ensure_ascii=False, sort_keys=True)
+
+    subprocess.run([sys.executable, str(copy / "tools" / "city_reborn.py"), "publish"],
+                   capture_output=True, text=True, cwd=copy)
+    first = payload(catalog.read_bytes())
+    subprocess.run([sys.executable, str(copy / "tools" / "city_reborn.py"), "publish"],
+                   capture_output=True, text=True, cwd=copy)
+    second = payload(catalog.read_bytes())
+    if first != second:
+        import difflib
+        delta = "\n".join(list(difflib.unified_diff(
+            first.splitlines(), second.splitlines(), lineterm=""))[:10])
+    else:
+        delta = ""
+    check("a second publish leaves the catalogue byte-for-byte identical", first == second, delta)
+
+    # ── 15. --online adds its own section only when asked (offline-safe wiring)
     code, report = run_gate(copy)
     check("external links are not contacted by default",
           section(report, "linki archiwów")["errors"] == []
