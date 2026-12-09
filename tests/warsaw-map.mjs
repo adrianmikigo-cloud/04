@@ -117,6 +117,9 @@ ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "fa
 ok(q("#map").classList.contains("base-vector") && q("#map").classList.contains("is-offline"), "mapa w trybie wektorowym (offline)");
 q('#baseSwitch [data-base="night"]').click();
 ok(q("#map").classList.contains("base-night"), "przełączanie na podkład nocny");
+const styles = read("css/app.css");
+ok(styles.includes('#map.base-night .leaflet-tile-pane, html[data-grade="on"] #map.base-night .leaflet-tile-pane,\n#map.base-arcane .leaflet-tile-pane'), "noc i Arcane mają wspólny filtr kafelków również przy kolorze kinowym");
+ok(styles.includes('#map.base-night .wm-grade, #map.base-arcane .wm-grade'), "noc i Arcane mają wspólną poświatę");
 for (const id of ["relief", "arcane", "oil"]) {
   q(`#baseSwitch [data-base="${id}"]`).click();
   ok(q("#map").classList.contains(`base-${id}`), `wybór stylu ${id}`);

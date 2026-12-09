@@ -36,7 +36,7 @@
     {
       id: "night",
       name: "Noc",
-      note: "Podkład: ciemna mapa CARTO — bez klucza API",
+      note: "Noc: ciemna mapa CARTO w stylizacji Arcane — widok 2D, bez klucza API",
       url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{y}{r}.png",
       opts: { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
     },

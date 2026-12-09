@@ -15,10 +15,10 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   Gdy zdjęcia nie odpowiadają, podkład sam przechodzi na CARTO → OSM → **wektor**
   (granice dzielnic + Wisła), który działa całkowicie bez sieci.
   Przełącznik **Satelita / Wektor / Noc / Relief / Arcane / Oil** jest w rogu mapy.
-  Relief to cieniowana mapa topograficzna Esri, a Arcane i Oil to artystyczne filtry
-  na kafelkach CARTO i Esri. Wszystkie są płaskie: nie ma tu budynków 3D ani
+  Relief to cieniowana mapa topograficzna Esri. Noc i Arcane używają tej samej
+  stylizacji Arcane na ciemnych kafelkach CARTO, a Oil to filtr na zdjęciach Esri. Wszystkie są płaskie: nie ma tu budynków 3D ani
   możliwości pochylenia kamery. Przycisk ◐ wyłącza standardowy kolor kinowy;
-  stylizacje Arcane i Oil pozostają aktywne do zmiany podkładu.
+  stylizacje Noc, Arcane i Oil pozostają aktywne do zmiany podkładu.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
 - **Trasy** — 5 tras (Trakt królewski, Praga i Wisła, Śladami mapy, Nad Wisłą, Praga: świat bohaterów) z przystankami,
