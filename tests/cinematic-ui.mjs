@@ -189,6 +189,40 @@ try {
   check('opening the journal closes the atlas', atlas.hidden === true);
   check('journal renders objectives', nodes('objectiveList') === 3, String(nodes('objectiveList')));
 
+  // ── kodeks: the case file of this run ─────────────────────────────────────
+  click(document.getElementById('openCodex'));
+  const codexDrawer = document.getElementById('codexDrawer');
+  check('the codex opens from the HUD', codexDrawer.hidden === false);
+  check('the codex lists its four divisions', document.querySelectorAll('#codexTabs .drawer-tab').length === 4, String(document.querySelectorAll('#codexTabs .drawer-tab').length));
+  check('the codex counts the voices of this run', text('codexTabs').includes('Głosy 3 / 6'), text('codexTabs'));
+  check('the codex counts the one clue found so far', text('codexTabs').includes('Tropy 1 / 8'), text('codexTabs'));
+  check('the codex opens on the voices', document.querySelectorAll('#codexBody .codex-card').length === 6, String(document.querySelectorAll('#codexBody .codex-card').length));
+  check('an unheard voice is greyed out', document.querySelectorAll('#codexBody .codex-card.is-unknown').length >= 1);
+
+  click(document.querySelector('#codexTabs .drawer-tab[data-tab="places"]'));
+  check('the places tab lists every place', document.querySelectorAll('#codexBody .codex-card').length === 6, String(document.querySelectorAll('#codexBody .codex-card').length));
+  check('a place links to the map card', document.querySelector('#codexBody a[href*="warsaw-map/?place=metro-centrum"]') !== null);
+  check('a place links to the city gallery', document.querySelector('#codexBody a[href*="gallery.html#loc=metro-centrum"]') !== null);
+  check('a place states its precision', text('codexBody').includes('rejon'), text('codexBody').slice(0, 80));
+
+  const codexSearch = document.getElementById('codexSearch');
+  codexSearch.value = 'zajezdnia';
+  codexSearch.dispatchEvent(new window.Event('input', { bubbles: true }));
+  check('searching narrows the codex', document.querySelectorAll('#codexBody .codex-card').length === 1, String(document.querySelectorAll('#codexBody .codex-card').length));
+  check('the footer states the filter', text('codexFoot').includes('zajezdnia'), text('codexFoot'));
+
+  codexSearch.value = '';
+  codexSearch.dispatchEvent(new window.Event('input', { bubbles: true }));
+  click(document.querySelector('#codexTabs .drawer-tab[data-tab="clues"]'));
+  check('unfound clues stay hidden', text('codexBody').includes('Trop nieodkryty'), text('codexBody').slice(0, 60));
+  check('the codex does not leak an unfound clue', !text('codexBody').includes('Zegar 3:24'));
+  click(document.querySelector('[data-close="codexDrawer"]'));
+  check('the codex closes', codexDrawer.hidden === true);
+  document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'k', bubbles: true }));
+  check('K opens the codex', codexDrawer.hidden === false);
+  click(document.querySelector('[data-close="codexDrawer"]'));
+  check('the codex stays closed after K', codexDrawer.hidden === true);
+
   // ── evidence chip deep-links into the board ───────────────────────────────
   click(document.getElementById('sitEvidence'));
   check('evidence chip opens the evidence board', document.getElementById('evidenceBoard').hidden === false);

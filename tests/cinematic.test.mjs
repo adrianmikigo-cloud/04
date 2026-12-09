@@ -21,6 +21,7 @@ import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref
 import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
 import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
 import { visitedPath, sampleStops, shorten, buildTrailer, TRAILER_MAX_BEATS } from '../cinematic/js/engines/trailer-engine.js';
+import { buildCodex, codexTabs, searchCodex, filterCodex, normalizeText, PRECISION_LABEL } from '../cinematic/js/engines/codex-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -832,4 +833,71 @@ test('shortening a line never cuts a sentence in half without saying so', () => 
   assert.ok(long.length <= 61);
   assert.ok(!long.includes('Drugie'));
   assert.equal(shorten('  spacje   i   nowe\nlinie  ', 40), 'spacje i nowe linie');
+});
+
+
+// ── Kodeks: the case file, built from this save and the city database ──────
+
+const cityPlaces = normalizeCity(JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8')));
+
+test('the codex counts what this save actually saw', () => {
+  const state = {
+    ...createInitialState(), missionId: 'archive', completedMissions: ['prologue'],
+    unlockedMissions: ['prologue', 'archive'], flags: { route: 'archive', found_stop: true },
+    relationships: { ...createInitialState().relationships, zosia: 2 },
+  };
+  const codex = buildCodex(world, state, cityPlaces);
+  assert.equal(codex.people.length, 6);
+  const zosia = codex.people.find(person => person.id === 'zosia');
+  assert.equal(zosia.met, true);
+  assert.equal(zosia.trust, 2);
+  assert.equal(zosia.chapterCount, zosia.chapters.length);
+  assert.ok(zosia.chapters.length >= 1);
+  const mila = codex.people.find(person => person.id === 'mila');
+  assert.equal(mila.met, false);
+  assert.equal(mila.trust, 0);
+  assert.equal(codex.counts.people.total, 6);
+  assert.equal(codex.counts.people.found, codex.people.filter(person => person.met).length);
+  assert.deepEqual(codexTabs(codex).map(tab => tab.key), ['people', 'places', 'clues', 'deductions']);
+  assert.equal(codexTabs(codex)[2].count.total, 8);
+});
+
+test('codex places join the city database without inventing a photograph', () => {
+  const codex = buildCodex(world, createInitialState(), cityPlaces);
+  assert.equal(codex.places.length, 6);
+  const centrum = codex.places.find(place => place.anchor?.id === 'metro-centrum');
+  assert.ok(centrum.photo.startsWith('assets/img-webp/locations/'));
+  assert.equal(centrum.district, 'Śródmieście');
+  assert.equal(PRECISION_LABEL[centrum.anchor.precision], 'rejon');
+  const most = codex.places.find(place => place.anchor?.id === 'most-slasko-dabrowski');
+  assert.equal(most.photo, '', 'no photograph in the archive means no photograph in the codex');
+  assert.ok(most.anchor.label.includes('Most'), 'the anchor is still described');
+  assert.equal(PRECISION_LABEL[most.anchor.precision], 'dokładne');
+});
+
+test('codex clues and deductions reveal only what the run found', () => {
+  const state = { ...createInitialState(), flags: { found_stop: true, found_map_line: true, deduction_route: true } };
+  const codex = buildCodex(world, state, cityPlaces);
+  assert.equal(codex.clues.filter(clue => clue.found).length, 2);
+  assert.equal(codex.clues.find(clue => clue.id === 'clock_found').found, false);
+  const deduction = codex.deductions.find(item => item.id === 'route-memory');
+  assert.equal(deduction.solved, true);
+  assert.deepEqual(deduction.requires.map(item => [item.title, item.found]), [
+    ['Bilet na przystanku', true], ['Nazwa wymazanej ulicy', true],
+  ]);
+  const locked = codex.deductions.find(item => item.id === 'tomorrow-proof');
+  assert.equal(locked.solved, false);
+  assert.equal(locked.requires.every(item => item.found === false), true);
+});
+
+test('codex search ignores diacritics and stays inside the open tab', () => {
+  assert.equal(normalizeText('Ślepa Ulica'), 'slepa ulica');
+  assert.equal(normalizeText('Żeton na torach'), 'zeton na torach');
+  assert.equal(filterCodex([{ name: 'Zajezdnia tramwajowa' }, { name: 'Most' }], 'ZAJEZ').length, 1);
+  assert.equal(filterCodex([{ title: 'Bilet na przystanku' }], 'bilet').length, 1);
+  assert.equal(filterCodex([{ title: 'Bilet' }], '').length, 1, 'an empty query keeps everything');
+  const codex = buildCodex(world, createInitialState(), cityPlaces);
+  assert.equal(searchCodex(codex, 'places', 'zajezdnia').length, 1);
+  assert.equal(searchCodex(codex, 'people', 'zajezdnia').length, 0, 'the tab decides the fields');
+  assert.equal(searchCodex(codex, 'clues', '').length, 8);
 });
