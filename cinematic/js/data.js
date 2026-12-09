@@ -3,6 +3,7 @@ export const media = {
   audio: (path) => new URL(`../../book02/audio/${path}`, import.meta.url).href,
   video: (path) => new URL(`../../assets/media/acts/${path}`, import.meta.url).href,
   sfx: (path) => new URL(`../../assets/audio/sfx/${path}`, import.meta.url).href,
+  music: (path) => new URL(`../../story-studio/assets/audio/${path}`, import.meta.url).href,
   asset: (path) => new URL(`../../${path}`, import.meta.url).href,
 };
 
@@ -40,6 +41,11 @@ export const world = {
     { id:'tomorrow-proof', title:'Fotografia ostrzega przed jutrem', requires:['future_date','cipher_hint'], flag:'deduction_future', clue:'Data na fotografii zgadza się z rytmem zapisanym przy tunelu — zdjęcie ostrzega przed jutrzejszym zniknięciem.', item:'Hipoteza o jutrze', relationships:{halina:1}, response:'Halina przestaje ukrywać kopię. „Skoro sami połączyliście datę z rytmem, zasługujecie na całą historię.”' },
     { id:'rhythm-clock', title:'Dzwonek jest godziną', requires:['bell_rhythm','clock_found'], flag:'deduction_timing', clue:'Rytm tramwaju odpowiada godzinie 3:24 — kod należy powtórzyć, nie odwracać.', item:'Zsynchronizowany kod 3–2–4', relationships:{antek:1}, response:'Antek wybija rytm palcami. Zegar odpowiada dokładnie na ostatnim uderzeniu.' },
   ],
+  score: {
+    calm: 'music-the-map.mp3',
+    tense: 'music-tension-pulse.mp3',
+    volume: 0.12,
+  },
   soundscape: {
     base: 'city-night.wav',
     byMission: {
@@ -58,12 +64,12 @@ export const world = {
     city: 'warsaw',
     note: 'Sześć miejsc, przez które prowadzi sezon. Mapa jest stylizowana: pokazuje kolejność tropów, nie rzeczywiste odległości.',
     places: [
-      { id: 'srodmiescie', name: 'Śródmieście', sub: 'Przystanek widmo', note: 'Mokry przystanek, którego nie pokazuje żaden telefon.', x: 176, y: 150, mission: 'prologue', scene: 'intro-1' },
-      { id: 'most', name: 'Most nad Wisłą', sub: 'Dwa tropy', note: 'Żeton wskazuje archiwum albo zajezdnię.', x: 262, y: 126, mission: 'prologue', scene: 'intro-choice' },
-      { id: 'miodowa', name: 'Miodowa', sub: 'Archiwum po godzinach', note: 'Czytelnia, w której pachnie kurzem i mokrym papierem.', x: 203, y: 92, mission: 'archive', scene: 'archive-1' },
-      { id: 'zajezdnia', name: 'Stara zajezdnia', sub: 'Dzwonek w tunelu', note: 'Tramwaj, który nie powinien już jeździć.', x: 336, y: 150, mission: 'depot', scene: 'depot-1' },
-      { id: 'tunel', name: 'Tunel pod brukiem', sub: 'Rytm 3–2–4', note: 'Echo powtarza numer ukrytej linii.', x: 252, y: 186, mission: 'cipher', scene: 'cipher-1' },
-      { id: 'powisle', name: 'Powiśle', sub: 'Pierwsze światło', note: 'Brzeg Wisły, na którym mapa zmienia się w ulicę.', x: 212, y: 214, mission: 'dawn', scene: 'dawn-choice' },
+      { id: 'srodmiescie', name: 'Śródmieście', sub: 'Przystanek widmo', note: 'Mokry przystanek, którego nie pokazuje żaden telefon.', x: 176, y: 150, mission: 'prologue', scene: 'intro-1', districtKey: 'srodmiescie', map: { id: 'metro-centrum', label: 'Stacja metra Centrum', precision: 'approx' } },
+      { id: 'most', name: 'Most nad Wisłą', sub: 'Dwa tropy', note: 'Żeton wskazuje archiwum albo zajezdnię.', x: 262, y: 126, mission: 'prologue', scene: 'intro-choice', districtKey: 'srodmiescie', map: { id: 'most-slasko-dabrowski', label: 'Most Śląsko-Dąbrowski', precision: 'exact' } },
+      { id: 'miodowa', name: 'Miodowa', sub: 'Archiwum po godzinach', note: 'Czytelnia, w której pachnie kurzem i mokrym papierem.', x: 203, y: 92, mission: 'archive', scene: 'archive-1', districtKey: 'stare-miasto', map: { id: 'pokoj-map', label: 'Pokój map', precision: 'fiction' } },
+      { id: 'zajezdnia', name: 'Stara zajezdnia', sub: 'Dzwonek w tunelu', note: 'Tramwaj, który nie powinien już jeździć.', x: 336, y: 150, mission: 'depot', scene: 'depot-1', districtKey: 'wola', map: { id: 'zajezdnia', label: 'Zajezdnia tramwajowa', precision: 'fiction' } },
+      { id: 'tunel', name: 'Tunel pod brukiem', sub: 'Rytm 3–2–4', note: 'Echo powtarza numer ukrytej linii.', x: 252, y: 186, mission: 'cipher', scene: 'cipher-1', districtKey: 'praga', map: { id: 'archiwum-pomiarow', label: 'Archiwum pomiarów', precision: 'fiction' } },
+      { id: 'powisle', name: 'Powiśle', sub: 'Pierwsze światło', note: 'Brzeg Wisły, na którym mapa zmienia się w ulicę.', x: 212, y: 214, mission: 'dawn', scene: 'dawn-choice', districtKey: 'srodmiescie', map: { id: 'bulwary', label: 'Bulwary Wiślane', precision: 'approx' } },
     ],
   },
   missions: {
@@ -134,6 +140,10 @@ export function validateWorld(data = world) {
   const errors = [];
   const evidenceFlags=new Set((data.evidence||[]).map(item=>item.flag));
   for(const item of data.deductions||[]) for(const flag of item.requires||[]) if(!evidenceFlags.has(flag)) errors.push(`${item.id}: unknown evidence ${flag}`);
+  const score = data.score || {};
+  for (const file of [score.calm, score.tense].filter(Boolean)) {
+    if (!/^[a-z0-9-]+\.mp3$/.test(file)) errors.push(`score: unexpected file name ${file}`);
+  }
   const sound = data.soundscape || {};
   for (const file of [sound.base, sound.tensionCue, sound.inspectCue, ...Object.values(sound.byMission || {})].filter(Boolean)) {
     if (!/^[a-z0-9-]+\.wav$/.test(file)) errors.push(`soundscape: unexpected file name ${file}`);
@@ -144,6 +154,7 @@ export function validateWorld(data = world) {
     const mission = data.missions[place.mission];
     if (!mission) errors.push(`atlas ${place.id}: unknown mission ${place.mission}`);
     else if (!mission.scenes.some(scene => scene.id === place.scene)) errors.push(`atlas ${place.id}: unknown scene ${place.scene}`);
+    if (place.map && (!place.map.id || !place.map.label)) errors.push(`atlas ${place.id}: city link needs an id and a label`);
   }
   for (const [id, mission] of Object.entries(data.missions)) {
     if (!mission.title || !mission.scenes?.length) errors.push(`${id}: missing title/scenes`);

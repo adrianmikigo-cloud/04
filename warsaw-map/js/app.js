@@ -716,6 +716,11 @@
       }
     });
 
+    /* Deep link z innych modułów (FIVE VOICES, CITY REBORN):
+       warsaw-map/?place=<id> albo #<id> otwiera kartę miejsca od razu. */
+    const deepLink = new URLSearchParams(location.search).get("place") || location.hash.replace(/^#/, "");
+    if (deepLink && WM.store.byId(deepLink)) openLocation(deepLink);
+
     if (!state.selected) {
       const d = $("#detail");
       d.innerHTML = '<div class="detail-empty"><div><div class="g">◈</div>' +

@@ -29,11 +29,25 @@ export function normalizeCatalog(payload) {
   return { plates, note: payload?.note || '', generated: payload?.generated || '' };
 }
 
-// The story is set in Warsaw, so the first Warsaw plate is the one to show;
-// any other published city is still a valid fallback for the archive panel.
-export function pickPlate(plates, city = 'warsaw') {
-  return plates.find(plate => plate.city === city) || plates[0] || null;
+// Pick the most specific plate the catalog actually has, and say why:
+//   district — a plate for this exact district of the story city,
+//   city     — the city archive (location still unconfirmed),
+//   archive  — another published plate, shown as the general archive.
+export function pickPlate(plates, { city = 'warsaw', district = '' } = {}) {
+  if (!plates || !plates.length) return { plate: null, matched: 'none' };
+  const districtPlate = district ? plates.find(plate => plate.city === city && plate.district === district) : null;
+  if (districtPlate) return { plate: districtPlate, matched: 'district' };
+  const cityPlate = plates.find(plate => plate.city === city);
+  if (cityPlate) return { plate: cityPlate, matched: 'city' };
+  return { plate: plates[0], matched: 'archive' };
 }
+
+export const MATCH_LABEL = {
+  district: 'płyta dzielnicy',
+  city: 'archiwum miasta',
+  archive: 'archiwum ogólne',
+  none: '',
+};
 
 export function variantOf(plate, key) {
   if (!plate) return null;

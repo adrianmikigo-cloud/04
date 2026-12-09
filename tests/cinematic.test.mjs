@@ -15,7 +15,8 @@ import { AudioEngine } from '../cinematic/js/engines/audio-engine.js';
 import { getSituation, getStoryboard, getAtlasPlaces, phaseFor, parseLocation, titleCase, tensionFor, PHASES } from '../cinematic/js/engines/situation-engine.js';
 import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/reveal-engine.js';
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
-import { normalizeCatalog, pickPlate, variantOf, plateCaption, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
+import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
+import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -361,7 +362,9 @@ test('the published CITY REBORN catalog drives the bridge panel', () => {
   const raw = JSON.parse(fs.readFileSync('city-reborn/data/catalog.json', 'utf8'));
   const catalog = normalizeCatalog(raw);
   assert.equal(catalog.plates.length, 1);
-  const plate = pickPlate(catalog.plates, world.atlas.city);
+  const picked = pickPlate(catalog.plates, { city: world.atlas.city });
+  const plate = picked.plate;
+  assert.equal(picked.matched, 'city');
   assert.equal(plate.id, 'warsaw-1945-street-01');
   assert.equal(plate.city, 'warsaw');
   assert.equal(plate.cityLabel, 'Warszawa');
@@ -380,7 +383,8 @@ test('the published CITY REBORN catalog drives the bridge panel', () => {
 test('an empty or broken catalog hides the bridge instead of inventing a plate', () => {
   const empty = normalizeCatalog({ plates: [] });
   assert.equal(empty.plates.length, 0);
-  assert.equal(pickPlate(empty.plates, 'warsaw'), null);
+  assert.equal(pickPlate(empty.plates, { city: 'warsaw' }).plate, null);
+  assert.equal(pickPlate(empty.plates, { city: 'warsaw' }).matched, 'none');
   const broken = normalizeCatalog({ plates: [{ id: 'x', source: '', variants: [{ key: 'historical', status: 'ready', file: 'a.png' }] }] });
   assert.equal(broken.plates.length, 0, 'a plate without a source is dropped');
   const pending = normalizeCatalog({ plates: [{ id: 'y', source: 'a.png', variants: [{ key: 'historical', status: 'pending', file: 'b.png' }] }] });
@@ -400,4 +404,111 @@ test('the soundscape switch and the bridge panel are wired into the screen', () 
   assert.match(app, /loadBridge\(\)/);
   assert.match(app, /sfx\.pause\(\)/);
   for (const rule of ['.bridge-stage {', '.bridge-mode {', '.bridge-after {', '.bridge-slider {']) assert.ok(css.includes(rule), `missing style ${rule}`);
+});
+
+// ── Dynamic score ──────────────────────────────────────────────────────────
+
+function fakeAudio(src) {
+  return { src, paused: true, volume: 0, loop: false, preload: '', plays: 0, play() { this.paused = false; this.plays += 1; return Promise.resolve(); }, pause() { this.paused = true; } };
+}
+
+test('the score file names are real and both stems exist in the studio audio folder', () => {
+  const score = world.score;
+  assert.ok(score.calm && score.tense && score.volume > 0);
+  for (const file of [score.calm, score.tense]) assert.ok(fs.existsSync(path.join('story-studio/assets/audio', file)), `missing music ${file}`);
+  assert.ok(score.volume < (world.soundscape?.volume ?? 0.16) + 0.001, 'the score sits under the ambience');
+});
+
+test('the mix follows the tension step and falls silent at the ending card', () => {
+  const state = createInitialState();
+  const levels = [1, 2, 3, 4, 5].map(level => resolveScore(world, state, { tension: { level } }));
+  assert.deepEqual(levels.map(mix => mix.level), [1, 2, 3, 4, 5]);
+  assert.deepEqual([levels[0].calm, levels[0].tense], [1, 0]);
+  assert.deepEqual([levels[2].calm, levels[2].tense], [0.5, 0.5], 'the middle is a real blend');
+  assert.deepEqual([levels[4].calm, levels[4].tense], [0, 1]);
+  for (const mix of levels) assert.deepEqual([mix.calm, mix.tense], [SCORE_MIX[mix.level].calm, SCORE_MIX[mix.level].tense]);
+  const finished = resolveScore(world, { ...state, flags: { story_complete: true } }, { tension: { level: 5 } });
+  assert.equal(finished.finished, true);
+  assert.deepEqual([finished.calm, finished.tense], [0, 0], 'the score leaves before the credits');
+  assert.equal(resolveScore(world, state, null).level, 1, 'a missing situation falls back to the calm opening');
+});
+
+test('the two stems crossfade by steps, duck under narration and stop when disabled', () => {
+  const made = [];
+  const engine = new ScoreEngine({ createAudio: src => { const audio = fakeAudio(src); made.push(audio); return audio; }, volume: 0.12, stepSize: 0.02 });
+  const stem = name => made.find(audio => audio.src === name);
+
+  engine.setEnabled(true);
+  engine.play({ calm: 1, tense: 0 });
+  const calm = stem('calm');
+  assert.equal(calm.paused, false, 'the calm stem starts');
+  assert.equal(engine.tracks.size, 1, 'the silent stem is not created');
+  for (let step = 0; step < 10; step += 1) engine.tick();
+  assert.ok(Math.abs(calm.volume - 0.12) < 0.001, `calm volume ${calm.volume}`);
+
+  engine.play({ calm: 0.5, tense: 0.5 });
+  for (let step = 0; step < 20; step += 1) engine.tick();
+  const tense = stem('tense');
+  assert.equal(tense.paused, false, 'the tension stem joins the blend');
+  assert.ok(Math.abs(calm.volume - 0.06) < 0.005 && Math.abs(tense.volume - 0.06) < 0.005, `mix ${calm.volume}/${tense.volume}`);
+
+  assert.equal(engine.duck(true), true);
+  for (let step = 0; step < 20; step += 1) engine.tick();
+  assert.ok(calm.volume <= 0.12 * NARRATION_MIX + 0.005 && calm.volume > 0.02, `narration mix ${calm.volume}`);
+  assert.equal(engine.duck(true), false, 'ducking twice is a no-op');
+  engine.duck(false);
+  for (let step = 0; step < 20; step += 1) engine.tick();
+  assert.ok(calm.volume >= 0.05, 'the mix returns after the narration stops');
+
+  engine.play({ calm: 0, tense: 0 });
+  for (let step = 0; step < 30; step += 1) engine.tick();
+  assert.equal(calm.volume, 0);
+  assert.equal(calm.paused, true, 'silent stems stop instead of burning CPU');
+
+  engine.setEnabled(false);
+  assert.equal(tense.paused, true);
+  assert.equal(engine.play({ calm: 1, tense: 1 }), undefined);
+  assert.equal(engine.tracks.size, 2, 'a disabled engine never creates new audio');
+});
+
+// ── The two maps and the archive are connected ────────────────────────────
+
+test('every story place points at a real place in WARSAW MAP, without drift', () => {
+  const city = JSON.parse(fs.readFileSync('warsaw-map/data/locations.json', 'utf8'));
+  const catalog = JSON.parse(fs.readFileSync('city-reborn/data/catalog.json', 'utf8'));
+  const byId = new Map((city.locations || city).map(place => [place.id, place]));
+  // The city data marks fiction places with a suffix; the game shows the marker
+  // through `precision` instead, so compare the names without it.
+  const bareName = name => String(name).replace(/\s*\(fikcja\)$/i, '');
+  const names = new Set();
+  for (const place of world.atlas.places) {
+    assert.ok(place.map?.id, `${place.id}: no city link`);
+    const real = byId.get(place.map.id);
+    assert.ok(real, `${place.id}: ${place.map.id} does not exist in WARSAW MAP`);
+    assert.equal(place.map.label, bareName(real.name_pl), `${place.id}: label drifted from the city data`);
+    assert.equal(place.map.precision, real.precision, `${place.id}: precision drifted`);
+    assert.ok(catalog.districts[place.districtKey], `${place.id}: unknown district ${place.districtKey}`);
+    names.add(place.map.id);
+  }
+  assert.equal(names.size, world.atlas.places.length, 'each story place uses its own city anchor');
+});
+
+test('the bridge prefers a district plate, then the city archive, then anything published', () => {
+  const plate = (id, city, district) => ({ id, city, district, source: 'x', variants: [{ key: 'historical' }] });
+  const plates = [plate('w-other', 'warsaw', 'wola'), plate('p-praga', 'praga', 'praga'), plate('w-srod', 'warsaw', 'srodmiescie')];
+  assert.deepEqual(pickPlate(plates, { city: 'warsaw', district: 'srodmiescie' }), { plate: plates[2], matched: 'district' });
+  assert.equal(pickPlate(plates, { city: 'warsaw', district: 'stare-miasto' }).matched, 'city', 'no district plate falls back to the city');
+  assert.equal(pickPlate([plate('p-only', 'praga', 'praga')], { city: 'warsaw' }).matched, 'archive');
+  assert.equal(pickPlate([], { city: 'warsaw' }).matched, 'none');
+  assert.equal(MATCH_LABEL.district, 'płyta dzielnicy');
+});
+
+test('WARSAW MAP accepts a deep link to a place from the game atlas', () => {
+  const app = fs.readFileSync('warsaw-map/js/app.js', 'utf8');
+  assert.match(app, /URLSearchParams\(location\.search\)\.get\("place"\)/, 'the map must read ?place=');
+  assert.match(app, /WM\.store\.byId\(deepLink\)/, 'the id must be validated before opening');
+  assert.match(app, /openLocation\(deepLink\)/, 'the card must open');
+  assert.match(app, /WM\.ui = \{/, 'the UI API must stay exposed');
+  const game = fs.readFileSync('cinematic/js/app.js', 'utf8');
+  assert.match(game, /\.\.\/warsaw-map\/\?place=/, 'the game must link into the map');
 });

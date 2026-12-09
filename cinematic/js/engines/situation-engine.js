@@ -117,6 +117,8 @@ export function getAtlasPlaces(world, state) {
       y: place.y,
       missionId: place.mission,
       missionTitle: mission.title,
+      map: place.map || null,
+      districtKey: place.districtKey || '',
       sceneId: place.scene,
       image: mission.scenes[sceneIndex]?.image || '',
       locked: !unlocked && place.mission !== state.missionId,
