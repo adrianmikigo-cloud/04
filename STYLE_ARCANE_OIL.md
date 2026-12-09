@@ -1,6 +1,6 @@
 # ARCANE OIL — zablokowany styl domu (`STYLE_ARCANE_OIL.md`)
 
-**Status:** obowiązujący od 2026-12-09 · **ID:** `style-11-arcane-oil` · **Workflow:** W-06
+**Status:** obowiązujący od 2026-12-09 · **ID:** `style-11-arcane-oil` · **Workflow:** W-06 (styl) + W-07 (keyframe do Full HD)
 **Wzorzec:** [`assets/img/styles/style-11-arcane-oil.png`](assets/img/styles/style-11-arcane-oil.png)
 **Seria źródłowa:** `wallpapers_arcane_oil/` (12 kompozycji 3840×2160 + prompty)
 
@@ -123,4 +123,4 @@ Generator: `python3 tools/style_lock.py --prompt <typ>` wypisuje gotowy blok raz
 
 **Powiązania:** [`WALLPAPER_WORKFLOW.md`](WALLPAPER_WORKFLOW.md) (W-03) · [`WORKFLOW.md`](WORKFLOW.md) (W-01) ·
 [`ANIMATION_WORKFLOW.md`](ANIMATION_WORKFLOW.md) (W-02) · [`SCENARIO_SCENE_WORKFLOW.md`](SCENARIO_SCENE_WORKFLOW.md) (W-04) ·
-[`cinematic/README.md`](cinematic/README.md) (W-05) · [`WORKFLOW_REGISTRY.md`](WORKFLOW_REGISTRY.md) (rejestr)
+[`cinematic/README.md`](cinematic/README.md) (W-05) · [`KEYFRAME_WORKFLOW.md`](KEYFRAME_WORKFLOW.md) (W-07) · [`WORKFLOW_REGISTRY.md`](WORKFLOW_REGISTRY.md) (rejestr)

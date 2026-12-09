@@ -1156,9 +1156,9 @@
       "title_pl": "Drzwi w piwnicy",
       "note": "Episode 8, 'The Basement Door' — Wola tenement basement at night. Tomasz holds his lamp to a bricked-up passage whose seam shows in the plaster, an old enamel street sign above it; a pipe drips into a bucket while Mila watches.",
       "note_pl": "Odcinek 8, „Drzwi w piwnicy” — piwnica kamienicy na Woli, noc. Tomasz oświetla latarnią zamurowane przejście, którego szew widać w tynku, a nad nim starą emaliowaną tablicę z nazwą ulicy; z rury kapie woda do wiadra, a Mila patrzy.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-92-the-basement-door.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-92-the-basement-door.webp",
+      "png": "assets/img/keyframes/keyframe-92-the-basement-door.png",
+      "hasMaster": true
     },
     {
       "n": 106,
@@ -1167,9 +1167,9 @@
       "title_pl": "Taśma i motornicza",
       "note": "Episode 11, 'The Tape and the Driver' — full-screen map shot. A glowing amber tram route loops across the Warsaw network map; one stop is circled in red with an X and the line after it fades to dashes — a stop closed thirty years ago that the night tape still announces.",
       "note_pl": "Odcinek 11, „Taśma i motornicza” — ujęcie mapy na cały ekran. Świecąca bursztynowa trasa tramwajowa zatacza łuk na mapie sieci Warszawy; jeden przystanek zakreślony na czerwono z X, a linia za nim znika w kreski — przystanek zamknięty trzydzieści lat temu, który taśma z nocnego tramwaju wciąż ogłasza.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-106-the-closed-stop.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-106-the-closed-stop.webp",
+      "png": "assets/img/keyframes/keyframe-106-the-closed-stop.png",
+      "hasMaster": true
     },
     {
       "n": 107,
@@ -1178,9 +1178,9 @@
       "title_pl": "Kopia urzędniczki",
       "note": "Episode 11, 'The Clerk's Copy' — full-screen map shot. Two overlapping Warsaw map sheets, the top one a pale photocopy misaligned over the original, red stamp circle blank in the corner, one corner curling up as if about to leave the archive building.",
       "note_pl": "Odcinek 11, „Kopia urzędniczki” — ujęcie mapy na cały ekran. Dwie nachodzące na siebie karty mapy Warszawy, wierzchnia blada kserokopia przesunięta względem oryginału, puste czerwone kółko pieczątki w rogu i podwinięty róg, jakby arkusz miał opuścić budynek archiwum.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-107-the-copy-that-leaves.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-107-the-copy-that-leaves.webp",
+      "png": "assets/img/keyframes/keyframe-107-the-copy-that-leaves.png",
+      "hasMaster": true
     },
     {
       "n": 108,
@@ -1189,9 +1189,9 @@
       "title_pl": "Dach o świcie",
       "note": "Episode 12, 'Rooftop at Dawn' — full-screen map shot. A Praga rooftops plan at dawn: roof rectangles in warm amber light, streets still in blue shadow, and one clean blank page corner with a curled edge — the page nobody is ready to close.",
       "note_pl": "Odcinek 12, „Dach o świcie” — ujęcie mapy na cały ekran. Plan dachów Pragi o świcie: prostokąty dachów w ciepłym bursztynowym świetle, ulice jeszcze w niebieskim cieniu i jeden czysty, pusty róg strony z podwiniętym brzegiem — strona, której nikt nie jest gotowy zamknąć.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-108-the-rooftops-at-dawn.webp",
+      "png": "assets/img/keyframes/keyframe-108-the-rooftops-at-dawn.png",
+      "hasMaster": true
     },
     {
       "n": 109,
@@ -1200,9 +1200,9 @@
       "title_pl": "Most o świcie",
       "note": "Episode 12, 'The Bridge at Dawn' — full-screen map shot. A bridge drawn in double ink lines spans the Vistula in dawn glow, but its far end stops mid-river and dissolves into blank paper and sparks — the far bank is no longer on Zosia's map.",
       "note_pl": "Odcinek 12, „Most o świcie” — ujęcie mapy na cały ekran. Most rysowany podwójnymi tuszowymi liniami przekracza Wisłę w poświacie świtu, ale jego daleki koniec urywa się w połowie rzeki i znika w pustym papierze i iskrach — dalekiego brzegu nie ma już na mapie Zosi.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-109-the-bridge-at-dawn.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-109-the-bridge-at-dawn.webp",
+      "png": "assets/img/keyframes/keyframe-109-the-bridge-at-dawn.png",
+      "hasMaster": true
     },
     {
       "n": 110,
@@ -1211,9 +1211,9 @@
       "title_pl": "Bieżnia o szóstej",
       "note": "Episode 12, 'The Track at Six' — full-screen map shot. An athletics track oval in red-brown lanes sits in one corner of the Warsaw map, one lane glowing amber in the dawn, the streets around still in quiet shadow at 6 a.m.",
       "note_pl": "Odcinek 12, „Bieżnia o szóstej” — ujęcie mapy na cały ekran. Bieżnia lekkoatletyczna jako czerwono-brązowy owal w rogu mapy Warszawy, jeden tor świeci bursztynowo o świcie, a okoliczne ulice wciąż tkwią w cichym cieniu o godzinie szóstej rano.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-110-the-track-at-six.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-110-the-track-at-six.webp",
+      "png": "assets/img/keyframes/keyframe-110-the-track-at-six.png",
+      "hasMaster": true
     },
     {
       "n": 111,
@@ -1222,9 +1222,9 @@
       "title_pl": "Objazd",
       "note": "Episode 12, 'The Detour' — full-screen map shot. Glowing teal-blue pre-war pipe lines run beneath the ink streets of Warsaw along the oldest courses, and a dashed amber detour bends around a blank erased street where water still flows under the city.",
       "note_pl": "Odcinek 12, „Objazd” — ujęcie mapy na cały ekran. Świecące morskie linie rur przedwojennych biegną pod tuszowymi ulicami Warszawy najstarszymi przebiegami, a kreskowany bursztynowy objazd omija pustą wymazaną ulicę, pod którą woda wciąż płynie pod miastem.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-111-the-detour.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-111-the-detour.webp",
+      "png": "assets/img/keyframes/keyframe-111-the-detour.png",
+      "hasMaster": true
     },
     {
       "n": 112,
@@ -1233,9 +1233,9 @@
       "title_pl": "Taras",
       "note": "Episode 12, 'The Terrace' — full-screen map shot, the season's last frame. The whole Warsaw street grid lit like a net of tiny warm lights from above — the city looks whole, except a few dark missing quarters stay unlit.",
       "note_pl": "Odcinek 12, „Taras” — ujęcie mapy na cały ekran, ostatni kadr sezonu. Cała siatka ulic Warszawy oświetlona jak sieć drobnych ciepłych świateł widziana z góry — miasto wygląda na całe, poza kilkoma ciemnymi brakującymi kwartałami, które zostają nieoświetlone.",
-      "webp": "assets/img-webp/media/keyframes/keyframe-112-the-terrace-map.webp",
-      "png": null,
-      "hasMaster": false
+      "webp": "assets/img-webp/keyframes/keyframe-112-the-terrace-map.webp",
+      "png": "assets/img/keyframes/keyframe-112-the-terrace-map.png",
+      "hasMaster": true
     }
   ]
 }

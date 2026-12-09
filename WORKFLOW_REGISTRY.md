@@ -16,6 +16,7 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | W-04 | Generowanie ujec ze scenariusza | [`SCENARIO_SCENE_WORKFLOW.md`](SCENARIO_SCENE_WORKFLOW.md) | aktywny | Ujęcia scen z `SCENARIUSZ.md`/`SCENARIO.md` w identitety WARSAW FIVE (cinematic digital realism), rejestr w `project.json`, manifest, biblioteka `#library` i katalog, deploy Pages. |
 | W-05 | Gra filmowa FIVE VOICES — produkcja i publikacja | [`cinematic/README.md`](cinematic/README.md) | aktywny | Scenariusz i graf misji w `cinematic/js/data.js`, silniki (`story`, `mission`, `evidence`, `save`, `audio`), walidacja grafu i testy `node --test tests/cinematic.test.mjs`, publikacja pod `/04/cinematic/` (Pages). Nazwa marki i adres: [`PROJECTS.md`](PROJECTS.md). |
 | W-06 | **ARCANE OIL — zablokowany styl domu** | [`STYLE_ARCANE_OIL.md`](STYLE_ARCANE_OIL.md) | aktywny | Jeden kanoniczny styl dla **wszystkich** grafik: postacie, wallpapery, keyframe'y, lokacje, tła, rekwizyty, plakaty. Paleta (amber/teal/ink), kanoniczny blok promptu, przepisy per typ, pipeline upscale + logo, QC palety (`style_lock --audit`). Wzorzec: `assets/img/styles/style-11-arcane-oil.png`, lock w `project.json#styleLock`. |
+| W-07 | **Keyframe w Arcane Oil do Full HD** | [`KEYFRAME_WORKFLOW.md`](KEYFRAME_WORKFLOW.md) | aktywny | Ścieżka kadru: prompt wg W-06 → generacja 1376×768 → **1920×1080** (crop 16:9 + Lanczos + UnsharpMask) → pochodne WebP 1400/720 → QC palety ≥ 12% → `shots.json` → siatka kontrolna → Pages. Definicja ukończenia partii w §7. |
 
 ---
 
@@ -45,6 +46,14 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | # | Data | Efekt / seria | Zakres | Wynik |
 |---|---|---|---|---|
 | 1 | 2026-12-09 | Wzorzec stylu `style-11-arcane-oil` + kanon promptu + paleta | 1 plansza 1376×768 wzorcowa | `STYLE_ARCANE_OIL.md`, `project.json#styleLock`, `tools/style_lock.py`, audyt palety 267 plików (69 w stylu / 198 do przegenerowania) |
+
+### W-07 — Keyframe w Arcane Oil do Full HD
+
+| # | Data | Partia | Liczba | Wynik |
+|---|---|---|---|---|
+| 1 | 2026-12-09 | Mapy odc. 11–12 (`keyframe-106…112`) + `92` | 6 nowych + 1 podniesiony | 7 × 1920×1080, pochodne WebP, QC: 106 = 13,9%, 109 = 14,3%, 111 = 13,0%; siatka kontrolna `assets/media/boards/keyframes-arcane-oil-fullhd.png` |
+
+**Stan aktualny (W-07):** 8 kadrów Full HD, 104 kadry 1600×672 czekają na podniesienie. Naprawiono też 8 wpisów `project.json` wskazujących `media/keyframes/` zamiast `keyframes/` (przez co `shots.json` raportował brak masterów).
 
 **Stan aktualny (W-06):** styl zablokowany i obowiązkowy. Nowa grafika bez przejścia `python3 tools/style_lock.py --audit` nie wchodzi do repo. Reguła domu: ambra + teal ≥ 12% próbek palety.
 
@@ -132,5 +141,7 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 | S-28 | Indeks multimediów galerii | skanuje istniejące zasoby repo (kadry, sceny, zdjęcia lokacji, portrety, plakaty, klipy Flow, loga, rekonstrukcje) i generuje `warsaw-map/data/media.json` + miniatury WebP; `--check` pilnuje aktualności w CI | `python3 tools/build_warsaw_media.py` |
 
 | S-29 | **Lock stylu ARCANE OIL** | jedno źródło prawdy o wyglądzie: wypisuje typy grafik i paletę, generuje kanoniczny blok promptu dla typu (postać/wallpaper/keyframe/lokacja/rekwizyt/plakat), audytuje paletę gotowych PNG (ambra+teal ≥ 12%) i sprawdza kompletność locka (`--status`) | `python3 tools/style_lock.py --prompt keyframe` · `--audit` · `--status` |
+
+| S-30 | **Keyframe → Full HD** | crop 16:9 + Lanczos do 1920×1080 + UnsharpMask, pochodne WebP/miniatury, QC palety Arcane Oil (ambra+teal ≥ 12%) i siatka kontrolna partii; `check` pokazuje rozmiar i wynik stylu każdego kadru | `python3 tools/keyframe_fullhd.py render` · `check` |
 
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.
