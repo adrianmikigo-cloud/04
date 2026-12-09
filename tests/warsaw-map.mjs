@@ -240,6 +240,18 @@ q("#sharedRouteDismiss").click(); q("#customRouteClear").click();
 q("#customRouteClose").click();
 ok(q("#customRoute").hidden && d.activeElement === q("#customRouteOpen"), "zamknięcie przywraca fokus");
 
+/* Audyt nowych miejsc: źródła i orientacyjna dokładność. */
+const auditedIds = ["las-bielanski", "brodno-park", "akademia-sztuki-wojennej", "stacja-falenica", "park-czechowicki", "fort-bema", "most-sklodowskiej-curie", "filtry-lindleya", "wesola-stacja"];
+ok(auditedIds.every(id => w.WM.store.byId(id).precision === "approx" && w.WM.store.byId(id).sources.every(s => s.startsWith("https://"))), "9 sprawdzonych miejsc ma linki i orientacyjną precyzję");
+ok(Math.abs(w.WM.store.byId("stacja-falenica").lat - 52.1620569) < 0.000001, "współrzędne Falenicy według PKP PLK");
+w.WM.ui.openLocation("stacja-falenica", { focus: false });
+ok(qa("#detail a[target='_blank'][rel='noopener noreferrer']").length >= 2, "źródła miejsc jako bezpieczne linki");
+const place = w.WM.store.byId("stacja-falenica"), oldSources = place.sources;
+place.sources = ['javascript:alert(1)', '<script>bad</script>'];
+w.WM.ui.openLocation("stacja-falenica", { focus: false });
+ok(!q('#detail a[href^="javascript:"]') && !q('#detail script'), "niebezpieczne źródła nie są wykonywane");
+place.sources = oldSources;
+
 /* 8 układów i 8 motywów */
 let layoutsOk = true;
 for (const id of ["atlas", "explorer", "dashboard", "magazine", "portfolio", "immersive", "control", "map-full"]) {
