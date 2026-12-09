@@ -14,13 +14,13 @@ import { getSituation, getStoryboard, getAtlasPlaces } from './engines/situation
 import { Reveal } from './engines/reveal-engine.js?v=1';
 import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
-import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, CITY_SOURCE } from './engines/city-engine.js?v=1';
+import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from './engines/city-engine.js?v=2';
 import { buildCredits, endingLine } from './engines/credits-engine.js?v=1';
 import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, readCollection, serializeSave, parseSave } from './engines/endings-engine.js?v=1';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -48,7 +48,8 @@ const PRECISION_LABEL = { exact: 'dokładne', approx: 'rejon', fiction: 'fikcja'
 function cityAnchor(place) {
   if (!place?.map?.id) return '';
   return `<span>W atlasie miasta</span> <b>${place.map.label}</b> <small>${PRECISION_LABEL[place.map.precision] || place.map.precision}</small>`
-    + `<a href="../warsaw-map/?place=${encodeURIComponent(place.map.id)}" target="_blank" rel="noopener">Otwórz w WARSAW MAP ↗</a>`;
+    + `<a href="../warsaw-map/?place=${encodeURIComponent(place.map.id)}" target="_blank" rel="noopener">Otwórz w WARSAW MAP ↗</a>`
+    + `<a class="atlas-real-gallery" href="${galleryHref(place.map.id)}" target="_blank" rel="noopener">Galeria mediów ↗</a>`;
 }
 
 const sfxEnabled = () => engine.state.preferences.sfx !== false;
@@ -107,6 +108,7 @@ function renderCityShot(place) {
   const coords = coordinates(entry);
   el.atlasCityShotMeta.textContent = `Archiwum miasta · ${entry.district}`;
   el.atlasCityShotCaption.textContent = `${photoCaption(entry)}${coords ? ` · ${coords}` : ''}`;
+  el.atlasCityShotGallery.href = galleryHref(entry.id);
 }
 function renderSceneArchive(scene) {
   const place = getAtlasPlaces(world, engine.state).find(item => item.sceneId === scene?.id);
@@ -119,6 +121,7 @@ function renderSceneArchive(scene) {
   const coords = coordinates(entry);
   el.sceneArchiveCaption.textContent = `${entry.name}${coords ? ` · ${coords}` : ''} — kadr dokumentalny, nie scena gry`;
   el.sceneArchiveLink.href = cityHref(entry.id);
+  el.sceneArchiveGallery.href = galleryHref(entry.id);
 }
 function syncChapterCard(mission) {
   // Missions are keyed by id in `world.missions`, so the state holds the key.

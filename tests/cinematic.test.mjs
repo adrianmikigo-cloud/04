@@ -17,7 +17,7 @@ import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/re
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
 import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
-import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
+import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
 import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
 import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
 
@@ -547,6 +547,7 @@ test('a story place gets a city photograph only when the archive holds one', () 
   assert.equal(coordinates(places[1]), '');
   assert.equal(cityPlace(places, 'b').name, 'B');
   assert.equal(cityHref('pokoj-map'), '../warsaw-map/?place=pokoj-map');
+  assert.equal(galleryHref('pokoj-map'), '../warsaw-map/gallery.html#loc=pokoj-map');
 });
 
 test('every story anchor that has a city photograph points at a real file', () => {
@@ -582,6 +583,7 @@ test('the archive photograph is credited as the archive, never as the scene', ()
   assert.match(app, /kadr dokumentalny, nie scena gry/, 'the caption must admit the frame is documentary');
   assert.match(app, /city-engine\.js/, 'the photograph must come from the shared engine');
   assert.match(app, /item\.sceneId === scene\?\.id/, 'the scene is joined through the atlas place');
+  assert.match(app, /galleryHref\(entry\.id\)/, 'the photograph can hand the player to the city gallery');
   // The clue notice keeps its own node: the slider engine may write its errors.
   assert.match(app, /status: el\.mediaNotice/, 'media errors must not overwrite the clue card');
 });

@@ -118,6 +118,9 @@ try {
   check('the caption admits the frame is documentary', text('sceneArchiveCaption').includes('kadr dokumentalny, nie scena gry'), text('sceneArchiveCaption'));
   check('the archive strip links to the city card', document.getElementById('sceneArchiveLink').getAttribute('href').includes('warsaw-map/?place=metro-centrum'), document.getElementById('sceneArchiveLink').getAttribute('href'));
   check('the archive link opens in a new tab', document.getElementById('sceneArchiveLink').getAttribute('target') === '_blank');
+  const galleryLink = document.getElementById('sceneArchiveGallery');
+  check('the archive strip links to the city gallery', galleryLink.getAttribute('href').includes('warsaw-map/gallery.html#loc=metro-centrum'), galleryLink.getAttribute('href'));
+  check('the gallery link opens in a new tab', galleryLink.getAttribute('target') === '_blank');
 
   // ── the clue card borrows a photograph as well ────────────────────────────
   check('the scene offers a clue to inspect', document.getElementById('inspectButton').hidden === false);
@@ -158,6 +161,7 @@ try {
   check('the card gives place, district and coordinates', text('atlasCityShotCaption').includes('Stacja metra Centrum') && text('atlasCityShotCaption').includes('52.'), text('atlasCityShotCaption'));
 
   click(document.querySelector('.board-frame.is-active'));
+  check('the atlas photograph links to the city gallery', document.getElementById('atlasCityShotGallery').getAttribute('href').includes('gallery.html#loc=metro-centrum'), document.getElementById('atlasCityShotGallery').getAttribute('href'));
   check('a storyboard frame drops the place photograph', document.getElementById('atlasCityShot').hidden === true);
   click(document.querySelectorAll('.atlas-place')[2]);
   check('clicking a place swaps the frame card', text('atlasFrameMeta').includes('MIEJSCE'), text('atlasFrameMeta'));
@@ -168,6 +172,11 @@ try {
   check('the city link opens in a new tab', sceneAnchor.getAttribute('target') === '_blank');
   check('the city anchor states its precision', text('atlasNow').includes('rejon'), text('atlasNow').slice(-60));
   check('the city link is labelled as an anchor, not the scene', text('atlasNow').includes('W atlasie miasta'));
+  check('the situation card offers the city gallery too', text('atlasNow').includes('Galeria mediów'), text('atlasNow').slice(-80));
+
+  click(document.querySelectorAll('.atlas-place')[1]); // Most — no archive photograph
+  const mostCard = document.getElementById('atlasCityShot');
+  check('a place without a photograph still reaches the gallery', mostCard.hidden === true && document.querySelector('#atlasFrameCity a[href*="gallery.html#loc=most-slasko-dabrowski"]') !== null);
 
   click(document.querySelectorAll('.atlas-place')[3]); // Zajezdnia
   const placeAnchor = document.querySelector('#atlasFrameCity a');
