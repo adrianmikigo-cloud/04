@@ -15,7 +15,9 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | W-03 | Generowanie wallpaper Arcane / Fortiche | [`WALLPAPER_WORKFLOW.md`](WALLPAPER_WORKFLOW.md) | aktywny | Połączenie charactery × scenerie w stylu Arcane/Fortiche, nowe efekty atmosferyczne, upscale 1920px, logo, web-JPEG, galeria `wallpaper.html`, deploy Pages. |
 | W-04 | Generowanie ujec ze scenariusza | [`SCENARIO_SCENE_WORKFLOW.md`](SCENARIO_SCENE_WORKFLOW.md) | aktywny | Ujęcia scen z `SCENARIUSZ.md`/`SCENARIO.md` w identitety WARSAW FIVE (cinematic digital realism), rejestr w `project.json`, manifest, biblioteka `#library` i katalog, deploy Pages. |
 | W-05 | Gra filmowa FIVE VOICES — produkcja i publikacja | [`cinematic/README.md`](cinematic/README.md) | aktywny | Scenariusz i graf misji w `cinematic/js/data.js`, silniki (`story`, `mission`, `evidence`, `save`, `audio`), walidacja grafu i testy `node --test tests/cinematic.test.mjs`, publikacja pod `/04/cinematic/` (Pages). Nazwa marki i adres: [`PROJECTS.md`](PROJECTS.md). |
-| W-06 | CITY REBORN — rekonstrukcja z fotografii archiwalnej | [`city-reborn/README.md`](city-reborn/README.md) · plan: [`city-reborn/ROADMAP.md`](city-reborn/ROADMAP.md) | aktywny | `ingest` (zdjęcie + źródło archiwalne) → `generate` (3 warianty, cache, historia) → `publish` (katalog + podglądy WebP + dossier) → `build_city_pages` (strona miasta) → `check_city_reborn` (bramka: hashe, sygnatura dossier, licencje, historia, powiązania z grą) → mostek lokalny. Testy: `node tests/city-reborn.mjs` (59) + `python3 tests/city-reborn-check.py` (17) + `node tests/cinematic-deeplink.mjs` (10). |
+| W-06 | **ARCANE OIL — zablokowany styl domu** | [`STYLE_ARCANE_OIL.md`](STYLE_ARCANE_OIL.md) | aktywny | Jeden kanoniczny styl dla **wszystkich** grafik: postacie, wallpapery, keyframe'y, lokacje, tła, rekwizyty, plakaty. Paleta (amber/teal/ink), kanoniczny blok promptu, przepisy per typ, pipeline upscale + logo, QC palety (`style_lock --audit`). Wzorzec: `assets/img/styles/style-11-arcane-oil.png`, lock w `project.json#styleLock`. |
+| W-07 | **Keyframe w Arcane Oil do Full HD** | [`KEYFRAME_WORKFLOW.md`](KEYFRAME_WORKFLOW.md) | aktywny | Ścieżka kadru: prompt wg W-06 → generacja 1376×768 → **1920×1080** (crop 16:9 + Lanczos + UnsharpMask) → pochodne WebP 1400/720 → QC palety ≥ 12% → `shots.json` → siatka kontrolna → Pages. Definicja ukończenia partii w §7. |
+| W-08 | CITY REBORN — rekonstrukcja z fotografii archiwalnej | [`city-reborn/README.md`](city-reborn/README.md) · plan: [`city-reborn/ROADMAP.md`](city-reborn/ROADMAP.md) | aktywny | `ingest` (zdjęcie + źródło archiwalne) → `generate` (3 warianty, cache, historia) → `publish` (katalog + podglądy WebP + dossier) → `build_city_pages` (strona miasta) → `check_city_reborn` (bramka: hashe, sygnatura dossier, licencje, historia, powiązania z grą) → mostek lokalny. Testy: `node tests/city-reborn.mjs` (59) + `python3 tests/city-reborn-check.py` (24) + `node tests/cinematic-deeplink.mjs` (10). |
 
 ---
 
@@ -40,10 +42,56 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 |---|---|---|---|---|
 | 1 | 2026-12-07 | Bazowe ujęcia scen (Nocny tramwaj, Księga, Archiwum, Pięcioro przeciw panoramie, Pierwszy rysunek, Pod podwórkiem, Pokój map, …) | — | workflow utworzony i zarejestrowany; ujęcia generowane zgodnie z SCENARIUSZ.md |
 
+### W-06 — ARCANE OIL (styl domu)
+
+| # | Data | Efekt / seria | Zakres | Wynik |
+|---|---|---|---|---|
+| 1 | 2026-12-09 | Wzorzec stylu `style-11-arcane-oil` + kanon promptu + paleta | 1 plansza 1376×768 wzorcowa | `STYLE_ARCANE_OIL.md`, `project.json#styleLock`, `tools/style_lock.py`, audyt palety 267 plików (69 w stylu / 198 do przegenerowania) |
+
+### W-07 — Keyframe w Arcane Oil do Full HD
+
+| # | Data | Partia | Liczba | Wynik |
+|---|---|---|---|---|
+| 1 | 2026-12-09 | Mapy odc. 11–12 (`keyframe-106…112`) + `92` | 6 nowych + 1 podniesiony | 7 × 1920×1080, pochodne WebP, QC: 106 = 13,9%, 109 = 14,3%, 111 = 13,0%; siatka kontrolna `assets/media/boards/keyframes-arcane-oil-fullhd.png` |
+
+**Poprawka 2026-12-09:** `shots.json` wskazywał `assets/img-webp/media/keyframes/*.webp` — katalog, którego nie ma (WebP leżą w `assets/img-webp/keyframes/`). Strona `keyframes/` renderowała puste klatki dla 92 i 106–112, a `check_site.py` tego nie widział. Dodano S-31 (`check_shots_media.py`) i kontrolę `kadry webp` w `check_site.py`.
+
+**Stan aktualny (W-07):** 8 kadrów Full HD, 104 kadry 1600×672 czekają na podniesienie. Naprawiono też 8 wpisów `project.json` wskazujących `media/keyframes/` zamiast `keyframes/` (przez co `shots.json` raportował brak masterów).
+
+**Stan aktualny (W-06):** styl zablokowany i obowiązkowy. Nowa grafika bez przejścia `python3 tools/style_lock.py --audit` nie wchodzi do repo. Reguła domu: ambra + teal ≥ 12% próbek palety.
+
+### W-01 — dziennik odtworzony z historii gita
+
+| # | Data | Seria | Liczba | Wynik |
+|---|---|---|---|---|
+| 1 | 2026-12-06 | Keyframes 11–25 + `fit_frame.py` | 15 | `WORKFLOW.md` powstał, kadry w `project.json` |
+| 2 | 2026-12-07 | Keyframes 26–35 (mapa/miasto, akt II/III) | 10 | seria W-01, katalog + biblioteka |
+| 3 | 2026-12-07 | Keyframes 36–45 (postacie, DNA cinema-3d) | 10 | seria W-01 |
+| 4 | 2026-12-07 | Keyframes 46–55 (postacie, Arcane/Fortiche) | 10 | seria W-01, początek stylu malarskiego |
+| 5 | 2026-12-07 | Keyframes 56–65 (postacie, Arcane/Fortiche) | 10 | seria W-01 |
+| 6 | 2026-12-07 | Keyframes 66–75 (postacie, Arcane/Fortiche) | 10 | seria W-01 |
+
+### W-02 — dziennik odtworzony z historii gita
+
+| # | Data | Test | Wynik |
+|---|---|---|---|
+| 1 | 2026-12-06 | Test 01 — Pokój map (28 s, 1080p24) | odtwarzacz + wpis w katalogu |
+| 2 | 2026-12-06 | Test 02 — Stadion Narodowy / Druga mapa (28 s) | score + foley, QC, dokumentacja PL |
+| 3 | 2026-12-06 | Test 04 — Night Tram Four (28 s) | QC + odtwarzacz PL/EN |
+| 4 | 2026-12-06 | Test 05 — Warszawa w świetle (zoom & transitions, 28 s) | showcase przejść |
+| 5 | 2026-12-07 | Test 06 — Keyframe Cinema (zoom, ruchy boczne, tekst odręczny) | domknięcie serii testów |
+
+### W-05 — dziennik odtworzony z historii gita
+
+| # | Data | Etap | Wynik |
+|---|---|---|---|
+| 1 | 2026-12-09 00:52 | Nazwa, marka i wpis rejestrowy FIVE VOICES | `PROJECTS.md` + sekcja A |
+| 2 | 2026-12-09 | Silniki gry (story, mission, evidence, save, audio) + graf misji | `cinematic/js/`, testy `node --test` |
+
+
 **Stan aktualny (W-04):** workflow aktywny, gotowy na serię ujec ze scenariusza. Ujęcia trafiają do `assets/img/scenes/` + `project.json` → biblioteka `#library` i katalog `catalog.html`.
 
-
-### W-06 — CITY REBORN
+### W-08 — CITY REBORN
 
 | # | Data | Etap | Wynik |
 |---|---|---|---|
@@ -52,8 +100,10 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | 3 | 2026-12-09 | Wiarygodność | ścieżka czasu, sortowanie, paczka per miasto, historia wariantów z archiwum poprzednich PNG, bramka `check_city_reborn.py` (8 sekcji) + testy bramki; test e2e 48 → 56 |
 | 4 | 2026-12-09 | Weryfikowalność + most zwrotny | podpis dossier (`signature` = sha256 treści bez podpisu) i `dossierSha256` w katalogu, komenda `verify`, bramka 9 sekcji + `--online` (HEAD do archiwów), link płyta ↔ miejsce w atlasie gry (`storyPlace`), deep-linki `?place=` i `#/plate=`; testy: e2e 59, bramka 17, silniki 59 |
 | 5 | 2026-12-09 | Kontrakt publiczny + warstwa w mapie | `data/index.json` (`city-reborn/index@1`, 1,4 KB), `mapPlace` w rdzeniu, `districtKeys` (wspólny słownik dzielnic), sekcja „Tu było, tu jest rekonstrukcja” w karcie miejsca WARSAW MAP, `media.json` z `locationId`/`plateId` z kontraktu, link „Zobacz na mapie miasta” z płyty (tryb testu `CITY_REBORN_ANCHOR`); bramka 11 sekcji; `publish` idempotentny (dwa uruchomienia = czyste drzewo); testy: bramka 24, e2e 60, warsaw-map +5, galeria +4 |
+| 6 | 2026-12-09 | Most do gry i mapy | deep-link gra ↔ archiwum w obie strony, wspólny słownik dzielnic, karta mapy z sekcją rekonstrukcji i linkiem zwrotnym; e2e 60 |
+| 7 | 2026-12-09 | Strony miejsc + higiena buildu | `warsaw-map/miejsce/<id>/` (47 stron + indeks + sitemap + JSON-LD), idempotentny `build_all` (daty z manifestów, stabilny `generated`, deterministyczne `related`); testy stron 24, test idempotencji |
 
-**Stan aktualny (W-06):** 1 płyta / 3 warianty / 1 miasto; archiwum gotowe na kolekcję,
+**Stan aktualny (W-08):** 1 płyta / 3 warianty / 1 miasto; archiwum gotowe na kolekcję,
 czeka na rekordy archiwalne (Etap 2).
 
 ---
@@ -106,5 +156,15 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 | S-26 | Pre-flight pary pod Flow | sprawdza proporcje, skok jasności/koloru, przepalenia — zanim wyślesz kadry do Veo | `python3 tools/flow_precheck.py A.png B.png` |
 | S-27 | Kontrola aplikacji WARSAW MAP | waliduje kontrakt danych (schema.json), relacje `related`/`locationId`, pliki zdjęć, dzielnice oraz komplet 8 motywów i 8 układów — zatrzymuje deploy przed publikacją pustej mapy | `python3 tools/check_warsaw_map.py` |
 | S-28 | Indeks multimediów galerii | skanuje istniejące zasoby repo (kadry, sceny, zdjęcia lokacji, portrety, plakaty, klipy Flow, loga, rekonstrukcje) i generuje `warsaw-map/data/media.json` + miniatury WebP; `--check` pilnuje aktualności w CI | `python3 tools/build_warsaw_media.py` |
+
+| S-29 | **Lock stylu ARCANE OIL** | jedno źródło prawdy o wyglądzie: wypisuje typy grafik i paletę, generuje kanoniczny blok promptu dla typu (postać/wallpaper/keyframe/lokacja/rekwizyt/plakat), audytuje paletę gotowych PNG (ambra+teal ≥ 12%) i sprawdza kompletność locka (`--status`) | `python3 tools/style_lock.py --prompt keyframe` · `--audit` · `--status` |
+
+| S-30 | **Keyframe → Full HD** | crop 16:9 + Lanczos do 1920×1080 + UnsharpMask, pochodne WebP/miniatury, QC palety Arcane Oil (ambra+teal ≥ 12%) i siatka kontrolna partii; `check` pokazuje rozmiar i wynik stylu każdego kadru | `python3 tools/keyframe_fullhd.py render` · `check` |
+
+| S-31 | **Kadry — kompletność webp** | sprawdza, czy każdy kadr z `shots.json` ma plik, który strona `keyframes/` naprawdę ładuje (webp, nie PNG) i czy `hasMaster` nie kłamie; wykrywa też pliki współdzielone przez kilka kadrów | `python3 tools/check_shots_media.py` |
+
+| S-32 | **Plansze informacyjne Full HD** | generuje serię plansz 1920×1080 z danych repo (git, project.json, rejestr, katalogi): skille, projekty, grafiki, historia, style, wallpapery, pipeline keyframe, workflow, linki — zero ręcznych list | `python3 tools/build_info_boards.py` · `--only 5,7` · `--list` |
+
+| S-33 | **Galeria plansz Full HD** | skanuje `assets/media/boards/`, dokłada tytuł/opis/kategorię i generuje statyczną stronę `plansze.html` (filtry, lightbox, pobieranie PNG); `--check` pilnuje aktualności w CI | `python3 tools/build_plansze_page.py` |
 
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.

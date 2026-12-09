@@ -165,6 +165,15 @@ assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mi
 assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-24-the-cord-is-decorative.png
 assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-25-the-pencil-moves-alone.png
 assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-09-that-is-anteks-handwriting.png
+assets/img/keyframes/keyframe-92-the-basement-door.png
+assets/img/keyframes/keyframe-106-the-closed-stop.png
+assets/img/keyframes/keyframe-107-the-copy-that-leaves.png
+assets/img/keyframes/keyframe-108-the-rooftops-at-dawn.png
+assets/img/keyframes/keyframe-109-the-bridge-at-dawn.png
+assets/img/keyframes/keyframe-110-the-track-at-six.png
+assets/img/keyframes/keyframe-111-the-detour.png
+assets/img/keyframes/keyframe-112-the-terrace-map.png
+assets/img/styles/style-11-arcane-oil.png
 
 # ── CITY REBORN — maintained by tools/city_reborn.py publish ──
 city-reborn/restored/warsaw-1945-street-01/future.png

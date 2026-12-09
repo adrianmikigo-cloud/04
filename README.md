@@ -106,7 +106,8 @@ WARSAW-FIVE/
 │   ├── build_media.py            # regenerates the act multimedia manifest from assets/media/acts/
 │   └── check_assets.mjs          # verifies every image referenced by the data exists
 │
-│   Full index of all 25 tools: WORKFLOW_REGISTRY.md §C ("Rejestr narzędzi")
+│   Full index of all tools: WORKFLOW_REGISTRY.md §C ("Rejestr narzędzi")
+│   House style (locked, W-06): STYLE_ARCANE_OIL.md — every graphic is generated in Arcane Oil
 └── tests/
     └── e2e.mjs                   # jsdom end-to-end test of the published page
 ```

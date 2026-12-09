@@ -26,7 +26,7 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 - **Panel produkcji** (`production.html`) — 112 kadrów KEYFRAME, 29 scen i 5 postaci
   powiązanych z miejscami; filtry (z miejscem / bez miejsca / bez mastera), wyszukiwarka
   i przypisywanie kadru do miejsca zapisywane w nakładce.
-- **Panel administracyjny** (`admin.html`) — edycja 47 miejsc bez backendu: nakładka w
+- **Panel administracyjny** (`admin.html`) — edycja 56 miejsc bez backendu: nakładka w
   `localStorage` (`warsaw-map.edits.v1`) stosowana od razu przez atlas, walidacja tym samym
   kontraktem, cofnięcie zmian, eksport/import JSON i zmiana kolejności miejsc.
 - **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
@@ -58,7 +58,7 @@ warsaw-map/
 ├─ js/store.js             dane, walidacja, wyszukiwanie, preferencje
 ├─ js/map.js               Leaflet: kafelki, fallback, markery, trasy
 ├─ js/app.js               UI: filtry, karta, prezentacja, tour, przełączniki
-├─ data/locations.json     47 miejsc + 12 kategorii
+├─ data/locations.json     56 miejsc + 12 kategorii
 ├─ data/districts.json     18 dzielnic
 ├─ data/routes.json        3 trasy
 ├─ data/schema.json        kontrakt danych (JSON Schema)
@@ -172,10 +172,30 @@ stałą etykietę `AI`.
 
 ## Rozwój
 
-Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): Google Flow (Faza 4).
+W karcie miejsca można przygotować i skopiować szkic promptu Flow / Veo; dla wybranej trasy używany jest opis kamery przystanku, o ile miejsce do niej należy. Generowanie klipu i załączenie obrazu odbywają się ręcznie poza atlasem. Kontekst historyczny na karcie prowadzi do CITY REBORN; obecny podkład nie jest mapą historyczną. Dalsze etapy opisano w [`ARCHITECTURE.md §8`](ARCHITECTURE.md).
 Gotowe moduły: [`production.html`](production.html) (Faza 3), [`world.html`](world.html)
 (Faza 6), [`admin.html`](admin.html) (Faza 7).
 
 Licencja mapy: zdjęcia lotnicze © Esri, Maxar, Earthstar Geographics, GIS User Community;
 kafelki alternatywne © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
 Wszystkie źródła są publiczne i nie wymagają klucza API.
+
+### Udostępnianie i GPX
+
+Przycisk „Udostępnij” na karcie miejsca otwiera systemowy dialog lub kopiuje bezpośredni link; bez dostępu do schowka można skopiować zaznaczony adres ręcznie. Po wybraniu trasy przycisk GPX pobiera jej przystanki jako trasę GPX. Są to punkty atlasu, **nie wyznaczona droga**: część lokalizacji jest orientacyjna albo fikcyjna. Nie traktuj ich jako dokładnych celów nawigacji.
+
+### Moja trasa
+
+W karcie miejsca wybierz „Dodaj do mojej trasy”, a następnie otwórz „Moja trasa” w narzędziach mapy. Możesz zmieniać kolejność, usuwać przystanki, pokazać je na mapie lub wyeksportować co najmniej dwa punkty do GPX. Lista jest przechowywana lokalnie w przeglądarce, nie synchronizuje się między urządzeniami. Połączenia są liniami prostymi, nie pieszą nawigacją.
+
+W panelu własnej trasy przycisk „Udostępnij” tworzy link do przystanków w ich kolejności (min. 2). Odbiorca widzi podgląd i może go odrzucić albo świadomie zastąpić trasę zapisaną lokalnie; nieznane i powtórzone identyfikatory są odrzucane. Link zawiera identyfikatory miejsc, a nie dane osobowe ani edycje z panelu admina.
+
+Audyt źródeł i punktów dziewięciu nowych miejsc: [`AUDIT_MIEJSC.md`](AUDIT_MIEJSC.md). Pozostałe miejsca nie zostały w nim zweryfikowane.
+
+### Filtry danych
+
+W panelu listy miejsc rozwiń „Dokładność i zdjęcia”, aby zawęzić listę i mapę według oznaczenia lokalizacji oraz obecności obrazu karty. Filtry łączą się z dzielnicą, kategoriami i przełącznikiem fikcji; przycisk „Wyczyść filtry” przywraca całość. Oznaczenie dokładności jest deklaracją w danych, nie potwierdzeniem audytu, a obraz może być ilustracją. Panel listy jest dostępny w układach MAP, MIN i 3D (oraz MGZ na większym ekranie).
+
+### Biblioteka własnych tras
+
+W panelu „Moja trasa” rozwiń „Biblioteka tras” i zapisz bieżącą trasę pod unikalną nazwą. Można przechowywać do 30 kopii. Wczytanie po potwierdzeniu zastępuje bieżący szkic; późniejsza edycja szkicu nie zmienia kopii w bibliotece. Usunięcie kopii wymaga potwierdzenia. Biblioteka i szkic są wyłącznie w tej przeglądarce: wyczyszczenie danych przeglądarki może je usunąć; nie synchronizują się między urządzeniami.
