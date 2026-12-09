@@ -6,5 +6,27 @@ package-lock.json
 .pages-out/
 .venv-studio/
 tools/__pycache__/
+
+# local scratch (never part of the build)
+.cache/
+
+# ── render outputs ───────────────────────────────────────────────────────────
+# Renders are deliverables, not source: they belong in Releases. Keeping them out
+# of the index stops the repository from doubling every time a shot is re-cut.
+# Files already in history are untouched — removing those is a rewrite, which is a
+# separate, explicit decision (see docs/REPO_WEIGHT.md).
+ANIMATION_TEST/**/05_RENDER/
+ANIMATION_TEST/05_RENDER/
+**/*_silent.mp4
+
+# Full-resolution masters (606 MB of PNG originals). The site loads the webp
+# derivatives from assets/img-webp/ (31 MB), so the masters live in a Release;
+# they stay in git history, but they no longer ship with a checkout.
+assets/img/
+
+# Wallpaper masters (114 MB of 3840×2160 PNGs). The gallery page shows and offers
+# JPG previews from assets/media/wallpapers/ (53 MB); the PNG masters are archive
+# material in the Release `wallpapers-v1` and stay in git history.
+wallpapers_arcane_oil/*.png
 # agent workspace (test tooling, never committed)
 .arena/

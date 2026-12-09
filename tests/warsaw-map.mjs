@@ -106,9 +106,9 @@ console.log("\nWARSAW MAP — app");
 ok(qa("#resultsBody .result-row").length === w.WM.store.db.locations.length, "lista miejsc", qa("#resultsBody .result-row").length + " wierszy");
 ok(qa("#legend li").length === 12, "legenda kategorii", qa("#legend li").length);
 ok(qa("#stripTrack a").length > 0, "pasek kadrów", qa("#stripTrack a").length);
-ok(qa(".route-card").length === 3, "karty tras", qa(".route-card").length);
+ok(qa(".route-card").length === w.WM.store.db.routes.length, "karty tras", qa(".route-card").length);
 /* podkład mapy: satelita (bez klucza) / wektor / noc */
-ok(qa("#baseSwitch [data-base]").length === 3, "przełącznik podkładu ma 3 tryby", qa("#baseSwitch [data-base]").length);
+ok(qa("#baseSwitch [data-base]").length === 7, "przełącznik podkładu ma 7 trybów", qa("#baseSwitch [data-base]").length);
 ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "true", "domyślny podkład: satelita (bez klucza)");
 ok(q("#map").classList.contains("base-satellite"), "mapa startuje z klasą base-satellite");
 q('#baseSwitch [data-base="vector"]').click();
@@ -117,8 +117,17 @@ ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "fa
 ok(q("#map").classList.contains("base-vector") && q("#map").classList.contains("is-offline"), "mapa w trybie wektorowym (offline)");
 q('#baseSwitch [data-base="night"]').click();
 ok(q("#map").classList.contains("base-night"), "przełączanie na podkład nocny");
+const styles = read("css/app.css");
+ok(styles.includes('#map.base-night .leaflet-tile-pane, html[data-grade="on"] #map.base-night .leaflet-tile-pane,\n#map.base-arcane .leaflet-tile-pane'), "noc i Arcane mają wspólny filtr kafelków również przy kolorze kinowym");
+ok(styles.includes('#map.base-night .wm-grade, #map.base-arcane .wm-grade'), "noc i Arcane mają wspólną poświatę");
+for (const id of ["relief", "arcane", "oil", "retro"]) {
+  q(`#baseSwitch [data-base="${id}"]`).click();
+  ok(q("#map").classList.contains(`base-${id}`), `wybór stylu ${id}`);
+  ok(q(`#baseSwitch [data-base="${id}"]`).getAttribute("aria-pressed") === "true", `${id} jest aktywny`);
+  ok(w.localStorage.getItem("wm.base") === id, `${id} zapisany w przeglądarce`);
+}
 q('#baseSwitch [data-base="satellite"]').click();
-ok(q("#map").classList.contains("base-satellite"), "powrót na satelitę");
+ok(q("#map").classList.contains("base-satellite") && !q("#map").classList.contains("base-retro"), "powrót na satelitę usuwa poprzedni styl");
 
 /* kolor kinowy podkładu */
 ok(!!q("#gradeBtn"), "przycisk koloru kinowego istnieje");
@@ -176,7 +185,7 @@ if (toggle) {
 
 /* selektor trasy */
 const sel = q("#routeSel");
-ok(!!sel && sel.options.length === 4, "selektor trasy", sel ? sel.options.length + " opcji" : "brak");
+ok(!!sel && sel.options.length === w.WM.store.db.routes.length + 1, "selektor trasy", sel ? sel.options.length + " opcji" : "brak");
 if (sel) {
   sel.value = "praga-i-wisla";
   sel.dispatchEvent(new w.Event("change", { bubbles: true }));
@@ -195,6 +204,31 @@ ok(gpx.includes("Fikcja") && gpx.includes("nie nawigacja"), "GPX oznacza fikcję
 ok(q("#gpxBtn").disabled, "GPX nieaktywny bez wybranej trasy");
 sel.value = route.id; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
 ok(!q("#gpxBtn").disabled, "GPX aktywny po wybraniu trasy");
+sel.value = ""; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+
+/* Trasy tematyczne i wprowadzenie do wybranej trasy. */
+for (const id of ["nad-wisla", "praga-swiat-bohaterow"]) {
+  const r = w.WM.store.db.routes.find(x => x.id === id);
+  ok(!!r && r.stops.every(s => w.WM.store.byId(s.locationId)) && r.stops.every(s => s.camera && s.note_pl), "kompletna trasa: " + id);
+}
+sel.value = "praga-swiat-bohaterow"; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(!q("#routeInfo").hidden && q("#routeInfoTheme").textContent.includes("Fikcyjne"), "opis ostrzega o fikcyjnych przystankach");
+const themed = w.WM.store.db.routes.find(r => r.id === "praga-swiat-bohaterow");
+ok(qa("#routeInfoStops li").length === themed.stops.length && q("#routeInfoStops").textContent.includes("fikcja"), "uporządkowana lista przystanków i oznaczenie fikcji");
+q('#routeInfoStops [data-route-location="koneser"]').click();
+ok(q("#detail h2").textContent.includes("Koneser") && q(".place-route-nav").textContent.includes("2 / 5"), "karta wybranego przystanku i jego pozycja");
+q('.place-route-nav [data-route-stop="warsztat-kuby"]').click();
+ok(q("#detail h2").textContent.includes("Warsztat Kuby") && q(".place-route-nav").textContent.includes("3 / 5"), "przejście do następnego przystanku");
+q('.place-route-nav [data-route-stop="koneser"]').click();
+ok(q("#detail h2").textContent.includes("Koneser"), "przejście do poprzedniego przystanku");
+
+q("#tourBtn").click();
+ok(q("#tourRoute").textContent.includes("świat bohaterów"), "tour uruchamia wybraną nową trasę");
+q("#tourClose").click(); q("#routeInfoClose").click();
+ok(q("#routeInfo").hidden && sel.value === "praga-swiat-bohaterow", "ukrycie opisu nie usuwa wyboru");
+ok(!q("#routeInfoOpen").hidden, "można ponownie otworzyć listę przystanków");
+q("#routeInfoOpen").click();
+ok(!q("#routeInfo").hidden && q("#routeInfoOpen").hidden, "ponowne otwarcie listy");
 sel.value = ""; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
 
 /* karta miejsca + pasek multimediów */
@@ -295,6 +329,64 @@ w.localStorage.removeItem("warsaw-map.route-library.v1");
 q("#customRouteClear").click();
 q("#customRouteClose").click();
 ok(q("#customRoute").hidden && d.activeElement === q("#customRouteOpen"), "zamknięcie przywraca fokus");
+
+/* Cinematic Tour na kopii własnej trasy. */
+q("#customRouteOpen").click();
+ok(q("#customRouteTour").disabled, "tour własny wymaga dwóch miejsc");
+w.WM.ui.openLocation("pkin", { focus: false }); q('[data-act="add-route"]').click();
+ok(q("#customRouteTour").disabled, "tour niedostępny z jednym przystankiem");
+w.WM.ui.openLocation("zajezdnia", { focus: false }); q('[data-act="add-route"]').click();
+ok(!q("#customRouteTour").disabled, "tour dostępny od dwóch miejsc");
+q("#customRouteTour").click();
+ok(q("#tour").classList.contains("is-open") && q("#customRoute").hidden, "własny tour otwiera się z panelu");
+ok(q("#tourRoute").textContent === "Moja trasa" && q("#tourTitle").textContent === "Pałac Kultury i Nauki", "tour zaczyna od pierwszego miejsca");
+ok(q("#tourNote").textContent === w.WM.store.byId("pkin").summary_pl, "opis własnego przystanku");
+q("#tourPlay").click();
+ok(!w.WM.ui.state.tour.playing && q("#tourPlay").textContent === "Graj", "pauza prezentacji");
+w.WM.ui.state.customRoute.reverse();
+q("#tourNext").click();
+ok(q("#tourTitle").textContent.includes("Zajezdnia") && q("#tourPrecision").textContent.includes("fikcyjne"), "kolejność prezentacji jest kopią i oznacza fikcję");
+q("#tourPrev").click();
+ok(q("#tourTitle").textContent === "Pałac Kultury i Nauki", "poprzedni przystanek");
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+ok(!q("#tour").classList.contains("is-open") && !q("#customRoute").hidden && d.activeElement === q("#customRouteTour"), "Escape zamyka tour i wraca do konstruktora");
+ok(!w.WM.ui.state.tour.playing, "timer zatrzymany po zamknięciu");
+q("#customRouteClear").click(); q("#customRouteClose").click();
+
+/* Przystanki własnej trasy na mapie i w kartach. */
+q("#customRouteOpen").click();
+w.WM.ui.openLocation("pkin", { focus: false }); q('[data-act="add-route"]').click();
+w.WM.ui.openLocation("zajezdnia", { focus: false }); q('[data-act="add-route"]').click();
+q("#customRouteMap").click();
+ok(!q("#routeInfo").hidden && q("#routeInfoTitle").textContent === "Moja trasa" && qa("#routeInfoStops li").length === 2, "własna trasa ma panel przystanków");
+q('#routeInfoStops [data-route-location="pkin"]').click();
+ok(q(".place-route-nav").textContent.includes("1 / 2"), "nawigacja na karcie dla własnej trasy");
+q('.place-route-nav [data-route-stop="zajezdnia"]').click();
+ok(q("#detail h2").textContent.includes("Zajezdnia") && q(".place-route-nav").textContent.includes("2 / 2"), "kolejny własny przystanek");
+q("#routeInfoClose").click(); q("#routeInfoOpen").click();
+ok(!q("#routeInfo").hidden, "ponowne otwarcie panelu własnej trasy");
+q("#tourBtn").click();
+ok(q("#tourRoute").textContent === "Moja trasa", "przycisk tour odtwarza wyświetlaną własną trasę"); q("#tourClose").click();
+q("#customRouteOpen").click(); q('#customRouteStops [data-move="down"]').click();
+ok(q("#routeInfoStops li:first-child").textContent.includes("Zajezdnia"), "lista przystanków aktualizuje kolejność");
+q("#customRouteClear").click();
+ok(q("#routeInfo").hidden && q("#routeInfoOpen").hidden && !w.WM.ui.state.customRouteShown, "wyczyszczenie własnej trasy usuwa jej panel");
+q("#customRouteClose").click();
+
+/* Gotowe trasy w karcie miejsca. */
+w.WM.ui.openLocation("zabkowska", { focus: false });
+const expectedRoutes = w.WM.store.db.routes.filter(r => r.stops.some(stop => stop.locationId === "zabkowska"));
+ok(qa(".place-route").length === expectedRoutes.length && expectedRoutes.length >= 2, "lista tras zawierających miejsce");
+ok(q(".place-routes").textContent.includes("zawiera fikcję"), "oznaczenie tras z fikcją");
+q('[data-place-route-map="praga-swiat-bohaterow"]').click();
+ok(q("#routeSel").value === "praga-swiat-bohaterow" && !q("#routeInfo").hidden && !q("#detail").classList.contains("is-open"), "wybór trasy z karty synchronizuje mapę i opis");
+w.WM.ui.openLocation("zabkowska", { focus: false });
+q('[data-place-route-tour="praga-swiat-bohaterow"]').click();
+ok(q("#tour").classList.contains("is-open") && q("#tourRoute").textContent.includes("świat bohaterów"), "tour trasy z karty miejsca");
+q("#tourClose").click();
+w.WM.ui.openLocation("filtry-lindleya", { focus: false });
+ok(q(".place-routes").textContent.includes("nie występuje w gotowych trasach"), "komunikat dla miejsca bez trasy");
+q("#routeSel").value = ""; q("#routeSel").dispatchEvent(new w.Event("change", { bubbles: true }));
 
 /* Audyt nowych miejsc: źródła i orientacyjna dokładność. */
 const auditedIds = ["las-bielanski", "brodno-park", "akademia-sztuki-wojennej", "stacja-falenica", "park-czechowicki", "fort-bema", "most-sklodowskiej-curie", "filtry-lindleya", "wesola-stacja"];

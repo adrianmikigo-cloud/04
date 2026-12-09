@@ -14,11 +14,16 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   kontury 18 dzielnic z repo (`data/warszawa-dzielnice.geojson`, 79 KB) i etykiety.
   Gdy zdjęcia nie odpowiadają, podkład sam przechodzi na CARTO → OSM → **wektor**
   (granice dzielnic + Wisła), który działa całkowicie bez sieci.
-  Przełącznik **Satelita / Wektor / Noc** jest w rogu mapy, a przycisk ◐ wyłącza
-  kolor kinowy podkładu.
+  Przełącznik **Satelita / Wektor / Noc / Relief / Arcane / Oil / Retro** jest w rogu mapy.
+  Relief to cieniowana mapa topograficzna Esri. Noc i Arcane używają tej samej
+  stylizacji Arcane na ciemnych kafelkach CARTO, Oil to filtr na zdjęciach Esri,
+  a Retro stylizuje współczesną mapę CARTO na stary papier — nie jest mapą historyczną.
+  Wszystkie są płaskie: nie ma tu budynków 3D ani
+  możliwości pochylenia kamery. Przycisk ◐ wyłącza standardowy kolor kinowy;
+  stylizacje Noc, Arcane, Oil i Retro pozostają aktywne do zmiany podkładu.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
-- **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
+- **Trasy** — 5 tras (Trakt królewski, Praga i Wisła, Śladami mapy, Nad Wisłą, Praga: świat bohaterów) z przystankami,
   czasem postoju i opisem ruchu kamery. Selektor trasy w narzędziach mapy działa
   w każdym układzie, nie tylko w panelu sterowania.
 - **Świat gry i księga** (`world.html`) — GAME WORLD: 5 misji FIVE VOICES i 6 miejsc gry
@@ -60,7 +65,7 @@ warsaw-map/
 ├─ js/app.js               UI: filtry, karta, prezentacja, tour, przełączniki
 ├─ data/locations.json     56 miejsc + 12 kategorii
 ├─ data/districts.json     18 dzielnic
-├─ data/routes.json        3 trasy
+├─ data/routes.json        5 tras
 ├─ data/schema.json        kontrakt danych (JSON Schema)
 ├─ data/media.json         218 multimediów (generowany: tools/build_warsaw_media.py)
 ├─ gallery.html            centrum multimediów (8 trybów prezentacji)
@@ -201,3 +206,17 @@ W panelu listy miejsc rozwiń „Dokładność i zdjęcia”, aby zawęzić list
 W panelu „Moja trasa” rozwiń „Biblioteka tras” i zapisz bieżącą trasę pod unikalną nazwą. Można przechowywać do 30 kopii. Wczytanie po potwierdzeniu zastępuje bieżący szkic; późniejsza edycja szkicu nie zmienia kopii w bibliotece. Usunięcie kopii wymaga potwierdzenia. Biblioteka i szkic są wyłącznie w tej przeglądarce: wyczyszczenie danych przeglądarki może je usunąć; nie synchronizują się między urządzeniami.
 
 Nazwę zapisanej kopii można zmienić. Przycisk „Aktualizuj” zastępuje jej przystanki bieżącym szkicem po potwierdzeniu; nie zmienia innych kopii.
+
+### Cinematic Tour własnej trasy
+
+Po dodaniu co najmniej dwóch miejsc w panelu „Moja trasa” wybierz „Cinematic Tour”. Prezentacja odtwarza kopię bieżącej kolejności, pokazuje opis i oznacza miejsca fikcyjne lub orientacyjne. Dostępne są przyciski pauzy, następnego i poprzedniego przystanku oraz Escape. To prezentacja mapy, nie nawigacja piesza ani gotowy film.
+
+### Trasy tematyczne
+
+„Nad Wisłą: dwa brzegi” i „Praga: świat bohaterów” to wirtualne prezentacje punktów atlasu. Ich opisy wyświetlają się po wybraniu trasy na mapie; dostępne są także w CINEMATIC TOUR. Trasa praska miesza miejsca rzeczywiste i fikcyjne, które są oznaczone na przystankach. Linie nie są wyznaczoną drogą, a czas w danych ma charakter orientacyjny.
+
+Na karcie miejsca sekcja „Trasy z tym miejscem” pokazuje gotowe trasy atlasu, numer przystanku oraz informację, czy trasa zawiera fikcję. Można pokazać trasę na mapie albo uruchomić Cinematic Tour. Własne trasy zapisane w przeglądarce nie są tu wyliczane.
+
+Po wybraniu gotowej trasy panel na mapie pokazuje uporządkowaną listę przystanków z oznaczeniami fikcji i lokalizacji przybliżonych. Kliknięcie otwiera kartę, gdzie można przejść do sąsiednich przystanków. Zamknięty panel da się przywrócić przyciskiem „Pokaż przystanki wybranej trasy”.
+
+Po wyświetleniu własnej trasy na mapie ten sam panel pokazuje także jej przystanki; zmiana kolejności w konstruktorze aktualizuje listę. Przycisk Cinematic Tour na mapie odtwarza aktualnie wyświetlaną własną trasę.

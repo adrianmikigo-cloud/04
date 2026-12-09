@@ -14,6 +14,8 @@ pory wykrywaliśmy dopiero po deployu (albo wcale):
   7. styl domu  — ARCANE OIL (W-06): wzorzec, wpis w `styles`, dokument
   8. kadry webp — każdy kadr z shots.json ma plik, który strona naprawdę ładuje
   9. galeria    — lista grafik w podglad-galezi.html == pliki na dysku
+ 10. voice lab  — glos.html wymienia każdy plik audio w repo i każdy preset
+                  silnika (S-35/S-36)
 
     python3 tools/check_site.py            # pełny raport
     python3 tools/check_site.py --quiet    # tylko problemy
@@ -100,6 +102,64 @@ def check_gallery(report):
                 break
     report.check("galeria grafik", len(data), problems,
                  "grafik, których galeria nie widzi albo nie ma czym wyświetlić")
+
+
+def check_voice_lab(report):
+    """glos.html musi wymieniać każdy plik audio, który leży w repo (S-35)."""
+    page = _p("glos.html")
+    if not os.path.exists(page):
+        report.check("voice lab", 0, ["brak glos.html"], "strony nie ma w repo")
+        return
+    text = open(page, encoding="utf-8", errors="ignore").read()
+    m = re.search(r"const ITEMS = (\[.*?\]);\n", text, re.S)
+    if not m:
+        report.check("voice lab", 0, ["brak bloku const ITEMS"], "strona bez danych audio")
+        return
+    try:
+        items = json.loads(m.group(1))
+    except ValueError as exc:
+        report.check("voice lab", 0, [f"ITEMS nie jest poprawnym JSON: {exc}"], "błąd danych")
+        return
+    exts = (".mp3", ".wav", ".ogg", ".opus", ".m4a", ".flac", ".aac")
+    disk = set()
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames
+                       if d not in SKIP_DIRS and not d.startswith(".")]
+        for name in filenames:
+            if name.lower().endswith(exts):
+                disk.add(os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/"))
+    listed = {i.get("rel") for i in items}
+    problems = []
+    if len(disk) != len(listed):
+        problems.append(f"na dysku {len(disk)} plików audio, na stronie {len(listed)}")
+    for f in sorted(disk - listed)[:8]:
+        problems.append(f"brak na stronie: {f}")
+    for f in sorted(listed - disk)[:8]:
+        problems.append(f"wpis bez pliku: {f}")
+    for i in items:
+        if not i.get("seconds"):
+            problems.append(f"{i.get('rel')}: nie udało się odczytać czasu trwania")
+            break
+    # presety silnika: strona musi je mieć, a każdy wariant — swój preset
+    presets_block = re.search(r"const PRESETS = (\[.*?\]);\n", text, re.S)
+    if not presets_block:
+        problems.append("brak bloku const PRESETS (generator głosu)")
+    else:
+        try:
+            presets = json.loads(presets_block.group(1))
+        except ValueError:
+            presets = []
+            problems.append("const PRESETS nie jest poprawnym JSON")
+        ids = {p.get("id") for p in presets}
+        if not presets:
+            problems.append("strona nie ma żadnego presetu głosu")
+        for i in items:
+            pid = i.get("preset")
+            if pid and pid not in ids:
+                problems.append(f"{i.get('rel')}: preset „{pid}” nie istnieje w silniku")
+                break
+    report.check("voice lab", len(items), problems,
+                 "plików audio i presetów, których strona Voice Lab nie widzi")
 
 
 def check_style_lock(report):
@@ -416,6 +476,7 @@ def main():
     check_style_lock(report)
     check_shots_media(report)
     check_gallery(report)
+    check_voice_lab(report)
 
     if args.json:
         print(json.dumps({

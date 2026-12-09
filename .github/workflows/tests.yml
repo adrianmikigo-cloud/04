@@ -1,24 +1,26 @@
-# Tests that need no browser and no network.
-#
-# Until now the repository checked itself only at deploy time (pages.yml), so a
-# broken gate test or a drifting engine test could land on a branch and only be
-# noticed after merge. This workflow runs the cheap suites on every push and on
-# every pull request, split so a failure names its project.
-#
-#   python  — CITY REBORN evidence gate + archive tools (stdlib only)
-#   engine  — FIVE VOICES story/state engines (node --test, no jsdom)
-#   dom     — the jsdom suites (map, gallery, archive e2e, game UI), which need
-#             `npm i jsdom`; they are the slowest and run last.
+# The film is tested with plain Node — 74 unit checks and ten jsdom suites, no browser,
+# no build step. This workflow is the only thing that proves the tests still pass,
+# because the site itself is served straight from the repository.
 name: Tests
 
 on:
   push:
-    branches: ["main", "arena/**"]
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: "tests-${{ github.ref }}"
+  cancel-in-progress: true
+
+# Dwa zestawy testów w jednym pliku:
+#   cinematic — silniki FIVE VOICES i wszystkie suite jsdom (node --test, run-all.mjs)
+#   python    — bramka CITY REBORN i archiwum (tylko stdlib)
+#   engine    — silniki gry bez jsdom
+#   dom       — suite jsdom strony, mapy, galerii, archiwum i UWM
 
 jobs:
   python:
@@ -130,3 +132,37 @@ jobs:
         run: node tests/cinematic-ui.mjs
       - name: Deep link gra ↔ archiwum
         run: CINEMATIC_DEEPLINK="?place=most" node tests/cinematic-deeplink.mjs
+  cinematic:
+    name: unit + jsdom suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Test dependency
+        # The repository deliberately keeps `package.json` and `package-lock.json` out of
+        # git (.gitignore: "test tooling is installed locally, never committed"), so the
+        # single dependency is installed here, at a pinned major version.
+        run: npm install --no-save --no-package-lock --no-audit --no-fund jsdom@31
+
+      - name: Syntax of the scripts the browser loads
+        run: node --check cinematic/js/app.js && node --check cinematic/sw.js
+
+      - name: Unit tests and every cinematic suite
+        run: node tests/run-all.mjs
+
+      - name: Repository weight guard
+        # A committed 200 MB render is invisible until someone tries to clone. Fail first.
+        run: node tools/check_repo_weight.mjs
+
+      - name: Offline shell stays honest
+        # The service worker precaches whatever it lists; if a face, a stylesheet or an
+        # engine is missing there, the offline test fails above. This step only keeps
+        # the service worker itself parseable for older browsers.
+        run: node --check cinematic/sw.js

@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "note": "Opisy próbek Voice Lab i audio projektu. Pliki są prawdą (generator skanuje dysk); ten plik dodaje emocję, tekst kwestii, ustawienie syntezy i ludzki tytuł. Nowy plik bez wpisu pojawi się na stronie z plakietką „bez opisu”.",
+  "sessions": [
+    {
+      "id": "2026-12-09-a",
+      "date": "2026-12-09",
+      "voice_id": "voice-00",
+      "language": "pl",
+      "use_case": "narration",
+      "engine": "Arena speech (generate_speech)",
+      "note": "Pierwsza partia: dziesięć krótkich kwestii, jedna barwa głosu, różne emocje — porównanie, jak głos trzyma rejestr od szeptu do nagłego wołania."
+    },
+    {
+      "id": "2026-12-09-engine",
+      "date": "2026-12-09",
+      "voice_id": "voice-00",
+      "language": "pl",
+      "use_case": "narration",
+      "engine": "voice_engine.py (DSP: rubberband + EQ + kompresja + pogłos)",
+      "note": "Warianty presetu z jednego nagrania: ta sama kwestia w różnych barwach, tonach i ustawieniach prezentera — do porównania i wyboru."
+    }
+  ],
+  "clips": [
+    {
+      "file": "01-narracja-neutralna.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Narracja neutralna",
+      "emotion": "neutralnie",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Lektor otwierający, spokojny ton dokumentu"
+    },
+    {
+      "file": "02-strach-szept.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Strach, półszept",
+      "emotion": "strach",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Scena w archiwum — Zosia odkrywa brak ulicy"
+    },
+    {
+      "file": "03-zlosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Złość, oskarżenie",
+      "emotion": "złość",
+      "line_pl": "Nie mów mi, że to przypadek. Ktoś kseruje te akta od siedemdziesięciu lat i myśli, że nikt tego nie zauważy.",
+      "use_pl": "Kuba w archiwum miejskim — konfrontacja z Haliną"
+    },
+    {
+      "file": "04-czulosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Czułość, uspokojenie",
+      "emotion": "czułość",
+      "line_pl": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+      "use_pl": "Babcia Jadwiga — scena pocieszenia po pierwszym rysunku"
+    },
+    {
+      "file": "05-naglenie.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Naglenie, wołanie",
+      "emotion": "naglenie",
+      "line_pl": "Biegnij! Tramwaj nie zatrzyma się na tym przystanku, a my musimy być w środku!",
+      "use_pl": "Pościg do nocnego tramwaju — najgłośniejszy punkt partii"
+    },
+    {
+      "file": "06-smutek.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Smutek, wyznanie",
+      "emotion": "smutek",
+      "line_pl": "Dom jest cichy. I nie chodzi o to, że nikt nie krzyczy. Chodzi o to, że nikt już nic nie mówi.",
+      "use_pl": "Mila u lekarki — kwestia z podtekstem"
+    },
+    {
+      "file": "07-trailer-energia.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Trailer, energia",
+      "emotion": "podekscytowanie",
+      "line_pl": "Tej zimy Warszawa pokaże ci ulicę, której nie ma na żadnej mapie. Pięć głosów. Jedno miasto. Prawda.",
+      "use_pl": "Zwiastun sezonu — krótkie zdania, mocne akcenty"
+    },
+    {
+      "file": "08-dokument-spokoj.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Dokument, spokój",
+      "emotion": "opanowanie",
+      "line_pl": "Sto dwadzieścia siedem kamienic. Siedemdziesiąt lat. Jedna mapa, którą ktoś cierpliwie wymazywał, ulica po ulicy.",
+      "use_pl": "Narracja CITY REBORN — liczenie, wyliczenie, cisza po zdaniu"
+    },
+    {
+      "file": "09-radosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Radość, triumf",
+      "emotion": "radość",
+      "line_pl": "Udało się! Mamy to! Cała trasa, wszystkie przystanki, cały plan na jednej kartce!",
+      "use_pl": "Punkt zwrotny aktu I — pierwsze wspólne zwycięstwo"
+    },
+    {
+      "file": "10-pytanie-ciekawosc.mp3",
+      "session": "2026-12-09-a",
+      "title_pl": "Pytanie, ciekawość",
+      "emotion": "ciekawość",
+      "line_pl": "A jeśli ta mapa nie pokazuje miasta, tylko to, co ktoś bardzo chciał zapomnieć?",
+      "use_pl": "Antek — pytanie kończące odcinek, zawieszenie w ciszy"
+    },
+    {
+      "file": "01-narracja-neutralna__narrator-neutral.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Narracja neutralna — Narrator — neutralny",
+      "emotion": "neutralnie",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Punkt odniesienia: bez maniery, równy oddech, blisko mikrofonu.",
+      "setting": "pitch -1.5 · formant ×1.00 · tempo ×1.00 · ciepło 30% · obecność 20% · pogłos 8% · kompresja 35%",
+      "base": "01-narracja-neutralna.mp3",
+      "preset": "narrator-neutral",
+      "gender": "male"
+    },
+    {
+      "file": "01-narracja-neutralna__narrator-low.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Narracja neutralna — Narrator — nisko, ciepło",
+      "emotion": "powaga",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Dokument o mieście: klatka piersiowa, wolniejsze zdania, ciemna barwa.",
+      "setting": "pitch -4.0 · formant ×0.90 · tempo ×0.94 · ciepło 65% · obecność 12% · pogłos 14% · kompresja 45%",
+      "base": "01-narracja-neutralna.mp3",
+      "preset": "narrator-low",
+      "gender": "male"
+    },
+    {
+      "file": "01-narracja-neutralna__trailer-score.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Narracja neutralna — Trailer — energia",
+      "emotion": "podekscytowanie",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Zwiastun: mocny atak, dużo „twarzy” w paśmie 3 kHz, ściśnięta dynamika.",
+      "setting": "pitch -0.7 · formant ×1.02 · tempo ×1.04 · ciepło 20% · obecność 55% · pogłos 22% · kompresja 70%",
+      "base": "01-narracja-neutralna.mp3",
+      "preset": "trailer-score",
+      "gender": "male"
+    },
+    {
+      "file": "01-narracja-neutralna__whisper-intimate.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Narracja neutralna — Szept — intymny",
+      "emotion": "strach",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Blisko ucha: dużo oddechu, mało środka, prawie bez pogłosu.",
+      "setting": "pitch -2.0 · formant ×0.96 · tempo ×0.96 · ciepło 15% · obecność 10% · pogłos 3% · kompresja 25%",
+      "base": "01-narracja-neutralna.mp3",
+      "preset": "whisper-intimate",
+      "gender": "male"
+    },
+    {
+      "file": "01-narracja-neutralna__chamber-dread.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Narracja neutralna — Kameralnie — niepokój",
+      "emotion": "niepokój",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Duży, pusty pokój; zdania zostają w powietrzu po kropce.",
+      "setting": "pitch -2.7 · formant ×0.94 · tempo ×0.90 · ciepło 35% · obecność 18% · pogłos 45% · kompresja 20%",
+      "base": "01-narracja-neutralna.mp3",
+      "preset": "chamber-dread",
+      "gender": "male"
+    },
+    {
+      "file": "01-narracja-neutralna__stage-declare.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Narracja neutralna — Scena — deklaracja",
+      "emotion": "złość",
+      "line_pl": "O pierwszej w nocy tramwaj numer cztery skręca w ulicę, której nie ma na żadnej mapie.",
+      "use_pl": "Teatralnie, do przodu: protest, oskarżenie, mocne spółgłoski.",
+      "setting": "pitch -1.1 · formant ×1.05 · tempo ×1.02 · ciepło 10% · obecność 65% · pogłos 18% · kompresja 60%",
+      "base": "01-narracja-neutralna.mp3",
+      "preset": "stage-declare",
+      "gender": "male"
+    },
+    {
+      "file": "07-trailer-energia__trailer-score.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Trailer, energia — Trailer — energia",
+      "emotion": "podekscytowanie",
+      "line_pl": "Tej zimy Warszawa pokaże ci ulicę, której nie ma na żadnej mapie. Pięć głosów. Jedno miasto. Prawda.",
+      "use_pl": "Zwiastun: mocny atak, dużo „twarzy” w paśmie 3 kHz, ściśnięta dynamika.",
+      "setting": "pitch -0.7 · formant ×1.02 · tempo ×1.04 · ciepło 20% · obecność 55% · pogłos 22% · kompresja 70%",
+      "base": "07-trailer-energia.mp3",
+      "preset": "trailer-score",
+      "gender": "male"
+    },
+    {
+      "file": "07-trailer-energia__stage-declare.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Trailer, energia — Scena — deklaracja",
+      "emotion": "złość",
+      "line_pl": "Tej zimy Warszawa pokaże ci ulicę, której nie ma na żadnej mapie. Pięć głosów. Jedno miasto. Prawda.",
+      "use_pl": "Teatralnie, do przodu: protest, oskarżenie, mocne spółgłoski.",
+      "setting": "pitch -1.1 · formant ×1.05 · tempo ×1.02 · ciepło 10% · obecność 65% · pogłos 18% · kompresja 60%",
+      "base": "07-trailer-energia.mp3",
+      "preset": "stage-declare",
+      "gender": "male"
+    },
+    {
+      "file": "07-trailer-energia__radio-warm.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Trailer, energia — Radio — ciepły wieczór",
+      "emotion": "ciepło",
+      "line_pl": "Tej zimy Warszawa pokaże ci ulicę, której nie ma na żadnej mapie. Pięć głosów. Jedno miasto. Prawda.",
+      "use_pl": "Głos z radia o 22:00: ciepło, równo, bez dynamiki ponad wszystko.",
+      "setting": "pitch -2.3 · formant ×0.98 · tempo ×0.98 · ciepło 55% · obecność 35% · pogłos 5% · kompresja 75%",
+      "base": "07-trailer-energia.mp3",
+      "preset": "radio-warm",
+      "gender": "male"
+    },
+    {
+      "file": "07-trailer-energia__child-bright.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Trailer, energia — Dziecko — jasno",
+      "emotion": "ciekawość",
+      "line_pl": "Tej zimy Warszawa pokaże ci ulicę, której nie ma na żadnej mapie. Pięć głosów. Jedno miasto. Prawda.",
+      "use_pl": "Młodszy, jaśniejszy głos — Antek, pytania na końcu zdania.",
+      "setting": "pitch +1.5 · formant ×1.14 · tempo ×1.06 · ciepło 5% · obecność 45% · pogłos 6% · kompresja 40%",
+      "base": "07-trailer-energia.mp3",
+      "preset": "child-bright",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__whisper-intimate.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Szept — intymny",
+      "emotion": "strach",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Blisko ucha: dużo oddechu, mało środka, prawie bez pogłosu.",
+      "setting": "pitch -2.0 · formant ×0.96 · tempo ×0.96 · ciepło 15% · obecność 10% · pogłos 3% · kompresja 25%",
+      "base": "02-strach-szept.mp3",
+      "preset": "whisper-intimate",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__kid-whisper-scared.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Dziecko — szept ze strachem",
+      "emotion": "strach",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Ciche, przyspieszone zdania w ciemnym przedpokoju.",
+      "setting": "pitch +0.9 · formant ×1.10 · tempo ×0.94 · ciepło 5% · obecność 15% · pogłos 6% · kompresja 30%",
+      "base": "02-strach-szept.mp3",
+      "preset": "kid-whisper-scared",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__chamber-dread.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Kameralnie — niepokój",
+      "emotion": "niepokój",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Duży, pusty pokój; zdania zostają w powietrzu po kropce.",
+      "setting": "pitch -2.7 · formant ×0.94 · tempo ×0.90 · ciepło 35% · obecność 18% · pogłos 45% · kompresja 20%",
+      "base": "02-strach-szept.mp3",
+      "preset": "chamber-dread",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__old-man-rasp.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Stary człowiek — chrypka",
+      "emotion": "zmęczenie",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Marek Sowa / dziadek: nisko, chropowato, wolno, z oddechem.",
+      "setting": "pitch -5.1 · formant ×0.88 · tempo ×0.88 · ciepło 70% · obecność 12% · pogłos 12% · kompresja 50%",
+      "base": "02-strach-szept.mp3",
+      "preset": "old-man-rasp",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__phone-line.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Telefon — z linii",
+      "emotion": "dystans",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Wąskie pasmo 300–3400 Hz, ściśnięte — rozmowa przez telefon.",
+      "setting": "pitch -1.5 · formant ×1.00 · tempo ×1.00 · ciepło 10% · obecność 50% · pogłos 2% · kompresja 80%",
+      "base": "02-strach-szept.mp3",
+      "preset": "phone-line",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__archive-tape.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Taśma z archiwum",
+      "emotion": "wspomnienie",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Nagranie z 1955: pasmo zwężone, lekki szum taśmy, chropowatość.",
+      "setting": "pitch -2.1 · formant ×0.97 · tempo ×0.97 · ciepło 40% · obecność 22% · pogłos 10% · kompresja 65%",
+      "base": "02-strach-szept.mp3",
+      "preset": "archive-tape",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__antagonist-cold.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Antagonista — zimno",
+      "emotion": "pogarda",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Wiktor Baran: nisko, bez oddechu, sala sądowa w tle.",
+      "setting": "pitch -4.7 · formant ×0.86 · tempo ×0.92 · ciepło 20% · obecność 30% · pogłos 30% · kompresja 55%",
+      "base": "02-strach-szept.mp3",
+      "preset": "antagonist-cold",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__crowd-far.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Tłum — z oddali",
+      "emotion": "tło",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Ktoś mówi po drugiej stronie ulicy — do tła, nie do dialogu.",
+      "setting": "pitch -1.9 · formant ×0.99 · tempo ×1.00 · ciepło 25% · obecność 0% · pogłos 75% · kompresja 20%",
+      "base": "02-strach-szept.mp3",
+      "preset": "crowd-far",
+      "gender": "male"
+    },
+    {
+      "file": "02-strach-szept__robot-cold.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Strach, półszept — Syntetyk — bez emocji",
+      "emotion": "obcość",
+      "line_pl": "Nie ma tej ulicy. Patrzę na mapę trzeci raz i jej nie ma. Ktoś ją wymazał.",
+      "use_pl": "Bardzo równo, bez oddechu — dla kontrastu z resztą obsady.",
+      "setting": "pitch -2.5 · formant ×1.00 · tempo ×1.00 · ciepło 0% · obecność 40% · pogłos 15% · kompresja 85%",
+      "base": "02-strach-szept.mp3",
+      "preset": "robot-cold",
+      "gender": "male"
+    },
+    {
+      "file": "04-czulosc__grandmother-soft.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Czułość, uspokojenie — Babcia — miękko",
+      "emotion": "czułość",
+      "line_pl": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+      "use_pl": "Jadwiga: ciepło, wolno, z uśmiechem w barwie.",
+      "setting": "pitch -3.3 · formant ×1.02 · tempo ×0.93 · ciepło 60% · obecność 18% · pogłos 8% · kompresja 40%",
+      "base": "04-czulosc.mp3",
+      "preset": "grandmother-soft",
+      "gender": "male"
+    },
+    {
+      "file": "04-czulosc__radio-warm.mp3",
+      "session": "2026-12-09-engine",
+      "title_pl": "Czułość, uspokojenie — Radio — ciepły wieczór",
+      "emotion": "ciepło",
+      "line_pl": "Zosiu, spójrz na mnie. Nikt ci nie zabierze tego rysunku. Jest twój. Rozumiesz?",
+      "use_pl": "Głos z radia o 22:00: ciepło, równo, bez dynamiki ponad wszystko.",
+      "setting": "pitch -2.3 · formant ×0.98 · tempo ×0.98 · ciepło 55% · obecność 35% · pogłos 5% · kompresja 75%",
+      "base": "04-czulosc.mp3",
+      "preset": "radio-warm",
+      "gender": "male"
+    }
+  ],
+  "project": [
+    {
+      "path": "book02/audio/game-intro.mp3",
+      "title_pl": "Intro gry",
+      "use_pl": "Ambient rozdziału 1 — Śródmieście, wejście do gry"
+    },
+    {
+      "path": "book02/audio/game-archive.mp3",
+      "title_pl": "Archiwum",
+      "use_pl": "Ambient rozdziału 2A — czytelnia na Miodowej"
+    },
+    {
+      "path": "book02/audio/game-depot.mp3",
+      "title_pl": "Zajezdnia",
+      "use_pl": "Ambient rozdziału 2B — stara zajezdnia tramwajowa"
+    },
+    {
+      "path": "book02/audio/game-puzzle.mp3",
+      "title_pl": "Zagadka",
+      "use_pl": "Ambient zagadki „Rytm starej czwórki”"
+    },
+    {
+      "path": "book02/audio/game-ending.mp3",
+      "title_pl": "Finał",
+      "use_pl": "Ambient finału „Ulica Pięciu Głosów”"
+    },
+    {
+      "path": "book02/audio/ending-bell.mp3",
+      "title_pl": "Dzwon (finał)",
+      "use_pl": "Dźwięk zakończenia — dzwon"
+    },
+    {
+      "path": "book02/audio/ending-map.mp3",
+      "title_pl": "Mapa (finał)",
+      "use_pl": "Dźwięk zakończenia — mapa"
+    },
+    {
+      "path": "book02/audio/ending-photo.mp3",
+      "title_pl": "Fotografia (finał)",
+      "use_pl": "Dźwięk zakończenia — fotografia"
+    },
+    {
+      "path": "book02/audio/ending-token.mp3",
+      "title_pl": "Żeton (finał)",
+      "use_pl": "Dźwięk zakończenia — żeton"
+    },
+    {
+      "path": "story-studio/assets/audio/amb-library-archive.mp3",
+      "title_pl": "Biblioteka (Story Studio)",
+      "use_pl": "Ambient archiwum / biblioteki"
+    },
+    {
+      "path": "story-studio/assets/audio/amb-night-city.mp3",
+      "title_pl": "Nocne miasto (Story Studio)",
+      "use_pl": "Ambient nocnego miasta"
+    },
+    {
+      "path": "story-studio/assets/audio/music-tension-pulse.mp3",
+      "title_pl": "Napięcie (Story Studio)",
+      "use_pl": "Muzyka — puls napięcia"
+    },
+    {
+      "path": "story-studio/assets/audio/music-the-map.mp3",
+      "title_pl": "Motyw mapy (Story Studio)",
+      "use_pl": "Muzyka — motyw mapy"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-door-slide.mp3",
+      "title_pl": "Drzwi (SFX)",
+      "use_pl": "Przesuwane drzwi — wejście do piwnicy"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-footsteps-wet.mp3",
+      "title_pl": "Mokre kroki (SFX)",
+      "use_pl": "Kroki po mokrym bruku"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-paper-turn.mp3",
+      "title_pl": "Kartka (SFX)",
+      "use_pl": "Odwracana kartka — archiwum"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-pencil-scratch.mp3",
+      "title_pl": "Ołówek (SFX)",
+      "use_pl": "Ołówek po papierze — rysowanie mapy"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-rain-loop.mp3",
+      "title_pl": "Deszcz (pętla, SFX)",
+      "use_pl": "Deszcz zapętlony — Story Studio"
+    },
+    {
+      "path": "story-studio/assets/audio/sfx-tram-bell.mp3",
+      "title_pl": "Dzwonek tramwaju (SFX)",
+      "use_pl": "Dzwonek „czwórki” — Story Studio"
+    },
+    {
+      "path": "assets/audio/narration/scenes-01-10-lektor.wav",
+      "title_pl": "Lektor PL — sceny 1–10",
+      "use_pl": "Narracja pod film „Sceny 1–10” (18 s)"
+    },
+    {
+      "path": "assets/audio/sfx/rain.wav",
+      "title_pl": "Deszcz (pętla)",
+      "use_pl": "Szum deszczu, 20 s, do zapętlenia"
+    },
+    {
+      "path": "assets/audio/sfx/tram-bell.wav",
+      "title_pl": "Dzwonek tramwaju",
+      "use_pl": "Trzy uderzenia dzwonka nocnej „czwórki”"
+    },
+    {
+      "path": "assets/audio/sfx/knocking.wav",
+      "title_pl": "Pukanie w rytm trasy",
+      "use_pl": "Pukanie jak w scenie „Pod podwórkiem”"
+    },
+    {
+      "path": "assets/audio/sfx/lamp-buzz.wav",
+      "title_pl": "Brzęczenie lampy",
+      "use_pl": "Lampa uliczna + trzaski, 10 s"
+    },
+    {
+      "path": "assets/audio/sfx/city-night.wav",
+      "title_pl": "Nocne miasto (pętla)",
+      "use_pl": "Niskie tło miasta, 20 s, do zapętlenia"
+    }
+  ]
+}

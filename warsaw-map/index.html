@@ -69,6 +69,10 @@
           <button type="button" data-base="satellite" aria-pressed="true">Satelita</button>
           <button type="button" data-base="vector" aria-pressed="false">Wektor</button>
           <button type="button" data-base="night" aria-pressed="false">Noc</button>
+          <button type="button" data-base="relief" aria-pressed="false" title="Cieniowana mapa topograficzna 2D, nie model 3D">Relief</button>
+          <button type="button" data-base="arcane" aria-pressed="false" title="Artystyczny filtr kolorów 2D">Arcane</button>
+          <button type="button" data-base="oil" aria-pressed="false" title="Malarska stylizacja zdjęć 2D">Oil</button>
+          <button type="button" data-base="retro" aria-pressed="false" title="Współczesna mapa stylizowana na stary papier">Retro</button>
         </div>
         <button id="resultsOpen" type="button" hidden aria-label="Pokaż listę miejsc" title="Pokaż listę miejsc">☰</button>
         <button id="zoomIn" type="button" title="Przybliż">＋</button>
@@ -79,11 +83,18 @@
         <select id="routeSel" aria-label="Trasa na mapie" title="Trasa na mapie">
           <option value="">Trasa: brak</option>
         </select>
+        <button id="routeInfoOpen" type="button" title="Pokaż przystanki wybranej trasy" aria-label="Pokaż przystanki wybranej trasy" hidden>☷</button>
         <span id="gpxNote" class="gpx-note" hidden>Punkty GPX nie wyznaczają drogi. Fikcja i rejon nie są celami nawigacji.</span>
         <button id="gpxBtn" type="button" title="Pobierz wybraną trasę jako GPX" aria-label="Pobierz wybraną trasę jako GPX" disabled>GPX</button>
         <button id="fictionBtn" type="button" title="Pokaż / ukryj miejsca fikcyjne" aria-pressed="true">✧</button>
       </div>
 
+      <section class="route-info" id="routeInfo" aria-label="Opis wybranej trasy" hidden>
+        <button type="button" id="routeInfoClose" aria-label="Ukryj opis trasy">×</button>
+        <h2 id="routeInfoTitle"></h2><p id="routeInfoTheme"></p>
+        <p class="route-info-warning">Wirtualna prezentacja punktów; linie nie są nawigacją po drogach.</p>
+        <h3>Przystanki</h3><ol id="routeInfoStops" aria-label="Przystanki wybranej trasy"></ol>
+      </section>
       <div class="map-note" id="mapNote" role="status"></div>
       <div class="legend" id="legend" aria-label="Legenda kategorii"></div>
 
@@ -160,7 +171,7 @@
     <ul id="routeLibraryList"></ul>
   </details>
   <label id="customRouteShareBox" class="custom-route-share" hidden>Link do trasy <input id="customRouteShareURL" readonly></label>
-  <div class="custom-route-actions"><button type="button" id="customRouteMap">Pokaż na mapie</button><button type="button" id="customRouteGPX">Pobierz GPX</button><button type="button" id="customRouteShare">Udostępnij</button><button type="button" id="customRouteClear">Wyczyść</button></div>
+  <div class="custom-route-actions"><button type="button" id="customRouteMap">Pokaż na mapie</button><button type="button" id="customRouteTour">▶ Cinematic Tour</button><button type="button" id="customRouteGPX">Pobierz GPX</button><button type="button" id="customRouteShare">Udostępnij</button><button type="button" id="customRouteClear">Wyczyść</button></div>
 </section>
 
 <!-- PREZENTACJA PEŁNOEKRANOWA -->
@@ -182,6 +193,7 @@
       <p class="step" id="tourStep">Przystanek 1</p>
       <h2 id="tourTitle">—</h2>
       <p id="tourNote"></p>
+      <p id="tourPrecision"></p>
     </div>
   </div>
   <div class="bar">

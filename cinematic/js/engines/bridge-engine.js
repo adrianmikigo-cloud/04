@@ -59,6 +59,27 @@ export const MATCH_LABEL = {
   none: '',
 };
 
+// A one-line offer for a single place — used by the codex, so a clue card can
+// say "this is what the street looks like after the rebuild" without opening
+// the whole atlas. Same rules as the panel: a district plate is named as such,
+// a city plate is called the city archive, and nothing is offered when the
+// catalogue has no plate at all.
+export function bridgeOffer(plates, { city = 'warsaw', district = '' } = {}) {
+  const { plate, matched } = pickPlate(plates, { city, district });
+  if (!plate || !matched || matched === 'none') return null;
+  const districtOffer = matched === 'district';
+  return {
+    plateId: plate.id,
+    title: plate.title,
+    matched,
+    matchLabel: MATCH_LABEL[matched] || '',
+    label: districtOffer ? 'Zobacz po odbudowie →' : 'Po odbudowie (archiwum miasta) →',
+    note: districtOffer
+      ? `Rekonstrukcja dzielnicy ${plate.districtLabel || plate.district} — hipoteza, nie dokumentacja.`
+      : 'Brak płyty dla tej dzielnicy — pokazujemy archiwum miasta, lokalizacja do potwierdzenia.',
+  };
+}
+
 export function variantOf(plate, key) {
   if (!plate) return null;
   return plate.variants.find(variant => variant.key === key) || plate.variants[0] || null;

@@ -79,6 +79,16 @@ assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-03-fifty-eight-years-copi
 assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-04-the-same-clerks-stamp.png
 assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-03-the-empty-drawer.png
 assets/media/acts/act-1/flashback-jadwiga-1955.png
+assets/media/boards/keyframes-arcane-oil-fullhd.png
+assets/media/boards/plansza-01-skill-fullhd.png
+assets/media/boards/plansza-02-projekty-fullhd.png
+assets/media/boards/plansza-03-grafiki-fullhd.png
+assets/media/boards/plansza-04-historia-fullhd.png
+assets/media/boards/plansza-05-style-fullhd.png
+assets/media/boards/plansza-06-wallpapery-fullhd.png
+assets/media/boards/plansza-07-keyframe-fullhd.png
+assets/media/boards/plansza-08-workflow-fullhd.png
+assets/media/boards/plansza-09-linki-fullhd.png
 assets/media/characters/char-01-zosia-v01-painterly-ink.png
 assets/media/characters/char-01-zosia-v02-cinema-3d.png
 assets/media/characters/char-01-zosia-v03-arcane-painted.png
@@ -97,4 +107,3 @@ city-reborn/restored/warsaw-1945-street-01/historical.png
 city-reborn/restored/warsaw-1945-street-01/modern.png
 city-reborn/source/warsaw/inne/warsaw-1945-street-01.png
 universal-website-modifier/thumbnail.png
-wallpapers_arcane_oil/LOGO_TRANSPARENT.png

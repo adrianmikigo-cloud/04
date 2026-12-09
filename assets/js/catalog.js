@@ -489,7 +489,9 @@ function imgPaths(relFile) {
   const uni = unifiedCharPath(relFile);
   if (uni) return { src: uni.src, display: uni.src, thumb: uni.src, thumb2x: uni.src, width: uni.width, height: uni.height };
   const m = IMG_MANIFEST[relFile] || {};
-  const orig = 'assets/img/' + relFile;
+  // Masters (606 MB of PNG originals) live in a Release, not in the site: the largest
+  // tracked derivative is the webp in assets/img-webp/.
+  const orig = 'assets/img-webp/' + relFile.replace(/\.(png|jpe?g)$/i, '.webp');
   const webp = m.webp || orig;
   const thumb = m.thumb || webp;
   const thumb2x = m.thumb2x || thumb;

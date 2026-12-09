@@ -27,6 +27,8 @@ export const KEY_ALIASES = {
   A: 'A',
   k: 'K',
   K: 'K',
+  d: 'D',
+  D: 'D',
 };
 
 export function aliasKey(key) {
@@ -58,6 +60,7 @@ export const CONTROL_GROUPS = [
       { keys: ['M'], label: 'Dziennik misji' },
       { keys: ['A'], label: 'Atlas ulicy' },
       { keys: ['K'], label: 'Kodeks sprawy' },
+      { keys: ['D'], label: 'Tryb reżysera — podgląd dowolnej sceny bez zapisu' },
       { keys: ['P'], label: 'Pauza' },
       { keys: ['Escape'], label: 'Zamyka panel, zwiastun lub pauzę' },
       { keys: ['Tab'], label: 'Fokus krąży wewnątrz otwartego panelu' },

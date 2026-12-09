@@ -166,7 +166,7 @@ HTML = """<!doctype html>
 <footer><div class="wrap">
   <p>Plansze: <code>assets/media/boards/</code> · dokumenty: <a href="STYLE_ARCANE_OIL.md">styl Arcane Oil</a> ·
   <a href="KEYFRAME_WORKFLOW.md">keyframe workflow</a> · <a href="WORKFLOW_REGISTRY.md">rejestr workflow</a> ·
-  <a href="podglad-galezi.html">podgląd gałęzi</a> · <a href="./">start</a></p>
+  <a href="podglad-galezi.html">podgląd gałęzi</a> · <a href="glos.html">Voice Lab</a> · <a href="./">start</a></p>
   <p>Regeneracja: <code>python3 tools/build_info_boards.py &amp;&amp; python3 tools/build_plansze_page.py</code></p>
 </div></footer>
 <script>

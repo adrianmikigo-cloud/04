@@ -3,41 +3,41 @@
 'use strict';
   const GAME_SCENES = {
     intro: {
-      title: 'Ulica, której nie ma', scene: 'ROZDZIAŁ 1 · 01:17 · ŚRÓDMIEŚCIE', audio: '../audio/game-intro.mp3', art: '../../assets/img/keyframes/keyframe-14-the-ghost-stop.png', spread: 'prolog-bleed', progress: 12,
+      title: 'Ulica, której nie ma', scene: 'ROZDZIAŁ 1 · 01:17 · ŚRÓDMIEŚCIE', audio: '../audio/game-intro.mp3', art: '../../assets/img-webp/keyframes/keyframe-14-the-ghost-stop.webp', spread: 'prolog-bleed', progress: 12,
       shots: [
-        { src: '../../assets/img/keyframes/keyframe-14-the-ghost-stop.png', title: 'Przystanek widmo', caption: 'Szeroki plan: przystanek pojawia się dopiero w mgle.', clueId: 'intro-stop', clue: 'Na słupku został bilet z numerem nieistniejącej linii.', item: 'Skasowany bilet' },
-        { src: '../../assets/img/keyframes/keyframe-02-the-erased-street.png', title: 'Ulica wymazana z mapy', caption: 'Najazd na linię, której nie ma w miejskim atlasie.', clueId: 'intro-line', clue: 'Pod warstwą tuszu widać starą nazwę: Ślepa 4.', item: 'Nazwa ulicy' },
-        { src: '../../assets/img/keyframes/keyframe-11-the-fog-on-the-vistula.png', title: 'Mgła nad Wisłą', caption: 'Punkt widzenia z mostu; światła układają się w strzałkę.', clueId: 'intro-river', clue: 'Odbicie świateł wskazuje na zachód, ku dawnej zajezdni.' },
+        { src: '../../assets/img-webp/keyframes/keyframe-14-the-ghost-stop.webp', title: 'Przystanek widmo', caption: 'Szeroki plan: przystanek pojawia się dopiero w mgle.', clueId: 'intro-stop', clue: 'Na słupku został bilet z numerem nieistniejącej linii.', item: 'Skasowany bilet' },
+        { src: '../../assets/img-webp/keyframes/keyframe-02-the-erased-street.webp', title: 'Ulica wymazana z mapy', caption: 'Najazd na linię, której nie ma w miejskim atlasie.', clueId: 'intro-line', clue: 'Pod warstwą tuszu widać starą nazwę: Ślepa 4.', item: 'Nazwa ulicy' },
+        { src: '../../assets/img-webp/keyframes/keyframe-11-the-fog-on-the-vistula.webp', title: 'Mgła nad Wisłą', caption: 'Punkt widzenia z mostu; światła układają się w strzałkę.', clueId: 'intro-river', clue: 'Odbicie świateł wskazuje na zachód, ku dawnej zajezdni.' },
       ],
       paragraphs: ['01:17. Na szkicowniku Zosi sama pojawia się nowa ulica. Mosiężny żeton wskazuje dwie drogi: archiwum albo starą zajezdnię.'],
       choices: [{ label: 'Iść do archiwum i sprawdzić żeton', next: 'archive', effects: { time: -1, clues: 1 } }, { label: 'Wejść do starej zajezdni', next: 'depot', effects: { time: -1, clues: 1 } }],
     },
     archive: {
-      title: 'Archiwum, które nie śpi', scene: 'ROZDZIAŁ 2A · CZYTELNIA NA Miodowej'.toLocaleUpperCase('pl'), audio: '../audio/game-archive.mp3', art: '../../assets/img/keyframes/keyframe-16-the-archive-ladders.png', spread: 'ch04-archive', progress: 48,
+      title: 'Archiwum, które nie śpi', scene: 'ROZDZIAŁ 2A · CZYTELNIA NA Miodowej'.toLocaleUpperCase('pl'), audio: '../audio/game-archive.mp3', art: '../../assets/img-webp/keyframes/keyframe-16-the-archive-ladders.webp', spread: 'ch04-archive', progress: 48,
       shots: [
-        { src: '../../assets/img/keyframes/keyframe-16-the-archive-ladders.png', title: 'Drabiny archiwum', caption: 'Plan ogólny: jedną z szuflad wysunięto przed chwilą.', clueId: 'archive-drawer', clue: 'Na uchwycie zostało świeże włókno czerwonej wełny.' },
-        { src: '../../assets/img/scenes/scene-08-the-archive.png', title: 'Czytelnia po godzinach', caption: 'Półzbliżenie Haliny przy zielonej lampie.', clueId: 'archive-lamp', clue: 'Światło lampy odbija się w szybie ukrytej gabloty.', item: 'Odbity znak' },
-        { src: '../../assets/img/scenes/scene-14-the-old-photograph.png', title: 'Fotografia sprzed 70 lat', caption: 'Zbliżenie na piąte dziecko na zdjęciu.', clueId: 'archive-photo', clue: 'Na rewersie ktoś dopisał datę jutrzejszego dnia.', item: 'Data z fotografii' },
+        { src: '../../assets/img-webp/keyframes/keyframe-16-the-archive-ladders.webp', title: 'Drabiny archiwum', caption: 'Plan ogólny: jedną z szuflad wysunięto przed chwilą.', clueId: 'archive-drawer', clue: 'Na uchwycie zostało świeże włókno czerwonej wełny.' },
+        { src: '../../assets/img-webp/scenes/scene-08-the-archive.webp', title: 'Czytelnia po godzinach', caption: 'Półzbliżenie Haliny przy zielonej lampie.', clueId: 'archive-lamp', clue: 'Światło lampy odbija się w szybie ukrytej gabloty.', item: 'Odbity znak' },
+        { src: '../../assets/img-webp/scenes/scene-14-the-old-photograph.webp', title: 'Fotografia sprzed 70 lat', caption: 'Zbliżenie na piąte dziecko na zdjęciu.', clueId: 'archive-photo', clue: 'Na rewersie ktoś dopisał datę jutrzejszego dnia.', item: 'Data z fotografii' },
       ],
       paragraphs: ['Archiwista otwiera zamkniętą szufladę. W środku: plan zaginionej ulicy i fotografia pięciorga dzieci. Na odwrocie widnieje jutrzejsza data.'],
       choices: [{ label: 'Zabrać fotografię — może ostrzega przed jutrem', next: 'puzzle', result: 'photo', effects: { item: 'Stara fotografia', clues: 2, time: -1 } }, { label: 'Przepisać plan i zostawić zdjęcie', next: 'puzzle', result: 'map', effects: { item: 'Kopia planu', clues: 1, trust: 1 } }],
     },
     depot: {
-      title: 'Zajezdnia pod mgłą', scene: 'ROZDZIAŁ 2B · ZA BRAMĄ STAREJ ZAJEZDNI', audio: '../audio/game-depot.mp3', art: '../../assets/img/keyframes/keyframe-01-the-depot-at-dawn.png', spread: 'ch13-depot', progress: 48,
+      title: 'Zajezdnia pod mgłą', scene: 'ROZDZIAŁ 2B · ZA BRAMĄ STAREJ ZAJEZDNI', audio: '../audio/game-depot.mp3', art: '../../assets/img-webp/keyframes/keyframe-01-the-depot-at-dawn.webp', spread: 'ch13-depot', progress: 48,
       shots: [
-        { src: '../../assets/img/keyframes/keyframe-01-the-depot-at-dawn.png', title: 'Brama zajezdni', caption: 'Szeroki plan: świt jeszcze nie dotarł do wnętrza hali.', clueId: 'depot-gate', clue: 'Zamek jest otwarty od środka.', item: 'Odprysk mosiądzu' },
-        { src: '../../assets/img/scenes/scene-27-the-last-tram.png', title: 'Ostatni tramwaj', caption: 'Niski kąt kamery prowadzi wzrok ku dzwonkowi.', clueId: 'depot-bell', clue: 'Na dzwonku wyryto rytm: trzy, pauza, dwa, pauza, cztery.' },
-        { src: '../../assets/img/keyframes/keyframe-13-the-underpass-echo.png', title: 'Echo w tunelu', caption: 'Perspektywa torów znika w ciemności.', clueId: 'depot-tunnel', clue: 'Trzy uderzenia wracają z tunelu jako dwa — ktoś odpowiada.' },
+        { src: '../../assets/img-webp/keyframes/keyframe-01-the-depot-at-dawn.webp', title: 'Brama zajezdni', caption: 'Szeroki plan: świt jeszcze nie dotarł do wnętrza hali.', clueId: 'depot-gate', clue: 'Zamek jest otwarty od środka.', item: 'Odprysk mosiądzu' },
+        { src: '../../assets/img-webp/scenes/scene-27-the-last-tram.webp', title: 'Ostatni tramwaj', caption: 'Niski kąt kamery prowadzi wzrok ku dzwonkowi.', clueId: 'depot-bell', clue: 'Na dzwonku wyryto rytm: trzy, pauza, dwa, pauza, cztery.' },
+        { src: '../../assets/img-webp/keyframes/keyframe-13-the-underpass-echo.webp', title: 'Echo w tunelu', caption: 'Perspektywa torów znika w ciemności.', clueId: 'depot-tunnel', clue: 'Trzy uderzenia wracają z tunelu jako dwa — ktoś odpowiada.' },
       ],
       paragraphs: ['W pustej hali czeka tramwaj. Dzwonek odpowiada echem z tunelu, a tory na szkicowniku rozchodzą się w pięć stron — po jednej dla każdego z was.'],
       choices: [{ label: 'Odpowiedzieć dzwonkiem: trzy krótkie sygnały', next: 'puzzle', result: 'bell', effects: { item: 'Rytm tramwaju', clues: 2, trust: 1 } }, { label: 'Położyć żeton na torach i zaczekać', next: 'puzzle', result: 'token', effects: { item: 'Ślad pod torami', clues: 1, time: 1 } }],
     },
     puzzle: {
-      title: 'Szyfr pod brukiem', scene: 'ZAGADKA · RYTM STAREJ CZWÓRKI', audio: '../audio/game-puzzle.mp3', art: '../../assets/img/keyframes/keyframe-13-the-underpass-echo.png', spread: 'ch01-tram', progress: 76,
+      title: 'Szyfr pod brukiem', scene: 'ZAGADKA · RYTM STAREJ CZWÓRKI', audio: '../audio/game-puzzle.mp3', art: '../../assets/img-webp/keyframes/keyframe-13-the-underpass-echo.webp', spread: 'ch01-tram', progress: 76,
       shots: [
-        { src: '../../assets/img/keyframes/keyframe-13-the-underpass-echo.png', title: 'Tunel, który słucha', caption: 'Punkt zbiegu torów prowadzi do zamkniętych drzwi.', clueId: 'puzzle-echo', clue: 'Echo ma trzy dźwięki, dwie pauzy i cztery odbicia.' },
-        { src: '../../assets/img/keyframes/keyframe-04-the-clock-face.png', title: 'Zegar na ścianie', caption: 'Zbliżenie: wskazówki zatrzymały się na 3:24.', clueId: 'puzzle-clock', clue: 'Zegar podpowiada kolejność cyfr: 3 — 2 — 4.', item: 'Kod z zegara' },
-        { src: '../../assets/img/keyframes/keyframe-18-the-bricked-archway.png', title: 'Zamurowany łuk', caption: 'Za cegłami widać wąską szczelinę światła.', clueId: 'puzzle-arch', clue: 'Zaprawa jest świeża tylko w trzech miejscach.' },
+        { src: '../../assets/img-webp/keyframes/keyframe-13-the-underpass-echo.webp', title: 'Tunel, który słucha', caption: 'Punkt zbiegu torów prowadzi do zamkniętych drzwi.', clueId: 'puzzle-echo', clue: 'Echo ma trzy dźwięki, dwie pauzy i cztery odbicia.' },
+        { src: '../../assets/img-webp/keyframes/keyframe-04-the-clock-face.webp', title: 'Zegar na ścianie', caption: 'Zbliżenie: wskazówki zatrzymały się na 3:24.', clueId: 'puzzle-clock', clue: 'Zegar podpowiada kolejność cyfr: 3 — 2 — 4.', item: 'Kod z zegara' },
+        { src: '../../assets/img-webp/keyframes/keyframe-18-the-bricked-archway.webp', title: 'Zamurowany łuk', caption: 'Za cegłami widać wąską szczelinę światła.', clueId: 'puzzle-arch', clue: 'Zaprawa jest świeża tylko w trzech miejscach.' },
       ],
       paragraphs: ['Trzy uderzenia. Pauza. Dwa. Pauza. Cztery. Powtórz rytm i otwórz przejście.'],
       choices: [
@@ -46,11 +46,11 @@
       ],
     },
     ending: {
-      title: 'Ulica Pięciu Głosów', scene: 'FINAŁ · PRZED ŚWITEM', audio: '../audio/game-ending.mp3', art: '../../assets/img/scenes/scene-22-the-bridge-at-dawn.png', spread: 'epilog-dawn', progress: 100,
+      title: 'Ulica Pięciu Głosów', scene: 'FINAŁ · PRZED ŚWITEM', audio: '../audio/game-ending.mp3', art: '../../assets/img-webp/scenes/scene-22-the-bridge-at-dawn.webp', spread: 'epilog-dawn', progress: 100,
       shots: [
-        { src: '../../assets/img/scenes/scene-22-the-bridge-at-dawn.png', title: 'Most o świcie', caption: 'Finałowy szeroki plan: pięć sylwetek na moście.', clueId: 'ending-bridge', clue: 'Pięć cieni łączy się w jedną linię na mapie.', item: 'Wspólna trasa' },
-        { src: '../../assets/img/scenes/scene-12-the-second-map.png', title: 'Druga mapa', caption: 'Widok z góry na linię, która zostaje na papierze.', clueId: 'ending-map', clue: 'Nowa ulica pojawiła się także na współczesnym planie.' },
-        { src: '../../assets/img/scenes/scene-07-the-rooftop-goodbye.png', title: 'Pożegnanie na dachu', caption: 'Ostatnie zbliżenie: szkicownik zamyka się o świcie.', clueId: 'ending-roof', clue: 'Na ostatniej stronie czeka puste miejsce na następną przygodę.' },
+        { src: '../../assets/img-webp/scenes/scene-22-the-bridge-at-dawn.webp', title: 'Most o świcie', caption: 'Finałowy szeroki plan: pięć sylwetek na moście.', clueId: 'ending-bridge', clue: 'Pięć cieni łączy się w jedną linię na mapie.', item: 'Wspólna trasa' },
+        { src: '../../assets/img-webp/scenes/scene-12-the-second-map.webp', title: 'Druga mapa', caption: 'Widok z góry na linię, która zostaje na papierze.', clueId: 'ending-map', clue: 'Nowa ulica pojawiła się także na współczesnym planie.' },
+        { src: '../../assets/img-webp/scenes/scene-07-the-rooftop-goodbye.webp', title: 'Pożegnanie na dachu', caption: 'Ostatnie zbliżenie: szkicownik zamyka się o świcie.', clueId: 'ending-roof', clue: 'Na ostatniej stronie czeka puste miejsce na następną przygodę.' },
       ],
       paragraphs: ['Żeton dotyka mapy. Tusz rozlewa się światłem, a dwie drogi łączą w Ulicę Pięciu Głosów.', '{outcome} {puzzle}'],
       choices: [{ label: 'Zagraj jeszcze raz — wybierz inną drogę', restart: true }, { label: 'Wróć do księgi', close: true }],

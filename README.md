@@ -708,3 +708,22 @@ repository is what is online.
 ---
 
 © 2026 Adrian Miki Studio. All artwork original to this project.
+
+## Licencja i prace w toku
+
+**Grafiki:** strona ładuje derivatywy webp z `assets/img-webp/` (31 MB). Oryginały PNG
+(`assets/img/`, 606 MB) nie są już w repozytorium — są w historii git i w Release
+`masters-v1` (archiwum do wgrania ręcznie, patrz `docs/REPO_WEIGHT.md`), a narzędzia piszą
+do tego folderu lokalnie. Tak samo wallpapery: galeria pokazuje JPG z `assets/media/wallpapers/`,
+a PNG 3840×2160 leżą w Release `wallpapers-v1`. Pilnuje tego `tests/site-assets.mjs`.
+
+Kod jest na licencji **MIT** (plik `LICENSE`). Fabuła, dialogi, keyframe'y, filmy,
+nagrania lektora i dźwięk to **dzieła autorskie — wszelkie prawa zastrzeżone**: repozytorium
+jest portfolio, nie biblioteką assetów. Fonty w `cinematic/fonts/` są na licencji SIL OFL 1.1
+(Cormorant Garamond, Manrope, DM Mono, Caveat — przez Fontsource), więc lecą z nami offline,
+bez pytania Google o zgodę.
+
+Testy: `npm install --no-save jsdom && node tests/run-all.mjs` — 74 testy jednostkowe i jedenaście
+suit jsdom (532 asercje). `package.json` celowo nie jest w repo (`.gitignore`: narzędzia testowe
+instaluje się lokalnie), więc CI dokłada `jsdom@31` jedną komendą i uruchamia ten sam plik.
+
