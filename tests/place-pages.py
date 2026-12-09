@@ -8,7 +8,10 @@ so the test breaks each one in a throwaway copy and checks what the builder is
 supposed to do:
 
   1. every location gets a page, the index lists them all;
-  2. a page carries the place's facts and its neighbours, and no borrowed photo;
+  2. a page carries the place's facts, its neighbours and no borrowed photo;
+     structured data (`schema.org Place`) states only what the data holds —
+     a fictional place gets no coordinates, a photo-less place no image;
+     `sitemap.xml` lists exactly the pages that exist;
   3. a plate anchored at a place (`mapPlace`) appears with its three variants;
   4. a plate without an anchor appears nowhere;
   5. pruning: a page for a location that no longer exists is removed;
@@ -88,6 +91,34 @@ def main() -> int:
               '<figure class="hero"><span class="glyph"' in page, "hero img present")
     for neighbour in (sample.get("related") or [])[:1]:
         check("the page links a neighbouring place", f'href="../{neighbour}/"' in page)
+
+    # ── 2b. structured data — only what the data holds
+    import re
+    match = re.search('<script type="application/ld\\+json">(.*?)</script>', page, re.S)
+    check("the page carries schema.org Place data", match is not None)
+    if match:
+        data = json.loads(match.group(1))
+        check("the structured data names the place", data.get("name") == sample.get("name_pl"))
+        check("the structured data uses the canonical url",
+              data.get("url", "").endswith(f"/warsaw-map/miejsce/{sample['id']}/"), data.get("url", ""))
+        if sample.get("precision") == "fiction" or sample.get("lat") is None:
+            check("a fictional place gets no invented coordinates", "geo" not in data)
+        else:
+            check("a real place states its coordinates",
+                  data.get("geo", {}).get("latitude") == round(float(sample["lat"]), 6))
+        if not sample.get("image"):
+            check("a place without a photograph has no structured image", "image" not in data)
+
+    # ── 2c. sitemap lists exactly the pages that exist
+    import xml.etree.ElementTree as ET
+    tree = ET.parse(out / "sitemap.xml")
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [e.text for e in tree.getroot().findall("s:url/s:loc", ns)]
+    check("the sitemap lists every page plus the index", len(locs) == len(places) + 1, str(len(locs)))
+    prefix = "https://adrianmikigo-cloud.github.io/04/warsaw-map/miejsce/"
+    missing = [u for u in locs if not u.startswith(prefix)
+               or not (out / u[len(prefix):].strip("/") / "index.html").is_file()]
+    check("every sitemap url resolves to a generated page", not missing, ", ".join(missing[:2]))
 
     # ── 3. an anchored plate appears with all variants
     edit_json(catalog, lambda d: d["plates"][0].update({"mapPlace": sample["id"]}))

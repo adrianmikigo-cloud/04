@@ -148,6 +148,54 @@ def plate_block(plate: dict) -> str:
     </article>'''
 
 
+SITE = "https://adrianmikigo-cloud.github.io/04"
+
+
+def canonical(place_id: str) -> str:
+    return f"{SITE}/warsaw-map/miejsce/{place_id}/"
+
+
+def structured_data(city: dict, place: dict, cat: dict, photos: list[dict]) -> str:
+    """schema.org Place — only fields the data actually holds.
+
+    No `geo` when the location is fiction, no `image` when there is none:
+    a search engine must not be told a made-up coordinate.
+    """
+    data: dict = {
+        "@context": "https://schema.org",
+        "@type": "Place",
+        "name": place.get("name_pl") or place["id"],
+        "url": canonical(place["id"]),
+        "description": place.get("summary_pl") or "",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": city.get("name_pl") or "Warszawa",
+            "addressCountry": "PL",
+        },
+    }
+    if place.get("name"):
+        data["alternateName"] = place["name"]
+    if place.get("address_pl"):
+        data["address"]["streetAddress"] = place["address_pl"]
+    if place.get("district"):
+        data["containedInPlace"] = {"@type": "AdministrativeArea", "name": place["district"]}
+    if place.get("lat") is not None and place.get("lng") is not None and place.get("precision") != "fiction":
+        data["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": round(float(place["lat"]), 6),
+            "longitude": round(float(place["lng"]), 6),
+        }
+    image = absolute_image(place)
+    if image:
+        data["image"] = image
+    if photos:
+        data["subjectOf"] = {"@type": "ImageGallery", "name": "W galerii", "numberOfItems": len(photos)}
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    # "</" would close the <script> early; JSON allows the escaped solidus
+    payload = payload.replace("</", "<\\/")
+    return '<script type="application/ld+json">' + payload + "</script>"
+
+
 def page(city: dict, place: dict, cat: dict, photos: list[dict], plates: list[dict],
          neighbours: list[dict]) -> str:
     label = place.get("name_pl") or place["id"]
@@ -196,7 +244,8 @@ def page(city: dict, place: dict, cat: dict, photos: list[dict], plates: list[di
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(label)} — {esc(city.get("name_pl") or "Warszawa")} · WARSAW MAP</title>
 <meta name="description" content="{esc(label)}, {esc(district)} — {esc((place.get("summary_pl") or "")[:150])}">
-<link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/warsaw-map/miejsce/{esc(place["id"])}/">
+<link rel="canonical" href="{esc(canonical(place["id"]))}">
+{structured_data(city, place, cat, photos)}
 <meta property="og:type" content="article">
 <meta property="og:title" content="{esc(label)} — WARSAW MAP">
 <meta property="og:description" content="{esc((place.get("summary_pl") or "")[:180])}">
@@ -338,6 +387,24 @@ def index_page(city: dict, all_places: list[dict], cats: dict) -> str:
 '''
 
 
+def sitemap(all_places: list[dict]) -> str:
+    """`sitemap.xml` for the 47 place pages plus the index.
+
+    `lastmod` is deliberately absent: the generator has no truthful per-page
+    modification date, and a fabricated one is worse than none.
+    """
+    urls = [f"{SITE}/warsaw-map/miejsce/"] + [
+        canonical(p["id"]) for p in all_places if p.get("id")
+    ]
+    body = "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + body +
+        "</urlset>\n"
+    )
+
+
 def build(check: bool = False) -> int:
     city, all_places = places()
     if not all_places:
@@ -350,6 +417,15 @@ def build(check: bool = False) -> int:
 
     index_content = index_page(city, all_places, cats)
     index_target = OUT / "index.html"
+    sitemap_content = sitemap(all_places)
+    sitemap_target = OUT / "sitemap.xml"
+    if check:
+        current_map = sitemap_target.read_text(encoding="utf-8") if sitemap_target.is_file() else ""
+        if current_map != sitemap_content:
+            stale.append(sitemap_target.relative_to(ROOT).as_posix())
+    else:
+        sitemap_target.parent.mkdir(parents=True, exist_ok=True)
+        sitemap_target.write_text(sitemap_content, encoding="utf-8")
     if check:
         current = index_target.read_text(encoding="utf-8") if index_target.is_file() else ""
         if current != index_content:
