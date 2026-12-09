@@ -154,7 +154,6 @@ assets/media/logos/logo-pl-08-sketchbook-ink.png
 assets/media/logos/logo-pl-09-transit-nodes.png
 assets/media/logos/logo-pl-10-archive-stamp.png
 universal-website-modifier/thumbnail.png
-wallpapers_arcane_oil/LOGO_TRANSPARENT.png
 assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-20-rainy-stop-boarding.png
 assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-21-glowing-sketchbook.png
 assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-22-unmapped-bridge-ghost-stop.png
