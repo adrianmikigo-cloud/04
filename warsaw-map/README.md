@@ -202,3 +202,5 @@ Po dodaniu co najmniej dwóch miejsc w panelu „Moja trasa” wybierz „Cinema
 Na karcie miejsca sekcja „Trasy z tym miejscem” pokazuje gotowe trasy atlasu, numer przystanku oraz informację, czy trasa zawiera fikcję. Można pokazać trasę na mapie albo uruchomić Cinematic Tour. Własne trasy zapisane w przeglądarce nie są tu wyliczane.
 
 Po wybraniu gotowej trasy panel na mapie pokazuje uporządkowaną listę przystanków z oznaczeniami fikcji i lokalizacji przybliżonych. Kliknięcie otwiera kartę, gdzie można przejść do sąsiednich przystanków. Zamknięty panel da się przywrócić przyciskiem „Pokaż przystanki wybranej trasy”.
+
+Po wyświetleniu własnej trasy na mapie ten sam panel pokazuje także jej przystanki; zmiana kolejności w konstruktorze aktualizuje listę. Przycisk Cinematic Tour na mapie odtwarza aktualnie wyświetlaną własną trasę.

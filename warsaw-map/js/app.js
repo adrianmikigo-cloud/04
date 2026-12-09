@@ -211,8 +211,14 @@
   }
   function updateCustomRouteMap() {
     if (!map || !state.customRouteShown) return;
-    if (state.customRoute.length >= 2) map.showRoute(customRouteData());
-    else { map.clearRoute(); state.customRouteShown = false; }
+    if (state.customRoute.length >= 2) {
+      map.showRoute(customRouteData());
+      renderRouteInfo(customRouteData(), !$("#routeInfo").hidden);
+    } else {
+      map.clearRoute(); state.customRouteShown = false;
+      renderRouteInfo(null, false);
+    }
+    if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
   }
   /* Biblioteka przechowuje kopie; bieżąca trasa nadal ma swój osobny klucz. */
   const ROUTE_LIBRARY_KEY = "warsaw-map.route-library.v1";
@@ -297,6 +303,19 @@
     });
   }
 
+  function renderRouteInfo(route, open) {
+    $("#routeInfo").hidden = !route || !open;
+    $("#routeInfoOpen").hidden = !route || open;
+    $("#routeInfoTitle").textContent = route ? route.name_pl : "";
+    $("#routeInfoTheme").textContent = route ? (route.theme_pl || "Twoja trasa zapisana w tej przeglądarce.") : "";
+    $("#routeInfoStops").innerHTML = route ? route.stops.map((stop) => {
+      const place = WM.store.byId(stop.locationId);
+      if (!place) return "";
+      const precision = place.precision === "fiction" ? "fikcja" : place.precision === "approx" ? "rejon" : "";
+      return '<li><button type="button" data-route-location="' + esc(place.id) + '">' + esc(place.name_pl) + '<small>' + esc(precision) + '</small></button></li>';
+    }).join("") : "";
+  }
+
   function routeShareURL() {
     const url = new URL(location.href);
     url.search = ""; url.hash = "";
@@ -364,7 +383,9 @@
     $("#customRouteMap").addEventListener("click", () => {
       if (!map || state.customRoute.length < 2) return;
       state.customRouteShown = true; map.showRoute(customRouteData());
-      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true; $("#routeInfo").hidden = true; $("#routeInfoOpen").hidden = true;
+      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true;
+      renderRouteInfo(customRouteData(), true);
+      if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
       $("#customRoute").hidden = true;
       toast("Moja trasa: połączenia w linii prostej");
     });
@@ -423,7 +444,7 @@
       return r ? '<a href="#" data-related="' + r.id + '">' + esc(r.name_pl) + "</a>" : "";
     }).join("");
 
-    const selectedRoute = WM.store.db.routes.find((r) => r.id === ($("#routeSel") && $("#routeSel").value));
+    const selectedRoute = state.customRouteShown ? customRouteData() : WM.store.db.routes.find((r) => r.id === ($("#routeSel") && $("#routeSel").value));
     const selectedIndex = selectedRoute ? selectedRoute.stops.findIndex((s) => s.locationId === l.id) : -1;
     const prevStop = selectedIndex > 0 ? WM.store.byId(selectedRoute.stops[selectedIndex - 1].locationId) : null;
     const nextStop = selectedIndex >= 0 && selectedIndex < selectedRoute.stops.length - 1 ? WM.store.byId(selectedRoute.stops[selectedIndex + 1].locationId) : null;
@@ -1099,6 +1120,7 @@
     });
     $("#tourBtn") && $("#tourBtn").addEventListener("click", () => {
       const sel = $("#routeSel");
+      if (state.customRouteShown && state.customRoute.length >= 2) { startTour(customRouteData()); return; }
       const picked = sel && sel.value ? WM.store.db.routes.find((r) => r.id === sel.value) : null;
       startTour((picked || WM.store.db.routes[0]).id);
     });
@@ -1138,7 +1160,7 @@
       $("#routeInfo").hidden = true; $("#routeInfoOpen").hidden = false; $("#routeInfoOpen").focus();
     });
     $("#routeInfoOpen").addEventListener("click", () => {
-      if (!$("#routeSel").value) return;
+      if (!$("#routeSel").value && !state.customRouteShown) return;
       $("#routeInfo").hidden = false; $("#routeInfoOpen").hidden = true; $("#routeInfoClose").focus();
     });
     $("#routeInfoStops").addEventListener("click", (e) => {
@@ -1158,18 +1180,7 @@
         state.customRouteShown = false;
         $("#gpxBtn").disabled = !r;
         $("#gpxNote").hidden = !r;
-        $("#routeInfo").hidden = !r;
-        $("#routeInfoOpen").hidden = true;
-        if (r) {
-          $("#routeInfoTitle").textContent = r.name_pl;
-          $("#routeInfoTheme").textContent = r.theme_pl;
-          $("#routeInfoStops").innerHTML = r.stops.map((stop) => {
-            const place = WM.store.byId(stop.locationId);
-            if (!place) return "";
-            const precision = place.precision === "fiction" ? " · fikcja" : place.precision === "approx" ? " · rejon" : "";
-            return '<li><button type="button" data-route-location="' + esc(place.id) + '">' + esc(place.name_pl) + '<small>' + esc(precision.replace(/^ · /, "")) + '</small></button></li>';
-          }).join("");
-        } else { $("#routeInfoStops").innerHTML = ""; }
+        renderRouteInfo(r, !!r);
         if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
         if (!r) { map && map.clearRoute(); return; }
         map && map.showRoute(r);
