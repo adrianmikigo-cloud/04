@@ -15,6 +15,8 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   Gdy zdjęcia nie odpowiadają, podkład sam przechodzi na CARTO → OSM → **wektor**
   (granice dzielnic + Wisła), który działa całkowicie bez sieci.
   Przełącznik **Satelita / Wektor / Noc / Relief / Arcane / Oil / Retro** jest w rogu mapy.
+  Osobny **Oil Toon** to kreskówkowa kolorystyka zdjęć Oil: filtr bez rozmywania
+  detali, nie automatyczna zamiana mapy w rysunek.
   Dostępne są też osobne warianty Relief: **Arcane, Oil, Noir, Miedź, Ocean i Pastel**.
   To filtry kolorów na tym samym cieniowanym podkładzie Esri; nie zastępują oryginalnych widoków.
   Relief to cieniowana mapa topograficzna Esri. Noc i Arcane używają tej samej
@@ -22,7 +24,7 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   a Retro stylizuje współczesną mapę CARTO na stary papier — nie jest mapą historyczną.
   Wszystkie są płaskie: nie ma tu budynków 3D ani
   możliwości pochylenia kamery. Przycisk ◐ wyłącza standardowy kolor kinowy;
-  stylizacje Noc, Arcane, Oil, Retro i warianty Relief pozostają aktywne do zmiany podkładu.
+  stylizacje Noc, Arcane, Oil, Oil Toon, Retro i warianty Relief pozostają aktywne do zmiany podkładu.
 - **Powolny zjazd** — na karcie miejsca przycisk uruchamia 16-sekundowe zbliżenie
   od szerokiego ujęcia do maksymalnego dostępnego zoomu. Przycisk ■, Escape lub
   interakcja z mapą zatrzymuje ruch; ustawienie ograniczenia ruchu pomija animację.
