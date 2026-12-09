@@ -142,6 +142,8 @@ node tools/voice-cast.mjs script zosia    # gotowy tekst do nagrania: numer, klu
 node tools/voice-cast.mjs verify          # spójność obsady, próbek i map plików (exit 1 przy błędzie)
 ```
 
+- Dla każdej obsadzonej roli leży gotowy skrypt w `voice/scripts/<rola>-<aktor>.txt`; test pilnuje,
+  żeby nie zgubił ani jednej linii z `js/data.js`.
 - `script` pisze `voice/scripts/<rola>-<aktor>.txt` — ten sam plik jest wejściem dla syntezy
   i dla człowieka przy mikrofonie. Warianty dialogu (np. Zosia z dowodem / bez dowodu) liczą się
   jako osobne nagrania, bo w grze rozbrzmiewa tylko jeden z nich.
@@ -150,8 +152,9 @@ node tools/voice-cast.mjs verify          # spójność obsady, próbek i map pl
 - **`voice/casting.html`** to podgląd: karta każdej roli, cała pula do odsłuchania, obecna obsada
   i policzone nagrania. Strona jest tylko czytelnią — edytuje się `cast.json`, nie HTML.
 
-Stan: lektor obsadzony (`voice-11`, 12 z 12 scen), cztery role postaci obsadzone, 8 z 23 kwestii
-nagranych. To nie jest brak — to kolejka, którą widać.
+Stan: lektor obsadzony (`voice-11`, 12 z 12 scen), cztery role postaci obsadzone, 30 z 35 linii
+nagranych — brakuje trzech wariantów Haliny i dwóch kwestii Antka. To nie jest brak, to kolejka,
+którą widać.
 
 ## Głosy postaci (D)
 
@@ -160,10 +163,13 @@ swoim głosem — po zakończeniu klipu lektora, nie na ślepo w środku zdania.
 
 | Postać | Głos | Kwestie |
 | --- | --- | --- |
-| Zosia | `voice-13` | 5 z 15 (warianty z dowodem i bez — do dogrania) |
-| Halina | `voice-14` | 2 z 5 |
-| Kuba | `voice-12` | 1 z 1 |
+| Zosia | `voice-13` | 11 z 11 |
+| Halina | `voice-14` | 4 z 7 (brakuje trzech wariantów w archiwum) |
+| Kuba | `voice-12` | 3 z 3 |
 | Antek | `voice-09` | 0 z 2 — obsadzony, jeszcze nie nagrany |
+
+W finale Halina i Kuba mówią **wewnątrz sceny Zosi**. Wariant dialogu może więc nieść własnego
+speakera (`variant.speaker`) i wtedy gra go inny aktor — inaczej Zosia czytałaby cudze zdanie.
 
 - Klipy leżą w `assets/audio/dialogue/<rola>-<scena>[-v<n>].mp3`. Wariant ma własny plik, bo
   w grze rozbrzmiewa tylko ten, który jest pokazany na ekranie.
@@ -378,7 +384,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Foley interfejsu: szuflada, kartka, ołówek, kroki — pod jednym przełącznikiem | gotowy |
 | Lektor AI per scena: 12 klipów, tryb misji i cisza, uczciwy fallback | gotowy |
 | System obsady: cast.json, generator skryptu do nagrania, verify w CI, strona obsady | gotowy |
-| Głosy postaci: osobny klip na kwestię, przekazanie po lektorze, cisza z powodem | gotowy (8 z 23 kwestii) |
+| Głosy postaci: osobny klip na kwestię, przekazanie po lektorze, cisza z powodem | gotowy (30 z 35 linii) |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |

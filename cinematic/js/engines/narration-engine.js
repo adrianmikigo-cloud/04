@@ -54,13 +54,25 @@ export const DIALOGUE_CAST = {
     'cipher-choice': 'zosia-cipher-choice.mp3',
     'dawn-1': 'zosia-dawn-1.mp3',
     'dawn-choice': 'zosia-dawn-choice.mp3',
+    'cipher-1#v1': 'zosia-cipher-1-v1.mp3',
+    'cipher-1#v2': 'zosia-cipher-1-v2.mp3',
+    'cipher-choice#v1': 'zosia-cipher-choice-v1.mp3',
+    'dawn-1#v1': 'zosia-dawn-1-v1.mp3',
+    'dawn-1#v2': 'zosia-dawn-1-v2.mp3',
+    'dawn-1#v5': 'zosia-dawn-1-v5.mp3',
   } },
   ANTEK: { role: 'antek', actor: 'voice-09', files: {} },
   HALINA: { role: 'halina', actor: 'voice-14', files: {
     'archive-1': 'halina-archive-1.mp3',
     'archive-2': 'halina-archive-2.mp3',
+    'dawn-1#v3': 'halina-dawn-1-v3.mp3',
+    'dawn-choice#v1': 'halina-dawn-choice-v1.mp3',
   } },
-  KUBA: { role: 'kuba', actor: 'voice-12', files: { 'depot-1': 'kuba-depot-1.mp3' } },
+  KUBA: { role: 'kuba', actor: 'voice-12', files: {
+    'depot-1': 'kuba-depot-1.mp3',
+    'dawn-1#v4': 'kuba-dawn-1-v4.mp3',
+    'dawn-choice#v2': 'kuba-dawn-choice-v2.mp3',
+  } },
 };
 
 export function dialogueKey(sceneId, variantIndex = 0) {

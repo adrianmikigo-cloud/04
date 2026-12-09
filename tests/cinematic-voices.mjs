@@ -52,10 +52,27 @@ const dialogueOnDisk = fs.readdirSync('assets/audio/dialogue').filter(name => na
 const mapped = Object.values(DIALOGUE_CAST).flatMap(entry => Object.values(entry.files));
 check('żadna kwestia na dysku nie jest sierotą', dialogueOnDisk.every(name => mapped.includes(name)), dialogueOnDisk.filter(n => !mapped.includes(n)).join(', '));
 
+// ── wariant może należeć do innej postaci ──────────────────────────────────
+// W finale Halina i Kuba mówią wewnątrz sceny Zosi. Jeśli wariant ma didaskalia z innym
+// imieniem, musi mieć własnego speakera — inaczej Zosia czytałaby cudze zdanie.
+const named = { Halina: 'HALINA', Kuba: 'KUBA', Antek: 'ANTEK', Zosia: 'ZOSIA' };
+for (const scene of scenes) {
+  for (const [i, variant] of (scene.dialogue?.variants || []).entries()) {
+    const leading = Object.keys(named).find(name => variant.text.startsWith(`${name} `));
+    if (!leading) continue;
+    check(`${scene.id}#v${i + 1} mówi ${leading}, nie ${scene.dialogue.speaker}`, variant.speaker === named[leading], `${variant.speaker}`);
+  }
+}
+check('Halina ma własne nagranie w scenie Zosi', dialogueFile('HALINA', 'dawn-1', 3) === 'halina-dawn-1-v3.mp3', String(dialogueFile('HALINA', 'dawn-1', 3)));
+check('Kuba ma własne nagranie w scenie Zosi', dialogueFile('KUBA', 'dawn-1', 4) === 'kuba-dawn-1-v4.mp3', String(dialogueFile('KUBA', 'dawn-1', 4)));
+check('Zosia nie czyta kwestii Haliny', dialogueFile('ZOSIA', 'dawn-1', 3) === null);
+const halinaSaid = resolveDialogueAudio({ preference: 'ai', speaker: 'HALINA', sceneId: 'dawn-1', variantIndex: 3 });
+check('wariant rozwiązywany jest na głos Haliny', halinaSaid.kind === 'dialogue' && halinaSaid.actor === 'voice-14', JSON.stringify(halinaSaid));
+
 // ── klucz linii i warianty ─────────────────────────────────────────────────
 check('klucz bez wariantu to scena', dialogueKey('dawn-1') === 'dawn-1');
 check('wariant ma własny klucz', dialogueKey('dawn-1', 2) === 'dawn-1#v2');
-check('wariant bez nagrania nie udaje nagrania', dialogueFile('ZOSIA', 'dawn-1', 2) === null);
+check('wariant bez nagrania nie udaje nagrania', dialogueFile('HALINA', 'archive-1', 1) === null, String(dialogueFile('HALINA', 'archive-1', 1)));
 
 // ── macierz decyzji ────────────────────────────────────────────────────────
 const spoken = resolveDialogueAudio({ preference: 'ai', speaker: 'ZOSIA', sceneId: 'intro-2' });

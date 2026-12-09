@@ -76,9 +76,12 @@
     const lines = [];
     for (const scene of scenes) {
       const dialogue = scene.dialogue;
-      if (!dialogue || dialogue.speaker !== role.speaker) continue;
-      lines.push({ key: scene.id, text: dialogue.text });
-      (dialogue.variants || []).forEach((variant, i) => lines.push({ key: `${scene.id}#v${i + 1}`, text: variant.text }));
+      if (!dialogue) continue;
+      if (dialogue.speaker === role.speaker) lines.push({ key: scene.id, text: dialogue.text });
+      (dialogue.variants || []).forEach((variant, i) => {
+        if ((variant.speaker || dialogue.speaker) !== role.speaker) return;
+        lines.push({ key: `${scene.id}#v${i + 1}`, text: variant.text });
+      });
     }
     return lines;
   };

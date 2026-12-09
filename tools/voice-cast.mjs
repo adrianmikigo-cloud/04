@@ -48,9 +48,14 @@ export function linesFor(role) {
     const lines = [];
     for (const scene of scenes) {
       const dialogue = scene.dialogue;
-      if (!dialogue || dialogue.speaker !== role.speaker) continue;
-      lines.push({ key: scene.id, where: scene.title, text: dialogue.text, file: files[scene.id] || null });
+      if (!dialogue) continue;
+      // A variant may belong to a different character than the base line (Halina and Kuba
+      // speak inside Zosia's dawn scenes), so the speaker is resolved per variant.
+      if (dialogue.speaker === role.speaker) {
+        lines.push({ key: scene.id, where: scene.title, text: dialogue.text, file: files[scene.id] || null });
+      }
       (dialogue.variants || []).forEach((variant, i) => {
+        if ((variant.speaker || dialogue.speaker) !== role.speaker) return;
         const key = `${scene.id}#v${i + 1}`;
         lines.push({ key, where: `${scene.title} (wariant)`, text: variant.text, file: files[key] || null });
       });
