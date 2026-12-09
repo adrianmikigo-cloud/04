@@ -12,9 +12,11 @@ import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
 import { getSituation, getStoryboard, getAtlasPlaces } from './engines/situation-engine.js?v=1';
 import { Reveal } from './engines/reveal-engine.js?v=1';
+import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
+import { normalizeCatalog, pickPlate, variantOf, plateCaption, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=1';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -29,6 +31,76 @@ let atlasSelected = null;
 const prefersReducedMotion = () => Boolean(engine?.state?.preferences?.reducedMotion) || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const revealStory = new Reveal({ reducedMotion: prefersReducedMotion });
 const revealLine = new Reveal({ reducedMotion: prefersReducedMotion });
+const sfx = new SfxEngine({ createAudio: src => new Audio(media.sfx(src)), volume: world.soundscape?.volume ?? 0.16 });
+let lastSceneKey = '';
+let lastTension = null;
+let lastSfxOn = null;
+const bridgeState = { plates: null, plate: null, variant: 'historical', loading: false };
+
+const sfxEnabled = () => engine.state.preferences.sfx !== false;
+function applySoundscape(mission, scene, situation) {
+  const on = sfxEnabled();
+  const sceneKey = `${engine.state.missionId}:${engine.state.sceneIndex}`;
+  if (on !== lastSfxOn) {
+    lastSfxOn = on;
+    sfx.setEnabled(on);
+    if (on) sfx.ambient(resolveCue(world, engine.state, mission, scene, situation, lastTension).ambient);
+  }
+  if (!on) { lastSceneKey = sceneKey; lastTension = situation.tension.level; return; }
+  if (sceneKey === lastSceneKey) return;
+  lastSceneKey = sceneKey;
+  const cue = resolveCue(world, engine.state, mission, scene, situation, lastTension);
+  lastTension = situation.tension.level;
+  sfx.ambient(cue.ambient);
+  if (cue.sting) sfx.sting(cue.sting);
+}
+function setBridgeSplit(value) {
+  const split = Math.max(0, Math.min(100, Math.round(value) || 0));
+  el.bridgeStage.style.setProperty('--split', `${split}%`);
+  el.bridgeSlider.setAttribute('aria-valuetext', `${split}% rekonstrukcji`);
+}
+function renderBridge() {
+  const plate = bridgeState.plate;
+  el.bridgeSection.hidden = !plate;
+  if (!plate) return;
+  const variant = variantOf(plate, bridgeState.variant) || plate.variants[0];
+  el.bridgeCopy.textContent = [plateCaption(plate), plate.place].filter(Boolean).join(' · ');
+  el.bridgeBefore.src = media.asset(plate.source);
+  el.bridgeBefore.alt = `Zdjęcie archiwalne: ${plate.title}`;
+  el.bridgeAfter.src = media.asset(variant.file);
+  el.bridgeAfter.alt = `Rekonstrukcja (${variant.label}): ${plate.title}`;
+  el.bridgeNote.textContent = [plate.note, BRIDGE_NOTE].filter(Boolean).join(' ');
+  el.bridgeLink.href = BRIDGE_HREF;
+  el.bridgeModes.replaceChildren(...plate.variants.map(item => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bridge-mode';
+    button.textContent = ({ historical: 'Historyczna', modern: 'Współczesna', future: 'Przyszłość' })[item.key] || item.label;
+    button.setAttribute('aria-pressed', String(item.key === variant.key));
+    button.onclick = () => { bridgeState.variant = item.key; renderBridge(); };
+    return button;
+  }));
+  setBridgeSplit(Number(el.bridgeSlider.value) || 58);
+}
+async function loadBridge() {
+  if (bridgeState.loading) return;
+  if (bridgeState.plates) { renderBridge(); return; }
+  if (typeof fetch !== 'function') { bridgeState.plates = []; return; }
+  bridgeState.loading = true;
+  try {
+    const response = await fetch(BRIDGE_SOURCE, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = normalizeCatalog(await response.json());
+    bridgeState.plates = data.plates;
+    bridgeState.plate = pickPlate(data.plates, world.atlas?.city || 'warsaw');
+    bridgeState.variant = bridgeState.plate?.variants[0]?.key || 'historical';
+  } catch {
+    bridgeState.plates = [];
+    bridgeState.plate = null;
+  }
+  bridgeState.loading = false;
+  renderBridge();
+}
 const audioEngine = new AudioEngine(el.narrationAudio);
 const slider = new SliderEngine({ images:[el.sceneImageA,el.sceneImageB], video:el.sceneVideo, sceneCounter:el.sceneCounter, progressFill:el.progressFill, storyProgressLabel:el.storyProgressLabel, sceneCaption:el.sceneCaption, narrative:el.narrative, status:el.clueNotice }, () => advance());
 
@@ -44,6 +116,7 @@ function setTheme() {
   el.captionsButton.setAttribute('aria-pressed', String(engine.state.preferences.captions));
   el.autoButton.setAttribute('aria-pressed', String(engine.state.preferences.autoPlay));
   el.motionToggle.checked = Boolean(engine.state.preferences.reducedMotion);
+  el.sfxToggle.checked = sfxEnabled();
   el.autoSetting.checked = Boolean(engine.state.preferences.autoPlay);
   el.autoSpeed.value = String(engine.state.preferences.autoSpeed);
   el.captionText.closest('.scene-caption').hidden = !engine.state.preferences.captions;
@@ -188,6 +261,7 @@ function renderAtlas() {
   }));
   const target = atlasSelected && places.some(place => place.id === atlasSelected) ? atlasSelected : current?.id;
   if (target) selectPlace(target);
+  loadBridge();
 }
 function emptyLabel(text) { const node=document.createElement('span'); node.className='empty-label'; node.textContent=text; return node; }
 function render() {
@@ -242,7 +316,9 @@ function render() {
     if(narrationAuto&&!paused) audioEngine.play(audioPath).then(enabled=>{el.audioButton.setAttribute('aria-pressed',String(enabled));el.audioButton.classList.toggle('is-on',enabled);});
     el.audioButton.setAttribute('aria-pressed',String(audioEngine.enabled));
     el.audioButton.classList.toggle('is-on',audioEngine.enabled);
-    renderSituation(getSituation(world,engine.state,mission,scene));
+    const situation=getSituation(world,engine.state,mission,scene);
+    renderSituation(situation);
+    applySoundscape(mission,scene,situation);
     if(activeDrawer==='atlasDrawer') renderAtlas();
     slider.setAuto(false);
     const renderToken=++renderSeq;
@@ -281,7 +357,7 @@ function openDrawer(id) {
 }
 function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; document.body.classList.remove('drawer-open'); }
 function showMissionTab(tab) { const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
-function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();el.sceneVideo.pause();} else {render();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
+function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();sfx.pause();el.sceneVideo.pause();} else {render();sfx.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
 function populateSettings() {
   for(const [value,item] of Object.entries(layouts)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.layoutSelect.append(opt);}
   for(const [value,item] of Object.entries(palettes)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.paletteSelect.append(opt);}
@@ -312,6 +388,14 @@ function bind() {
   el.layoutSelect.onchange=()=>{engine.updatePreference('layout',el.layoutSelect.value);render();};
   el.paletteSelect.onchange=()=>{engine.updatePreference('palette',el.paletteSelect.value);render();};
   el.motionToggle.onchange=()=>{engine.updatePreference('reducedMotion',el.motionToggle.checked);render();};
+  el.sfxToggle.onchange=()=>{
+    engine.updatePreference('sfx',el.sfxToggle.checked);
+    const mission=getMission(world,engine.state),scene=getScene(world,engine.state),situation=getSituation(world,engine.state,mission,scene);
+    sfx.setEnabled(el.sfxToggle.checked&&!paused);
+    if(el.sfxToggle.checked){const cue=resolveCue(world,engine.state,mission,scene,situation,situation.tension.level);sfx.ambient(cue.ambient);lastSfxOn=true;lastSceneKey=`${engine.state.missionId}:${engine.state.sceneIndex}`;announce('Dźwięki sceny włączone.');}
+    else {lastSfxOn=false;announce('Dźwięki sceny wyciszone.');}
+  };
+  el.bridgeSlider.oninput=()=>setBridgeSplit(Number(el.bridgeSlider.value));
   el.restartButton.onclick=()=>{if(confirm('Usunąć zapis i rozpocząć opowieść od początku?')){clearSave();audioEngine.stop();closeDrawer();engine.restart();render();announce('Nowa opowieść gotowa.');}};
   el.replayButton.onclick=()=>{audioEngine.stop();narrationAuto=false;engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
   document.addEventListener('keydown',event=>{
