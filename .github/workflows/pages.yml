@@ -57,6 +57,10 @@ jobs:
       - name: Build WARSAW MAP media index
         # Reads city-reborn/data/index.json, so it runs after CITY REBORN publish.
         run: python3 tools/build_warsaw_media.py
+      - name: Build studio index
+        # Index of every asset in assets/ (836 items) — the studio browser reads
+        # it instead of walking the tree at runtime.
+        run: python3 tools/build_studio_index.py
       - name: Build WARSAW MAP place pages
         # One permanent page per location, generated from locations.json,
         # media.json and the CITY REBORN catalogue (anchored plates only).
