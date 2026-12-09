@@ -283,3 +283,9 @@ Przy kolejnych publikacjach sprawdź zawartość gałęzi, manifesty, katalog, s
 
 Nazwa strony i projektu to **WARSAW MAP**. Używaj zatwierdzonego przezroczystego logo `assets/media/logos/logo-en-02c-spire-transparent.png`; nie zmieniaj historycznych filmów ani ilustracji z wcześniejszą nazwą.
 | 2026-12-08 | [#138](https://github.com/adrianmikigo-cloud/04/pull/138) | **B5** — prompt Google Flow / Veo „Frames to Video” (poprawiona wersja briefu: jeden efekt przejścia, zero negacji, konkretne parametry kamery i dźwięku) + zamienniki przejścia i wariant dla kadrów „Arcane oil”. |
+
+### Mapa z lotu ptaka, bez klucza API — 2026-12-08
+
+> „z google maps z lotu ptaka i przerobic”
+
+Podkład mapy to zdjęcia lotnicze **Esri World Imagery** (Maxar / Earthstar Geographics) — publiczne kafelki bez klucza API, z atrybucją w rogu mapy. Google nie udostępnia kafelków satelitarnych bez klucza ani poza własnym API, więc „Google Maps z lotu ptaka” zastępuje się legalnym źródłem o zbliżonym wyglądzie. Zdjęcia dostają winietę i redukcję nasycenia (przycisk ◐ wyłącza kolor kinowy), a kontury dzielnic — ciemną obwódkę pod złotą linią, żeby były czytelne na zdjęciach. Fallback: `satellite → night → osm → vector`; wektor działa bez sieci i bez klucza. Przełącznik **Satelita / Wektor / Noc** zapamiętuje wybór w `localStorage`.

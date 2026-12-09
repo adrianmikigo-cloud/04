@@ -692,22 +692,42 @@
       toast(on ? "Ukryto miejsca fikcyjne" : "Pokazano miejsca fikcyjne");
     });
     $("#tourBtn") && $("#tourBtn").addEventListener("click", () => {
-      $("#baseBtn") && $("#baseBtn").addEventListener("click", (e) => {
-      const b = e.currentTarget;
-      const goOffline = b.getAttribute("aria-pressed") !== "true";
-      b.setAttribute("aria-pressed", String(goOffline));
-      map.setOffline(goOffline);
-    });
-    const sel = $("#routeSel");
+      const sel = $("#routeSel");
       const picked = sel && sel.value ? WM.store.db.routes.find((r) => r.id === sel.value) : null;
       startTour((picked || WM.store.db.routes[0]).id);
     });
-    $("#baseBtn") && $("#baseBtn").addEventListener("click", (e) => {
-      const b = e.currentTarget;
-      const goOffline = b.getAttribute("aria-pressed") !== "true";
-      b.setAttribute("aria-pressed", String(goOffline));
-      map.setOffline(goOffline);
-    });
+
+    // podkład mapy: satelita (zdjęcia lotnicze, bez klucza) / wektor / noc
+    const baseSwitch = $("#baseSwitch");
+    const syncBase = (id) => {
+      $$("#baseSwitch [data-base]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.base === id));
+      });
+    };
+    if (baseSwitch && map) {
+      map.onBaseChange = syncBase;
+      syncBase(map.base);
+      baseSwitch.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-base]");
+        if (!b || !map) return;
+        map.setBase(b.dataset.base);
+      });
+    }
+
+    // kolor kinowy podkładu: winieta + redukcja nasycenia zdjęć
+    const gradeBtn = $("#gradeBtn");
+    if (gradeBtn) {
+      const syncGrade = (on) => {
+        gradeBtn.setAttribute("aria-pressed", String(on));
+        document.documentElement.dataset.grade = on ? "on" : "off";
+      };
+      syncGrade(gradeBtn.getAttribute("aria-pressed") === "true");
+      gradeBtn.addEventListener("click", () => {
+        const on = gradeBtn.getAttribute("aria-pressed") !== "true";
+        syncGrade(on);
+        toast(on ? "Kolor kinowy podkładu: włączony" : "Kolor kinowy podkładu: wyłączony");
+      });
+    }
     const sel = $("#routeSel");
     if (sel) {
       sel.innerHTML = '<option value="">Trasa: brak</option>' +

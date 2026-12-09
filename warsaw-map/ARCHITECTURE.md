@@ -170,8 +170,8 @@ Komponenty nie znają nazw motywów — tylko zmienne.
 | 7 | `ivory` | Ivory & Charcoal | jasny |
 | 8 | `neon` | Neon City | ciemny |
 
-Przy motywach jasnych automatycznie zmienia się podkład mapy (CARTO light zamiast dark)
-i tryb `color-scheme`, żeby natywne kontrolki nie świeciły na biało.
+Przy motywach jasnych zmienia się tylko tryb `color-scheme` i kolory wektorów, żeby
+natywne kontrolki nie świeciły na biało — podkład mapy zawsze wybiera użytkownik.
 
 Wybór układu i motywu jest zapisywany w `localStorage` (`warsaw-map.prefs.v1`).
 
@@ -212,17 +212,26 @@ Zasady:
 ## 6. Mapa
 
 - **Leaflet 1.9.4** vendored w `assets/vendor/leaflet/` — brak zależności od CDN w runtime.
-- **Podkład offline (domyślny):** granice 18 dzielnic z `data/warszawa-dzielnice.geojson`
+- **Podkład domyślny — zdjęcia lotnicze:** Esri World Imagery
+  (`server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer`), publiczne
+  kafelki bez klucza API, atrybucja Esri / Maxar / Earthstar w rogu mapy. To odpowiednik
+  „Google Maps z lotu ptaka” bez naruszania licencji Google — Google nie udostępnia
+  kafelków satelitarnych bez klucza ani poza własnym API.
+- **Przeróbka kinowa:** zdjęcia dostają winietę i redukcję nasycenia (pane `wm-grade`,
+  `z-index: 350` — nad kafelkami, pod wektorami i znacznikami), a kontury dzielnic mają
+  ciemną obwódkę pod złotą linią, dzięki czemu są czytelne na zdjęciach. Przycisk ◐
+  w narzędziach mapy wyłącza kolor kinowy (`html[data-grade]`).
+- **Podkład wektorowy (offline):** granice 18 dzielnic z `data/warszawa-dzielnice.geojson`
   plus bieg Wisły z `data/wisla.geojson` (Natural Earth 10m, domena publiczna, przycięty
   do obwiedni miasta). Dzielnice mają naprzemienne wypełnienie, etykiety i podpowiedzi
-  po najechaniu; klik na dzielnicy przybliża jej obrys.
-  (79 KB, współrzędne zaokrąglone do 5 miejsc, źródło: społecznościowy zbiór
-  `andilabs/warszawa-dzielnice-geojson`). Rysuje się natychmiast, bez sieci i bez klucza.
-- **Kafelki jako ulepszenie, nie warunek:** OSM / CARTO dark / CARTO light. Po pierwszym
-  załadowanym kafelku aplikacja przechodzi w tryb online i przyciemnia granice;
-  gdy kafelki padają (6 błędów → zapasowe źródło, potem rezygnacja), wraca do granic
-  i pokazuje komunikat. Przycisk ◈ w narzędziach mapy wymusza tryb offline/online.
-  **Żadne z tych źródeł nie wymaga klucza API.**
+  po najechaniu; klik na dzielnicy przybliża jej obrys. (79 KB, współrzędne zaokrąglone
+  do 5 miejsc, źródło: społecznościowy zbiór `andilabs/warszawa-dzielnice-geojson`).
+  Rysuje się natychmiast, bez sieci i bez klucza.
+- **Fallback podkładu:** 6 błędów kafelków → następny z listy
+  `satellite → night → osm → vector`; wektor nie potrzebuje sieci. Komunikat w
+  `.map-note` opisuje każde przełączenie. **Żadne źródło nie wymaga klucza API.**
+- **Przełącznik podkładu** `#baseSwitch` (Satelita / Wektor / Noc) zapamiętuje wybór
+  w `localStorage` (`wm.base`) i działa też na mapie CINEMATIC TOUR.
 - **Klastrowanie** własne, w JS: poniżej zoom 15 markery w promieniu ~54 px łączą się
   w licznik; klik przybliża o 2 poziomy. Bez wtyczki, bez zależności.
 - **Markery** to `divIcon` z glifem kategorii; miejsca fikcyjne mają przerywaną obwódkę.
@@ -238,7 +247,7 @@ Zasady:
 | zdjęcia kart | webp 1600 px z istniejącego pipeline'u repo |
 | podgląd kadrów | 14 elementów, `loading="lazy"` |
 | błąd danych | komunikat w liście + log do konsoli; strona nie jest pusta |
-| błąd kafelków | fallback źródła → podkład z granic dzielnic (offline) z komunikatem |
+| błąd kafelków | fallback `satellite → night → osm → vector` → granice dzielnic (offline) z komunikatem |
 | błąd `shots.json` | pasek kadrów pokazuje „niedostępne”, KPI pomija kategorię |
 | `localStorage` zablokowany | preferencje po prostu nie są pamiętane |
 | zmiana układu | `map.invalidateSize()` po 60 ms (Leaflet musi przeliczyć rozmiar) |
