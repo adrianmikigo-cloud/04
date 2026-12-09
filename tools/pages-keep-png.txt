@@ -165,3 +165,9 @@ assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-23-stepping-into-the-mi
 assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-24-the-cord-is-decorative.png
 assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-25-the-pencil-moves-alone.png
 assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-09-that-is-anteks-handwriting.png
+
+# ── CITY REBORN — maintained by tools/city_reborn.py publish ──
+city-reborn/restored/warsaw-1945-street-01/future.png
+city-reborn/restored/warsaw-1945-street-01/historical.png
+city-reborn/restored/warsaw-1945-street-01/modern.png
+city-reborn/source/warsaw/inne/warsaw-1945-street-01.png

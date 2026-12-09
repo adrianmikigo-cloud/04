@@ -15,6 +15,7 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 | W-03 | Generowanie wallpaper Arcane / Fortiche | [`WALLPAPER_WORKFLOW.md`](WALLPAPER_WORKFLOW.md) | aktywny | Połączenie charactery × scenerie w stylu Arcane/Fortiche, nowe efekty atmosferyczne, upscale 1920px, logo, web-JPEG, galeria `wallpaper.html`, deploy Pages. |
 | W-04 | Generowanie ujec ze scenariusza | [`SCENARIO_SCENE_WORKFLOW.md`](SCENARIO_SCENE_WORKFLOW.md) | aktywny | Ujęcia scen z `SCENARIUSZ.md`/`SCENARIO.md` w identitety WARSAW FIVE (cinematic digital realism), rejestr w `project.json`, manifest, biblioteka `#library` i katalog, deploy Pages. |
 | W-05 | Gra filmowa FIVE VOICES — produkcja i publikacja | [`cinematic/README.md`](cinematic/README.md) | aktywny | Scenariusz i graf misji w `cinematic/js/data.js`, silniki (`story`, `mission`, `evidence`, `save`, `audio`), walidacja grafu i testy `node --test tests/cinematic.test.mjs`, publikacja pod `/04/cinematic/` (Pages). Nazwa marki i adres: [`PROJECTS.md`](PROJECTS.md). |
+| W-06 | CITY REBORN — rekonstrukcja z fotografii archiwalnej | [`city-reborn/README.md`](city-reborn/README.md) · plan: [`city-reborn/ROADMAP.md`](city-reborn/ROADMAP.md) | aktywny | `ingest` (zdjęcie + źródło archiwalne) → `generate` (3 warianty, cache) → `publish` (katalog + podglądy WebP + dossier proweniencji) → mostek lokalny. Test `node tests/city-reborn.mjs`. |
 
 ---
 

@@ -103,6 +103,7 @@
     </div>
     <div class="detail-tools">
       <a class="btn ghost" id="dDownload" download data-i18n="detail.download">Pobierz najwyższą rozdzielczość</a>
+      <a class="btn ghost" id="dDossier" download data-i18n="detail.dossier">Pobierz dossier</a>
       <a class="btn ghost" id="dOpen" target="_blank" rel="noopener" data-i18n="detail.open">Otwórz plik ↗</a>
     </div>
   </div>
@@ -134,6 +135,12 @@
         </div>
         <p class="note" id="dDistrictNote"></p>
       </section>
+      <section>
+        <h3 data-i18n="meta.source">Zdjęcie źródłowe</h3>
+        <div class="source" id="dSource"></div>
+        <a class="btn ghost" id="dSourceLink" target="_blank" rel="noopener" hidden data-i18n="source.open">Zobacz rekord w archiwum ↗</a>
+        <p class="note" id="dSourceNote"></p>
+      </section>
       <section id="genBox">
         <h3 data-i18n="meta.generate">Generowanie</h3>
         <div class="gen-actions" id="dGenerate"></div>
@@ -142,6 +149,8 @@
       <section>
         <h3 data-i18n="meta.provenance">Pochodzenie</h3>
         <details class="prompt"><summary data-i18n="meta.prompt">Prompt wariantu</summary><pre id="dPrompt">—</pre></details>
+        <a class="btn ghost mini" id="dPromptFile" download hidden data-i18n="meta.promptFile">Pobierz zamrożony prompt (JSON)</a>
+        <a class="btn ghost mini" id="dDossier2" download data-i18n="detail.dossier">Pobierz dossier</a>
       </section>
       <p class="disclaimer small" data-i18n="hero.disclaimer">Wizualizacje AI to hipotezy odbudowy, nie dokumentacja konserwatorska.</p>
     </aside>

@@ -39,7 +39,14 @@ const I18N = {
     'lib.search': 'Szukaj: miasto, dzielnica, tytuł…',
     'lib.empty': 'Brak płyt dla tego filtra.',
     'detail.download': 'Pobierz najwyższą rozdzielczość',
+    'detail.dossier': 'Pobierz dossier',
     'detail.open': 'Otwórz plik ↗',
+    'meta.source': 'Zdjęcie źródłowe',
+    'meta.promptFile': 'Pobierz zamrożony prompt (JSON)',
+    'source.open': 'Zobacz rekord w archiwum ↗',
+    'source.known': 'Archiwum: {a} · {c}',
+    'source.none': 'Brak potwierdzonego rekordu archiwalnego. To zdjęcie dostarczone przez użytkownika — link do archiwum dopiszemy, gdy tylko będzie znane. Dossier zawiera hash i pełną proweniencję.',
+    'source.file': '{w}×{h} · {f} · {b}',
     'cmp.original': 'ORYGINAŁ',
     'cmp.hint': 'Przeciągnij suwak (lub użyj ← →), aby porównać. Klawisze 1–3 zmieniają wariant.',
     'meta.plate': 'Płyta',
@@ -95,7 +102,14 @@ const I18N = {
     'lib.search': 'Search: city, district, title…',
     'lib.empty': 'No plates for this filter.',
     'detail.download': 'Download highest resolution',
+    'detail.dossier': 'Download dossier',
     'detail.open': 'Open file ↗',
+    'meta.source': 'Source photograph',
+    'meta.promptFile': 'Download frozen prompt (JSON)',
+    'source.open': 'See the archive record ↗',
+    'source.known': 'Archive: {a} · {c}',
+    'source.none': 'No confirmed archival record yet. This photograph was supplied by the user — the archive link will be added as soon as it is known. The dossier carries the hash and the full provenance.',
+    'source.file': '{w}×{h} · {f} · {b}',
     'cmp.original': 'ORIGINAL',
     'cmp.hint': 'Drag the handle (or use ← →) to compare. Keys 1–3 switch variant.',
     'meta.plate': 'Plate',
@@ -142,7 +156,10 @@ const t = (key, vars = {}) => {
   return out;
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const asset = (rel) => (rel ? new URL(/^https?:/.test(rel) ? rel : '../' + rel.replace(/^\.?\//, ''), location.href).href : '');
+const asset = (rel, version = '') => (rel ? new URL(/^https?:/.test(rel) ? rel : '../' + rel.replace(/^\.?\//, ''), location.href).href + (version ? `?v=${version}` : '') : '');
+// the catalogue timestamp busts the image cache; links that point at a *file*
+// (downloads, "open file", tests) stay clean — only <img> sources get the tag
+const imgSrc = (rel) => asset(rel, cacheVer());
 const fmtDur = (s) => (s == null ? '—' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`);
 const fmtBytes = (b) => (!b ? '—' : b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
 const placeOf = (plate, lang = state.lang) => {
@@ -228,19 +245,26 @@ function filteredPlates() {
   });
 }
 
+const cacheVer = () => (state.catalog && state.catalog.generated ? state.catalog.generated.replace(/[^0-9]/g, '').slice(0, 12) : '');
+
 function renderGrid() {
   if (!state.catalog) return;
   const plates = filteredPlates();
   $('#libCount').textContent = `${plates.length} / ${state.catalog.plates.length}`;
   $('#empty').hidden = plates.length > 0;
   $('#grid').innerHTML = plates.map((p) => {
-    const thumb = asset(p.source);
+    const thumb = imgSrc(p.sourceThumb || p.source);
+    const strip = p.variants.filter((v) => v.status === 'ready' && (v.thumb || v.file))
+      .map((v) => `<span class="card-variant" data-key="${esc(v.key)}">
+        <img src="${esc(imgSrc(v.thumb || v.file))}" alt="${esc(titleOf(p))} — ${esc(v.label)}" loading="lazy" decoding="async">
+        <small>${esc(t('var.' + v.key))}</small></span>`).join('');
     return `<button class="card" data-plate="${esc(p.id)}" aria-label="${esc(titleOf(p))}">
       <span class="card-media">
         <span class="card-year">${esc(p.date || '—')}</span>
         <img src="${esc(thumb)}" alt="${esc(titleOf(p))} — ${esc(p.date || '')}" loading="lazy" decoding="async">
         <span class="card-badge">${esc(t('card.variants', { n: p.ready }))}</span>
       </span>
+      ${strip ? `<span class="card-variants">${strip}</span>` : ''}
       <span class="card-body">
         <span class="card-place">${esc(placeOf(p))}</span>
         <span class="card-title">${esc(titleOf(p))}</span>
@@ -289,9 +313,9 @@ function renderDetail() {
   const cmp = $('#cmp');
   const aspect = plate.sourceMeta.aspect || 1.5;
   cmp.style.setProperty('--cmp-aspect', String(aspect));
-  $('#cmpBase').src = restored || source;
+  $('#cmpBase').src = restored ? imgSrc(variant.file) : imgSrc(plate.source);
   $('#cmpBase').alt = `${titleOf(plate)} — ${variant.label}`;
-  $('#cmpSource').src = source;
+  $('#cmpSource').src = imgSrc(plate.source);
   $('#cmpSource').alt = `${titleOf(plate)} — original`;
   $('#cmpTagRight').textContent = variant.status === 'ready' ? variant.label.toUpperCase() : 'NO VARIANT';
   cmp.classList.toggle('no-compare', variant.status !== 'ready');
@@ -308,6 +332,36 @@ function renderDetail() {
   if (restored) { dl.href = restored; dl.setAttribute('download', `${plate.id}-${variant.key}.png`); dl.removeAttribute('aria-disabled'); }
   else { dl.removeAttribute('href'); dl.setAttribute('aria-disabled', 'true'); }
   $('#dOpen').href = restored || source;
+
+  // provenance: the dossier is written by `publish`, the prompt file by `generate`
+  const dossierHref = asset(plate.dossier || `data/provenance/${plate.id}.json`);
+  for (const id of ['#dDossier', '#dDossier2']) { const a = $(id); if (a) a.href = dossierHref; }
+  const promptFile = $('#dPromptFile');
+  if (promptFile) {
+    if (variant.promptFile || variant.status === 'ready') {
+      promptFile.href = asset(variant.promptFile || `data/prompts/${plate.id}/${variant.key}.json`);
+      promptFile.hidden = false;
+    } else { promptFile.hidden = true; promptFile.removeAttribute('href'); }
+  }
+
+  // source photograph + archive record (only what is actually recorded)
+  const src = $('#dSource');
+  if (src) {
+    const sMeta = plate.sourceMeta || {};
+    src.innerHTML = `
+      <img src="${esc(imgSrc(plate.sourceThumb || plate.source))}" alt="${esc(titleOf(plate))} — ${esc(state.lang === 'pl' ? 'zdjęcie źródłowe' : 'source photograph')}" loading="lazy" decoding="async">
+      <p class="mono">${esc(t('source.file', { w: sMeta.width, h: sMeta.height, f: String(sMeta.format || '').toUpperCase(), b: fmtBytes(sMeta.bytes) }))}</p>`;
+  }
+  const srcLink = $('#dSourceLink');
+  const srcNote = $('#dSourceNote');
+  if (srcLink && srcNote) {
+    if (plate.sourceUrl) {
+      srcLink.href = plate.sourceUrl; srcLink.hidden = false;
+      srcNote.textContent = plate.sourceArchive || plate.sourceCredit
+        ? t('source.known', { a: plate.sourceArchive || '—', c: plate.sourceCredit || '—' }) : '';
+    } else { srcLink.hidden = true; srcLink.removeAttribute('href'); srcNote.textContent = t('source.none'); }
+    if (plate.sourceLicense) srcNote.textContent = `${srcNote.textContent} · ${plate.sourceLicense}`.trim();
+  }
 
   const rows = [
     ['miasto / city', (state.catalog.cities[plate.city] || {})[state.lang] || plate.city],

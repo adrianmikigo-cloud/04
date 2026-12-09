@@ -71,6 +71,16 @@ for (let i = 0; i < 40 && doc.getElementById('status').dataset.state === 'checki
 check('grid renders every plate', doc.querySelectorAll('#grid .card').length === catalog.plates.length,
   `${doc.querySelectorAll('#grid .card').length} of ${catalog.plates.length}`);
 check('card shows the variant counter', /\d\/3/.test(doc.querySelector('.card .card-badge')?.textContent || ''));
+check('card previews each ready variant',
+  doc.querySelectorAll('#grid .card-variant').length === catalog.plates.reduce((n, p) => n + p.ready, 0));
+const thumbsOk = [];
+for (const plate of catalog.plates) {
+  for (const rel of [plate.sourceThumb, ...plate.variants.map((v) => v.thumb)].filter(Boolean)) {
+    const res = await fetch(new URL('../' + rel, BASE), { method: 'HEAD' });
+    if (!res.ok) thumbsOk.push(`${rel} (${res.status})`);
+  }
+}
+check('every recorded thumbnail is reachable', thumbsOk.length === 0, thumbsOk.slice(0, 3).join(', '));
 const status = doc.getElementById('status');
 if (bridge) {
   const expected = (bridge.providers || []).length ? 'online' : 'nokey';
@@ -92,9 +102,12 @@ const plate = catalog.plates[0];
 const firstVariant = plate.variants[0];
 check('detail opens', doc.getElementById('detail').classList.contains('open'));
 check('detail title matches the plate', doc.getElementById('dTitle').textContent === (plate.title.pl || plate.title.en));
+const imgFile = (el) => (el.getAttribute('src') || '').split('?')[0];
 check('comparison shows the restoration over the original',
-  doc.getElementById('cmpBase').getAttribute('src').endsWith(firstVariant.file.split('/').pop()) &&
-  doc.getElementById('cmpSource').getAttribute('src').endsWith(plate.source.split('/').pop()));
+  imgFile(doc.getElementById('cmpBase')).endsWith(firstVariant.file.split('/').pop()) &&
+  imgFile(doc.getElementById('cmpSource')).endsWith(plate.source.split('/').pop()));
+check('image sources carry no stale cache',
+  /\?v=\d+$/.test(doc.getElementById('cmpBase').getAttribute('src') || ''));
 check('three variant tabs', doc.querySelectorAll('#variants .variant').length === 3);
 check('first variant is selected', doc.querySelector('#variants .variant')?.getAttribute('aria-selected') === 'true');
 check('download link points at the restoration',
@@ -102,6 +115,23 @@ check('download link points at the restoration',
   doc.getElementById('dDownload').hasAttribute('download'));
 check('metadata lists the model', /image-to-image|gemini|openai|comfyui/i.test(doc.getElementById('dMeta').textContent));
 check('prompt is recorded', (doc.getElementById('dPrompt').textContent || '').length > 80);
+check('dossier download is offered from the detail bar',
+  /provenance\/.+\.json$/.test(doc.getElementById('dDossier').getAttribute('href') || ''));
+check('dossier download is offered from the provenance panel',
+  doc.getElementById('dDossier2').getAttribute('href') === doc.getElementById('dDossier').getAttribute('href'));
+const dossierHref = doc.getElementById('dDossier').getAttribute('href');
+const dossierRes = dossierHref ? await fetch(dossierHref, { method: 'HEAD' }) : null;
+check('dossier file is reachable', Boolean(dossierRes && dossierRes.ok), String(dossierRes?.status));
+const dossier = dossierRes?.ok ? await (await fetch(dossierHref)).json() : null;
+check('dossier carries the source hash',
+  dossier?.plate?.source?.hash === plate.sourceMeta.sha256, dossier?.plate?.source?.hash);
+check('dossier carries the three variants',
+  dossier?.variants?.length === 3 && dossier.variants.every((v) => v.status === 'ready' && v.outputSha256));
+check('source photograph is shown in the meta panel',
+  (doc.getElementById('dSource')?.querySelector('img')?.getAttribute('src') || '').split('?')[0]
+    .endsWith((plate.sourceThumb || plate.source).split('/').pop()) === true);
+check('an unconfirmed plate says so instead of faking an archive link',
+  !plate.sourceUrl && doc.getElementById('dSourceLink').hidden === true);
 
 /* compare keyboard + variant switch */
 const cmp = doc.getElementById('cmp');

@@ -6,3 +6,5 @@ package-lock.json
 .pages-out/
 .venv-studio/
 tools/__pycache__/
+# agent workspace (test tooling, never committed)
+.arena/

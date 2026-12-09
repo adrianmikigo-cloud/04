@@ -34,8 +34,11 @@ WARSAW-FIVE/
 ├── cinematic/                    # FIVE VOICES — gra filmowa „Ulica Pięciu Głosów" (silniki: story/mission/evidence/save/audio)
 ├── city-reborn/                  # CITY REBORN: archival photo → historical / modern / future reconstruction
 │   ├── index.html                # archive + ORIGINAL/RESTORED comparison + upload (bridge) + downloads
+│   ├── ROADMAP.md                # development path: collection → sources → products → ecosystem
 │   ├── data/plates.json          # source of truth: cities, districts, plates, provenance (tools/city_reborn.py)
-│   ├── data/catalog.json         # derived: dimensions, hashes, counts — what the app loads
+│   ├── data/catalog.json         # derived: dimensions, hashes, counts, thumbs — what the app loads
+│   ├── data/provenance/<id>.json # dossier per plate: source record, frozen prompts, output hashes
+│   ├── data/prompts/<id>/        # frozen prompt per variant with cacheKey (generation cache)
 │   ├── source/<city>/<district>/ # the archival photographs (reference only, never the subject)
 │   └── restored/<plate>/         # {historical,modern,future}.png + provenance
 ├── warsaw-map/                   # WARSAW MAP — interactive city atlas (Leaflet, 8 layouts × 8 themes)

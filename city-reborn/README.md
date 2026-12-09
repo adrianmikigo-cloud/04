@@ -12,7 +12,8 @@ osią ulicy, bryłami budynków i punktami orientacyjnymi.
 | **C · Future City** | ta sama siatka ulic, miasto przyszłości: drewno+szkło, zielone tarasy, transport |
 
 Strona: [`city-reborn/`](index.html) · CLI: [`tools/city_reborn.py`](../tools/city_reborn.py) ·
-mostek lokalny: [`tools/city_reborn_server.py`](../tools/city_reborn_server.py)
+mostek lokalny: [`tools/city_reborn_server.py`](../tools/city_reborn_server.py) ·
+plan rozwoju: [`ROADMAP.md`](ROADMAP.md)
 
 > Wizualizacje AI to **hipotezy odbudowy**, nie dokumentacja konserwatorska. System
 > nigdy nie podmienia zdjęcia na materiał stockowy — jeśli nie ma podłączonego modelu,
@@ -59,6 +60,40 @@ Przypisanie robi się jednym poleceniem albo z panelu w aplikacji:
 python3 tools/city_reborn.py assign warsaw-1945-street-01 --district srodmiescie
 ```
 
+## 2a. Proweniencja: dossier i zamrożone prompty
+
+Każde `publish` pisze **dossier płyty** — `data/provenance/<id>.json` — z:
+
+- zdjęciem źródłowym: plik, hash, wymiary, oraz `sourceUrl` / `sourceArchive` /
+  `sourceCredit` / `sourceLicense` (puste, dopóki nie są znane — nigdy nie wymyślane),
+- trzema wariantami: plik, wymiary, hash wyniku, provider, model, data, prompt,
+- **zamrożonymi promptami** (`data/prompts/<id>/<wariant>.json`) — dokładne słowa,
+  bloki i `cacheKey`, więc wynik można odtworzyć nawet po zmianie globalnego `STYLE`.
+
+Dossier pobiera się z aplikacji (przyciski „Pobierz dossier” w pasku i w panelu
+„Pochodzenie”), a zamrożony prompt wariantu — osobno („Pobierz zamrożony prompt”).
+Dossier jest częścią archiwum: leży w repo obok zdjęć, nie w bazie.
+
+```bash
+python3 tools/city_reborn.py dossier warsaw-1945-street-01   # zapisz na nowo
+python3 tools/city_reborn.py dossier --all                   # wszystkie płyty
+```
+
+### Cache generowania
+
+`generate` liczy `cacheKey` = hash zdjęcia + wariant + dokładny prompt. Jeśli taki
+sam klucz już istnieje w `data/prompts/`, wynik jest kopiowany z poprzedniego pliku
+zamiast wywołania modelu — ponowny build nie kosztuje tokenów. `--force` pomija cache
+i renderuje świeżo podłączonym modelem.
+
+### Podglądy
+
+`publish` buduje WebP 320/640/1280 px obok każdego opublikowanego PNG
+(`nazwa-320.webp` itd., ImageMagick `convert`). Karta w archiwum pokazuje podgląd
+źródła i **trzy mikro-kafle wariantów**, więc widać efekt odbudowy bez wchodzenia
+w detail. Jeśli `convert` nie jest dostępny, katalog nie zapisuje podglądów,
+a aplikacja wraca do PNG — build się nie wywala.
+
 ## 3. Podłączenie modelu generowania (wymagane do `generate`)
 
 Bez klucza system **nie generuje** i kończy się kodem 3 z instrukcją. Wybierz jednego
@@ -100,8 +135,10 @@ python3 tools/city_reborn.py ingest ~/zdjecia/1945-ulica.jpg \
 # 2. zobacz, co dokładnie poleci do modelu
 python3 tools/city_reborn.py prompts warsaw-1945-ulica
 
-# 3. wygeneruj warianty (--force nadpisuje istniejące)
+# 3. wygeneruj warianty (--force nadpisuje istniejące i pomija cache)
 python3 tools/city_reborn.py generate warsaw-1945-ulica --variant all
+python3 tools/city_reborn.py generate --city warsaw            # cała seria miasta
+python3 tools/city_reborn.py dossier warsaw-1945-ulica          # proweniencja do archiwum
 
 # 4. odśwież katalog dla strony
 python3 tools/city_reborn.py publish
@@ -153,8 +190,10 @@ node tests/city-reborn.mjs http://127.0.0.1:8765/city-reborn/  # z mostkiem
 ```
 
 Test sprawdza integralność katalogu (3 warianty na płytę, wymiary, sha256),
-dostępność każdego pliku (HEAD), siatkę, porównanie ORIGINAL/RESTORED, przełączanie
-wariantów (klik i klawisze 1–3), pobieranie, filtry, zmianę języka i to, czy tryb
+dostępność każdego pliku i każdego podglądu (HEAD), siatkę i mikro-kafle wariantów,
+porównanie ORIGINAL/RESTORED, przełączanie wariantów (klik i klawisze 1–3),
+pobieranie, **dossier** (istnieje, ma hash źródła i trzy warianty), sekcję źródła
+(uczciwy brak linku), cache-busting podglądów, filtry, zmianę języka i to, czy tryb
 pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany.
 
 ## 8. Ograniczenia — czytaj przed użyciem
