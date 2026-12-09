@@ -13,6 +13,7 @@ pory wykrywaliśmy dopiero po deployu (albo wcale):
   6. sieroty    — opublikowane strony, do których nikt nie linkuje
   7. styl domu  — ARCANE OIL (W-06): wzorzec, wpis w `styles`, dokument
   8. kadry webp — każdy kadr z shots.json ma plik, który strona naprawdę ładuje
+  9. galeria    — lista grafik w podglad-galezi.html == pliki na dysku
 
     python3 tools/check_site.py            # pełny raport
     python3 tools/check_site.py --quiet    # tylko problemy
@@ -61,6 +62,44 @@ def check_shots_media(report):
             broken.append(f"kadr {s.get('n')} ({s.get('id')}): brak {webp or 'webp'}")
     report.check("kadry webp", len(data.get("shots", [])), broken,
                  "kadrów bez pliku webp — strona keyframes/ pokaże pustą klatkę")
+
+
+def check_gallery(report):
+    """Galeria w podglad-galezi.html musi odpowiadać temu, co leży na dysku."""
+    html_path = _p("podglad-galezi.html")
+    if not os.path.exists(html_path):
+        report.check("galeria grafik", 0, ["brak podglad-galezi.html"], "strony nie ma w repo")
+        return
+    text = open(html_path, encoding="utf-8", errors="ignore").read()
+    m = re.search(r"const GRAFIKI = (\[.*?\]);\n", text, re.S)
+    if not m:
+        report.check("galeria grafik", 0, ["brak bloku const GRAFIKI"], "galeria nie ma danych")
+        return
+    try:
+        data = json.loads(m.group(1))
+    except ValueError as exc:
+        report.check("galeria grafik", 0, [f"GRAFIKI nie jest poprawnym JSON: {exc}"], "błąd danych galerii")
+        return
+    disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets" / "img").rglob("*")
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg")} if False else {
+        os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, "/")
+        for dp, _dn, fn in os.walk(_p("assets/img")) for f in fn
+        if f.lower().endswith((".png", ".jpg", ".jpeg"))}
+    listed = {r.get("f") for r in data}
+    problems = []
+    if len(disk) != len(listed):
+        problems.append(f"na dysku {len(disk)} grafik, w galerii {len(listed)}")
+    for f in sorted(disk - listed)[:8]:
+        problems.append(f"brak w galerii: {f}")
+    for f in sorted(listed - disk)[:8]:
+        problems.append(f"wpis bez pliku: {f}")
+    for r in data:
+        for key in ("thumb", "webp"):
+            if not os.path.exists(_p(r.get(key, ""))):
+                problems.append(f"{r.get('rel')}: brak {key}")
+                break
+    report.check("galeria grafik", len(data), problems,
+                 "grafik, których galeria nie widzi albo nie ma czym wyświetlić")
 
 
 def check_style_lock(report):
@@ -376,6 +415,7 @@ def main():
     check_orphans(report)
     check_style_lock(report)
     check_shots_media(report)
+    check_gallery(report)
 
     if args.json:
         print(json.dumps({
