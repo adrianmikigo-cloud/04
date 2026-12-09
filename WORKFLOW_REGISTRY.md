@@ -148,4 +148,6 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 
 | S-31 | **Kadry — kompletność webp** | sprawdza, czy każdy kadr z `shots.json` ma plik, który strona `keyframes/` naprawdę ładuje (webp, nie PNG) i czy `hasMaster` nie kłamie; wykrywa też pliki współdzielone przez kilka kadrów | `python3 tools/check_shots_media.py` |
 
+| S-32 | **Plansze informacyjne Full HD** | generuje serię plansz 1920×1080 z danych repo (git, project.json, rejestr, katalogi): skille, projekty, grafiki, historia, style, wallpapery, pipeline keyframe, workflow, linki — zero ręcznych list | `python3 tools/build_info_boards.py` · `--only 5,7` · `--list` |
+
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.
