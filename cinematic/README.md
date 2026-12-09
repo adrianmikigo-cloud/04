@@ -46,7 +46,7 @@ Sześć warstw, które sprawiają, że ekran opisuje dokładnie tę scenę, któ
    z napięcia: 1–2 tylko spokój, 3 pół na pół, 4–5 prawie tylko puls. Karta końcowa wycisza
    muzykę do zera. Miks główny 0,12, a gdy mówi lektor — 55 % tej wartości (narracja ma priorytet,
    ale muzyka nie znika na całą misję).
-5. **Most CITY REBORN** (w atlasie) — zdjęcie archiwalne obok rekonstrukcji AI z suwakiem
+5. **Most CITY REBORN** (w atlasie i w kodeksie) — zdjęcie archiwalne obok rekonstrukcji AI z suwakiem
    porównania i trzema wariantami (historyczna / współczesna / przyszłość). Oba obrazy pochodzą
    z opublikowanego katalogu; przy pustym katalogu panel **znika**, żeby gra nie udawała odbudowy.
    Płyta jest wybierana **po dzielnicy wybranego miejsca** (`districtKey`), potem po mieście,
@@ -179,7 +179,10 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
    faktycznie widział), bez ffmpeg i bez pliku wideo; kończy się prawdziwym zakończeniem i liczbami.
 4. **Galeria zakończeń + graf przebiegu** — ✅ gotowa: cztery finały czytane z własnych wyborów finału,
    graf misji z zaznaczoną przebytą drogą, eksport/wgranie zapisu jako plik JSON.
-5. **Codex z mostem do CITY REBORN** — „zobacz to miejsce po odbudowie” przy scenach sprzed odbudowy.
+5. **Codex z mostem do CITY REBORN** — ✅ gotowy: karta miejsca w kodeksie ma przycisk
+   *Zobacz po odbudowie →* (albo *Po odbudowie (archiwum miasta) →*, gdy katalog nie ma płyty
+   dla tej dzielnicy). Klik otwiera atlas z wybranym miejscem i panelem porównania; brak
+   katalogu = brak przycisku, więc gra nigdy nie obiecuje rekonstrukcji, której nie ma.
 6. **Udostępnianie** — ✅ gotowe: karta zakończenia PNG 1080 × 1350, link do przebiegu,
    karta „cudzy przebieg” na starcie i uczciwe odtworzenie trasy z linku.
 7. **Tryb reżysera** — ✅ gotowy: przegląd wszystkich scen sezonu, podgląd bez zapisu,
@@ -221,6 +224,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Link do jednej sceny (`?view=preview`) + kopiowanie z przeglądarki scen | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
+| Most kodeks → CITY REBORN (przycisk przy miejscu, uczciwy dobór płyty) | gotowy |
 | Dostępność: `inert` tła, pułapka fokusu, powrót fokusu | gotowe |
 | Kontrast tekstu ≥ 4,5:1 (test na CSS) | gotowy |
 | Poster klipu z kadru + limit 8 MB na scenę | gotowe |

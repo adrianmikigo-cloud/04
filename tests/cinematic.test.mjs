@@ -15,7 +15,7 @@ import { AudioEngine } from '../cinematic/js/engines/audio-engine.js';
 import { getSituation, getStoryboard, getAtlasPlaces, phaseFor, parseLocation, titleCase, tensionFor, PHASES } from '../cinematic/js/engines/situation-engine.js';
 import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/reveal-engine.js';
 import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
-import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
+import { normalizeCatalog, pickPlate, bridgeOffer, variantOf, plateCaption, MATCH_LABEL, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 import { ScoreEngine, resolveScore, SCORE_MIX, NARRATION_MIX } from '../cinematic/js/engines/score-engine.js';
 import { normalizeCity, cityPlace, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from '../cinematic/js/engines/city-engine.js';
 import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, castInOrder, creditsText, ENDING_DEFAULT } from '../cinematic/js/engines/credits-engine.js';
@@ -1158,4 +1158,33 @@ test('the dossier can be read as text without losing a line', () => {
   assert.match(text, /GŁOSY/);
   assert.equal(/undefined|null|NaN/.test(text), false, text.slice(0, 200));
   assert.equal(polishDate('nope'), '');
+});
+
+// ── Codex bridge: a clue card can offer its own reconstruction ─────────────
+test('the codex bridge offers a plate honestly, or nothing at all', () => {
+  const districtPlate = { id: 'wola-plate', city: 'warsaw', district: 'wola', districtLabel: 'Wola', title: 'Zajezdnia', variants: [{ key: 'historical', label: 'Historyczna', file: 'a.jpg' }] };
+  const cityPlate = { ...districtPlate, id: 'city-plate', district: 'srodmiescie', districtLabel: 'Śródmieście' };
+  const offers = bridgeOffer([districtPlate, cityPlate], { city: 'warsaw', district: 'wola' });
+  assert.equal(offers.matched, 'district');
+  assert.equal(offers.plateId, 'wola-plate');
+  assert.match(offers.label, /Zobacz po odbudowie/);
+  assert.match(offers.note, /Wola/);
+  assert.match(offers.note, /hipoteza, nie dokumentacja/);
+  const fallback = bridgeOffer([cityPlate], { city: 'warsaw', district: 'wola' });
+  assert.equal(fallback.matched, 'city');
+  assert.match(fallback.label, /archiwum miasta/);
+  assert.match(fallback.note, /lokalizacja do potwierdzenia/);
+  assert.equal(bridgeOffer([], { district: 'wola' }), null, 'no catalogue, no promise');
+  assert.equal(bridgeOffer(null, { district: 'wola' }), null);
+});
+
+test('every codex place carries the district key the bridge needs', () => {
+  const codex = buildCodex(world, createInitialState(), []);
+  const atlasPlaces = getAtlasPlaces(world, createInitialState());
+  assert.equal(codex.places.length, atlasPlaces.length);
+  for (const place of codex.places) {
+    const atlas = atlasPlaces.find(item => item.id === place.id);
+    assert.equal(place.districtKey, atlas.districtKey, `${place.id} keeps its district key`);
+  }
+  assert.equal(codex.places.find(place => place.id === 'zajezdnia').districtKey, 'wola');
 });

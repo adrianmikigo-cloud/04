@@ -18,9 +18,9 @@ import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHr
 import { buildCredits, endingLine, finalChoiceLabel } from './engines/credits-engine.js?v=1';
 import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, readCollection, serializeSave, parseSave } from './engines/endings-engine.js?v=1';
 import { buildTrailer, TRAILER_BEAT_MS } from './engines/trailer-engine.js?v=1';
-import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=1';
+import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=2';
 import { CONTROL_GROUPS, aliasKey, introHint } from './engines/controls-engine.js?v=1';
-import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
+import { normalizeCatalog, pickPlate, bridgeOffer, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=3';
 import { buildEndingCard, renderEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
 import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, sceneAt } from './engines/director-engine.js?v=1';
 import { buildDossier } from './engines/dossier-engine.js?v=1';
@@ -439,6 +439,22 @@ function renderCodexPlaces(codex, entries) {
       const links = document.createElement('div');
       links.className = 'codex-links';
       links.append(codexLink(cityHref(place.anchor.id), 'Karta w atlasie ↗'), codexLink(galleryHref(place.anchor.id), 'Galeria miasta ↗'));
+      const offer = bridgeState.plates?.length ? bridgeOffer(bridgeState.plates, { city: world.atlas?.city || 'warsaw', district: place.districtKey }) : null;
+      if (offer) {
+        const bridge = document.createElement('button');
+        bridge.type = 'button';
+        bridge.className = 'codex-bridge';
+        bridge.innerHTML = `<span aria-hidden="true">◧</span> ${offer.label}<small>${offer.matchLabel}${offer.matched === 'district' ? ` · ${place.name}` : ''}</small>`;
+        bridge.setAttribute('aria-label', `${place.name}: ${offer.label.replace('→', '').trim()} — ${offer.note}`);
+        bridge.onclick = () => {
+          openDrawer('atlasDrawer');
+          selectPlace(place.id);
+          loadBridge();
+          el.bridgeSection.scrollIntoView?.({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          announce(`CITY REBORN: ${place.name} — archiwum obok rekonstrukcji (${offer.matchLabel}).`);
+        };
+        links.append(bridge);
+      }
       body.append(links);
     }
     parts.push(body);
@@ -573,6 +589,7 @@ async function loadBridge() {
   }
   bridgeState.loading = false;
   syncBridge();
+  if (activeDrawer === 'codexDrawer') renderCodex();
 }
 // The bridge follows the place the player is looking at in the atlas: a plate
 // for that district wins, otherwise the city archive, otherwise the general one.
@@ -1176,7 +1193,7 @@ function bind() {
   el.trailerPause.onclick = toggleTrailerPause;
   el.trailerNext.onclick = nextTrailerBeat;
   el.trailerCredits.onclick = () => { closeTrailer(); openCredits(); };
-  el.openCodex.onclick = () => openDrawer('codexDrawer');
+  el.openCodex.onclick = () => { openDrawer('codexDrawer'); loadBridge(); };
   el.codexSearch.oninput = () => { codexQuery = el.codexSearch.value.trim(); renderCodex(); };
   el.openEndings.onclick = () => openDrawer('endingsDrawer');
   el.galleryButton.onclick = () => openDrawer('endingsDrawer');
