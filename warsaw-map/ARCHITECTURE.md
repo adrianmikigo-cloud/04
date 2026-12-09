@@ -41,7 +41,7 @@ warsaw-map/
 │  ├─ schema.json          kontrakt danych (JSON Schema draft-07)
 │  ├─ locations.json       56 miejsc, 12 kategorii
 │  ├─ districts.json       18 dzielnic (środki + obwiednie)
-│  └─ routes.json          3 trasy z przystankami i ruchem kamery
+│  └─ routes.json          5 tras z przystankami i ruchem kamery
 └─ assets/vendor/leaflet/  Leaflet 1.9.4 (lokalnie, bez CDN)
 ```
 
@@ -269,7 +269,7 @@ Zasady:
 | 2 | karty miejsc, prezentacja pełnoekranowa, **centrum multimediów** (218 plików, 8 trybów) | **gotowe** |
 | 3 | system KEYFRAME / SHOT / ACTION powiązany z miejscami | **gotowe**: `production.html` — 112 kadrów, 29 scen, 5 postaci, przypisywanie miejsc |
 | 4 | Google Flow: prompt, klip, status generowania | karta miejsca tworzy szkic promptu z opcjonalnym opisem kamery wybranej trasy; kopiowanie i generowanie klipu ręczne, bez statusu generacji |
-| 5 | trasy i CINEMATIC TOUR | **działa**: 3 trasy, przystanki, ruch kamery, auto-odtwarzanie |
+| 5 | trasy i CINEMATIC TOUR | **działa**: 5 tras, przystanki, ruch kamery, auto-odtwarzanie |
 | 6 | Game World i Book | **gotowe**: `world.html` — 5 misji, 6 miejsc w atlasie, 42 rozkładówki |
 | 7 | panel administracyjny | **gotowe**: `admin.html` — edycja, walidacja, eksport/import JSON |
 | 8 | optymalizacja, portfolio, publikacja | publikacja i panel admina działają; pełna galeria — dalej |

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json#routes",
   "schemaVersion": 1,
-  "note_pl": "Trasy łączą miejsca z locations.json. Pole camera opisuje ruch kamery dla CINEMATIC TOUR; durationMin to suma czasów przejazdu i postoju (szacunek dla pieszej wycieczki).",
+  "note_pl": "Trasy łączą miejsca z locations.json; linie na mapie nie wyznaczają drogi. Pole camera to sugestia dla produkcji. durationMin jest orientacyjnym założeniem redakcyjnym, nie czasem nawigacji.",
   "routes": [
     {
       "id": "trakt-krolewski",
@@ -57,6 +57,100 @@
         { "order": 4, "locationId": "pokoj-map", "note_pl": "Pokój map — narada.", "dwellMin": 40, "camera": "Orbita wokół stołu, 24 mm." },
         { "order": 5, "locationId": "sciana-map", "note_pl": "Ściana z mapą — znak na budowie.", "dwellMin": 20, "camera": "Tilt z dołu na ścianę, 35 mm." },
         { "order": 6, "locationId": "taras-widokowy", "note_pl": "Taras widokowy — miasto nocą.", "dwellMin": 25, "camera": "Panorama, 18 mm, długa ekspozycja." }
+      ]
+    },
+    {
+      "id": "nad-wisla",
+      "name_pl": "Nad Wisłą: dwa brzegi",
+      "name": "Along the Vistula: two banks",
+      "tag_pl": "5 przystanków · prezentacja wirtualna",
+      "tag": "5 stops · virtual presentation",
+      "durationMin": 60,
+      "difficulty": "easy",
+      "theme_pl": "Wirtualna opowieść o rzece jako granicy i połączeniu: bulwary, biblioteka, mosty i prawy brzeg. Punkty przybliżone oznaczono w kartach.",
+      "stops": [
+        {
+          "order": 1,
+          "locationId": "bulwary",
+          "note_pl": "Bulwary Wiślane — zaczynamy nad rzeką. Punkt pokazuje orientacyjny rejon bulwarów.",
+          "dwellMin": 10,
+          "camera": "Panorama wzdłuż rzeki, miękkie światło, 35 mm."
+        },
+        {
+          "order": 2,
+          "locationId": "biblioteka-uw",
+          "note_pl": "Biblioteka Uniwersytecka — zielony dach i widok w stronę Wisły.",
+          "dwellMin": 10,
+          "camera": "Powolne zbliżenie na elewację biblioteki, 35 mm."
+        },
+        {
+          "order": 3,
+          "locationId": "most-slasko-dabrowski",
+          "note_pl": "Most Śląsko-Dąbrowski — przejście między brzegami.",
+          "dwellMin": 10,
+          "camera": "Spokojny ruch kamery wzdłuż mostu, 35 mm."
+        },
+        {
+          "order": 4,
+          "locationId": "plaza-nad-wisla",
+          "note_pl": "Plaża nad Wisłą — orientacyjny punkt na prawym brzegu.",
+          "dwellMin": 10,
+          "camera": "Niski kadr z perspektywy brzegu, 40 mm."
+        },
+        {
+          "order": 5,
+          "locationId": "most-poniatowskiego",
+          "note_pl": "Most Poniatowskiego — finał spojrzenia w stronę śródmieścia.",
+          "dwellMin": 10,
+          "camera": "Szeroki plan mostu o zmierzchu, 35 mm."
+        }
+      ]
+    },
+    {
+      "id": "praga-swiat-bohaterow",
+      "name_pl": "Praga: świat bohaterów",
+      "name": "Praga: the characters’ world",
+      "tag_pl": "5 przystanków · prezentacja wirtualna",
+      "tag": "5 stops · virtual presentation",
+      "durationMin": 60,
+      "difficulty": "easy",
+      "theme_pl": "Fikcyjna opowieść WARSAW FIVE łączy rzeczywiste punkty Pragi z wyobrażonymi miejscami bohaterów. Fikcyjne przystanki nie są celami wycieczki.",
+      "stops": [
+        {
+          "order": 1,
+          "locationId": "zabkowska",
+          "note_pl": "Ząbkowska — rzeczywista ulica, pokazana jako orientacyjny rejon opowieści.",
+          "dwellMin": 10,
+          "camera": "Śledzenie wzdłuż ulicy, 35 mm."
+        },
+        {
+          "order": 2,
+          "locationId": "koneser",
+          "note_pl": "Koneser — rzeczywista przestrzeń przemysłowa jako tło historii.",
+          "dwellMin": 10,
+          "camera": "Wolny najazd na dziedziniec, 35 mm."
+        },
+        {
+          "order": 3,
+          "locationId": "warsztat-kuby",
+          "note_pl": "Warsztat Kuby — fikcyjna baza bohatera.",
+          "dwellMin": 10,
+          "camera": "Wnętrze, detal narzędzi, miękkie światło, 50 mm."
+        },
+        {
+          "order": 4,
+          "locationId": "neonowe-podworze",
+          "note_pl": "Neonowe podwórko — fikcyjny znak świata WARSAW FIVE.",
+          "dwellMin": 10,
+          "camera": "Wjazd w bramę, kolorowe światło, 35 mm."
+        },
+        {
+          "order": 5,
+          "locationId": "piekarnia",
+          "note_pl": "Piekarnia — fikcyjne miejsce spotkań.",
+          "dwellMin": 10,
+          "camera": "Ciepły detal wnętrza, powolny ruch kamery, 50 mm."
+        }
       ]
     }
   ]
