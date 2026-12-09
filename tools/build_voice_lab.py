@@ -196,14 +196,14 @@ def fmt_size(b):
 
 
 CONTEXT = {
-    "01-narracja-neutralna.mp3": "spokojny ton dokumentu",
+    "01-narracja-neutralna.mp3": "neutralnie, bez nacisku na zdanie",
     "02-strach-szept.mp3": "cichy oddech, krótkie zdania",
     "03-zlosc.mp3": "mocny akcent na „nie mów mi”",
     "04-czulosc.mp3": "wolno, z pauzą po imieniu",
     "05-naglenie.mp3": "głośno, tempo wysokie",
     "06-smutek.mp3": "zdanie urywane, dużo ciszy",
     "07-trailer-energia.mp3": "trzy krótkie ciosy, potem tytuł",
-    "08-dokument-spokoj.mp3": "liczby jako rytm zdania",
+    "08-dokument-spokoj.mp3": "liczby jako rytm zdania, cisza po kropce",
     "09-radosc.mp3": "trzy wykrzyknienia pod rząd",
     "10-pytanie-ciekawosc.mp3": "pytanie zawieszone na końcu",
 }
@@ -211,6 +211,7 @@ CONTEXT = {
 
 def build_items(meta):
     clips_meta = {c["file"]: c for c in meta.get("clips", [])}
+    project_meta = {p["path"]: p for p in meta.get("project", [])}
     sessions = {s["id"]: s for s in meta.get("sessions", [])}
     items = []
     for rel in scan_audio():
@@ -219,8 +220,9 @@ def build_items(meta):
         group, sub = classify(rel)
         name = rel.split("/")[-1]
         m = clips_meta.get(name) if group == "lab" else None
+        pm = project_meta.get(rel) if group == "project" else None
         session = sessions.get(m.get("session", ""), {}) if m else {}
-        title = (m or {}).get("title_pl") or re.sub(r"[-_]+", " ", os.path.splitext(name)[0]).strip()
+        title = (m or pm or {}).get("title_pl") or re.sub(r"[-_]+", " ", os.path.splitext(name)[0]).strip()
         items.append({
             "rel": rel,
             "name": name,
@@ -229,13 +231,13 @@ def build_items(meta):
             "title": title,
             "emotion": (m or {}).get("emotion", ""),
             "line": (m or {}).get("line_pl", ""),
-            "use": (m or {}).get("use_pl", ""),
+            "use": (m or pm or {}).get("use_pl", ""),
             "context": CONTEXT.get(name, "") if group == "lab" else "",
             "session": session.get("id", ""),
             "sessionNote": session.get("note", ""),
             "voiceId": session.get("voice_id", ""),
             "engine": session.get("engine", ""),
-            "described": bool(m),
+            "described": bool(m or pm),
             "seconds": round(dur, 2) if dur else 0,
             "time": fmt_time(dur),
             "channels": ch,
@@ -265,7 +267,7 @@ def render(items, meta):
     for e in emotions:
         chips.append('<button class="chip emo" data-f="emo:%s">%s</button>' % (e, e))
     chips.append('<button class="chip" data-f="undescribed">Bez opisu <b>%d</b></button>'
-                 % len([i for i in items if not i["described"]]))
+                 % len([i for i in lab if not i["described"]]))
 
     sess_html = "".join(
         f'<li><b>{s.get("id","")}</b> · {s.get("date","")} · głos <code>{s.get("voice_id","")}</code>'
@@ -397,7 +399,7 @@ function card(it) {{
     <div>${{badges.join(' ')}}</div>
     ${{it.line ? `<p class="line">„${{it.line}}”</p>` : ''}}
     ${{it.use ? `<p class="use"><b>Zastosowanie:</b> ${{it.use}}</p>` : ''}}
-    ${{it.context ? `<p class="use"><b>Ustawienie:</b> ${{it.context}}</p>` : ''}}
+    ${{it.context && it.context !== it.use ? `<p class="use"><b>Ustawienie:</b> ${{it.context}}</p>` : ''}}
     <audio preload="none" src="${{encodeURI(it.rel)}}"></audio>
     <a class="dl" href="${{encodeURI(it.rel)}}" download>Pobierz ${{it.name.split('.').pop().toUpperCase()}} ↓</a>`;
   const audio = el.querySelector('audio');
