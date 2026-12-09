@@ -76,6 +76,20 @@
       opts: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
     },
   ];
+  // Nowe warianty nie zastępują wcześniejszych podkładów. Każdy korzysta
+  // z tego samego cieniowanego podkładu i atrybucji co Relief.
+  const reliefBase = BASES.find((b) => b.id === "relief");
+  [
+    ["relief-arcane", "Relief Arcane"],
+    ["relief-oil", "Relief Oil"],
+    ["relief-noir", "Relief Noir"],
+    ["relief-copper", "Relief Miedź"],
+    ["relief-ocean", "Relief Ocean"],
+    ["relief-pastel", "Relief Pastel"],
+  ].forEach(([id, name]) => BASES.push({
+    id, name, url: reliefBase.url, opts: Object.assign({}, reliefBase.opts),
+    note: name + ": filtr na cieniowanej mapie Esri — widok 2D, nie model 3D",
+  }));
   // kolejność awaryjnego przełączania, gdy kafelki danego podkładu nie odpowiadają
   const FALLBACK = ["satellite", "night", "osm", "vector"];
 

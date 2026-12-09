@@ -800,8 +800,8 @@ html[data-theme="ivory"] .wm-pin{background:var(--panel);color:var(--ink)}
 
 /* ── podkład mapy: zdjęcia lotnicze + kolor kinowy ────────────────────── */
 .map-tools .base-switch{
-  position:absolute;right:calc(100% + .45rem);top:0;display:flex;gap:2px;
-  background:var(--glass);border:1px solid var(--line-2);border-radius:999px;
+  position:absolute;right:calc(100% + .45rem);top:0;display:grid;grid-template-columns:repeat(4,max-content);gap:2px;
+  background:var(--glass);border:1px solid var(--line-2);border-radius:12px;
   padding:2px;backdrop-filter:var(--blur);box-shadow:var(--shadow-1);white-space:nowrap;
 }
 .map-tools .base-switch button{
@@ -831,6 +831,18 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 #map.base-oil .wm-grade{opacity:1;background:linear-gradient(135deg,rgba(124,72,29,.16),transparent 50%,rgba(47,77,74,.2)),radial-gradient(ellipse at center,transparent 40%,rgba(38,21,12,.38))}
 #map.base-retro .wm-grade{opacity:1;background:radial-gradient(ellipse at center,transparent 35%,rgba(107,68,30,.22) 100%)}
 #map.base-retro .wm-district-label span{color:#3b291b;text-shadow:0 0 4px #fff7dc,0 0 8px #fff7dc}
+/* Warianty Relief: filtr wyłącznie na kafelkach, etykiety i trasy pozostają interaktywne. */
+#map.base-relief-arcane .leaflet-tile-pane, html[data-grade="on"] #map.base-relief-arcane .leaflet-tile-pane{filter:sepia(.55) hue-rotate(210deg) saturate(1.8) contrast(1.18) brightness(.78)}
+#map.base-relief-oil .leaflet-tile-pane, html[data-grade="on"] #map.base-relief-oil .leaflet-tile-pane{filter:sepia(.35) saturate(1.5) contrast(1.2) brightness(.9)}
+#map.base-relief-noir .leaflet-tile-pane, html[data-grade="on"] #map.base-relief-noir .leaflet-tile-pane{filter:grayscale(1) contrast(1.25) brightness(.92)}
+#map.base-relief-copper .leaflet-tile-pane, html[data-grade="on"] #map.base-relief-copper .leaflet-tile-pane{filter:sepia(.9) saturate(1.7) contrast(1.12) brightness(.91)}
+#map.base-relief-ocean .leaflet-tile-pane, html[data-grade="on"] #map.base-relief-ocean .leaflet-tile-pane{filter:sepia(.7) hue-rotate(145deg) saturate(1.35) contrast(1.12) brightness(.92)}
+#map.base-relief-pastel .leaflet-tile-pane, html[data-grade="on"] #map.base-relief-pastel .leaflet-tile-pane{filter:sepia(.2) saturate(.7) contrast(.88) brightness(1.07)}
+#map.base-relief-arcane .wm-grade{opacity:1;background:radial-gradient(ellipse at 25% 25%,rgba(126,75,188,.25),transparent 60%),radial-gradient(ellipse at 80% 75%,rgba(221,143,54,.15),transparent 55%)}
+#map.base-relief-oil .wm-grade{opacity:1;background:radial-gradient(ellipse at center,transparent 40%,rgba(64,35,16,.22))}
+#map.base-relief-noir .wm-grade, #map.base-relief-copper .wm-grade, #map.base-relief-ocean .wm-grade, #map.base-relief-pastel .wm-grade{opacity:0}
+#map.base-relief-arcane .wm-district-label span, #map.base-relief-oil .wm-district-label span, #map.base-relief-noir .wm-district-label span, #map.base-relief-copper .wm-district-label span, #map.base-relief-ocean .wm-district-label span, #map.base-relief-pastel .wm-district-label span{color:#2b211d;text-shadow:0 0 4px #fff,0 0 8px #fff,0 0 10px #fff}
+
 
 
 /* etykiety dzielnic muszą być czytelne na zdjęciach lotniczych */
@@ -848,8 +860,8 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 }
 
 @media (max-width:860px){
-  .map-tools .base-switch{position:static;display:grid;grid-template-columns:repeat(2,1fr);margin-bottom:.15rem;white-space:normal;border-radius:12px}
-  .map-tools .base-switch button{text-align:center;padding:.3rem .4rem}
+  .map-tools .base-switch{position:static;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:.15rem;white-space:normal;border-radius:12px}
+  .map-tools .base-switch button{text-align:center;padding:.3rem .25rem;letter-spacing:0;font-size:.55rem}
 }
 
 /* Szkic promptu pozostaje dostępny także bez dostępu do schowka. */
