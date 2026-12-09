@@ -84,8 +84,20 @@ jobs:
           CITY_REBORN_ANCHOR=pkin node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/
       - name: Mapa Warszawy
         run: node tests/warsaw-map.mjs
+      - name: Mapa Warszawy — prawdziwy Leaflet
+        # jsdom + prawdziwy Leaflet 1.9.4: granice dzielnic, etykiety, kafelki.
+        # Test łapał realną awarię warstw wektorowych, dopóki nie był w CI.
+        run: node tests/warsaw-map-real.mjs
+      - name: Panel produkcji — kadry i przypisania
+        run: node tests/warsaw-map-production.mjs
       - name: Galeria
         run: node tests/gallery.mjs
+      - name: Dostępność gry (kontrast, fokus, plakat)
+        run: node --test tests/cinematic-a11y.mjs
+      - name: Sterowanie i napisy końcowe gry
+        run: |
+          node tests/cinematic-controls.mjs
+          node tests/cinematic-credits.mjs
       - name: UI gry
         run: node tests/cinematic-ui.mjs
       - name: Deep link gra ↔ archiwum

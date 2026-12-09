@@ -68,8 +68,13 @@ q('#prodFilters [data-filter="linked"]').click();
 ok(qa("#prodGrid .shot").length === 58, "filtr: z miejscem", qa("#prodGrid .shot").length);
 q('#prodFilters [data-filter="unlinked"]').click();
 ok(qa("#prodGrid .shot").length === 54, "filtr: bez miejsca", qa("#prodGrid .shot").length);
+/* oczekiwana liczba "bez mastera" liczona z danych, nie z pamięci autora:
+   każde uzupełnienie brakującego PNG ma prawo zmienić ten wynik bez psucia testu */
+const shotsData = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "assets", "data", "shots.json"), "utf8"));
+const noMaster = (shotsData.shots || shotsData).filter((s) => !s.hasMaster).length;
 q('#prodFilters [data-filter="nomaster"]').click();
-ok(qa("#prodGrid .shot").length === 8, "filtr: bez mastera", qa("#prodGrid .shot").length);
+ok(qa("#prodGrid .shot").length === noMaster, "filtr: bez mastera", qa("#prodGrid .shot").length + " / dane: " + noMaster);
 q('#prodFilters [data-filter="all"]').click();
 
 /* wyszukiwarka */

@@ -47,6 +47,14 @@ Object.defineProperty(w.HTMLElement.prototype, "clientHeight", { configurable: t
 w.HTMLElement.prototype.getBoundingClientRect = function () {
   return { width: 1024, height: 640, top: 0, left: 0, right: 1024, bottom: 640, x: 0, y: 0 };
 };
+/* jsdom nie implementuje `createSVGRect`, więc Leaflet uznaje, że przeglądarka
+   nie ma SVG (`L.Browser.svg === false`), schodzi na ścieżkę VML i wywala
+   KAŻDĄ warstwę wektorową: "Cannot use 'in' operator ... in null".
+   W prawdziwej przeglądarce `createSVGRect` istnieje, więc uzupełniamy tylko
+   tę jedną brakującą funkcję — inaczej test oskarża mapę o błąd, którego nie ma. */
+if (typeof w.SVGSVGElement.prototype.createSVGRect !== "function") {
+  w.SVGSVGElement.prototype.createSVGRect = () => ({ x: 0, y: 0, width: 0, height: 0 });
+}
 w.fetch = (u) => {
   const raw = String(u);
   const up = raw.startsWith("../");
@@ -65,6 +73,7 @@ console.log("\nWARSAW MAP — prawdziwy Leaflet");
 
 w.eval(read("assets/vendor/leaflet/leaflet.js"));
 ok(typeof w.L === "object" && typeof w.L.map === "function", "Leaflet 1.9.4 załadowany", w.L.version);
+ok(w.L.Browser.svg === true, "Leaflet wykrywa SVG (jak w przeglądarce)", String(w.L.Browser.svg));
 
 let thrown = null;
 try {
