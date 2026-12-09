@@ -25,7 +25,7 @@ cofaniu. **Dostępność:** napisy do narracji, pauza, pełny ekran, sterowanie 
 
 ## Ekran: sytuacja, atlas, tekst
 
-Trzy warstwy, które sprawiają, że ekran opisuje dokładnie tę scenę, którą widzi gracz:
+Pięć warstw, które sprawiają, że ekran opisuje dokładnie tę scenę, którą widzi gracz:
 
 1. **Pasek sytuacji** (w karcie narracji) — sześć małych chipów: `⌖` miejsce, `◷` godzina,
    `☾/◐/☀/◑` pora nocy, `▮▮▮▯▯` napięcie (1–5), `◈` dowody, `✓` cele. Miejsce i godzina
@@ -36,7 +36,13 @@ Trzy warstwy, które sprawiają, że ekran opisuje dokładnie tę scenę, któr�
    zablokowane `○`. Pod mapą: karta „teraz na ekranie", lista miejsc i **kadry bieżącej misji**
    (aktywny / zapamiętany / jeszcze przed tobą) z podglądem grafiki i tekstem sceny.
    Atlas tylko pokazuje — wybór miejsca ani kadru nie zmienia stanu opowieści.
-3. **Animacja tekstu** — narracja i dialogi wchodzą słowo po słowie, ale wyrazy są w DOM
+3. **Dźwięk sceny** — tło zależy od aktu (`city-night`, `lamp-buzz`, `rain`), a sygnał od sytuacji:
+   wzrost napięcia = dzwonek tramwaju, scena z niezbadanym śladem = stukanie w drzwi. Włącznik
+   w *Ustawieniach*, tło zmiksowane na 0,16, więc narracja zawsze jest na wierzchu.
+4. **Most CITY REBORN** (w atlasie) — zdjęcie archiwalne obok rekonstrukcji AI z suwakiem
+   porównania i trzema wariantami (historyczna / współczesna / przyszłość). Oba obrazy pochodzą
+   z opublikowanego katalogu; przy pustym katalogu panel **znika**, żeby gra nie udawała odbudowy.
+5. **Animacja tekstu** — narracja i dialogi wchodzą słowo po słowie, ale wyrazy są w DOM
    od pierwszej klatki (animuje się tylko `opacity`), więc czytnik ekranu dostaje całe zdanie,
    a układ nie skacze. Pierwsze naciśnięcie *Dalej* (albo klik w tekst) dopełnia zdanie,
    drugie przewraca scenę; auto-przewijanie startuje dopiero po pełnym zdaniu.
@@ -47,7 +53,8 @@ Trzy warstwy, które sprawiają, że ekran opisuje dokładnie tę scenę, któr�
 - narracja: `book02/audio/*.mp3` (ścieżki relatywne do `book02/audio/`),
 - wideo: `assets/media/acts/**/*.mp4` — pole `video` na scenie; dziś użyte raz
   (`act1-e01-s01-05-the-unmapped-bridge.mp4`), a w repo czeka 31 kolejnych klipów,
-- SFX i ambienty: `assets/audio/sfx/*.wav`, `story-studio/assets/audio/*.mp3`.
+- SFX i ambienty: `assets/audio/sfx/*.wav` (bity sceny), `story-studio/assets/audio/*.mp3`,
+- archiwum CITY REBORN: `city-reborn/data/catalog.json` + `city-reborn/source|restored/**` (tylko odczyt).
 
 Audio jest **opt-in** (wymaga gestu użytkownika) — to świadoma decyzja: przeglądarki blokują
 autoplay, a gra nie może zaczynać się od dźwięku bez zgody.
@@ -97,8 +104,10 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Zapis/wczytanie + migracje | gotowe |
 | Narracja audio + napisy | częściowo (opt-in, per scena) |
 | Pasek sytuacji (miejsce, godzina, pora, napięcie, dowody, cele) | gotowy |
+| Dźwięk sceny (tło per akt + dzwonek/stukanie, przełącznik) | gotowy |
+| Most CITY REBORN w atlasie (archiwum vs rekonstrukcja, 3 warianty) | gotowy |
 | Atlas: mapa 6 miejsc + karta miejsca + kadry misji | gotowy |
 | Animacja tekstu (słowo po słowie, skip, reduced motion) | gotowa |
 | Wideo w scenach | 1 scena z 32 dostępnych klipów |
-| Dynamiczna muzyka / SFX | brak (pojedynczy utwór w tle) |
+| Dynamiczna muzyka / SFX | SFX i tło per akt gotow(e); brak dynamicznej muzyki |
 | Trailer przebiegu, galeria zakończeń | brak |

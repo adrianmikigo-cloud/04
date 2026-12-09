@@ -14,6 +14,8 @@ import { canChoose } from '../cinematic/js/engines/choice-engine.js';
 import { AudioEngine } from '../cinematic/js/engines/audio-engine.js';
 import { getSituation, getStoryboard, getAtlasPlaces, phaseFor, parseLocation, titleCase, tensionFor, PHASES } from '../cinematic/js/engines/situation-engine.js';
 import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/reveal-engine.js';
+import { SfxEngine, resolveCue } from '../cinematic/js/engines/sfx-engine.js';
+import { normalizeCatalog, pickPlate, variantOf, plateCaption, BRIDGE_NOTE } from '../cinematic/js/engines/bridge-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -290,4 +292,112 @@ test('the new menus are wired: situation strip, atlas drawer and reveal hooks ex
   assert.match(app, /revealStory\.play/);
   assert.match(app, /revealStory\.isTyping/);
   for (const rule of ['.situation {', '.sit-chip {', '.atlas-map {', '.atlas-pin {', '.board-frame {', 'word-in']) assert.ok(css.includes(rule), `missing style ${rule}`);
+});
+
+// ── Soundscape and the CITY REBORN bridge ──────────────────────────────────
+
+test('every soundscape file exists and every mission has a bed', () => {
+  const sound = world.soundscape;
+  assert.ok(sound && sound.base && sound.tensionCue && sound.inspectCue);
+  for (const file of [sound.base, sound.tensionCue, sound.inspectCue, ...Object.values(sound.byMission)]) {
+    assert.ok(fs.existsSync(path.join('assets/audio/sfx', file)), `missing sfx ${file}`);
+  }
+  for (const missionId of world.missionOrder) assert.ok(sound.byMission[missionId], `no bed for ${missionId}`);
+  assert.ok(sound.volume > 0 && sound.volume < 0.5, 'the bed must stay under the narration');
+});
+
+test('cues follow the scene: bed per act, bell on a tension step, knock on a fresh clue', () => {
+  const mission = world.missions.prologue;
+  const state = { ...createInitialState(), missionId: 'prologue', sceneIndex: 0 };
+  const situation = (scene, sceneIndex = 0) => getSituation(world, { ...state, sceneIndex }, mission, scene);
+
+  const first = resolveCue(world, state, mission, mission.scenes[0], situation(mission.scenes[0]), null);
+  assert.equal(first.ambient, 'city-night.wav');
+  assert.equal(first.sting, '', 'the first scene never fires a cue');
+
+  const quiet = resolveCue(world, state, mission, mission.scenes[1], situation(mission.scenes[1], 1), 1);
+  assert.equal(quiet.sting, 'knocking.wav', 'a scene with an unexamined clue knocks');
+
+  const choice = resolveCue(world, state, mission, mission.scenes[2], situation(mission.scenes[2], 2), 1);
+  assert.equal(choice.sting, 'tram-bell.wav', 'a tension step rings the bell');
+
+  const depot = { ...state, missionId: 'depot' };
+  assert.equal(resolveCue(world, depot, world.missions.depot, world.missions.depot.scenes[0], { tension: { level: 3 } }, 3).ambient, 'rain.wav');
+
+  const examined = { ...state, flags: { found_map_line: true } };
+  assert.equal(resolveCue(world, examined, mission, mission.scenes[1], situation(mission.scenes[1], 1), 1).sting, '', 'a found clue does not knock again');
+});
+
+test('the sfx bus is opt-out, starts an ambient bed, plays a sting and goes quiet on stop', () => {
+  const made = [];
+  const engine = new SfxEngine({ createAudio: src => { const audio = { src, paused: true, volume: 1, loop: false, plays: 0, play() { this.paused = false; this.plays += 1; return Promise.resolve(); }, pause() { this.paused = true; } }; made.push(audio); return audio; }, volume: 0.2 });
+
+  assert.equal(engine.ambient('rain.wav'), false, 'disabled by default');
+  engine.setEnabled(true);
+  assert.equal(engine.ambient('rain.wav'), true);
+  const rain = made.find(audio => audio.src === 'rain.wav');
+  assert.equal(rain.paused, false);
+  assert.equal(rain.loop, true);
+  assert.equal(rain.volume, 0.2);
+  assert.equal(engine.ambient('rain.wav'), true, 'same bed is not restarted');
+  assert.equal(rain.plays, 1);
+
+  assert.equal(engine.sting('tram-bell.wav'), true);
+  const bell = made.find(audio => audio.src === 'tram-bell.wav');
+  assert.equal(bell.loop, false);
+  assert.equal(bell.paused, false);
+
+  engine.pause();
+  assert.equal(rain.paused, true);
+  engine.resume();
+  assert.equal(rain.paused, false);
+
+  engine.setEnabled(false);
+  assert.equal(rain.paused, true);
+  assert.equal(engine.ambient('rain.wav'), false);
+});
+
+test('the published CITY REBORN catalog drives the bridge panel', () => {
+  const raw = JSON.parse(fs.readFileSync('city-reborn/data/catalog.json', 'utf8'));
+  const catalog = normalizeCatalog(raw);
+  assert.equal(catalog.plates.length, 1);
+  const plate = pickPlate(catalog.plates, world.atlas.city);
+  assert.equal(plate.id, 'warsaw-1945-street-01');
+  assert.equal(plate.city, 'warsaw');
+  assert.equal(plate.cityLabel, 'Warszawa');
+  assert.equal(plate.date, '1945');
+  assert.equal(plate.variants.length, 3);
+  assert.deepEqual(plate.variants.map(item => item.key), ['historical', 'modern', 'future']);
+  assert.ok(plate.districtLabel.length > 0);
+  assert.ok(fs.existsSync(plate.source), `missing source ${plate.source}`);
+  for (const variant of plate.variants) assert.ok(fs.existsSync(variant.file), `missing variant ${variant.file}`);
+  assert.equal(variantOf(plate, 'future').key, 'future');
+  assert.equal(variantOf(plate, 'nope').key, 'historical', 'unknown variants fall back to the first');
+  assert.equal(plateCaption(plate), 'Warszawa · 1945');
+  assert.match(BRIDGE_NOTE, /hipotezy/);
+});
+
+test('an empty or broken catalog hides the bridge instead of inventing a plate', () => {
+  const empty = normalizeCatalog({ plates: [] });
+  assert.equal(empty.plates.length, 0);
+  assert.equal(pickPlate(empty.plates, 'warsaw'), null);
+  const broken = normalizeCatalog({ plates: [{ id: 'x', source: '', variants: [{ key: 'historical', status: 'ready', file: 'a.png' }] }] });
+  assert.equal(broken.plates.length, 0, 'a plate without a source is dropped');
+  const pending = normalizeCatalog({ plates: [{ id: 'y', source: 'a.png', variants: [{ key: 'historical', status: 'pending', file: 'b.png' }] }] });
+  assert.equal(pending.plates.length, 0, 'a plate without a ready variant is dropped');
+  assert.equal(normalizeCatalog(null).plates.length, 0);
+});
+
+test('the soundscape switch and the bridge panel are wired into the screen', () => {
+  const html = fs.readFileSync('cinematic/index.html', 'utf8');
+  const app = fs.readFileSync('cinematic/js/app.js', 'utf8');
+  const css = fs.readFileSync('cinematic/cinematic.css', 'utf8');
+  for (const id of ['sfxToggle', 'bridgeSection', 'bridgeCopy', 'bridgeStage', 'bridgeBefore', 'bridgeAfter', 'bridgeSlider', 'bridgeModes', 'bridgeNote', 'bridgeLink', 'bridgeHeading']) {
+    assert.match(html, new RegExp(`id="${id}"`), `${id} missing from the markup`);
+    assert.match(app, new RegExp(`'${id}'`), `${id} missing from the element registry`);
+  }
+  assert.match(app, /applySoundscape/);
+  assert.match(app, /loadBridge\(\)/);
+  assert.match(app, /sfx\.pause\(\)/);
+  for (const rule of ['.bridge-stage {', '.bridge-mode {', '.bridge-after {', '.bridge-slider {']) assert.ok(css.includes(rule), `missing style ${rule}`);
 });

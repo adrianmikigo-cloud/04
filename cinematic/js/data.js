@@ -2,6 +2,8 @@ export const media = {
   image: (path) => new URL(`../../assets/img-webp/${path}`, import.meta.url).href,
   audio: (path) => new URL(`../../book02/audio/${path}`, import.meta.url).href,
   video: (path) => new URL(`../../assets/media/acts/${path}`, import.meta.url).href,
+  sfx: (path) => new URL(`../../assets/audio/sfx/${path}`, import.meta.url).href,
+  asset: (path) => new URL(`../../${path}`, import.meta.url).href,
 };
 
 export const palettes = {
@@ -38,8 +40,22 @@ export const world = {
     { id:'tomorrow-proof', title:'Fotografia ostrzega przed jutrem', requires:['future_date','cipher_hint'], flag:'deduction_future', clue:'Data na fotografii zgadza się z rytmem zapisanym przy tunelu — zdjęcie ostrzega przed jutrzejszym zniknięciem.', item:'Hipoteza o jutrze', relationships:{halina:1}, response:'Halina przestaje ukrywać kopię. „Skoro sami połączyliście datę z rytmem, zasługujecie na całą historię.”' },
     { id:'rhythm-clock', title:'Dzwonek jest godziną', requires:['bell_rhythm','clock_found'], flag:'deduction_timing', clue:'Rytm tramwaju odpowiada godzinie 3:24 — kod należy powtórzyć, nie odwracać.', item:'Zsynchronizowany kod 3–2–4', relationships:{antek:1}, response:'Antek wybija rytm palcami. Zegar odpowiada dokładnie na ostatnim uderzeniu.' },
   ],
+  soundscape: {
+    base: 'city-night.wav',
+    byMission: {
+      prologue: 'city-night.wav',
+      archive: 'lamp-buzz.wav',
+      depot: 'rain.wav',
+      cipher: 'rain.wav',
+      dawn: 'city-night.wav',
+    },
+    tensionCue: 'tram-bell.wav',
+    inspectCue: 'knocking.wav',
+    volume: 0.16,
+  },
   atlas: {
     title: 'Atlas ulicy',
+    city: 'warsaw',
     note: 'Sześć miejsc, przez które prowadzi sezon. Mapa jest stylizowana: pokazuje kolejność tropów, nie rzeczywiste odległości.',
     places: [
       { id: 'srodmiescie', name: 'Śródmieście', sub: 'Przystanek widmo', note: 'Mokry przystanek, którego nie pokazuje żaden telefon.', x: 176, y: 150, mission: 'prologue', scene: 'intro-1' },
@@ -118,6 +134,10 @@ export function validateWorld(data = world) {
   const errors = [];
   const evidenceFlags=new Set((data.evidence||[]).map(item=>item.flag));
   for(const item of data.deductions||[]) for(const flag of item.requires||[]) if(!evidenceFlags.has(flag)) errors.push(`${item.id}: unknown evidence ${flag}`);
+  const sound = data.soundscape || {};
+  for (const file of [sound.base, sound.tensionCue, sound.inspectCue, ...Object.values(sound.byMission || {})].filter(Boolean)) {
+    if (!/^[a-z0-9-]+\.wav$/.test(file)) errors.push(`soundscape: unexpected file name ${file}`);
+  }
   for (const place of data.atlas?.places || []) {
     if (!place.id || !place.name) errors.push(`atlas: place without id/name`);
     if (!(place.x >= 0 && place.x <= 420) || !(place.y >= 0 && place.y <= 280)) errors.push(`atlas ${place.id}: coordinates outside the map`);

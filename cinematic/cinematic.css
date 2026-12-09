@@ -96,3 +96,26 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
   .narrative>p .word,.dialogue>p .word { animation:none!important;opacity:1!important;transform:none!important }
   .sit-bars i,.sit-chip { transition:none }
 }
+
+/* ── CITY REBORN bridge: archival plate vs reconstruction ────────────────────
+   Two stacked images, the reconstruction clipped by --split (0–100%). The panel
+   is filled only from the published catalog; with nothing published it stays
+   hidden, so the game never fakes a restoration. */
+.bridge { margin-top:18px;padding-top:14px;border-top:1px solid rgba(242,237,223,.12) }
+.bridge h3 { margin:0 0 6px }
+.bridge-copy { margin:0 0 10px;color:#c2c0b7b0;font:400 9px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase }
+.bridge-stage { position:relative;overflow:hidden;aspect-ratio:16/10;border:1px solid rgba(232,173,96,.24);border-radius:12px;background:#080b11 }
+.bridge-img { position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover }
+.bridge-before { filter:saturate(.8) contrast(1.04) }
+.bridge-after { clip-path:inset(0 calc(100% - var(--split,58%)) 0 0);transition:clip-path .12s linear }
+.bridge-handle { position:absolute;top:0;bottom:0;left:var(--split,58%);width:1px;background:var(--accent);box-shadow:0 0 0 1px rgba(8,11,16,.5);pointer-events:none }
+.bridge-slider { width:100%;margin:10px 0 6px;accent-color:var(--accent) }
+.bridge-modes { display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px }
+.bridge-mode { padding:5px 10px;border:1px solid rgba(232,173,96,.28);border-radius:999px;background:transparent;color:#e0dccfbb;font:400 8px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color .25s,background .25s,color .25s }
+.bridge-mode:hover { border-color:var(--accent);color:var(--paper) }
+.bridge-mode[aria-pressed="true"] { border-color:var(--accent);background:rgba(232,173,96,.16);color:var(--paper) }
+.bridge-mode:focus-visible { outline:1px solid var(--accent);outline-offset:2px }
+.bridge-note { margin:0 0 10px;color:#c2c0b78c;font:400 9px/1.6 var(--sans) }
+.bridge-link { display:inline-block;padding-bottom:3px;border-bottom:1px solid rgba(232,173,96,.4);color:var(--accent);font:400 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none }
+.bridge-link:hover { border-color:var(--paper);color:var(--paper) }
+@media(prefers-reduced-motion:reduce) { .bridge-after { transition:none } }
