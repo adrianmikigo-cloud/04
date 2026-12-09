@@ -503,6 +503,29 @@ python3 -m http.server 5300 --bind 0.0.0.0
 # open http://localhost:5300/
 ```
 
+### Tests
+
+Every suite runs without a browser. `jsdom` is needed only by the DOM tests; the
+workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) installs it
+on the runner, and runs the same commands on every push and pull request.
+
+```bash
+python3 tests/city-reborn-check.py        # the evidence gate's own tests (24)
+python3 tools/check_city_reborn.py        # the gate on the real archive
+node --test tests/cinematic.test.mjs      # FIVE VOICES engines (59)
+npm i jsdom                               # only for the DOM suites below
+node tests/warsaw-map.mjs                 # WARSAW MAP app (map, card, reconstructions)
+node tests/gallery.mjs                    # gallery: dossier links, dimensions
+node tests/cinematic-ui.mjs               # the game interface
+node tests/cinematic-deeplink.mjs         # ?place=<id> from CITY REBORN into the game
+python3 -m http.server 5310 &
+node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/    # archive e2e (60)
+```
+
+The archive test also runs with `CITY_REBORN_ANCHOR=pkin`, which boots the page
+against a copy of the catalogue where the plate is anchored in the city map —
+that is how the map link is checked without editing published data.
+
 ### Rebuilding image derivatives
 
 Run this after adding or replacing any PNG in `assets/img/`:
