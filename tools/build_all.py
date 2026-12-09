@@ -55,6 +55,8 @@ STEPS = [
      "warsaw-map/data/media.json", "indeks multimediów galerii warsaw-map", False),
     ("warsaw-map", ["python3", "tools/check_warsaw_map.py"],
      None, "kontrakt danych i stylów aplikacji warsaw-map", False),
+    ("shots-media", ["python3", "tools/check_shots_media.py"],
+     None, "każdy kadr z shots.json ma plik webp do wyświetlenia", False),
     ("check", ["python3", "tools/check_site.py"],
      None, "integralność: manifesty, linki, budżet Pages", False),
 ]

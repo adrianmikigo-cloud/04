@@ -174,3 +174,9 @@ assets/img/keyframes/keyframe-110-the-track-at-six.png
 assets/img/keyframes/keyframe-111-the-detour.png
 assets/img/keyframes/keyframe-112-the-terrace-map.png
 assets/img/styles/style-11-arcane-oil.png
+
+# ── CITY REBORN — maintained by tools/city_reborn.py publish ──
+city-reborn/restored/warsaw-1945-street-01/future.png
+city-reborn/restored/warsaw-1945-street-01/historical.png
+city-reborn/restored/warsaw-1945-street-01/modern.png
+city-reborn/source/warsaw/inne/warsaw-1945-street-01.png

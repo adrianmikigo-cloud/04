@@ -53,6 +53,8 @@ Nowy workflow dodaje się w **sekcji A** (wykaz workflow) i **sekcji B** (dzienn
 |---|---|---|---|---|
 | 1 | 2026-12-09 | Mapy odc. 11–12 (`keyframe-106…112`) + `92` | 6 nowych + 1 podniesiony | 7 × 1920×1080, pochodne WebP, QC: 106 = 13,9%, 109 = 14,3%, 111 = 13,0%; siatka kontrolna `assets/media/boards/keyframes-arcane-oil-fullhd.png` |
 
+**Poprawka 2026-12-09:** `shots.json` wskazywał `assets/img-webp/media/keyframes/*.webp` — katalog, którego nie ma (WebP leżą w `assets/img-webp/keyframes/`). Strona `keyframes/` renderowała puste klatki dla 92 i 106–112, a `check_site.py` tego nie widział. Dodano S-31 (`check_shots_media.py`) i kontrolę `kadry webp` w `check_site.py`.
+
 **Stan aktualny (W-07):** 8 kadrów Full HD, 104 kadry 1600×672 czekają na podniesienie. Naprawiono też 8 wpisów `project.json` wskazujących `media/keyframes/` zamiast `keyframes/` (przez co `shots.json` raportował brak masterów).
 
 **Stan aktualny (W-06):** styl zablokowany i obowiązkowy. Nowa grafika bez przejścia `python3 tools/style_lock.py --audit` nie wchodzi do repo. Reguła domu: ambra + teal ≥ 12% próbek palety.
@@ -143,5 +145,7 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 | S-29 | **Lock stylu ARCANE OIL** | jedno źródło prawdy o wyglądzie: wypisuje typy grafik i paletę, generuje kanoniczny blok promptu dla typu (postać/wallpaper/keyframe/lokacja/rekwizyt/plakat), audytuje paletę gotowych PNG (ambra+teal ≥ 12%) i sprawdza kompletność locka (`--status`) | `python3 tools/style_lock.py --prompt keyframe` · `--audit` · `--status` |
 
 | S-30 | **Keyframe → Full HD** | crop 16:9 + Lanczos do 1920×1080 + UnsharpMask, pochodne WebP/miniatury, QC palety Arcane Oil (ambra+teal ≥ 12%) i siatka kontrolna partii; `check` pokazuje rozmiar i wynik stylu każdego kadru | `python3 tools/keyframe_fullhd.py render` · `check` |
+
+| S-31 | **Kadry — kompletność webp** | sprawdza, czy każdy kadr z `shots.json` ma plik, który strona `keyframes/` naprawdę ładuje (webp, nie PNG) i czy `hasMaster` nie kłamie; wykrywa też pliki współdzielone przez kilka kadrów | `python3 tools/check_shots_media.py` |
 
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.
