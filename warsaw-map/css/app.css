@@ -845,3 +845,5 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 .route-library form div{display:flex;gap:.4rem}.route-library input{min-width:0;flex:1;padding:.4rem;border:1px solid var(--line-2);border-radius:6px;background:var(--panel-2);color:var(--ink)}
 .route-library ul{list-style:none;padding:0;margin:.4rem 0}.route-library li{display:flex!important;justify-content:space-between;align-items:center;gap:.5rem}.route-library li>div{float:none;display:flex;gap:.25rem}.route-library li>span{overflow-wrap:anywhere}
 .route-library li{align-items:flex-start;flex-wrap:wrap}.route-library li>span{max-width:100%}.route-library li>div{flex-wrap:wrap}
+#tourPrecision:not(:empty){display:inline-block;padding:.25rem .5rem;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);color:var(--ink)}
+@media (max-width:640px){.tour .bar{flex-wrap:wrap;gap:.4rem}.tour .bar .route-name{flex:1 1 55%}.tour .bar .progress{flex:1 1 25%}.tour .bar .sp{display:none}.tour .bar button{flex:1 1 auto;padding:.45rem}}

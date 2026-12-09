@@ -55,7 +55,7 @@
     imageFilter: "",
     customRoute: [],
     customRouteShown: false,
-    tour: { routeId: null, idx: 0, timer: null, playing: true },
+    tour: { routeId: null, route: null, fromCustom: false, returnFocus: null, idx: 0, timer: null, playing: true },
   };
 
   let map = null;
@@ -204,6 +204,7 @@
     if (!state.customRoute.length) list.innerHTML = '<li class="custom-route-empty">Trasa jest pusta. Otwórz kartę miejsca i wybierz „Dodaj do mojej trasy”.</li>';
     $("#customRouteMap").disabled = state.customRoute.length < 2 || !map;
     $("#customRouteGPX").disabled = state.customRoute.length < 2;
+    $("#customRouteTour").disabled = state.customRoute.length < 2;
     $("#customRouteShare").disabled = state.customRoute.length < 2;
     $("#customRouteShareBox").hidden = true;
     $("#customRouteClear").disabled = !state.customRoute.length;
@@ -366,6 +367,10 @@
       $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true;
       $("#customRoute").hidden = true;
       toast("Moja trasa: połączenia w linii prostej");
+    });
+    $("#customRouteTour").addEventListener("click", () => {
+      if (state.customRoute.length < 2) return;
+      startTour(customRouteData(), true);
     });
     $("#customRouteShare").addEventListener("click", async () => {
       if (state.customRoute.length < 2) return;
@@ -563,24 +568,41 @@
   function closePresent() { $("#present").classList.remove("is-open"); }
 
   /* ── CINEMATIC TOUR ────────────────────────────────────────────────── */
-  function startTour(routeId) {
-    const route = WM.store.db.routes.find((r) => r.id === routeId);
-    if (!route) return;
-    state.tour.routeId = routeId;
+  function startTour(routeOrId, fromCustom) {
+    const original = typeof routeOrId === "string" ? WM.store.db.routes.find((r) => r.id === routeOrId) : routeOrId;
+    if (!original || !Array.isArray(original.stops) || original.stops.length < 2 || original.stops.some((s) => !WM.store.byId(s.locationId))) return false;
+    // Kopia kolejności: późniejsza edycja szkicu nie zmienia trwającego przejazdu.
+    const route = { id: original.id, name_pl: original.name_pl, stops: original.stops.map((s) => ({ ...s })) };
+    clearTimeout(state.tour.timer);
+    state.tour.routeId = route.id;
+    state.tour.route = route;
+    state.tour.fromCustom = !!fromCustom;
+    state.tour.returnFocus = fromCustom ? $("#customRouteTour") : document.activeElement;
     state.tour.idx = 0;
     state.tour.playing = true;
     $("#tour").classList.add("is-open");
     $("#tourPlay").textContent = "Pauza";
     $("#tourRoute").textContent = route.name_pl;
-    if (!tourMap) tourMap = new WM.MapView($("#tour-map"), {});
-    tourMap.setData(route.stops.map((s) => WM.store.byId(s.locationId)).filter(Boolean));
-    tourMap.showRoute(route);
-    tourStep(0, true);
-    scheduleTour();
+    try {
+      if (!tourMap) tourMap = new WM.MapView($("#tour-map"), {});
+      tourMap.map.invalidateSize();
+      tourMap.setData(route.stops.map((s) => WM.store.byId(s.locationId)));
+      tourMap.showRoute(route);
+      tourStep(0, true);
+      if (fromCustom) $("#customRoute").hidden = true;
+      $("#tourClose").focus();
+      scheduleTour();
+      return true;
+    } catch (e) {
+      $("#tour").classList.remove("is-open");
+      state.tour.playing = false;
+      toast("Nie udało się uruchomić prezentacji mapy");
+      return false;
+    }
   }
 
   function tourStep(i, instant) {
-    const route = WM.store.db.routes.find((r) => r.id === state.tour.routeId);
+    const route = state.tour.route;
     if (!route) return;
     const n = route.stops.length;
     state.tour.idx = (i + n) % n;
@@ -589,7 +611,8 @@
     if (!l) return;
     $("#tourStep").textContent = "Przystanek " + (state.tour.idx + 1) + " / " + n;
     $("#tourTitle").textContent = l.name_pl;
-    $("#tourNote").textContent = s.note_pl || "";
+    $("#tourNote").textContent = s.note_pl || l.summary_pl || "";
+    $("#tourPrecision").textContent = l.precision === "fiction" ? "Miejsce fikcyjne" : l.precision === "approx" ? "Lokalizacja orientacyjna" : "";
     $("#tourProgress").style.width = ((state.tour.idx + 1) / n * 100) + "%";
     if (tourMap) {
       if (instant) tourMap.map.setView([l.lat, l.lng], 15, { animate: false });
@@ -606,7 +629,12 @@
   function stopTour() {
     clearTimeout(state.tour.timer);
     state.tour.playing = false;
+    const wasOpen = $("#tour").classList.contains("is-open");
     $("#tour").classList.remove("is-open");
+    if (wasOpen && state.tour.fromCustom) $("#customRoute").hidden = false;
+    if (wasOpen && state.tour.returnFocus && state.tour.returnFocus.isConnected) state.tour.returnFocus.focus();
+    state.tour.fromCustom = false;
+    state.tour.returnFocus = null;
   }
 
   /* ── filtry / UI ───────────────────────────────────────────────────── */
