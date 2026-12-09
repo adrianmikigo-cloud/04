@@ -1,0 +1,700 @@
+/* ============================================================================
+   WARSAW MAP — aplikacja
+   Łączy dane, mapę i UI: szukanie, filtry, karty miejsc, prezentacja,
+   CINEMATIC TOUR, 8 układów i 8 motywów. Bez frameworka, bez build stepu.
+   ========================================================================== */
+(function () {
+  "use strict";
+  const WM = (window.WM = window.WM || {});
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const LAYOUTS = [
+    { id: "map-full", label: "MAP", name: "Cinematic Fullscreen Map", name_pl: "Pełnoekranowa mapa" },
+    { id: "atlas", label: "ATL", name: "Dark Editorial Atlas", name_pl: "Edytorialny atlas" },
+    { id: "explorer", label: "EXP", name: "Interactive City Explorer", name_pl: "Eksplorator miasta" },
+    { id: "dashboard", label: "PRD", name: "Film Production Dashboard", name_pl: "Panel produkcji" },
+    { id: "magazine", label: "MGZ", name: "Modern Magazine", name_pl: "Magazyn" },
+    { id: "portfolio", label: "MIN", name: "Minimal Architecture Portfolio", name_pl: "Portfolio" },
+    { id: "immersive", label: "3D", name: "Immersive 3D-inspired", name_pl: "Immersive 3D" },
+    { id: "control", label: "CTR", name: "Multimedia Control Center", name_pl: "Centrum sterowania" },
+  ];
+
+  const THEMES = [
+    { id: "midnight", name_pl: "Midnight Black & Gold", color: "#d4a44c" },
+    { id: "sunset", name_pl: "Warsaw Sunset", color: "#f08a5d" },
+    { id: "cinema", name_pl: "Cinematic Dark", color: "#9fc7d8" },
+    { id: "warm", name_pl: "Warm Architecture", color: "#b4552f" },
+    { id: "steel", name_pl: "Steel Blue", color: "#7fb8d8" },
+    { id: "burgundy", name_pl: "Burgundy & Copper", color: "#c47a4a" },
+    { id: "ivory", name_pl: "Ivory & Charcoal", color: "#8a7a5c" },
+    { id: "neon", name_pl: "Neon City", color: "#22d3ee" },
+  ];
+
+  const state = {
+    layout: "map-full",
+    theme: "midnight",
+    categories: new Set(),      // pusty = wszystkie
+    district: "",
+    query: "",
+    selected: null,
+    tour: { routeId: null, idx: 0, timer: null, playing: true },
+  };
+
+  let map = null;
+  let tourMap = null;
+  let shots = null;
+
+  /* ── narzędzia ─────────────────────────────────────────────────────── */
+  function matches(l) {
+    if (state.categories.size && !state.categories.has(l.category)) return false;
+    if (state.district && l.district !== state.district) return false;
+    if (state.query) {
+      const q = state.query.toLowerCase();
+      if (!(l.name_pl + " " + l.name + " " + l.district + " " + l.address_pl).toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }
+
+  function filtered() { return WM.store.db.locations.filter(matches); }
+
+  /* ── render listy ──────────────────────────────────────────────────── */
+  function renderResults() {
+    const box = $("#resultsBody");
+    if (!box) return;
+    const list = filtered();
+    $("#resultsCount").textContent = list.length + " / " + WM.store.db.locations.length;
+
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">Brak miejsc dla tych filtrów.<br><button type="button" data-reset>Wyczyść filtry</button></p>';
+      const b = box.querySelector("[data-reset]");
+      if (b) b.addEventListener("click", resetFilters);
+      return;
+    }
+
+    box.innerHTML = list.slice(0, 60).map((l) => {
+      const cat = l._cat || {};
+      const thumb = l.image
+        ? '<img class="thumb" src="' + l.image + '" alt="" loading="lazy">'
+        : '<span class="thumb-empty">' + (cat.glyph || "·") + "</span>";
+      return '<article class="result-row" data-id="' + l.id + '" tabindex="0" role="button">' +
+        thumb +
+        '<div><h4>' + esc(l.name_pl) + "</h4>" +
+        "<small>" + esc(cat.name_pl || "") + " · " + esc(l.district) + "</small></div>" +
+        "</article>";
+    }).join("");
+
+    box.querySelectorAll(".result-row").forEach((row) => {
+      const open = () => openLocation(row.dataset.id, { focus: true });
+      row.addEventListener("click", open);
+      row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+
+  function resetFilters() {
+    state.categories.clear();
+    state.district = "";
+    state.query = "";
+    $("#q").value = "";
+    $$(".rail button[data-cat]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    $$("#legend li[data-cat]").forEach((li) =>
+      li.classList.toggle("is-off", state.categories.size > 0 && !state.categories.has(li.dataset.cat)));
+    const sel = $("#districtSel");
+    if (sel) sel.value = "";
+    syncFilterUI();
+    renderResults();
+    map && map.render();
+  }
+
+  function syncFilterUI() {
+    const railBtns = $$(".rail button[data-cat]");
+    railBtns.forEach((b) => {
+      const on = state.categories.has(b.dataset.cat) || state.categories.size === 0;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* ── karta miejsca ─────────────────────────────────────────────────── */
+  function openLocation(id, opts) {
+    const l = WM.store.byId(id);
+    if (!l) return;
+    state.selected = id;
+    const detail = $("#detail");
+    const cat = l._cat || {};
+
+    const hero = l.image
+      ? '<img src="' + l.image + '" alt="' + esc(l.name_pl) + '">'
+      : '<div class="noimg">' + (cat.glyph || "◈") + "</div>";
+
+    const production = l.production || {};
+    const prodHTML =
+      (production.scenes && production.scenes.length) ||
+      (production.characters && production.characters.length) ||
+      (production.shots && production.shots.length) ? (
+        '<h3>Produkcja</h3><ul>' +
+        (production.scenes || []).map((s) => "<li>Scena: <b>" + esc(s) + "</b></li>").join("") +
+        (production.characters || []).map((c) => "<li>Postać: <b>" + esc(c) + "</b></li>").join("") +
+        (production.shots || []).map((s) => "<li>Ujęcie: <b>" + esc(s) + "</b></li>").join("") +
+        "</ul>"
+      ) : '<h3>Produkcja</h3><p class="muted">Brak powiązanych ujęć w tym miejscu — dodasz je w panelu produkcji (Faza 3).</p>';
+
+    const related = (l.related || []).map((rid) => {
+      const r = WM.store.byId(rid);
+      return r ? '<a href="#" data-related="' + r.id + '">' + esc(r.name_pl) + "</a>" : "";
+    }).join("");
+
+    detail.innerHTML =
+      '<div class="detail-hero">' + hero + '<div class="veil"></div>' +
+        '<div class="badge"><span>' + esc(cat.name_pl || "") + "</span>" +
+        (l.precision === "fiction" ? '<span class="fiction">fikcja</span>' : "") +
+        (l.precision === "approx" ? "<span>rejon</span>" : "") +
+        "</div>" +
+        '<button class="detail-close" type="button" aria-label="Zamknij kartę">×</button>' +
+      "</div>" +
+      '<div class="detail-body">' +
+        '<h2>' + esc(l.name_pl) + "</h2>" +
+        '<p class="en">' + esc(l.name) + "</p>" +
+        '<dl class="facts">' +
+          "<div><dt>Adres</dt><dd>" + esc(l.address_pl) + "</dd></div>" +
+          "<div><dt>Dzielnica</dt><dd>" + esc(l.district) +
+            (l.neighborhood_pl ? " · " + esc(l.neighborhood_pl) : "") + "</dd></div>" +
+          "<div><dt>Współrzędne</dt><dd>" + l.lat.toFixed(5) + ", " + l.lng.toFixed(5) + "</dd></div>" +
+          "<div><dt>Kategoria</dt><dd>" + esc(cat.name_pl || "") + "</dd></div>" +
+        "</dl>" +
+        "<p>" + esc(l.summary_pl) + "</p>" +
+        "<h3>Historia</h3><ul>" + (l.history_pl || []).map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul>" +
+        "<h3>Architektura</h3><p>" + esc(l.architecture_pl) + "</p>" +
+        prodHTML +
+        (related ? '<h3>Powiązane miejsca</h3><div class="chips">' + related + "</div>" : "") +
+        '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map((s) => esc(s)).join(" · ") + "</p>" +
+      "</div>" +
+      '<div class="detail-actions">' +
+        '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
+        '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
+      "</div>";
+
+    detail.classList.add("is-open");
+    detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+    detail.querySelector('[data-act="present"]').addEventListener("click", () => present(l));
+    detail.querySelector('[data-act="fly"]').addEventListener("click", () => {
+      map && map.flyTo(l, 16);
+      if (state.layout === "map-full" || state.layout === "immersive") closeDetail();
+    });
+    $$("[data-related]", detail).forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openLocation(a.dataset.related, { focus: true });
+    }));
+
+    if (opts && opts.focus !== false) {
+      map && map.setActive(id);
+      map && map.flyTo(l, 15);
+    }
+    renderResults();
+  }
+
+  function closeDetail() {
+    const d = $("#detail");
+    d.classList.remove("is-open");
+    if (state.layout !== "explorer") d.innerHTML = "";
+  }
+
+  /* ── prezentacja pełnoekranowa ─────────────────────────────────────── */
+  function present(l) {
+    const box = $("#present");
+    const img = l.image || "";
+    $(".bg", box).innerHTML = img ? '<img src="' + img + '" alt="">' : "";
+    $(".inner", box).innerHTML =
+      '<p class="kicker">' + esc((l._cat || {}).name_pl || "") + " · " + esc(l.district) + "</p>" +
+      "<h2>" + esc(l.name_pl) + "</h2>" +
+      "<p>" + esc(l.summary_pl) + "</p>" +
+      '<p class="muted">' + esc(l.address_pl) + " · " + l.lat.toFixed(5) + ", " + l.lng.toFixed(5) + "</p>";
+    box.classList.add("is-open");
+    box.dataset.id = l.id;
+  }
+
+  function closePresent() { $("#present").classList.remove("is-open"); }
+
+  /* ── CINEMATIC TOUR ────────────────────────────────────────────────── */
+  function startTour(routeId) {
+    const route = WM.store.db.routes.find((r) => r.id === routeId);
+    if (!route) return;
+    state.tour.routeId = routeId;
+    state.tour.idx = 0;
+    state.tour.playing = true;
+    $("#tour").classList.add("is-open");
+    $("#tourPlay").textContent = "Pauza";
+    $("#tourRoute").textContent = route.name_pl;
+    if (!tourMap) tourMap = new WM.MapView($("#tour-map"), {});
+    tourMap.setData(route.stops.map((s) => WM.store.byId(s.locationId)).filter(Boolean));
+    tourMap.showRoute(route);
+    tourStep(0, true);
+    scheduleTour();
+  }
+
+  function tourStep(i, instant) {
+    const route = WM.store.db.routes.find((r) => r.id === state.tour.routeId);
+    if (!route) return;
+    const n = route.stops.length;
+    state.tour.idx = (i + n) % n;
+    const s = route.stops[state.tour.idx];
+    const l = WM.store.byId(s.locationId);
+    if (!l) return;
+    $("#tourStep").textContent = "Przystanek " + (state.tour.idx + 1) + " / " + n;
+    $("#tourTitle").textContent = l.name_pl;
+    $("#tourNote").textContent = s.note_pl || "";
+    $("#tourProgress").style.width = ((state.tour.idx + 1) / n * 100) + "%";
+    if (tourMap) {
+      if (instant) tourMap.map.setView([l.lat, l.lng], 15, { animate: false });
+      else tourMap.flyTo(l, 15);
+    }
+  }
+
+  function scheduleTour() {
+    clearTimeout(state.tour.timer);
+    if (!state.tour.playing) return;
+    state.tour.timer = setTimeout(() => { tourStep(state.tour.idx + 1); scheduleTour(); }, 7000);
+  }
+
+  function stopTour() {
+    clearTimeout(state.tour.timer);
+    state.tour.playing = false;
+    $("#tour").classList.remove("is-open");
+  }
+
+  /* ── filtry / UI ───────────────────────────────────────────────────── */
+  function buildRail() {
+    const rail = $(".rail");
+    const intro = state.layout === "atlas"
+      ? '<div class="rail-intro">WARSAW<br><b>MAP</b></div>' +
+        '<p class="rail-lede">Atlas miejsc, scen i tras. Wybierz kategorię, żeby zawęzić mapę — karta miejsca otwiera się obok.</p>'
+      : "";
+    const cats = WM.store.db.categories.map((c) => {
+      const n = WM.store.db.categoryCount[c.id] || 0;
+      return '<button type="button" data-cat="' + c.id + '" aria-pressed="true" title="' + esc(c.name_pl) + '">' +
+        '<span class="g" style="color:' + c.color + '">' + c.glyph + "</span>" +
+        '<span class="lbl">' + esc(c.name_pl) + "</span>" +
+        '<span class="n">' + n + "</span></button>";
+    }).join("");
+    rail.innerHTML = intro + "<h5>Kategorie</h5>" + cats +
+      '<h5 style="margin-top:.9rem">Dzielnice</h5>' +
+      '<button type="button" data-district="" aria-pressed="true"><span class="g">◈</span><span class="lbl">Cała Warszawa</span></button>' +
+      WM.store.db.districts.filter((d) => d.count).map((d) =>
+        '<button type="button" data-district="' + esc(d.name_pl) + '" aria-pressed="false">' +
+        '<span class="g" style="color:' + d.color + '">·</span><span class="lbl">' + esc(d.name_pl) + "</span>" +
+        '<span class="n">' + d.count + "</span></button>").join("");
+
+    $$("button[data-cat]", rail).forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.cat;
+      if (state.categories.has(id)) state.categories.delete(id);
+      else state.categories.add(id);
+      syncFilterUI();
+      renderResults();
+      map && map.render();
+    }));
+
+    $$("button[data-district]", rail).forEach((b) => b.addEventListener("click", () => {
+      state.district = b.dataset.district;
+      $$("button[data-district]", rail).forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      renderResults();
+      map && map.render();
+    }));
+  }
+
+  function buildResults() {
+    const box = $("#results");
+    if (!box) return;
+    box.innerHTML =
+      '<div class="results-head">' +
+        '<div class="row"><h3>Miejsca</h3><span class="count" id="resultsCount">0</span></div>' +
+        '<p>Wybierz punkt na mapie albo z listy.</p>' +
+        '<select id="districtSel" aria-label="Dzielnica" style="margin-top:.45rem;width:100%;height:30px;border-radius:7px;' +
+          'border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink-2);font-size:.7rem;padding:0 .4rem">' +
+          '<option value="">Wszystkie dzielnice</option>' +
+          WM.store.db.districts.filter((d) => d.count).map((d) =>
+            '<option value="' + esc(d.name_pl) + '">' + esc(d.name_pl) + " (" + d.count + ")</option>").join("") +
+        "</select>" +
+      "</div>" +
+      '<div class="results-body" id="resultsBody"></div>' +
+      '<div class="results-foot"><span>Warstwa: kategorie + dzielnica</span>' +
+      '<button type="button" id="fitAll">Dopasuj mapę</button></div>';
+    $("#districtSel").addEventListener("change", (e) => {
+      state.district = e.target.value;
+      renderResults();
+      map && map.render();
+    });
+    $("#fitAll").addEventListener("click", () => map && map.fitAll());
+  }
+
+  function buildLegend() {
+    const box = $("#legend");
+    if (!box) return;
+    box.innerHTML = "<h5>Kategorie · kliknij, aby ukryć</h5><ul>" +
+      WM.store.db.categories.map((c) =>
+        '<li data-cat="' + c.id + '" title="' + esc(c.name_pl) + '">' +
+        '<i style="background:' + c.color + '"></i>' + esc(c.name_pl) +
+        "<span style=\"margin-left:auto;font-family:var(--font-mono);font-size:.58rem;opacity:.6\">" +
+        (WM.store.db.categoryCount[c.id] || 0) + "</span></li>").join("") +
+      "</ul>";
+    $$("li[data-cat]", box).forEach((li) => li.addEventListener("click", () => {
+      const id = li.dataset.cat;
+      if (state.categories.has(id)) state.categories.delete(id); else state.categories.add(id);
+      syncFilterUI(); renderResults(); map && map.render();
+    }));
+  }
+
+  function buildGrid() {
+    const box = $(".grid");
+    if (!box) return;
+    box.innerHTML = WM.store.db.locations.slice(0, 24).map((l) =>
+      '<a href="#" data-id="' + l.id + '"><div class="g">' + (l._cat.glyph || "·") + " " + esc(l.district) + "</div>" +
+      "<h4>" + esc(l.name_pl) + "</h4><small>" + esc(l._cat.name_pl) + "</small></a>").join("");
+    $$("a[data-id]", box).forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openLocation(a.dataset.id);
+      $(".stage").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+
+  function buildKPI() {
+    const box = $(".kpi");
+    if (!box) return;
+    const db = WM.store.db;
+    const withProd = db.locations.filter((l) => l.production && l.production.scenes && l.production.scenes.length).length;
+    box.innerHTML =
+      "<div><dt>Miejsca</dt><dd>" + db.locations.length + "</dd></div>" +
+      "<div><dt>Kategorie</dt><dd>" + db.categories.length + "</dd></div>" +
+      "<div><dt>Dzielnice</dt><dd>" + db.districts.filter((d) => d.count).length + "</dd></div>" +
+      "<div><dt>Trasy</dt><dd>" + db.routes.length + "</dd></div>" +
+      "<div><dt>Sceny</dt><dd>" + withProd + "</dd></div>" +
+      (shots ? "<div><dt>Kadry</dt><dd>" + shots.length + "</dd></div>" : "");
+  }
+
+  function buildProduction() {
+    const box = $(".production");
+    if (!box) return;
+    const items = WM.store.db.locations.filter((l) => l.production && (l.production.scenes.length || l.production.shots.length));
+    box.innerHTML = '<div class="ph"><h3>Kolejka produkcji</h3><p>Miejsca z przypisanymi scenami i ujęciami.</p></div>' +
+      '<div class="prod-list">' + (items.length ? items.map((l) =>
+        '<div class="prod-item" data-id="' + l.id + '">' +
+          '<span class="dot"></span><div><h4>' + esc(l.name_pl) + "</h4>" +
+          "<small>" + (l.production.scenes.join(", ") || "bez scen") + "</small></div>" +
+          '<span class="meta">' + (l.production.shots.length || 0) + " sh</span></div>").join("")
+        : '<p style="padding:.8rem;font-size:.75rem;color:var(--ink-3)">Brak przypisanych scen.</p>') +
+      "</div>";
+    $$(".prod-item", box).forEach((el) => el.addEventListener("click", () => openLocation(el.dataset.id)));
+  }
+
+  function buildTimeline() {
+    const box = $(".timeline");
+    if (!box) return;
+    const route = WM.store.db.routes[0];
+    box.innerHTML = route.stops.map((s, i) => {
+      const l = WM.store.byId(s.locationId);
+      return '<span class="tl-stop"><b>' + (i + 1) + "</b>" + esc(l ? l.name_pl : "") + "</span>" +
+        (i < route.stops.length - 1 ? '<span class="tl-line"></span>' : "");
+    }).join("");
+  }
+
+  function buildTabs() {
+    const box = $(".tabs");
+    if (!box) return;
+    const routes = WM.store.db.routes.map((r) =>
+      '<div class="route-card"><button type="button" class="route-btn" data-route="' + r.id + '">' +
+        "<b>" + esc(r.name_pl) + "</b><small>" + esc(r.tag_pl) + "</small>" +
+        '<span class="go">Pokaż na mapie →</span></button>' +
+        '<button type="button" class="btn" data-start-tour="' + r.id + '">▶ CINEMATIC TOUR</button></div>').join("");
+    box.innerHTML =
+      '<div class="tabs-bar" role="tablist">' +
+        '<button role="tab" aria-selected="true" data-tab="places">Miejsca</button>' +
+        '<button role="tab" aria-selected="false" data-tab="prod">Produkcja</button>' +
+        '<button role="tab" aria-selected="false" data-tab="routes">Trasy</button>' +
+      "</div>" +
+      '<div class="tabs-panel is-on" data-panel="places"><div id="tabsList"></div></div>' +
+      '<div class="tabs-panel" data-panel="prod"><div id="tabsProd"></div></div>' +
+      '<div class="tabs-panel" data-panel="routes"><div class="route-list">' + routes + "</div></div>";
+
+    const list = $("#tabsList");
+    list.innerHTML = WM.store.db.locations.slice(0, 18).map((l) =>
+      '<article class="result-row" data-id="' + l.id + '"><span class="g">' + (l._cat.glyph || "·") + "</span>" +
+      "<div><h4>" + esc(l.name_pl) + "</h4><small>" + esc(l.district) + "</small></div></article>").join("");
+    $$(".result-row", list).forEach((el) => el.addEventListener("click", () => openLocation(el.dataset.id)));
+
+    $("#tabsProd").innerHTML = WM.store.db.locations.filter((l) => l.production.scenes.length).slice(0, 12).map((l) =>
+      '<article class="result-row" data-id="' + l.id + '"><span class="g">◉</span><div><h4>' + esc(l.name_pl) + "</h4>" +
+      "<small>" + esc(l.production.scenes.join(", ")) + "</small></div></article>").join("");
+    $$(".result-row", $("#tabsProd")).forEach((el) => el.addEventListener("click", () => openLocation(el.dataset.id)));
+
+    $$(".tabs-bar button", box).forEach((b) => b.addEventListener("click", () => {
+      $$(".tabs-bar button", box).forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+      $$(".tabs-panel", box).forEach((p) => p.classList.toggle("is-on", p.dataset.panel === b.dataset.tab));
+    }));
+    $$("[data-start-tour]", box).forEach((b) => b.addEventListener("click", () => startTour(b.dataset.startTour)));
+    $$("[data-route]", box).forEach((b) => b.addEventListener("click", () => {
+      const r = WM.store.db.routes.find((x) => x.id === b.dataset.route);
+      map && map.showRoute(r);
+      toast("Trasa na mapie: " + r.name_pl);
+    }));
+  }
+
+  async function buildStrip() {
+    const track = $("#stripTrack");
+    if (!track) return;
+    try {
+      const res = await fetch("../assets/data/shots.json", { cache: "force-cache" });
+      if (!res.ok) throw 0;
+      const data = await res.json();
+      shots = (data.shots || []).filter((s) => s.webp);
+      track.innerHTML = shots.slice(0, 14).map((s) =>
+        '<a href="../keyframes/index.html" title="' + esc(s.title_pl || s.title) + '">' +
+        '<img src="../' + s.webp + '" alt="' + esc(s.title_pl || s.title) + '" loading="lazy">' +
+        "<span>" + esc((s.title_pl || s.title || "").slice(0, 34)) + "</span></a>").join("");
+      buildKPI();
+    } catch (e) {
+      track.innerHTML = '<p style="padding:.8rem;font-size:.72rem;color:var(--ink-3)">Kadry niedostępne w tym katalogu.</p>';
+    }
+  }
+
+  /* ── przełączniki układu i motywu ──────────────────────────────────── */
+  function buildSwitchers() {
+    const seg = $("#layoutSwitch");
+    seg.innerHTML = LAYOUTS.map((l) =>
+      '<button type="button" data-layout="' + l.id + '" aria-pressed="' + (l.id === state.layout) + '" ' +
+      'title="' + esc(l.name_pl) + " — " + esc(l.name) + '">' + l.label + "</button>").join("");
+    $$("button", seg).forEach((b) => b.addEventListener("click", () => setLayout(b.dataset.layout)));
+
+    const sw = $("#themeSwitch");
+    sw.innerHTML = THEMES.map((t) =>
+      '<button type="button" data-theme="' + t.id + '" aria-pressed="' + (t.id === state.theme) + '" ' +
+      'title="' + esc(t.name_pl) + '" style="background:' + t.color + '">' +
+      "<span>" + esc(t.name_pl) + "</span></button>").join("");
+    $$("button", sw).forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.theme)));
+
+    $("#layoutName").textContent = LAYOUTS.find((l) => l.id === state.layout).name;
+    $("#themeName").textContent = THEMES.find((t) => t.id === state.theme).name_pl;
+  }
+
+  function setLayout(id) {
+    if (!LAYOUTS.some((l) => l.id === id)) return;
+    state.layout = id;
+    document.documentElement.dataset.layout = id;
+    $("#app").dataset.layout = id;
+    $$("#layoutSwitch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layout === id)));
+    $("#layoutName").textContent = LAYOUTS.find((l) => l.id === id).name;
+    buildRail();
+    buildResults();
+    buildProduction();
+    buildTimeline();
+    buildTabs();
+    renderResults();
+    persist();
+    setTimeout(() => { map && map.map.invalidateSize(); }, 60);
+    if (state.selected) openLocation(state.selected, { focus: false });
+  }
+
+  function setTheme(id) {
+    if (!THEMES.some((t) => t.id === id)) return;
+    state.theme = id;
+    document.documentElement.dataset.theme = id;
+    $$("#themeSwitch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === id)));
+    $("#themeName").textContent = THEMES.find((t) => t.id === id).name_pl;
+    map && map.setTheme(id);
+    tourMap && tourMap.setTheme(id);
+    persist();
+  }
+
+  function persist() {
+    WM.store.prefs.write({ layout: state.layout, theme: state.theme });
+  }
+
+  /* ── wyszukiwarka ──────────────────────────────────────────────────── */
+  function buildSearch() {
+    const input = $("#q");
+    const box = $("#searchResults");
+    let active = -1;
+
+    function render(q) {
+      const res = WM.store.search(q);
+      if (!q.trim()) { box.innerHTML = ""; active = -1; return; }
+      const items = [];
+      res.locations.forEach((l) => items.push({ type: "loc", l }));
+      res.districts.forEach((d) => items.push({ type: "dist", d }));
+      box.innerHTML = items.map((it, i) => {
+        if (it.type === "loc") {
+          const l = it.l;
+          return '<div class="sr-item" data-i="' + i + '" data-id="' + l.id + '" data-kind="loc">' +
+            '<span class="g">' + (l._cat.glyph || "·") + "</span>" +
+            "<span>" + esc(l.name_pl) + "</span><small>" + esc(l.district) + "</small></div>";
+        }
+        return '<div class="sr-item" data-i="' + i + '" data-kind="dist" data-name="' + esc(it.d.name_pl) + '">' +
+          '<span class="g">◈</span><span>' + esc(it.d.name_pl) + "</span><small>dzielnica · " + it.d.count + "</small></div>";
+      }).join("");
+      active = -1;
+      $$(".sr-item", box).forEach((el) => el.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        if (el.dataset.kind === "loc") pickLocation(el.dataset.id);
+        else pickDistrict(el.dataset.name);
+      }));
+    }
+
+    function pickLocation(id) {
+      box.innerHTML = ""; input.value = "";
+      openLocation(id, { focus: true });
+    }
+    function pickDistrict(name) {
+      box.innerHTML = ""; input.value = "";
+      state.district = name;
+      $$("#legend li[data-cat]").forEach((li) =>
+      li.classList.toggle("is-off", state.categories.size > 0 && !state.categories.has(li.dataset.cat)));
+    const sel = $("#districtSel"); if (sel) sel.value = name;
+      renderResults(); map && map.render(); map && map.fitAll();
+      toast("Dzielnica: " + name);
+    }
+
+    input.addEventListener("input", () => render(input.value));
+    input.addEventListener("keydown", (e) => {
+      const rows = $$(".sr-item", box);
+      if (e.key === "ArrowDown") { e.preventDefault(); active = Math.min(active + 1, rows.length - 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); active = Math.max(active - 1, 0); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        if (rows[active]) rows[active].dispatchEvent(new MouseEvent("mousedown"));
+        else if (WM.store.db) {
+          const first = filtered()[0];
+          if (first) pickLocation(first.id);
+        }
+        return;
+      } else if (e.key === "Escape") { box.innerHTML = ""; input.value = ""; return; }
+      rows.forEach((r, i) => r.classList.toggle("is-active", i === active));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search")) box.innerHTML = "";
+    });
+  }
+
+  let toastT = null;
+  function toast(msg) {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  /* ── start ─────────────────────────────────────────────────────────── */
+  async function boot() {
+    const prefs = WM.store.prefs.read();
+    if (prefs.theme && THEMES.some((t) => t.id === prefs.theme)) state.theme = prefs.theme;
+    if (prefs.layout && LAYOUTS.some((l) => l.id === prefs.layout)) state.layout = prefs.layout;
+
+    document.documentElement.dataset.theme = state.theme;
+    document.documentElement.dataset.layout = state.layout;
+    $("#app").dataset.layout = state.layout;
+
+    let db;
+    try {
+      db = await WM.store.init();
+    } catch (err) {
+      const box = $("#resultsBody") || $("#results");
+      if (box) box.innerHTML = '<p class="empty" style="color:var(--bad)">Nie udało się wczytać danych: ' + esc(err.message) + "</p>";
+      console.error(err);
+      return;
+    }
+
+    buildSwitchers();
+    buildSearch();
+    buildRail();
+    buildResults();
+    buildProduction();
+    buildTimeline();
+    buildTabs();
+    buildLegend();
+    buildGrid();
+    buildKPI();
+    buildStrip();
+    renderResults();
+
+    map = new WM.MapView($("#map"), {});
+    map.setData(db.locations);
+    map.map.fitBounds([
+      [db.city.bounds.southWest[0], db.city.bounds.southWest[1]],
+      [db.city.bounds.northEast[0], db.city.bounds.northEast[1]],
+    ], { padding: [24, 24] });
+
+    $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
+
+    // statystyki w stopce
+    const foot = $(".foot");
+    if (foot) {
+      $(".foot-count", foot).textContent = db.locations.length + " miejsc";
+    }
+
+    // events globalne
+    $("#zoomIn") && $("#zoomIn").addEventListener("click", () => map && map.map.zoomIn());
+    $("#zoomOut") && $("#zoomOut").addEventListener("click", () => map && map.map.zoomOut());
+    $("#fitBtn") && $("#fitBtn").addEventListener("click", () => map && map.fitAll());
+    $("#fictionBtn") && $("#fictionBtn").addEventListener("click", (e) => {
+      const b = e.currentTarget;
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", String(!on));
+      if (on) state.categories.add("fiction"); else state.categories.delete("fiction");
+      syncFilterUI(); renderResults(); map && map.render();
+      toast(on ? "Ukryto miejsca fikcyjne" : "Pokazano miejsca fikcyjne");
+    });
+    $("#tourBtn") && $("#tourBtn").addEventListener("click", () => {
+      const r = WM.store.db.routes[0];
+      startTour(r.id);
+    });
+    $("#routeBtn") && $("#routeBtn").addEventListener("click", (e) => {
+      const b = e.currentTarget;
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", String(!on));
+      if (on) map.clearRoute();
+      else { map.showRoute(WM.store.db.routes[0]); toast("Trasa: " + WM.store.db.routes[0].name_pl); }
+    });
+    $("#tourClose").addEventListener("click", stopTour);
+    $("#tourPrev").addEventListener("click", () => { tourStep(state.tour.idx - 1); scheduleTour(); });
+    $("#tourNext").addEventListener("click", () => { tourStep(state.tour.idx + 1); scheduleTour(); });
+    $("#tourPlay").addEventListener("click", () => {
+      state.tour.playing = !state.tour.playing;
+      $("#tourPlay").textContent = state.tour.playing ? "Pauza" : "Graj";
+      if (state.tour.playing) scheduleTour(); else clearTimeout(state.tour.timer);
+    });
+    $("#presentClose").addEventListener("click", closePresent);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeDetail(); closePresent(); stopTour(); }
+      if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+        e.preventDefault(); $("#q").focus();
+      }
+      if (e.key === "t" && !/input|textarea|select/i.test(document.activeElement.tagName) && WM.store.db.routes[0]) {
+        startTour(WM.store.db.routes[0].id);
+      }
+    });
+
+    if (!state.selected) {
+      const d = $("#detail");
+      d.innerHTML = '<div class="detail-empty"><div><div class="g">◈</div>' +
+        "Wybierz miejsce na mapie lub na liście,<br>albo wyszukaj ulicę powyżej.</div></div>";
+    }
+
+    if (WM.store.errors.length) {
+      toast("Ostrzeżenie danych: " + WM.store.errors.length + " — szczegóły w konsoli");
+    }
+  }
+
+  WM.ui = {
+    openLocation,
+    closeDetail,
+    present,
+    startTour,
+    stopTour,
+    toast,
+    state,
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

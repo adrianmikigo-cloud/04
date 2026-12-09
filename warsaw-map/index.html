@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="midnight" data-layout="map-full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARSAW MAP — interaktywny atlas Warszawy</title>
+<meta name="description" content="Interaktywna mapa Warszawy: 47 miejsc, 12 kategorii, trasy i CINEMATIC TOUR. Wspólna baza danych dla filmu, gry i książki.">
+<meta property="og:title" content="WARSAW MAP — interaktywny atlas Warszawy">
+<meta property="og:description" content="Mapa jest fundamentem: miejsca, sceny, postacie i trasy w jednej bazie.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="app" id="app" data-layout="map-full">
+
+  <!-- PASEK GÓRNY -->
+  <header class="topbar">
+    <a class="brand" href="../index.html" title="Strona główna portfolio">
+      <img src="../assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+      <span>
+        <span class="brand-name">WARSAW <b>MAP</b></span>
+        <span class="brand-sub">Interaktywny atlas</span>
+      </span>
+    </a>
+
+    <div class="search" role="search">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Szukaj: Ząbkowska, Praga, pałac, muzeum…"
+             aria-label="Szukaj miejsc w Warszawie" aria-controls="searchResults">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Wyniki wyszukiwania"></div>
+    </div>
+
+    <nav class="topnav" aria-label="Sekcje">
+      <a href="../library/">Biblioteka</a>
+      <a href="../keyframes/index.html">Kadry</a>
+      <a href="../flow/index.html">Flow</a>
+    </nav>
+
+    <div class="controls">
+      <div class="seg" id="layoutSwitch" role="group" aria-label="Układ strony"></div>
+      <div class="swatches" id="themeSwitch" role="group" aria-label="Motyw kolorystyczny"></div>
+    </div>
+  </header>
+
+  <!-- SZYNA KATEGORII -->
+  <aside class="rail" aria-label="Kategorie i dzielnice"></aside>
+
+  <!-- MAPA -->
+  <main class="stage">
+    <div class="map-pane">
+      <div id="map" role="application" aria-label="Mapa Warszawy"></div>
+
+      <div class="map-tools" aria-label="Narzędzia mapy">
+        <button id="zoomIn" type="button" title="Przybliż">＋</button>
+        <button id="zoomOut" type="button" title="Oddal">−</button>
+        <button id="fitBtn" type="button" title="Dopasuj mapę do wszystkich miejsc">⤢</button>
+        <button id="tourBtn" type="button" title="CINEMATIC TOUR — pełnoekranowy przejazd po trasie">▶</button>
+        <button id="routeBtn" type="button" title="Pokaż trasę na mapie" aria-pressed="false">⌁</button>
+        <button id="fictionBtn" type="button" title="Pokaż / ukryj miejsca fikcyjne" aria-pressed="true">✧</button>
+      </div>
+
+      <div class="map-note" id="mapNote" role="status"></div>
+      <div class="legend" id="legend" aria-label="Legenda kategorii"></div>
+
+      <!-- LISTA MIEJSC -->
+      <section class="results" id="results" aria-label="Lista miejsc"></section>
+
+      <!-- PAS KADRÓW -->
+      <section class="strip" aria-label="Kadry produkcji">
+        <div class="strip-head">
+          <h4>Kadry produkcji</h4>
+          <a href="../keyframes/index.html">Wszystkie →</a>
+        </div>
+        <div class="strip-track" id="stripTrack"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- KPI -->
+  <div class="kpi" aria-label="Statystyki"></div>
+
+  <!-- PRODUKCJA -->
+  <aside class="production" aria-label="Kolejka produkcji"></aside>
+
+  <!-- TABY (kontrol center) -->
+  <aside class="tabs" aria-label="Panele"></aside>
+
+  <!-- OŚ CZASU -->
+  <div class="timeline" aria-label="Oś czasu trasy"></div>
+
+  <!-- HERO (magazine) -->
+  <section class="hero" aria-label="Wprowadzenie">
+    <img src="../assets/img-webp/locations/location-vistula-boulevards-golden-hour.webp" alt="">
+    <div class="veil"></div>
+    <div class="hero-inner">
+      <p class="kicker">Atlas · produkcja · gra · książka</p>
+      <h1>Warszawa jako jeden wielki interaktywny świat.</h1>
+      <p>47 miejsc, 12 kategorii i 3 trasy na jednej mapie. Każde miejsce ma kartę z historią, architekturą,
+         scenami produkcyjnymi i powiązaniami — ta sama baza zasila film, grę i książkę.</p>
+    </div>
+  </section>
+
+  <!-- SIATKA (magazine) -->
+  <section class="grid" aria-label="Skórzysty indeks miejsc"></section>
+
+  <!-- KARTA MIEJSCA -->
+  <aside class="detail" id="detail" aria-label="Karta miejsca" aria-live="polite"></aside>
+
+  <!-- STOPKA -->
+  <footer class="foot">
+    <span><b>WARSAW MAP</b> · <span class="foot-count">0 miejsc</span></span>
+    <span>Układ: <b id="layoutName">—</b> · Motyw: <b id="themeName">—</b></span>
+    <span class="right">
+      <a href="../PROMPTY.md">Prompty</a>
+      <a href="../WORKFLOW_REGISTRY.md">Rejestr narzędzi</a>
+      <a href="README.md">README</a>
+    </span>
+  </footer>
+</div>
+
+<!-- PREZENTACJA PEŁNOEKRANOWA -->
+<div class="present" id="present" role="dialog" aria-modal="true" aria-label="Prezentacja miejsca">
+  <div class="bg"></div>
+  <div class="inner"></div>
+  <div class="bar">
+    <span class="n">ESC — zamknij</span>
+    <span class="sp"></span>
+    <button type="button" id="presentClose">Zamknij</button>
+  </div>
+</div>
+
+<!-- CINEMATIC TOUR -->
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Cinematic Tour">
+  <div class="mapwrap">
+    <div id="tour-map"></div>
+    <div class="caption">
+      <p class="step" id="tourStep">Przystanek 1</p>
+      <h2 id="tourTitle">—</h2>
+      <p id="tourNote"></p>
+    </div>
+  </div>
+  <div class="bar">
+    <span class="route-name" id="tourRoute">—</span>
+    <span class="progress"><i id="tourProgress"></i></span>
+    <span class="sp"></span>
+    <button type="button" id="tourPrev">← Wstecz</button>
+    <button type="button" id="tourPlay">Pauza</button>
+    <button type="button" id="tourNext" class="primary">Dalej →</button>
+    <button type="button" id="tourClose">Zamknij</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="js/store.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

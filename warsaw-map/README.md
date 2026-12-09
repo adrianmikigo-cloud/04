@@ -1,0 +1,119 @@
+# WARSAW MAP — interaktywny atlas Warszawy
+
+Mapa Warszawy jako fundament produkcji multimedialnej: miejsca, sceny, postacie, trasy
+i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages bez build stepu.
+
+**Na żywo:** <https://adrianmikigo-cloud.github.io/04/warsaw-map/>
+
+---
+
+## Co jest w środku
+
+- **Mapa** — pełnoekranowa, z płynnym zoomem i przesuwaniem, 47 miejsc w 12 kategoriach,
+  wyszukiwarką (ulice, dzielnice, zabytki), warstwami i klastrowaniem.
+- **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
+  powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
+- **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
+  czasem postoju i opisem ruchu kamery.
+- **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
+  przystanków, napisy zmieniają się automatycznie, można pauzować i ręcznie przechodzić.
+- **8 układów i 8 motywów** — przełączniki w pasku górnym, zapamiętywane w przeglądarce.
+- **Galeria kadrów** — pas z 14 kadrami produkcji, prowadzący do `keyframes/`.
+
+### Co jest celowo poza zakresem tej wersji
+
+Panel administracyjny, pełna galeria multimedialna i edytor scen (Fazy 7–8).
+Karty pokazują prawdziwy stan danych — jeśli miejsce nie ma zdjęcia, widać glif kategorii,
+a nie atrapę.
+
+---
+
+## Struktura
+
+```
+warsaw-map/
+├─ index.html              aplikacja (jeden DOM, 8 układów)
+├─ css/tokens.css          8 motywów kolorystycznych (zmienne CSS)
+├─ css/app.css             komponenty + 8 układów
+├─ js/store.js             dane, walidacja, wyszukiwanie, preferencje
+├─ js/map.js               Leaflet: kafelki, fallback, markery, trasy
+├─ js/app.js               UI: filtry, karta, prezentacja, tour, przełączniki
+├─ data/locations.json     47 miejsc + 12 kategorii
+├─ data/districts.json     18 dzielnic
+├─ data/routes.json        3 trasy
+├─ data/schema.json        kontrakt danych (JSON Schema)
+└─ assets/vendor/leaflet/  Leaflet 1.9.4 (lokalnie)
+```
+
+Szczegóły architektury: [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
+---
+
+## Uruchomienie
+
+Nie wymaga instalacji ani builda:
+
+```bash
+python3 -m http.server 8080
+# otwórz http://localhost:8080/warsaw-map/
+```
+
+(Można też otworzyć plik bezpośrednio, ale przeglądarki blokują wtedy `fetch` dla JSON —
+dlatego lokalnie lepszy jest serwer.)
+
+---
+
+## Publikacja
+
+Aplikacja publikuje się razem z całym repozytorium przez `.github/workflows/pages.yml`
+(push na `main` → deploy). Nowy katalog jest serwowany jako `warsaw-map/`, więc link
+to `https://adrianmikigo-cloud.github.io/04/warsaw-map/`.
+
+Kontrola przed publikacją:
+
+```bash
+python3 tools/check_warsaw_map.py     # kontrakt danych, zasoby, 8×8 stylów
+python3 tools/check_site.py           # spójność całej strony
+```
+
+Oba są uruchamiane w CI. `check_warsaw_map.py` zwraca exit 1 przy błędach i zatrzymuje deploy.
+
+---
+
+## Edycja danych
+
+Wszystko edytuje się w `data/*.json`; kontrakt opisuje `data/schema.json`.
+
+```bash
+# dodaj miejsce → sprawdź
+python3 tools/check_warsaw_map.py
+```
+
+Zasady, których pilnuje skrypt:
+
+- `related` i `locationId` muszą wskazywać na istniejące rekordy,
+- `district` musi istnieć w `districts.json` (osiedla jak Powiśle czy Muranów to
+  `neighborhood_pl`, nie dzielnica),
+- `image` musi istnieć na dysku (albo być `null`),
+- współrzędne muszą mieścić się w obwiedni Warszawy.
+
+---
+
+## Klawiatura
+
+| Klawisz | Działanie |
+|---|---|
+| `/` | fokus na wyszukiwarkę |
+| `↑` / `↓` | nawigacja w wynikach wyszukiwania |
+| `Enter` | otwórz zaznaczone / pierwsze trafienie |
+| `T` | uruchom CINEMATIC TOUR (pierwsza trasa) |
+| `Esc` | zamknij kartę, prezentację lub tour |
+
+---
+
+## Rozwój
+
+Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): system KEYFRAME / SHOT /
+ACTION (Faza 3), Google Flow (Faza 4), Game World i Book (Faza 6), panel administracyjny (Faza 7).
+
+Licencja mapy: dane i kafelki © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.

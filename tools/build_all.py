@@ -51,6 +51,8 @@ STEPS = [
      None, "miniatury WebP biblioteki (wymaga Pillow)", True),
     ("shots", ["python3", "tools/build_shots.py"],
      "assets/data/shots.json", "kanon kadrów dla strony keyframes", False),
+    ("warsaw-map", ["python3", "tools/check_warsaw_map.py"],
+     None, "kontrakt danych i stylów aplikacji warsaw-map", False),
     ("check", ["python3", "tools/check_site.py"],
      None, "integralność: manifesty, linki, budżet Pages", False),
 ]
