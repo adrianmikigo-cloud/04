@@ -62,6 +62,13 @@
       opts: { maxZoom: 19, maxNativeZoom: 19, attribution: 'Zdjęcia lotnicze: <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, GIS User Community' },
     },
     {
+      id: "retro",
+      name: "Retro",
+      note: "Retro: współczesna mapa CARTO w stylu starego papieru — nie mapa historyczna",
+      url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+      opts: { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
+    },
+    {
       id: "osm",
       name: "OSM",
       note: "Podkład: OpenStreetMap — bez klucza API",
