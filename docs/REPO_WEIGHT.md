@@ -63,6 +63,45 @@ sprzed `git rm --cached`.
 Test `tests/site-assets.mjs` (w CI) pilnuje, że **żadna** strona, skrypt ani manifest nie
 poprosi o masters, że każdy wskazany webp istnieje, oraz że masters nie są w indeksie.
 
+## 4c: wallpaper masters (zrobione) i rendery (zablokowane)
+
+**Wallpapery.** Galeria pokazuje i oferuje do pobrania JPG 1920×1080 z
+`assets/media/wallpapers/` (53 MB, 124 pliki). PNG masters 3840×2160 (114 MB, 12 plików) nie
+były ładowane przez żadną stronę — tylko opisane w tekście. Wyszły z drzewa:
+
+| Miara | Przed 4c | Po 4c |
+| --- | --- | --- |
+| Pliki w indeksie | 3094 | **3081** |
+| Drzewo w indeksie | 1222,5 MB | **1109,0 MB** |
+| Tracked PNG masters | 12 | **0** |
+
+Tekst strony i chip mówią teraz „w Release `wallpapers-v1`”, a nie „w repozytorium”.
+`tests/site-assets.mjs` dostał trzy asercje: żadna strona nie ładuje PNG masters, żaden PNG
+nie jest w indeksie, podglądy JPG nadal leżą na miejscu.
+
+**Rendery `ANIMATION_TEST` (330 MB) — nie w tej sesji.** Dwie przeszkody, obie twarde:
+
+1. **Nie ma czym transkodować.** `ffmpeg`/`ffprobe` nie są w środowisku, więc nie zrobimy
+   mniejszych wersji H.264/H.265 ani plakatów z klatek.
+2. **Nie ma jak wgrać archiwum.** `uploads.github.com` jest poza listą dozwolonych hostów —
+   `gh release upload` zrywa się na EOF (sprawdzone na `masters-v1`). Repozytorium nie może
+   oddać 330 MB bez miejsca, w którym mogłoby je położyć.
+
+Dlatego rendery zostają, ale są już zamknięte dla nowych plików: `.gitignore` blokuje
+`ANIMATION_TEST/**/05_RENDER/`. Gdy będziesz miał dostęp do uploadu, całość to:
+
+```bash
+cd ANIMATION_TEST && zip -qr ../animation-test-05_render.zip */05_RENDER 05_RENDER
+gh release create renders-v1 ../animation-test-05_render.zip \
+  --title "ANIMATION_TEST renders (330 MB)" --notes "Rendery robocze 1080p24. Strona ich nie potrzebuje."
+
+git rm -r --cached ANIMATION_TEST/*/05_RENDER ANIMATION_TEST/05_RENDER
+# potem: poprawić <video> w ANIMATION_TEST/*/index.html na linki do Release
+```
+
+Kolejność jest ważna: najpierw Release, potem usuwanie — inaczej podstrony zostają z
+<video> bez pliku.
+
 ## Co już zrobione (bezpieczne, addytywne)
 
 - `.gitignore` blokuje **nowe** rendery: `ANIMATION_TEST/**/05_RENDER/`, `**/*_silent.mp4`.
@@ -123,5 +162,5 @@ Konsekwencje, które trzeba przyjąć świadomie:
 | --- | --- | --- | --- |
 | A | `.gitignore` + guard | drzewo nie rośnie | zero |
 | **4b** | **masters → webp + Release** (zrobione) | drzewo 1828 → **1222 MB**, checkout lżejszy o 606 MB | masters trzeba wystawić jako Release |
-| 4c | to samo dla `wallpapers_arcane_oil` (120 MB) i renderów `ANIMATION_TEST` (330 MB) | drzewo ~770 MB | każda strona wymaga webp/podmiany odnośników |
+| **4c** | **wallpaper masters** (zrobione) + rendery `ANIMATION_TEST` (zablokowane: brak ffmpeg i uploadu) | drzewo 1222 → **1109 MB** | rendery: Release z Twojej maszyny |
 | C | przepisanie historii (`git filter-repo`) | `.git` 1,5 GB → **700 MB** | force-push, nowe hashe, znikające URL-e |

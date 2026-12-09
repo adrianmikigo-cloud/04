@@ -72,6 +72,30 @@ for (const file of files) {
 check('the site references webp derivatives', webpRefs > 500, String(webpRefs));
 check('every referenced webp exists on disk', missing.size === 0, [...missing.keys()].slice(0, 6).join(', '));
 
+// ── wallpaper masters are archive material too ─────────────────────────────
+// The gallery shows JPG previews from assets/media/wallpapers/ and offers them as
+// downloads; the 3840×2160 PNG masters live in the Release `wallpapers-v1`.
+const WALLPAPER_MASTER = /["'(]wallpapers_arcane_oil\/[^"')\s]+\.png/g;
+const wallpaperHits = [];
+for (const file of files) {
+  const hits = read(file).match(WALLPAPER_MASTER);
+  if (hits) wallpaperHits.push(`${file} (${hits.length})`);
+}
+check('no page loads a wallpaper PNG master', wallpaperHits.length === 0, wallpaperHits.slice(0, 4).join(', '));
+let wallpaperTracked = '';
+try {
+  wallpaperTracked = execFileSync('git', ['ls-files', 'wallpapers_arcane_oil'], { encoding: 'utf8' })
+    .split('\n')
+    .filter(line => line.endsWith('.png'))
+    .join('\n');
+} catch (error) {
+  wallpaperTracked = `git failed: ${error.message}`;
+}
+check('no wallpaper PNG is tracked', wallpaperTracked === '', wallpaperTracked.split('\n').slice(0, 3).join(', '));
+check('wallpaper masters are ignored for the future', /^wallpapers_arcane_oil\/\*\.png$/m.test(fs.readFileSync('.gitignore', 'utf8')));
+const previews = path.join('assets', 'media', 'wallpapers');
+check('the gallery still has JPG previews to show', fs.existsSync(previews) && fs.readdirSync(previews).length > 50, fs.existsSync(previews) ? String(fs.readdirSync(previews).length) : 'missing');
+
 // ── the derivative folder is complete for the pages that need it ───────────
 const webpDir = path.join('assets', 'img-webp');
 const countFiles = dir => fs.readdirSync(dir, { withFileTypes: true })

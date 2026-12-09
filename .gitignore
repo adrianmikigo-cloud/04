@@ -24,5 +24,7 @@ ANIMATION_TEST/05_RENDER/
 # they stay in git history, but they no longer ship with a checkout.
 assets/img/
 
-# Wallpapers are still referenced by the gallery pages — not ignored yet.
-# wallpapers_arcane_oil/
+# Wallpaper masters (114 MB of 3840×2160 PNGs). The gallery page shows and offers
+# JPG previews from assets/media/wallpapers/ (53 MB); the PNG masters are archive
+# material in the Release `wallpapers-v1` and stay in git history.
+wallpapers_arcane_oil/*.png

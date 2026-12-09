@@ -664,7 +664,8 @@ repository is what is online.
 **Grafiki:** strona ładuje derivatywy webp z `assets/img-webp/` (31 MB). Oryginały PNG
 (`assets/img/`, 606 MB) nie są już w repozytorium — są w historii git i w Release
 `masters-v1` (archiwum do wgrania ręcznie, patrz `docs/REPO_WEIGHT.md`), a narzędzia piszą
-do tego folderu lokalnie. Pilnuje tego `tests/site-assets.mjs`.
+do tego folderu lokalnie. Tak samo wallpapery: galeria pokazuje JPG z `assets/media/wallpapers/`,
+a PNG 3840×2160 leżą w Release `wallpapers-v1`. Pilnuje tego `tests/site-assets.mjs`.
 
 Kod jest na licencji **MIT** (plik `LICENSE`). Fabuła, dialogi, keyframe'y, filmy,
 nagrania lektora i dźwięk to **dzieła autorskie — wszelkie prawa zastrzeżone**: repozytorium
