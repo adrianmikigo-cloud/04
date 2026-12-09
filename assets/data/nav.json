@@ -122,6 +122,15 @@
       "desc_pl": "Rekonstrukcje miast zniszczonych wojną"
     },
     {
+      "id": "city-reborn-city",
+      "href": "city-reborn/miasto/warsaw/index.html",
+      "title_pl": "City Reborn · miasto",
+      "title": "City Reborn · city",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Strona miasta generowana z katalogu (jedna na każde miasto z płytami)"
+    },
+    {
       "id": "book",
       "href": "book/index.html",
       "title_pl": "Księga · Tom I",

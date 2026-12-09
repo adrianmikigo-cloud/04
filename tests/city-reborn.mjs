@@ -150,6 +150,37 @@ check('keyboard 3 selects the third variant', (() => {
   return doc.querySelectorAll('#variants .variant')[2].getAttribute('aria-selected') === 'true';
 })());
 
+/* comparison modes + export pack + city page */
+const modes = doc.querySelectorAll('#cmpModes .mode');
+check('two comparison modes are offered', modes.length === 2);
+modes[1].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(60);
+check('variant ↔ variant compares two restorations',
+  doc.getElementById('cmpBase').getAttribute('src').includes('modern') &&
+  doc.getElementById('cmpSource').getAttribute('src').includes('historical'));
+check('both sides are labelled with their variants',
+  /MODERN|WSPÓŁCZESNA|MODERN RESTORATION/i.test(doc.getElementById('cmpTagRight').textContent) &&
+  /HISTORICAL|HISTORYCZNA/i.test(doc.getElementById('cmpTagLeft').textContent));
+check('side selectors appear in variant mode',
+  doc.getElementById('cmpLeft').hidden === false && doc.getElementById('cmpRight').hidden === false);
+doc.getElementById('cmpLeft').value = 'future';
+doc.getElementById('cmpLeft').dispatchEvent(new window.Event('change', { bubbles: true }));
+await sleep(60);
+check('changing a side swaps the compared restoration',
+  doc.getElementById('cmpSource').getAttribute('src').includes('future'));
+modes[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+await sleep(60);
+check('back to original ↔ variant', doc.getElementById('cmpSource').getAttribute('src').split('?')[0].endsWith(plate.source.split('/').pop()));
+
+check('pack download is offered', Boolean(doc.getElementById('dPack')) &&
+  /-pack\.zip$/.test(doc.getElementById('dPack').getAttribute('download') || ''));
+check('city page link points at the built page',
+  /miasto\/[a-z-]+\/$/.test(doc.getElementById('dCityPage').getAttribute('href') || ''));
+const cityRes = await fetch(doc.getElementById('dCityPage').getAttribute('href'), { method: 'HEAD' });
+check('city page is reachable', cityRes.ok, String(cityRes.status));
+const cityHtml = await (await fetch(doc.getElementById('dCityPage').getAttribute('href')).catch(() => null))?.text() || '';
+check('city page lists the plate', cityHtml.includes(plate.id));
+
 /* filters + language */
 doc.getElementById('back').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 await sleep(60);

@@ -84,8 +84,13 @@
       <div class="lib-tools">
         <span class="pill" id="libCount">—</span>
         <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" data-i18n-placeholder="lib.search" placeholder="Szukaj: miasto, dzielnica, tytuł…"></label>
+        <a class="pill" id="cityPagesLink" href="miasto/warsaw/" data-i18n="lib.cityPages">Strony miast ↗</a>
         <select id="filterCity" class="chip-select" aria-label="Miasto"></select>
         <select id="filterDistrict" class="chip-select" aria-label="Dzielnica"></select>
+        <label class="toggle" title="Płyty z potwierdzonym rekordem archiwalnym">
+          <input type="checkbox" id="onlySourced">
+          <span data-i18n="lib.onlySourced">Tylko potwierdzone źródła</span>
+        </label>
       </div>
     </header>
     <div class="grid" id="grid" aria-live="polite"></div>
@@ -103,18 +108,26 @@
     </div>
     <div class="detail-tools">
       <a class="btn ghost" id="dDownload" download data-i18n="detail.download">Pobierz najwyższą rozdzielczość</a>
+      <a class="btn ghost" id="dPack" download data-i18n="detail.pack">Pobierz paczkę 3 wariantów</a>
       <a class="btn ghost" id="dDossier" download data-i18n="detail.dossier">Pobierz dossier</a>
+      <a class="btn ghost" id="dCityPage" hidden data-i18n="detail.cityPage">Strona miasta ↗</a>
       <a class="btn ghost" id="dOpen" target="_blank" rel="noopener" data-i18n="detail.open">Otwórz plik ↗</a>
     </div>
   </div>
 
   <div class="detail-body">
     <div class="viewer">
+      <div class="cmp-modes" id="cmpModes" role="group" aria-label="Tryb porównania">
+        <button class="mode" data-mode="original" aria-pressed="true" data-i18n="cmp.modeOriginal">Oryginał ↔ wariant</button>
+        <button class="mode" data-mode="variants" aria-pressed="false" data-i18n="cmp.modeVariants">Wariant ↔ wariant</button>
+        <select id="cmpLeft" class="chip-select" aria-label="Lewy wariant" hidden></select>
+        <select id="cmpRight" class="chip-select" aria-label="Prawy wariant" hidden></select>
+      </div>
       <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Porównanie ORIGINAL / RESTORED" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <img class="cmp-base" id="cmpBase" alt="">
         <div class="cmp-over" id="cmpOver"><img id="cmpSource" alt=""></div>
         <div class="cmp-line" id="cmpLine"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <span class="cmp-tag left" data-i18n="cmp.original">ORYGINAŁ</span>
+        <span class="cmp-tag left" id="cmpTagLeft" data-i18n="cmp.original">ORYGINAŁ</span>
         <span class="cmp-tag right" id="cmpTagRight">RESTORED</span>
       </div>
       <div class="variants" id="variants" role="tablist" aria-label="Warianty odbudowy"></div>

@@ -231,6 +231,29 @@ select:focus,input:focus{outline:2px solid color-mix(in srgb, var(--accent) 60%,
 }
 .cmp-tag.left{left:10px}
 .cmp-tag.right{right:10px; color:var(--accent-2)}
+.cmp-modes{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.mode{
+  border:1px solid var(--line); background:transparent; color:var(--muted);
+  border-radius:999px; padding:6px 13px 5px; font-family:var(--font-mono);
+  font-size:8.5px; letter-spacing:.14em; text-transform:uppercase;
+}
+.mode:hover{border-color:var(--line-strong); color:var(--ink)}
+.mode[aria-pressed="true"]{border-color:var(--accent); color:var(--accent-2); background:rgba(201,162,39,.08)}
+.cmp-modes .chip-select{margin-left:auto; max-width:200px}
+.toggle{
+  display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  font-family:var(--font-mono); font-size:9px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted);
+}
+.toggle input{accent-color:var(--accent); width:13px; height:13px}
+.toggle:has(input:checked){color:var(--accent-2)}
+.src-dot{
+  display:inline-block; width:5px; height:5px; border-radius:50%;
+  background:#7a7161; margin-left:7px; vertical-align:1px;
+}
+.src-dot.ok{background:var(--ok); box-shadow:0 0 8px rgba(121,192,138,.6)}
+.btn.disabled{opacity:.35; pointer-events:none}
+.btn[aria-busy="true"]{opacity:.6; pointer-events:none}
 .variants{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
 .variant{
   border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--panel);

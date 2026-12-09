@@ -38,11 +38,13 @@ jobs:
         run: |
           python3 tools/build_flow_manifest.py
           python3 tools/build_flow_page.py
-      - name: Publish CITY REBORN catalogue
-        # Measures every plate, rebuilds city-reborn/data/catalog.json and keeps
-        # all city-reborn PNGs on the Pages allow-list (build_pages_artifact.py
-        # skips unlisted PNGs).
-        run: python3 tools/city_reborn.py publish
+      - name: Build CITY REBORN city pages
+        # One page per city from the published catalogue; --check fails the
+        # deploy when the checked-in pages are stale (data changed, page not).
+        run: |
+          python3 tools/city_reborn.py publish
+          python3 tools/build_city_pages.py
+          python3 tools/build_city_pages.py --check
       - name: Build shot registry
         # Kanon kadrów czytany przez keyframes/ — generowany z project.json,
         # żeby nowy kadr pojawiał się na stronie bez edycji HTML.

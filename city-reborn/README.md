@@ -94,6 +94,31 @@ i renderuje świeżo podłączonym modelem.
 w detail. Jeśli `convert` nie jest dostępny, katalog nie zapisuje podglądów,
 a aplikacja wraca do PNG — build się nie wywala.
 
+## 2b. Porównania, strony miast, paczka ZIP
+
+**Wariant ↔ wariant.** W detail dwa tryby: „Oryginał ↔ wariant” (domyślny) i
+„Wariant ↔ wariant” (`C`) — porównuje dwie hipotezy odbudowy (np. historyczna vs
+współczesna) z dwoma selektorami stron. Tryb znika, gdy gotowy jest mniej niż
+dwa warianty.
+
+**Strony miast.** `tools/build_city_pages.py` pisze `city-reborn/miasto/<slug>/index.html`
+z `catalog.json`: płyty miasta, dzielnice, źródła, trzy warianty, linki do dossier.
+Miasto bez płyt nie dostaje strony — pusta strona byłaby obietnicą archiwum,
+którego nie ma.
+
+```bash
+python3 tools/build_city_pages.py           # zbuduj / odśwież
+python3 tools/build_city_pages.py --check   # CI: czy strony są aktualne
+```
+
+**Paczka ZIP.** Przycisk „Pobierz paczkę 3 wariantów” buduje w przeglądarce
+archiwum ZIP (store-only, bez bibliotek): trzy PNG w pełnej rozdzielczości +
+`<id>-dossier.json` + `README.txt` z miastem, rokiem, źródłem i licencją.
+Nic nie leci na serwer — pliki składają się z tego, co strona już ma.
+
+**Filtr źródeł.** „Tylko potwierdzone źródła” zawęża archiwum do płyt z
+`sourceUrl`; każda karta ma kropkę proweniencji (zielona = rekord potwierdzony).
+
 ## 3. Podłączenie modelu generowania (wymagane do `generate`)
 
 Bez klucza system **nie generuje** i kończy się kodem 3 z instrukcją. Wybierz jednego
@@ -193,8 +218,9 @@ Test sprawdza integralność katalogu (3 warianty na płytę, wymiary, sha256),
 dostępność każdego pliku i każdego podglądu (HEAD), siatkę i mikro-kafle wariantów,
 porównanie ORIGINAL/RESTORED, przełączanie wariantów (klik i klawisze 1–3),
 pobieranie, **dossier** (istnieje, ma hash źródła i trzy warianty), sekcję źródła
-(uczciwy brak linku), cache-busting podglądów, filtry, zmianę języka i to, czy tryb
-pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany.
+(uczciwy brak linku), cache-busting podglądów, oba tryby porównania, stronę miasta
+(istnieje i zawiera płytę), paczkę ZIP oraz filtry, zmianę języka i to, czy tryb
+pracy (archiwum / mostek / brak klucza) jest poprawnie komunikowany. Razem 48 asercji.
 
 ## 8. Ograniczenia — czytaj przed użyciem
 

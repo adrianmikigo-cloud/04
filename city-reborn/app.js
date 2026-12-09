@@ -38,8 +38,17 @@ const I18N = {
     'lib.title': 'Płyty <em>zdjęciowe</em>',
     'lib.search': 'Szukaj: miasto, dzielnica, tytuł…',
     'lib.empty': 'Brak płyt dla tego filtra.',
+    'lib.onlySourced': 'Tylko potwierdzone źródła',
+    'lib.cityPages': 'Strony miast ↗',
+    'lib.sourced': 'potwierdzone źródło',
+    'lib.unsourced': 'źródło do potwierdzenia',
     'detail.download': 'Pobierz najwyższą rozdzielczość',
     'detail.dossier': 'Pobierz dossier',
+    'detail.pack': 'Pobierz paczkę 3 wariantów',
+    'detail.cityPage': 'Strona miasta ↗',
+    'cmp.modeOriginal': 'Oryginał ↔ wariant',
+    'cmp.modeVariants': 'Wariant ↔ wariant',
+    'city.page': 'Miasto',
     'detail.open': 'Otwórz plik ↗',
     'meta.source': 'Zdjęcie źródłowe',
     'meta.promptFile': 'Pobierz zamrożony prompt (JSON)',
@@ -101,8 +110,17 @@ const I18N = {
     'lib.title': 'The <em>plates</em>',
     'lib.search': 'Search: city, district, title…',
     'lib.empty': 'No plates for this filter.',
+    'lib.onlySourced': 'Confirmed sources only',
+    'lib.cityPages': 'City pages ↗',
+    'lib.sourced': 'confirmed source',
+    'lib.unsourced': 'source to be confirmed',
     'detail.download': 'Download highest resolution',
     'detail.dossier': 'Download dossier',
+    'detail.pack': 'Download the 3-variant pack',
+    'detail.cityPage': 'City page ↗',
+    'cmp.modeOriginal': 'Original ↔ variant',
+    'cmp.modeVariants': 'Variant ↔ variant',
+    'city.page': 'City',
     'detail.open': 'Open file ↗',
     'meta.source': 'Source photograph',
     'meta.promptFile': 'Download frozen prompt (JSON)',
@@ -143,9 +161,11 @@ const state = {
   lang: 'pl',
   catalog: null,
   bridge: { online: false, providers: [], ready: 0 },
-  filter: { city: '', district: '', q: '' },
+  filter: { city: '', district: '', q: '', onlySourced: false },
   current: { plate: null, variant: 'historical' },
   compare: 50,
+  compareMode: 'original',          // original | variants
+  sides: { left: 'historical', right: 'modern' },
   pending: { file: null, meta: null, url: null },
 };
 
@@ -239,8 +259,9 @@ function filteredPlates() {
   return state.catalog.plates.filter((p) => {
     if (city && p.city !== city) return false;
     if (district && p.district !== district) return false;
+    if (state.filter.onlySourced && !p.sourceUrl) return false;
     if (!needle) return true;
-    return [p.id, titleOf(p, 'pl'), titleOf(p, 'en'), placeOf(p), p.date]
+    return [p.id, titleOf(p, 'pl'), titleOf(p, 'en'), placeOf(p), p.date, p.sourceArchive]
       .join(' ').toLowerCase().includes(needle);
   });
 }
@@ -266,7 +287,7 @@ function renderGrid() {
       </span>
       ${strip ? `<span class="card-variants">${strip}</span>` : ''}
       <span class="card-body">
-        <span class="card-place">${esc(placeOf(p))}</span>
+        <span class="card-place">${esc(placeOf(p))}<span class="src-dot ${p.sourceUrl ? 'ok' : ''}" title="${esc(t(p.sourceUrl ? 'lib.sourced' : 'lib.unsourced'))}" aria-label="${esc(t(p.sourceUrl ? 'lib.sourced' : 'lib.unsourced'))}"></span></span>
         <span class="card-title">${esc(titleOf(p))}</span>
         <span class="card-meta"><span>${esc(p.sourceMeta.width)}×${esc(p.sourceMeta.height)}</span><span>${esc(p.sourceMeta.orientation)}</span><span>${esc(p.id)}</span></span>
       </span>
@@ -301,6 +322,56 @@ function closePlate() {
 
 function variantOf(plate, key) { return plate.variants.find((v) => v.key === key) || plate.variants[0]; }
 
+function readyVariants(plate) {
+  return (plate?.variants || []).filter((v) => v.status === 'ready' && v.file);
+}
+
+function compareSides(plate) {
+  // variant ↔ variant needs two ready restorations; fall back to original ↔ variant
+  const ready = readyVariants(plate);
+  if (state.compareMode !== 'variants' || ready.length < 2) {
+    const variant = variantOf(plate, state.current.variant);
+    return { mode: 'original', base: variant, over: null };
+  }
+  const pick = (preferred) => ready.find((v) => v.key === preferred) || null;
+  let left = pick(state.sides.left) || ready[0];
+  let right = pick(state.sides.right) || ready.find((v) => v.key !== left.key) || ready[1];
+  if (right.key === left.key) right = ready.find((v) => v.key !== left.key) || right;
+  return { mode: 'variants', base: right, over: left };
+}
+
+function renderCmpModes(plate) {
+  const ready = readyVariants(plate);
+  const modes = $('#cmpModes');
+  if (!modes) return;
+  modes.querySelectorAll('.mode').forEach((b) => {
+    const allowed = b.dataset.mode === 'original' || ready.length >= 2;
+    b.hidden = !allowed;
+    b.setAttribute('aria-pressed', String(state.compareMode === b.dataset.mode || (!allowed && b.dataset.mode === 'original')));
+  });
+  const both = state.compareMode === 'variants' && ready.length >= 2;
+  const opts = (selected, exclude) => ready.map((v) => {
+    const disabled = exclude && v.key === exclude ? ' disabled' : '';
+    return `<option value="${esc(v.key)}"${v.key === selected ? ' selected' : ''}${disabled}>${esc(t('var.' + v.key))}</option>`;
+  }).join('');
+  const sides = compareSides(plate);
+  const leftSel = $('#cmpLeft');
+  const rightSel = $('#cmpRight');
+  if (leftSel && rightSel) {
+    leftSel.hidden = !both; rightSel.hidden = !both;
+    if (both) {
+      leftSel.innerHTML = opts(sides.over?.key, sides.base?.key);
+      rightSel.innerHTML = opts(sides.base?.key, sides.over?.key);
+      leftSel.setAttribute('aria-label', state.lang === 'pl' ? 'Lewy wariant' : 'Left variant');
+      rightSel.setAttribute('aria-label', state.lang === 'pl' ? 'Prawy wariant' : 'Right variant');
+    }
+  }
+  const cmpBody = $('#cmp');
+  cmpBody.setAttribute('aria-label', both
+    ? (state.lang === 'pl' ? 'Porównanie wariantów odbudowy' : 'Comparison of rebuilding variants')
+    : (state.lang === 'pl' ? 'Porównanie ORIGINAL / RESTORED' : 'ORIGINAL / RESTORED comparison'));
+}
+
 function renderDetail() {
   const plate = state.current.plate;
   if (!plate) return;
@@ -311,14 +382,27 @@ function renderDetail() {
   const restored = variant.status === 'ready' ? asset(variant.file) : '';
   const source = asset(plate.source);
   const cmp = $('#cmp');
+  const sides = compareSides(plate);
+  const both = sides.mode === 'variants';
   const aspect = plate.sourceMeta.aspect || 1.5;
   cmp.style.setProperty('--cmp-aspect', String(aspect));
-  $('#cmpBase').src = restored ? imgSrc(variant.file) : imgSrc(plate.source);
-  $('#cmpBase').alt = `${titleOf(plate)} — ${variant.label}`;
-  $('#cmpSource').src = imgSrc(plate.source);
-  $('#cmpSource').alt = `${titleOf(plate)} — original`;
-  $('#cmpTagRight').textContent = variant.status === 'ready' ? variant.label.toUpperCase() : 'NO VARIANT';
-  cmp.classList.toggle('no-compare', variant.status !== 'ready');
+  if (both) {
+    $('#cmpBase').src = imgSrc(sides.base.file);
+    $('#cmpBase').alt = `${titleOf(plate)} — ${sides.base.label}`;
+    $('#cmpSource').src = imgSrc(sides.over.file);
+    $('#cmpSource').alt = `${titleOf(plate)} — ${sides.over.label}`;
+    $('#cmpTagLeft').textContent = sides.over.label.toUpperCase();
+    $('#cmpTagRight').textContent = sides.base.label.toUpperCase();
+  } else {
+    $('#cmpBase').src = restored ? imgSrc(variant.file) : imgSrc(plate.source);
+    $('#cmpBase').alt = `${titleOf(plate)} — ${variant.label}`;
+    $('#cmpSource').src = imgSrc(plate.source);
+    $('#cmpSource').alt = `${titleOf(plate)} — original`;
+    $('#cmpTagLeft').textContent = t('cmp.original');
+    $('#cmpTagRight').textContent = variant.status === 'ready' ? variant.label.toUpperCase() : 'NO VARIANT';
+  }
+  cmp.classList.toggle('no-compare', both ? false : variant.status !== 'ready');
+  renderCmpModes(plate);
   setCompare(state.compare);
 
   $('#variants').innerHTML = plate.variants.map((v) => `
@@ -332,6 +416,17 @@ function renderDetail() {
   if (restored) { dl.href = restored; dl.setAttribute('download', `${plate.id}-${variant.key}.png`); dl.removeAttribute('aria-disabled'); }
   else { dl.removeAttribute('href'); dl.setAttribute('aria-disabled', 'true'); }
   $('#dOpen').href = restored || source;
+  const cityLink = $('#dCityPage');
+  if (cityLink) {
+    cityLink.href = new URL(`miasto/${encodeURIComponent(plate.city)}/`, location.href).href;
+    cityLink.hidden = false;
+  }
+  const pack = $('#dPack');
+  if (pack) {
+    pack.setAttribute('download', packFileName(plate));
+    pack.classList.toggle('disabled', readyVariants(plate).length === 0);
+    pack.classList.toggle('busy', false);
+  }
 
   // provenance: the dossier is written by `publish`, the prompt file by `generate`
   const dossierHref = asset(plate.dossier || `data/provenance/${plate.id}.json`);
@@ -451,6 +546,143 @@ function wireCompare() {
     if (e.key === 'ArrowLeft') { e.preventDefault(); setCompare(state.compare - 4); }
     if (e.key === 'ArrowRight') { e.preventDefault(); setCompare(state.compare + 4); }
   });
+}
+
+/* ── export pack (client-side ZIP, no dependencies) ─────────── */
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function zipStore(files) {
+  // files: [{ name, data: Uint8Array }] → a valid store-only ZIP (no compression)
+  // The buffer is built with the page's own constructors: a Uint8Array from
+  // another realm (an iframe, a test harness) writes through a different
+  // DataView and silently corrupts offsets, so nothing is taken from outside.
+  const Buf = Uint8Array;
+  const encoder = new TextEncoder();
+  const names = files.map((file) => encoder.encode(file.name));
+  const localSize = files.reduce((n, f, i) => n + 30 + names[i].length + f.data.byteLength, 0);
+  const centralSize = files.reduce((n, f, i) => n + 46 + names[i].length, 0);
+  const out = new Buf(localSize + centralSize + 22);
+  const view = new DataView(out.buffer);
+  const dosTime = 0;
+  const dosDate = ((2026 - 1980) << 9) | (12 << 5) | 9;
+  let cursor = 0;
+  const offsets = [];
+  files.forEach((file, i) => {
+    const name = names[i];
+    const data = file.data;
+    offsets.push(cursor);
+    view.setUint32(cursor, 0x04034b50, true);
+    view.setUint16(cursor + 4, 20, true);      // version needed
+    view.setUint16(cursor + 6, 0x0800, true);  // UTF-8 names
+    view.setUint16(cursor + 8, 0, true);       // stored
+    view.setUint16(cursor + 10, dosTime, true);
+    view.setUint16(cursor + 12, dosDate, true);
+    view.setUint32(cursor + 14, crc32(data), true);
+    view.setUint32(cursor + 18, data.byteLength, true);
+    view.setUint32(cursor + 22, data.byteLength, true);
+    view.setUint16(cursor + 26, name.length, true);
+    out.set(name, cursor + 30);
+    out.set(data, cursor + 30 + name.length);
+    cursor += 30 + name.length + data.byteLength;
+  });
+  const cdStart = cursor;
+  files.forEach((file, i) => {
+    const name = names[i];
+    const data = file.data;
+    view.setUint32(cursor, 0x02014b50, true);
+    view.setUint16(cursor + 4, 20, true);      // version made by
+    view.setUint16(cursor + 6, 20, true);      // version needed
+    view.setUint16(cursor + 8, 0x0800, true);  // UTF-8 names
+    view.setUint16(cursor + 10, 0, true);      // stored
+    view.setUint16(cursor + 12, dosTime, true);
+    view.setUint16(cursor + 14, dosDate, true);
+    view.setUint32(cursor + 16, crc32(data), true);
+    view.setUint32(cursor + 20, data.byteLength, true);
+    view.setUint32(cursor + 24, data.byteLength, true);
+    view.setUint16(cursor + 28, name.length, true);
+    view.setUint16(cursor + 30, 0, true);      // extra length
+    view.setUint16(cursor + 32, 0, true);      // comment length
+    view.setUint16(cursor + 34, 0, true);      // disk start
+    view.setUint16(cursor + 36, 0, true);      // internal attributes
+    view.setUint32(cursor + 38, 0, true);      // external attributes
+    view.setUint32(cursor + 42, offsets[i], true);  // local header offset
+    out.set(name, cursor + 46);
+    cursor += 46 + name.length;
+  });
+  const cdSize = cursor - cdStart;
+  view.setUint32(cursor, 0x06054b50, true);
+  view.setUint16(cursor + 8, files.length, true);
+  view.setUint16(cursor + 10, files.length, true);
+  view.setUint32(cursor + 12, cdSize, true);
+  view.setUint32(cursor + 16, cdStart, true);
+  return new Blob([out], { type: 'application/zip' });
+}
+
+function packFileName(plate) {
+  return `${plate.id}-pack.zip`;
+}
+
+async function buildPack(plate) {
+  const files = [];
+  const ready = readyVariants(plate);
+  for (const variant of ready) {
+    const res = await fetch(asset(variant.file));
+    if (!res.ok) continue;
+    files.push({ name: `${plate.id}-${variant.key}.png`, data: new Uint8Array(await res.arrayBuffer()) });
+  }
+  const res = await fetch(asset(plate.dossier || `data/provenance/${plate.id}.json`));
+  if (res.ok) {
+    files.push({ name: `${plate.id}-dossier.json`, data: new Uint8Array(await res.arrayBuffer()) });
+  }
+  files.push({
+    name: 'README.txt',
+    data: new TextEncoder().encode(
+      `${plate.title?.pl || plate.id}\n${plate.title?.en || ''}\n\n` +
+      `Miasto / city: ${plate.place || plate.city}\nRok / year: ${plate.date || '—'}\n` +
+      `Zdjęcie źródłowe / source: ${plate.source}\n` +
+      (plate.sourceUrl ? `Rekord w archiwum / archive record: ${plate.sourceUrl}\n` : '') +
+      (plate.sourceArchive ? `Archiwum / archive: ${plate.sourceArchive}\n` : '') +
+      (plate.sourceLicense ? `Licencja / licence: ${plate.sourceLicense}\n` : '') +
+      `\nWarianty / variants: ${ready.map((v) => v.key).join(', ')}\n` +
+      `\nDossier (${plate.id}-dossier.json) zawiera hashe, modele i zamrożone prompty.\n` +
+      `Wizualizacje AI to hipotezy odbudowy, nie dokumentacja konserwatorska.\n` +
+      `AI reconstructions are hypotheses of rebuilding, not conservation documentation.\n`),
+  });
+  return zipStore(files);
+}
+
+async function downloadPack(link, plate) {
+  const original = link.textContent;
+  link.removeAttribute('href');
+  link.setAttribute('aria-busy', 'true');
+  link.textContent = state.lang === 'pl' ? 'Pakuję…' : 'Packing…';
+  try {
+    const blob = await buildPack(plate);
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', packFileName(plate));
+    link.textContent = original;
+    link.removeAttribute('aria-busy');
+    link.click?.();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (err) {
+    link.textContent = state.lang === 'pl' ? 'Paczka nieudana' : 'Pack failed';
+    console.error('[city-reborn] pack', err);
+  }
 }
 
 /* ── bridge ─────────────────────────────────────────────────── */
@@ -579,21 +811,46 @@ function wire() {
     applyLang();
   });
 
-  $('#filterCity').addEventListener('change', (e) => { state.filter.city = e.target.value; renderGrid(); });
+  $('#filterCity').addEventListener('change', (e) => {
+    state.filter.city = e.target.value;
+    const link = $('#cityPagesLink');
+    if (link) link.href = state.filter.city ? `miasto/${encodeURIComponent(state.filter.city)}/` : 'miasto/warsaw/';
+    renderGrid();
+  });
   $('#filterDistrict').addEventListener('change', (e) => { state.filter.district = e.target.value; renderGrid(); });
   $('#search').addEventListener('input', (e) => { state.filter.q = e.target.value; renderGrid(); });
+  $('#onlySourced').addEventListener('change', (e) => { state.filter.onlySourced = e.target.checked; renderGrid(); });
 
   $('#grid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-plate]');
     if (card) openPlate(card.dataset.plate);
   });
   $('#back').addEventListener('click', closePlate);
+  $('#dPack').addEventListener('click', async (e) => {
+    if (!state.current.plate) return;
+    e.preventDefault();
+    const link = e.currentTarget;
+    if (link.getAttribute('aria-busy') === 'true') return;
+    await downloadPack(link, state.current.plate);
+  });
   $('#detail').addEventListener('click', (e) => { if (e.target.id === 'detail') closePlate(); });
 
   $('#variants').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-variant]');
-    if (btn) setVariant(btn.dataset.variant);
+    if (btn) { setVariant(btn.dataset.variant); }
   });
+  $('#cmpModes').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mode]');
+    if (!btn || btn.hidden) return;
+    state.compareMode = btn.dataset.mode;
+    renderDetail();
+  });
+  const onSide = (key) => (e) => {
+    state.sides[key] = e.target.value;
+    renderDetail();
+  };
+  $('#cmpLeft').addEventListener('change', onSide('left'));
+  $('#cmpRight').addEventListener('change', onSide('right'));
   $('#dGenerate').addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-generate]');
     if (btn && state.current.plate) await generateVariants(state.current.plate.id, btn.dataset.generate);
@@ -632,6 +889,10 @@ function wire() {
     if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     if ($('#detail').classList.contains('open')) {
       if (e.key === 'Escape') closePlate();
+      if (e.key === 'c' || e.key === 'C') {
+        const ready = readyVariants(state.current.plate);
+        if (ready.length >= 2) { state.compareMode = state.compareMode === 'variants' ? 'original' : 'variants'; renderDetail(); }
+      }
       if (['1', '2', '3'].includes(e.key) && state.current.plate) {
         const v = state.current.plate.variants[Number(e.key) - 1];
         if (v) setVariant(v.key);
