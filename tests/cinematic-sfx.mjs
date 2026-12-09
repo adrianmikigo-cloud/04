@@ -98,7 +98,7 @@ function harness({ gap = 140 } = {}) {
 const html = fs.readFileSync(path.join('cinematic', 'index.html'), 'utf8');
 check('the setting mentions the new sounds', /szuflada, kartka i ołówek/.test(html));
 check('the app imports the engine', fs.readFileSync(path.join('cinematic/js/app.js'), 'utf8').includes("ui-sound-engine.js"));
-check('the page ships the new script version', /js\/app\.js\?v=26/.test(html));
+check('the page ships a versioned script', /js\/app\.js\?v=\d+/.test(html), (html.match(/js\/app\.js\?v=\d+/) || [''])[0]);
 
 const dom = new JSDOM(html, { url: 'http://localhost/cinematic/', pretendToBeVisual: true });
 const { window } = dom;

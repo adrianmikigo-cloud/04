@@ -92,6 +92,7 @@ node tests/cinematic-preview-link.mjs  # link do jednej sceny (?view=preview)
 node tests/cinematic-offline.mjs       # manifest, sw.js (uruchomiony w sandboxie), cache offline
 node tests/cinematic-projection.mjs    # projekcja aktu I: rozmiar, brak zapisu, strumień z sieci
 node tests/cinematic-sfx.mjs           # foley: mapa cue'ów, tłumienie, przełącznik, jsdom
+node tests/cinematic-narration.mjs     # lektor: mapa scen ↔ dysk, trzy tryby, fallback, jsdom
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -123,6 +124,29 @@ Gra działa na telefonie jak aplikacja: `manifest.webmanifest` + service worker 
   utracie sieci pojawia się toast. Ikony (`icons/*.png`) są generowane z tego samego znaku `V`,
   co `brand-symbol`.
 - **Zmiana powłoki** = podbicie `const CACHE = 'fv-v…'`; stare cache usuwają się w `activate`.
+
+## Lektor: scena po scenie (C)
+
+Do tej pory misja miała **jedno nagranie na kilka scen** — ten sam głos opowiadał przystanek
+i spowiedź. Teraz każda scena może mieć własny klip, czytający dokładnie jej tekst.
+
+Trzy stany, żadnego udawania:
+
+| Wybór w Ustawieniach | Co gra |
+| --- | --- |
+| **Lektor AI · scena po scenie** (domyślnie) | klip tej sceny; jeśli klipu nie ma — nagranie misji, a kod mówi `fallback` |
+| **Nagranie misji** | zachowanie sprzed lektora, jedno nagranie na misję |
+| **Bez narracji** | cisza; napisy i tekst na ekranie zostają |
+
+- Klipy leżą w `assets/audio/narration/scene-NN-<id>.mp3`, obok ludzkiego nagrania
+  `scenes-01-10-lektor.wav`, które zostało nietknięte. Głos: `voice-00` (sesja robocza).
+- **Pokrycie: 10 z 12 scen.** Dwie ostatnie (`dawn-1`, `dawn-choice`) nie mają jeszcze klipu
+  i grają z nagrania misji — Ustawienia pokazują to wprost („Wgrane klipy: 10 z 12 scen”),
+  a test pilnuje, że mapa scen zgadza się z dyskiem **w obie strony**: ani martwego pliku, ani
+  obietnicy bez pliku.
+- Wybór zapisuje się w `preferences.narration` razem z przebiegiem, więc wraca po odświeżeniu.
+- Miks: partytura schodzi do 55% pod lektorem (istniejący ducking), a przycisk ♫ zatrzymuje
+  narrację źródła, które właśnie gra.
 
 ## Foley interfejsu (F2)
 
@@ -267,7 +291,8 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 10. **Offline / instalacja (PWA)** — ✅ gotowe: manifest, ikony 192/512/maskable + 180 dla iOS,
    service worker z trzema cache i uczciwym komunikatem w Ustawieniach.
 11. **Foley interfejsu** — ✅ gotowy: cztery cue'y, tłumienie per dźwięk, wspólny przełącznik.
-12. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
+12. **Lektor AI per scena** — ✅ gotowy dla 10 z 12 scen; brakuje `dawn-1` i `dawn-choice`.
+13. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
    zamiast nagrań per misja, wersja EN interfejsu, sezon 02.
 
 ## Stan
@@ -304,6 +329,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Typografia self-host: 22 pliki WOFF2, zero zapytań do Google, pierwszeństwo preload | gotowa |
 | Projekcja aktu I: montaż 10 scen z lektorem, strumieniowany, bez wpływu na zapis | gotowa |
 | Foley interfejsu: szuflada, kartka, ołówek, kroki — pod jednym przełącznikiem | gotowy |
+| Lektor AI per scena: 10 klipów, tryb misji i cisza, uczciwy fallback | gotowy (10/12 scen) |
 | Komunikat offline w Ustawieniach + toast przy utracie sieci | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
