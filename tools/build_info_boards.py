@@ -268,10 +268,10 @@ def board_styles():
     img, d = base(f"STYLE — {len(styles)} kierunków",
                   "Jeden kadr miasta, różne malowanie · ostatni = ZABLOKOWANY styl domu (W-06)")
     rows = []
-    for s in styles:
-        mark = "★ LOCK" if s["id"] == lock else ""
-        rows.append((s["id"].replace("style-", "S"), s.get("title", ""), mark))
-    table(d, 60, 150, [90, 420, 170], rows, row_h=44, fsize=17)
+    for i, st in enumerate(styles, 1):
+        mark = "★ LOCK" if st["id"] == lock else ""
+        rows.append((f"S-{i:02d}", st.get("title", ""), mark))
+    table(d, 60, 150, [80, 470, 130], rows, row_h=44, fsize=17)
     # miniaturki stylów: 4 w kolumnie
     picks = [s["image"] for s in styles][-6:]
     for i, rel in enumerate(picks):
