@@ -76,6 +76,13 @@
       opts: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
     },
   ];
+  // Kreskówkowa kolorystyka zdjęć Oil bez zastępowania oryginalnego widoku.
+  const oilBase = BASES.find((b) => b.id === "oil");
+  BASES.push({
+    id: "oil-cartoon", name: "Oil Kreskówka", url: oilBase.url,
+    opts: Object.assign({}, oilBase.opts),
+    note: "Oil Kreskówka: kolorowy filtr na zdjęciach Esri, nie osobno rysowana mapa",
+  });
   // Nowe warianty nie zastępują wcześniejszych podkładów. Każdy korzysta
   // z tego samego cieniowanego podkładu i atrybucji co Relief.
   const reliefBase = BASES.find((b) => b.id === "relief");

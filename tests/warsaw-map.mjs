@@ -117,7 +117,7 @@ ok(qa("#legend li").length === 12, "legenda kategorii", qa("#legend li").length)
 ok(qa("#stripTrack a").length > 0, "pasek kadrów", qa("#stripTrack a").length);
 ok(qa(".route-card").length === w.WM.store.db.routes.length, "karty tras", qa(".route-card").length);
 /* podkład mapy: satelita (bez klucza) / wektor / noc */
-ok(qa("#baseSwitch [data-base]").length === 13, "przełącznik podkładu ma 13 trybów", qa("#baseSwitch [data-base]").length);
+ok(qa("#baseSwitch [data-base]").length === 14, "przełącznik podkładu ma 14 trybów", qa("#baseSwitch [data-base]").length);
 ok(q('#baseSwitch [data-base="satellite"]').getAttribute("aria-pressed") === "true", "domyślny podkład: satelita (bez klucza)");
 ok(q("#map").classList.contains("base-satellite"), "mapa startuje z klasą base-satellite");
 q('#baseSwitch [data-base="vector"]').click();
@@ -129,11 +129,15 @@ ok(q("#map").classList.contains("base-night"), "przełączanie na podkład nocny
 const styles = read("css/app.css");
 ok(styles.includes('#map.base-night .leaflet-tile-pane, html[data-grade="on"] #map.base-night .leaflet-tile-pane,\n#map.base-arcane .leaflet-tile-pane'), "noc i Arcane mają wspólny filtr kafelków również przy kolorze kinowym");
 ok(styles.includes('#map.base-night .wm-grade, #map.base-arcane .wm-grade'), "noc i Arcane mają wspólną poświatę");
-for (const id of ["relief", "arcane", "oil", "retro", "relief-arcane", "relief-oil", "relief-noir", "relief-copper", "relief-ocean", "relief-pastel"]) {
+for (const id of ["relief", "arcane", "oil", "oil-cartoon", "retro", "relief-arcane", "relief-oil", "relief-noir", "relief-copper", "relief-ocean", "relief-pastel"]) {
   q(`#baseSwitch [data-base="${id}"]`).click();
   ok(q("#map").classList.contains(`base-${id}`), `wybór stylu ${id}`);
   ok(q(`#baseSwitch [data-base="${id}"]`).getAttribute("aria-pressed") === "true", `${id} jest aktywny`);
   ok(w.localStorage.getItem("wm.base") === id, `${id} zapisany w przeglądarce`);
+  if (id === "oil-cartoon") {
+    ok(lastTiles.url.includes("/World_Imagery/") && lastTiles.opts.attribution.includes("Esri"), "Oil Toon korzysta ze zdjęć Oil z atrybucją");
+    ok(styles.includes('#map.base-oil-cartoon .leaflet-tile-pane'), "Oil Toon ma osobny filtr kafelków");
+  }
   if (id.startsWith("relief-")) {
     ok(lastTiles.url.includes("/World_Topo_Map/") && lastTiles.opts.attribution.includes("Esri"), `${id} używa podkładu Relief i atrybucji Esri`);
     ok(styles.includes(`#map.base-${id} .leaflet-tile-pane`), `${id} ma własny filtr`);
