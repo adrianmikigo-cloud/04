@@ -1,4 +1,4 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js?v=2';
+import { world, layouts, palettes, media, validateWorld } from './data.js?v=3';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
 import { StoryEngine } from './engines/story-engine.js?v=2';
@@ -10,9 +10,13 @@ import { getMission, getScene, resolveConditionalText } from './engines/scene-en
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
+import { getSituation, getStoryboard, getAtlasPlaces } from './engines/situation-engine.js?v=1';
+import { Reveal } from './engines/reveal-engine.js?v=1';
+import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
+import { normalizeCatalog, pickPlate, variantOf, plateCaption, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=1';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -22,6 +26,81 @@ let narrationAuto = false;
 let activeDrawer = null;
 let toastTimer = 0;
 let selectedEvidence = [];
+let renderSeq = 0;
+let atlasSelected = null;
+const prefersReducedMotion = () => Boolean(engine?.state?.preferences?.reducedMotion) || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const revealStory = new Reveal({ reducedMotion: prefersReducedMotion });
+const revealLine = new Reveal({ reducedMotion: prefersReducedMotion });
+const sfx = new SfxEngine({ createAudio: src => new Audio(media.sfx(src)), volume: world.soundscape?.volume ?? 0.16 });
+let lastSceneKey = '';
+let lastTension = null;
+let lastSfxOn = null;
+const bridgeState = { plates: null, plate: null, variant: 'historical', loading: false };
+
+const sfxEnabled = () => engine.state.preferences.sfx !== false;
+function applySoundscape(mission, scene, situation) {
+  const on = sfxEnabled();
+  const sceneKey = `${engine.state.missionId}:${engine.state.sceneIndex}`;
+  if (on !== lastSfxOn) {
+    lastSfxOn = on;
+    sfx.setEnabled(on);
+    if (on) sfx.ambient(resolveCue(world, engine.state, mission, scene, situation, lastTension).ambient);
+  }
+  if (!on) { lastSceneKey = sceneKey; lastTension = situation.tension.level; return; }
+  if (sceneKey === lastSceneKey) return;
+  lastSceneKey = sceneKey;
+  const cue = resolveCue(world, engine.state, mission, scene, situation, lastTension);
+  lastTension = situation.tension.level;
+  sfx.ambient(cue.ambient);
+  if (cue.sting) sfx.sting(cue.sting);
+}
+function setBridgeSplit(value) {
+  const split = Math.max(0, Math.min(100, Math.round(value) || 0));
+  el.bridgeStage.style.setProperty('--split', `${split}%`);
+  el.bridgeSlider.setAttribute('aria-valuetext', `${split}% rekonstrukcji`);
+}
+function renderBridge() {
+  const plate = bridgeState.plate;
+  el.bridgeSection.hidden = !plate;
+  if (!plate) return;
+  const variant = variantOf(plate, bridgeState.variant) || plate.variants[0];
+  el.bridgeCopy.textContent = [plateCaption(plate), plate.place].filter(Boolean).join(' · ');
+  el.bridgeBefore.src = media.asset(plate.source);
+  el.bridgeBefore.alt = `Zdjęcie archiwalne: ${plate.title}`;
+  el.bridgeAfter.src = media.asset(variant.file);
+  el.bridgeAfter.alt = `Rekonstrukcja (${variant.label}): ${plate.title}`;
+  el.bridgeNote.textContent = [plate.note, BRIDGE_NOTE].filter(Boolean).join(' ');
+  el.bridgeLink.href = BRIDGE_HREF;
+  el.bridgeModes.replaceChildren(...plate.variants.map(item => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bridge-mode';
+    button.textContent = ({ historical: 'Historyczna', modern: 'Współczesna', future: 'Przyszłość' })[item.key] || item.label;
+    button.setAttribute('aria-pressed', String(item.key === variant.key));
+    button.onclick = () => { bridgeState.variant = item.key; renderBridge(); };
+    return button;
+  }));
+  setBridgeSplit(Number(el.bridgeSlider.value) || 58);
+}
+async function loadBridge() {
+  if (bridgeState.loading) return;
+  if (bridgeState.plates) { renderBridge(); return; }
+  if (typeof fetch !== 'function') { bridgeState.plates = []; return; }
+  bridgeState.loading = true;
+  try {
+    const response = await fetch(BRIDGE_SOURCE, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = normalizeCatalog(await response.json());
+    bridgeState.plates = data.plates;
+    bridgeState.plate = pickPlate(data.plates, world.atlas?.city || 'warsaw');
+    bridgeState.variant = bridgeState.plate?.variants[0]?.key || 'historical';
+  } catch {
+    bridgeState.plates = [];
+    bridgeState.plate = null;
+  }
+  bridgeState.loading = false;
+  renderBridge();
+}
 const audioEngine = new AudioEngine(el.narrationAudio);
 const slider = new SliderEngine({ images:[el.sceneImageA,el.sceneImageB], video:el.sceneVideo, sceneCounter:el.sceneCounter, progressFill:el.progressFill, storyProgressLabel:el.storyProgressLabel, sceneCaption:el.sceneCaption, narrative:el.narrative, status:el.clueNotice }, () => advance());
 
@@ -37,6 +116,7 @@ function setTheme() {
   el.captionsButton.setAttribute('aria-pressed', String(engine.state.preferences.captions));
   el.autoButton.setAttribute('aria-pressed', String(engine.state.preferences.autoPlay));
   el.motionToggle.checked = Boolean(engine.state.preferences.reducedMotion);
+  el.sfxToggle.checked = sfxEnabled();
   el.autoSetting.checked = Boolean(engine.state.preferences.autoPlay);
   el.autoSpeed.value = String(engine.state.preferences.autoSpeed);
   el.captionText.closest('.scene-caption').hidden = !engine.state.preferences.captions;
@@ -88,6 +168,101 @@ function choiceLockReason(choice) {
   }
   return 'Najpierw spełnij warunki zadania pobocznego.';
 }
+function renderSituation(situation) {
+  if (!situation) return;
+  el.sitPlaceValue.textContent = situation.placeLabel || '—';
+  el.sitPlace.setAttribute('aria-label', `Miejsce akcji: ${situation.placeLabel}. Otwórz atlas miasta.`);
+  el.sitTimeValue.textContent = situation.time || '—';
+  el.sitTime.setAttribute('aria-label', `Godzina w scenie: ${situation.time || 'nieznana'}. Otwórz atlas miasta.`);
+  el.sitPhaseIcon.textContent = situation.phase.icon;
+  el.sitPhaseValue.textContent = situation.phase.label;
+  el.sitPhase.title = `Pora dnia: ${situation.phase.label}`;
+  el.sitTensionBars.replaceChildren(...[1, 2, 3, 4, 5].map(level => {
+    const bar = document.createElement('i');
+    bar.classList.toggle('is-on', level <= situation.tension.level);
+    return bar;
+  }));
+  el.sitTensionValue.textContent = situation.tension.label;
+  el.sitTension.title = `Napięcie: ${situation.tension.label} (${situation.tension.level}/5)`;
+  el.sitTension.setAttribute('aria-label', `Napięcie: ${situation.tension.label}, ${situation.tension.level} z 5. Otwórz dziennik misji.`);
+  el.sitEvidenceValue.textContent = `${situation.evidence.found}/${situation.evidence.total}`;
+  el.sitEvidence.setAttribute('aria-label', `Dowody: ${situation.evidence.found} z ${situation.evidence.total}. Otwórz tablicę dowodów.`);
+  el.sitObjectivesValue.textContent = `${situation.objectives.done}/${situation.objectives.total}`;
+  el.sitObjectives.setAttribute('aria-label', `Cele misji: ${situation.objectives.done} z ${situation.objectives.total}. Otwórz dziennik misji.`);
+  el.sitEvidence.classList.toggle('is-hot', situation.evidence.found > 0);
+  el.sitObjectives.classList.toggle('is-hot', situation.objectives.done >= situation.objectives.total && situation.objectives.total > 0);
+  el.situationStrip.dataset.phase = situation.phase.id;
+  el.situationStrip.dataset.tension = String(situation.tension.level);
+}
+function showFrame(frame) {
+  if (!frame) { el.atlasFrame.hidden = true; return; }
+  el.atlasFrame.hidden = false;
+  el.atlasFrameImage.src = mediaURL(frame.image);
+  el.atlasFrameImage.alt = `${frame.title} — kadr z misji ${frame.missionTitle || ''}`.trim();
+  el.atlasFrameMeta.textContent = `${frame.meta || ''}`;
+  el.atlasFrameTitle.textContent = frame.title;
+  el.atlasFrameText.textContent = frame.text || '';
+}
+function selectPlace(id) {
+  const places = getAtlasPlaces(world, engine.state);
+  const place = places.find(item => item.id === id);
+  if (!place) return;
+  atlasSelected = id;
+  const mission = world.missions[place.missionId];
+  const sceneIndex = mission.scenes.findIndex(scene => scene.id === place.sceneId);
+  const scene = mission.scenes[sceneIndex];
+  const state = place.locked ? 'zablokowane' : place.visited ? 'odwiedzone' : 'jeszcze przed tobą';
+  showFrame({ title: scene?.title || place.sub, text: place.locked ? 'To miejsce otworzy się po wybraniu tropu, który do niego prowadzi.' : (scene?.text || place.note), image: place.locked ? '' : place.image, missionTitle: mission.title, meta: `MIEJSCE ${String(places.indexOf(place) + 1).padStart(2, '0')} · ${place.name.toLocaleUpperCase('pl')} · ${state.toLocaleUpperCase('pl')}` });
+}
+function renderAtlas() {
+  const mission = getMission(world, engine.state), scene = getScene(world, engine.state);
+  const places = getAtlasPlaces(world, engine.state);
+  const situation = getSituation(world, engine.state, mission, scene);
+  const current = places.find(place => place.active) || places[0];
+  const SVG = 'http://www.w3.org/2000/svg';
+  el.atlasPins.replaceChildren(...places.map(place => {
+    const pin = document.createElementNS(SVG, 'g');
+    pin.setAttribute('class', `atlas-pin${place.active ? ' is-active' : ''}${place.visited ? ' is-visited' : ''}${place.locked ? ' is-locked' : ''}`);
+    pin.setAttribute('tabindex', '0');
+    pin.setAttribute('role', 'button');
+    pin.setAttribute('aria-label', `${place.name} — ${place.sub}${place.locked ? ', zablokowane' : place.visited ? ', odwiedzone' : ''}`);
+    const dot = document.createElementNS(SVG, 'circle');
+    dot.setAttribute('cx', place.x); dot.setAttribute('cy', place.y); dot.setAttribute('r', place.active ? 9 : 6.5);
+    const label = document.createElementNS(SVG, 'text');
+    label.setAttribute('x', place.x); label.setAttribute('y', place.y + (place.active ? 24 : 19)); label.setAttribute('text-anchor', 'middle');
+    label.textContent = place.name;
+    pin.append(dot, label);
+    const activate = () => selectPlace(place.id);
+    pin.onclick = activate;
+    pin.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } };
+    return pin;
+  }));
+  el.atlasNow.innerHTML = `<small>Teraz na ekranie</small><b>${situation.placeLabel}</b><p>${current?.note || mission.description}</p>`;
+  el.atlasPlaces.replaceChildren(...places.map(place => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `atlas-place${place.active ? ' is-current' : ''}${place.visited ? ' is-visited' : ''}${place.locked ? ' is-locked' : ''}`;
+    button.disabled = Boolean(place.locked);
+    button.innerHTML = `<span class="atlas-place-dot" aria-hidden="true">${place.active ? '⌖' : place.visited ? '✓' : '○'}</span><span class="atlas-place-copy"><b>${place.name}</b><small>${place.sub}${place.locked ? ' · zablokowane' : place.visited ? ' · odwiedzone' : ''}</small></span>`;
+    button.onclick = () => selectPlace(place.id);
+    return button;
+  }));
+  const frames = getStoryboard(mission, engine.state);
+  el.storyboard.replaceChildren(...frames.map(frame => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `board-frame${frame.active ? ' is-active' : ''}${!frame.visited ? ' is-ahead' : ''}`;
+    button.style.backgroundImage = `url("${mediaURL(frame.image)}")`;
+    button.disabled = !frame.visited;
+    button.setAttribute('aria-label', `Kadr ${String(frame.number).padStart(2, '0')}: ${frame.title}${frame.active ? ', na ekranie' : frame.visited ? ', zapamiętany' : ', jeszcze przed tobą'}`);
+    button.innerHTML = `<span aria-hidden="true">${String(frame.number).padStart(2, '0')}</span>${frame.hasVideo ? '<b aria-hidden="true">▶</b>' : ''}`;
+    button.onclick = () => showFrame({ ...frame, missionTitle: mission.title, meta: `MISJA ${mission.number} · KADR ${String(frame.number).padStart(2, '0')}${frame.location ? ` · ${frame.location}` : ''}` });
+    return button;
+  }));
+  const target = atlasSelected && places.some(place => place.id === atlasSelected) ? atlasSelected : current?.id;
+  if (target) selectPlace(target);
+  loadBridge();
+}
 function emptyLabel(text) { const node=document.createElement('span'); node.className='empty-label'; node.textContent=text; return node; }
 function render() {
   if (!el.storyScreen.hidden) {
@@ -100,7 +275,7 @@ function render() {
     el.captionKicker.textContent=scene.kicker || mission.chapter;
     const conditional=resolveConditionalText(scene.conditionText,engine.state);
     el.captionText.textContent=scene.caption || '';
-    el.storyText.textContent=conditional || scene.text;
+    const storyText=conditional || scene.text;
     el.storyText.classList.toggle('has-text',Boolean(conditional));
     presentDialogue(scene,{dialogue:el.dialogue,dialogueSpeaker:el.dialogueSpeaker,dialogueText:el.dialogueText},engine.state);
     el.choiceList.replaceChildren();
@@ -141,7 +316,17 @@ function render() {
     if(narrationAuto&&!paused) audioEngine.play(audioPath).then(enabled=>{el.audioButton.setAttribute('aria-pressed',String(enabled));el.audioButton.classList.toggle('is-on',enabled);});
     el.audioButton.setAttribute('aria-pressed',String(audioEngine.enabled));
     el.audioButton.classList.toggle('is-on',audioEngine.enabled);
-    slider.setAuto(engine.state.preferences.autoPlay && !paused && !choices.length, Number(engine.state.preferences.autoSpeed));
+    const situation=getSituation(world,engine.state,mission,scene);
+    renderSituation(situation);
+    applySoundscape(mission,scene,situation);
+    if(activeDrawer==='atlasDrawer') renderAtlas();
+    slider.setAuto(false);
+    const renderToken=++renderSeq;
+    revealLine.play(el.dialogueText,el.dialogueText.textContent,{maxMs:900});
+    revealStory.play(el.storyText,storyText).then(()=>{
+      if(renderToken!==renderSeq||paused) return;
+      if(engine.state.preferences.autoPlay&&!choices.length&&!finished) slider.setAuto(true,Number(engine.state.preferences.autoSpeed));
+    });
   }
   setTheme();
 }
@@ -153,6 +338,7 @@ function begin(continueRun=false) {
 }
 function advance() {
   if(paused) return;
+  if(revealStory.isTyping){revealStory.finish();return;}
   if(engine.advance()){render();return;}
   const scene=getScene(world,engine.state);
   if(scene?.choices?.length) announce('Wybierz, jak potoczy się dalsza historia.');
@@ -167,11 +353,11 @@ function inspect() {
   render(); el.clueNotice.textContent=`ŚLAD ODKRYTY · ${clue.clue}${clue.item?` · EKWIPUNEK: ${clue.item}`:''}`; el.clueNotice.hidden=false; setTimeout(()=>{el.clueNotice.hidden=true;},4200); announce('Wskazówka dodana do dziennika.');
 }
 function openDrawer(id) {
-  closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; el.drawerBackdrop.hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); drawer.querySelector('.close-button')?.focus();
+  closeDrawer(); activeDrawer=id; const drawer=$(id); drawer.hidden=false; el.drawerBackdrop.hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); drawer.querySelector('.close-button')?.focus();
 }
 function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; document.body.classList.remove('drawer-open'); }
 function showMissionTab(tab) { const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
-function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();el.sceneVideo.pause();} else {render();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
+function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();sfx.pause();el.sceneVideo.pause();} else {render();sfx.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
 function populateSettings() {
   for(const [value,item] of Object.entries(layouts)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.layoutSelect.append(opt);}
   for(const [value,item] of Object.entries(palettes)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.paletteSelect.append(opt);}
@@ -184,6 +370,12 @@ function bind() {
   el.previousButton.onclick=()=>{slider.stopAuto();if(engine.back())render();};
   el.inspectButton.onclick=inspect;
   el.openMission.onclick=()=>{openDrawer('missionDrawer');showMissionTab('journal');};el.openSettings.onclick=()=>openDrawer('settingsDrawer');
+  el.openAtlas.onclick=()=>openDrawer('atlasDrawer');
+  el.sitPlace.onclick=()=>openDrawer('atlasDrawer');el.sitTime.onclick=()=>openDrawer('atlasDrawer');
+  el.sitTension.onclick=()=>{openDrawer('missionDrawer');showMissionTab('journal');};
+  el.sitEvidence.onclick=()=>{openDrawer('missionDrawer');showMissionTab('evidence');};
+  el.sitObjectives.onclick=()=>{openDrawer('missionDrawer');showMissionTab('journal');};
+  el.storyText.addEventListener('click',()=>{if(revealStory.isTyping)revealStory.finish();});
   el.journalTab.onclick=()=>showMissionTab('journal');el.evidenceTab.onclick=()=>showMissionTab('evidence');
   document.querySelectorAll('[data-close]').forEach(button=>button.onclick=closeDrawer);el.drawerBackdrop.onclick=closeDrawer;
   el.pauseButton.onclick=()=>togglePause();el.resumeButton.onclick=()=>togglePause(false);
@@ -196,6 +388,14 @@ function bind() {
   el.layoutSelect.onchange=()=>{engine.updatePreference('layout',el.layoutSelect.value);render();};
   el.paletteSelect.onchange=()=>{engine.updatePreference('palette',el.paletteSelect.value);render();};
   el.motionToggle.onchange=()=>{engine.updatePreference('reducedMotion',el.motionToggle.checked);render();};
+  el.sfxToggle.onchange=()=>{
+    engine.updatePreference('sfx',el.sfxToggle.checked);
+    const mission=getMission(world,engine.state),scene=getScene(world,engine.state),situation=getSituation(world,engine.state,mission,scene);
+    sfx.setEnabled(el.sfxToggle.checked&&!paused);
+    if(el.sfxToggle.checked){const cue=resolveCue(world,engine.state,mission,scene,situation,situation.tension.level);sfx.ambient(cue.ambient);lastSfxOn=true;lastSceneKey=`${engine.state.missionId}:${engine.state.sceneIndex}`;announce('Dźwięki sceny włączone.');}
+    else {lastSfxOn=false;announce('Dźwięki sceny wyciszone.');}
+  };
+  el.bridgeSlider.oninput=()=>setBridgeSplit(Number(el.bridgeSlider.value));
   el.restartButton.onclick=()=>{if(confirm('Usunąć zapis i rozpocząć opowieść od początku?')){clearSave();audioEngine.stop();closeDrawer();engine.restart();render();announce('Nowa opowieść gotowa.');}};
   el.replayButton.onclick=()=>{audioEngine.stop();narrationAuto=false;engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
   document.addEventListener('keydown',event=>{
@@ -205,6 +405,7 @@ function bind() {
     if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();advance();}
     if(event.key==='ArrowLeft'||event.key==='Backspace'){event.preventDefault();if(engine.back())render();}
     if(event.key==='m'||event.key==='M')openDrawer('missionDrawer');
+    if(event.key==='a'||event.key==='A')openDrawer('atlasDrawer');
     if(event.key==='p'||event.key==='P')togglePause();
   });
   slider.bindGestures(el.storyScreen,()=>{if(engine.back())render();},advance);

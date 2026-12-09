@@ -1,0 +1,166 @@
+// Integration check for the FIVE VOICES interface: boots the real app.js inside
+// jsdom and walks through the new situation strip, the atlas menu and the text
+// reveal. No browser needed — the app is imported exactly as the page loads it.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { JSDOM } from 'jsdom';
+
+const html = fs.readFileSync(path.join('cinematic', 'index.html'), 'utf8');
+const dom = new JSDOM(html, { url: 'http://localhost/cinematic/', pretendToBeVisual: true });
+const { window } = dom;
+
+globalThis.window = window;
+globalThis.document = window.document;
+globalThis.localStorage = window.localStorage;
+globalThis.HTMLElement = window.HTMLElement;
+globalThis.Element = window.Element;
+globalThis.Node = window.Node;
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+globalThis.innerWidth = 1440;
+globalThis.innerHeight = 900;
+globalThis.requestAnimationFrame = callback => setTimeout(callback, 0);
+globalThis.Image = class {
+  constructor() { this.complete = false; this.naturalWidth = 0; }
+  set src(value) { this._src = value; }
+  get src() { return this._src; }
+};
+
+window.HTMLMediaElement.prototype.play = () => Promise.resolve();
+window.HTMLMediaElement.prototype.pause = () => {};
+
+// Audio: keep a log of every element the game creates so the soundscape can be
+// checked without a real decoder.
+const audioLog = [];
+globalThis.Audio = class {
+  constructor(src = '') {
+    this.src = src; this.paused = true; this.volume = 1; this.loop = false; this.preload = ''; this.currentTime = 0;
+    audioLog.push(this);
+  }
+  play() { this.paused = false; this.plays = (this.plays || 0) + 1; return Promise.resolve(); }
+  pause() { this.paused = true; }
+};
+
+// CITY REBORN catalog comes from disk, exactly like the deployed fetch.
+const catalog = JSON.parse(fs.readFileSync(path.join('city-reborn', 'data', 'catalog.json'), 'utf8'));
+globalThis.fetch = async url => {
+  if (String(url).includes('catalog.json')) return { ok: true, status: 200, json: async () => catalog };
+  return { ok: false, status: 404, json: async () => ({}) };
+};
+
+const failures = [];
+const check = (name, condition, detail = '') => {
+  if (condition) { console.log(`ok   ${name}`); return; }
+  failures.push(`${name}${detail ? ` — ${detail}` : ''}`);
+  console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`);
+};
+const click = element => element.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+const text = id => document.getElementById(id)?.textContent?.trim() ?? '';
+const nodes = id => document.querySelectorAll(`#${id} > *`).length;
+
+try {
+  await import('../cinematic/js/app.js');
+
+  // ── intro → game ──────────────────────────────────────────────────────────
+  click(document.getElementById('startButton'));
+  check('game screen opens', document.getElementById('storyScreen').hidden === false);
+  check('scene title rendered', text('sceneTitle') === 'Przystanek widmo', text('sceneTitle'));
+
+  // ── situation strip ───────────────────────────────────────────────────────
+  check('place chip follows the scene', text('sitPlaceValue') === 'Śródmieście', text('sitPlaceValue'));
+  check('clock chip follows the scene', text('sitTimeValue') === '00:54', text('sitTimeValue'));
+  check('phase chip says night', text('sitPhaseValue') === 'Noc' && text('sitPhaseIcon') === '☾');
+  check('tension chip has five bars', nodes('sitTensionBars') === 5, String(nodes('sitTensionBars')));
+  check('tension level is stored on the strip', document.getElementById('situationStrip').dataset.tension === '1');
+  check('evidence chip counts the deck', text('sitEvidenceValue') === '0/8', text('sitEvidenceValue'));
+  check('objectives chip counts the mission', text('sitObjectivesValue') === '0/3', text('sitObjectivesValue'));
+  check('chips are real buttons', document.getElementById('sitPlace').tagName === 'BUTTON');
+
+  // ── text reveal ───────────────────────────────────────────────────────────
+  const story = document.getElementById('storyText');
+  check('story text is revealed word by word', story.querySelectorAll('.word').length > 3, String(story.querySelectorAll('.word').length));
+  check('reveal marks the paragraph', story.classList.contains('is-revealing') || story.classList.contains('is-complete'));
+
+  // First press completes the line instead of jumping to the next scene.
+  click(document.getElementById('continueButtonStory'));
+  check('first press completes the line', story.classList.contains('is-complete') && text('sceneTitle') === 'Przystanek widmo', text('sceneTitle'));
+  click(document.getElementById('continueButtonStory'));
+  check('second press advances the scene', text('sceneTitle') === 'Linia pod tuszem', text('sceneTitle'));
+
+  // ── atlas menu ────────────────────────────────────────────────────────────
+  click(document.getElementById('openAtlas'));
+  const atlas = document.getElementById('atlasDrawer');
+  check('atlas drawer opens', atlas.hidden === false);
+  check('atlas draws every place', nodes('atlasPins') === 6, String(nodes('atlasPins')));
+  check('atlas lists every place', nodes('atlasPlaces') === 6, String(nodes('atlasPlaces')));
+  check('atlas highlights the current place', document.querySelectorAll('.atlas-pin.is-active').length === 1);
+  check('atlas shows the situation card', text('atlasNow').includes('Śródmieście'), text('atlasNow').slice(0, 60));
+  check('storyboard shows the mission frames', nodes('storyboard') === 3, String(nodes('storyboard')));
+  check('storyboard marks the active frame', document.querySelectorAll('.board-frame.is-active').length === 1);
+  check('storyboard disables frames ahead', document.querySelectorAll('.board-frame.is-ahead:disabled').length === 1);
+  check('atlas opens a frame card', document.getElementById('atlasFrame').hidden === false);
+  check('frame card has a caption', text('atlasFrameTitle').length > 0, text('atlasFrameTitle'));
+  check('frame card has an image', document.getElementById('atlasFrameImage').src.includes('keyframes/'), document.getElementById('atlasFrameImage').src);
+
+  click(document.querySelectorAll('.atlas-place')[2]);
+  check('clicking a place swaps the frame card', text('atlasFrameMeta').includes('MIEJSCE'), text('atlasFrameMeta'));
+
+  // ── drawers stay exclusive ────────────────────────────────────────────────
+  click(document.getElementById('openMission'));
+  check('opening the journal closes the atlas', atlas.hidden === true);
+  check('journal renders objectives', nodes('objectiveList') === 3, String(nodes('objectiveList')));
+
+  // ── evidence chip deep-links into the board ───────────────────────────────
+  click(document.getElementById('sitEvidence'));
+  check('evidence chip opens the evidence board', document.getElementById('evidenceBoard').hidden === false);
+  check('journal is the open drawer', document.getElementById('missionDrawer').hidden === false);
+
+  // ── soundscape ────────────────────────────────────────────────────────────
+  const bed = audioLog.find(audio => audio.src.endsWith('city-night.wav'));
+  check('an ambient bed starts with the story', Boolean(bed) && bed.paused === false, bed ? bed.src : 'no audio');
+  check('the bed stays quiet under the narration', bed ? bed.volume <= 0.25 : false, bed ? String(bed.volume) : '');
+
+  click(document.getElementById('openSettings'));
+  const sfxToggle = document.getElementById('sfxToggle');
+  check('the soundscape switch is on by default', sfxToggle.checked === true);
+  sfxToggle.checked = false;
+  sfxToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  check('switching it off silences every track', audioLog.every(audio => audio.paused === true));
+  sfxToggle.checked = true;
+  sfxToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
+  const bedAgain = audioLog.find(audio => audio.src.endsWith('city-night.wav'));
+  check('switching it back on restarts the bed', bedAgain.paused === false);
+
+  // ── CITY REBORN bridge ────────────────────────────────────────────────────
+  click(document.getElementById('openAtlas'));
+  await new Promise(resolve => setTimeout(resolve, 30));
+  const bridgeSection = document.getElementById('bridgeSection');
+  check('the bridge panel appears with a published plate', bridgeSection.hidden === false);
+  check('the archival photo is the original', document.getElementById('bridgeBefore').src.includes('city-reborn/source/'), document.getElementById('bridgeBefore').src);
+  check('the reconstruction is a ready variant', document.getElementById('bridgeAfter').src.includes('/historical.png'), document.getElementById('bridgeAfter').src);
+  check('the bridge offers three variants', nodes('bridgeModes') === 3, String(nodes('bridgeModes')));
+  check('the caption names the city and the year', text('bridgeCopy').includes('Warszawa') && text('bridgeCopy').includes('1945'), text('bridgeCopy'));
+  check('the panel repeats the honest note', text('bridgeNote').includes('hipotezy'), text('bridgeNote').slice(0, 40));
+
+  const slider = document.getElementById('bridgeSlider');
+  slider.value = '25';
+  slider.dispatchEvent(new window.Event('input', { bubbles: true }));
+  check('the slider drives the split', document.getElementById('bridgeStage').style.getPropertyValue('--split') === '25%', document.getElementById('bridgeStage').style.getPropertyValue('--split'));
+
+  click(document.querySelectorAll('.bridge-mode')[2]);
+  check('choosing a variant swaps the reconstruction', document.getElementById('bridgeAfter').src.includes('future.png'), document.getElementById('bridgeAfter').src);
+  check('the chosen variant stays pressed', document.querySelectorAll('.bridge-mode[aria-pressed="true"]').length === 1);
+
+  // ── moving on updates the strip live ──────────────────────────────────────
+  click(document.getElementById('nextButton'));
+  click(document.getElementById('nextButton')); // first press may only complete the line
+  check('clock updates with the scene', text('sitTimeValue') === '01:17', text('sitTimeValue'));
+  check('place updates with the scene', text('sitPlaceValue') === 'Most nad Wisłą', text('sitPlaceValue'));
+  check('phase still reads night before dawn', text('sitPhaseValue') === 'Noc', text('sitPhaseValue'));
+} catch (error) {
+  failures.push(`threw: ${error?.stack || error}`);
+  console.log('FAIL threw', error);
+}
+
+console.log(`\n${failures.length ? `${failures.length} failed` : 'all checks passed'}`);
+process.exit(failures.length ? 1 : 0);

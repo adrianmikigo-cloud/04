@@ -138,30 +138,99 @@ function renderChips() {
 }
 function updateCount() {
   const n = visibleItems().length;
-  $('#catCount').textContent = `${n} ${n === 1 ? 'FILM' : 'FILMS'}`;
+  $('#catCount').textContent = `${n} ${n === 1 ? 'ITEM' : 'ITEMS'}`;
 }
 const CATEGORIES_FOR_CHIPS = ['MAIN TRAILERS', 'CINEMATIC', 'ANIMATION', 'GAME TRAILERS', 'SHORT FILMS', 'TEASERS', 'INTRO / OUTRO', 'FLOW CLIPS', 'EXPERIMENTAL'];
 
 /* ─────────────────────────────────────────────
    CARD BUILDERS
 ───────────────────────────────────────────── */
-const poster = i => media(i.big || i.thumb || i.poster || '');
+const mediaKind = item => {
+  const declared = String(item?.type || item?.kind || '').toLowerCase();
+  if (/^(image|photo|picture)$/.test(declared)) return 'image';
+  if (/^(audio|sound|music)$/.test(declared)) return 'audio';
+  const ext = String(item?.path || '').split(/[?#]/)[0].split('.').pop().toLowerCase();
+  if (/^(jpe?g|png|gif|webp|avif|svg|bmp|tiff?)$/.test(ext)) return 'image';
+  if (/^(mp3|wav|ogg|opus|flac|m4a|aac|aiff?)$/.test(ext)) return 'audio';
+  return 'video';
+};
+const poster = i => media(i.big || i.thumb || i.poster || (mediaKind(i) === 'image' ? i.path : ''));
 const fmtMeta = i => [i.duration ? fmtTime(i.duration) + ' MIN' : null, i.fps ? Math.round(i.fps) + ' FPS' : (i.w ? `${i.w}×${i.h}` : null)].filter(Boolean).join(' · ');
 const featBadge = i => i.featured ? '<span class="feat">FEATURED</span>' : '';
+const itemPermalink = item => {
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('media', item.id);
+  return url.href;
+};
+const shareControl = item => `
+  <button class="item-share" type="button" data-share="${escapeHtml(item.id)}" aria-label="Kopiuj unikalny link: ${escapeHtml(item.title)}" title="Kopiuj unikalny link">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.8a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1.8 1.8M14 10.2a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>LINK</span>
+  </button>`;
+
+function updateMediaAddress(id) {
+  if (!window.history?.replaceState) return;
+  const url = new URL(window.location.href);
+  if (id) url.searchParams.set('media', id);
+  else url.searchParams.delete('media');
+  window.history.replaceState(window.history.state, '', url);
+}
+
+let shareToastTimer = null;
+async function copyItemLink(item) {
+  const link = itemPermalink(item);
+  let copied = false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(link);
+      copied = true;
+    }
+  } catch { /* clipboard permission denied — try the fallback */ }
+  if (!copied) {
+    const field = document.createElement('textarea');
+    field.value = link;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    try { copied = !!document.execCommand?.('copy'); } catch { copied = false; }
+    field.remove();
+  }
+  if (copied) {
+    const toast = $('#flowToast');
+    if (toast) {
+      toast.textContent = `Skopiowano link: ${item.title}`;
+      toast.classList.add('show');
+      clearTimeout(shareToastTimer);
+      shareToastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  } else {
+    window.prompt('Skopiuj unikalny link do materiału:', link);
+  }
+}
 
 function cardHTML(i, idx) {
+  const kind = mediaKind(i);
+  const action = kind === 'video' ? 'Play' : kind === 'image' ? 'Open image' : 'Open audio';
+  const artwork = poster(i);
+  const visual = artwork
+    ? `<img loading="lazy" src="${escapeHtml(artwork)}" alt="${escapeHtml(i.title)} — poster">`
+    : `<span class="media-placeholder ${kind}" aria-hidden="true">${kind === 'audio' ? '♫' : '▶'}</span>`;
   return `
-  <button class="fcard" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
+  <button class="fcard" data-open="${escapeHtml(i.id)}" aria-label="${action} ${escapeHtml(i.title)}">
     <div class="fcard-media">
       ${featBadge(i)}
-      <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)} — poster">
-      <span class="badge-dur">${i.duration ? fmtTime(i.duration) : '—'}</span>
-      <span class="fcard-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      ${visual}
+      <span class="badge-dur">${i.duration ? fmtTime(i.duration) : kind.toUpperCase()}</span>
+      ${kind === 'video' ? '<span class="fcard-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' : ''}
     </div>
     <div class="fcard-body">
       <span class="fcard-cat">${escapeHtml(i.category)}</span>
       <span class="fcard-title">${escapeHtml(i.title)}</span>
-      <span class="fcard-meta"><span>${fmtMeta(i) || 'VIDEO'}</span><span>${escapeHtml(i.year || '2026')}</span></span>
+      <span class="fcard-meta"><span>${fmtMeta(i) || kind.toUpperCase()}</span><span>${escapeHtml(i.year || '2026')}</span></span>
     </div>
   </button>`;
 }
@@ -188,7 +257,9 @@ function renderStage() {
   wireStage(stage, list);
 }
 
-const buildGrid = list => `<div class="l-grid">${list.map(cardHTML).join('')}</div>`;
+const buildGrid = list => `<div class="l-grid">${list.map(i => `
+  <div class="share-card-wrap">${cardHTML(i)}${shareControl(i)}</div>`).join('')}
+</div>`;
 
 function buildFullSlider(list) {
   state.fsIndex = Math.min(state.fsIndex, list.length - 1);
@@ -205,6 +276,7 @@ function buildFullSlider(list) {
       <div class="fs-actions">
         <button class="fs-btn" data-open="${escapeHtml(list[state.fsIndex].id)}">▶&nbsp;PLAY</button>
         <a class="fs-ghost" data-fs-file href="${escapeHtml(media(list[state.fsIndex].path))}" target="_blank" rel="noopener">OPEN FILE&nbsp;↗</a>
+        <span data-fs-share>${shareControl(list[state.fsIndex])}</span>
       </div>
     </div>
     <button class="fs-arrow prev" data-fs-nav="-1" aria-label="Poprzedni"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -217,12 +289,14 @@ const buildStrip = list => `
   <div class="l-strip" role="list" aria-label="Film strip">
     <div class="strip-track2">
       ${list.map((i, n) => `
-        <button class="strip-item" role="listitem" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
-          <span class="strip-num">SCENE ${pad2(n + 1)}</span>
-          ${featBadge(i)}
-          <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)}">
-          <span class="strip-cap">${escapeHtml(i.title)}</span>
-        </button>`).join('')}
+        <div class="strip-item-shell" role="listitem">
+          <button class="strip-item" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
+            <span class="strip-num">SCENE ${pad2(n + 1)}</span>
+            ${featBadge(i)}
+            <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)}">
+            <span class="strip-cap">${escapeHtml(i.title)}</span>
+          </button>${shareControl(i)}
+        </div>`).join('')}
     </div>
   </div>`;
 
@@ -230,23 +304,27 @@ function buildEditorial(list) {
   const [lead, ...rest] = list;
   return `
   <div class="l-editorial">
-    <button class="ed-feature" data-open="${escapeHtml(lead.id)}" aria-label="Play ${escapeHtml(lead.title)}">
-      ${featBadge(lead)}
-      <img src="${escapeHtml(poster(lead))}" alt="${escapeHtml(lead.title)}">
-      <span class="ed-inner">
-        <span class="ed-kicker">COVER STORY · ${escapeHtml(lead.category)}</span>
-        <span class="ed-h">${escapeHtml(lead.title)}</span>
-        <span class="ed-p">${escapeHtml(lead.desc)}</span>
-      </span>
-    </button>
+    <div class="ed-feature-shell">
+      <button class="ed-feature" data-open="${escapeHtml(lead.id)}" aria-label="Play ${escapeHtml(lead.title)}">
+        ${featBadge(lead)}
+        <img src="${escapeHtml(poster(lead))}" alt="${escapeHtml(lead.title)}">
+        <span class="ed-inner">
+          <span class="ed-kicker">COVER STORY · ${escapeHtml(lead.category)}</span>
+          <span class="ed-h">${escapeHtml(lead.title)}</span>
+          <span class="ed-p">${escapeHtml(lead.desc)}</span>
+        </span>
+      </button>${shareControl(lead)}
+    </div>
     <div class="ed-list" role="list">
       <div class="ed-list-head"><span>INDEX</span><span>${pad2(rest.length)} MORE</span></div>
       ${rest.map((i, n) => `
-        <button class="ed-row" role="listitem" data-open="${escapeHtml(i.id)}">
-          <span class="ed-num">${pad2(n + 2)}</span>
-          <img loading="lazy" src="${escapeHtml(media(i.thumb) || poster(i))}" alt="">
-          <span><span class="ed-h4">${escapeHtml(i.title)}</span><small>${escapeHtml(i.category)} · ${i.duration ? fmtTime(i.duration) : '—'}</small></span>
-        </button>`).join('')}
+        <div class="ed-row-shell" role="listitem">
+          <button class="ed-row" data-open="${escapeHtml(i.id)}">
+            <span class="ed-num">${pad2(n + 2)}</span>
+            <img loading="lazy" src="${escapeHtml(media(i.thumb) || poster(i))}" alt="">
+            <span><span class="ed-h4">${escapeHtml(i.title)}</span><small>${escapeHtml(i.category)} · ${i.duration ? fmtTime(i.duration) : '—'}</small></span>
+          </button>${shareControl(i)}
+        </div>`).join('')}
     </div>
   </div>`;
 }
@@ -261,38 +339,44 @@ function mosaicClass(n) {
 const buildMosaic = list => `
   <div class="l-mosaic">
     ${list.map((i, n) => `
-      <button class="mz ${mosaicClass(n)}" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
-        ${featBadge(i)}
-        <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)}">
-        <span class="mz-cap">${escapeHtml(i.title)}</span>
-      </button>`).join('')}
+      <div class="mz-shell ${mosaicClass(n)}">
+        <button class="mz" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
+          ${featBadge(i)}
+          <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)}">
+          <span class="mz-cap">${escapeHtml(i.title)}</span>
+        </button>${shareControl(i)}
+      </div>`).join('')}
   </div>`;
 
 const buildVerticalPosters = list => `
   <div class="l-vposters">
     ${list.map((i, n) => `
-      <button class="vp" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
-        <span class="vp-frame">
-          ${featBadge(i)}
-          <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)} — one-sheet">
-          <span class="vp-num">${pad2(n + 1)}</span>
-          <span class="vp-title">${escapeHtml(i.title)}</span>
-        </span>
-        <span class="vp-cat">${escapeHtml(i.category)} · ${i.duration ? fmtTime(i.duration) : '—'}</span>
-      </button>`).join('')}
+      <div class="vp-shell">
+        <button class="vp" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
+          <span class="vp-frame">
+            ${featBadge(i)}
+            <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)} — one-sheet">
+            <span class="vp-num">${pad2(n + 1)}</span>
+            <span class="vp-title">${escapeHtml(i.title)}</span>
+          </span>
+          <span class="vp-cat">${escapeHtml(i.category)} · ${i.duration ? fmtTime(i.duration) : '—'}</span>
+        </button>${shareControl(i)}
+      </div>`).join('')}
   </div>`;
 
 const buildHShowcase = list => `
   <div class="l-hshowcase">
     ${list.map((i, n) => `
-      <button class="hs" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
-        <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)}">
-        <span class="hs-inner">
-          <span class="hs-index">${pad2(n + 1)} · ${escapeHtml(i.category)}</span>
-          <span class="hs-title">${escapeHtml(i.title)}</span>
-          <span class="hs-meta"><span>${i.duration ? fmtTime(i.duration) + ' MIN' : 'VIDEO'}</span><span>2026</span></span>
-        </span>
-      </button>`).join('')}
+      <div class="hs-shell">
+        <button class="hs" data-open="${escapeHtml(i.id)}" aria-label="Play ${escapeHtml(i.title)}">
+          <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)}">
+          <span class="hs-inner">
+            <span class="hs-index">${pad2(n + 1)} · ${escapeHtml(i.category)}</span>
+            <span class="hs-title">${escapeHtml(i.title)}</span>
+            <span class="hs-meta"><span>${i.duration ? fmtTime(i.duration) + ' MIN' : mediaKind(i).toUpperCase()}</span><span>2026</span></span>
+          </span>
+        </button>${shareControl(i)}
+      </div>`).join('')}
   </div>`;
 
 function buildGallery(list) {
@@ -304,6 +388,7 @@ function buildGallery(list) {
         <figure class="gal-item" data-gal="${n}">
           <img loading="lazy" src="${escapeHtml(poster(i))}" alt="${escapeHtml(i.title)}">
           <figcaption><span>${escapeHtml(i.title)}</span><small>${escapeHtml(i.category)}</small></figcaption>
+          ${shareControl(i)}
         </figure>`).join('')}
     </div>
     <div class="gal-nav">
@@ -333,7 +418,16 @@ function layoutGallery(track, index, count) {
 }
 
 function wireStage(stage, list) {
-  // card / poster clicks → player
+  // A unique share action is available on every card in every layout.
+  stage.addEventListener('click', e => {
+    const button = e.target.closest('[data-share]');
+    if (!button || !stage.contains(button)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const item = state.items.find(i => i.id === button.dataset.share);
+    if (item) copyItemLink(item);
+  }, true);
+  // card / poster clicks → the selected media
   $$('[data-open]', stage).forEach(el => el.addEventListener('click', e => { e.preventDefault(); openPlayer(el.dataset.open); }));
   // fullscreen slider
   const fs = $('.l-fullslider', stage);
@@ -348,6 +442,7 @@ function wireStage(stage, list) {
       $('[data-fs-desc]', fs).textContent = it.desc || '';
       $('.fs-btn', fs).dataset.open = it.id;
       const fileLink = $('[data-fs-file]', fs); if (fileLink) fileLink.href = media(it.path);
+      const shareLink = $('[data-fs-share]', fs); if (shareLink) shareLink.innerHTML = shareControl(it);
     };
     $$('[data-fs-nav]', fs).forEach(b => b.addEventListener('click', () => showFs(state.fsIndex + Number(b.dataset.fsNav))));
     fs.addEventListener('keydown', e => {
@@ -436,6 +531,11 @@ let idleTimer = null, lastFocus = null;
 
 function currentItem() { return state.currentList[state.playerIndex] || null; }
 function openPlayer(id) {
+  const selected = state.items.find(i => i.id === id);
+  if (selected && mediaKind(selected) !== 'video') {
+    window.location.assign(media(selected.path));
+    return;
+  }
   let idx = state.currentList.findIndex(i => i.id === id);
   if (idx === -1) { state.currentList = visibleItems(); idx = state.currentList.findIndex(i => i.id === id); }
   if (idx === -1) return;
@@ -453,6 +553,7 @@ function closePlayer() {
   pVideo.pause();
   pVideo.removeAttribute('src');
   pVideo.load();
+  updateMediaAddress(null);
   document.body.style.overflow = '';
   clearTimeout(idleTimer);
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -464,6 +565,8 @@ function loadPlayerItem(idx, autoplay) {
   $('#playerError').hidden = true;
   pVideo.src = media(it.path);
   pVideo.poster = media(it.big || it.thumb || '');
+  $('#pmDirect').href = media(it.path);
+  updateMediaAddress(it.id);
   pVideo.volume = Number(store.get('volume', 85)) / 100;
   pVideo.muted = store.get('muted', false);
   $('#pmVolume').value = String(Math.round(pVideo.volume * 100));
@@ -624,6 +727,7 @@ async function boot() {
 
   // player wiring
   $('#pmClose').addEventListener('click', closePlayer);
+  $('#pmShare').addEventListener('click', () => { const it = currentItem(); if (it) copyItemLink(it); });
   $('#pmToggle').addEventListener('click', togglePlay);
   $('#pmNext').addEventListener('click', () => stepPlayer(1));
   $('#pmPrev').addEventListener('click', () => stepPlayer(-1));
@@ -699,6 +803,20 @@ async function boot() {
       else if (e.key === '8') applyLayout('gallery');
     }
   });
+
+  // Public links use the catalogue's unique item ID and open that item directly.
+  const linkedMediaId = new URLSearchParams(window.location.search).get('media');
+  if (linkedMediaId) {
+    const linkedItem = state.items.find(i => i.id === linkedMediaId);
+    if (linkedItem) {
+      state.activeCategory = 'ALL';
+      renderChips();
+      applyLayout(state.layout, { animate: false });
+      openPlayer(linkedItem.id);
+    } else {
+      showBootNotice('Ten link do materiału nie jest już dostępny. / This media link is no longer available.');
+    }
+  }
 }
 
 boot();
