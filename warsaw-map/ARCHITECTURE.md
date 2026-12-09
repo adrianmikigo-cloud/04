@@ -57,6 +57,13 @@ Zasoby repozytorium używane przez aplikację:
 
 ---
 
+## 2a. Wejście z innych modułów (deep link)
+
+`boot()` czyta `?place=<id>` (lub `#<id>`), waliduje identyfikator przez
+`WM.store.byId()` i wywołuje `WM.ui.openLocation(id)` — ta sama ścieżka, której używa
+kliknięcie markera. Dzięki temu FIVE VOICES może linkować do konkretnego miejsca
+(`cinematic/` → `warsaw-map/?place=…`), a nie tylko do całej mapy.
+
 ## 3. Kontrakt danych
 
 `data/schema.json` jest jedynym źródłem prawdy o kształcie rekordów.

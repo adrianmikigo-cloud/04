@@ -14,10 +14,10 @@ import { getSituation, getStoryboard, getAtlasPlaces } from './engines/situation
 import { Reveal } from './engines/reveal-engine.js?v=1';
 import { SfxEngine, resolveCue } from './engines/sfx-engine.js?v=1';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
-import { normalizeCatalog, pickPlate, variantOf, plateCaption, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=1';
+import { normalizeCatalog, pickPlate, variantOf, plateCaption, MATCH_LABEL, BRIDGE_SOURCE, BRIDGE_HREF, BRIDGE_NOTE } from './engines/bridge-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -39,7 +39,13 @@ const scoreTicker = setInterval(() => score.tick(), 90);
 let lastSceneKey = '';
 let lastTension = null;
 let lastSfxOn = null;
-const bridgeState = { plates: null, plate: null, variant: 'historical', loading: false };
+const bridgeState = { plates: null, plate: null, matched: 'none', variant: 'historical', loading: false, placeId: '' };
+const PRECISION_LABEL = { exact: 'dokładne', approx: 'rejon', fiction: 'fikcja' };
+function cityAnchor(place) {
+  if (!place?.map?.id) return '';
+  return `<span>W atlasie miasta</span> <b>${place.map.label}</b> <small>${PRECISION_LABEL[place.map.precision] || place.map.precision}</small>`
+    + `<a href="../warsaw-map/?place=${encodeURIComponent(place.map.id)}" target="_blank" rel="noopener">Otwórz w WARSAW MAP ↗</a>`;
+}
 
 const sfxEnabled = () => engine.state.preferences.sfx !== false;
 const musicEnabled = () => engine.state.preferences.music !== false;
@@ -76,7 +82,10 @@ function renderBridge() {
   el.bridgeSection.hidden = !plate;
   if (!plate) return;
   const variant = variantOf(plate, bridgeState.variant) || plate.variants[0];
-  el.bridgeCopy.textContent = [plateCaption(plate), plate.place].filter(Boolean).join(' · ');
+  const place = getAtlasPlaces(world, engine.state).find(item => item.id === bridgeState.placeId);
+  const match = MATCH_LABEL[bridgeState.matched] || '';
+  const where = bridgeState.matched === 'district' && place ? ` · ${place.name}` : '';
+  el.bridgeCopy.textContent = [match ? `${match}${where}` : '', plateCaption(plate)].filter(Boolean).join(' · ');
   el.bridgeBefore.src = media.asset(plate.source);
   el.bridgeBefore.alt = `Zdjęcie archiwalne: ${plate.title}`;
   el.bridgeAfter.src = media.asset(variant.file);
@@ -96,7 +105,7 @@ function renderBridge() {
 }
 async function loadBridge() {
   if (bridgeState.loading) return;
-  if (bridgeState.plates) { renderBridge(); return; }
+  if (bridgeState.plates) { syncBridge(); return; }
   if (typeof fetch !== 'function') { bridgeState.plates = []; return; }
   bridgeState.loading = true;
   try {
@@ -104,13 +113,24 @@ async function loadBridge() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = normalizeCatalog(await response.json());
     bridgeState.plates = data.plates;
-    bridgeState.plate = pickPlate(data.plates, world.atlas?.city || 'warsaw');
-    bridgeState.variant = bridgeState.plate?.variants[0]?.key || 'historical';
+    bridgeState.variant = 'historical';
   } catch {
     bridgeState.plates = [];
     bridgeState.plate = null;
   }
   bridgeState.loading = false;
+  syncBridge();
+}
+// The bridge follows the place the player is looking at in the atlas: a plate
+// for that district wins, otherwise the city archive, otherwise the general one.
+function syncBridge() {
+  const place = getAtlasPlaces(world, engine.state).find(item => item.id === bridgeState.placeId)
+    || getAtlasPlaces(world, engine.state).find(item => item.active)
+    || null;
+  const picked = pickPlate(bridgeState.plates || [], { city: world.atlas?.city || 'warsaw', district: place?.districtKey || '' });
+  bridgeState.plate = picked.plate;
+  bridgeState.matched = picked.matched;
+  if (picked.plate && !picked.plate.variants.some(item => item.key === bridgeState.variant)) bridgeState.variant = picked.plate.variants[0].key;
   renderBridge();
 }
 const audioEngine = new AudioEngine(el.narrationAudio);
@@ -215,17 +235,22 @@ function showFrame(frame) {
   el.atlasFrameMeta.textContent = `${frame.meta || ''}`;
   el.atlasFrameTitle.textContent = frame.title;
   el.atlasFrameText.textContent = frame.text || '';
+  const anchor = cityAnchor(frame.mapPlace);
+  el.atlasFrameCity.hidden = !anchor;
+  el.atlasFrameCity.innerHTML = anchor;
 }
 function selectPlace(id) {
   const places = getAtlasPlaces(world, engine.state);
   const place = places.find(item => item.id === id);
   if (!place) return;
   atlasSelected = id;
+  bridgeState.placeId = place.id;
   const mission = world.missions[place.missionId];
   const sceneIndex = mission.scenes.findIndex(scene => scene.id === place.sceneId);
   const scene = mission.scenes[sceneIndex];
   const state = place.locked ? 'zablokowane' : place.visited ? 'odwiedzone' : 'jeszcze przed tobą';
-  showFrame({ title: scene?.title || place.sub, text: place.locked ? 'To miejsce otworzy się po wybraniu tropu, który do niego prowadzi.' : (scene?.text || place.note), image: place.locked ? '' : place.image, missionTitle: mission.title, meta: `MIEJSCE ${String(places.indexOf(place) + 1).padStart(2, '0')} · ${place.name.toLocaleUpperCase('pl')} · ${state.toLocaleUpperCase('pl')}` });
+  showFrame({ mapPlace: place, title: scene?.title || place.sub, text: place.locked ? 'To miejsce otworzy się po wybraniu tropu, który do niego prowadzi.' : (scene?.text || place.note), image: place.locked ? '' : place.image, missionTitle: mission.title, meta: `MIEJSCE ${String(places.indexOf(place) + 1).padStart(2, '0')} · ${place.name.toLocaleUpperCase('pl')} · ${state.toLocaleUpperCase('pl')}` });
+  if (bridgeState.plates) syncBridge();
 }
 function renderAtlas() {
   const mission = getMission(world, engine.state), scene = getScene(world, engine.state);
@@ -250,12 +275,12 @@ function renderAtlas() {
     pin.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } };
     return pin;
   }));
-  el.atlasNow.innerHTML = `<small>Teraz na ekranie</small><b>${situation.placeLabel}</b><p>${current?.note || mission.description}</p>`;
+  el.atlasNow.innerHTML = `<small>Teraz na ekranie</small><b>${situation.placeLabel}</b><p>${current?.note || mission.description}</p>${cityAnchor(current) ? `<p class="atlas-real">${cityAnchor(current)}</p>` : ''}`;
   el.atlasPlaces.replaceChildren(...places.map(place => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `atlas-place${place.active ? ' is-current' : ''}${place.visited ? ' is-visited' : ''}${place.locked ? ' is-locked' : ''}`;
-    button.disabled = Boolean(place.locked);
+    if (place.locked) button.title = 'Miejsce otworzy się po wybraniu tropu, który do niego prowadzi.';
     button.innerHTML = `<span class="atlas-place-dot" aria-hidden="true">${place.active ? '⌖' : place.visited ? '✓' : '○'}</span><span class="atlas-place-copy"><b>${place.name}</b><small>${place.sub}${place.locked ? ' · zablokowane' : place.visited ? ' · odwiedzone' : ''}</small></span>`;
     button.onclick = () => selectPlace(place.id);
     return button;

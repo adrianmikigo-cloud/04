@@ -105,6 +105,18 @@ try {
   click(document.querySelectorAll('.atlas-place')[2]);
   check('clicking a place swaps the frame card', text('atlasFrameMeta').includes('MIEJSCE'), text('atlasFrameMeta'));
 
+  // ── the two maps are connected ────────────────────────────────────────────
+  const sceneAnchor = document.querySelector('#atlasNow .atlas-real a');
+  check('the atlas links the scene to the real city map', Boolean(sceneAnchor) && sceneAnchor.getAttribute('href').includes('warsaw-map/?place=metro-centrum'), sceneAnchor ? sceneAnchor.getAttribute('href') : 'no link');
+  check('the city link opens in a new tab', sceneAnchor.getAttribute('target') === '_blank');
+  check('the city anchor states its precision', text('atlasNow').includes('rejon'), text('atlasNow').slice(-60));
+  check('the city link is labelled as an anchor, not the scene', text('atlasNow').includes('W atlasie miasta'));
+
+  click(document.querySelectorAll('.atlas-place')[3]); // Zajezdnia
+  const placeAnchor = document.querySelector('#atlasFrameCity a');
+  check('choosing a place follows it into the city map', Boolean(placeAnchor) && placeAnchor.getAttribute('href').includes('place=zajezdnia'), placeAnchor ? placeAnchor.getAttribute('href') : 'no link');
+  check('a fiction anchor is marked as fiction', text('atlasFrameCity').includes('fikcja'), text('atlasFrameCity'));
+
   // ── drawers stay exclusive ────────────────────────────────────────────────
   click(document.getElementById('openMission'));
   check('opening the journal closes the atlas', atlas.hidden === true);
@@ -141,6 +153,7 @@ try {
   check('the bridge offers three variants', nodes('bridgeModes') === 3, String(nodes('bridgeModes')));
   check('the caption names the city and the year', text('bridgeCopy').includes('Warszawa') && text('bridgeCopy').includes('1945'), text('bridgeCopy'));
   check('the panel repeats the honest note', text('bridgeNote').includes('hipotezy'), text('bridgeNote').slice(0, 40));
+  check('the bridge names its source honestly', text('bridgeCopy').includes('archiwum miasta'), text('bridgeCopy'));
 
   const slider = document.getElementById('bridgeSlider');
   slider.value = '25';
