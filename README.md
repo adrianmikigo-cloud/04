@@ -519,7 +519,11 @@ The rules live in [`PROJECTS.md`](PROJECTS.md): the **brand** is short and upper
 like `FLOW` and `CITY REBORN`), the **work title** stays Polish (*Ulica Pięciu Głosów*), and the
 **folder** `cinematic/` is a stable URL contract. Engines are separate modules
 (`js/engines/*-engine.js`) so new multimedia layers — FMV beats, a dynamic score, a run trailer —
-are added without touching the UI wiring. Project doc: [`cinematic/README.md`](cinematic/README.md).
+are added without touching the UI wiring. On screen the game describes itself: a **situation strip**
+(place, hour, phase of the night, tension, evidence, objectives) reacts to every scene, an **atlas**
+menu maps the six places of the season with a storyboard of the current mission's frames, and the
+narration enters **word by word** without cutting the line in half or fighting the auto-advance.
+Project doc: [`cinematic/README.md`](cinematic/README.md).
 
 ### CITY REBORN — rebuilding war-damaged cities
 

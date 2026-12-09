@@ -12,6 +12,8 @@ import { canDeduce, getFoundEvidence } from '../cinematic/js/engines/evidence-en
 import { resolveDialogue } from '../cinematic/js/engines/dialogue-engine.js';
 import { canChoose } from '../cinematic/js/engines/choice-engine.js';
 import { AudioEngine } from '../cinematic/js/engines/audio-engine.js';
+import { getSituation, getStoryboard, getAtlasPlaces, phaseFor, parseLocation, titleCase, tensionFor, PHASES } from '../cinematic/js/engines/situation-engine.js';
+import { Reveal, planReveal, tokenize, REVEAL } from '../cinematic/js/engines/reveal-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
 test('all referenced scene, portrait, and audio assets exist', () => {
@@ -144,4 +146,148 @@ test('project identity: FIVE VOICES, stable URL, registered in PROJECTS.md', () 
   assert.match(registry, /\|\s*\*\*FIVE VOICES\*\*\s*\|\s*\*Ulica Pięciu Głosów\*\s*\|\s*`cinematic\/`/, 'FIVE VOICES missing from the project registry');
   const folders = [...registry.matchAll(/\|\s*`([a-z0-9_-]+)\/`\s*\|/g)].map(m => m[1]);
   for (const folder of folders) assert.ok(fs.existsSync(folder), `registry points at a missing folder: ${folder}`);
+});
+
+// ── Situation strip, atlas and text reveal ─────────────────────────────────
+
+test('every scene reports a coherent situation: place, clock, phase, tension, counts', () => {
+  for (const [missionId, mission] of Object.entries(world.missions)) {
+    for (let sceneIndex = 0; sceneIndex < mission.scenes.length; sceneIndex += 1) {
+      const state = { ...createInitialState(), missionId, sceneIndex };
+      const scene = mission.scenes[sceneIndex];
+      const situation = getSituation(world, state, mission, scene);
+      assert.ok(situation, `${missionId}/${scene.id}: no situation`);
+      assert.ok(situation.placeLabel.length > 0, `${scene.id}: empty place`);
+      assert.ok([PHASES.night.id, PHASES.predawn.id, PHASES.day.id, PHASES.dusk.id].includes(situation.phase.id));
+      assert.ok(situation.tension.level >= 1 && situation.tension.level <= 5, `${scene.id}: tension out of range`);
+      assert.equal(situation.tension.label, situation.tension.level >= 1 ? situation.tension.label : '');
+      assert.equal(situation.beat, `${String(sceneIndex + 1).padStart(2, '0')} / ${String(mission.scenes.length).padStart(2, '0')}`);
+      assert.equal(situation.evidence.total, world.evidence.length);
+      assert.ok(situation.objectives.total >= 1);
+      assert.equal(situation.objectives.done, 0);
+      assert.equal(situation.time, (scene.location || mission.location).match(/\d{2}:\d{2}/)?.[0] || '');
+    }
+  }
+});
+
+test('clock parsing, phase windows and tension steps follow the story', () => {
+  assert.deepEqual(parseLocation('ŚRÓDMIEŚCIE · 01:17'), { place: 'ŚRÓDMIEŚCIE', time: '01:17' });
+  assert.deepEqual(parseLocation('CZYTELNIA · CHWILĘ PÓŹNIEJ'), { place: 'CZYTELNIA', time: '' });
+  assert.equal(titleCase('ŚRÓDMIEŚCIE'), 'Śródmieście');
+  assert.equal(phaseFor('01:17').id, 'night');
+  assert.equal(phaseFor('03:24').id, 'night');
+  assert.equal(phaseFor('04:51').id, 'predawn');
+  assert.equal(phaseFor('12:00').id, 'day');
+  assert.equal(phaseFor('19:40').id, 'dusk');
+  assert.equal(phaseFor('').id, 'night');
+  const state = createInitialState();
+  const prologue = world.missions.prologue;
+  assert.equal(tensionFor(world, state, prologue.scenes[0]).level, 1);
+  assert.equal(tensionFor(world, state, prologue.scenes[2]).level, 2, 'a decision raises the tension by one step');
+  assert.equal(tensionFor(world, { ...state, missionId: 'dawn' }, world.missions.dawn.scenes[1]).level, 5);
+});
+
+test('the storyboard marks the frame on screen, remembered frames and frames ahead', () => {
+  const state = { ...createInitialState(), missionId: 'archive', sceneIndex: 1 };
+  const frames = getStoryboard(world.missions.archive, state);
+  assert.equal(frames.length, world.missions.archive.scenes.length);
+  assert.equal(frames.filter(frame => frame.active).length, 1);
+  assert.equal(frames[1].active, true);
+  assert.deepEqual(frames.map(frame => frame.visited), [true, true]);
+  const later = getStoryboard(world.missions.archive, { ...state, sceneIndex: 0 });
+  assert.deepEqual(later.map(frame => frame.visited), [true, false]);
+});
+
+test('the atlas points at real scenes, opens the current place and locks what comes later', () => {
+  const state = createInitialState();
+  const places = getAtlasPlaces(world, state);
+  assert.equal(places.length, world.atlas.places.length);
+  for (const missionId of world.missionOrder) assert.ok(places.some(place => place.missionId === missionId), `no atlas place for ${missionId}`);
+  const current = places.find(place => place.active);
+  assert.equal(current.missionId, 'prologue');
+  assert.equal(current.id, 'srodmiescie');
+  assert.equal(places.find(place => place.id === 'tunel').locked, true, 'a place from an unreached act is locked');
+  const later = { ...state, missionId: 'archive', sceneIndex: 0, completedMissions: ['prologue'] };
+  assert.equal(getAtlasPlaces(world, later).find(place => place.id === 'srodmiescie').visited, true);
+});
+
+test('reveal planning keeps every line inside its time budget', () => {
+  assert.deepEqual(tokenize('  Dwie   drogi, jedna mapa. '), ['Dwie', 'drogi,', 'jedna', 'mapa.']);
+  const short = planReveal(3);
+  const long = planReveal(120);
+  assert.ok(short.stagger <= REVEAL.maxStagger && short.stagger >= REVEAL.minStagger);
+  assert.ok(long.stagger >= REVEAL.minStagger && long.stagger <= REVEAL.maxStagger);
+  assert.ok(long.durationMs <= REVEAL.maxMs + 1, `long line takes ${long.durationMs}ms`);
+  assert.ok(short.durationMs <= long.durationMs);
+  assert.equal(planReveal(0).durationMs, 0);
+  assert.equal(planReveal(1).durationMs, REVEAL.tailMs);
+});
+
+function fakeClassList() {
+  const set = new Set();
+  return { add: value => set.add(value), remove: value => set.delete(value), contains: value => set.has(value) };
+}
+function fakeElement() {
+  const doc = {
+    createDocumentFragment: () => ({ children: [], append(...nodes) { this.children.push(...nodes); } }),
+    createElement: () => ({ className: '', style: { setProperty() {} }, classList: fakeClassList(), textContent: '' }),
+    createTextNode: text => ({ textContent: text }),
+  };
+  const el = {
+    ownerDocument: doc, classList: fakeClassList(), style: { props: {}, setProperty(key, value) { this.props[key] = value; } },
+    textContent: '', words: [], append(fragment) { this.words = fragment.children.filter(node => node.className === 'word'); },
+  };
+  return el;
+}
+
+test('reveal types the line in words, can be skipped, and finishes exactly once', async () => {
+  const el = fakeElement();
+  const timers = { queue: [], set(fn, ms) { this.queue.push({ fn, ms }); return this.queue.length; }, clear() {} };
+  const reveal = new Reveal({ timers });
+  const done = reveal.play(el, 'Miasto pamięta każdą ulicę.');
+  assert.equal(reveal.isTyping, true);
+  assert.equal(el.classList.contains('is-revealing'), true);
+  assert.equal(el.words.length, 4);
+  assert.equal(timers.queue[0].ms, planReveal(4).durationMs);
+
+  reveal.finish();
+  assert.equal(await done, 4);
+  assert.equal(reveal.isTyping, false);
+  assert.equal(el.classList.contains('is-complete'), true);
+  assert.equal(el.classList.contains('is-revealing'), false);
+  reveal.finish();
+  assert.equal(await done, 4, 'second skip must not resolve twice');
+
+  const el2 = fakeElement();
+  const timers2 = { fn: null, set(fn) { this.fn = fn; return 1; }, clear() {} };
+  const reveal2 = new Reveal({ timers: timers2 });
+  const done2 = reveal2.play(el2, 'Dwie drogi.');
+  timers2.fn();
+  assert.equal(await done2, 2, 'the timer alone completes the line');
+  assert.equal(reveal2.isTyping, false);
+});
+
+test('reduced motion shows the whole line immediately and never animates', async () => {
+  const el = fakeElement();
+  const reveal = new Reveal({ reducedMotion: () => true });
+  const done = await reveal.play(el, 'Ulica Pięciu Głosów');
+  assert.equal(done, 3);
+  assert.equal(reveal.isTyping, false);
+  assert.equal(el.textContent, 'Ulica Pięciu Głosów');
+  assert.equal(el.classList.contains('is-revealing'), false);
+});
+
+test('the new menus are wired: situation strip, atlas drawer and reveal hooks exist', () => {
+  const html = fs.readFileSync('cinematic/index.html', 'utf8');
+  const app = fs.readFileSync('cinematic/js/app.js', 'utf8');
+  const css = fs.readFileSync('cinematic/cinematic.css', 'utf8');
+  const ids = ['situationStrip', 'sitPlace', 'sitPlaceValue', 'sitTime', 'sitTimeValue', 'sitPhase', 'sitPhaseIcon', 'sitPhaseValue', 'sitTension', 'sitTensionBars', 'sitTensionValue', 'sitEvidence', 'sitEvidenceValue', 'sitObjectives', 'sitObjectivesValue', 'openAtlas', 'atlasDrawer', 'atlasPins', 'atlasNow', 'atlasPlaces', 'storyboard', 'atlasFrame', 'atlasFrameImage', 'atlasFrameMeta', 'atlasFrameTitle', 'atlasFrameText'];
+  for (const id of ids) {
+    assert.match(html, new RegExp(`id="${id}"`), `${id} missing from the markup`);
+    assert.match(app, new RegExp(`'${id}'`), `${id} missing from the element registry`);
+  }
+  assert.match(app, /openAtlas\.onclick/);
+  assert.match(app, /revealStory\.play/);
+  assert.match(app, /revealStory\.isTyping/);
+  for (const rule of ['.situation {', '.sit-chip {', '.atlas-map {', '.atlas-pin {', '.board-frame {', 'word-in']) assert.ok(css.includes(rule), `missing style ${rule}`);
 });

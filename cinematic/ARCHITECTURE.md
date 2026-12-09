@@ -16,7 +16,15 @@ Independent static experience served at `/04/cinematic/`. Existing `/book/`, `/b
 - `js/engines/state-engine.js` — versioned state shape and objective progress helpers.
 - `js/engines/save-engine.js` — local save/load, validation, and migration from the previous standalone game save key.
 - `js/engines/audio-engine.js` — opt-in browser narration playback.
+- `js/engines/situation-engine.js` — derives the "right now" layer from state: place and clock parsed from the scene location, phase of the night, tension step, evidence and objective counters, the mission storyboard, and the atlas places with visited/locked flags. Pure functions, no DOM.
+- `js/engines/reveal-engine.js` — staggered word entrance for narration and dialogue. Words sit in the DOM from the first frame (CSS animates opacity), so screen readers receive the whole line, layout never reflows, and a skip is one class switch instead of per-character timers. `planReveal()` caps every line to ~1.65 s.
 - `js/app.js` — UI wiring only; delegates state changes to the engines.
+
+## Interface layers
+
+- **Situation strip** (`#situationStrip`, inside the narrative card) — six chips that always describe the scene on screen: place, hour, phase of the night (☾/◐/☀/◑), tension (1–5), evidence found, objectives done. Place and hour open the atlas; tension and objectives open the journal; evidence opens the evidence board. Values come from `getSituation()`, never from hard-coded UI strings.
+- **Atlas drawer** (`#atlasDrawer`, key `A`) — a stylised SVG map of the six places of the season (`world.atlas`), with the current place highlighted, visited places ticked and places from unreached acts locked; a storyboard of the current mission's frames (active / remembered / ahead) and a frame card that shows the keyframe with its scene text. Selecting a place or a frame never mutates story state — the atlas is a viewer, not a shortcut.
+- **Text reveal** — narration and dialogue play word by word; the first ✕ press on *Dalej* (or a click on the text) completes the line, the next press advances. Auto-advance starts only after the line is fully visible, so timing never cuts a sentence in half.
 
 ## State shape
 
@@ -28,4 +36,4 @@ Independent static experience served at `/04/cinematic/`. Existing `/book/`, `/b
 
 ## Adding content
 
-Add mission objects and scenes to `world.missions` in `js/data.js`. Scene image paths are relative to `assets/img-webp/`; narration filenames resolve inside `book02/audio/`. Run `npm`-free validation with `node --test tests/cinematic.test.mjs` and `node --check` on the modules. Keep new media in the shared asset folders, not inside a duplicate cinematic media tree.
+Add mission objects and scenes to `world.missions` in `js/data.js`. Scene image paths are relative to `assets/img-webp/`; narration filenames resolve inside `book02/audio/`. Run `npm`-free validation with `node --test tests/cinematic.test.mjs` (story graph, situation layer, reveal engine) and `node tests/cinematic-ui.mjs` (boots the real `app.js` in jsdom and walks the strip, the atlas and the reveal), plus `node --check` on the modules. Atlas places must point at a real mission and scene — `validateWorld()` fails the build otherwise. Keep new media in the shared asset folders, not inside a duplicate cinematic media tree.

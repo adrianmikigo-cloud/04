@@ -11,3 +11,88 @@
 
 /* Handwritten, unboxed narration */
 .narrative{border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:24px 34px 20px}.narrative>p{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:clamp(29px,2.8vw,40px);font-weight:500;line-height:1.14;text-shadow:0 2px 14px #000,0 1px 3px #000}.dialogue>p{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:clamp(32px,3.2vw,44px);line-height:1.08;text-shadow:0 2px 12px #000}.dialogue{border-top:0;padding-top:6px}
+
+/* ── Situation strip ──────────────────────────────────────────────────────────
+   Six small chips that describe the scene currently on screen: place, hour,
+   phase of night, tension, evidence and objectives. Everything comes from the
+   story state (situation-engine.js), so the strip can never drift from the text. */
+.situation { display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px }
+.sit-chip { display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border:1px solid rgba(232,173,96,.22);border-radius:999px;background:rgba(8,11,16,.45);color:#e8e1d1c4;font:400 9px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;transition:border-color .25s ease,color .25s ease,background .25s ease,transform .25s ease }
+button.sit-chip { cursor:pointer }
+button.sit-chip:hover { border-color:var(--accent);background:rgba(232,173,96,.13);color:var(--paper);transform:translateY(-1px) }
+button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2px }
+.sit-icon { font-size:11px;line-height:1;color:var(--accent) }
+.sit-chip.is-quiet { border-style:dashed;opacity:.85 }
+.sit-chip.is-hot { border-color:rgba(232,173,96,.62);color:var(--paper) }
+.sit-bars { display:inline-flex;align-items:flex-end;gap:2px;height:9px }
+.sit-bars i { width:4px;height:3px;border-radius:1px;background:rgba(232,173,96,.26);transition:height .3s ease,background .3s ease }
+.sit-bars i.is-on { height:8px;background:var(--accent) }
+
+/* ── Text reveal ─────────────────────────────────────────────────────────────
+   Words are in the DOM from the first frame (opacity only), so screen readers
+   get the whole line at once and the layout never reflows while the line plays. */
+.narrative>p .word,.dialogue>p .word { display:inline-block }
+.narrative>p.is-revealing .word,.dialogue>p.is-revealing .word { opacity:0;animation:word-in .42s cubic-bezier(.22,.72,.3,1) forwards;animation-delay:calc(var(--i) * var(--reveal-step,20ms)) }
+.narrative>p.is-complete .word,.dialogue>p.is-complete .word { opacity:1;animation:none;transform:none }
+@keyframes word-in { from { opacity:0;transform:translateY(6px) } to { opacity:1;transform:none } }
+.reduced-motion .narrative>p .word,.reduced-motion .dialogue>p .word { animation:none!important;opacity:1!important;transform:none!important }
+
+/* ── Atlas drawer: the city, the places and the frames of the current mission ── */
+.atlas-drawer .drawer-scroll { padding-top:6px }
+.atlas-board { position:relative;overflow:hidden;border:1px solid rgba(232,173,96,.22);border-radius:14px;background:radial-gradient(120% 120% at 18% 0%,rgba(232,173,96,.12),rgba(8,11,16,.55)) }
+.atlas-map { display:block;width:100%;height:auto }
+.atlas-river { fill:none;stroke:rgba(126,168,196,.42);stroke-width:16;stroke-linecap:round }
+.atlas-road { fill:none;stroke:rgba(242,237,223,.16);stroke-width:1.3;stroke-dasharray:4 5 }
+.atlas-river-label { fill:rgba(126,168,196,.62);font:400 9px var(--mono);letter-spacing:.32em }
+.atlas-pin { cursor:pointer }
+.atlas-pin circle { fill:rgba(8,11,16,.78);stroke:rgba(242,237,223,.42);stroke-width:1.4;transition:fill .25s ease,stroke .25s ease }
+.atlas-pin text { fill:#f2eddfa8;font:400 7px var(--mono);letter-spacing:.12em;text-transform:uppercase;pointer-events:none;stroke:rgba(8,11,16,.9);stroke-width:2.6px;paint-order:stroke }
+.atlas-pin.is-visited circle { stroke:var(--accent) }
+.atlas-pin.is-active circle { fill:var(--accent);stroke:var(--paper) }
+.atlas-pin.is-active text { fill:var(--paper) }
+.atlas-pin.is-locked { opacity:.42 }
+.atlas-pin:hover circle { stroke:var(--paper);fill:rgba(232,173,96,.35) }
+.atlas-pin:focus { outline:none }
+.atlas-pin:focus-visible circle { stroke:var(--paper);stroke-width:2.4 }
+.atlas-legend { margin:0;padding:8px 12px 10px;border-top:1px solid rgba(242,237,223,.08);color:#c2c0b7a8;font:400 7px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase }
+.atlas-legend b { color:var(--accent);font-weight:400;margin:0 3px 0 8px }
+.atlas-legend b:first-child { margin-left:0 }
+.atlas-now { margin:14px 0 4px;padding:12px 14px;border:1px solid rgba(232,173,96,.24);border-left:2px solid var(--accent);border-radius:10px;background:rgba(232,173,96,.06) }
+.atlas-now small { display:block;color:var(--accent);font:400 7px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase }
+.atlas-now b { display:block;margin:6px 0 3px;color:var(--paper);font:400 17px/1.2 var(--serif) }
+.atlas-now p { margin:0;color:#e0dccfd0;font:400 12px/1.55 var(--sans) }
+.atlas-places { display:flex;flex-direction:column;gap:6px }
+.atlas-place { display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid rgba(242,237,223,.12);border-radius:9px;background:rgba(8,11,16,.35);color:inherit;text-align:left;cursor:pointer;transition:border-color .25s,background .25s }
+.atlas-place:hover,.atlas-place.is-current { border-color:rgba(232,173,96,.5);background:rgba(232,173,96,.08) }
+.atlas-place:focus-visible { outline:1px solid var(--accent);outline-offset:2px }
+.atlas-place.is-locked { opacity:.5;cursor:not-allowed }
+.atlas-place-dot { flex:0 0 auto;display:grid;place-items:center;width:18px;height:18px;border:1px solid rgba(232,173,96,.45);border-radius:50%;color:var(--accent);font:400 8px var(--mono) }
+.atlas-place.is-visited .atlas-place-dot { background:rgba(232,173,96,.18) }
+.atlas-place-copy { display:flex;flex-direction:column;gap:2px;min-width:0 }
+.atlas-place-copy b { color:var(--paper);font:400 12px/1.2 var(--sans) }
+.atlas-place-copy small { color:#c2c0b7a8;font:400 8px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase }
+.storyboard { display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px }
+.board-frame { position:relative;aspect-ratio:16/10;padding:0;border:1px solid rgba(242,237,223,.16);border-radius:8px;background:#0b0f15 center/cover no-repeat;cursor:pointer;overflow:hidden;transition:border-color .25s,transform .25s }
+.board-frame:hover { border-color:rgba(232,173,96,.6);transform:translateY(-1px) }
+.board-frame:focus-visible { outline:1px solid var(--accent);outline-offset:2px }
+.board-frame.is-active { border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent) }
+.board-frame.is-ahead { opacity:.4 }
+.board-frame span { position:absolute;left:5px;bottom:4px;color:#fff;font:400 7px var(--mono);letter-spacing:.1em;text-shadow:0 1px 5px #000 }
+.board-frame b { position:absolute;right:4px;top:3px;color:var(--accent);font:400 8px var(--mono);text-shadow:0 1px 5px #000 }
+.atlas-frame { margin:14px 0 0;overflow:hidden;border:1px solid rgba(232,173,96,.28);border-radius:12px;background:rgba(8,11,16,.55) }
+.atlas-frame img { display:block;width:100%;aspect-ratio:16/9;object-fit:cover }
+.atlas-frame figcaption { padding:12px 14px 14px }
+.atlas-frame .eyebrow { margin:0 0 6px }
+.atlas-frame h4 { margin:0 0 5px;color:var(--paper);font:400 18px/1.2 var(--serif) }
+.atlas-frame p:last-child { margin:0;color:#e0dccfd0;font:400 12px/1.55 var(--sans) }
+
+@media(max-width:640px) {
+  .situation { gap:4px;margin-bottom:9px }
+  .sit-chip { padding:4px 8px 4px 7px;font-size:8px;letter-spacing:.05em }
+  .sit-chip.is-quiet #sitPhaseValue { display:none }
+  .storyboard { grid-template-columns:repeat(auto-fill,minmax(66px,1fr)) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .narrative>p .word,.dialogue>p .word { animation:none!important;opacity:1!important;transform:none!important }
+  .sit-bars i,.sit-chip { transition:none }
+}
