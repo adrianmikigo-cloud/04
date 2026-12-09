@@ -3,8 +3,8 @@
 > Mapa jest fundamentem: jedna baza miejsc zasila film, grę, książkę i portfolio.
 > Ten dokument opisuje, jak jest to zbudowane i jak to rozwijać.
 
-**Wersja:** 1.0 · **Zakres wdrożony:** Faza 1 (mapa + miejsca) + częściowo Faza 2/5
-(karty, galeria kadrów, CINEMATIC TOUR).
+**Wersja:** 1.1 · **Zakres wdrożony:** Faza 1 (mapa + miejsca), Faza 2 (karty + centrum
+multimediów) i Faza 5 w zakresie trasy (CINEMATIC TOUR).
 
 ---
 
@@ -170,6 +170,34 @@ Wybór układu i motywu jest zapisywany w `localStorage` (`warsaw-map.prefs.v1`)
 
 ---
 
+## 5a. Centrum multimediów
+
+`gallery.html` czyta `data/media.json`, który **nie jest redagowany ręcznie** — generuje go
+`tools/build_warsaw_media.py` z zasobów, które już istnieją w repo:
+
+| kategoria | źródło | plików |
+|---|---|---|
+| `photo` | zdjęcia miejsc (`assets/img-webp/locations`) | 18 |
+| `keyframes` | `assets/data/shots.json` | 112 |
+| `shots` | sceny z `project.json` (z mapowaniem na miejsca) | 37 |
+| `characters` | portrety v03 (`assets/media/characters`) | 5 |
+| `video` | `video-manifest.json` (plakaty + mp4) | 27 |
+| `trailer` | klipy `flow/*.mp4` | 13 |
+| `reconstruction` | `city-reborn/restored` (jawnie: rekonstrukcja AI) | 3 |
+| `logos` | `assets/media/logos` | 3 |
+
+Zasady:
+
+- **Brak duplikacji** — galeria wskazuje istniejące pliki; nowe miniatury powstają tylko
+  dla PNG/JPG (postacie, loga, rekonstrukcje) w `assets/thumbs/`.
+- **Linkowanie zwrotne** — elementy z `locationId` mają w lightboxie przycisk
+  „Otwórz miejsce na mapie”; karta miejsca ma link „Galeria” do `gallery.html#loc=<id>`.
+- **Osiem trybów** to różne sposoby czytania tego samego zbioru: masonry, siatka,
+  4 kolumny, 5 kolumn, taśma filmowa, suwak, magazyn edytorialny, portfolio filmowe.
+  Lightbox (pełny ekran) obsługuje zdjęcia i wideo, klawisze `←` `→` `Esc`.
+- **Kategorie puste są pomijane** — galeria nie pokazuje filtrów bez plików
+  (dlatego nie ma „Book illustrations”, bo `book/` nie ma obrazów).
+
 ## 6. Mapa
 
 - **Leaflet 1.9.4** vendored w `assets/vendor/leaflet/` — brak zależności od CDN w runtime.
@@ -204,7 +232,7 @@ Wybór układu i motywu jest zapisywany w `localStorage` (`warsaw-map.prefs.v1`)
 | Faza | Zakres | Status |
 |---|---|---|
 | 1 | interaktywna mapa, kategorie, wyszukiwarka, klastrowanie, kafelki + fallback | **gotowe** |
-| 2 | karty miejsc (historia, architektura, powiązania), prezentacja pełnoekranowa, galeria kadrów | **gotowe** (galeria: podgląd, pełny moduł w Fazie 8) |
+| 2 | karty miejsc, prezentacja pełnoekranowa, **centrum multimediów** (218 plików, 8 trybów) | **gotowe** |
 | 3 | system KEYFRAME / SHOT / ACTION powiązany z miejscami | struktura danych gotowa, UI w kolejnym etapie |
 | 4 | Google Flow: prompt, klip, status generowania | prompt istnieje w `PROMPTY.md §B5`; integracja UI nie ruszona |
 | 5 | trasy i CINEMATIC TOUR | **działa**: 3 trasy, przystanki, ruch kamery, auto-odtwarzanie |

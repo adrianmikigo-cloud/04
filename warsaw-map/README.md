@@ -18,7 +18,10 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 - **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
   przystanków, napisy zmieniają się automatycznie, można pauzować i ręcznie przechodzić.
 - **8 układów i 8 motywów** — przełączniki w pasku górnym, zapamiętywane w przeglądarce.
-- **Galeria kadrów** — pas z 14 kadrami produkcji, prowadzący do `keyframes/`.
+- **Centrum multimediów** (`gallery.html`) — **218 plików** w 8 kategoriach: zdjęcia Warszawy,
+  kadry, ujęcia, postacie, filmy, zwiastuny, loga i rekonstrukcje. Osiem trybów prezentacji
+  (masonry, siatka, 4 i 5 kolumn, taśma filmowa, suwak, magazyn edytorialny, portfolio filmowe),
+  lightbox ze zdjęciami i wideo, filtry, wyszukiwarka i linki „otwórz miejsce na mapie".
 
 ### Co jest celowo poza zakresem tej wersji
 
@@ -42,6 +45,9 @@ warsaw-map/
 ├─ data/districts.json     18 dzielnic
 ├─ data/routes.json        3 trasy
 ├─ data/schema.json        kontrakt danych (JSON Schema)
+├─ data/media.json         218 multimediów (generowany: tools/build_warsaw_media.py)
+├─ gallery.html            centrum multimediów (8 trybów prezentacji)
+├─ css/gallery.css         tryby prezentacji + lightbox
 └─ assets/vendor/leaflet/  Leaflet 1.9.4 (lokalnie)
 ```
 
@@ -56,6 +62,7 @@ Nie wymaga instalacji ani builda:
 ```bash
 python3 -m http.server 8080
 # otwórz http://localhost:8080/warsaw-map/
+# galeria: http://localhost:8080/warsaw-map/gallery.html
 ```
 
 (Można też otworzyć plik bezpośrednio, ale przeglądarki blokują wtedy `fetch` dla JSON —
@@ -72,7 +79,8 @@ to `https://adrianmikigo-cloud.github.io/04/warsaw-map/`.
 Kontrola przed publikacją:
 
 ```bash
-python3 tools/check_warsaw_map.py     # kontrakt danych, zasoby, 8×8 stylów
+python3 tools/build_warsaw_media.py   # indeks multimediów (po dodaniu plików)
+python3 tools/check_warsaw_map.py     # kontrakt danych, media, 8×8 stylów
 python3 tools/check_site.py           # spójność całej strony
 ```
 

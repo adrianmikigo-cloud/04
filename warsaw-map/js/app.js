@@ -173,6 +173,7 @@
       '<div class="detail-actions">' +
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
         '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
+        '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
       "</div>";
 
     detail.classList.add("is-open");
@@ -679,6 +680,9 @@
       d.innerHTML = '<div class="detail-empty"><div><div class="g">◈</div>' +
         "Wybierz miejsce na mapie lub na liście,<br>albo wyszukaj ulicę powyżej.</div></div>";
     }
+
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (hash.get("loc")) openLocation(hash.get("loc"), { focus: true });
 
     if (WM.store.errors.length) {
       toast("Ostrzeżenie danych: " + WM.store.errors.length + " — szczegóły w konsoli");

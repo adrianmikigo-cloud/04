@@ -112,6 +112,33 @@ def check_styles(report) -> None:
         report.error(f"JS oferuje układy bez CSS: {sorted(js_layouts - layouts)}")
 
 
+def check_media(report) -> None:
+    """Indeks multimediów generowany z repo — każdy plik musi istnieć."""
+    path = os.path.join(DATA, "media.json")
+    if not os.path.exists(path):
+        report.error("data/media.json — brak; uruchom tools/build_warsaw_media.py")
+        return
+    with open(path, encoding="utf-8") as fh:
+        media = json.load(fh)
+    ids = {l["id"] for l in load("locations.json")["locations"]}
+    items = media.get("items", [])
+    bad_src = [i["id"] for i in items
+               if i["type"] == "image" and not os.path.exists(os.path.join(APP, i["src"]))]
+    bad_thumb = [i["id"] for i in items
+                 if i.get("thumb") and not os.path.exists(os.path.join(APP, i["thumb"]))]
+    bad_loc = [i["id"] for i in items if i.get("locationId") and i["locationId"] not in ids]
+    bad_cat = [i["id"] for i in items if i["cat"] not in {c["id"] for c in media["categories"]}]
+    report.check("media.json pliki", len(items), sorted(set(bad_src + bad_thumb))[:4],
+                 "ścieżek bez pliku")
+    report.check("media.json miejsca", len([i for i in items if i.get("locationId")]), bad_loc[:4],
+                 "linków do nieistniejących miejsc")
+    report.check("media.json kategorie", len(media["categories"]), bad_cat[:4],
+                 "elementów poza kategoriami")
+    for needle in ["css/tokens.css", "css/gallery.css", "js/store.js", "js/gallery.js"]:
+        if not os.path.exists(os.path.join(APP, needle)):
+            report.error(f"galeria: brak pliku {needle}")
+
+
 def check_entry(report) -> None:
     index = os.path.join(APP, "index.html")
     if not os.path.exists(index):
@@ -149,6 +176,7 @@ def main() -> int:
     rep = Report()
     stats = check_data(rep)
     check_styles(rep)
+    check_media(rep)
     check_entry(rep)
 
     if args.json:
