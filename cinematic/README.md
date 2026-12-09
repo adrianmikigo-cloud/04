@@ -134,5 +134,6 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Graf przebiegu w galerii (misje + przebyte krawędzie) | gotowy |
 | Eksport / import zapisu (plik JSON) | gotowe |
 | Zwiastun przebiegu (sceny z `history`, bez renderu wideo) | gotowy |
+| Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
 | Dynamiczna muzyka / SFX | gotowe: tło per akt, stingle, dwuwarstwowa muzyka z miksem |
 | Trailer przebiegu, galeria zakończeń | brak |

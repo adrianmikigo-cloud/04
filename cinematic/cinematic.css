@@ -256,3 +256,27 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 @keyframes trailer-drift { from { transform:scale(1.09) } to { transform:scale(1.01) } }
 @media (prefers-reduced-motion: reduce) { .trailer-shot.is-changing { animation:none } }
 @media (max-width:720px) { .trailer-copy { bottom:clamp(120px,22vh,200px) } .trailer-actions { flex-wrap:wrap;justify-content:flex-end;gap:10px } }
+
+/* ── Kodeks: people, places, clues and deductions of this run ─────────────── */
+.codex-drawer { width:min(470px,94vw) }
+.codex-search { display:flex;align-items:center;gap:10px;margin:2px 0 12px;color:#cdc1aa8c;font:8px var(--mono);letter-spacing:.18em;text-transform:uppercase }
+.codex-search input { flex:1;padding:8px 10px;border:1px solid #efe3cf26;background:#0b0f16;color:var(--paper);font:11px var(--sans) }
+.codex-search input:focus-visible { outline:1px solid var(--accent);border-color:var(--accent) }
+.codex-list { display:grid;gap:9px }
+.codex-card { display:flex;gap:11px;padding:11px 12px;border:1px solid #efe3cf1c;background:#ffffff05 }
+.codex-card img { flex:0 0 auto;width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid rgba(232,173,96,.3) }
+.codex-card.is-place img { width:64px;height:44px;border-radius:5px }
+.codex-card.is-unknown { opacity:.62 }
+.codex-card.is-unknown img { filter:grayscale(1) brightness(.7) }
+.codex-card>div { min-width:0 }
+.codex-card b { display:block;color:var(--paper);font:500 15px var(--serif) }
+.codex-card small { display:block;margin-top:3px;color:#cbbfa68f;font:8px var(--mono);letter-spacing:.14em;text-transform:uppercase }
+.codex-card p { margin:7px 0 0;color:#e0d8c9c4;font:11px/1.5 var(--sans) }
+.codex-card .codex-links { display:flex;gap:12px;margin-top:8px }
+.codex-card .codex-links a { color:#cbbfa5a8;font:8px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(232,173,96,.32) }
+.codex-card .codex-links a:hover,.codex-card .codex-links a:focus-visible { color:var(--accent);border-bottom-color:var(--accent) }
+.codex-card .codex-trust { color:var(--accent) }
+.codex-empty { padding:16px 12px;border:1px dashed #efe3cf2e;color:#cbbfa694;font:11px/1.6 var(--sans) }
+.codex-drawer .drawer-tabs { margin-bottom:12px }
+.codex-drawer .drawer-tab { cursor:pointer }
+@media (max-width:720px) { .codex-card p { font-size:11px } }
