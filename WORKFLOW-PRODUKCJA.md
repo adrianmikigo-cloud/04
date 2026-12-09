@@ -202,6 +202,21 @@ Pakiety z PyPI: `numpy`, `scipy`, `moviepy`, `imageio-ffmpeg` (binarka ffmpeg be
   `--stats` pokazuje same liczby. Strona nie wymaga Pillow — działa na runnerze.
 - Nowa partia próbek: nagraj → dopisz opisy → `build_voice_lab.py` → commit (deploy sam opublikuje audio).
 
+**Generator głosu (S-36).** Jedno nagranie → wiele barw i ustawień bez ponownej syntezy.
+`tools/voice_engine.py` przetwarza plik łańcuchem: formanty (`asetrate` + `rubberband`) → EQ (ciepło 220 Hz,
+obecność 3,2 kHz, powietrze 9,5 kHz) → tempo → kompresja → pogłos → pasmo (telefon 300–3400 Hz, taśma) → `loudnorm`
+(−16 LUFS). Presety (V-01…V-16) leżą w jednym słowniku `PRESETS`; `--export` zapisuje
+`assets/audio/voice-lab/presets.json`, który czyta strona (krzywe pasma, karty presetów, przełącznik bazy).
+
+- Macierz z jednego pliku: `python3 tools/voice_engine.py matrix --source 01-narracja-neutralna.mp3 --presets narrator-low,trailer-score --gender male --register`
+  (warianty `NN-slug__preset.mp3` w voice-lab, wpisy dopisane do `index.json` z ustawieniami).
+- Podgląd barwy bez nagrywania: `python3 tools/voice_engine.py say "Ulica Pięciu Głosów" --preset antagonist-cold`
+  (syntetyczny trzon mowy przez ten sam łańcuch — pokazuje rejestr, nie zastępuje syntezy).
+- QC: `voice_engine.py presets` wypisuje rozstrzygnięte wartości (pitch/formant/tempo/…) po profilu bazy;
+  `build_voice_lab.py --check` pilnuje, żeby `presets.json` i `glos.html` odpowiadały silnikowi.
+- Uwaga: `rubberband` jest w buildzie ffmpeg z pakietu `imageio-ffmpeg`; przy braku filtr wraca do samego
+  EQ (skrypt wykrywa to i nie przerywa rendera).
+
 - `tools/synth_sfx.py` — syntetyczne SFX WAV (mono 22050 Hz) do `assets/audio/sfx/`: `rain`, `tram-bell`, `knocking`, `lamp-buzz`, `city-night` (proceduralnie numpy/scipy; jakosc podstawowa).
 - `tools/make_keyframe_film.py` — montaz MP4 z klatek (Ken Burns push/pull 24 fps, fade in/out) przez pipe do ffmpeg; opcjonalnie petla ambient (np. `book02/audio/*.mp3`, glosnosc regulowana) + lektor WAV z opoznieniem; miks AAC.
 - Demo: `assets/media/films/keyframes-scenes-01-10-lektor.mp4` (strona prezentacji: `demo/index.html` — filmy + lektor + SFX + ambienty gry/Story Studio, filtry kategorii, odtwarzanie w przegladarce) (30 s, sceny 1-10 = kf-76..85, ambient `game-intro` + lektor PL `assets/audio/narration/scenes-01-10-lektor.wav`). Wersje robocze w `demo/` (niecommitowane).

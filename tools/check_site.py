@@ -14,7 +14,8 @@ pory wykrywaliśmy dopiero po deployu (albo wcale):
   7. styl domu  — ARCANE OIL (W-06): wzorzec, wpis w `styles`, dokument
   8. kadry webp — każdy kadr z shots.json ma plik, który strona naprawdę ładuje
   9. galeria    — lista grafik w podglad-galezi.html == pliki na dysku
- 10. voice lab  — glos.html wymienia każdy plik audio w repo (S-35)
+ 10. voice lab  — glos.html wymienia każdy plik audio w repo i każdy preset
+                  silnika (S-35/S-36)
 
     python3 tools/check_site.py            # pełny raport
     python3 tools/check_site.py --quiet    # tylko problemy
@@ -139,8 +140,26 @@ def check_voice_lab(report):
         if not i.get("seconds"):
             problems.append(f"{i.get('rel')}: nie udało się odczytać czasu trwania")
             break
+    # presety silnika: strona musi je mieć, a każdy wariant — swój preset
+    presets_block = re.search(r"const PRESETS = (\[.*?\]);\n", text, re.S)
+    if not presets_block:
+        problems.append("brak bloku const PRESETS (generator głosu)")
+    else:
+        try:
+            presets = json.loads(presets_block.group(1))
+        except ValueError:
+            presets = []
+            problems.append("const PRESETS nie jest poprawnym JSON")
+        ids = {p.get("id") for p in presets}
+        if not presets:
+            problems.append("strona nie ma żadnego presetu głosu")
+        for i in items:
+            pid = i.get("preset")
+            if pid and pid not in ids:
+                problems.append(f"{i.get('rel')}: preset „{pid}” nie istnieje w silniku")
+                break
     report.check("voice lab", len(items), problems,
-                 "plików audio, których strona Voice Lab nie widzi")
+                 "plików audio i presetów, których strona Voice Lab nie widzi")
 
 
 def check_style_lock(report):
