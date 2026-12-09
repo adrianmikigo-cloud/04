@@ -237,6 +237,15 @@
       "group": "tool",
       "status": "final",
       "desc_pl": "Zestaw testowy Veo: para kadrów, pre-flight, prompt z kopiowaniem i lista kontroli"
+    },
+    {
+      "id": "warsaw-map",
+      "href": "warsaw-map/index.html",
+      "title_pl": "WARSAW MAP — interaktywny atlas",
+      "title": "WARSAW MAP — interactive atlas",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Interaktywna mapa Warszawy: 47 miejsc, 12 kategorii, trasy i CINEMATIC TOUR"
     }
   ],
   "groups": {

@@ -1,0 +1,246 @@
+# WARSAW MAP — architektura
+
+> Mapa jest fundamentem: jedna baza miejsc zasila film, grę, książkę i portfolio.
+> Ten dokument opisuje, jak jest to zbudowane i jak to rozwijać.
+
+**Wersja:** 1.0 · **Zakres wdrożony:** Faza 1 (mapa + miejsca) + częściowo Faza 2/5
+(karty, galeria kadrów, CINEMATIC TOUR).
+
+---
+
+## 1. Co to jest
+
+`warsaw-map/` to samodzielna aplikacja statyczna w repozytorium `04`. Nie ma build stepu —
+serwuje ją GitHub Pages bezpośrednio z katalogu. Korzysta z istniejących zasobów repo
+(kadry, loga, dane produkcji), ale **nie modyfikuje** istniejących stron.
+
+Trzy zasady:
+
+1. **Jedna baza danych.** Miejsce istnieje raz, w `data/locations.json`. Karta, marker,
+   trasa, produkcja i galeria czytają ten sam rekord.
+2. **Zero udawania.** Jeśli miejsca nie ma zdjęcia, karta pokazuje stan pusty z glifem
+   kategorii — nie atrapę i nie cudze zdjęcie. Jeśli kafelki mapy padną, pojawia się
+   komunikat i tryb wektorowy (markery i trasy działają nadal).
+3. **Dane ≠ kod ≠ styl.** JSON nie zna HTML, HTML nie zna kolorów, CSS nie zna danych.
+
+---
+
+## 2. Struktura
+
+```
+warsaw-map/
+├─ index.html              aplikacja (jeden DOM, 8 układów)
+├─ css/
+│  ├─ tokens.css           8 motywów — zmienne CSS, nic więcej
+│  └─ app.css              komponenty + 8 układów (grid-areas)
+├─ js/
+│  ├─ store.js             wczytanie, walidacja, indeks wyszukiwania, preferencje
+│  ├─ map.js               Leaflet: kafelki + fallback, markery, klastrowanie, trasy
+│  └─ app.js               UI: szukanie, filtry, karta, prezentacja, tour, przełączniki
+├─ data/
+│  ├─ schema.json          kontrakt danych (JSON Schema draft-07)
+│  ├─ locations.json       47 miejsc, 12 kategorii
+│  ├─ districts.json       18 dzielnic (środki + obwiednie)
+│  └─ routes.json          3 trasy z przystankami i ruchem kamery
+└─ assets/vendor/leaflet/  Leaflet 1.9.4 (lokalnie, bez CDN)
+```
+
+Zasoby repozytorium używane przez aplikację:
+
+| Zasób | Po co |
+|---|---|
+| `assets/img-webp/locations/*.webp` | zdjęcia kart miejsc (18 z 47) |
+| `assets/img-webp/keyframes/*.webp` | pas kadrów w dolnej części mapy |
+| `assets/data/shots.json` | statystyki KPI i pasek kadrów |
+| `assets/media/logos/logo-en-02c-spire-transparent.png` | logo w pasku górnym |
+| `assets/data/heroes.json` | postacie (Faza 3: powiązania w kartach) |
+
+---
+
+## 3. Kontrakt danych
+
+`data/schema.json` jest jedynym źródłem prawdy o kształcie rekordów.
+
+### Miejsce (`locations.json`)
+
+```json
+{
+  "id": "zabkowska",
+  "name_pl": "Ulica Ząbkowska",
+  "name": "Ząbkowska Street",
+  "category": "praga",
+  "address_pl": "ul. Ząbkowska, 03-650 Warszawa",
+  "district": "Praga-Północ",
+  "neighborhood_pl": "Szmulowizna",
+  "lat": 52.2478, "lng": 21.0477,
+  "precision": "approx",
+  "image": "../assets/img-webp/locations/location-praga-rooftops-night.webp",
+  "summary_pl": "…",
+  "history_pl": ["…"],
+  "architecture_pl": "…",
+  "production": { "scenes": ["praga-chase"], "characters": ["char-02-kuba"], "shots": [] },
+  "related": ["koneser"],
+  "sources": ["osm", "wikipedia"]
+}
+```
+
+**`precision`** — trzy wartości, używane w UI jako etykieta:
+
+| wartość | znaczenie | prezentacja |
+|---|---|---|
+| `exact` | punkt budynku | brak etykiety |
+| `approx` | rejon ulicy/placu | etykieta „rejon” |
+| `fiction` | miejsce z uniwersum produkcji | etykieta „fikcja” + przerywana obramowanie markera |
+
+Zasady:
+
+- `image` może być `null` — karta pokazuje glif kategorii. Nie wstawiamy zdjęć „podobnych”.
+- `related` musi wskazywać na istniejące `id` (sprawdza `tools/check_warsaw_map.py`).
+- `district` musi istnieć w `districts.json` (Powiśle i Muranów to **osiedla**, nie dzielnice —
+  dlatego są w `neighborhood_pl`, a `district` ma „Śródmieście”).
+- `production` jest opcjonalne i puste w miejscach bez scen — Faza 3 je wypełni.
+
+### Trasa (`routes.json`)
+
+```json
+{
+  "id": "praga-i-wisla",
+  "name_pl": "Praga i Wisła",
+  "durationMin": 150,
+  "difficulty": "easy",
+  "stops": [
+    { "order": 1, "locationId": "most-slasko-dabrowski",
+      "note_pl": "…", "dwellMin": 15,
+      "camera": "Dolly wzdłuż pomostu, 35 mm, rzeka w kadrze." }
+  ]
+}
+```
+
+`camera` to opis ruchu kamery dla CINEMATIC TOUR i — docelowo — materiał wejściowy do promptu Veo.
+
+### Dzielnica (`districts.json`)
+
+`center` (punkt kotwiczenia kamery) + `bbox` (przybliżony zasięg, **nie** granica administracyjna).
+`count` nie jest zapisany — aplikacja liczy go z `locations.json`, żeby nie rozjechać się z rzeczywistością.
+
+---
+
+## 4. Osiem układów
+
+Jeden DOM, przełączanych atrybutem `html[data-layout]`. Układ zmienia siatkę CSS
+(`grid-template-areas`) i widoczność paneli — nie tylko kolory.
+
+| # | id | nazwa | Charakterystyczny układ |
+|---|---|---|---|
+| 1 | `map-full` | Cinematic Fullscreen Map | mapa na całą scenę, lista i legenda jako szkło, karta jako wysuwany panel |
+| 2 | `atlas` | Dark Editorial Atlas | lewa kolumna edytorialna (masthead + kategorie), mapa po prawej |
+| 3 | `explorer` | Interactive City Explorer | trzy kolumny: szyna kategorii · mapa · **karta zawsze widoczna** |
+| 4 | `dashboard` | Film Production Dashboard | pasek KPI, mapa + kolejka produkcji, oś czasu na dole |
+| 5 | `magazine` | Modern Magazine | pas hero ze zdjęciem, mapa jako moduł, indeks miejsc w siatce |
+| 6 | `portfolio` | Minimal Architecture Portfolio | mapa w cienkiej ramce, bez paneli, typografia robiona przez światło |
+| 7 | `immersive` | Immersive 3D-inspired | perspektywa i winieta na mapie, szklane karty z poświatą |
+| 8 | `control` | Multimedia Control Center | pionowa szyna ikon, mapa, panel z zakładkami Miejsca/Produkcja/Trasy |
+
+Wymagania układów: każdy musi działać z każdego motywu i na mobile (poniżej 860 px układy
+ wielokolumnowe zwijają się do jednej kolumny, a karta wraca do trybu wysuwanego).
+
+---
+
+## 5. Osiem motywów
+
+`css/tokens.css` definiuje ten sam zestaw ~16 zmiennych dla każdego motywu
+(`--bg`, `--panel`, `--ink`, `--accent`, `--line`, `--glass`, `--map-bg`…).
+Komponenty nie znają nazw motywów — tylko zmienne.
+
+| # | id | paleta | jasny/ciemny |
+|---|---|---|---|
+| 1 | `midnight` | Midnight Black & Gold | ciemny |
+| 2 | `sunset` | Warsaw Sunset | ciemny |
+| 3 | `cinema` | Cinematic Dark | ciemny |
+| 4 | `warm` | Warm Architecture | jasny |
+| 5 | `steel` | Steel Blue | ciemny |
+| 6 | `burgundy` | Burgundy & Copper | ciemny |
+| 7 | `ivory` | Ivory & Charcoal | jasny |
+| 8 | `neon` | Neon City | ciemny |
+
+Przy motywach jasnych automatycznie zmienia się podkład mapy (CARTO light zamiast dark)
+i tryb `color-scheme`, żeby natywne kontrolki nie świeciły na biało.
+
+Wybór układu i motywu jest zapisywany w `localStorage` (`warsaw-map.prefs.v1`).
+
+---
+
+## 6. Mapa
+
+- **Leaflet 1.9.4** vendored w `assets/vendor/leaflet/` — brak zależności od CDN w runtime.
+- **Trzy źródła kafelków:** OSM, CARTO dark, CARTO light. Wybór zależy od motywu;
+  po 6 błędach kafelka aplikacja przechodzi na zapasowe źródło, a gdy padnie i ono —
+  włącza siatkę wektorową i komunikat. Markery, trasy i wyszukiwanie działają dalej.
+- **Klastrowanie** własne, w JS: poniżej zoom 15 markery w promieniu ~54 px łączą się
+  w licznik; klik przybliża o 2 poziomy. Bez wtyczki, bez zależności.
+- **Markery** to `divIcon` z glifem kategorii; miejsca fikcyjne mają przerywaną obwódkę.
+- **Atrybucja** OSM/CARTO jest widoczna w rogu — wymóg licencji.
+
+---
+
+## 7. Wydajność i odporność
+
+| Zagadnienie | Rozwiązanie |
+|---|---|
+| rozmiar strony | Leaflet ~145 KB + app.css ~20 KB; brak frameworka |
+| zdjęcia kart | webp 1600 px z istniejącego pipeline'u repo |
+| podgląd kadrów | 14 elementów, `loading="lazy"` |
+| błąd danych | komunikat w liście + log do konsoli; strona nie jest pusta |
+| błąd kafelków | fallback źródła → tryb wektorowy z komunikatem |
+| błąd `shots.json` | pasek kadrów pokazuje „niedostępne”, KPI pomija kategorię |
+| `localStorage` zablokowany | preferencje po prostu nie są pamiętane |
+| zmiana układu | `map.invalidateSize()` po 60 ms (Leaflet musi przeliczyć rozmiar) |
+| ruch | `prefers-reduced-motion` wyłącza przejścia |
+
+---
+
+## 8. Fazy
+
+| Faza | Zakres | Status |
+|---|---|---|
+| 1 | interaktywna mapa, kategorie, wyszukiwarka, klastrowanie, kafelki + fallback | **gotowe** |
+| 2 | karty miejsc (historia, architektura, powiązania), prezentacja pełnoekranowa, galeria kadrów | **gotowe** (galeria: podgląd, pełny moduł w Fazie 8) |
+| 3 | system KEYFRAME / SHOT / ACTION powiązany z miejscami | struktura danych gotowa, UI w kolejnym etapie |
+| 4 | Google Flow: prompt, klip, status generowania | prompt istnieje w `PROMPTY.md §B5`; integracja UI nie ruszona |
+| 5 | trasy i CINEMATIC TOUR | **działa**: 3 trasy, przystanki, ruch kamery, auto-odtwarzanie |
+| 6 | Game World i Book | dane gotowe (kategoria `fiction`), moduły do zbudowania |
+| 7 | panel administracyjny | do zrobienia; patrz niżej |
+| 8 | optymalizacja, portfolio, publikacja | publikacja działa; panel admina i pełna galeria — dalej |
+
+### Panel administracyjny (plan, Faza 7)
+
+Bez backendu: edycja w `localStorage` jako **nakładka** na `locations.json`
+(`warsaw-map.edits.v1`), z eksportem/imprezem JSON do pobrania. Dzięki temu:
+
+- zmiany działają na GitHub Pages (nie ma serwera),
+- pliki w repo pozostają źródłem prawdy,
+- `check_warsaw_map.py` można uruchomić na wyeksportowanym pliku przed commitem.
+
+Struktura nakładki: `{ "locations": { "<id>": { …nadpisane pola… } }, "order": ["…"] }`.
+
+---
+
+## 9. Decyzje i kompromisy
+
+- **Zero frameworka.** 47 miejsc i ~700 linii CSS nie potrzebują Reacta. Mniej zależności
+  = mniej rzeczy do zepsucia na Pages i łatwiejszy audyt.
+- **Klastrowanie własne zamiast wtyczki.** 40 linii zamiast 12 KB zależności.
+- **Jeden DOM zamiast osiem osobnych stron.** Układy różnią się siatką, ale dane i logika
+  są wspólne — naprawa w jednym miejscu działa wszędzie.
+- **Zdjęcia tylko tam, gdzie są.** Stan pusty z glifem jest uczciwszy niż losowy obraz.
+- **Współrzędne publiczne.** OSM/Wikipedia; `precision` mówi, jak dokładny jest punkt.
+- **Fikcja oznaczona.** 8 miejsc z kategorii `fiction` ma jawną etykietę — nie udaje zabytku.
+
+---
+
+## 10. Jak dodać miejsce
+
+1. Dopisz rekord do `data/locations.json` (wymagane pola: `schema.json`).
+2. Jeśli dodajesz zdjęcie — webp do `assets/img-webp/locations/`, ścieżka względna `../…`.
+3. `python3 tools/check_warsaw_map.py` — musi zwrócić 0 błędów.
+4. Otwórz `warsaw-map/index.html` i sprawdź kartę w układzie `explorer`.

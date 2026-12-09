@@ -36,6 +36,17 @@ WARSAW-FIVE/
 │   ├── data/catalog.json         # derived: dimensions, hashes, counts — what the app loads
 │   ├── source/<city>/<district>/ # the archival photographs (reference only, never the subject)
 │   └── restored/<plate>/         # {historical,modern,future}.png + provenance
+├── warsaw-map/                   # WARSAW MAP — interactive city atlas (Leaflet, 8 layouts × 8 themes)
+│   ├── index.html                # one DOM, eight layouts; map + places + routes + CINEMATIC TOUR
+│   ├── data/locations.json       # 47 places, 12 categories, production links (schema.json = contract)
+│   ├── data/districts.json       # 18 districts with camera anchors
+│   ├── data/routes.json          # 3 routes with camera moves per stop
+│   ├── css/tokens.css            # 8 colour themes as CSS variables
+│   ├── css/app.css               # components + 8 layout grids
+│   ├── js/store.js               # load + validate + search index
+│   ├── js/map.js                 # tiles with fallback, markers, clustering, routes
+│   ├── js/app.js                 # UI: filters, place card, presentation, tour, switches
+│   └── assets/vendor/leaflet/    # Leaflet 1.9.4 (vendored, no CDN)
 ├── flow/                         # FLOW trailer room: 28 cuts (18 showcase films + 10 flow/ clips), 8 themes × 8 layouts
 │   ├── index.html                # server-rendered catalogue (works without JS) + inlined data (tools/build_flow_page.py)
 │   ├── flow.json                 # catalogue data — titles, posters, categories (tools/build_flow_manifest.py)

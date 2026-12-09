@@ -89,5 +89,6 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 | S-24 | Pomiar requestów | które PNG-i strona faktycznie pobiera | `node tools/measure_pages_requests.mjs` |
 | S-25 | Dodawanie keyframes | skrypty wsadowe dla partii 36–75 | `node tools/add_keyframes_36_45.mjs` |
 | S-26 | Pre-flight pary pod Flow | sprawdza proporcje, skok jasności/koloru, przepalenia — zanim wyślesz kadry do Veo | `python3 tools/flow_precheck.py A.png B.png` |
+| S-27 | Kontrola aplikacji WARSAW MAP | waliduje kontrakt danych (schema.json), relacje `related`/`locationId`, pliki zdjęć, dzielnice oraz komplet 8 motywów i 8 układów — zatrzymuje deploy przed publikacją pustej mapy | `python3 tools/check_warsaw_map.py` |
 
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.
