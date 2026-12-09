@@ -306,7 +306,10 @@
       if (this.tiles) { this.map.removeLayer(this.tiles); this.tiles = null; }
       const cfg = BASES.find((b) => b.id === this.base) || BASES[0];
       if (!cfg.url) return;                     // wektor — bez kafelków
-      this.tiles = L.tileLayer(cfg.url, Object.assign({ detectRetina: false }, cfg.opts));
+      // crossOrigin: bez tego canvas staje się "tainted" i eksport mapy
+      // (js/map-export.js) nie może odczytać pikseli (SecurityError).
+      this.tiles = L.tileLayer(cfg.url, Object.assign(
+        { detectRetina: false, crossOrigin: "anonymous" }, cfg.opts));
       this.tiles.on("tileerror", () => this._onTileError());
       this.tiles.on("tileload", () => this._onTileLoad());
       this.tiles.addTo(this.map);

@@ -1157,6 +1157,30 @@
     $("#zoomIn") && $("#zoomIn").addEventListener("click", () => map && map.map.zoomIn());
     $("#zoomOut") && $("#zoomOut").addEventListener("click", () => map && map.map.zoomOut());
     $("#fitBtn") && $("#fitBtn").addEventListener("click", () => map && map.fitAll());
+
+    // Zrzut samej mapy. Renderuje podkład, granice, rzekę, pinezki i skalę na
+    // canvasie (js/map-export.js) — bez topbaru, szyny, wyników i panelu miejsca.
+    const shotBtn = $("#shotBtn");
+    if (shotBtn) {
+      shotBtn.addEventListener("click", async () => {
+        if (!map || !map.tiles) { toast("Mapa jeszcze się ładuje — spróbuj za chwilę"); return; }
+        if (!WM.MapExporter) { toast("Brak modułu eksportu mapy"); return; }
+        const label = shotBtn.textContent;
+        shotBtn.disabled = true;
+        shotBtn.textContent = "…";
+        try {
+          const out = await new WM.MapExporter(map).download();
+          const mb = (out.bytes / 1048576).toFixed(2);
+          toast(`Zapisano ${out.name} — ${mb} MB` + (out.failed ? ` (${out.failed} kafelków nie wgrano)` : ""));
+        } catch (err) {
+          console.error("[WARSAW MAP] eksport mapy:", err);
+          toast("Nie udało się zapisać mapy: " + err.message);
+        } finally {
+          shotBtn.disabled = false;
+          shotBtn.textContent = label;
+        }
+      });
+    }
     $("#fictionBtn") && $("#fictionBtn").addEventListener("click", (e) => {
       const b = e.currentTarget;
       const on = b.getAttribute("aria-pressed") === "true";

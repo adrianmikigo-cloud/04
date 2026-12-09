@@ -95,6 +95,7 @@ w.console.warn = () => {};
 
 w.eval(read("js/store.js"));
 w.eval(read("js/map.js"));
+w.eval(read("js/map-export.js"));
 w.eval(read("js/app.js"));
 await new Promise((r) => setTimeout(r, 1100));
 
@@ -130,6 +131,34 @@ q('#baseSwitch [data-base="satellite"]').click();
 ok(q("#map").classList.contains("base-satellite") && !q("#map").classList.contains("base-retro"), "powrót na satelitę usuwa poprzedni styl");
 
 /* kolor kinowy podkładu */
+ok(!!q("#shotBtn"), "przycisk zrzutu samej mapy istnieje");
+ok(q("#shotBtn") && /map/i.test(q("#shotBtn").getAttribute("aria-label") || ""),
+  "przycisk zrzutu mówi, co robi", q("#shotBtn") && q("#shotBtn").getAttribute("aria-label"));
+ok(!!w.WM.MapExporter, "moduł eksportu mapy jest dostępny");
+ok(!!(w.WM.MapExporter && w.WM.MapView), "eksport współpracuje z MapView");
+ok(!!q(".map-tools #shotBtn"), "przycisk siedzi w narzędziach mapy, nie w menu");
+
+// Eksport nie może wywieźć UI: render bierze tylko podkład, wektory i pinezki.
+(() => {
+  const proto = w.WM.MapExporter && w.WM.MapExporter.prototype;
+  const src = proto && proto.render ? proto.render.toString() : "";
+  ok(/tiles\(\)/.test(src), "render rysuje podkład z kafelków");
+  ok(/districtLayer|_drawVector/.test(src), "render rysuje granice dzielnic");
+  ok(/_drawPins/.test(src), "render rysuje pinezki miejsc");
+  ok(!/topbar|rail|results|detail/.test(src), "render nie sięga po elementy UI");
+})();
+
+// W środowisku bez canvasu błąd musi być czytelny, nie TypeError.
+(async () => {
+  try {
+    const exporter = new w.WM.MapExporter({ map: { getSize: () => ({ x: 400, y: 300 }), getZoom: () => 12, project: () => ({ subtract: () => ({ x: 0, y: 0 }) }), getCenter: () => ({ lat: 52.23, lng: 21.01 }) }, tiles: null });
+    await exporter.render();
+    ok(false, "render bez canvasu zgłasza błąd");
+  } catch (err) {
+    ok(/canvas/i.test(err.message), "render bez canvasu daje czytelny komunikat", err.message);
+  }
+})();
+
 ok(!!q("#gradeBtn"), "przycisk koloru kinowego istnieje");
 if (q("#gradeBtn")) {
   q("#gradeBtn").click();

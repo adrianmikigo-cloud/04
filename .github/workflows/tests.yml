@@ -92,6 +92,10 @@ jobs:
           CITY_REBORN_ANCHOR=pkin node tests/city-reborn.mjs http://127.0.0.1:5310/city-reborn/
       - name: Mapa Warszawy
         run: node tests/warsaw-map.mjs
+      - name: Zrzut mapy do PNG — logika rysowania
+        # Canvas jest zaślepiony i zapisuje wywołania: sprawdzamy, że render
+        # naprawdę rysuje kafelki, pinezki, granice i skalę (a nie tylko istnieje).
+        run: node tests/warsaw-map-export.mjs
       - name: Mapa Warszawy — prawdziwy Leaflet
         # jsdom + prawdziwy Leaflet 1.9.4: granice dzielnic, etykiety, kafelki.
         # Test łapał realną awarię warstw wektorowych, dopóki nie był w CI.
