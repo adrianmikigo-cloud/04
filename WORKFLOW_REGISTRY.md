@@ -88,5 +88,6 @@ Spis wszystkich skryptów projektu — jedno zadanie, jedno wywołanie. `build_a
 | S-23 | Kompletność assetów | PNG + WebP ×2 dla każdego wpisu `project.json` | `node tools/check_assets.mjs` |
 | S-24 | Pomiar requestów | które PNG-i strona faktycznie pobiera | `node tools/measure_pages_requests.mjs` |
 | S-25 | Dodawanie keyframes | skrypty wsadowe dla partii 36–75 | `node tools/add_keyframes_36_45.mjs` |
+| S-26 | Pre-flight pary pod Flow | sprawdza proporcje, skok jasności/koloru, przepalenia — zanim wyślesz kadry do Veo | `python3 tools/flow_precheck.py A.png B.png` |
 
 > Zasada: nowy skrypt w `tools/` bez wpisu w tej tabeli jest nieskończony — dopisz go tutaj, zanim zamykasz PR.
