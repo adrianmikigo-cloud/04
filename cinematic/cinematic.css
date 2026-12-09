@@ -195,3 +195,36 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 @media (prefers-reduced-motion: reduce) { .credits-inner.is-rolling { animation:none } }
 @media (max-width:720px) { .story-screen.is-cinema { --bar:22px } .chapter-card h2 { font-size:clamp(30px,9vw,44px) } .chapter-card-rule { margin:18px auto } .credits-inner { padding-top:10vh } .credits-work { font-size:clamp(30px,9vw,48px) } .credits-line b { text-align:left } }
 @media (max-height:700px) { .story-screen.is-cinema { --bar:20px } .chapter-card-rule { margin:14px auto } .chapter-card .text-control { margin-top:14px } }
+
+/* ── Endings archive: catalogue, run graph, save transfer ─────────────────── */
+.intro-gallery { padding:8px 0;border:0;background:none;color:#e2d6bfa8;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer }
+.intro-gallery span { margin-left:6px;color:var(--accent) }
+.intro-gallery:hover,.intro-gallery:focus-visible { color:var(--paper) }
+.endings-drawer { width:min(500px,94vw) }
+.run-graph { display:block;width:100%;height:auto;margin:4px 0 0;overflow:visible }
+.run-graph .graph-edge { stroke:#efe8d52e;stroke-width:1.4;fill:none;transition:stroke .3s }
+.run-graph .graph-edge.is-taken { stroke:var(--accent);stroke-width:2 }
+.run-graph .graph-node circle { fill:#0d1219;stroke:#efe8d540;stroke-width:1.4 }
+.run-graph .graph-node.is-done circle { stroke:var(--accent);fill:rgba(232,173,96,.16) }
+.run-graph .graph-node.is-current circle { stroke:var(--accent);stroke-width:2.4;filter:drop-shadow(0 0 7px rgba(232,173,96,.5)) }
+.run-graph .graph-node text { fill:#cdc2ac;font:8px var(--mono);letter-spacing:.1em;text-anchor:middle;text-transform:uppercase }
+.run-graph .graph-node.is-done text { fill:var(--paper) }
+.run-graph .graph-node.is-locked { opacity:.42 }
+.run-graph-legend { margin:10px 0 0;color:#c5b9a28c;font:8px/1.7 var(--mono);letter-spacing:.12em;text-transform:uppercase }
+.endings-list { display:grid;gap:9px }
+.ending-card { padding:12px 13px;border:1px solid #efe3cf1f;background:#ffffff06 }
+.ending-card.is-found { border-color:rgba(232,173,96,.45);background:rgba(232,173,96,.07) }
+.ending-card header { display:flex;align-items:baseline;justify-content:space-between;gap:10px }
+.ending-card b { color:var(--paper);font:500 15px var(--serif) }
+.ending-card header small { color:var(--accent);font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase }
+.ending-card p { margin:8px 0 0;color:#e3dbccd0;font:12px/1.55 var(--sans) }
+.ending-card .ending-hint { color:#cdbfa8a8;font:10px/1.6 var(--mono);letter-spacing:.06em }
+.ending-card.is-found .ending-hint { color:#b6d8c8c4 }
+.save-controls { display:flex;flex-wrap:wrap;gap:14px;margin:2px 0 0 }
+.save-controls .text-control { color:#ded4c2;border-bottom:1px solid rgba(232,173,96,.3) }
+@media (max-width:720px) { .ending-card p { font-size:11px } .run-graph { margin-top:0 } }
+
+/* Three endings controls share one row on wide screens, stack on narrow ones. */
+.ending-actions { display:flex;flex-wrap:wrap;gap:8px;align-items:center }
+.ending-actions .finale-card, .ending-actions p { flex:1 0 100% }
+.ending-actions .button { flex:0 0 auto }

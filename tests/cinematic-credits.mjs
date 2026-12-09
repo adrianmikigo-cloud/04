@@ -120,6 +120,22 @@ try {
   click(document.getElementById('creditsClose'));
   check('the credits close back to the ending card', screen.hidden === true);
   check('the ending card is still there', document.getElementById('endingActions').hidden === false);
+
+  // ── the archive keeps the ending the player reached ───────────────────────
+  check('the finished run is written into the archive', Boolean(localStorage.getItem('warsaw-cinematic-endings-v1')));
+  click(document.getElementById('galleryButton'));
+  const gallery = document.getElementById('endingsDrawer');
+  check('the ending card opens the archive', gallery.hidden === false);
+  check('the counter shows one ending of four', text('endingsCount') === '1 / 4', text('endingsCount'));
+  check('exactly one ending is marked as found', document.querySelectorAll('.ending-card.is-found').length === 1, String(document.querySelectorAll('.ending-card.is-found').length));
+  const foundCard = document.querySelector('.ending-card.is-found');
+  check('the found card names the decision', foundCard.textContent.includes('mapa opublikowana'), foundCard.textContent.slice(0, 60));
+  check('the found card keeps its ending line', foundCard.textContent.includes('Oddaliście mapę mieszkańcom'), foundCard.textContent.slice(0, 80));
+  check('the found card is dated', /Znalezione \d/.test(foundCard.textContent), foundCard.textContent.slice(-40));
+  check('the other three stay unhidden secrets', document.querySelectorAll('.ending-card:not(.is-found)').length === 3);
+  check('the graph marks the archive route', document.querySelector('#runGraph .graph-edge.is-taken[data-edge="prologue->archive"]') !== null);
+  check('the graph marks the finished run', document.querySelectorAll('#runGraph .graph-edge.is-taken').length === 3, String(document.querySelectorAll('#runGraph .graph-edge.is-taken').length));
+  check('the archive summary counts one of four', text('endingsSummary').includes('1 z 4'), text('endingsSummary'));
 } catch (error) {
   failures.push(`threw: ${error?.stack || error}`);
   console.log('FAIL threw', error);

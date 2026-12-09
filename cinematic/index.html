@@ -13,7 +13,7 @@
   <title>FIVE VOICES — Ulica Pięciu Głosów · gra filmowa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cinematic.css?v=11">
+  <link rel="stylesheet" href="cinematic.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#storyText">Przejdź do opowieści</a>
@@ -21,7 +21,7 @@
     <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
       <div class="intro-image" id="introImage"></div><div class="intro-vignette"></div>
       <div class="intro-content"><p class="eyebrow">FIVE VOICES <i>·</i> SEZON 01 <i>·</i> GRA FILMOWA</p><h1 id="introTitle">Ulica<br><em>Pięciu Głosów</em></h1><p class="intro-copy">Miasto pamięta każdą ulicę. Nawet tę, którą wymazano.</p>
-        <div class="intro-actions"><button class="button button-primary" id="startButton">Rozpocznij opowieść <span aria-hidden="true">↗</span></button><button class="button button-quiet" id="continueButton" hidden>Kontynuuj zapis</button></div>
+        <div class="intro-actions"><button class="button button-primary" id="startButton">Rozpocznij opowieść <span aria-hidden="true">↗</span></button><button class="button button-quiet" id="continueButton" hidden>Kontynuuj zapis</button><button class="intro-gallery" id="openEndings" type="button">Archiwum zakończeń <span id="endingsCount">0 / 4</span></button></div>
         <p class="intro-foot">SEZON 01 <span>·</span> 4 MISJE <span>·</span> WARSZAWA, 01:17</p>
       </div><a class="intro-back" href="../index.html">← WARSAW MAP</a>
     </section>
@@ -32,7 +32,7 @@
       <button class="scene-nav scene-prev" id="previousButton" aria-label="Poprzednia scena">‹</button><button class="scene-nav scene-next" id="nextButton" aria-label="Następna scena">›</button>
       <div class="scene-caption" id="sceneCaption" aria-live="polite"><span id="captionKicker" class="caption-kicker"></span><span id="captionText"></span></div>
       <section class="narrative" id="narrative"><div class="situation" id="situationStrip" role="group" aria-label="Sytuacja w tej scenie"><button class="sit-chip" type="button" id="sitPlace" title="Atlas miasta"><span class="sit-icon" aria-hidden="true">⌖</span><span id="sitPlaceValue">Śródmieście</span></button><button class="sit-chip" type="button" id="sitTime" title="Godzina w scenie"><span class="sit-icon" aria-hidden="true">◷</span><span id="sitTimeValue">01:17</span></button><span class="sit-chip is-quiet" id="sitPhase" title="Pora dnia"><span class="sit-icon" id="sitPhaseIcon" aria-hidden="true">☾</span><span id="sitPhaseValue">Noc</span></span><button class="sit-chip" type="button" id="sitTension" title="Napięcie w scenie"><span class="sit-bars" id="sitTensionBars" aria-hidden="true"></span><span id="sitTensionValue">Napięcie</span></button><button class="sit-chip" type="button" id="sitEvidence" title="Tablica dowodów"><span class="sit-icon" aria-hidden="true">◈</span><span id="sitEvidenceValue">0/8</span></button><button class="sit-chip" type="button" id="sitObjectives" title="Cele misji"><span class="sit-icon" aria-hidden="true">✓</span><span id="sitObjectivesValue">0/3</span></button></div><div class="narrative-meta"><span id="sceneLocation">ŚRÓDMIEŚCIE · 01:17</span><span class="narrative-rule"></span><span id="storyProgressLabel">01 — 04</span></div><h2 id="sceneTitle">Przystanek widmo</h2><p id="storyText" tabindex="-1" aria-live="polite"></p><div class="dialogue" id="dialogue" hidden><span class="dialogue-speaker" id="dialogueSpeaker"></span><p id="dialogueText"></p></div><figure class="scene-archive" id="sceneArchive" hidden><img id="sceneArchiveImage" alt=""><figcaption><small id="sceneArchiveMeta">Zdjęcie z archiwum miasta</small><span id="sceneArchiveCaption"></span><a id="sceneArchiveLink" target="_blank" rel="noopener">Karta miejsca w atlasie miasta ↗</a></figcaption></figure>
-        <div class="choice-list" id="choiceList" hidden aria-label="Wybory narracyjne"></div><div class="ending-actions" id="endingActions" hidden><section class="finale-card" aria-labelledby="finaleHeading"><p class="eyebrow">KARTA HISTORII · ZAPISANO</p><h3 id="finaleHeading">Wasza wersja miasta</h3><p id="endingSummary"></p><div id="endingDetails" class="ending-details" aria-label="Podsumowanie drogi"></div></section><button class="button button-quiet" id="creditsButton">Napisy końcowe <span aria-hidden="true">↗</span></button><button class="button button-primary" id="replayButton">Rozpocznij nową historię <span aria-hidden="true">↗</span></button></div>
+        <div class="choice-list" id="choiceList" hidden aria-label="Wybory narracyjne"></div><div class="ending-actions" id="endingActions" hidden><section class="finale-card" aria-labelledby="finaleHeading"><p class="eyebrow">KARTA HISTORII · ZAPISANO</p><h3 id="finaleHeading">Wasza wersja miasta</h3><p id="endingSummary"></p><div id="endingDetails" class="ending-details" aria-label="Podsumowanie drogi"></div></section><button class="button button-quiet" id="galleryButton">Galeria zakończeń</button><button class="button button-quiet" id="creditsButton">Napisy końcowe <span aria-hidden="true">↗</span></button><button class="button button-primary" id="replayButton">Rozpocznij nową historię <span aria-hidden="true">↗</span></button></div>
         <div class="story-controls"><div class="progress-track" aria-label="Postęp w rozdziale"><span id="progressFill"></span></div><div class="control-row"><div class="micro-controls"><button id="audioButton" class="text-control" aria-pressed="false">♫ <span>Narracja</span></button><button id="captionsButton" class="text-control" aria-pressed="true">CC <span>Napisy</span></button><button id="autoButton" class="text-control" aria-pressed="false">▷ <span>Auto</span></button></div><button class="continue-button" id="continueButtonStory"><span id="continueLabel">Dalej</span><b>→</b></button></div></div>
       </section>
       <button class="inspect-button" id="inspectButton" hidden><span>＋</span> ZBADAJ ŚLAD</button>
@@ -59,6 +59,26 @@
       <div class="toast" id="toast" role="status" aria-live="polite"></div><audio id="narrationAudio" preload="none"></audio>
     </section>
   </main>
-  <script type="module" src="js/app.js?v=11"></script>
+  <div class="drawer-backdrop" id="endingsBackdrop" hidden></div>
+      <aside class="drawer endings-drawer" id="endingsDrawer" aria-label="Archiwum zakończeń" hidden>
+        <div class="drawer-head"><div><p class="eyebrow">ARCHIWUM PRZEBIEGÓW</p><h2>Zakończenia</h2></div><button class="close-button" data-close="endingsDrawer" aria-label="Zamknij">×</button></div>
+        <div class="drawer-scroll">
+          <p class="drawer-copy" id="endingsSummary"></p>
+          <svg class="run-graph" id="runGraph" viewBox="0 0 450 240" role="img" aria-labelledby="runGraphTitle"><title id="runGraphTitle">Graf twojego przebiegu</title></svg>
+          <p class="run-graph-legend" id="runGraphLegend"></p>
+          <h3>Zakończenia</h3>
+          <div class="endings-list" id="endingsList"></div>
+          <h3>Przenieś zapis</h3>
+          <div class="save-controls">
+            <button class="text-control" id="exportSave" type="button">Pobierz zapis ↓</button>
+            <button class="text-control" id="importSave" type="button">Wgraj zapis ↑</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </div>
+          <p class="setting-note" id="saveTransferStatus">Zapis trzyma się w tej przeglądarce. Możesz go pobrać i wgrać na innym urządzeniu.</p>
+        </div>
+        <div class="drawer-foot"><span>Galeria liczona lokalnie</span><span id="endingsFoot"></span></div>
+      </aside>
+
+  <script type="module" src="js/app.js?v=12"></script>
 </body>
 </html>

@@ -46,5 +46,6 @@ export class StoryEngine {
     this.state.history.push(snapshotState(this.state)); this.state.missionId = id; this.state.sceneIndex = 0; this.persist(); return true;
   }
   restart() { this.state = { ...this.state, missionId: this.world.startMission, sceneIndex: 0, completedMissions: [], unlockedMissions: [this.world.startMission], flags: {}, choices: [], inventory: [], clues: [], relationships: { zosia:0,kuba:0,antek:0,nina:0,mila:0,halina:0 }, missionProgress: {}, history: [] }; this.persist(); }
+  replaceState(state) { this.state = state; this.persist(); }
   updatePreference(key, value) { this.state.preferences[key] = value; this.persist(); }
 }
