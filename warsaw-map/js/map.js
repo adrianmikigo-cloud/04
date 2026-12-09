@@ -91,29 +91,58 @@
                panel: v("--panel", "#11141a") };
     }
 
-    _styleVector() {
+    _styleVector(feature) {
       const c = this._colors();
       const offline = this.mode === "offline";
+      const n = feature && feature.__wmIndex != null ? feature.__wmIndex : 0;
       return {
         color: c.accent,
         weight: offline ? 1.2 : 0.8,
-        opacity: offline ? 0.85 : 0.45,
+        opacity: offline ? 0.9 : 0.45,
         fillColor: c.accent,
-        fillOpacity: offline ? 0.07 : 0.0,
+        // naprzemienne wypełnienie — dzielnice czytelnie się rozdzielają
+        fillOpacity: offline ? (n % 2 ? 0.1 : 0.05) : 0.0,
         fillRule: "evenodd",
       };
     }
 
+    _styleRiver() {
+      return { color: "#3f7fa6", weight: 7, opacity: this.mode === "offline" ? 0.5 : 0.55, lineCap: "round", lineJoin: "round" };
+    }
+
     async _loadDistricts() {
       try {
-        const res = await fetch("data/warszawa-dzielnice.geojson", { cache: "force-cache" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const gj = await res.json();
+        const [resDistricts, resRiver] = await Promise.all([
+          fetch("data/warszawa-dzielnice.geojson", { cache: "force-cache" }),
+          fetch("data/wisla.geojson", { cache: "force-cache" }),
+        ]);
+        if (!resDistricts.ok) throw new Error("dzielnice: HTTP " + resDistricts.status);
+        const gj = await resDistricts.json();
         this.districtsGeo = gj;
+
+        // rzeka pod dzielnicami — czytelny punkt orientacyjny bez kafelków
+        if (resRiver.ok) {
+          const river = await resRiver.json();
+          this.riverLayer = L.geoJSON(river, {
+            style: () => this._styleRiver(),
+            interactive: false,
+            pane: "tilePane",
+          }).addTo(this.vector);
+        }
+
+        gj.features.forEach((f, i) => { f.__wmIndex = i; });
         this.districtLayer = L.geoJSON(gj, {
-          style: () => this._styleVector(),
-          interactive: false,
+          style: (f) => this._styleVector(f),
           pane: "tilePane",
+          onEachFeature: (f, layer) => {
+            const name = f.properties && f.properties.name;
+            if (!name || name === "Warszawa") return;
+            layer.bindTooltip(name, { sticky: true, className: "wm-district-tip" });
+            layer.on("click", () => {
+              const b = layer.getBounds();
+              if (b && b.isValid()) this.map.fitBounds(b, { padding: [24, 24], maxZoom: 13 });
+            });
+          },
         }).addTo(this.vector);
         this._drawLabels();
         this.setOffline(this.mode === "offline", true);
@@ -159,7 +188,8 @@
       } else if (this.tiles) {
         this.tiles.addTo(this.map);
       }
-      if (this.districtLayer) this.districtLayer.setStyle(this._styleVector());
+      if (this.districtLayer) this.districtLayer.setStyle((f) => this._styleVector(f));
+      if (this.riverLayer) this.riverLayer.setStyle(this._styleRiver());
       if (this.labels) this.labels.eachLayer((l) => { if (l.getElement) { const el = l.getElement(); if (el) el.style.opacity = on ? "1" : ".55"; } });
       if (!silent) this._note(on ? "Mapa offline — granice dzielnic z repo" : "Kafelki online — OpenStreetMap / CARTO", 2600);
     }
@@ -185,7 +215,8 @@
       if (this.mode !== "offline" || this.forced) return;
       this.mode = "online";
       this.tiles.addTo(this.map);
-      if (this.districtLayer) this.districtLayer.setStyle(this._styleVector());
+      if (this.districtLayer) this.districtLayer.setStyle((f) => this._styleVector(f));
+      if (this.riverLayer) this.riverLayer.setStyle(this._styleRiver());
       this._note("Kafelki załadowane — tryb online", 2400);
     }
 
@@ -347,7 +378,8 @@
 
     setTheme(theme) {
       this._applyTheme(theme);
-      if (this.districtLayer) this.districtLayer.setStyle(this._styleVector());
+      if (this.districtLayer) this.districtLayer.setStyle((f) => this._styleVector(f));
+      if (this.riverLayer) this.riverLayer.setStyle(this._styleRiver());
       if (this.labels) this.labels.eachLayer((l) => { const el = l.getElement && l.getElement(); if (el) el.style.color = ""; });
     }
 

@@ -213,6 +213,9 @@ Zasady:
 
 - **Leaflet 1.9.4** vendored w `assets/vendor/leaflet/` — brak zależności od CDN w runtime.
 - **Podkład offline (domyślny):** granice 18 dzielnic z `data/warszawa-dzielnice.geojson`
+  plus bieg Wisły z `data/wisla.geojson` (Natural Earth 10m, domena publiczna, przycięty
+  do obwiedni miasta). Dzielnice mają naprzemienne wypełnienie, etykiety i podpowiedzi
+  po najechaniu; klik na dzielnicy przybliża jej obrys.
   (79 KB, współrzędne zaokrąglone do 5 miejsc, źródło: społecznościowy zbiór
   `andilabs/warszawa-dzielnice-geojson`). Rysuje się natychmiast, bez sieci i bez klucza.
 - **Kafelki jako ulepszenie, nie warunek:** OSM / CARTO dark / CARTO light. Po pierwszym
