@@ -131,6 +131,30 @@
     });
   }
 
+  /* GPX zawiera kolejność punktów, nie wyznaczoną drogę po ulicach. */
+  function routeGPX(route) {
+    const points = route.stops.map((stop) => ({ stop, place: WM.store.byId(stop.locationId) }));
+    if (points.some((p) => !p.place)) throw new Error("Brak miejsca w trasie");
+    const description = "Punkty trasy atlasu, nie nawigacja po drogach. Miejsca fikcyjne i przybliżone nie są dokładnymi celami podróży.";
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<gpx version="1.1" creator="WARSAW MAP" xmlns="http://www.topografix.com/GPX/1/1">\n' +
+      '<metadata><name>' + esc(route.name_pl) + '</name><desc>' + esc(description) + '</desc></metadata>\n' +
+      '<rte><name>' + esc(route.name_pl) + '</name><desc>' + esc(description) + '</desc>\n' +
+      points.map(({ stop, place }) => {
+        const label = place.precision === "fiction" ? "Fikcja" : place.precision === "approx" ? "Lokalizacja przybliżona" : "Lokalizacja dokładna";
+        return '<rtept lat="' + place.lat + '" lon="' + place.lng + '"><name>' + esc(place.name_pl) +
+          '</name><desc>' + esc(label + (stop.note_pl ? " — " + stop.note_pl : "")) + '</desc></rtept>';
+      }).join("\n") + '\n</rte>\n</gpx>\n';
+  }
+
+  function placeURL(id) {
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("place", id);
+    return url.href;
+  }
+
   /* ── karta miejsca ─────────────────────────────────────────────────── */
   function openLocation(id, opts) {
     const l = WM.store.byId(id);
@@ -190,6 +214,7 @@
       '<div class="detail-actions">' +
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
         '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
+        '<button class="btn" type="button" data-act="share">Udostępnij</button>' +
         '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
       "</div>";
 
@@ -211,6 +236,29 @@
 
     detail.classList.add("is-open");
     detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+    detail.querySelector('[data-act="share"]').addEventListener("click", async () => {
+      const url = placeURL(l.id);
+      if (navigator.share) {
+        try { await navigator.share({ title: l.name_pl, url }); return; }
+        catch (e) { if (e.name === "AbortError") return; }
+      }
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+        await navigator.clipboard.writeText(url);
+        toast("Link do miejsca skopiowany");
+      } catch (e) {
+        let input = detail.querySelector(".share-url");
+        if (!input) {
+          input = document.createElement("input");
+          input.className = "share-url";
+          input.setAttribute("aria-label", "Link do miejsca — skopiuj ręcznie");
+          input.readOnly = true;
+          detail.querySelector(".detail-actions").appendChild(input);
+        }
+        input.value = url; input.focus(); input.select();
+        toast("Skopiuj zaznaczony link ręcznie");
+      }
+    });
     const routeId = $("#routeSel") && $("#routeSel").value;
     const route = WM.store.db.routes.find((r) => r.id === routeId);
     const stop = route && route.stops.find((s) => s.locationId === l.id);
@@ -765,12 +813,28 @@
           '<option value="' + r.id + '">' + esc(r.name_pl) + " (" + r.stops.length + ")</option>").join("");
       sel.addEventListener("change", () => {
         const r = WM.store.db.routes.find((x) => x.id === sel.value);
+        $("#gpxBtn").disabled = !r;
+        $("#gpxNote").hidden = !r;
         if (state.selected) openLocation(state.selected, { focus: false });
         if (!r) { map && map.clearRoute(); return; }
         map && map.showRoute(r);
         toast("Trasa: " + r.name_pl);
       });
     }
+    $("#gpxBtn").addEventListener("click", () => {
+      const route = WM.store.db.routes.find((r) => r.id === sel.value);
+      if (!route) return;
+      try {
+        const blob = new Blob([routeGPX(route)], { type: "application/gpx+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "warsaw-map-" + route.id + ".gpx";
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast("GPX: punkty trasy, nie nawigacja po drogach");
+      } catch (e) { toast("Nie udało się przygotować pliku GPX"); }
+    });
     $("#tourClose").addEventListener("click", stopTour);
     $("#tourPrev").addEventListener("click", () => { tourStep(state.tour.idx - 1); scheduleTour(); });
     $("#tourNext").addEventListener("click", () => { tourStep(state.tour.idx + 1); scheduleTour(); });
@@ -818,6 +882,8 @@
     stopTour,
     toast,
     state,
+    routeGPX,
+    placeURL,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

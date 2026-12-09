@@ -168,3 +168,7 @@ Gotowe moduły: [`production.html`](production.html) (Faza 3), [`world.html`](wo
 Licencja mapy: zdjęcia lotnicze © Esri, Maxar, Earthstar Geographics, GIS User Community;
 kafelki alternatywne © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
 Wszystkie źródła są publiczne i nie wymagają klucza API.
+
+### Udostępnianie i GPX
+
+Przycisk „Udostępnij” na karcie miejsca otwiera systemowy dialog lub kopiuje bezpośredni link; bez dostępu do schowka można skopiować zaznaczony adres ręcznie. Po wybraniu trasy przycisk GPX pobiera jej przystanki jako trasę GPX. Są to punkty atlasu, **nie wyznaczona droga**: część lokalizacji jest orientacyjna albo fikcyjna. Nie traktuj ich jako dokładnych celów nawigacji.

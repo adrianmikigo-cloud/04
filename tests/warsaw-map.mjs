@@ -168,6 +168,18 @@ if (sel) {
   sel.dispatchEvent(new w.Event("change", { bubbles: true }));
 }
 
+/* Eksport GPX opisuje punkty, a nie wyznaczoną drogę. */
+const route = w.WM.store.db.routes.find(r => r.id === "sladami-mapy");
+const gpx = w.WM.ui.routeGPX(route);
+const xml = new w.DOMParser().parseFromString(gpx, "application/xml");
+ok(!xml.querySelector("parsererror"), "poprawny XML GPX");
+ok(xml.getElementsByTagName("rtept").length === route.stops.length, "GPX zawiera wszystkie punkty");
+ok(gpx.includes("Fikcja") && gpx.includes("nie nawigacja"), "GPX oznacza fikcję i ograniczenia");
+ok(q("#gpxBtn").disabled, "GPX nieaktywny bez wybranej trasy");
+sel.value = route.id; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+ok(!q("#gpxBtn").disabled, "GPX aktywny po wybraniu trasy");
+sel.value = ""; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+
 /* karta miejsca + pasek multimediów */
 const row = q("#resultsBody .result-row");
 row.click();
@@ -183,6 +195,11 @@ ok(q(".flow-prompt textarea").value.includes("Camera direction"), "prompt zawier
 q('[data-act="copy-prompt"]').click();
 await new Promise((r) => setTimeout(r, 10));
 ok(d.activeElement === q(".flow-prompt textarea"), "fallback ręcznego kopiowania");
+
+q('[data-act="share"]').click();
+await new Promise((r) => setTimeout(r, 10));
+ok(q(".share-url") && q(".share-url").value.endsWith("?place=pkin"), "link do miejsca i ręczne kopiowanie");
+ok(d.activeElement === q(".share-url"), "link zaznaczony po braku schowka");
 
 /* 8 układów i 8 motywów */
 let layoutsOk = true;

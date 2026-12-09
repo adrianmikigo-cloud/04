@@ -817,3 +817,8 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 /* Szkic promptu pozostaje dostępny także bez dostępu do schowka. */
 .flow-prompt{margin:1rem 0;padding:.8rem;border:1px solid var(--line-2);border-radius:8px;background:var(--panel-2)}
 .flow-prompt textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;margin:.6rem 0;padding:.65rem;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:.75rem;line-height:1.5}
+.map-tools button:disabled{opacity:.45;cursor:not-allowed}
+.map-tools #gpxBtn{font-size:.62rem;font-weight:700}
+.share-url{flex-basis:100%;min-width:0;padding:.5rem;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+
+.gpx-note:not([hidden]){display:block;max-width:132px;padding:.45rem;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);color:var(--ink);font-size:.65rem;line-height:1.35}
