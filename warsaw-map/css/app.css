@@ -839,3 +839,8 @@ html[data-grade="on"] .leaflet-tile-pane{filter:saturate(.78) contrast(1.08) bri
 .quality-filters select{display:block;width:100%;margin-top:.2rem;height:30px;border:1px solid var(--line-2);border-radius:7px;background:var(--panel-2);color:var(--ink);padding:0 .4rem;font:inherit}
 .quality-filters p{line-height:1.35}
 .results-foot{gap:.4rem;flex-wrap:wrap}
+.route-library{margin:.8rem 0;padding:.7rem;border:1px solid var(--line-2);border-radius:8px}
+.route-library summary{cursor:pointer;color:var(--accent);font-size:.85rem;font-weight:600}
+.route-library form label{display:block;font-size:.75rem;color:var(--ink-2);margin-bottom:.3rem}
+.route-library form div{display:flex;gap:.4rem}.route-library input{min-width:0;flex:1;padding:.4rem;border:1px solid var(--line-2);border-radius:6px;background:var(--panel-2);color:var(--ink)}
+.route-library ul{list-style:none;padding:0;margin:.4rem 0}.route-library li{display:flex!important;justify-content:space-between;align-items:center;gap:.5rem}.route-library li>div{float:none;display:flex;gap:.25rem}.route-library li>span{overflow-wrap:anywhere}

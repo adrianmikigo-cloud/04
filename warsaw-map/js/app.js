@@ -213,6 +213,70 @@
     if (state.customRoute.length >= 2) map.showRoute(customRouteData());
     else { map.clearRoute(); state.customRouteShown = false; }
   }
+  /* Biblioteka przechowuje kopie; bieżąca trasa nadal ma swój osobny klucz. */
+  const ROUTE_LIBRARY_KEY = "warsaw-map.route-library.v1";
+  function readRouteLibrary() {
+    try {
+      const raw = localStorage.getItem(ROUTE_LIBRARY_KEY);
+      if (raw === null) return [];
+      const data = JSON.parse(raw);
+      if (!Array.isArray(data) || data.length > 30 || data.some((r) => !r || typeof r.name !== "string" || !r.name.trim() || r.name.length > 80 || !Array.isArray(r.stops) || !r.stops.length || r.stops.length > 100 || r.stops.some((id) => typeof id !== "string"))) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+  function writeRouteLibrary(library) {
+    try { localStorage.setItem(ROUTE_LIBRARY_KEY, JSON.stringify(library)); return true; }
+    catch (e) { $("#routeLibraryStatus").textContent = "Nie udało się zapisać biblioteki w tej przeglądarce."; return false; }
+  }
+  function renderRouteLibrary() {
+    const library = readRouteLibrary(), list = $("#routeLibraryList");
+    if (!library) {
+      list.innerHTML = "";
+      $("#routeLibraryStatus").textContent = "Nie można odczytać biblioteki. Nie zmieniono zapisanych danych.";
+      return;
+    }
+    list.innerHTML = library.length ? library.map((r, i) => {
+      const valid = r.stops.every((id) => WM.store.byId(id)) && new Set(r.stops).size === r.stops.length;
+      return '<li><span><b>' + esc(r.name) + '</b><small>' + r.stops.length + ' przystanków' + (valid ? '' : ' · zawiera nieznane lub powtórzone miejsca') + '</small></span>' +
+        '<div><button type="button" data-library-action="load" data-index="' + i + '" aria-label="Wczytaj: ' + esc(r.name) + '"' + (valid ? '' : ' disabled') + '>Wczytaj</button> ' +
+        '<button type="button" data-library-action="delete" data-index="' + i + '" aria-label="Usuń: ' + esc(r.name) + '">Usuń</button></div></li>';
+    }).join("") : '<li class="custom-route-empty">Brak zapisanych tras.</li>';
+  }
+  function initRouteLibrary() {
+    renderRouteLibrary();
+    $("#routeLibraryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = $("#routeLibraryStatus"), name = $("#routeLibraryName").value.trim(), library = readRouteLibrary();
+      if (!library) { status.textContent = "Nie można odczytać biblioteki; zapis został przerwany."; return; }
+      if (!name || name.length > 80) { status.textContent = "Wpisz nazwę trasy (maksymalnie 80 znaków)."; return; }
+      if (!state.customRoute.length) { status.textContent = "Dodaj przynajmniej jedno miejsce do bieżącej trasy."; return; }
+      if (library.length >= 30) { status.textContent = "Limit biblioteki to 30 tras."; return; }
+      if (library.some((r) => r.name.toLocaleLowerCase("pl") === name.toLocaleLowerCase("pl"))) { status.textContent = "Taka nazwa już istnieje. Wybierz inną nazwę."; return; }
+      if (writeRouteLibrary(library.concat([{ name, stops: state.customRoute.slice() }]))) {
+        $("#routeLibraryName").value = ""; status.textContent = "Zapisano kopię: " + name; renderRouteLibrary();
+      }
+    });
+    $("#routeLibraryList").addEventListener("click", (e) => {
+      const button = e.target.closest("button[data-library-action]");
+      if (!button) return;
+      const library = readRouteLibrary();
+      if (!library) { renderRouteLibrary(); return; }
+      const i = Number(button.dataset.index), r = library[i];
+      if (!r) return;
+      if (button.dataset.libraryAction === "load") {
+        if (!r.stops.every((id) => WM.store.byId(id)) || new Set(r.stops).size !== r.stops.length) { renderRouteLibrary(); return; }
+        if (!window.confirm('Wczytać „' + r.name + '” i zastąpić bieżącą trasę?')) return;
+        state.customRoute = r.stops.slice();
+        const saved = saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+        $("#routeLibraryStatus").textContent = saved ? "Wczytano: " + r.name : "Wczytano w tej sesji, ale nie udało się zapisać bieżącej trasy.";
+      } else if (button.dataset.libraryAction === "delete") {
+        if (!window.confirm('Usunąć z biblioteki trasę „' + r.name + '”?')) return;
+        library.splice(i, 1);
+        if (writeRouteLibrary(library)) { $("#routeLibraryStatus").textContent = "Usunięto: " + r.name; renderRouteLibrary(); }
+      }
+    });
+  }
+
   function routeShareURL() {
     const url = new URL(location.href);
     url.search = ""; url.hash = "";
@@ -261,6 +325,7 @@
       if (Array.isArray(saved)) state.customRoute = [...new Set(saved.filter((id) => typeof id === "string" && WM.store.byId(id)))];
     } catch (e) { state.customRoute = []; }
     renderCustomRoute();
+    initRouteLibrary();
     $("#customRouteOpen").addEventListener("click", () => { $("#customRoute").hidden = false; $("#customRouteClose").focus(); });
     $("#customRouteClose").addEventListener("click", () => { $("#customRoute").hidden = true; $("#customRouteOpen").focus(); });
     $("#customRouteStops").addEventListener("click", (e) => {
