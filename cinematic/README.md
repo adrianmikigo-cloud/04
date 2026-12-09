@@ -14,7 +14,7 @@ Nazwa i zasady nazewnictwa: [`PROJECTS.md`](../PROJECTS.md) (FIVE VOICES należy
 | Warstwa | Plik | Odpowiada za |
 |---|---|---|
 | Dane | `js/data.js` | graf misji i scen, postacie, dowody, dedukcje, presety wyglądu, walidacja grafu |
-| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio, **sytuacja** (pasek + atlas), **reveal** (animacja tekstu) |
+| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio, **sytuacja** (pasek + atlas), **reveal** (animacja tekstu), **kontrola** (arkusz skrótów + progi gestów) |
 | UI | `js/app.js` | wyłącznie okablowanie widoku — stan zmieniają silniki |
 | Styl | `cinematic.css` | HUD, intro, ekran gry, panel misji, ustawienia |
 | Architektura | [`ARCHITECTURE.md`](ARCHITECTURE.md) | opis modułów, kształt stanu, jak dodawać treść |
@@ -78,6 +78,9 @@ python3 -m http.server 5300            # z katalogu repo
 
 node --test tests/cinematic.test.mjs   # graf, stan, dowody, dialogi, audio, zapis, sytuacja, reveal
 node tests/cinematic-ui.mjs            # jsdom: pasek sytuacji, atlas, animacja tekstu (wymaga jsdom)
+node tests/cinematic-controls.mjs      # arkusz skrótów vs. prawdziwy handler klawiszy (jsdom)
+node tests/cinematic-a11y.mjs          # kontrast, inert, pułapka fokusu, poster klipu
+node tests/cinematic-credits.mjs       # napisy końcowe, zwiastun, karta zakończenia
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
@@ -138,5 +141,7 @@ Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
 | Dostępność: `inert` tła, pułapka fokusu, powrót fokusu | gotowe |
 | Kontrast tekstu ≥ 4,5:1 (test na CSS) | gotowy |
 | Poster klipu z kadru + limit 8 MB na scenę | gotowe |
+| Arkusz sterowania (klawiatura, dotyk, gesty) w Ustawieniach | gotowy |
+| Podpowiedź sterowania na pierwszym ekranie | gotowa |
+| Progi gestów wspólne z silnikiem (test na rozjazd) | gotowe |
 | Dynamiczna muzyka / SFX | gotowe: tło per akt, stingle, dwuwarstwowa muzyka z miksem |
-| Trailer przebiegu, galeria zakończeń | brak |

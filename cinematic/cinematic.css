@@ -289,3 +289,19 @@ button.sit-chip:focus-visible { outline:1px solid var(--accent);outline-offset:2
 }
 .reduced-motion .intro-image, .reduced-motion .scene-image.is-active, .reduced-motion .chapter-card, .reduced-motion .drawer, .reduced-motion .is-entering { animation: none !important }
 .reduced-motion #storyText .word { animation: none !important; opacity: 1 !important; transform: none !important }
+
+/* Controls — one list rendered from controls-engine.js, so the shortcut sheet
+   cannot drift from the key handler (tests/cinematic-controls.mjs). */
+.intro-hint { margin: 22px 0 0; max-width: 400px; color: #d6ccb9c4; font: 10px/1.7 var(--mono); letter-spacing: .06em; }
+.controls { margin: 26px 0 4px; padding-top: 20px; border-top: 1px solid #eee5d71c; }
+.controls-head h3 { margin: 0; color: var(--accent); font: 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.controls-head p { margin: 9px 0 0; color: #d9cfbd; font: 13px/1.5 var(--serif); }
+.controls-list { display: grid; gap: 18px; margin-top: 17px; }
+.controls-group h4 { margin: 0 0 9px; color: #f0e7d6; font: 500 13px var(--serif); }
+.controls-group ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.controls-group li { display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: start; }
+.controls-keys { display: flex; flex-wrap: wrap; gap: 4px; }
+.controls kbd { display: inline-grid; min-width: 22px; min-height: 20px; place-items: center; padding: 3px 6px; border: 1px solid #e7d9bb4d; border-bottom-color: #e7d9bb8c; border-radius: 2px; background: #0d1219; color: var(--accent); font: 9px var(--mono); letter-spacing: .04em; }
+.controls-label { color: #ddd3c1; font: 12px/1.45 var(--sans); }
+@media (max-width: 760px) { .controls-group li { grid-template-columns: 84px 1fr; gap: 8px } .controls-label { font-size: 11px } .intro-hint { max-width: 300px; font-size: 9px } }
+@media (prefers-reduced-motion: reduce) { .intro-hint { animation: none } }

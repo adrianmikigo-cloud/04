@@ -1,5 +1,6 @@
 import { getSceneImage } from './scene-engine.js?v=2';
 import { media } from '../data.js?v=4';
+import { SWIPE } from './controls-engine.js?v=1';
 export class SliderEngine {
   constructor(elements, onAdvance) { this.el = elements; this.onAdvance = onAdvance; this.active = 0; this.sequence = 0; this.autoTimer = 0; this.down = null; this.el.video.addEventListener('error', () => { this.el.video.classList.remove('is-active'); this.el.status.textContent = 'Wideo niedostępne — wyświetlamy kadr statyczny.'; this.el.status.hidden = false; }); }
   setScene(scene, state, mission) {
@@ -33,7 +34,7 @@ export class SliderEngine {
   stopAuto() { clearTimeout(this.autoTimer); }
   bindGestures(stage, previous, next) {
     stage.addEventListener('pointerdown', event => { if (event.target.closest('button,aside,a,select')) return; this.down = { x: event.clientX, y: event.clientY }; });
-    stage.addEventListener('pointerup', event => { if (!this.down) return; const dx = event.clientX - this.down.x, dy = event.clientY - this.down.y; this.down = null; if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.2) (dx < 0 ? next : previous)(); });
+    stage.addEventListener('pointerup', event => { if (!this.down) return; const dx = event.clientX - this.down.x, dy = event.clientY - this.down.y; this.down = null; if (Math.abs(dx) >= SWIPE.minPx && Math.abs(dx) > Math.abs(dy) * SWIPE.slope) (dx < 0 ? next : previous)(); });
     stage.addEventListener('pointercancel', () => { this.down = null; });
     stage.addEventListener('pointermove', event => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 700) return; const x = (event.clientX / innerWidth - .5) * 5, y = (event.clientY / innerHeight - .5) * 3; stage.style.setProperty('--parallax-x', `${x}px`); stage.style.setProperty('--parallax-y', `${y}px`); });
   }
