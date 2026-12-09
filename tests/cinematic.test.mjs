@@ -22,6 +22,7 @@ import { buildCredits, endingLine, finalChoiceLabel, cipherLine, routeLine, cast
 import { endingOptions, requirementText, normalizeCollection, readCollection, recordEnding, foundKeys, collectionSummary, buildEndingCatalog, buildRunGraph, edgeTaken, serializeSave, parseSave } from '../cinematic/js/engines/endings-engine.js';
 import { visitedPath, sampleStops, shorten, buildTrailer, TRAILER_MAX_BEATS } from '../cinematic/js/engines/trailer-engine.js';
 import { buildCodex, codexTabs, searchCodex, filterCodex, normalizeText, PRECISION_LABEL } from '../cinematic/js/engines/codex-engine.js';
+import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, PREVIEW_FLAG } from '../cinematic/js/engines/director-engine.js';
 import { buildEndingCard, renderEndingCard, parseDeepLink, seedDeepLinkState, missionOrderUpTo, ENDING_SEEDS, CARD_WIDTH, CARD_HEIGHT } from '../cinematic/js/engines/ending-card-engine.js';
 
 test('mission and scene graph is internally valid', () => assert.deepEqual(validateWorld(), []));
@@ -1004,4 +1005,79 @@ test('the ending card draws every line it promises onto the canvas', () => {
   const rows = drawn.filter(([, x]) => x === 72).map(([, , y]) => y);
   assert.ok(Math.max(...rows) < CARD_HEIGHT, 'nothing is drawn below the card');
   assert.equal(renderEndingCard({ getContext: () => null }, card), null, 'a canvas-less browser is handled');
+});
+
+// ── Director mode: show any scene, record nothing ───────────────────────────
+test('the scene index covers every scene of the season exactly once', () => {
+  const index = buildSceneIndex(world);
+  assert.deepEqual(index.map(group => group.missionId), world.missionOrder);
+  const total = Object.values(world.missions).reduce((sum, mission) => sum + mission.scenes.length, 0);
+  assert.equal(index.reduce((sum, group) => sum + group.scenes.length, 0), total);
+  const prologue = index[0];
+  assert.equal(prologue.scenes[0].id, world.missions.prologue.scenes[0].id);
+  assert.equal(prologue.scenes[0].kicker.includes('PROLOG'), true);
+  assert.equal(prologue.scenes.every(scene => scene.title && typeof scene.index === 'number'), true);
+  assert.equal(buildSceneIndex({}).length, 0, 'an empty world has nothing to direct');
+});
+
+test('preview targets accept ids and indexes, and refuse anything else', () => {
+  const mission = world.missions.cipher;
+  const byId = previewTarget(world, 'cipher', mission.scenes[1].id);
+  assert.deepEqual(byId, { missionId: 'cipher', sceneIndex: 1 });
+  assert.deepEqual(previewTarget(world, 'cipher', 0), { missionId: 'cipher', sceneIndex: 0 });
+  assert.equal(previewTarget(world, 'atlantis', 0), null);
+  assert.equal(previewTarget(world, 'cipher', 'nope'), null);
+  assert.equal(previewTarget(world, 'cipher', 99), null);
+  assert.equal(previewTarget(world, 'cipher', -1), null);
+  assert.equal(previewTarget(world, 'cipher', 1.5), null);
+});
+
+test('stepping stays inside one mission instead of walking the story graph', () => {
+  const total = world.missions.cipher.scenes.length;
+  let target = { missionId: 'cipher', sceneIndex: 0 };
+  assert.equal(stepPreview(world, target, -1).sceneIndex, 0, 'the first scene is the floor');
+  for (let step = 1; step < total; step += 1) target = stepPreview(world, target, 1);
+  assert.equal(target.sceneIndex, total - 1);
+  assert.equal(stepPreview(world, target, 1).sceneIndex, total - 1, 'the last scene is the ceiling');
+  assert.equal(stepPreview(world, { missionId: 'atlantis', sceneIndex: 0 }, 1), null);
+});
+
+test('the preview bar describes the scene it is showing', () => {
+  const info = describePreview(world, { missionId: 'prologue', sceneIndex: 0 });
+  assert.equal(info.mission.title, world.missions.prologue.title);
+  assert.equal(info.counter, `01 / ${String(world.missions.prologue.scenes.length).padStart(2, '0')}`);
+  assert.match(info.label, new RegExp(`MISJA ${world.missions.prologue.number}`));
+  assert.equal(info.atStart, true);
+  assert.equal(info.atEnd, world.missions.prologue.scenes.length === 1);
+  assert.equal(describePreview(world, { missionId: 'atlantis', sceneIndex: 0 }), null);
+});
+
+test('a preview state is a copy with a marker, never a rewrite of the save', () => {
+  const state = { ...createInitialState(), flags: { route: 'archive' }, missionId: 'cipher', sceneIndex: 0 };
+  const preview = previewState(state, { missionId: 'dawn', sceneIndex: 1 });
+  assert.equal(preview.missionId, 'dawn');
+  assert.equal(preview.sceneIndex, 1);
+  assert.equal(preview.flags[PREVIEW_FLAG], 'dawn');
+  assert.equal(preview.flags.route, 'archive', 'the player flags still drive the text');
+  assert.equal(state.missionId, 'cipher', 'the original state is untouched');
+  assert.equal(state.flags[PREVIEW_FLAG], undefined);
+  assert.equal(isPreviewing(preview), true);
+  assert.equal(isPreviewing(state), false);
+  assert.equal(isPreviewing(undefined), false);
+});
+
+test('a silent StoryEngine advances the stage without writing the save', () => {
+  const memory = new Map();
+  globalThis.localStorage = { getItem:key=>memory.get(key)||null, setItem:(key,value)=>memory.set(key,value), removeItem:key=>memory.delete(key) };
+  try {
+    const engine = new StoryEngine(world, createInitialState());
+    engine.start();
+    const saved = memory.get(SAVE_KEY);
+    engine.silent = true;
+    assert.equal(engine.advance(), true, 'the scene still changes');
+    assert.equal(memory.get(SAVE_KEY), saved, 'the save is left exactly as it was');
+    engine.silent = false;
+    engine.advance();
+    assert.notEqual(memory.get(SAVE_KEY), saved, 'a real run writes again');
+  } finally { delete globalThis.localStorage; }
 });

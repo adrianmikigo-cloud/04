@@ -85,11 +85,31 @@ node tests/cinematic-controls.mjs      # arkusz skrótów vs. prawdziwy handler 
 node tests/cinematic-a11y.mjs          # kontrast, inert, pułapka fokusu, poster klipu
 node tests/cinematic-credits.mjs       # napisy końcowe, zwiastun, karta zakończenia
 node tests/cinematic-share.mjs         # linki głębokie do misji i finału, udostępnianie
+node tests/cinematic-director.mjs      # tryb reżysera: podgląd scen bez ruszania zapisu
 node tests/e2e.mjs http://127.0.0.1:5300/   # reszta strony (linki, galerie)
 ```
 
 Testy `cinematic.test.mjs` nie potrzebują przeglądarki — importują silniki bezpośrednio.
 Zmiana nazwy marki jest pilnowana testem (patrz `tests/cinematic.test.mjs`).
+
+## Tryb reżysera (podgląd scen bez zapisu)
+
+Wejście: **D** w grze, *Ustawienia → Tryb reżysera*, albo link `Tryb reżysera ▸` na pierwszym
+ekranie (wtedy podgląd otwiera się nad prologiem i nie tworzy zapisu).
+
+- **Przegląd scen** — `directorDrawer` listuje wszystkie węzły i wszystkie sceny sezonu
+  (`buildSceneIndex`), z numerem, kickerem i oznaczeniem: `↗` scena z wyborami, `◈` scena ze
+  śladem, `▷` scena z klipem. Klik = podgląd tej sceny.
+- **Pasek podglądu** — mówi wprost, gdzie jesteś (`MISJA 04 · Ulica Pięciu Głosów — Co zostawimy
+  po sobie?`, `02 / 02`) i że podgląd nie trafia do zapisu ani do archiwum zakończeń.
+  `‹`/`›` (albo strzałki) chodzą po scenach **w obrębie misji**, nie po grafie fabuły.
+- **Co jest wyłączone** — wybory są widoczne, ale nieaktywne (z podpisem „Podgląd — decyzja nie
+  zostanie zapisana”), karta zakończenia i napisy się nie pokazują, karty rozdziałów nie wchodzą,
+  „Zbadaj ślad” jest schowany.
+- **Powrót** — `Esc` albo *Wyjdź z podglądu* przywraca dokładnie tę samą scenę i stan; podgląd
+  nie zmienia `localStorage` ani galerii zakończeń. Silnik czyta stan gracza, więc finał
+  oglądany na świeżym zapisie pokazuje uczciwy wariant („kolejność pozostaje niepewna”), a nie
+  wyobrażoną wersję.
 
 ## Udostępnianie przebiegu (karta PNG + linki głębokie)
 
@@ -137,9 +157,10 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 5. **Codex z mostem do CITY REBORN** — „zobacz to miejsce po odbudowie” przy scenach sprzed odbudowy.
 6. **Udostępnianie** — ✅ gotowe: karta zakończenia PNG 1080 × 1350, link do przebiegu,
    karta „cudzy przebieg” na starcie i uczciwe odtworzenie trasy z linku.
-7. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
-   zamiast nagrań per misja, „tryb reżysera” (podgląd scen bez zaliczania), dziennik
-   w formacie PDF, wersja EN interfejsu.
+7. **Tryb reżysera** — ✅ gotowy: przegląd wszystkich scen sezonu, podgląd bez zapisu,
+   powrót do własnej sceny, wejście z intro, Ustawień i klawisza `D`.
+8. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
+   zamiast nagrań per misja, dziennik sprawy w formacie PDF, wersja EN interfejsu.
 
 ## Stan
 
@@ -168,6 +189,7 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 | Zwiastun przebiegu (sceny z `history`, bez renderu wideo) | gotowy |
 | Karta zakończenia PNG (1080 × 1350, liczby z napisów) | gotowa |
 | Link do przebiegu (`?mission=&scene=&ending=`) + karta „cudzy przebieg” | gotowe |
+| Tryb reżysera (przegląd wszystkich scen, podgląd bez zapisu, powrót) | gotowy |
 | Odtworzenie cudzej trasy z linku (`run_preview`, tylko wymagane flagi) | gotowe |
 | Kodeks sprawy (głosy, miejsca, tropy, dedukcje + szukanie) | gotowy |
 | Dostępność: `inert` tła, pułapka fokusu, powrót fokusu | gotowe |
