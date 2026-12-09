@@ -41,6 +41,8 @@
     query: "",
     selected: null,
     showFiction: true,
+    customRoute: [],
+    customRouteShown: false,
     tour: { routeId: null, idx: 0, timer: null, playing: true },
   };
 
@@ -147,6 +149,78 @@
       }).join("\n") + '\n</rte>\n</gpx>\n';
   }
 
+  function downloadGPX(route, filename) {
+    try {
+      const blob = new Blob([routeGPX(route)], { type: "application/gpx+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = filename;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("GPX: punkty trasy, nie nawigacja po drogach");
+    } catch (e) { toast("Nie udało się przygotować pliku GPX"); }
+  }
+
+  const CUSTOM_ROUTE_KEY = "warsaw-map.custom-route.v1";
+  function saveCustomRoute() {
+    try { localStorage.setItem(CUSTOM_ROUTE_KEY, JSON.stringify(state.customRoute)); return true; }
+    catch (e) { toast("Nie udało się zapisać trasy w tej przeglądarce"); return false; }
+  }
+  function customRouteData() {
+    return { name_pl: "Moja trasa", id: "moja-trasa", stops: state.customRoute.map((id) => ({ locationId: id })) };
+  }
+  function renderCustomRoute() {
+    const list = $("#customRouteStops");
+    $("#customRouteCount").textContent = state.customRoute.length;
+    list.innerHTML = state.customRoute.map((id, i) => {
+      const l = WM.store.byId(id);
+      const label = l.precision === "fiction" ? " · fikcja" : l.precision === "approx" ? " · rejon" : "";
+      return '<li><span>' + esc(l.name_pl) + '<small>' + esc(l.district + label) + '</small></span>' +
+        '<div><button type="button" data-move="up" data-index="' + i + '" aria-label="Przesuń w górę: ' + esc(l.name_pl) + '"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" data-move="down" data-index="' + i + '" aria-label="Przesuń w dół: ' + esc(l.name_pl) + '"' + (i === state.customRoute.length - 1 ? ' disabled' : '') + '>↓</button>' +
+        '<button type="button" data-move="remove" data-index="' + i + '" aria-label="Usuń: ' + esc(l.name_pl) + '">×</button></div></li>';
+    }).join("");
+    if (!state.customRoute.length) list.innerHTML = '<li class="custom-route-empty">Trasa jest pusta. Otwórz kartę miejsca i wybierz „Dodaj do mojej trasy”.</li>';
+    $("#customRouteMap").disabled = state.customRoute.length < 2 || !map;
+    $("#customRouteGPX").disabled = state.customRoute.length < 2;
+    $("#customRouteClear").disabled = !state.customRoute.length;
+  }
+  function updateCustomRouteMap() {
+    if (!map || !state.customRouteShown) return;
+    if (state.customRoute.length >= 2) map.showRoute(customRouteData());
+    else { map.clearRoute(); state.customRouteShown = false; }
+  }
+  function initCustomRoute() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOM_ROUTE_KEY) || "[]");
+      if (Array.isArray(saved)) state.customRoute = [...new Set(saved.filter((id) => typeof id === "string" && WM.store.byId(id)))];
+    } catch (e) { state.customRoute = []; }
+    renderCustomRoute();
+    $("#customRouteOpen").addEventListener("click", () => { $("#customRoute").hidden = false; $("#customRouteClose").focus(); });
+    $("#customRouteClose").addEventListener("click", () => { $("#customRoute").hidden = true; $("#customRouteOpen").focus(); });
+    $("#customRouteStops").addEventListener("click", (e) => {
+      const button = e.target.closest("button[data-move]");
+      if (!button) return;
+      const i = Number(button.dataset.index), action = button.dataset.move;
+      if (action === "remove") state.customRoute.splice(i, 1);
+      else {
+        const j = i + (action === "up" ? -1 : 1);
+        if (j < 0 || j >= state.customRoute.length) return;
+        [state.customRoute[i], state.customRoute[j]] = [state.customRoute[j], state.customRoute[i]];
+      }
+      saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+    });
+    $("#customRouteClear").addEventListener("click", () => { state.customRoute = []; saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap(); });
+    $("#customRouteMap").addEventListener("click", () => {
+      if (!map || state.customRoute.length < 2) return;
+      state.customRouteShown = true; map.showRoute(customRouteData());
+      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true;
+      $("#customRoute").hidden = true;
+      toast("Moja trasa: połączenia w linii prostej");
+    });
+    $("#customRouteGPX").addEventListener("click", () => { if (state.customRoute.length >= 2) downloadGPX(customRouteData(), "warsaw-map-moja-trasa.gpx"); });
+  }
+
   function placeURL(id) {
     const url = new URL(location.href);
     url.search = "";
@@ -215,6 +289,7 @@
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
         '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
         '<button class="btn" type="button" data-act="share">Udostępnij</button>' +
+        '<button class="btn" type="button" data-act="add-route">Dodaj do mojej trasy</button>' +
         '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
       "</div>";
 
@@ -236,6 +311,12 @@
 
     detail.classList.add("is-open");
     detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+    detail.querySelector('[data-act="add-route"]').addEventListener("click", () => {
+      if (state.customRoute.includes(l.id)) { toast("To miejsce jest już na trasie"); return; }
+      state.customRoute.push(l.id);
+      const saved = saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+      if (saved) toast("Dodano do mojej trasy");
+    });
     detail.querySelector('[data-act="share"]').addEventListener("click", async () => {
       const url = placeURL(l.id);
       if (navigator.share) {
@@ -543,6 +624,7 @@
     $$("[data-start-tour]", box).forEach((b) => b.addEventListener("click", () => startTour(b.dataset.startTour)));
     $$("[data-route]", box).forEach((b) => b.addEventListener("click", () => {
       const r = WM.store.db.routes.find((x) => x.id === b.dataset.route);
+      state.customRouteShown = false;
       map && map.showRoute(r);
       toast("Trasa na mapie: " + r.name_pl);
     }));
@@ -749,6 +831,7 @@
       map = null;
     }
 
+    initCustomRoute();
     if (map) $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
 
     // statystyki w stopce
@@ -813,6 +896,7 @@
           '<option value="' + r.id + '">' + esc(r.name_pl) + " (" + r.stops.length + ")</option>").join("");
       sel.addEventListener("change", () => {
         const r = WM.store.db.routes.find((x) => x.id === sel.value);
+        state.customRouteShown = false;
         $("#gpxBtn").disabled = !r;
         $("#gpxNote").hidden = !r;
         if (state.selected) openLocation(state.selected, { focus: false });
@@ -824,16 +908,7 @@
     $("#gpxBtn").addEventListener("click", () => {
       const route = WM.store.db.routes.find((r) => r.id === sel.value);
       if (!route) return;
-      try {
-        const blob = new Blob([routeGPX(route)], { type: "application/gpx+xml;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "warsaw-map-" + route.id + ".gpx";
-        document.body.appendChild(link); link.click(); link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        toast("GPX: punkty trasy, nie nawigacja po drogach");
-      } catch (e) { toast("Nie udało się przygotować pliku GPX"); }
+      downloadGPX(route, "warsaw-map-" + route.id + ".gpx");
     });
     $("#tourClose").addEventListener("click", stopTour);
     $("#tourPrev").addEventListener("click", () => { tourStep(state.tour.idx - 1); scheduleTour(); });
@@ -846,7 +921,7 @@
     $("#presentClose").addEventListener("click", closePresent);
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeDetail(); closePresent(); stopTour(); }
+      if (e.key === "Escape") { if (!$("#customRoute").hidden) { $("#customRouteClose").click(); return; } closeDetail(); closePresent(); stopTour(); }
       if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) {
         e.preventDefault(); $("#q").focus();
       }

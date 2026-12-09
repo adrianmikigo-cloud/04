@@ -63,6 +63,7 @@
       <div id="map" role="application" aria-label="Mapa Warszawy"></div>
 
       <div class="map-tools" aria-label="Narzędzia mapy">
+        <button type="button" id="customRouteOpen" class="custom-route-open">Moja trasa <span id="customRouteCount">0</span></button>
         <div class="base-switch" id="baseSwitch" role="group" aria-label="Podkład mapy">
           <button type="button" data-base="satellite" aria-pressed="true">Satelita</button>
           <button type="button" data-base="vector" aria-pressed="false">Wektor</button>
@@ -140,6 +141,14 @@
     </span>
   </footer>
 </div>
+
+<section id="customRoute" class="custom-route" aria-label="Moja trasa" hidden>
+  <header><h2>Moja trasa</h2><button type="button" id="customRouteClose" aria-label="Zamknij moją trasę">×</button></header>
+  <p>Dodawaj miejsca z ich kart i ustaw kolejność przystanków. Trasa zapisuje się w tej przeglądarce.</p>
+  <p class="custom-route-note">Linie łączą punkty wprost, nie są drogą do przejścia. Fikcja i lokalizacje przybliżone nie są dokładnymi celami nawigacji.</p>
+  <ol id="customRouteStops"></ol>
+  <div class="custom-route-actions"><button type="button" id="customRouteMap">Pokaż na mapie</button><button type="button" id="customRouteGPX">Pobierz GPX</button><button type="button" id="customRouteClear">Wyczyść</button></div>
+</section>
 
 <!-- PREZENTACJA PEŁNOEKRANOWA -->
 <div class="present" id="present" role="dialog" aria-modal="true" aria-label="Prezentacja miejsca">

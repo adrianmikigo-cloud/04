@@ -172,3 +172,7 @@ Wszystkie źródła są publiczne i nie wymagają klucza API.
 ### Udostępnianie i GPX
 
 Przycisk „Udostępnij” na karcie miejsca otwiera systemowy dialog lub kopiuje bezpośredni link; bez dostępu do schowka można skopiować zaznaczony adres ręcznie. Po wybraniu trasy przycisk GPX pobiera jej przystanki jako trasę GPX. Są to punkty atlasu, **nie wyznaczona droga**: część lokalizacji jest orientacyjna albo fikcyjna. Nie traktuj ich jako dokładnych celów nawigacji.
+
+### Moja trasa
+
+W karcie miejsca wybierz „Dodaj do mojej trasy”, a następnie otwórz „Moja trasa” w narzędziach mapy. Możesz zmieniać kolejność, usuwać przystanki, pokazać je na mapie lub wyeksportować co najmniej dwa punkty do GPX. Lista jest przechowywana lokalnie w przeglądarce, nie synchronizuje się między urządzeniami. Połączenia są liniami prostymi, nie pieszą nawigacją.

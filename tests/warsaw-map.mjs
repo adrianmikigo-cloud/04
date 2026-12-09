@@ -201,6 +201,26 @@ await new Promise((r) => setTimeout(r, 10));
 ok(q(".share-url") && q(".share-url").value.endsWith("?place=pkin"), "link do miejsca i ręczne kopiowanie");
 ok(d.activeElement === q(".share-url"), "link zaznaczony po braku schowka");
 
+/* Własna trasa — dodawanie, kolejność, usuwanie i zapis lokalny. */
+q('[data-act="add-route"]').click();
+q('[data-act="add-route"]').click();
+ok(w.WM.ui.state.customRoute.length === 1, "bez powtórnych przystanków");
+w.WM.ui.openLocation("zajezdnia", { focus: false });
+q('[data-act="add-route"]').click();
+q("#customRouteOpen").click();
+ok(!q("#customRoute").hidden && qa("#customRouteStops li").length === 2, "konstruktor ma dwa przystanki");
+ok(q("#customRouteStops").textContent.includes("fikcja"), "fikcja oznaczona w konstruktorze");
+ok(!q("#customRouteGPX").disabled, "własną trasę można wyeksportować");
+q('#customRouteStops [data-move="down"]').click();
+ok(w.WM.ui.state.customRoute[0] === "zajezdnia", "zmiana kolejności");
+ok(JSON.parse(w.localStorage.getItem("warsaw-map.custom-route.v1"))[0] === "zajezdnia", "trasa zapisana w przeglądarce");
+q('#customRouteStops [data-move="remove"]').click();
+ok(w.WM.ui.state.customRoute.length === 1 && q("#customRouteGPX").disabled, "usunięcie i blokada GPX dla jednego punktu");
+q("#customRouteClear").click();
+ok(w.WM.ui.state.customRoute.length === 0, "czyszczenie trasy");
+q("#customRouteClose").click();
+ok(q("#customRoute").hidden && d.activeElement === q("#customRouteOpen"), "zamknięcie przywraca fokus");
+
 /* 8 układów i 8 motywów */
 let layoutsOk = true;
 for (const id of ["atlas", "explorer", "dashboard", "magazine", "portfolio", "immersive", "control", "map-full"]) {
