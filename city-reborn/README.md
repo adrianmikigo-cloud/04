@@ -140,6 +140,29 @@ python3 tools/city_reborn.py verify          # hashe źródeł i wariantów + sy
 python3 tools/city_reborn.py verify --json   # dla CI/skryptów
 ```
 
+**Powiązanie z mapą.** `plates.json` ma tabelę `districtKeys`: klucz dzielnicy
+CITY REBORN → `id` z `warsaw-map/data/districts.json` (puste = nie mapujemy —
+np. `inne` = „do potwierdzenia”). Kilka kluczy może wskazywać na jedną dzielnicę
+(Stare Miasto → Śródmieście administracyjnie). Płyta może też zadeklarować
+`mapPlace` — `id` miejsca z `warsaw-map/data/locations.json`:
+
+```bash
+python3 tools/city_reborn.py ingest zdjecie.jpg --city warsaw --district wola \
+  --map-place zajezdnia --story-place zajezdnia --source-url "https://..."
+```
+
+Wtedy karta tego miejsca w WARSAW MAP pokazuje sekcję **„Tu było, tu jest
+rekonstrukcja”**: zdjęcie źródłowe obok trzech wariantów AI, z wyraźnym
+„hipoteza, nie dokumentacja” i linkiem do pełnego dossier. Bez `mapPlace`
+sekcja się nie pojawia — nie przypisujemy zdjęcia do adresu bez dokumentu.
+Bramka ma sekcję „powiązania z mapą”: nieistniejący `mapPlace` lub `districtKey`
+to błąd.
+
+**Indeks publiczny.** `publish` pisze obok katalogu `data/index.json`
+(schemat `city-reborn/index@1`): lista płyt bez wariantów, podglądów i dossier —
+1,4 KB zamiast 9 KB, dla innych projektów (WARSAW MAP, gra, artykuł). Bramka ma
+sekcję „indeks publiczny” i porównuje każde pole z katalogiem.
+
 **Powiązanie z grą.** Płyta może zadeklarować `storyPlace` (id miejsca z atlasu
 FIVE VOICES, np. `most`). Wtedy:
 
@@ -172,6 +195,8 @@ python3 tools/city_reborn.py history <id>        # lista nadpisanych generacji
 | historia | zarchiwizowane pliki istnieją, nie duplikują bieżącego, mają powód i datę |
 | źródła | `sourceUrl` http(s) z allowlisty archiwów; link bez licencji = błąd |
 | powiązania z grą | `storyPlace` musi istnieć w atlasie FIVE VOICES |
+| powiązania z mapą | `mapPlace` i `districtKeys` muszą wskazywać realne id z WARSAW MAP |
+| indeks publiczny | `data/index.json` odpowiada katalogowi pole w pole |
 | katalog | `catalog.json` odpowiada `plates.json` (liczniki, komplet płyt) |
 | strony miast | każda strona istnieje, nie ma martwych linków ani osieroconych miast |
 

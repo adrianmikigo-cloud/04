@@ -194,6 +194,38 @@ await new Promise((r) => setTimeout(r, 120));
 ok(/2 \//.test(q("#tourStep").textContent), "tour przechodzi do kroku 2", q("#tourStep").textContent);
 q("#tourClose").click();
 
+/* CITY REBORN: płyty zakotwiczone w miejscu (data/index.json → karta miejsca) */
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, "city-reborn/data/index.json"), "utf8"));
+const anchored = (index.plates || []).filter((p) => p.mapPlace);
+if (anchored.length) {
+  const target = anchored[0].mapPlace;
+  w.WM.ui.openLocation(target);
+  await new Promise((r) => setTimeout(r, 80));
+  const box = q("#detail .detail-reborn");
+  ok(Boolean(box), "karta miejsca pokazuje sekcję rekonstrukcji", target);
+  ok(box && box.querySelectorAll(".reborn-plate").length === anchored.filter((p) => p.mapPlace === target).length,
+     "każda zakotwiczona płyta ma własny wpis");
+  ok(box && /hipoteza, nie dokumentacja/.test(box.textContent), "sekcja mówi, że to hipoteza");
+  ok(box && box.querySelector('.reborn-link[href*="#/plate/"]') !== null, "wpis linkuje do dossier płyty");
+} else {
+  /* Brak zakotwiczonych płyt to poprawny stan, ale kod musi być gotowy:
+     sprawdzamy stub wstrzyknięty do state i czysty stan bez płyt. */
+  const fake = [{ id: "x", mapPlace: "pkin", date: "1945", title: { pl: "Test" }, sourceThumb: "x.webp",
+                  variants: [{ key: "historical", status: "ready", file: "a.png", label: "A" }], sourceUrl: "" }];
+  w.WM.ui.state.cityReborn = fake;
+  w.WM.ui.openLocation("pkin");
+  await new Promise((r) => setTimeout(r, 80));
+  const box = q("#detail .detail-reborn");
+  ok(Boolean(box), "sekcja rekonstrukcji gotowa (stub)");
+  ok(box && /Tu było, tu jest rekonstrukcja/.test(box.textContent), "sekcja ma własny nagłówek");
+  ok(box && /hipoteza, nie dokumentacja/.test(box.textContent), "sekcja mówi, że to hipoteza");
+  ok(box && /Rekord archiwalny: brak potwierdzenia/.test(box.textContent), "brak linku nie jest zmyślany");
+  w.WM.ui.state.cityReborn = [];
+  w.WM.ui.openLocation("pkin");
+  await new Promise((r) => setTimeout(r, 80));
+  ok(!q("#detail .detail-reborn"), "bez płyt sekcja się nie pojawia");
+}
+
 ok(errors.length === 0, "brak błędów konsoli", errors.slice(0, 2).join(" | "));
 
 console.log(failed ? `\n✗ ${failed} asercji nie przeszło` : "\n✓ wszystkie asercje przeszły");

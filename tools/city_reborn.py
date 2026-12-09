@@ -57,6 +57,7 @@ APP = ROOT / "city-reborn"
 DATA = APP / "data"
 PLATES = DATA / "plates.json"
 CATALOG = DATA / "catalog.json"
+INDEX = DATA / "index.json"          # light public contract: no variants, no thumbs
 SOURCE = APP / "source"
 RESTORED = APP / "restored"
 PROVENANCE = DATA / "provenance"      # one dossier per plate: provenance/<plate-id>.json
@@ -271,6 +272,16 @@ def title_of(plate: dict, lang: str = "pl") -> str:
     if isinstance(value, dict):
         return value.get(lang) or value.get("en") or value.get("pl") or plate["id"]
     return value or plate["id"]
+
+
+def district_key(db: dict, key: str) -> str:
+    """CITY REBORN district key → WARSAW MAP district id (empty = no claim).
+
+    The two projects keep their own vocabularies; `districtNote` explains
+    `inne`. This is the *only* translation table, and it is explicit — a key
+    that is not listed here stays empty rather than being guessed.
+    """
+    return (db.get("districtKeys") or {}).get(key, "")
 
 
 def place_label(db: dict, plate: dict, lang: str = "pl") -> str:
@@ -488,6 +499,53 @@ def sync_pages_allowlist() -> int:
     return len(pngs)
 
 
+def build_index(catalog: dict, db: dict) -> dict:
+    """The light public contract: what exists, where, and how much of it.
+
+    `catalog.json` is for the archive UI (variants, thumbs, dossiers). This file
+    is for *other* projects — WARSAW MAP, the game, a paper — that need the list
+    of plates and their anchors without downloading the heavy payload.
+    Nothing here is invented: an empty field stays empty.
+    """
+    plates = []
+    for plate in catalog.get("plates", []):
+        variants = [v for v in plate.get("variants", []) if v.get("status") == "ready"]
+        plates.append({
+            "id": plate["id"],
+            "city": plate.get("city", ""),
+            "district": plate.get("district", ""),
+            "districtKey": district_key(db, plate.get("district", "")),
+            "date": plate.get("date", ""),
+            "title": plate.get("title"),
+            "place": plate.get("place", ""),
+            "ready": len(variants),
+            "variants": [v["key"] for v in variants],
+            "storyPlace": plate.get("storyPlace", ""),
+            "mapPlace": plate.get("mapPlace", ""),
+            "sourceUrl": plate.get("sourceUrl", ""),
+        })
+    keys = {}
+    for key, label in (db.get("districts") or {}).items():
+        keys[key] = {"pl": label.get("pl", key), "en": label.get("en", key),
+                     "districtKey": district_key(db, key)}
+    return {
+        "schema": "city-reborn/index@1",
+        "generated": catalog.get("generated"),
+        "project": catalog.get("project", "CITY REBORN"),
+        "note": catalog.get("note"),
+        "cities": catalog.get("cities", {}),
+        "districts": keys,
+        "plates": plates,
+        "stats": {
+            "plates": len(plates),
+            "readyVariants": sum(p["ready"] for p in plates),
+            "withSource": sum(1 for p in plates if p["sourceUrl"]),
+            "withMapPlace": sum(1 for p in plates if p["mapPlace"]),
+            "withStoryPlace": sum(1 for p in plates if p["storyPlace"]),
+        },
+    }
+
+
 def publish(db: dict) -> dict:
     plates = []
     problems = []
@@ -501,6 +559,7 @@ def publish(db: dict) -> dict:
         entry["title"] = plate.get("title") if isinstance(plate.get("title"), dict) else {
             "pl": plate.get("title") or plate["id"], "en": plate.get("title") or plate["id"]}
         entry["storyPlace"] = plate.get("storyPlace", "")
+        entry["mapPlace"] = plate.get("mapPlace", "")
         entry["sourceMeta"] = enrich(source)
         entry["sourceThumb"] = thumb_of(source, 640)
         entry["place"] = place_label(db, plate)
@@ -559,6 +618,8 @@ def publish(db: dict) -> dict:
     catalog["thumbs"] = thumbs
     DATA.mkdir(parents=True, exist_ok=True)
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    index = build_index(catalog, db)
+    INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     catalog["stats"]["publishedPngs"] = sync_pages_allowlist()
     return {"catalog": catalog, "problems": problems, "thumbs": thumbs}
 
@@ -596,7 +657,7 @@ def cmd_list(args) -> int:
 def ingest_file(src: pathlib.Path, *, city="warsaw", district="inne", district_note="", date="",
                 title_pl="", title_en="", note_pl="", note_en="", horizon=None, vanishing=None,
                 plate_id=None, db=None, source_url="", source_archive="", source_credit="",
-                source_license="", story_place="") -> tuple[str, str, dict]:
+                source_license="", story_place="", map_place="") -> tuple[str, str, dict]:
     """Copy a photograph into the archive and register it. Returns (id, rel_path, image_meta)."""
     if not src.is_file():
         raise FileNotFoundError(src)
@@ -631,6 +692,7 @@ def ingest_file(src: pathlib.Path, *, city="warsaw", district="inne", district_n
         "sourceCredit": source_credit,
         "sourceLicense": source_license,
         "storyPlace": story_place,
+        "mapPlace": map_place,
         "guides": ({"horizon": horizon, "vanishingX": vanishing} if (horizon is not None or vanishing is not None) else {}),
         "added": now_iso(),
         "variants": {},
@@ -651,7 +713,7 @@ def cmd_ingest(args) -> int:
         horizon=args.horizon, vanishing=args.vanishing, plate_id=args.id,
         source_url=args.source_url, source_archive=args.source_archive,
         source_credit=args.source_credit, source_license=args.source_license,
-        story_place=args.story_place)
+        story_place=args.story_place, map_place=args.map_place)
     print(f"ingested {plate_id}: {meta['width']}×{meta['height']} {meta['format']} → {target}")
     print(f"next: python3 tools/city_reborn.py generate {plate_id} --variant all")
     return 0
@@ -911,6 +973,7 @@ def build_dossier(db: dict, plate: dict) -> dict:
             "placed": place_label(db, plate),
             "added": plate.get("added"),
             "storyPlace": plate.get("storyPlace", ""),
+            "mapPlace": plate.get("mapPlace", ""),
             "source": {
                 "file": plate.get("source"),
                 "url": plate.get("sourceUrl", ""),
@@ -1124,6 +1187,8 @@ def main(argv=None) -> int:
     p.add_argument("--source-license", default="", help="licence of the archival photograph")
     p.add_argument("--story-place", default="",
                    help="atlas place id in FIVE VOICES (cinematic/), e.g. most or zajezdnia")
+    p.add_argument("--map-place", default="",
+                   help="location id in WARSAW MAP (warsaw-map/data/locations.json), e.g. pkin")
     p.set_defaults(func=cmd_ingest)
 
     p = sub.add_parser("assign", help="assign a plate to a city / district")

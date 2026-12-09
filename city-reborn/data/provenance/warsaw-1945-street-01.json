@@ -2,7 +2,7 @@
   "schema": "city-reborn/dossier@1",
   "project": "CITY REBORN",
   "disclaimer": "AI reconstructions are hypotheses of rebuilding, not conservation documentation. The archival photograph remains the reference and the subject of record.",
-  "generated": "2026-12-09T09:02:44Z",
+  "generated": "2026-12-09T09:22:38Z",
   "plate": {
     "id": "warsaw-1945-street-01",
     "city": "warsaw",
@@ -22,6 +22,7 @@
     "placed": "Warszawa · do potwierdzenia",
     "added": "2026-12-08T18:05:00Z",
     "storyPlace": "",
+    "mapPlace": "",
     "source": {
       "file": "city-reborn/source/warsaw/inne/warsaw-1945-street-01.png",
       "url": "",
@@ -234,7 +235,7 @@
   "signature": {
     "algorithm": "sha256",
     "scope": "this file without the signature field",
-    "sha256": "b43289fd114d7245e506bcb9916110ef56e9e27ed81ddbea6a5960ab1bd7dd4d",
-    "bytes": 21569
+    "sha256": "4972488f77d8a3c8cef0068417f8bd8e9a43c3d7bc3dc06114dbb8b8ef4a97b9",
+    "bytes": 21589
   }
 }

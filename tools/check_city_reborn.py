@@ -296,6 +296,99 @@ def check_story_links(db: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def known_map_locations() -> dict[str, str]:
+    """WARSAW MAP location id → its district label (from locations.json)."""
+    path = ROOT / "warsaw-map" / "data" / "locations.json"
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {loc["id"]: loc.get("district", "") for loc in raw.get("locations", []) if loc.get("id")}
+
+
+def known_map_districts() -> set[str]:
+    path = ROOT / "warsaw-map" / "data" / "districts.json"
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    return {d["id"] for d in raw.get("districts", []) if d.get("id")}
+
+
+def check_map_links(db: dict) -> tuple[list[str], list[str]]:
+    """`mapPlace` must be a real WARSAW MAP location; `districtKeys` must translate.
+
+    Two honest rules:
+      * an anchor we cannot check against the city database is a warning (the
+        data may not be cloned next to us), but an anchor that does not exist
+        there is an error;
+      * `districtKeys` may map several keys onto one district (Stare Miasto is
+        Śródmieście administratively), but every target must be a real id.
+    """
+    errors, warnings = [], []
+    locations = known_map_locations()
+    for plate in db.get("plates", []):
+        value = plate.get("mapPlace") or ""
+        if not value:
+            continue
+        if not locations:
+            warnings.append(f"{plate['id']}: nie można sprawdzić mapPlace (brak warsaw-map/data/locations.json)")
+        elif value not in locations:
+            errors.append(f"{plate['id']}: mapPlace '{value}' nie istnieje w WARSAW MAP")
+
+    table = db.get("districtKeys") or {}
+    districts = known_map_districts()
+    if table:
+        if not districts:
+            warnings.append("nie można sprawdzić districtKeys (brak warsaw-map/data/districts.json)")
+        else:
+            for key in (db.get("districts") or {}):
+                if key not in table:
+                    errors.append(f"districtKeys: brak wpisu dla dzielnicy '{key}' (użyj '' gdy nie mapujemy)")
+            for key, target in table.items():
+                if target and districts and target not in districts:
+                    errors.append(f"districtKeys: '{key}' → '{target}' nie istnieje w WARSAW MAP")
+                if target and key not in (db.get("districts") or {}):
+                    warnings.append(f"districtKeys: wpis '{key}' nie odpowiada żadnej dzielnicy w plates.json")
+    return errors, warnings
+
+
+def check_index(db: dict, catalog: dict | None) -> tuple[list[str], list[str]]:
+    """The public contract must agree with the catalogue, entry by entry."""
+    path = ROOT / "city-reborn" / "data" / "index.json"
+    if not path.is_file():
+        return ["brak city-reborn/data/index.json — uruchom publish"], []
+    try:
+        index = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"index.json nie parsuje się: {exc}"], []
+    errors = []
+    if index.get("schema") != "city-reborn/index@1":
+        errors.append(f"index.json ma obcy schemat {index.get('schema')!r}")
+    if not catalog:
+        return errors, ["nie można porównać index.json z katalogiem (brak catalog.json)"]
+    cat_ids = {p["id"] for p in catalog.get("plates", [])}
+    idx_ids = {p["id"] for p in index.get("plates", [])}
+    if cat_ids != idx_ids:
+        errors.append(f"index.json nie odpowiada katalogowi (tylko w katalogu: {sorted(cat_ids - idx_ids)}, "
+                      f"tylko w indeksie: {sorted(idx_ids - cat_ids)})")
+    by_cat = {p["id"]: p for p in catalog.get("plates", [])}
+    for entry in index.get("plates", []):
+        source = by_cat.get(entry["id"])
+        if not source:
+            continue
+        ready = [v["key"] for v in source.get("variants", []) if v.get("status") == "ready"]
+        if entry.get("ready") != len(ready) or sorted(entry.get("variants", [])) != sorted(ready):
+            errors.append(f"{entry['id']}: indeks mówi {entry.get('ready')} wariantów, katalog {len(ready)}")
+        for field in ("districtKey", "storyPlace", "mapPlace", "sourceUrl"):
+            if (entry.get(field) or "") != (source.get(field) or ""):
+                errors.append(f"{entry['id']}: pole {field} w indeksie nie zgadza się z katalogiem")
+    stats = index.get("stats") or {}
+    if stats.get("plates") != len(index.get("plates", [])):
+        errors.append("index.json: stats.plates nie zgadza się z listą płyt")
+    return errors, []
+
+
 def check_external_links(db: dict, timeout: int = 8) -> tuple[list[str], list[str]]:
     """Opt-in: is the archival record still answering? (--online)
 
@@ -417,6 +510,9 @@ def run(strict: bool = False, online: bool = False) -> Report:
     report.add("historia", *check_history(db))
     report.add("źródła", *check_sources(db))
     report.add("powiązania z grą", *check_story_links(db))
+    map_errors, map_warnings = check_map_links(db)
+    report.add("powiązania z mapą", map_errors, map_warnings)
+    report.add("indeks publiczny", *check_index(db, catalog))
     if online:
         report.add("linki archiwów", *check_external_links(db))
     report.add("katalog", *check_catalog_current(db, catalog))

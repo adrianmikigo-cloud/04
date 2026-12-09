@@ -38,7 +38,8 @@ def make_copy() -> pathlib.Path:
     for rel in ("city-reborn/data", "city-reborn/miasto", "city-reborn/restored",
                 "city-reborn/source", "city-reborn/style.css", "city-reborn/index.html",
                 "assets/favicon.svg", "index.html", "warsaw-map/index.html",
-                "tools/check_city_reborn.py", "cinematic/js/data.js"):
+                "tools/check_city_reborn.py", "cinematic/js/data.js",
+                "warsaw-map/data/locations.json", "warsaw-map/data/districts.json"):
         src = ROOT / rel
         if not src.exists():
             continue
@@ -189,7 +190,38 @@ def main() -> int:
     check("a plate without a story link stays valid",
           section(report, "powiązania z grą")["errors"] == [])
 
-    # ── 11. --online adds its own section only when asked (offline-safe wiring)
+    # ── 11. the map anchor must be a real WARSAW MAP location
+    edit_json(plates, lambda d: d["plates"][0].update({"mapPlace": "nie-ma-takiego-miejsca"}))
+    code, report = run_gate(copy)
+    check("a mapPlace the city database does not know is an error",
+          any("nie istnieje w WARSAW MAP" in e for e in section(report, "powiązania z mapą")["errors"]),
+          json.dumps(section(report, "powiązania z mapą"))[:200])
+    edit_json(plates, lambda d: d["plates"][0].update({"mapPlace": "pkin"}))
+    code, report = run_gate(copy)
+    check("a real WARSAW MAP location is accepted",
+          not any("pkin" in e for e in section(report, "powiązania z mapą")["errors"]))
+    edit_json(plates, lambda d: d["plates"][0].update({"mapPlace": ""}))
+
+    # ── 12. the district dictionary must translate to real ids
+    edit_json(plates, lambda d: d.setdefault("districtKeys", {}).update({"wola": "wola-fikcyjna"}))
+    code, report = run_gate(copy)
+    check("a district mapping to a non-existent district is an error",
+          any("wola-fikcyjna" in e for e in section(report, "powiązania z mapą")["errors"]),
+          json.dumps(section(report, "powiązania z mapą"))[:200])
+    edit_json(plates, lambda d: d["districtKeys"].update({"wola": "wola"}))
+
+    # ── 13. the public index must agree with the catalogue
+    edit_json(catalog, lambda d: d["plates"][0].update({"districtKey": "praga-polnoc"}))
+    code, report = run_gate(copy)
+    check("an index field drifting from the catalogue is an error",
+          any("districtKey" in e for e in section(report, "indeks publiczny")["errors"]),
+          json.dumps(section(report, "indeks publiczny"))[:200])
+    edit_json(catalog, lambda d: d["plates"][0].update({"districtKey": ""}))
+    code, report = run_gate(copy)
+    check("a matching index is accepted",
+          section(report, "indeks publiczny")["errors"] == [])
+
+    # ── 14. --online adds its own section only when asked (offline-safe wiring)
     code, report = run_gate(copy)
     check("external links are not contacted by default",
           section(report, "linki archiwów")["errors"] == []

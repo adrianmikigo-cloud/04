@@ -134,8 +134,13 @@ python3 tools/city_reborn.py dossier warsaw-plac-zamkowy-1945
 - [x] **Link mostka w drugą stronę**: panel w grze prowadzi prosto do dossier płyty (`../city-reborn/#/plate/<id>`),
       nie tylko do drzwi archiwum. Archiwum rozumie `#/plate/<id>` (także przy wejściu z adresu)
 - [x] **Bramka pilnuje powiązań**: `check_story_links` — `storyPlace` musi istnieć w atlasie gry (sekcja „powiązania z grą”)
-- [ ] `districtKey` w `plates.json` zgodny z `warsaw-map/data/districts.json` (wspólny słownik)
-- [ ] Płyty jako warstwa w WARSAW MAP (marker „tu było, tu jest rekonstrukcja”)
+- [x] **Wspólny słownik dzielnic**: `districtKeys` w `plates.json` (klucz → id WARSAW MAP, puste = nie mapujemy),
+      pilnowany przez bramkę; bramka sprawdza też, że każda dzielnica ma wpis
+- [x] **Płyty jako warstwa w WARSAW MAP**: karta miejsca z `mapPlace` pokazuje sekcję
+      „Tu było, tu jest rekonstrukcja” (źródło obok trzech wariantów AI, „hipoteza, nie dokumentacja”,
+      link do dossier); media.json dostaje `locationId` i `plateId` z indeksu publicznego
+- [x] **Publiczny kontrakt** `data/index.json` (`city-reborn/index@1`): 1,4 KB listy płyt bez wariantów
+      i podglądów — dla WARSAW MAP, gry i artykułów; bramka porównuje pole w pole z katalogiem
 - [ ] Więcej płyt z `storyPlace` — dziś jedyna płyta nie ma potwierdzonego miejsca (świadomie puste)
 
 ---

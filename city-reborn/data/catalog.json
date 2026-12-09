@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T09:02:44Z",
+ "generated": "2026-12-09T09:22:38Z",
  "project": "CITY REBORN",
  "version": 1,
  "note": "AI reconstructions are hypotheses of rebuilding, not documentation.",
@@ -146,6 +146,7 @@
     }
    ],
    "storyPlace": "",
+   "mapPlace": "",
    "sourceMeta": {
     "format": "png",
     "width": 1126,
@@ -164,7 +165,7 @@
    "historyCount": 0,
    "ready": 3,
    "dossier": "city-reborn/data/provenance/warsaw-1945-street-01.json",
-   "dossierSha256": "a3c6a2af2c2c86da7795a53745aa06d7305e131652a82c5b5b75b23492a267a8"
+   "dossierSha256": "7ec3ef900313a9a8007d124f9f70dc9aee03b35864efcc2d5a03517dcc855b90"
   }
  ],
  "stats": {

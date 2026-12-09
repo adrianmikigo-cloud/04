@@ -44,7 +44,7 @@ STEPS = [
     ("flow-page", ["python3", "tools/build_flow_page.py"],
      "flow/index.html", "statyczna strona FLOW z katalogu", False),
     ("city-reborn", ["python3", "tools/city_reborn.py", "publish"],
-     "city-reborn/data/catalog.json", "katalog CITY REBORN + allow-lista", False),
+     "city-reborn/data/catalog.json", "katalog CITY REBORN + indeks publiczny + allow-lista", False),
     ("studio-index", ["python3", "tools/build_studio_index.py"],
      "studio/studio-index.json", "indeks biblioteki mediów", False),
     ("studio-thumbs", ["python3", "tools/build_studio_thumbs.py"],

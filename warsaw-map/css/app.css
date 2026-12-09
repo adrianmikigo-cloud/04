@@ -743,6 +743,24 @@ html[data-theme="ivory"] .wm-pin{background:var(--panel);color:var(--ink)}
 .card-strip-row a:hover{border-color:var(--accent)}
 .card-strip-row img{width:74px;height:46px;object-fit:cover;display:block}
 .card-strip-more{display:inline-block;margin-top:.4rem;font-size:.68rem;color:var(--accent)}
+.card-strip-row a.is-reborn{position:relative;border-color:var(--accent)}
+.card-strip-row .ai-tag{position:absolute;left:3px;bottom:3px;font:600 .5rem/1 var(--mono,monospace);letter-spacing:.06em;padding:2px 3px;border-radius:3px;background:rgba(0,0,0,.72);color:var(--accent)}
+/* „Tu było, tu jest rekonstrukcja" — płyty CITY REBORN zakotwiczone w miejscu */
+.detail-reborn{margin:1rem 0;padding:.75rem 0 0;border-top:1px solid var(--line)}
+.detail-reborn h3{margin:0 0 .55rem}
+.reborn-plate{border:1px solid var(--line);border-radius:9px;padding:.6rem .7rem;margin-bottom:.7rem;background:rgba(255,255,255,.02)}
+.reborn-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-bottom:.45rem}
+.reborn-head b{font-size:.82rem}
+.reborn-head span{font:600 .62rem/1 var(--mono,monospace);color:var(--accent);letter-spacing:.05em}
+.reborn-pair{display:flex;gap:.4rem;align-items:stretch;overflow-x:auto}
+.reborn-pair>img{width:104px;height:66px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:0 0 auto}
+.reborn-pair .noimg{width:104px;height:66px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:6px;flex:0 0 auto}
+.reborn-variants{display:flex;gap:.35rem}
+.reborn-variants img{width:104px;height:66px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.reborn-note{font-size:.68rem;line-height:1.45;color:var(--muted,#9aa);margin:.5rem 0 .35rem}
+.reborn-note a{color:var(--accent)}
+.reborn-link{font-size:.7rem;color:var(--accent);text-decoration:none}
+.reborn-link:hover{text-decoration:underline}
 
 /* etykiety dzielnic na mapie offline */
 .wm-district-label{background:none !important;border:0 !important}

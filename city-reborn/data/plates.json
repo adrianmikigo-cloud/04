@@ -40,6 +40,13 @@
       "en": "unconfirmed"
     }
   },
+  "districtKeys": {
+    "srodmiescie": "srodmiescie",
+    "wola": "wola",
+    "praga": "praga-polnoc",
+    "stare-miasto": "srodmiescie",
+    "inne": ""
+  },
   "plates": [
     {
       "id": "warsaw-1945-street-01",

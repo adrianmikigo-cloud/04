@@ -250,17 +250,27 @@ def build() -> dict:
         })
 
     # 8 ── CITY REBORN: rekonstrukcje (jawnie oznaczone jako AI)
+    # The anchor comes from the public contract (data/index.json, written by
+    # `city_reborn.py publish`): a plate with `mapPlace` attaches to that WARSAW
+    # MAP location, a plate without it stays unanchored. Never inferred.
+    try:
+        cr_index = {p["id"]: p for p in load_json("city-reborn/data/index.json").get("plates", [])}
+    except Exception:
+        cr_index = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "city-reborn", "restored", "*", "*.png"))):
         variant = os.path.splitext(os.path.basename(path))[0]
         plate = os.path.basename(os.path.dirname(path))
         thumb = thumb_for(path, 900)
         w, h = dimensions(path)
+        anchor = (cr_index.get(plate) or {}).get("mapPlace") or None
         items.append({
             "id": "cr-" + plate + "-" + variant, "type": "image", "cat": "reconstruction",
             "title_pl": "CITY REBORN · " + variant,
             "title": "CITY REBORN · " + variant,
             "src": rel(path), "thumb": thumb or rel(path), "w": w, "h": h,
-            "locationId": None, "link": "../city-reborn/index.html",
+            "locationId": anchor,
+            "plateId": plate,
+            "link": "../city-reborn/#/plate/" + plate,
             "source": "city-reborn/restored",
             "note_pl": "Rekonstrukcja AI — hipoteza, nie dokumentacja",
         })
@@ -292,7 +302,10 @@ def main() -> int:
             return 1
         with open(OUT, encoding="utf-8") as fh:
             current = json.load(fh)
-        if current.get("counts") != data["counts"] or len(current.get("items", [])) != len(data["items"]):
+        cur_anchor = [(i.get("id"), i.get("locationId"), i.get("link")) for i in current.get("items", [])]
+        new_anchor = [(i.get("id"), i.get("locationId"), i.get("link")) for i in data["items"]]
+        if (current.get("counts") != data["counts"] or len(current.get("items", [])) != len(data["items"])
+                or cur_anchor != new_anchor):
             print("media.json nieaktualny — uruchom build_warsaw_media.py")
             return 1
         print(f"media.json aktualny: {len(data['items'])} elementów")
