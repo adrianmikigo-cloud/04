@@ -14,11 +14,16 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
   kontury 18 dzielnic z repo (`data/warszawa-dzielnice.geojson`, 79 KB) i etykiety.
   Gdy zdjęcia nie odpowiadają, podkład sam przechodzi na CARTO → OSM → **wektor**
   (granice dzielnic + Wisła), który działa całkowicie bez sieci.
-  Przełącznik **Satelita / Wektor / Noc** jest w rogu mapy, a przycisk ◐ wyłącza
-  kolor kinowy podkładu.
+  Przełącznik **Satelita / Wektor / Noc / Relief / Arcane / Oil / Retro** jest w rogu mapy.
+  Relief to cieniowana mapa topograficzna Esri. Noc i Arcane używają tej samej
+  stylizacji Arcane na ciemnych kafelkach CARTO, Oil to filtr na zdjęciach Esri,
+  a Retro stylizuje współczesną mapę CARTO na stary papier — nie jest mapą historyczną.
+  Wszystkie są płaskie: nie ma tu budynków 3D ani
+  możliwości pochylenia kamery. Przycisk ◐ wyłącza standardowy kolor kinowy;
+  stylizacje Noc, Arcane, Oil i Retro pozostają aktywne do zmiany podkładu.
 - **Karty miejsc** — adres, współrzędne GPS, dzielnica, opis, historia, architektura,
   powiązane miejsca, sceny produkcyjne. Przycisk **Pełny ekran** otwiera prezentację.
-- **Trasy** — 3 trasy (Trakt królewski, Praga i Wisła, Śladami mapy) z przystankami,
+- **Trasy** — 5 tras (Trakt królewski, Praga i Wisła, Śladami mapy, Nad Wisłą, Praga: świat bohaterów) z przystankami,
   czasem postoju i opisem ruchu kamery. Selektor trasy w narzędziach mapy działa
   w każdym układzie, nie tylko w panelu sterowania.
 - **Świat gry i księga** (`world.html`) — GAME WORLD: 5 misji FIVE VOICES i 6 miejsc gry
@@ -26,7 +31,7 @@ i kadry w jednej bazie danych. Aplikacja statyczna — działa na GitHub Pages b
 - **Panel produkcji** (`production.html`) — 112 kadrów KEYFRAME, 29 scen i 5 postaci
   powiązanych z miejscami; filtry (z miejscem / bez miejsca / bez mastera), wyszukiwarka
   i przypisywanie kadru do miejsca zapisywane w nakładce.
-- **Panel administracyjny** (`admin.html`) — edycja 47 miejsc bez backendu: nakładka w
+- **Panel administracyjny** (`admin.html`) — edycja 56 miejsc bez backendu: nakładka w
   `localStorage` (`warsaw-map.edits.v1`) stosowana od razu przez atlas, walidacja tym samym
   kontraktem, cofnięcie zmian, eksport/import JSON i zmiana kolejności miejsc.
 - **CINEMATIC TOUR** — pełnoekranowy przejazd po trasie: kamera leci do kolejnych
@@ -58,9 +63,9 @@ warsaw-map/
 ├─ js/store.js             dane, walidacja, wyszukiwanie, preferencje
 ├─ js/map.js               Leaflet: kafelki, fallback, markery, trasy
 ├─ js/app.js               UI: filtry, karta, prezentacja, tour, przełączniki
-├─ data/locations.json     47 miejsc + 12 kategorii
+├─ data/locations.json     56 miejsc + 12 kategorii
 ├─ data/districts.json     18 dzielnic
-├─ data/routes.json        3 trasy
+├─ data/routes.json        5 tras
 ├─ data/schema.json        kontrakt danych (JSON Schema)
 ├─ data/media.json         218 multimediów (generowany: tools/build_warsaw_media.py)
 ├─ gallery.html            centrum multimediów (8 trybów prezentacji)
@@ -161,10 +166,46 @@ mapa otwiera się normalnie.
 
 ## Rozwój
 
-Kolejne etapy opisane w [`ARCHITECTURE.md §8`](ARCHITECTURE.md): Google Flow (Faza 4).
+W karcie miejsca można przygotować i skopiować szkic promptu Flow / Veo; dla wybranej trasy używany jest opis kamery przystanku, o ile miejsce do niej należy. Generowanie klipu i załączenie obrazu odbywają się ręcznie poza atlasem. Kontekst historyczny na karcie prowadzi do CITY REBORN; obecny podkład nie jest mapą historyczną. Dalsze etapy opisano w [`ARCHITECTURE.md §8`](ARCHITECTURE.md).
 Gotowe moduły: [`production.html`](production.html) (Faza 3), [`world.html`](world.html)
 (Faza 6), [`admin.html`](admin.html) (Faza 7).
 
 Licencja mapy: zdjęcia lotnicze © Esri, Maxar, Earthstar Geographics, GIS User Community;
 kafelki alternatywne © OpenStreetMap contributors, © CARTO — atrybucja widoczna w rogu mapy.
 Wszystkie źródła są publiczne i nie wymagają klucza API.
+
+### Udostępnianie i GPX
+
+Przycisk „Udostępnij” na karcie miejsca otwiera systemowy dialog lub kopiuje bezpośredni link; bez dostępu do schowka można skopiować zaznaczony adres ręcznie. Po wybraniu trasy przycisk GPX pobiera jej przystanki jako trasę GPX. Są to punkty atlasu, **nie wyznaczona droga**: część lokalizacji jest orientacyjna albo fikcyjna. Nie traktuj ich jako dokładnych celów nawigacji.
+
+### Moja trasa
+
+W karcie miejsca wybierz „Dodaj do mojej trasy”, a następnie otwórz „Moja trasa” w narzędziach mapy. Możesz zmieniać kolejność, usuwać przystanki, pokazać je na mapie lub wyeksportować co najmniej dwa punkty do GPX. Lista jest przechowywana lokalnie w przeglądarce, nie synchronizuje się między urządzeniami. Połączenia są liniami prostymi, nie pieszą nawigacją.
+
+W panelu własnej trasy przycisk „Udostępnij” tworzy link do przystanków w ich kolejności (min. 2). Odbiorca widzi podgląd i może go odrzucić albo świadomie zastąpić trasę zapisaną lokalnie; nieznane i powtórzone identyfikatory są odrzucane. Link zawiera identyfikatory miejsc, a nie dane osobowe ani edycje z panelu admina.
+
+Audyt źródeł i punktów dziewięciu nowych miejsc: [`AUDIT_MIEJSC.md`](AUDIT_MIEJSC.md). Pozostałe miejsca nie zostały w nim zweryfikowane.
+
+### Filtry danych
+
+W panelu listy miejsc rozwiń „Dokładność i zdjęcia”, aby zawęzić listę i mapę według oznaczenia lokalizacji oraz obecności obrazu karty. Filtry łączą się z dzielnicą, kategoriami i przełącznikiem fikcji; przycisk „Wyczyść filtry” przywraca całość. Oznaczenie dokładności jest deklaracją w danych, nie potwierdzeniem audytu, a obraz może być ilustracją. Panel listy jest dostępny w układach MAP, MIN i 3D (oraz MGZ na większym ekranie).
+
+### Biblioteka własnych tras
+
+W panelu „Moja trasa” rozwiń „Biblioteka tras” i zapisz bieżącą trasę pod unikalną nazwą. Można przechowywać do 30 kopii. Wczytanie po potwierdzeniu zastępuje bieżący szkic; późniejsza edycja szkicu nie zmienia kopii w bibliotece. Usunięcie kopii wymaga potwierdzenia. Biblioteka i szkic są wyłącznie w tej przeglądarce: wyczyszczenie danych przeglądarki może je usunąć; nie synchronizują się między urządzeniami.
+
+Nazwę zapisanej kopii można zmienić. Przycisk „Aktualizuj” zastępuje jej przystanki bieżącym szkicem po potwierdzeniu; nie zmienia innych kopii.
+
+### Cinematic Tour własnej trasy
+
+Po dodaniu co najmniej dwóch miejsc w panelu „Moja trasa” wybierz „Cinematic Tour”. Prezentacja odtwarza kopię bieżącej kolejności, pokazuje opis i oznacza miejsca fikcyjne lub orientacyjne. Dostępne są przyciski pauzy, następnego i poprzedniego przystanku oraz Escape. To prezentacja mapy, nie nawigacja piesza ani gotowy film.
+
+### Trasy tematyczne
+
+„Nad Wisłą: dwa brzegi” i „Praga: świat bohaterów” to wirtualne prezentacje punktów atlasu. Ich opisy wyświetlają się po wybraniu trasy na mapie; dostępne są także w CINEMATIC TOUR. Trasa praska miesza miejsca rzeczywiste i fikcyjne, które są oznaczone na przystankach. Linie nie są wyznaczoną drogą, a czas w danych ma charakter orientacyjny.
+
+Na karcie miejsca sekcja „Trasy z tym miejscem” pokazuje gotowe trasy atlasu, numer przystanku oraz informację, czy trasa zawiera fikcję. Można pokazać trasę na mapie albo uruchomić Cinematic Tour. Własne trasy zapisane w przeglądarce nie są tu wyliczane.
+
+Po wybraniu gotowej trasy panel na mapie pokazuje uporządkowaną listę przystanków z oznaczeniami fikcji i lokalizacji przybliżonych. Kliknięcie otwiera kartę, gdzie można przejść do sąsiednich przystanków. Zamknięty panel da się przywrócić przyciskiem „Pokaż przystanki wybranej trasy”.
+
+Po wyświetleniu własnej trasy na mapie ten sam panel pokazuje także jej przystanki; zmiana kolejności w konstruktorze aktualizuje listę. Przycisk Cinematic Tour na mapie odtwarza aktualnie wyświetlaną własną trasę.

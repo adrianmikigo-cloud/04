@@ -11,6 +11,16 @@
   const esc = (s) => String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+  // Stare rekordy mają etykiety tekstowe; linkujemy tylko jawne adresy HTTPS.
+  function sourceHTML(source) {
+    const value = String(source || "");
+    try {
+      const url = new URL(value);
+      if (url.protocol === "https:") return '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">' + esc(url.hostname) + ' ↗</a>';
+    } catch (e) { /* etykieta źródła bez adresu */ }
+    return esc(value);
+  }
+
   const LAYOUTS = [
     { id: "map-full", label: "MAP", name: "Cinematic Fullscreen Map", name_pl: "Pełnoekranowa mapa" },
     { id: "atlas", label: "ATL", name: "Dark Editorial Atlas", name_pl: "Edytorialny atlas" },
@@ -40,7 +50,12 @@
     district: "",
     query: "",
     selected: null,
-    tour: { routeId: null, idx: 0, timer: null, playing: true },
+    showFiction: true,
+    precisionFilter: "",
+    imageFilter: "",
+    customRoute: [],
+    customRouteShown: false,
+    tour: { routeId: null, route: null, fromCustom: false, returnFocus: null, idx: 0, timer: null, playing: true },
   };
 
   let map = null;
@@ -49,6 +64,10 @@
 
   /* ── narzędzia ─────────────────────────────────────────────────────── */
   function matches(l) {
+    if (!state.showFiction && l.precision === "fiction") return false;
+    if (state.precisionFilter && l.precision !== state.precisionFilter) return false;
+    if (state.imageFilter === "with" && !l.image) return false;
+    if (state.imageFilter === "without" && l.image) return false;
     if (state.categories.size && !state.categories.has(l.category)) return false;
     if (state.district && l.district !== state.district) return false;
     if (state.query) {
@@ -74,7 +93,7 @@
       return;
     }
 
-    box.innerHTML = list.slice(0, 60).map((l) => {
+    box.innerHTML = list.map((l) => {
       const cat = l._cat || {};
       const thumb = l.image
         ? '<img class="thumb" src="' + l.image + '" alt="" loading="lazy">'
@@ -105,6 +124,15 @@
 
   function resetFilters() {
     state.categories.clear();
+    state.showFiction = true;
+    state.precisionFilter = "";
+    state.imageFilter = "";
+    const precisionSel = $("#precisionSel"), imageSel = $("#imageSel");
+    if (precisionSel) precisionSel.value = "";
+    if (imageSel) imageSel.value = "";
+    $$(".rail button[data-district]").forEach((b) => b.setAttribute("aria-pressed", String(!b.dataset.district)));
+    const fictionBtn = $("#fictionBtn");
+    if (fictionBtn) fictionBtn.setAttribute("aria-pressed", "true");
     state.district = "";
     state.query = "";
     $("#q").value = "";
@@ -124,6 +152,267 @@
       const on = state.categories.has(b.dataset.cat) || state.categories.size === 0;
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+  }
+
+  /* GPX zawiera kolejność punktów, nie wyznaczoną drogę po ulicach. */
+  function routeGPX(route) {
+    const points = route.stops.map((stop) => ({ stop, place: WM.store.byId(stop.locationId) }));
+    if (points.some((p) => !p.place)) throw new Error("Brak miejsca w trasie");
+    const description = "Punkty trasy atlasu, nie nawigacja po drogach. Miejsca fikcyjne i przybliżone nie są dokładnymi celami podróży.";
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<gpx version="1.1" creator="WARSAW MAP" xmlns="http://www.topografix.com/GPX/1/1">\n' +
+      '<metadata><name>' + esc(route.name_pl) + '</name><desc>' + esc(description) + '</desc></metadata>\n' +
+      '<rte><name>' + esc(route.name_pl) + '</name><desc>' + esc(description) + '</desc>\n' +
+      points.map(({ stop, place }) => {
+        const label = place.precision === "fiction" ? "Fikcja" : place.precision === "approx" ? "Lokalizacja przybliżona" : "Lokalizacja dokładna";
+        return '<rtept lat="' + place.lat + '" lon="' + place.lng + '"><name>' + esc(place.name_pl) +
+          '</name><desc>' + esc(label + (stop.note_pl ? " — " + stop.note_pl : "")) + '</desc></rtept>';
+      }).join("\n") + '\n</rte>\n</gpx>\n';
+  }
+
+  function downloadGPX(route, filename) {
+    try {
+      const blob = new Blob([routeGPX(route)], { type: "application/gpx+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = filename;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("GPX: punkty trasy, nie nawigacja po drogach");
+    } catch (e) { toast("Nie udało się przygotować pliku GPX"); }
+  }
+
+  const CUSTOM_ROUTE_KEY = "warsaw-map.custom-route.v1";
+  function saveCustomRoute() {
+    try { localStorage.setItem(CUSTOM_ROUTE_KEY, JSON.stringify(state.customRoute)); return true; }
+    catch (e) { toast("Nie udało się zapisać trasy w tej przeglądarce"); return false; }
+  }
+  function customRouteData() {
+    return { name_pl: "Moja trasa", id: "moja-trasa", stops: state.customRoute.map((id) => ({ locationId: id })) };
+  }
+  function renderCustomRoute() {
+    const list = $("#customRouteStops");
+    $("#customRouteCount").textContent = state.customRoute.length;
+    list.innerHTML = state.customRoute.map((id, i) => {
+      const l = WM.store.byId(id);
+      const label = l.precision === "fiction" ? " · fikcja" : l.precision === "approx" ? " · rejon" : "";
+      return '<li><span>' + esc(l.name_pl) + '<small>' + esc(l.district + label) + '</small></span>' +
+        '<div><button type="button" data-move="up" data-index="' + i + '" aria-label="Przesuń w górę: ' + esc(l.name_pl) + '"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" data-move="down" data-index="' + i + '" aria-label="Przesuń w dół: ' + esc(l.name_pl) + '"' + (i === state.customRoute.length - 1 ? ' disabled' : '') + '>↓</button>' +
+        '<button type="button" data-move="remove" data-index="' + i + '" aria-label="Usuń: ' + esc(l.name_pl) + '">×</button></div></li>';
+    }).join("");
+    if (!state.customRoute.length) list.innerHTML = '<li class="custom-route-empty">Trasa jest pusta. Otwórz kartę miejsca i wybierz „Dodaj do mojej trasy”.</li>';
+    $("#customRouteMap").disabled = state.customRoute.length < 2 || !map;
+    $("#customRouteGPX").disabled = state.customRoute.length < 2;
+    $("#customRouteTour").disabled = state.customRoute.length < 2;
+    $("#customRouteShare").disabled = state.customRoute.length < 2;
+    $("#customRouteShareBox").hidden = true;
+    $("#customRouteClear").disabled = !state.customRoute.length;
+  }
+  function updateCustomRouteMap() {
+    if (!map || !state.customRouteShown) return;
+    if (state.customRoute.length >= 2) {
+      map.showRoute(customRouteData());
+      renderRouteInfo(customRouteData(), !$("#routeInfo").hidden);
+    } else {
+      map.clearRoute(); state.customRouteShown = false;
+      renderRouteInfo(null, false);
+    }
+    if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
+  }
+  /* Biblioteka przechowuje kopie; bieżąca trasa nadal ma swój osobny klucz. */
+  const ROUTE_LIBRARY_KEY = "warsaw-map.route-library.v1";
+  function readRouteLibrary() {
+    try {
+      const raw = localStorage.getItem(ROUTE_LIBRARY_KEY);
+      if (raw === null) return [];
+      const data = JSON.parse(raw);
+      if (!Array.isArray(data) || data.length > 30 || data.some((r) => !r || typeof r.name !== "string" || !r.name.trim() || r.name.length > 80 || !Array.isArray(r.stops) || !r.stops.length || r.stops.length > 100 || r.stops.some((id) => typeof id !== "string"))) return null;
+      return data;
+    } catch (e) { return null; }
+  }
+  function writeRouteLibrary(library) {
+    try { localStorage.setItem(ROUTE_LIBRARY_KEY, JSON.stringify(library)); return true; }
+    catch (e) { $("#routeLibraryStatus").textContent = "Nie udało się zapisać biblioteki w tej przeglądarce."; return false; }
+  }
+  function renderRouteLibrary() {
+    const library = readRouteLibrary(), list = $("#routeLibraryList");
+    if (!library) {
+      list.innerHTML = "";
+      $("#routeLibraryStatus").textContent = "Nie można odczytać biblioteki. Nie zmieniono zapisanych danych.";
+      return;
+    }
+    list.innerHTML = library.length ? library.map((r, i) => {
+      const valid = r.stops.every((id) => WM.store.byId(id)) && new Set(r.stops).size === r.stops.length;
+      return '<li><span><b>' + esc(r.name) + '</b><small>' + r.stops.length + ' przystanków' + (valid ? '' : ' · zawiera nieznane lub powtórzone miejsca') + '</small></span>' +
+        '<div><button type="button" data-library-action="load" data-index="' + i + '" aria-label="Wczytaj: ' + esc(r.name) + '"' + (valid ? '' : ' disabled') + '>Wczytaj</button> ' +
+        '<button type="button" data-library-action="rename" data-index="' + i + '" aria-label="Zmień nazwę: ' + esc(r.name) + '">Zmień nazwę</button> ' +
+        '<button type="button" data-library-action="update" data-index="' + i + '" aria-label="Zastąp zawartość bieżącą trasą: ' + esc(r.name) + '">Aktualizuj</button> ' +
+        '<button type="button" data-library-action="delete" data-index="' + i + '" aria-label="Usuń: ' + esc(r.name) + '">Usuń</button></div></li>';
+    }).join("") : '<li class="custom-route-empty">Brak zapisanych tras.</li>';
+  }
+  function initRouteLibrary() {
+    renderRouteLibrary();
+    $("#routeLibraryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = $("#routeLibraryStatus"), name = $("#routeLibraryName").value.trim(), library = readRouteLibrary();
+      if (!library) { status.textContent = "Nie można odczytać biblioteki; zapis został przerwany."; return; }
+      if (!name || name.length > 80) { status.textContent = "Wpisz nazwę trasy (maksymalnie 80 znaków)."; return; }
+      if (!state.customRoute.length) { status.textContent = "Dodaj przynajmniej jedno miejsce do bieżącej trasy."; return; }
+      if (library.length >= 30) { status.textContent = "Limit biblioteki to 30 tras."; return; }
+      if (library.some((r) => r.name.toLocaleLowerCase("pl") === name.toLocaleLowerCase("pl"))) { status.textContent = "Taka nazwa już istnieje. Wybierz inną nazwę."; return; }
+      if (writeRouteLibrary(library.concat([{ name, stops: state.customRoute.slice() }]))) {
+        $("#routeLibraryName").value = ""; status.textContent = "Zapisano kopię: " + name; renderRouteLibrary();
+      }
+    });
+    $("#routeLibraryList").addEventListener("click", (e) => {
+      const button = e.target.closest("button[data-library-action]");
+      if (!button) return;
+      const library = readRouteLibrary();
+      if (!library) { renderRouteLibrary(); return; }
+      const i = Number(button.dataset.index), r = library[i];
+      if (!r) return;
+      if (button.dataset.libraryAction === "load") {
+        if (!r.stops.every((id) => WM.store.byId(id)) || new Set(r.stops).size !== r.stops.length) { renderRouteLibrary(); return; }
+        if (!window.confirm('Wczytać „' + r.name + '” i zastąpić bieżącą trasę?')) return;
+        state.customRoute = r.stops.slice();
+        const saved = saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+        $("#routeLibraryStatus").textContent = saved ? "Wczytano: " + r.name : "Wczytano w tej sesji, ale nie udało się zapisać bieżącej trasy.";
+      } else if (button.dataset.libraryAction === "rename") {
+        const value = window.prompt("Nowa nazwa trasy (maksymalnie 80 znaków):", r.name);
+        if (value === null) return;
+        const name = value.trim();
+        const status = $("#routeLibraryStatus");
+        if (!name || name.length > 80) { status.textContent = "Wpisz nazwę trasy (maksymalnie 80 znaków)."; return; }
+        if (library.some((other, index) => index !== i && other.name.toLocaleLowerCase("pl") === name.toLocaleLowerCase("pl"))) {
+          status.textContent = "Taka nazwa już istnieje. Wybierz inną nazwę."; return;
+        }
+        const oldName = r.name; r.name = name;
+        if (writeRouteLibrary(library)) { status.textContent = "Zmieniono nazwę: " + oldName + " → " + name; renderRouteLibrary(); }
+      } else if (button.dataset.libraryAction === "update") {
+        const status = $("#routeLibraryStatus");
+        if (!state.customRoute.length) { status.textContent = "Dodaj przynajmniej jedno miejsce do bieżącej trasy."; return; }
+        if (!window.confirm('Zastąpić zapisane przystanki trasy „' + r.name + '” bieżącą trasą (' + state.customRoute.length + ' miejsc)?')) return;
+        r.stops = state.customRoute.slice();
+        if (writeRouteLibrary(library)) { status.textContent = "Zaktualizowano kopię: " + r.name; renderRouteLibrary(); }
+      } else if (button.dataset.libraryAction === "delete") {
+        if (!window.confirm('Usunąć z biblioteki trasę „' + r.name + '”?')) return;
+        library.splice(i, 1);
+        if (writeRouteLibrary(library)) { $("#routeLibraryStatus").textContent = "Usunięto: " + r.name; renderRouteLibrary(); }
+      }
+    });
+  }
+
+  function renderRouteInfo(route, open) {
+    $("#routeInfo").hidden = !route || !open;
+    $("#routeInfoOpen").hidden = !route || open;
+    $("#routeInfoTitle").textContent = route ? route.name_pl : "";
+    $("#routeInfoTheme").textContent = route ? (route.theme_pl || "Twoja trasa zapisana w tej przeglądarce.") : "";
+    $("#routeInfoStops").innerHTML = route ? route.stops.map((stop) => {
+      const place = WM.store.byId(stop.locationId);
+      if (!place) return "";
+      const precision = place.precision === "fiction" ? "fikcja" : place.precision === "approx" ? "rejon" : "";
+      return '<li><button type="button" data-route-location="' + esc(place.id) + '">' + esc(place.name_pl) + '<small>' + esc(precision) + '</small></button></li>';
+    }).join("") : "";
+  }
+
+  function routeShareURL() {
+    const url = new URL(location.href);
+    url.search = ""; url.hash = "";
+    url.searchParams.set("route", state.customRoute.join(","));
+    return url.href;
+  }
+  function parseSharedRoute(raw) {
+    if (!raw || raw.length > 1800) return null;
+    const ids = raw.split(",");
+    if (ids.length < 2 || ids.length > 100 || new Set(ids).size !== ids.length || ids.some((id) => !WM.store.byId(id))) return null;
+    return ids;
+  }
+  function clearSharedRouteURL() {
+    const url = new URL(location.href);
+    url.searchParams.delete("route");
+    try { history.replaceState(history.state, "", url.href); } catch (e) { /* adres pozostaje bez zmian */ }
+  }
+  function previewSharedRoute() {
+    const raw = new URLSearchParams(location.search).get("route");
+    if (raw === null) return;
+    const preview = $("#sharedRoutePreview");
+    const ids = parseSharedRoute(raw);
+    $("#customRoute").hidden = false;
+    preview.hidden = false;
+    $("#sharedRouteAccept").disabled = !ids;
+    $("#sharedRouteMessage").textContent = ids
+      ? "Podgląd " + ids.length + " przystanków. Import zastąpi trasę zapisaną w tej przeglądarce."
+      : "Link jest nieprawidłowy lub zawiera nieznane miejsca. Nie można go zaimportować.";
+    $("#sharedRouteStops").innerHTML = ids ? ids.map((id) => {
+      const l = WM.store.byId(id);
+      const label = l.precision === "fiction" ? " · fikcja" : l.precision === "approx" ? " · rejon" : "";
+      return "<li>" + esc(l.name_pl + label) + "</li>";
+    }).join("") : "";
+    $("#sharedRouteAccept").onclick = () => {
+      if (!ids) return;
+      state.customRoute = ids.slice();
+      const saved = saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+      preview.hidden = true; clearSharedRouteURL();
+      if (saved) toast("Zaimportowano trasę");
+    };
+    $("#sharedRouteDismiss").onclick = () => { preview.hidden = true; clearSharedRouteURL(); toast("Odrzucono trasę z linku"); };
+  }
+  function initCustomRoute() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOM_ROUTE_KEY) || "[]");
+      if (Array.isArray(saved)) state.customRoute = [...new Set(saved.filter((id) => typeof id === "string" && WM.store.byId(id)))];
+    } catch (e) { state.customRoute = []; }
+    renderCustomRoute();
+    initRouteLibrary();
+    $("#customRouteOpen").addEventListener("click", () => { $("#customRoute").hidden = false; $("#customRouteClose").focus(); });
+    $("#customRouteClose").addEventListener("click", () => { $("#customRoute").hidden = true; $("#customRouteOpen").focus(); });
+    $("#customRouteStops").addEventListener("click", (e) => {
+      const button = e.target.closest("button[data-move]");
+      if (!button) return;
+      const i = Number(button.dataset.index), action = button.dataset.move;
+      if (action === "remove") state.customRoute.splice(i, 1);
+      else {
+        const j = i + (action === "up" ? -1 : 1);
+        if (j < 0 || j >= state.customRoute.length) return;
+        [state.customRoute[i], state.customRoute[j]] = [state.customRoute[j], state.customRoute[i]];
+      }
+      saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+    });
+    $("#customRouteClear").addEventListener("click", () => { state.customRoute = []; saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap(); });
+    $("#customRouteMap").addEventListener("click", () => {
+      if (!map || state.customRoute.length < 2) return;
+      state.customRouteShown = true; map.showRoute(customRouteData());
+      $("#routeSel").value = ""; $("#gpxBtn").disabled = true; $("#gpxNote").hidden = true;
+      renderRouteInfo(customRouteData(), true);
+      if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
+      $("#customRoute").hidden = true;
+      toast("Moja trasa: połączenia w linii prostej");
+    });
+    $("#customRouteTour").addEventListener("click", () => {
+      if (state.customRoute.length < 2) return;
+      startTour(customRouteData(), true);
+    });
+    $("#customRouteShare").addEventListener("click", async () => {
+      if (state.customRoute.length < 2) return;
+      const url = routeShareURL();
+      const field = $("#customRouteShareURL");
+      $("#customRouteShareBox").hidden = false; field.value = url;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+        await navigator.clipboard.writeText(url); toast("Link do trasy skopiowany");
+      } catch (e) { field.focus(); field.select(); toast("Skopiuj zaznaczony link ręcznie"); }
+    });
+    previewSharedRoute();
+    $("#customRouteGPX").addEventListener("click", () => { if (state.customRoute.length >= 2) downloadGPX(customRouteData(), "warsaw-map-moja-trasa.gpx"); });
+  }
+
+  function placeURL(id) {
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("place", id);
+    return url.href;
   }
 
   /* ── karta miejsca ─────────────────────────────────────────────────── */
@@ -155,6 +444,25 @@
       return r ? '<a href="#" data-related="' + r.id + '">' + esc(r.name_pl) + "</a>" : "";
     }).join("");
 
+    const selectedRoute = state.customRouteShown ? customRouteData() : WM.store.db.routes.find((r) => r.id === ($("#routeSel") && $("#routeSel").value));
+    const selectedIndex = selectedRoute ? selectedRoute.stops.findIndex((s) => s.locationId === l.id) : -1;
+    const prevStop = selectedIndex > 0 ? WM.store.byId(selectedRoute.stops[selectedIndex - 1].locationId) : null;
+    const nextStop = selectedIndex >= 0 && selectedIndex < selectedRoute.stops.length - 1 ? WM.store.byId(selectedRoute.stops[selectedIndex + 1].locationId) : null;
+    const routeNav = selectedIndex < 0 ? "" : '<section class="place-route-nav" aria-label="Przystanki wybranej trasy"><h3>' + esc(selectedRoute.name_pl) + '</h3>' +
+      '<p>Przystanek ' + (selectedIndex + 1) + ' / ' + selectedRoute.stops.length + '</p><div>' +
+      (prevStop ? '<button class="btn" type="button" data-route-stop="' + esc(prevStop.id) + '">← ' + esc(prevStop.name_pl) + '</button>' : '') +
+      (nextStop ? '<button class="btn" type="button" data-route-stop="' + esc(nextStop.id) + '">' + esc(nextStop.name_pl) + ' →</button>' : '') + '</div></section>';
+
+    const placeRoutes = WM.store.db.routes.filter((r) => r.stops.some((s) => s.locationId === l.id));
+    const routesHTML = placeRoutes.length ? placeRoutes.map((r) => {
+      const stopIndex = r.stops.findIndex((s) => s.locationId === l.id);
+      const hasFiction = r.stops.some((s) => { const place = WM.store.byId(s.locationId); return place && place.precision === "fiction"; });
+      return '<li class="place-route"><div><b>' + esc(r.name_pl) + '</b><small>Przystanek ' + (stopIndex + 1) + ' / ' + r.stops.length +
+        (hasFiction ? ' · zawiera fikcję' : '') + '</small></div><div class="place-route-actions">' +
+        '<button class="btn" type="button" data-place-route-map="' + esc(r.id) + '">Pokaż trasę</button>' +
+        '<button class="btn" type="button" data-place-route-tour="' + esc(r.id) + '">Cinematic Tour</button></div></li>';
+    }).join("") : '';
+
     detail.innerHTML =
       '<div class="detail-hero">' + hero + '<div class="veil"></div>' +
         '<div class="badge"><span>' + esc(cat.name_pl || "") + "</span>" +
@@ -177,12 +485,20 @@
         "<h3>Historia</h3><ul>" + (l.history_pl || []).map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul>" +
         "<h3>Architektura</h3><p>" + esc(l.architecture_pl) + "</p>" +
         prodHTML +
+        routeNav +
+        '<section class="place-routes" aria-label="Trasy z tym miejscem"><h3>Trasy z tym miejscem</h3>' +
+          (routesHTML ? '<p class="muted">Gotowe trasy atlasu. Linie na mapie nie wyznaczają drogi.</p><ul>' + routesHTML + '</ul>' : '<p class="muted">To miejsce nie występuje w gotowych trasach atlasu. Możesz dodać je do własnej trasy.</p>') +
+        '</section>' +
+        '<h3>Warszawa w czasie</h3><p class="muted">Historia powyżej opisuje to miejsce; obecny podkład nie jest mapą historyczną. Zobacz artystyczne rekonstrukcje w <a href="../city-reborn/">CITY REBORN</a>.</p>' +
+        '<section class="flow-prompt" aria-label="Prompt do Flow"><h3>Prompt do Flow / Veo</h3><p class="muted">Szkic do skopiowania — generowanie klipu odbywa się poza atlasem.</p><textarea aria-label="Prompt do Flow" rows="7" readonly></textarea><button class="btn" type="button" data-act="copy-prompt">Kopiuj prompt</button> <a href="../flow/">Otwórz FLOW →</a></section>' +
         (related ? '<h3>Powiązane miejsca</h3><div class="chips">' + related + "</div>" : "") +
-        '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map((s) => esc(s)).join(" · ") + "</p>" +
+        '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map(sourceHTML).join(" · ") + "</p>" +
       "</div>" +
       '<div class="detail-actions">' +
         '<button class="btn primary" type="button" data-act="present">Pełny ekran</button>' +
         '<button class="btn" type="button" data-act="fly">Pokaż na mapie</button>' +
+        '<button class="btn" type="button" data-act="share">Udostępnij</button>' +
+        '<button class="btn" type="button" data-act="add-route">Dodaj do mojej trasy</button>' +
         '<a class="btn" href="gallery.html#loc=' + l.id + '">Galeria</a>' +
       "</div>";
 
@@ -204,6 +520,73 @@
 
     detail.classList.add("is-open");
     detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+    $$("[data-route-stop]", detail).forEach((button) => button.addEventListener("click", () => {
+      openLocation(button.dataset.routeStop, { focus: true });
+      const heading = $("#detail .detail-body h2");
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    }));
+    $$("[data-place-route-map]", detail).forEach((button) => button.addEventListener("click", () => {
+      const select = $("#routeSel");
+      if (!select || !WM.store.db.routes.some((r) => r.id === button.dataset.placeRouteMap)) return;
+      select.value = button.dataset.placeRouteMap;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      closeDetail();
+      if (select.focus) select.focus();
+    }));
+    $$("[data-place-route-tour]", detail).forEach((button) => button.addEventListener("click", () => startTour(button.dataset.placeRouteTour)));
+
+    detail.querySelector('[data-act="add-route"]').addEventListener("click", () => {
+      if (state.customRoute.includes(l.id)) { toast("To miejsce jest już na trasie"); return; }
+      state.customRoute.push(l.id);
+      const saved = saveCustomRoute(); renderCustomRoute(); updateCustomRouteMap();
+      if (saved) toast("Dodano do mojej trasy");
+    });
+    detail.querySelector('[data-act="share"]').addEventListener("click", async () => {
+      const url = placeURL(l.id);
+      if (navigator.share) {
+        try { await navigator.share({ title: l.name_pl, url }); return; }
+        catch (e) { if (e.name === "AbortError") return; }
+      }
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+        await navigator.clipboard.writeText(url);
+        toast("Link do miejsca skopiowany");
+      } catch (e) {
+        let input = detail.querySelector(".share-url");
+        if (!input) {
+          input = document.createElement("input");
+          input.className = "share-url";
+          input.setAttribute("aria-label", "Link do miejsca — skopiuj ręcznie");
+          input.readOnly = true;
+          detail.querySelector(".detail-actions").appendChild(input);
+        }
+        input.value = url; input.focus(); input.select();
+        toast("Skopiuj zaznaczony link ręcznie");
+      }
+    });
+    const routeId = $("#routeSel") && $("#routeSel").value;
+    const route = WM.store.db.routes.find((r) => r.id === routeId);
+    const stop = route && route.stops.find((s) => s.locationId === l.id);
+    const prompt = [
+      "Cinematic video, Warsaw: " + l.name_pl + ", " + l.district + ".",
+      l.summary_pl,
+      l.precision === "fiction" ? "Fictional location in the WARSAW FIVE universe; not a documentary reconstruction." : "Respect the recognizable architecture and geography of the location.",
+      stop && stop.camera ? "Camera direction: " + stop.camera : "Camera direction: slow cinematic movement, 35 mm lens.",
+      "Atmosphere: cinematic natural light, detailed urban textures, coherent perspective.",
+      l.image ? "Reference image available in the place card; attach it manually in Flow if desired." : "No reference image is available in the atlas."
+    ].join("\n");
+    const promptField = detail.querySelector(".flow-prompt textarea");
+    promptField.value = prompt;
+    detail.querySelector('[data-act="copy-prompt"]').addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+        await navigator.clipboard.writeText(prompt);
+        toast("Prompt skopiowany");
+      } catch (e) {
+        promptField.focus(); promptField.select();
+        toast("Zaznaczono prompt — skopiuj go ręcznie");
+      }
+    });
     detail.querySelector('[data-act="present"]').addEventListener("click", () => present(l));
     detail.querySelector('[data-act="fly"]').addEventListener("click", () => {
       map && map.flyTo(l, 16);
@@ -244,24 +627,41 @@
   function closePresent() { $("#present").classList.remove("is-open"); }
 
   /* ── CINEMATIC TOUR ────────────────────────────────────────────────── */
-  function startTour(routeId) {
-    const route = WM.store.db.routes.find((r) => r.id === routeId);
-    if (!route) return;
-    state.tour.routeId = routeId;
+  function startTour(routeOrId, fromCustom) {
+    const original = typeof routeOrId === "string" ? WM.store.db.routes.find((r) => r.id === routeOrId) : routeOrId;
+    if (!original || !Array.isArray(original.stops) || original.stops.length < 2 || original.stops.some((s) => !WM.store.byId(s.locationId))) return false;
+    // Kopia kolejności: późniejsza edycja szkicu nie zmienia trwającego przejazdu.
+    const route = { id: original.id, name_pl: original.name_pl, stops: original.stops.map((s) => ({ ...s })) };
+    clearTimeout(state.tour.timer);
+    state.tour.routeId = route.id;
+    state.tour.route = route;
+    state.tour.fromCustom = !!fromCustom;
+    state.tour.returnFocus = fromCustom ? $("#customRouteTour") : document.activeElement;
     state.tour.idx = 0;
     state.tour.playing = true;
     $("#tour").classList.add("is-open");
     $("#tourPlay").textContent = "Pauza";
     $("#tourRoute").textContent = route.name_pl;
-    if (!tourMap) tourMap = new WM.MapView($("#tour-map"), {});
-    tourMap.setData(route.stops.map((s) => WM.store.byId(s.locationId)).filter(Boolean));
-    tourMap.showRoute(route);
-    tourStep(0, true);
-    scheduleTour();
+    try {
+      if (!tourMap) tourMap = new WM.MapView($("#tour-map"), {});
+      tourMap.map.invalidateSize();
+      tourMap.setData(route.stops.map((s) => WM.store.byId(s.locationId)));
+      tourMap.showRoute(route);
+      tourStep(0, true);
+      if (fromCustom) $("#customRoute").hidden = true;
+      $("#tourClose").focus();
+      scheduleTour();
+      return true;
+    } catch (e) {
+      $("#tour").classList.remove("is-open");
+      state.tour.playing = false;
+      toast("Nie udało się uruchomić prezentacji mapy");
+      return false;
+    }
   }
 
   function tourStep(i, instant) {
-    const route = WM.store.db.routes.find((r) => r.id === state.tour.routeId);
+    const route = state.tour.route;
     if (!route) return;
     const n = route.stops.length;
     state.tour.idx = (i + n) % n;
@@ -270,7 +670,8 @@
     if (!l) return;
     $("#tourStep").textContent = "Przystanek " + (state.tour.idx + 1) + " / " + n;
     $("#tourTitle").textContent = l.name_pl;
-    $("#tourNote").textContent = s.note_pl || "";
+    $("#tourNote").textContent = s.note_pl || l.summary_pl || "";
+    $("#tourPrecision").textContent = l.precision === "fiction" ? "Miejsce fikcyjne" : l.precision === "approx" ? "Lokalizacja orientacyjna" : "";
     $("#tourProgress").style.width = ((state.tour.idx + 1) / n * 100) + "%";
     if (tourMap) {
       if (instant) tourMap.map.setView([l.lat, l.lng], 15, { animate: false });
@@ -287,7 +688,12 @@
   function stopTour() {
     clearTimeout(state.tour.timer);
     state.tour.playing = false;
+    const wasOpen = $("#tour").classList.contains("is-open");
     $("#tour").classList.remove("is-open");
+    if (wasOpen && state.tour.fromCustom) $("#customRoute").hidden = false;
+    if (wasOpen && state.tour.returnFocus && state.tour.returnFocus.isConnected) state.tour.returnFocus.focus();
+    state.tour.fromCustom = false;
+    state.tour.returnFocus = null;
   }
 
   /* ── filtry / UI ───────────────────────────────────────────────────── */
@@ -306,9 +712,9 @@
     }).join("");
     rail.innerHTML = intro + "<h5>Kategorie</h5>" + cats +
       '<h5 style="margin-top:.9rem">Dzielnice</h5>' +
-      '<button type="button" data-district="" aria-pressed="true"><span class="g">◈</span><span class="lbl">Cała Warszawa</span></button>' +
+      '<button type="button" data-district="" aria-pressed="' + String(!state.district) + '"><span class="g">◈</span><span class="lbl">Cała Warszawa</span></button>' +
       WM.store.db.districts.filter((d) => d.count).map((d) =>
-        '<button type="button" data-district="' + esc(d.name_pl) + '" aria-pressed="false">' +
+        '<button type="button" data-district="' + esc(d.name_pl) + '" aria-pressed="' + String(state.district === d.name_pl) + '">' +
         '<span class="g" style="color:' + d.color + '">·</span><span class="lbl">' + esc(d.name_pl) + "</span>" +
         '<span class="n">' + d.count + "</span></button>").join("");
 
@@ -323,6 +729,7 @@
 
     $$("button[data-district]", rail).forEach((b) => b.addEventListener("click", () => {
       state.district = b.dataset.district;
+      if ($("#districtSel")) $("#districtSel").value = state.district;
       $$("button[data-district]", rail).forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
       renderResults();
       map && map.render();
@@ -344,18 +751,35 @@
           WM.store.db.districts.filter((d) => d.count).map((d) =>
             '<option value="' + esc(d.name_pl) + '">' + esc(d.name_pl) + " (" + d.count + ")</option>").join("") +
         "</select>" +
+        '<details class="quality-filters"><summary>Dokładność i zdjęcia</summary>' +
+        '<label>Oznaczenie lokalizacji<select id="precisionSel"><option value="">Wszystkie</option><option value="exact">Punkt dokładny</option><option value="approx">Rejon przybliżony</option><option value="fiction">Fikcja</option></select></label>' +
+        '<label>Obraz karty<select id="imageSel"><option value="">Wszystkie</option><option value="with">Z obrazem</option><option value="without">Bez obrazu</option></select></label>' +
+        '<p>Oznaczenie dokładności pochodzi z bazy i nie potwierdza osobnej weryfikacji. Obraz może być ilustracją.</p></details>' +
       "</div>" +
       '<div class="results-body" id="resultsBody"></div>' +
       '<div class="results-foot"><span>Warstwa: kategorie + dzielnica</span>' +
-      '<button type="button" id="fitAll">Dopasuj mapę</button></div>';
+      '<button type="button" id="filtersReset">Wyczyść filtry</button><button type="button" id="fitAll">Dopasuj mapę</button></div>';
     $("#resultsToggle").addEventListener("click", () => setResultsCollapsed(true));
     $("#resultsOpen").addEventListener("click", () => setResultsCollapsed(false));
     setResultsCollapsed(window.innerWidth < 860);
     $("#districtSel").addEventListener("change", (e) => {
       state.district = e.target.value;
+      $$(".rail button[data-district]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.district === state.district)));
       renderResults();
       map && map.render();
     });
+    $("#districtSel").value = state.district;
+    $("#precisionSel").value = state.precisionFilter;
+    $("#imageSel").value = state.imageFilter;
+    $("#precisionSel").addEventListener("change", (e) => {
+      state.precisionFilter = e.target.value;
+      renderResults(); map && map.render();
+    });
+    $("#imageSel").addEventListener("change", (e) => {
+      state.imageFilter = e.target.value;
+      renderResults(); map && map.render();
+    });
+    $("#filtersReset").addEventListener("click", resetFilters);
     $("#fitAll").addEventListener("click", () => map && map.fitAll());
   }
 
@@ -434,7 +858,7 @@
     if (!box) return;
     const routes = WM.store.db.routes.map((r) =>
       '<div class="route-card"><button type="button" class="route-btn" data-route="' + r.id + '">' +
-        "<b>" + esc(r.name_pl) + "</b><small>" + esc(r.tag_pl) + "</small>" +
+        "<b>" + esc(r.name_pl) + "</b><small>" + esc(r.tag_pl) + "</small><small>" + esc(r.theme_pl) + "</small>" +
         '<span class="go">Pokaż na mapie →</span></button>' +
         '<button type="button" class="btn" data-start-tour="' + r.id + '">▶ CINEMATIC TOUR</button></div>').join("");
     box.innerHTML =
@@ -465,8 +889,8 @@
     $$("[data-start-tour]", box).forEach((b) => b.addEventListener("click", () => startTour(b.dataset.startTour)));
     $$("[data-route]", box).forEach((b) => b.addEventListener("click", () => {
       const r = WM.store.db.routes.find((x) => x.id === b.dataset.route);
-      map && map.showRoute(r);
-      toast("Trasa na mapie: " + r.name_pl);
+      const select = $("#routeSel");
+      if (r && select) { select.value = r.id; select.dispatchEvent(new Event("change", { bubbles: true })); }
     }));
   }
 
@@ -519,6 +943,7 @@
     buildProduction();
     buildTimeline();
     buildTabs();
+    syncFilterUI();
     renderResults();
     persist();
     setTimeout(() => { map && map.map.invalidateSize(); }, 60);
@@ -577,6 +1002,7 @@
     function pickDistrict(name) {
       box.innerHTML = ""; input.value = "";
       state.district = name;
+      $$(".rail button[data-district]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.district === name)));
       $$("#legend li[data-cat]").forEach((li) =>
       li.classList.toggle("is-off", state.categories.size > 0 && !state.categories.has(li.dataset.cat)));
     const sel = $("#districtSel"); if (sel) sel.value = name;
@@ -653,7 +1079,7 @@
     renderResults();
 
     try {
-      map = new WM.MapView($("#map"), {});
+      map = new WM.MapView($("#map"), { filter: matches });
       map.setData(db.locations);
       map.map.fitBounds([
         [db.city.bounds.southWest[0], db.city.bounds.southWest[1]],
@@ -671,7 +1097,8 @@
       map = null;
     }
 
-    $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
+    initCustomRoute();
+    if (map) $("#mapNote").innerHTML = "<b>MAPA</b> " + db.locations.length + " miejsc · " + db.routes.length + " trasy";
 
     // statystyki w stopce
     const foot = $(".foot");
@@ -687,12 +1114,13 @@
       const b = e.currentTarget;
       const on = b.getAttribute("aria-pressed") === "true";
       b.setAttribute("aria-pressed", String(!on));
-      if (on) state.categories.add("fiction"); else state.categories.delete("fiction");
+      state.showFiction = !on;
       syncFilterUI(); renderResults(); map && map.render();
       toast(on ? "Ukryto miejsca fikcyjne" : "Pokazano miejsca fikcyjne");
     });
     $("#tourBtn") && $("#tourBtn").addEventListener("click", () => {
       const sel = $("#routeSel");
+      if (state.customRouteShown && state.customRoute.length >= 2) { startTour(customRouteData()); return; }
       const picked = sel && sel.value ? WM.store.db.routes.find((r) => r.id === sel.value) : null;
       startTour((picked || WM.store.db.routes[0]).id);
     });
@@ -728,6 +1156,20 @@
         toast(on ? "Kolor kinowy podkładu: włączony" : "Kolor kinowy podkładu: wyłączony");
       });
     }
+    $("#routeInfoClose").addEventListener("click", () => {
+      $("#routeInfo").hidden = true; $("#routeInfoOpen").hidden = false; $("#routeInfoOpen").focus();
+    });
+    $("#routeInfoOpen").addEventListener("click", () => {
+      if (!$("#routeSel").value && !state.customRouteShown) return;
+      $("#routeInfo").hidden = false; $("#routeInfoOpen").hidden = true; $("#routeInfoClose").focus();
+    });
+    $("#routeInfoStops").addEventListener("click", (e) => {
+      const button = e.target.closest("button[data-route-location]");
+      if (!button || !WM.store.byId(button.dataset.routeLocation)) return;
+      openLocation(button.dataset.routeLocation, { focus: true });
+      const heading = $("#detail .detail-body h2");
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    });
     const sel = $("#routeSel");
     if (sel) {
       sel.innerHTML = '<option value="">Trasa: brak</option>' +
@@ -735,11 +1177,21 @@
           '<option value="' + r.id + '">' + esc(r.name_pl) + " (" + r.stops.length + ")</option>").join("");
       sel.addEventListener("change", () => {
         const r = WM.store.db.routes.find((x) => x.id === sel.value);
-        if (!r) { map.clearRoute(); return; }
-        map.showRoute(r);
+        state.customRouteShown = false;
+        $("#gpxBtn").disabled = !r;
+        $("#gpxNote").hidden = !r;
+        renderRouteInfo(r, !!r);
+        if (state.selected && $("#detail").classList.contains("is-open")) openLocation(state.selected, { focus: false });
+        if (!r) { map && map.clearRoute(); return; }
+        map && map.showRoute(r);
         toast("Trasa: " + r.name_pl);
       });
     }
+    $("#gpxBtn").addEventListener("click", () => {
+      const route = WM.store.db.routes.find((r) => r.id === sel.value);
+      if (!route) return;
+      downloadGPX(route, "warsaw-map-" + route.id + ".gpx");
+    });
     $("#tourClose").addEventListener("click", stopTour);
     $("#tourPrev").addEventListener("click", () => { tourStep(state.tour.idx - 1); scheduleTour(); });
     $("#tourNext").addEventListener("click", () => { tourStep(state.tour.idx + 1); scheduleTour(); });
@@ -751,7 +1203,7 @@
     $("#presentClose").addEventListener("click", closePresent);
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeDetail(); closePresent(); stopTour(); }
+      if (e.key === "Escape") { if (!$("#customRoute").hidden) { $("#customRouteClose").click(); return; } closeDetail(); closePresent(); stopTour(); }
       if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) {
         e.preventDefault(); $("#q").focus();
       }
@@ -787,6 +1239,11 @@
     stopTour,
     toast,
     state,
+    routeGPX,
+    placeURL,
+    routeShareURL,
+    parseSharedRoute,
+    previewSharedRoute,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

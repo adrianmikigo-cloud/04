@@ -11,6 +11,11 @@ pory wykrywaliśmy dopiero po deployu (albo wcale):
   4. linki      — lokalne `href`/`src` w HTML prowadzą do istniejących plików
   5. budżet     — szacowany rozmiar artefaktu Pages (limit 1 GiB)
   6. sieroty    — opublikowane strony, do których nikt nie linkuje
+  7. styl domu  — ARCANE OIL (W-06): wzorzec, wpis w `styles`, dokument
+  8. kadry webp — każdy kadr z shots.json ma plik, który strona naprawdę ładuje
+  9. galeria    — lista grafik w podglad-galezi.html == pliki na dysku
+ 10. voice lab  — glos.html wymienia każdy plik audio w repo i każdy preset
+                  silnika (S-35/S-36)
 
     python3 tools/check_site.py            # pełny raport
     python3 tools/check_site.py --quiet    # tylko problemy
@@ -47,6 +52,133 @@ def _read_json(rel, default=None):
             return json.load(fh)
     except FileNotFoundError:
         return default
+
+
+def check_shots_media(report):
+    """Czy każdy kadr z shots.json ma plik webp, który strona faktycznie ładuje."""
+    data = _read_json("assets/data/shots.json", {}) or {}
+    broken = []
+    for s in data.get("shots", []):
+        webp = s.get("webp") or ""
+        if not webp or not os.path.exists(_p(webp)):
+            broken.append(f"kadr {s.get('n')} ({s.get('id')}): brak {webp or 'webp'}")
+    report.check("kadry webp", len(data.get("shots", [])), broken,
+                 "kadrów bez pliku webp — strona keyframes/ pokaże pustą klatkę")
+
+
+def check_gallery(report):
+    """Galeria w podglad-galezi.html musi odpowiadać temu, co leży na dysku."""
+    html_path = _p("podglad-galezi.html")
+    if not os.path.exists(html_path):
+        report.check("galeria grafik", 0, ["brak podglad-galezi.html"], "strony nie ma w repo")
+        return
+    text = open(html_path, encoding="utf-8", errors="ignore").read()
+    m = re.search(r"const GRAFIKI = (\[.*?\]);\n", text, re.S)
+    if not m:
+        report.check("galeria grafik", 0, ["brak bloku const GRAFIKI"], "galeria nie ma danych")
+        return
+    try:
+        data = json.loads(m.group(1))
+    except ValueError as exc:
+        report.check("galeria grafik", 0, [f"GRAFIKI nie jest poprawnym JSON: {exc}"], "błąd danych galerii")
+        return
+    disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets" / "img").rglob("*")
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg")} if False else {
+        os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, "/")
+        for dp, _dn, fn in os.walk(_p("assets/img")) for f in fn
+        if f.lower().endswith((".png", ".jpg", ".jpeg"))}
+    listed = {r.get("f") for r in data}
+    problems = []
+    if len(disk) != len(listed):
+        problems.append(f"na dysku {len(disk)} grafik, w galerii {len(listed)}")
+    for f in sorted(disk - listed)[:8]:
+        problems.append(f"brak w galerii: {f}")
+    for f in sorted(listed - disk)[:8]:
+        problems.append(f"wpis bez pliku: {f}")
+    for r in data:
+        for key in ("thumb", "webp"):
+            if not os.path.exists(_p(r.get(key, ""))):
+                problems.append(f"{r.get('rel')}: brak {key}")
+                break
+    report.check("galeria grafik", len(data), problems,
+                 "grafik, których galeria nie widzi albo nie ma czym wyświetlić")
+
+
+def check_voice_lab(report):
+    """glos.html musi wymieniać każdy plik audio, który leży w repo (S-35)."""
+    page = _p("glos.html")
+    if not os.path.exists(page):
+        report.check("voice lab", 0, ["brak glos.html"], "strony nie ma w repo")
+        return
+    text = open(page, encoding="utf-8", errors="ignore").read()
+    m = re.search(r"const ITEMS = (\[.*?\]);\n", text, re.S)
+    if not m:
+        report.check("voice lab", 0, ["brak bloku const ITEMS"], "strona bez danych audio")
+        return
+    try:
+        items = json.loads(m.group(1))
+    except ValueError as exc:
+        report.check("voice lab", 0, [f"ITEMS nie jest poprawnym JSON: {exc}"], "błąd danych")
+        return
+    exts = (".mp3", ".wav", ".ogg", ".opus", ".m4a", ".flac", ".aac")
+    disk = set()
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames
+                       if d not in SKIP_DIRS and not d.startswith(".")]
+        for name in filenames:
+            if name.lower().endswith(exts):
+                disk.add(os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/"))
+    listed = {i.get("rel") for i in items}
+    problems = []
+    if len(disk) != len(listed):
+        problems.append(f"na dysku {len(disk)} plików audio, na stronie {len(listed)}")
+    for f in sorted(disk - listed)[:8]:
+        problems.append(f"brak na stronie: {f}")
+    for f in sorted(listed - disk)[:8]:
+        problems.append(f"wpis bez pliku: {f}")
+    for i in items:
+        if not i.get("seconds"):
+            problems.append(f"{i.get('rel')}: nie udało się odczytać czasu trwania")
+            break
+    # presety silnika: strona musi je mieć, a każdy wariant — swój preset
+    presets_block = re.search(r"const PRESETS = (\[.*?\]);\n", text, re.S)
+    if not presets_block:
+        problems.append("brak bloku const PRESETS (generator głosu)")
+    else:
+        try:
+            presets = json.loads(presets_block.group(1))
+        except ValueError:
+            presets = []
+            problems.append("const PRESETS nie jest poprawnym JSON")
+        ids = {p.get("id") for p in presets}
+        if not presets:
+            problems.append("strona nie ma żadnego presetu głosu")
+        for i in items:
+            pid = i.get("preset")
+            if pid and pid not in ids:
+                problems.append(f"{i.get('rel')}: preset „{pid}” nie istnieje w silniku")
+                break
+    report.check("voice lab", len(items), problems,
+                 "plików audio i presetów, których strona Voice Lab nie widzi")
+
+
+def check_style_lock(report):
+    """ARCANE OIL — czy lock stylu domu jest kompletny (STYLE_ARCANE_OIL.md, W-06)."""
+    proj = _read_json("assets/data/project.json", {}) or {}
+    lock = proj.get("styleLock") or {}
+    problems = []
+    if not lock:
+        problems.append("brak `styleLock` w assets/data/project.json")
+    else:
+        sid = lock.get("id")
+        styles = {s.get("id") for s in proj.get("styles", [])}
+        if sid not in styles:
+            problems.append(f"styl `{sid}` nie ma wpisu w project.json#styles")
+        for rel in (f"assets/img/styles/{sid}.png", lock.get("doc") or ""):
+            if rel and not os.path.exists(_p(rel)):
+                problems.append(f"brak pliku {rel}")
+    report.check("styl domu", len(lock), problems,
+                 "ARCANE OIL (W-06) — wzorzec, wpis w styles i dokument muszą istnieć")
 
 
 def _walk_html():
@@ -341,6 +473,10 @@ def main():
     if keep:
         check_budget(report, keep)
     check_orphans(report)
+    check_style_lock(report)
+    check_shots_media(report)
+    check_gallery(report)
+    check_voice_lab(report)
 
     if args.json:
         print(json.dumps({

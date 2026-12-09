@@ -39,9 +39,9 @@ warsaw-map/
 │  └─ app.js               UI: szukanie, filtry, karta, prezentacja, tour, przełączniki
 ├─ data/
 │  ├─ schema.json          kontrakt danych (JSON Schema draft-07)
-│  ├─ locations.json       47 miejsc, 12 kategorii
+│  ├─ locations.json       56 miejsc, 12 kategorii
 │  ├─ districts.json       18 dzielnic (środki + obwiednie)
-│  └─ routes.json          3 trasy z przystankami i ruchem kamery
+│  └─ routes.json          5 tras z przystankami i ruchem kamery
 └─ assets/vendor/leaflet/  Leaflet 1.9.4 (lokalnie, bez CDN)
 ```
 
@@ -49,7 +49,7 @@ Zasoby repozytorium używane przez aplikację:
 
 | Zasób | Po co |
 |---|---|
-| `assets/img-webp/locations/*.webp` | zdjęcia kart miejsc (18 z 47) |
+| `assets/img-webp/locations/*.webp` | zdjęcia kart miejsc (18 z 56) |
 | `assets/img-webp/keyframes/*.webp` | pas kadrów w dolnej części mapy |
 | `assets/data/shots.json` | statystyki KPI i pasek kadrów |
 | `assets/media/logos/logo-en-02c-spire-transparent.png` | logo w pasku górnym |
@@ -268,8 +268,8 @@ Zasady:
 | 1 | interaktywna mapa, kategorie, wyszukiwarka, klastrowanie, kafelki + fallback | **gotowe** |
 | 2 | karty miejsc, prezentacja pełnoekranowa, **centrum multimediów** (218 plików, 8 trybów) | **gotowe** |
 | 3 | system KEYFRAME / SHOT / ACTION powiązany z miejscami | **gotowe**: `production.html` — 112 kadrów, 29 scen, 5 postaci, przypisywanie miejsc |
-| 4 | Google Flow: prompt, klip, status generowania | prompt istnieje w `PROMPTY.md §B5`; integracja UI nie ruszona |
-| 5 | trasy i CINEMATIC TOUR | **działa**: 3 trasy, przystanki, ruch kamery, auto-odtwarzanie |
+| 4 | Google Flow: prompt, klip, status generowania | karta miejsca tworzy szkic promptu z opcjonalnym opisem kamery wybranej trasy; kopiowanie i generowanie klipu ręczne, bez statusu generacji |
+| 5 | trasy i CINEMATIC TOUR | **działa**: 5 tras, przystanki, ruch kamery, auto-odtwarzanie |
 | 6 | Game World i Book | **gotowe**: `world.html` — 5 misji, 6 miejsc w atlasie, 42 rozkładówki |
 | 7 | panel administracyjny | **gotowe**: `admin.html` — edycja, walidacja, eksport/import JSON |
 | 8 | optymalizacja, portfolio, publikacja | publikacja i panel admina działają; pełna galeria — dalej |
@@ -320,7 +320,7 @@ stosuje ją przy każdym starcie (`WM.store.applyEdits`). Dzięki temu:
 
 Struktura nakładki: `{ "locations": { "<id>": { …nadpisane pola… } }, "order": ["…"] }`.
 
-Funkcje: lista 47 miejsc z wyszukiwarką i filtrami (wszystkie / zmienione / fikcja),
+Funkcje: lista 56 miejsc z wyszukiwarką i filtrami (wszystkie / zmienione / fikcja),
 kolejność ▲ ▼, edytor pól kontraktu, walidacja tym samym `validateLocation` co atlas
 (złe współrzędne blokują zapis), cofnięcie pojedynczego miejsca, eksport JSON
 (`warsaw-map.edits.v1.json`), import z walidacją i reset nakładki. Test:
@@ -330,7 +330,7 @@ kolejność ▲ ▼, edytor pól kontraktu, walidacja tym samym `validateLocatio
 
 ## 9. Decyzje i kompromisy
 
-- **Zero frameworka.** 47 miejsc i ~700 linii CSS nie potrzebują Reacta. Mniej zależności
+- **Zero frameworka.** 56 miejsc i ~700 linii CSS nie potrzebują Reacta. Mniej zależności
   = mniej rzeczy do zepsucia na Pages i łatwiejszy audyt.
 - **Klastrowanie własne zamiast wtyczki.** 40 linii zamiast 12 KB zależności.
 - **Jeden DOM zamiast osiem osobnych stron.** Układy różnią się siatką, ale dane i logika
