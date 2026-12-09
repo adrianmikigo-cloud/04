@@ -89,7 +89,7 @@
 <main>
   <section class="card" id="historyCard">
     <h2>🕘 Historia odwiedzin / publikacji stron</h2>
-    <div class="meta">GitHub Pages nie zbiera analityki odwiedzin, a API ruchu (Insights → Traffic, 14 dni) jest niedostępne z tej sesji (403). Poniżej: <b>kiedy każda strona powstała i kiedy ostatnio była aktualizowana</b> oraz <b>oś czasu publikacji na Pages</b> (każdy deploy = moment, od którego dana wersja była widoczna dla odwiedzających). Linki „Live” prowadzą do aktualnej wersji na Pages.</div>
+    <div class="meta">GitHub Pages nie zbiera analityki odwiedzin, a API ruchu (Insights → Traffic, 14 dni) jest niedostępne z tej sesji (403). Poniżej: <b>kiedy każda z 30 opublikowanych stron powstała i kiedy ostatnio była aktualizowana</b> oraz <b>oś czasu publikacji na Pages</b> (każdy deploy = moment, od którego dana wersja była widoczna dla odwiedzających). Linki „Live” prowadzą do aktualnej wersji na Pages.</div>
     <div style="overflow:auto"><table id="pageHistory" style="width:100%;border-collapse:collapse;font-size:13.5px">
       <thead><tr style="text-align:left;color:var(--mut)">
         <th style="padding:6px 8px;border-bottom:1px solid var(--line)">Strona</th>
@@ -98,7 +98,7 @@
         <th style="padding:6px 8px;border-bottom:1px solid var(--line)">Linki</th>
       </tr></thead><tbody></tbody>
     </table></div>
-    <h2 style="margin-top:18px">🚀 Oś czasu publikacji na Pages (ostatnie deploye)</h2>
+    <h2 style="margin-top:18px">🚀 Oś czasu publikacji na Pages (ostatnie 25 deployów)</h2>
     <div class="meta">Każdy wiersz = jeden deploy na <code>main</code>. Od tej daty ta wersja była widoczna pod <a href="https://adrianmikigo-cloud.github.io/04/" style="color:var(--acc2)">adrianmikigo-cloud.github.io/04</a>.</div>
     <div style="overflow:auto"><table id="deployHistory" style="width:100%;border-collapse:collapse;font-size:13.5px">
       <thead><tr style="text-align:left;color:var(--mut)">
@@ -188,48 +188,63 @@ function fmtDate(iso){
   return d.toLocaleString("pl-PL", { timeZone:"Europe/Warsaw", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit" });
 }
 const PAGE_HISTORY = [
-  { p:"index.html", created:"2026-12-05", updated:"2026-12-09" },
-  { p:"catalog.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"video.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"wallpaper.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"book/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"flow/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"city-reborn/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"cinematic/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"warsaw-map/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"ANIMATION_TEST/02-unmapped-bridge/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"ANIMATION_TEST/03-stadion-druga-mapa/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"ANIMATION_TEST/04-nocny-tramwaj-czworka/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"ANIMATION_TEST/05-warszawa-w-swietle/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"ANIMATION_TEST/06-keyframe-zoom-transitions/index.html", created:"2026-12-09", updated:"2026-12-09" },
   { p:"ANIMATION_TEST/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"anim/demo/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"book/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"book02/game/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"book02/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"catalog.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"cinematic/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"city-reborn/index.html", created:"2026-12-09", updated:"2026-12-09" },
   { p:"demo/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"library/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"keyframes/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"flow-test/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"flow/index.html", created:"2026-12-09", updated:"2026-12-09" },
   { p:"heroes/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"index.html", created:"2026-12-05", updated:"2026-12-09" },
+  { p:"keyframes/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"library/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"podglad-galezi.html", created:"2026-12-09", updated:"2026-12-09" },
   { p:"story-studio/index.html", created:"2026-12-09", updated:"2026-12-09" },
   { p:"studio/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"book02/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"flow-test/index.html", created:"2026-12-09", updated:"2026-12-09" },
   { p:"universal-website-modifier/index.html", created:"2026-12-09", updated:"2026-12-09" },
-  { p:"wallpapers_arcane_oil/index.html", created:"2026-12-09", updated:"2026-12-09" }
+  { p:"video.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"wallpaper.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"wallpapers_arcane_oil/index.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"warsaw-map/admin.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"warsaw-map/gallery.html", created:"2026-12-09", updated:"2026-12-09" },
+  { p:"warsaw-map/index.html", created:"2026-12-09", updated:"2026-12-09" }
 ];
 const DEPLOY_HISTORY = [
-  { d:"2026-12-09T02:42:09Z", s:"w trakcie", t:"Merge pull request #149 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48215184297" },
-  { d:"2026-12-09T02:28:08Z", s:"success", t:"Merge pull request #148 from arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48213320593" },
-  { d:"2026-12-09T02:27:06Z", s:"success", t:"Merge pull request #147 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48213182560" },
-  { d:"2026-12-09T02:15:14Z", s:"success", t:"Merge pull request #146 from arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48211554263" },
-  { d:"2026-12-09T02:14:10Z", s:"success", t:"Merge pull request #145 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48211404291" },
-  { d:"2026-12-09T01:40:20Z", s:"success", t:"Merge pull request #144 from arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48206799707" },
-  { d:"2026-12-09T01:26:42Z", s:"success", t:"Merge pull request #143 from arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48204883775" },
-  { d:"2026-12-09T00:54:04Z", s:"success", t:"Merge pull request #142 from arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48200130650" },
+  { d:"2026-12-09T04:21:57Z", s:"success", t:"Merge pull request #161 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48227921779" },
+  { d:"2026-12-09T04:19:49Z", s:"success", t:"Merge pull request #160 from adrianmikigo-cloud/arena/37f18a23-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48227641271" },
+  { d:"2026-12-09T04:18:31Z", s:"success", t:"Merge pull request #159 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48227481706" },
+  { d:"2026-12-09T04:06:02Z", s:"success", t:"Merge pull request #158 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48225871505" },
+  { d:"2026-12-09T04:05:35Z", s:"success", t:"Merge pull request #157 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48225810647" },
+  { d:"2026-12-09T03:56:00Z", s:"success", t:"Merge pull request #156 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48224599902" },
+  { d:"2026-12-09T03:44:03Z", s:"success", t:"Merge pull request #155 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48223103588" },
+  { d:"2026-12-09T03:39:31Z", s:"success", t:"Merge pull request #154 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48222531616" },
+  { d:"2026-12-09T03:32:46Z", s:"success", t:"Merge pull request #153 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48221696313" },
+  { d:"2026-12-09T03:24:05Z", s:"success", t:"Merge pull request #152 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48220585512" },
+  { d:"2026-12-09T02:58:46Z", s:"success", t:"Merge pull request #151 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48217306610" },
+  { d:"2026-12-09T02:52:26Z", s:"success", t:"Merge pull request #150 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48216510505" },
+  { d:"2026-12-09T02:42:09Z", s:"success", t:"Merge pull request #149 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48215184297" },
+  { d:"2026-12-09T02:28:08Z", s:"success", t:"Merge pull request #148 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48213320593" },
+  { d:"2026-12-09T02:27:06Z", s:"success", t:"Merge pull request #147 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48213182560" },
+  { d:"2026-12-09T02:15:14Z", s:"success", t:"Merge pull request #146 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48211554263" },
+  { d:"2026-12-09T02:14:10Z", s:"success", t:"Merge pull request #145 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48211404291" },
+  { d:"2026-12-09T01:40:20Z", s:"success", t:"Merge pull request #144 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48206799707" },
+  { d:"2026-12-09T01:26:42Z", s:"success", t:"Merge pull request #143 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48204883775" },
+  { d:"2026-12-09T00:54:04Z", s:"success", t:"Merge pull request #142 from adrianmikigo-cloud/arena/4a96d97d-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48200130650" },
   { d:"2026-12-09T00:49:07Z", s:"success", t:"Deploy static content to Pages", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48199390499" },
-  { d:"2026-12-09T00:42:51Z", s:"failure", t:"Merge pull request #141 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48198469062" },
-  { d:"2026-12-09T00:37:30Z", s:"success", t:"Merge pull request #140 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48197683070" },
-  { d:"2026-12-08T23:25:17Z", s:"success", t:"Merge pull request #139 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48186513859" },
-  { d:"2026-12-08T23:00:07Z", s:"success", t:"Merge pull request #138 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48182236029" },
-  { d:"2026-12-08T22:54:23Z", s:"success", t:"Merge pull request #137 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48181294535" },
-  { d:"2026-12-08T22:53:19Z", s:"success", t:"Merge pull request #136 from arena/13e8762c-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48181113496" },
-  { d:"2026-12-08T22:40:02Z", s:"success", t:"Merge pull request #135 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48178800703" },
-  { d:"2026-12-08T20:59:03Z", s:"success", t:"Merge pull request #134 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48159954170" },
-  { d:"2026-12-08T20:35:21Z", s:"success", t:"Merge pull request #133 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48155485761" },
-  { d:"2026-12-08T19:14:49Z", s:"success", t:"Merge pull request #132 from arena/13e8762c-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48139775196" },
-  { d:"2026-12-08T19:01:14Z", s:"success", t:"Merge pull request #131 from arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48137080054" }
+  { d:"2026-12-09T00:42:51Z", s:"failure", t:"Merge pull request #141 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48198469062" },
+  { d:"2026-12-09T00:37:30Z", s:"success", t:"Merge pull request #140 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48197683070" },
+  { d:"2026-12-08T23:25:17Z", s:"success", t:"Merge pull request #139 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48186513859" },
+  { d:"2026-12-08T23:00:07Z", s:"success", t:"Merge pull request #138 from adrianmikigo-cloud/arena/77069c45-04", u:"https://github.com/adrianmikigo-cloud/04/actions/runs/48182236029" }
 ];
 function renderHistory(){
   const ph = document.querySelector("#pageHistory tbody");
