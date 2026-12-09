@@ -24,6 +24,7 @@ import filecmp
 import os
 import pathlib
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -92,19 +93,22 @@ def main() -> int:
         base = pathlib.Path(tmp)
         # A real working copy of tracked files is what the builders walk. Use
         # `git archive` so untracked scratch files never leak into the test.
-        archive = subprocess.run(
-            ["git", "archive", "--format=tar", "HEAD"],
+        #
+        # Pipe it instead of capturing: the repository tree is ~1.9 GB, and
+        # `capture_output=True` held the whole tar in memory (twice, for
+        # stdout bytes plus the write into base). That was an OOM kill on a
+        # 4 GB machine, so the suite could never run locally.
+        extract = subprocess.run(
+            f"git archive --format=tar HEAD | tar -x -C {shlex.quote(str(base))}",
             cwd=ROOT,
+            shell=True,
             capture_output=True,
-            timeout=600,
+            text=True,
+            timeout=900,
         )
-        if archive.returncode != 0:
-            bad("git archive HEAD", archive.stderr.decode()[-400:])
+        if extract.returncode != 0:
+            bad("git archive HEAD | tar -x", (extract.stdout + extract.stderr)[-400:])
             return 1
-        tar = base / "src.tar"
-        tar.write_bytes(archive.stdout)
-        subprocess.run(["tar", "-xf", str(tar), "-C", str(base)], check=True, timeout=600)
-        tar.unlink()
 
         # Test the builders as they are in the working tree, not as they were
         # in HEAD: the archive carries the committed copies, which may be older.
