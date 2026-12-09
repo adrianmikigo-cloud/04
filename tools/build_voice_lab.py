@@ -232,7 +232,10 @@ def build_items(meta):
             "emotion": (m or {}).get("emotion", ""),
             "line": (m or {}).get("line_pl", ""),
             "use": (m or pm or {}).get("use_pl", ""),
-            "context": CONTEXT.get(name, "") if group == "lab" else "",
+            "context": ((m or {}).get("setting") or CONTEXT.get(name, "")) if group == "lab" else "",
+            "preset": (m or {}).get("preset", ""),
+            "base": (m or {}).get("base", ""),
+            "gender": (m or {}).get("gender", ""),
             "session": session.get("id", ""),
             "sessionNote": session.get("note", ""),
             "voiceId": session.get("voice_id", ""),
@@ -252,6 +255,25 @@ def build_items(meta):
 
 
 # ── strona ─────────────────────────────────────────────────────────────────
+def load_presets():
+    """Presety Voice Engine (S-36): eksport presets.json albo — gdy go brak —
+    bezpośrednio z tools/voice_engine.py, żeby strona nie rozjechała się z silnikiem."""
+    path = os.path.join(ROOT, LAB_DIR, "presets.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        if data.get("presets"):
+            return data
+    except (OSError, json.JSONDecodeError):
+        pass
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    try:
+        import voice_engine  # type: ignore
+        return voice_engine.presets_payload()
+    except Exception:
+        return {"presets": [], "curveHz": [], "formats": []}
+
+
 def render(items, meta):
     lab = [i for i in items if i["group"] == "lab"]
     project = [i for i in items if i["group"] == "project"]
@@ -260,12 +282,18 @@ def render(items, meta):
     sessions = meta.get("sessions", [])
     total_bytes = sum(i["bytes"] for i in items)
     payload = json.dumps(items, ensure_ascii=False, indent=1)
+    presets_data = load_presets()
+    preset_payload = json.dumps(presets_data.get("presets", []), ensure_ascii=False)
+    variants = [i for i in lab if i["preset"]]
 
     chips = ['<button class="chip on" data-f="all">Wszystko <b>%d</b></button>' % len(items)]
     chips.append('<button class="chip" data-f="lab">Voice Lab <b>%d</b></button>' % len(lab))
     chips.append('<button class="chip" data-f="project">Audio projektu <b>%d</b></button>' % len(project))
     for e in emotions:
         chips.append('<button class="chip emo" data-f="emo:%s">%s</button>' % (e, e))
+    if variants:
+        chips.append('<button class="chip" data-f="engine">Warianty silnika <b>%d</b></button>'
+                     % len(variants))
     chips.append('<button class="chip" data-f="undescribed">Bez opisu <b>%d</b></button>'
                  % len([i for i in lab if not i["described"]]))
 
@@ -310,6 +338,13 @@ def render(items, meta):
   .chip.on b{{color:#1a1208}}
   .chip.emo{{border-color:rgba(78,157,149,.5);color:var(--teal)}}
   .grid{{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));padding:.2rem 0 3rem}}
+  .pgrid{{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+  .pcard{{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.7rem .8rem}}
+  .pcard h3{{margin:0 0 .15rem;font-size:.86rem;line-height:1.25}}
+  .pcard .emo{{font-size:.7rem;color:var(--teal)}}
+  .pcard svg{{width:100%;height:54px;display:block;margin:.35rem 0}}
+  .pcard .kv{{font-size:.68rem;color:var(--mut);line-height:1.5}}
+  .pcard .kv b{{color:var(--soft);font-weight:600}}
   .card{{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem}}
   .card.playing{{border-color:var(--amber);box-shadow:0 0 0 1px rgba(229,163,64,.35) inset}}
   .row{{display:flex;align-items:center;gap:.6rem}}
@@ -344,6 +379,8 @@ def render(items, meta):
       <span class="stat">próbki głosu <b>{len(lab)}</b></span>
       <span class="stat">audio projektu <b>{len(project)}</b></span>
       <span class="stat">emocje <b>{len(emotions)}</b></span>
+      <span class="stat">presety <b>{len(presets_data.get("presets", []))}</b></span>
+      <span class="stat">warianty silnika <b>{len(variants)}</b></span>
       <span class="stat">katalogi <b>{len({i["dir"] for i in items})}</b></span>
       <span class="stat">razem <b>{fmt_size(total_bytes)}</b></span>
     </div>
@@ -355,6 +392,21 @@ def render(items, meta):
     <h2>Sesje syntezy</h2>
     <ul>{sess_html or "<li>brak opisanych sesji</li>"}</ul>
     <p class="use" style="margin-top:.6rem">Katalogi źródłowe audio projektu: {dirs_html}</p>
+  </section>
+
+  <section class="panel" id="engine">
+    <h2>Generator głosu — 16 presetów (V-01…V-16)</h2>
+    <p class="use" style="margin:.1rem 0 .8rem">Każdy preset to zestaw liczb: barwa (formanty), ton (półtony),
+      ciepło / obecność / powietrze w paśmie, tempo, chrypka, pogłos i kompresja. Krzywa pokazuje, jak preset
+      zmienia pasmo — wybierz bazę, żeby porównać. Warianty poniżej w galerii powstały z tych ustawień
+      przez <code>tools/voice_engine.py</code>.</p>
+    <div class="filters" role="group" aria-label="Baza głosu">
+      <button class="chip on" data-g="neutral">neutralna</button>
+      <button class="chip" data-g="male">męska</button>
+      <button class="chip" data-g="female">żeńska</button>
+      <span class="stat" style="margin-left:auto">presety: <b id="pc"></b></span>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
   </section>
 
   <div class="filters" role="group" aria-label="Filtr próbek">
@@ -431,6 +483,7 @@ function apply() {{
     const it = ITEMS[idx];
     let ok = true;
     if (filter === 'lab' || filter === 'project') ok = it.group === filter;
+    else if (filter === 'engine') ok = !!it.preset;
     else if (filter === 'undescribed') ok = !it.described;
     else if (filter.startsWith('emo:')) ok = it.emotion === filter.slice(4);
     el.style.display = ok ? '' : 'none';
@@ -438,6 +491,70 @@ function apply() {{
   }});
   empty.style.display = shown ? 'none' : 'block';
 }}
+
+// ── generator głosu: karty presetów ──────────────────────────────────────
+const PRESETS = {preset_payload};
+const CURVE_HZ = {json.dumps(presets_data.get("curveHz", []))};
+let baseGender = 'neutral';
+
+function curveSvg(p, gender) {{
+  const db = (p.curve && p.curve[gender]) ? p.curve[gender] : [];
+  if (!db.length) return '';
+  const W = 240, H = 54, lo = -18, hi = 12;
+  const x = i => (i / (CURVE_HZ.length - 1)) * W;
+  const y = v => H - ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * H;
+  const pts = db.map((v, i) => `${{x(i).toFixed(1)}},${{y(v).toFixed(1)}}`).join(' ');
+  const zero = y(0).toFixed(1);
+  return `<svg viewBox="0 0 ${{W}} ${{H}}" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="0" x2="${{W}}" y1="${{zero}}" y2="${{zero}}" stroke="#262e38" stroke-width="1"/>
+    <polyline points="${{pts}}" fill="none" stroke="#e5a340" stroke-width="1.6"/>
+  </svg>`;
+}}
+
+function paramChips(p) {{
+  const items = [
+    ['pitch', `${{p.pitch >= 0 ? '+' : ''}}${{p.pitch.toFixed(1)}} półtonu`],
+    ['formant', `×${{p.formant.toFixed(2)}}`],
+    ['tempo', `×${{p.speed.toFixed(2)}}`],
+    ['ciepło', `${{Math.round(p.warmth * 100)}}%`],
+    ['obecność', `${{Math.round(p.presence * 100)}}%`],
+    ['pogłos', `${{Math.round(p.reverb * 100)}}%`],
+    ['kompresja', `${{Math.round(p.compressor * 100)}}%`],
+  ];
+  return items.map(([k, v]) => `<span><b>${{k}}</b> ${{v}}</span>`).join(' · ');
+}}
+
+function renderPresets() {{
+  const grid = document.getElementById('pgrid');
+  grid.innerHTML = '';
+  PRESETS.forEach(p => {{
+    const variant = ITEMS.find(it => it.preset === p.id && (it.gender || 'neutral') === baseGender)
+      || ITEMS.find(it => it.preset === p.id);
+    const card = document.createElement('article');
+    card.className = 'pcard';
+    card.innerHTML = `
+      <h3>${{p.title_pl}}</h3>
+      <div class="emo">${{p.emotion_pl}}</div>
+      ${{curveSvg(p, baseGender)}}
+      <div class="kv">${{paramChips(p)}}</div>
+      <div class="kv" style="margin-top:.35rem">${{p.notes_pl}}</div>
+      <div style="margin-top:.45rem">${{variant
+        ? `<a class="dl" href="${{encodeURI(variant.rel)}}" download>Wariant: ${{variant.time}} — pobierz ↓</a>`
+        : `<span class="badge warn">brak nagrania</span> <span class="kv">voice_engine.py matrix --presets ${{p.id}}</span>`}}</div>`;
+    grid.appendChild(card);
+  }});
+  document.getElementById('pc').textContent = PRESETS.length;
+}}
+
+document.querySelectorAll('[data-g]').forEach(btn => {{
+  btn.addEventListener('click', () => {{
+    document.querySelectorAll('[data-g]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    baseGender = btn.dataset.g;
+    renderPresets();
+  }});
+}});
+renderPresets();
 
 document.querySelectorAll('.chip').forEach(chip => {{
   chip.addEventListener('click', () => {{
@@ -475,6 +592,21 @@ def main():
             print(f"  UWAGA: {len(undescribed)} próbek bez opisu w {LAB_META}")
         if args.stats:
             return 0
+
+    if args.check:
+        # presets.json musi odpowiadać PRESETS w silniku (inaczej strona kłamie)
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        try:
+            import voice_engine  # type: ignore
+            fresh = voice_engine.presets_payload()
+            path = os.path.join(ROOT, LAB_DIR, "presets.json")
+            old_json = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+            if old_json != fresh:
+                print("ERROR: assets/audio/voice-lab/presets.json nie odpowiada PRESETS "
+                      "w tools/voice_engine.py — uruchom: python3 tools/voice_engine.py presets --export")
+                return 1
+        except ImportError:
+            pass
 
     html = render(items, meta)
     target = os.path.join(ROOT, PAGE)

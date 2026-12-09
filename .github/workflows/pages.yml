@@ -60,6 +60,12 @@ jobs:
         # Waliduje data/*.json (kontrakt, relacje, pliki zdjęć) oraz komplet
         # 8 motywów i 8 układów — zatrzymuje deploy przed publikacją pustej mapy.
         run: python3 tools/check_warsaw_map.py
+      - name: Check voice presets
+        # presets.json (krzywe i karty na stronie) musi odpowiadać PRESETS
+        # w tools/voice_engine.py — inaczej strona pokazuje nieaktualne ustawienia.
+        run: |
+          python3 tools/voice_engine.py presets --export
+          git diff --exit-code -- assets/audio/voice-lab/presets.json
       - name: Check voice lab page
         # glos.html jest generowana z plików audio w całym repo (S-35). Nowa
         # próbka bez przebudowy strony zatrzymuje deploy.
