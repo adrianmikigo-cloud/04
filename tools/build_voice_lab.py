@@ -310,6 +310,9 @@ def render(items, meta):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voice Lab — próbki głosu · WARSAW FIVE / 04</title>
 <meta name="description" content="Laboratorium głosu: wszystkie próbki audio projektu w jednym miejscu — emocje, ustawienia syntezy, czas trwania, odsłuch i pobieranie.">
+<link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/glos.html">
+<meta property="og:title" content="Voice Lab — próbki głosu · WARSAW FIVE / 04">
+<meta property="og:description" content="Laboratorium głosu: wszystkie próbki audio projektu w jednym miejscu — emocje, ustawienia syntezy, czas trwania, odsłuch i pobieranie.">
 <style>
   :root{{--bg:#0a0c0f;--bg2:#11151a;--card:#161a20;--line:#262e38;--ink:#f0eade;--soft:#b6b4ae;
         --mut:#7d858f;--amber:#e5a340;--teal:#4e9d95;--ok:#78c88c;--bad:#e06c5a}}
