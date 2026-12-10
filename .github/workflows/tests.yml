@@ -49,6 +49,13 @@ jobs:
           python3 tools/build_warsaw_media.py --check
       - name: Strony miejsc aktualne
         run: python3 tools/build_place_pages.py --check
+      - name: Bramka metadanych stron (S-38)
+        # title/description/lang/h1/canonical/og — S-37/S-38 z audytu 2026-12-10.
+        run: python3 tools/check_meta.py
+      - name: Graf linków — strony poza nawigacją (S-37)
+        # Prawdziwe sieroty: BFS od index.html. Surowsze od check_site, który
+        # seeduje „sieroty" z nav.json niewidocznego dla użytkownika.
+        run: python3 tools/check_link_graph.py
 
   engine:
     name: Node — silniki gry
@@ -79,7 +86,8 @@ jobs:
         with:
           node-version: "22"
       - name: jsdom
-        run: npm install --no-save --no-audit --no-fund jsdom@26
+        # Piny zgodne z tests/setup-deps.sh (package.json świadomie poza repo).
+        run: npm install --no-save --no-audit --no-fund jsdom@26.1.0
       - name: E2E archiwum (statyczny serwer, tryb archiwum)
         run: |
           python3 -m http.server 5310 --bind 127.0.0.1 &
@@ -150,10 +158,12 @@ jobs:
           node-version: "22"
 
       - name: Test dependency
-        # Test tooling is installed here, at pinned major versions: jsdom renders the film
-        # without a browser, axe-core checks the same DOM against WCAG 2.1 A/AA. Nothing is
-        # saved to package.json and no lockfile is written — the tools are pinned in this file.
-        run: npm install --no-save --no-package-lock --no-audit --no-fund jsdom@31 axe-core@4
+        # Test tooling is installed here at pinned versions: jsdom renders the film
+        # without a browser, axe-core checks the same DOM against WCAG 2.1 A/AA.
+        # Nothing is saved to package.json and no lockfile is written — the tools
+        # are pinned in this file and mirrored by tests/setup-deps.sh (same
+        # jsdom/axe-core pair, verified green across all 18 suites).
+        run: npm install --no-save --no-package-lock --no-audit --no-fund jsdom@26.1.0 axe-core@4.14.1
 
       - name: Syntax of the scripts the browser loads
         run: node --check cinematic/js/app.js && node --check cinematic/sw.js

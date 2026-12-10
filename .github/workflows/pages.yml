@@ -98,6 +98,14 @@ jobs:
         # glos.html jest generowana z plików audio w całym repo (S-35). Nowa
         # próbka bez przebudowy strony zatrzymuje deploy.
         run: python3 tools/build_voice_lab.py --check
+      - name: Check page metadata
+        # S-38: unique titles, descriptions, lang, single h1, canonical, og:title.
+        # Mechanical gaps can be repaired with tools/check_meta.py --fix.
+        run: python3 tools/check_meta.py
+      - name: Check link graph
+        # S-37: every published page must be reachable from index.html by real
+        # links — stricter than check_site orphans, which seed from nav.json.
+        run: python3 tools/check_link_graph.py
       - name: Check site integrity
         # Manifests vs disk, captions, allow-list, dead links, Pages budget,
         # orphan pages. Errors stop the deploy before a broken tree is uploaded.
