@@ -96,6 +96,9 @@ HTML = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plansze Full HD — WARSAW MAP / 04</title>
 <meta name="description" content="Plansze informacyjne 1920×1080: skille, projekty, grafiki, historia, style, wallpapery, workflow, linki i kontrola QC.">
+<link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/plansze.html">
+<meta property="og:title" content="Plansze Full HD — WARSAW MAP / 04">
+<meta property="og:description" content="Plansze informacyjne 1920×1080: skille, projekty, grafiki, historia, style, wallpapery, workflow, linki i kontrola QC.">
 <style>
   :root{--bg:#0a0c0f;--bg2:#12161b;--card:#161a20;--line:#262e38;--ink:#f0eade;--soft:#b6b4ae;
         --mut:#7a828c;--amber:#e5a340;--teal:#4e9d95;--ok:#78c88c}

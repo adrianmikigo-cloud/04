@@ -355,6 +355,8 @@ def index_page(city: dict, all_places: list[dict], cats: dict) -> str:
 <title>Miejsca — WARSAW MAP</title>
 <meta name="description" content="Spis wszystkich {len(all_places)} miejsc WARSAW MAP — każdy z własnym, stałym adresem i archiwum zdjęć.">
 <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/warsaw-map/miejsce/">
+<meta property="og:title" content="Miejsca — WARSAW MAP">
+<meta property="og:description" content="Spis wszystkich {len(all_places)} miejsc WARSAW MAP — każdy z własnym, stałym adresem i archiwum zdjęć.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
