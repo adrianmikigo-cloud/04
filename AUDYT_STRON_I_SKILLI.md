@@ -283,7 +283,27 @@ suite'y spoza run-all (e2e, gallery, warsaw-map ×3, flow) → wszystkie zielone
 YAML workflows → poprawny (4 joby / 22 kroki deploy)
 ```
 
+### Zrobione (P1 — pełne, ten sam dzień)
+
+| Element | Szczegóły |
+|---|---|
+| **S-39 `tools/build_sitemap.py`** | root `sitemap.xml` (93 URL-e: wszystkie strony poza panelem admin, konwencja adresów jak `canonical` S-38) + `robots.txt` z linkiem do sitemapu; `--check` w tests.yml, build + `--check` w pages.yml |
+| **S-40 `tools/check_registries.py`** | nav.json ↔ PROJECTS.md ↔ README.md: href-y na istniejące pliki, pliki marek zarejestrowane w nav.json, unikalność id/href, `baseUrl`; 4 × `legacy` jako ostrzeżenie (nie blokuje). Wynik: 0 rozjazdów |
+| **S-41 `tests/site-axe.mjs`** | axe-core (WCAG 2.1 A/AA) na **18 top-stronach**, automatycznie w `run-all` (rodzina `site-*`), z kontrolą negatywną. **Wyłapał realne naruszenia** `aria-prohibited-attr` (serious) na 4 stronach: `#seasonProgress` (catalog), `#legend`/`.kpi`/`.timeline` (warsaw-map), `#segments` (keyframes) — wszystkie z `aria-label` na gołym `<div>`; naprawione przez `role="group"` |
+| **S-42 `tools/check_external_deps.py`** | inwentarz 27 originów z klasyfikacją (load/js/link/data/text) + allow-lista `tools/external-origins.txt` z komentarzami „po co"; nowy host bez wpisu = błąd CI. Tryb `--online` (HEAD, warning-only) do użycia w sieci bez restrykcji (Actions) |
+| **README** | zdanie „no external requests" zastąpione prawdziwym opisem (Google Fonts, kafelki z fallbackami, jsdelivr) + wskazówką na S-42 |
+
+### Walidacja po P1
+
+```
+S-39 --check        → sitemap.xml (93) + robots.txt aktualne, idempotentne
+S-40                → 0 rozjazdów, 4 ostrzeżenia legacy
+S-41 site-axe       → 18/18 stron bez naruszeń + kontrola negatywna
+S-42                → 27/27 originów na allow-liście
+S-37 / S-38 / check_site / build_* --check → zielone (jak wyżej)
+run-all             → 19 kroków (teraz z site-axe), wszystkie zielone
+```
+
 ### Zostało do zrobienia
 
-- **P1:** S-39 (sitemap.xml + robots.txt), S-40 (sync rejestrów), S-41 (axe na top-strony), S-42 (audyt zależności zewnętrznych + poprawka deklaracji „no external requests" w README).
 - **P2:** S-43 (budżet per strona), S-44 (regresja wizualna).

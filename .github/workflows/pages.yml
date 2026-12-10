@@ -106,6 +106,18 @@ jobs:
         # S-37: every published page must be reachable from index.html by real
         # links — stricter than check_site orphans, which seed from nav.json.
         run: python3 tools/check_link_graph.py
+      - name: Build sitemap and robots
+        # S-39: root sitemap.xml + robots.txt from the published page set;
+        # --check proves the committed files are current after the build.
+        run: |
+          python3 tools/build_sitemap.py
+          python3 tools/build_sitemap.py --check
+      - name: Check registries
+        # S-40: nav.json ↔ PROJECTS.md ↔ README.md must agree before deploy.
+        run: python3 tools/check_registries.py
+      - name: Check external origins
+        # S-42: external hosts must be on tools/external-origins.txt.
+        run: python3 tools/check_external_deps.py
       - name: Check site integrity
         # Manifests vs disk, captions, allow-list, dead links, Pages budget,
         # orphan pages. Errors stop the deploy before a broken tree is uploaded.

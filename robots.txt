@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adrianmikigo-cloud.github.io/04/sitemap.xml

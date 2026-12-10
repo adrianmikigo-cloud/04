@@ -1,0 +1,39 @@
+# Allow-lista zależności zewnętrznych (S-42 — tools/check_external_deps.py).
+# Każdy wpis to świadoma decyzja: host + po co jest na stronie.
+# Nowy host bez wpisu zatrzymuje CI — dopisz tutaj z komentarzem albo usuń zależność.
+# Host własny (adrianmikigo-cloud.github.io) jest dozwolony automatycznie.
+
+# ── zasoby ładowane (fetch) ──────────────────────────────────────────────
+fonts.googleapis.com          # Google Fonts — arkusz stylów (book, flow, studio…)
+fonts.gstatic.com             # pliki fontów z arkusza powyżej
+cdn.jsdelivr.net              # podglad-galezi: podglądy PR; PixiJS: transkoder KTX2
+
+# ── kafelki mapy i atrybucje (warsaw-map/js/map.js) ─────────────────────
+server.arcgisonline.com       # ArcGIS World Imagery / Topo — warstwy atlasu
+basemaps.cartocdn.com         # CARTO dark/light — motywy atlasu
+tile.openstreetmap.org        # kafelki OSM — ostatni fallback
+www.openstreetmap.org         # atrybucja OSM (tekst w mapie)
+carto.com                     # atrybucja CARTO
+www.esri.com                  # atrybucja Esri
+
+# ── integracje pierwszorzędowe ───────────────────────────────────────────
+api.github.com                # universal-website-modifier: drzewo repo przez GitHub API
+github.com                    # linki do repo/PR (podglad-galezi, city-reborn, story-studio)
+raw.githubusercontent.com     # podglad-galezi: surowe pliki gałęzi PR (raw)
+raw.githack.com               # podglad-galezi: mirror raw dla podglądów PR
+
+# ── dane i cytaty źródeł (nie fetchowane; decyzja treściowa) ─────────────
+schema.org                    # @context JSON-LD stron miejsc (56 wystąpień)
+pl.wikipedia.org              # źródła opisów miejsc
+pl.m.wikipedia.org
+en.wikipedia.org
+um.warszawa.pl                # źródła: urbanistyka i miejsca Warszawy
+ursus.um.warszawa.pl
+zielona.um.warszawa.pl
+www.wojsko-polskie.pl         # źródła archiwalne i instytucjonalne miejsc
+www.lasymiejskie.waw.pl
+artmuseum.pl
+hymek.pl
+mazowsze.szlaki.pttk.pl
+mwfc.pl
+portalpasazera.pl
