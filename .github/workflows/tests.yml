@@ -56,6 +56,14 @@ jobs:
         # Prawdziwe sieroty: BFS od index.html. Surowsze od check_site, który
         # seeduje „sieroty" z nav.json niewidocznego dla użytkownika.
         run: python3 tools/check_link_graph.py
+      - name: Sitemap i robots (S-39)
+        run: python3 tools/build_sitemap.py --check
+      - name: Spójność rejestrów (S-40)
+        # nav.json ↔ PROJECTS.md ↔ README.md; legacy raportowane jako warning.
+        run: python3 tools/check_registries.py
+      - name: Zależności zewnętrzne (S-42)
+        # Nowy origin bez wpisu w tools/external-origins.txt = błąd.
+        run: python3 tools/check_external_deps.py
 
   engine:
     name: Node — silniki gry

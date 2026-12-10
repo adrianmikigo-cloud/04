@@ -18,8 +18,10 @@ history — and that someone has been erasing parts of it for seventy years.
 | CITY REBORN — AI reconstruction of war-damaged cities (3 variants + ORIGINAL/RESTORED) | https://adrianmikigo-cloud.github.io/04/city-reborn/ |
 | FIVE VOICES — gra filmowa: *Ulica Pięciu Głosów* (4 misje, wybory, dowody, zakończenia) | https://adrianmikigo-cloud.github.io/04/cinematic/ |
 
-The site is fully static — no build step, no framework, no external requests. It runs straight from the
-repository.
+The site is fully static — no build step and no framework. Pages, scripts and artwork are served straight
+from the repository; the only external calls are Google Fonts, map tiles (ArcGIS / CARTO / OSM, with
+fallbacks) and jsdelivr previews. `tools/check_external_deps.py` (S-42) keeps that list honest — a new
+origin without an entry in `tools/external-origins.txt` stops the deploy.
 
 ---
 
