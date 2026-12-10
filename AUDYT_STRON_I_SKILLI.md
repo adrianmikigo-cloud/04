@@ -304,6 +304,27 @@ S-37 / S-38 / check_site / build_* --check → zielone (jak wyżej)
 run-all             → 19 kroków (teraz z site-axe), wszystkie zielone
 ```
 
+### Zrobione (P2 — pełne, ten sam dzień)
+
+| Element | Szczegóły |
+|---|---|
+| **S-43 `tools/check_page_budget.py`** | statyczna inwentaryzacja referencji 94 stron (HTML+CSS+svg; `<script>` wycięty, bo to szablony), media osobno (na żądanie, nie w sumie); `--check`: suma ≤ 16 MiB i 0 brakujących plików. Baseline: suma 81,46 MB, media 379,50 MB (flow 245 MB), max hero 11,77 MB, mediana 0,20 MB, 0 braków. Krok `S-43` w tests.yml (job quality) |
+| **S-44 `tools/visual_baseline.mjs`** | `capture` = zrzuty 10 stron (Chromium z @sparticuz, JS wyłączony, bez sieci zewnętrznej, 1440×900) + `compare` = pixelmatch, limit 0,10 % pikseli/stronę. Walidacja: self-compare 0,0000 %, sztuczna regresja `--amber` → exit 1 + diff PNG, main↔gałąź 0 %. Nowy job `visual` w tests.yml: worktree `origin/main` → `capture` obu drzew → `compare` → artefakt `visual-diff` przy failure |
+| Zależności testowe | `tests/setup-deps.sh` rozszerzony o `puppeteer-core@24`, `@sparticuz/chromium@141`, `pixelmatch@7`, `pngjs@7` (piny lustrzane w jobie `visual`) |
+
+### Walidacja po P2
+
+```
+S-43 --check          → exit 0 (suma 81,46 MB ≤ 16 MiB, 0 braków)
+S-44 self-compare     → 10/10 stron 0,0000 %
+S-44 regresja CSS     → exit 1 + diff PNG (wykrywa poprawnie)
+S-44 main vs gałąź    → 0 różnic (symulacja CI, worktree origin/main)
+gates (S-37…S-42)     → zielone jak wyżej
+run-all               → 19/19, 902 asercje
+spoza run-all         → e2e 153, gallery, flow 38, warsaw-map ×5 — zielone
+YAML tests.yml        → poprawny (5 jobów)
+```
+
 ### Zostało do zrobienia
 
-- **P2:** S-43 (budżet per strona), S-44 (regresja wizualna).
+- **Decyzje użytkownika:** 4 × `legacy` w nav.json (keyframes, story-studio, book02, demo) — scalić albo zdjąć status; `noindex` na `warsaw-map/admin.html`; duplikat linku stopki `flow/`.
