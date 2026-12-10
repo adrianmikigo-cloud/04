@@ -12,6 +12,12 @@ cd "$(dirname "$0")/.."
 
 JSDOM="jsdom@26.1.0"
 AXE="axe-core@4.14.1"
+PUPPETEER="puppeteer-core@24"
+CHROMIUM="@sparticuz/chromium@141"
+PIXELMATCH="pixelmatch@7"
+PNGJS="pngjs@7"
 
-npm install --no-save --no-audit --no-fund "$JSDOM" "$AXE"
-echo "OK: $JSDOM + $AXE — uruchom: node tests/run-all.mjs"
+npm install --no-save --no-audit --no-fund \
+  "$JSDOM" "$AXE" \
+  "$PUPPETEER" "$CHROMIUM" "$PIXELMATCH" "$PNGJS"
+echo "OK: $JSDOM + $AXE + $PUPPETEER + $CHROMIUM + $PIXELMATCH + $PNGJS — uruchom: node tests/run-all.mjs"

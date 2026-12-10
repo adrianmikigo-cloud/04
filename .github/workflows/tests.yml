@@ -64,6 +64,9 @@ jobs:
       - name: Zależności zewnętrzne (S-42)
         # Nowy origin bez wpisu w tools/external-origins.txt = błąd.
         run: python3 tools/check_external_deps.py
+      - name: Budżet każdej strony (S-43)
+        # Suma ≤ 16 MiB i 0 brakujących referencji — patrz tools/check_page_budget.py.
+        run: node tools/check_page_budget.py --check
 
   engine:
     name: Node — silniki gry
@@ -188,3 +191,40 @@ jobs:
         # engine is missing there, the offline test fails above. This step only keeps
         # the service worker itself parseable for older browsers.
         run: node --check cinematic/sw.js
+
+  visual:
+    name: Regresja wizualna — 10 stron (gałąź vs main)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Puppeteer + Chromium + pixelmatch
+        # Pakiety lokalne w node_modules/, wersje lustrzane z tests/setup-deps.sh.
+        # @sparticuz/chromium wnosi binarkę Chromium razem z bibliotekami NSS
+        # (osobne paczki z `apt` nie mają tych samych wersji).
+        run: npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@24 @sparticuz/chromium@141 pixelmatch@7 pngjs@7
+
+      - name: Drzewo origin/main (porównujemy gałąź z main, nie z merge)
+        run: git worktree add ../main-tree origin/main
+
+      - name: Zrzuty obu drzew (JS wyłączony, bez sieci zewnętrznej)
+        run: |
+          node tools/visual_baseline.mjs capture /tmp/visual-main --root ../main-tree
+          node tools/visual_baseline.mjs capture /tmp/visual-head --root .
+
+      - name: Porównanie (limit 0.10 % pikseli na stronę)
+        run: node tools/visual_baseline.mjs compare /tmp/visual-main /tmp/visual-head --diff /tmp/visual-diff
+
+      - name: Diffy PNG na wypadek regresji
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: /tmp/visual-diff
+          if-no-files-found: ignore
