@@ -74,10 +74,18 @@ async function ensureChromium() {
   }
   const libMarker = '/tmp/al2023/lib/libnss3.so';
   if (!fs.existsSync(libMarker)) {
-    const tarBr = path.join(
-      path.dirname(require.resolve('@sparticuz/chromium/package.json')),
-      'bin', 'al2023.tar.br',
-    );
+    // package.json jest za "exports" (ERR_PACKAGE_PATH_NOT_EXPORTED) —
+    // szukamy bin/al2023.tar.br idąc w górę od głównej ścieżki pakietu.
+    let pkgDir = path.dirname(require.resolve('@sparticuz/chromium'));
+    while (!fs.existsSync(path.join(pkgDir, 'bin', 'al2023.tar.br'))) {
+      const up = path.dirname(pkgDir);
+      if (up === pkgDir) {
+        console.error('FAIL: brak bin/al2023.tar.br w @sparticuz/chromium');
+        process.exit(1);
+      }
+      pkgDir = up;
+    }
+    const tarBr = path.join(pkgDir, 'bin', 'al2023.tar.br');
     fs.mkdirSync('/tmp/al2023', { recursive: true });
     fs.writeFileSync('/tmp/al2023.tar', zlib.brotliDecompressSync(fs.readFileSync(tarBr)));
     execFileSync('tar', ['-xf', '/tmp/al2023.tar', '-C', '/tmp/al2023']);

@@ -66,7 +66,7 @@ jobs:
         run: python3 tools/check_external_deps.py
       - name: Budżet każdej strony (S-43)
         # Suma ≤ 16 MiB i 0 brakujących referencji — patrz tools/check_page_budget.py.
-        run: node tools/check_page_budget.py --check
+        run: python3 tools/check_page_budget.py --check
 
   engine:
     name: Node — silniki gry
