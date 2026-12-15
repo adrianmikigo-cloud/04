@@ -39,6 +39,7 @@ STEPS = [
     ("tools/build_flow_page.py", ["flow/index.html"]),
     ("tools/build_studio_index.py", ["assets/studio/studio-index.json"]),
     ("tools/build_place_pages.py", ["warsaw-map/miejsce"]),
+    ("tools/build_pages_list.py", ["strony.html"]),
 ]
 
 passed = 0

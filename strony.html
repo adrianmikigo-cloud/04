@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista stron — wszystkie strony WARSAW MAP / 04</title>
+<meta name="description" content="Spis wszystkich 94 opublikowanych stron serwisu WARSAW MAP / 04 — moduły, testy animacji, narzędzia, dema i 56 miejsc atlasu Warszawy. Linki, opisy i ścieżki w repozytorium.">
+<link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/strony.html">
+<meta property="og:title" content="Lista stron — wszystkie strony WARSAW MAP / 04">
+<meta property="og:description" content="Spis wszystkich 94 opublikowanych stron serwisu WARSAW MAP / 04 — moduły, testy animacji, narzędzia, dema i 56 miejsc atlasu Warszawy. Linki, opisy i ścieżki w repozytorium.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0a0c0f;--bg2:#12161b;--card:#161a20;--line:#262e38;--ink:#f0eade;--soft:#b6b4ae;
+        --mut:#7d858f;--amber:#e5a340;--teal:#4e9d95}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  header{padding:2.6rem 1.2rem 1.9rem;border-bottom:1px solid var(--line);
+         background:radial-gradient(90% 120% at 85% -20%,rgba(229,163,64,.13),transparent 60%),
+                    radial-gradient(80% 100% at 0% 0%,rgba(78,157,149,.10),transparent 60%)}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 1.1rem}
+  .eyebrow{color:var(--amber);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:700;margin:0}
+  h1{margin:.5rem 0 .35rem;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.05;
+     font-family:Georgia,"Times New Roman",serif}
+  .sub{color:var(--soft);max-width:78ch;margin:.2rem 0 1.1rem}
+  .sub code,footer code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8em;color:var(--mut)}
+  .sub a,footer a{color:var(--teal)}
+  .stats{display:flex;flex-wrap:wrap;gap:.55rem}
+  .chip-stat{font-size:.76rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);
+        background:rgba(255,255,255,.04);color:var(--soft)}
+  .chip-stat b{color:var(--amber)}
+  .controls{display:none;flex-wrap:wrap;gap:.5rem;align-items:center;padding:1.1rem 0 .2rem}
+  .js .controls{display:flex}
+  .controls input{font:inherit;font-size:.86rem;color:var(--ink);background:var(--bg2);
+        border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;min-width:min(340px,100%);flex:1 1 220px}
+  .controls input::placeholder{color:var(--mut)}
+  .controls input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  button{font:inherit;font-size:.8rem;padding:.42rem .9rem;border-radius:999px;cursor:pointer;
+         border:1px solid var(--line);background:transparent;color:var(--soft)}
+  button[aria-pressed="true"]{background:var(--amber);color:#1a1208;border-color:var(--amber);font-weight:700}
+  button b{color:var(--amber);margin-left:.25rem}
+  button[aria-pressed="true"] b{color:#1a1208}
+  main{padding:1.1rem 0 2.6rem}
+  section.group{margin:0 0 2rem}
+  section.group h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.25rem,2.4vw,1.6rem);
+        margin:.4rem 0 .15rem;display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+  section.group h2 .count{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.08em;
+        color:var(--amber);border:1px solid rgba(229,163,64,.4);border-radius:999px;padding:.12rem .55rem}
+  section.group .gdesc{color:var(--mut);font-size:.84rem;margin:0 0 .8rem}
+  ul.pages{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;
+        grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  @media(max-width:420px){ul.pages{grid-template-columns:1fr}}
+  li.entry{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem .95rem;
+        display:flex;flex-direction:column;gap:.3rem;min-width:0}
+  li.entry .head{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+  li.entry .title{color:var(--ink);text-decoration:none;font-weight:700;font-size:.98rem;line-height:1.25}
+  li.entry .title:hover{color:var(--amber);text-decoration:underline}
+  li.entry .desc{margin:0;color:var(--soft);font-size:.83rem}
+  li.entry .foot{margin:.15rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;
+        font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;color:var(--mut)}
+  li.entry .foot code{color:var(--soft);word-break:break-all}
+  li.entry .foot .path{color:var(--teal)}
+  li.entry .tag{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);
+        border-radius:999px;padding:.06rem .42rem;color:var(--amber)}
+  .result{min-height:1.3rem;color:var(--mut);font-size:.8rem;margin:.6rem 0 0}
+  .empty-note{display:none;color:var(--soft);padding:1.4rem 0}
+  .empty-note.on{display:block}
+  footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--mut);font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">WARSAW MAP · 04 · INDEKS</p>
+    <h1>Lista stron</h1>
+    <p class="sub">Wszystkie opublikowane strony serwisu w jednym miejscu: moduły, testy animacji,
+      narzędzia, dema i miejsca atlasu Warszawy — z linkiem, opisem, ścieżką w repozytorium
+      i adresem publikacji. To ten sam zbiór stron co <a href="sitemap.xml">sitemap.xml</a>;
+      strona jest generowana z dysku przez <code>tools/build_pages_list.py</code> (S-45),
+      więc nowa strona pojawia się tutaj po przebudowie, a nie z ręcznej listy.
+      Poza listą zostaje tylko panel administracyjny atlasu (<code>noindex</code>).</p>
+    <div class="stats">
+      <span class="chip-stat"><b>94</b> stron</span>
+      <span class="chip-stat"><b>6</b> grup</span>
+      <span class="chip-stat"><b>56</b> miejsc</span>
+      <span class="chip-stat"><b>34</b> modułów w nav.json</span>
+    </div>
+    <div class="controls">
+      <label for="q" class="sub" style="margin:0;font-size:.8rem">Szukaj</label>
+      <input type="search" id="q" placeholder="np. map, flow, kino, pałac…" autocomplete="off">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Wszystkie <b>94</b></button><button type="button" class="chip" data-filter="core" aria-pressed="false">Moduły główne <b>21</b></button><button type="button" class="chip" data-filter="places" aria-pressed="false">Warsaw Map · Miejsca <b>57</b></button><button type="button" class="chip" data-filter="tests" aria-pressed="false">Testy animacji <b>6</b></button><button type="button" class="chip" data-filter="tool" aria-pressed="false">Narzędzia <b>5</b></button><button type="button" class="chip" data-filter="demo" aria-pressed="false">Dema <b>2</b></button><button type="button" class="chip" data-filter="other" aria-pressed="false">Indeks i panele <b>3</b></button>
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="group" aria-labelledby="g-core">
+    <h2 id="g-core">Moduły główne <span class="count">21</span></h2>
+    <p class="gdesc">Portfolio, katalogi, biblioteki, gra filmowa, książka i atlas.</p>
+    <ul class="pages">
+      <li class="entry" data-group="core" data-search="start home animated series · visual development — akty, galeria, postacie, biblioteka scenariusza index.html /">
+        <div class="head"><a class="title" href="./">Start</a></div>
+        <p class="desc">Animated series · visual development — akty, galeria, postacie, biblioteka scenariusza</p>
+        <p class="foot"><code>index.html</code><span class="path">/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="biblioteka library jedna biblioteka projektu: kadry, sceny, filmy i loga z filtrami i wyszukiwarka library/index.html /library/">
+        <div class="head"><a class="title" href="library/">Biblioteka</a></div>
+        <p class="desc">Jedna biblioteka projektu: kadry, sceny, filmy i loga z filtrami i wyszukiwarką</p>
+        <p class="foot"><code>library/index.html</code><span class="path">/library/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="katalog grafik artwork catalogue nowe kadry, slider i przeglad wszystkich grafik catalog.html /catalog.html">
+        <div class="head"><a class="title" href="catalog.html">Katalog grafik</a></div>
+        <p class="desc">Nowe kadry, slider i przegląd wszystkich grafik</p>
+        <p class="foot"><code>catalog.html</code><span class="path">/catalog.html</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="kino wideo video cinema filmy, testy animacji i zwiastuny video.html /video.html">
+        <div class="head"><a class="title" href="video.html">Kino wideo</a></div>
+        <p class="desc">Filmy, testy animacji i zwiastuny</p>
+        <p class="foot"><code>video.html</code><span class="path">/video.html</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="wallpapery wallpapers kolekcja tapet arcane / fortiche z logo wallpaper.html /wallpaper.html">
+        <div class="head"><a class="title" href="wallpaper.html">Wallpapery</a></div>
+        <p class="desc">Kolekcja tapet Arcane / Fortiche z logo</p>
+        <p class="foot"><code>wallpaper.html</code><span class="path">/wallpaper.html</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="kolekcja arcane oil arcane oil collection 12 kompozycji „zespoł” w stylu olejnym wallpapers_arcane_oil/index.html /wallpapers_arcane_oil/">
+        <div class="head"><a class="title" href="wallpapers_arcane_oil/">Kolekcja Arcane oil</a></div>
+        <p class="desc">12 kompozycji „Zespół” w stylu olejnym</p>
+        <p class="foot"><code>wallpapers_arcane_oil/index.html</code><span class="path">/wallpapers_arcane_oil/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="keyframe&#x27;y keyframes pokaz filmowy z kadrow kluczowych (kandydat do scalenia z biblioteka) keyframes/index.html /keyframes/">
+        <div class="head"><a class="title" href="keyframes/">Keyframe&#x27;y</a> <span class="tag">legacy</span></div>
+        <p class="desc">Pokaz filmowy z kadrów kluczowych (kandydat do scalenia z biblioteką)</p>
+        <p class="foot"><code>keyframes/index.html</code><span class="path">/keyframes/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="bohaterowie heroes piatka bohaterow projektu heroes/index.html /heroes/">
+        <div class="head"><a class="title" href="heroes/">Bohaterowie</a></div>
+        <p class="desc">Piątka bohaterów projektu</p>
+        <p class="foot"><code>heroes/index.html</code><span class="path">/heroes/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="ulica pieciu głosow street of five voices cinematic story cinematic/index.html /cinematic/">
+        <div class="head"><a class="title" href="cinematic/">Ulica Pięciu Głosów</a></div>
+        <p class="desc">Cinematic story</p>
+        <p class="foot"><code>cinematic/index.html</code><span class="path">/cinematic/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="flow flow cinematic trailer showcase flow/index.html /flow/">
+        <div class="head"><a class="title" href="flow/">FLOW</a></div>
+        <p class="desc">Cinematic trailer showcase</p>
+        <p class="foot"><code>flow/index.html</code><span class="path">/flow/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="biblioteka mediow media library cinematic media library — indeks i miniatury studio/index.html /studio/">
+        <div class="head"><a class="title" href="studio/">Biblioteka mediów</a></div>
+        <p class="desc">Cinematic media library — indeks i miniatury</p>
+        <p class="foot"><code>studio/index.html</code><span class="path">/studio/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="story studio story studio film &amp; story production (kandydat do scalenia z biblioteka) story-studio/index.html /story-studio/">
+        <div class="head"><a class="title" href="story-studio/">Story Studio</a> <span class="tag">legacy</span></div>
+        <p class="desc">Film &amp; story production (kandydat do scalenia z biblioteką)</p>
+        <p class="foot"><code>story-studio/index.html</code><span class="path">/story-studio/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="city reborn city reborn rekonstrukcje miast zniszczonych wojna city-reborn/index.html /city-reborn/">
+        <div class="head"><a class="title" href="city-reborn/">City Reborn</a></div>
+        <p class="desc">Rekonstrukcje miast zniszczonych wojną</p>
+        <p class="foot"><code>city-reborn/index.html</code><span class="path">/city-reborn/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="city reborn · miasto city reborn · city strona miasta generowana z katalogu (jedna na kazde miasto z płytami) city-reborn/miasto/warsaw/index.html /city-reborn/miasto/warsaw/">
+        <div class="head"><a class="title" href="city-reborn/miasto/warsaw/">City Reborn · miasto</a></div>
+        <p class="desc">Strona miasta generowana z katalogu (jedna na każde miasto z płytami)</p>
+        <p class="foot"><code>city-reborn/miasto/warsaw/index.html</code><span class="path">/city-reborn/miasto/warsaw/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="ksiega · tom i book · volume i interaktywna ksiazka ilustrowana book/index.html /book/">
+        <div class="head"><a class="title" href="book/">Księga · Tom I</a></div>
+        <p class="desc">Interaktywna książka ilustrowana</p>
+        <p class="foot"><code>book/index.html</code><span class="path">/book/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="ksiega · tom i (ed. 2) book · volume i (ed. 2) druga edycja ksiazki (kandydat do scalenia z book/) book02/index.html /book02/">
+        <div class="head"><a class="title" href="book02/">Księga · Tom I (ed. 2)</a> <span class="tag">legacy</span></div>
+        <p class="desc">Druga edycja książki (kandydat do scalenia z book/)</p>
+        <p class="foot"><code>book02/index.html</code><span class="path">/book02/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="gra: ulica, ktorej nie ma game: the street that isn&#x27;t there gra przegladarkowa osadzona w swiecie ksiazki book02/game/index.html /book02/game/">
+        <div class="head"><a class="title" href="book02/game/">Gra: Ulica, której nie ma</a></div>
+        <p class="desc">Gra przeglądarkowa osadzona w świecie książki</p>
+        <p class="foot"><code>book02/game/index.html</code><span class="path">/book02/game/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="warsaw map — interaktywny atlas warsaw map — interactive atlas interaktywna mapa warszawy: 47 miejsc, 12 kategorii, trasy i cinematic tour warsaw-map/index.html /warsaw-map/">
+        <div class="head"><a class="title" href="warsaw-map/">WARSAW MAP — interaktywny atlas</a></div>
+        <p class="desc">Interaktywna mapa Warszawy: 47 miejsc, 12 kategorii, trasy i CINEMATIC TOUR</p>
+        <p class="foot"><code>warsaw-map/index.html</code><span class="path">/warsaw-map/</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="warsaw map — centrum multimediow warsaw map — media centre 218 plikow: kadry, ujecia, zdjecia warszawy, postacie, filmy i zwiastuny w 8 trybach prezentacji warsaw-map/gallery.html /warsaw-map/gallery.html">
+        <div class="head"><a class="title" href="warsaw-map/gallery.html">WARSAW MAP — centrum multimediów</a></div>
+        <p class="desc">218 plików: kadry, ujęcia, zdjęcia Warszawy, postacie, filmy i zwiastuny w 8 trybach prezentacji</p>
+        <p class="foot"><code>warsaw-map/gallery.html</code><span class="path">/warsaw-map/gallery.html</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="plansze full hd full hd boards wszystkie plansze 1920×1080 w jednej galerii: skille, projekty, grafiki, historia, style, wallpapery, workflow, linki, qc plansze.html /plansze.html">
+        <div class="head"><a class="title" href="plansze.html">Plansze Full HD</a></div>
+        <p class="desc">Wszystkie plansze 1920×1080 w jednej galerii: skille, projekty, grafiki, historia, style, wallpapery, workflow, linki, QC</p>
+        <p class="foot"><code>plansze.html</code><span class="path">/plansze.html</span></p>
+      </li>
+      <li class="entry" data-group="core" data-search="lista stron page index wszystkie opublikowane strony serwisu w jednym miejscu: moduły, testy, narzedzia, dema i miejsca atlasu — z linkiem, opisem i sciezka w repo strony.html /strony.html">
+        <div class="head"><a class="title" href="strony.html">Lista stron</a></div>
+        <p class="desc">Wszystkie opublikowane strony serwisu w jednym miejscu: moduły, testy, narzędzia, dema i miejsca atlasu — z linkiem, opisem i ścieżką w repo</p>
+        <p class="foot"><code>strony.html</code><span class="path">/strony.html</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" aria-labelledby="g-places">
+    <h2 id="g-places">Warsaw Map · Miejsca <span class="count">57</span></h2>
+    <p class="gdesc">Miejsca atlasu — każde z własnym, stałym adresem.</p>
+    <ul class="pages">
+      <li class="entry" data-group="places" data-search="miejsca — indeks atlasu  spis wszystkich 56 miejsc warsaw map — kazde z własnym, stałym adresem, karta i archiwum zdjec. warsaw-map/miejsce/index.html /warsaw-map/miejsce/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/">Miejsca — indeks atlasu</a></div>
+        <p class="desc">Spis wszystkich 56 miejsc WARSAW MAP — każde z własnym, stałym adresem, kartą i archiwum zdjęć.</p>
+        <p class="foot"><code>warsaw-map/miejsce/index.html</code><span class="path">/warsaw-map/miejsce/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="fort bema fort bema miejsca historyczne · bemowo · precyzja: rejon — dawny fort twierdzy warszawa otoczony zielenia. warsaw-map/miejsce/fort-bema/index.html /warsaw-map/miejsce/fort-bema/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/fort-bema/">Fort Bema</a></div>
+        <p class="desc">Miejsca historyczne · Bemowo · precyzja: rejon — Dawny fort Twierdzy Warszawa otoczony zielenią.</p>
+        <p class="foot"><code>warsaw-map/miejsce/fort-bema/index.html</code><span class="path">/warsaw-map/miejsce/fort-bema/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="most marii skłodowskiej-curie maria skłodowska-curie bridge mosty i wisła · białołeka · precyzja: rejon — przeprawa przez wisłe łaczaca białołeke z bielanami. warsaw-map/miejsce/most-sklodowskiej-curie/index.html /warsaw-map/miejsce/most-sklodowskiej-curie/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/most-sklodowskiej-curie/">Most Marii Skłodowskiej-Curie</a></div>
+        <p class="desc">Mosty i Wisła · Białołęka · precyzja: rejon — Przeprawa przez Wisłę łącząca Białołękę z Bielanami.</p>
+        <p class="foot"><code>warsaw-map/miejsce/most-sklodowskiej-curie/index.html</code><span class="path">/warsaw-map/miejsce/most-sklodowskiej-curie/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="las bielanski bielany forest parki i ogrody · bielany · precyzja: rejon — rezerwat lesny na skarpie wislanej. warsaw-map/miejsce/las-bielanski/index.html /warsaw-map/miejsce/las-bielanski/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/las-bielanski/">Las Bielański</a></div>
+        <p class="desc">Parki i ogrody · Bielany · precyzja: rejon — Rezerwat leśny na skarpie wiślanej.</p>
+        <p class="foot"><code>warsaw-map/miejsce/las-bielanski/index.html</code><span class="path">/warsaw-map/miejsce/las-bielanski/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="belweder belweder palace pałace i zabytki · mokotow · precyzja: dokładne — neorenesansowy pałacyk na skarpie, siedziba prezydentow rp. warsaw-map/miejsce/belweder/index.html /warsaw-map/miejsce/belweder/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/belweder/">Belweder</a></div>
+        <p class="desc">Pałace i zabytki · Mokotów · precyzja: dokładne — Neorenesansowy pałacyk na skarpie, siedziba prezydentów RP.</p>
+        <p class="foot"><code>warsaw-map/miejsce/belweder/index.html</code><span class="path">/warsaw-map/miejsce/belweder/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="ulica rakowiecka rakowiecka street ulice i podworka · mokotow · precyzja: rejon — ulica na mokotowie, łaczaca rakowiec z słuzewem. warsaw-map/miejsce/rakowiecka/index.html /warsaw-map/miejsce/rakowiecka/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/rakowiecka/">Ulica Rakowiecka</a></div>
+        <p class="desc">Ulice i podwórka · Mokotów · precyzja: rejon — Ulica na Mokotowie, łącząca Rakowiec z Służewem.</p>
+        <p class="foot"><code>warsaw-map/miejsce/rakowiecka/index.html</code><span class="path">/warsaw-map/miejsce/rakowiecka/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="filtry lindleya lindley filters miejsca historyczne · ochota · precyzja: rejon — zabytkowy kompleks stacji filtrow warszawskich wodociagow. warsaw-map/miejsce/filtry-lindleya/index.html /warsaw-map/miejsce/filtry-lindleya/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/filtry-lindleya/">Filtry Lindleya</a></div>
+        <p class="desc">Miejsca historyczne · Ochota · precyzja: rejon — Zabytkowy kompleks Stacji Filtrów warszawskich wodociągów.</p>
+        <p class="foot"><code>warsaw-map/miejsce/filtry-lindleya/index.html</code><span class="path">/warsaw-map/miejsce/filtry-lindleya/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="stadion narodowy national stadium praga · praga-południe · precyzja: dokładne — stadion na 58 500 widzow, wybudowany na euro 2012 na terenie stadionu dziesieciolecia. warsaw-map/miejsce/stadion/index.html /warsaw-map/miejsce/stadion/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/stadion/">Stadion Narodowy</a></div>
+        <p class="desc">Praga · Praga-Południe · precyzja: dokładne — Stadion na 58 500 widzów, wybudowany na EURO 2012 na terenie Stadionu Dziesięciolecia.</p>
+        <p class="foot"><code>warsaw-map/miejsce/stadion/index.html</code><span class="path">/warsaw-map/miejsce/stadion/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="archiwum pomiarow (fikcja) survey archive (fiction) miejsca fikcyjne (gra) · praga-połnoc · precyzja: fikcja — archiwum, w ktorym przechowywane sa pomiary miasta sprzed 1939. warsaw-map/miejsce/archiwum-pomiarow/index.html /warsaw-map/miejsce/archiwum-pomiarow/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/archiwum-pomiarow/">Archiwum pomiarów (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Praga-Północ · precyzja: fikcja — Archiwum, w którym przechowywane są pomiary miasta sprzed 1939.</p>
+        <p class="foot"><code>warsaw-map/miejsce/archiwum-pomiarow/index.html</code><span class="path">/warsaw-map/miejsce/archiwum-pomiarow/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="neonowe podworko (fikcja) neon courtyard (fiction) miejsca fikcyjne (gra) · praga-połnoc · precyzja: fikcja — podworko z neonami, w ktorym mapa po raz pierwszy reaguje na swiatło. warsaw-map/miejsce/neonowe-podworze/index.html /warsaw-map/miejsce/neonowe-podworze/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/neonowe-podworze/">Neonowe podwórko (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Praga-Północ · precyzja: fikcja — Podwórko z neonami, w którym mapa po raz pierwszy reaguje na światło.</p>
+        <p class="foot"><code>warsaw-map/miejsce/neonowe-podworze/index.html</code><span class="path">/warsaw-map/miejsce/neonowe-podworze/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="ogrod zoologiczny w warszawie warsaw zoo parki i ogrody · praga-połnoc · precyzja: dokładne — ogrod zoologiczny z 1928, połozony w praskim parku. warsaw-map/miejsce/zoo/index.html /warsaw-map/miejsce/zoo/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/zoo/">Ogród Zoologiczny w Warszawie</a></div>
+        <p class="desc">Parki i ogrody · Praga-Północ · precyzja: dokładne — Ogród zoologiczny z 1928, położony w Praskim Parku.</p>
+        <p class="foot"><code>warsaw-map/miejsce/zoo/index.html</code><span class="path">/warsaw-map/miejsce/zoo/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="piekarnia (fikcja) bakery (fiction) miejsca fikcyjne (gra) · praga-połnoc · precyzja: fikcja — piekarnia na pradze, otwarta o 4:00 — miejsce spotkan grupy przed switem. warsaw-map/miejsce/piekarnia/index.html /warsaw-map/miejsce/piekarnia/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/piekarnia/">Piekarnia (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Praga-Północ · precyzja: fikcja — Piekarnia na Pradze, otwarta o 4:00 — miejsce spotkań grupy przed świtem.</p>
+        <p class="foot"><code>warsaw-map/miejsce/piekarnia/index.html</code><span class="path">/warsaw-map/miejsce/piekarnia/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="plaza nad wisła vistula beach mosty i wisła · praga-połnoc · precyzja: rejon — sztuczna plaza na prawym brzegu wisły przy moscie slasko-dabrowskim. warsaw-map/miejsce/plaza-nad-wisla/index.html /warsaw-map/miejsce/plaza-nad-wisla/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/plaza-nad-wisla/">Plaża nad Wisłą</a></div>
+        <p class="desc">Mosty i Wisła · Praga-Północ · precyzja: rejon — Sztuczna plaża na prawym brzegu Wisły przy moście Śląsko-Dąbrowskim.</p>
+        <p class="foot"><code>warsaw-map/miejsce/plaza-nad-wisla/index.html</code><span class="path">/warsaw-map/miejsce/plaza-nad-wisla/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="praga centrum koneser koneser centre praga · praga-połnoc · precyzja: dokładne — dawna fabryka wodek koneser (1897), dzis centrum kulturalne z muzeum wodki. warsaw-map/miejsce/koneser/index.html /warsaw-map/miejsce/koneser/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/koneser/">Praga Centrum Koneser</a></div>
+        <p class="desc">Praga · Praga-Północ · precyzja: dokładne — Dawna fabryka wódek Koneser (1897), dziś centrum kulturalne z muzeum wódki.</p>
+        <p class="foot"><code>warsaw-map/miejsce/koneser/index.html</code><span class="path">/warsaw-map/miejsce/koneser/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="ulica zabkowska zabkowska street praga · praga-połnoc · precyzja: rejon — kamienny bruk pragi, z kamienicami z xix i poczatku xx wieku. warsaw-map/miejsce/zabkowska/index.html /warsaw-map/miejsce/zabkowska/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/zabkowska/">Ulica Ząbkowska</a></div>
+        <p class="desc">Praga · Praga-Północ · precyzja: rejon — Kamienny Bruk Pragi, z kamienicami z XIX i początku XX wieku.</p>
+        <p class="foot"><code>warsaw-map/miejsce/zabkowska/index.html</code><span class="path">/warsaw-map/miejsce/zabkowska/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="warsztat kuby (fikcja) kuba&#x27;s workshop (fiction) miejsca fikcyjne (gra) · praga-połnoc · precyzja: fikcja — warsztat na pradze, w ktorym kuba mieszka i naprawia wszystko, co da sie naprawic. warsaw-map/miejsce/warsztat-kuby/index.html /warsaw-map/miejsce/warsztat-kuby/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/warsztat-kuby/">Warsztat Kuby (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Praga-Północ · precyzja: fikcja — Warsztat na Pradze, w którym Kuba mieszka i naprawia wszystko, co da się naprawić.</p>
+        <p class="foot"><code>warsaw-map/miejsce/warsztat-kuby/index.html</code><span class="path">/warsaw-map/miejsce/warsztat-kuby/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="akademia sztuki wojennej war studies university miejsca historyczne · rembertow · precyzja: rejon — kampus wojskowej uczelni w rembertowie. warsaw-map/miejsce/akademia-sztuki-wojennej/index.html /warsaw-map/miejsce/akademia-sztuki-wojennej/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/akademia-sztuki-wojennej/">Akademia Sztuki Wojennej</a></div>
+        <p class="desc">Miejsca historyczne · Rembertów · precyzja: rejon — Kampus wojskowej uczelni w Rembertowie.</p>
+        <p class="foot"><code>warsaw-map/miejsce/akademia-sztuki-wojennej/index.html</code><span class="path">/warsaw-map/miejsce/akademia-sztuki-wojennej/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="park brodnowski brodno park parki i ogrody · targowek · precyzja: rejon — park miejski na brodnie, z przestrzenia rekreacyjna i dziełami sztuki. warsaw-map/miejsce/brodno-park/index.html /warsaw-map/miejsce/brodno-park/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/brodno-park/">Park Bródnowski</a></div>
+        <p class="desc">Parki i ogrody · Targówek · precyzja: rejon — Park miejski na Bródnie, z przestrzenią rekreacyjną i dziełami sztuki.</p>
+        <p class="foot"><code>warsaw-map/miejsce/brodno-park/index.html</code><span class="path">/warsaw-map/miejsce/brodno-park/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="park czechowicki czechowicki park parki i ogrody · ursus · precyzja: rejon — park w ursusie, w poblizu dawnej osady czechowice. warsaw-map/miejsce/park-czechowicki/index.html /warsaw-map/miejsce/park-czechowicki/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/park-czechowicki/">Park Czechowicki</a></div>
+        <p class="desc">Parki i ogrody · Ursus · precyzja: rejon — Park w Ursusie, w pobliżu dawnej osady Czechowice.</p>
+        <p class="foot"><code>warsaw-map/miejsce/park-czechowicki/index.html</code><span class="path">/warsaw-map/miejsce/park-czechowicki/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="las kabacki kabaty forest parki i ogrody · ursynow · precyzja: rejon — najwiekszy kompleks lesny w granicach warszawy (ok. warsaw-map/miejsce/las-kabacki/index.html /warsaw-map/miejsce/las-kabacki/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/las-kabacki/">Las Kabacki</a></div>
+        <p class="desc">Parki i ogrody · Ursynów · precyzja: rejon — Największy kompleks leśny w granicach Warszawy (ok.</p>
+        <p class="foot"><code>warsaw-map/miejsce/las-kabacki/index.html</code><span class="path">/warsaw-map/miejsce/las-kabacki/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="pałac w natolinie natolin palace pałace i zabytki · ursynow · precyzja: dokładne — klasycystyczna rezydencja z 1780, otoczona parkiem. warsaw-map/miejsce/natolin/index.html /warsaw-map/miejsce/natolin/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/natolin/">Pałac w Natolinie</a></div>
+        <p class="desc">Pałace i zabytki · Ursynów · precyzja: dokładne — Klasycystyczna rezydencja z 1780, otoczona parkiem.</p>
+        <p class="foot"><code>warsaw-map/miejsce/natolin/index.html</code><span class="path">/warsaw-map/miejsce/natolin/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="stacja warszawa falenica warszawa falenica railway station dworce i transport · wawer · precyzja: rejon — stacja kolejowa w falenicy, na linii otwockiej. warsaw-map/miejsce/stacja-falenica/index.html /warsaw-map/miejsce/stacja-falenica/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/stacja-falenica/">Stacja Warszawa Falenica</a></div>
+        <p class="desc">Dworce i transport · Wawer · precyzja: rejon — Stacja kolejowa w Falenicy, na linii otwockiej.</p>
+        <p class="foot"><code>warsaw-map/miejsce/stacja-falenica/index.html</code><span class="path">/warsaw-map/miejsce/stacja-falenica/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="stacja warszawa wesoła warszawa wesoła railway station dworce i transport · wesoła · precyzja: rejon — przystanek kolejowy w centrum wesołej. warsaw-map/miejsce/wesola-stacja/index.html /warsaw-map/miejsce/wesola-stacja/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/wesola-stacja/">Stacja Warszawa Wesoła</a></div>
+        <p class="desc">Dworce i transport · Wesoła · precyzja: rejon — Przystanek kolejowy w centrum Wesołej.</p>
+        <p class="foot"><code>warsaw-map/miejsce/wesola-stacja/index.html</code><span class="path">/warsaw-map/miejsce/wesola-stacja/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="pałac w wilanowie wilanow palace pałace i zabytki · wilanow · precyzja: dokładne — barokowa rezydencja jana iii sobieskiego, „polski wersal”. warsaw-map/miejsce/wilanow/index.html /warsaw-map/miejsce/wilanow/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/wilanow/">Pałac w Wilanowie</a></div>
+        <p class="desc">Pałace i zabytki · Wilanów · precyzja: dokładne — Barokowa rezydencja Jana III Sobieskiego, „polski Wersal”.</p>
+        <p class="foot"><code>warsaw-map/miejsce/wilanow/index.html</code><span class="path">/warsaw-map/miejsce/wilanow/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="cmentarz powazkowski powazki cemetery miejsca historyczne · wola · precyzja: dokładne — najstarsza nekropolia warszawy (1790), z grobem nieznanego zołnierza na cmentarzu wojskowym. warsaw-map/miejsce/powazki/index.html /warsaw-map/miejsce/powazki/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/powazki/">Cmentarz Powązkowski</a></div>
+        <p class="desc">Miejsca historyczne · Wola · precyzja: dokładne — Najstarsza nekropolia Warszawy (1790), z Grobem Nieznanego Żołnierza na Cmentarzu Wojskowym.</p>
+        <p class="foot"><code>warsaw-map/miejsce/powazki/index.html</code><span class="path">/warsaw-map/miejsce/powazki/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="muzeum powstania warszawskiego warsaw uprising museum muzea i galerie · wola · precyzja: dokładne — muzeum w dawnej elektrowni tramwajowej, opowiadajace 63 dni powstania 1944. warsaw-map/miejsce/muzeum-powstania/index.html /warsaw-map/miejsce/muzeum-powstania/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/muzeum-powstania/">Muzeum Powstania Warszawskiego</a></div>
+        <p class="desc">Muzea i galerie · Wola · precyzja: dokładne — Muzeum w dawnej elektrowni tramwajowej, opowiadające 63 dni powstania 1944.</p>
+        <p class="foot"><code>warsaw-map/miejsce/muzeum-powstania/index.html</code><span class="path">/warsaw-map/miejsce/muzeum-powstania/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="sciana z mapa (fikcja) map wall (fiction) miejsca fikcyjne (gra) · wola · precyzja: fikcja — sciana budowy z mapa, ktora pojawia sie tylko noca. warsaw-map/miejsce/sciana-map/index.html /warsaw-map/miejsce/sciana-map/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/sciana-map/">Ściana z mapą (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Wola · precyzja: fikcja — Ściana budowy z mapą, która pojawia się tylko nocą.</p>
+        <p class="foot"><code>warsaw-map/miejsce/sciana-map/index.html</code><span class="path">/warsaw-map/miejsce/sciana-map/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="zajezdnia tramwajowa (fikcja) tram depot (fiction) miejsca fikcyjne (gra) · wola · precyzja: fikcja — fikcyjna zajezdnia z odcinka 1 — miejsce, w ktorym tramwaj numer 4 wraca po nocnej trasie. warsaw-map/miejsce/zajezdnia/index.html /warsaw-map/miejsce/zajezdnia/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/zajezdnia/">Zajezdnia tramwajowa (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Wola · precyzja: fikcja — Fikcyjna zajezdnia z odcinka 1 — miejsce, w którym tramwaj numer 4 wraca po nocnej trasie.</p>
+        <p class="foot"><code>warsaw-map/miejsce/zajezdnia/index.html</code><span class="path">/warsaw-map/miejsce/zajezdnia/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="lotnisko chopina chopin airport dworce i transport · włochy · precyzja: dokładne — port lotniczy z 1934 roku, obsługujacy ok. warsaw-map/miejsce/lotnisko-chopina/index.html /warsaw-map/miejsce/lotnisko-chopina/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/lotnisko-chopina/">Lotnisko Chopina</a></div>
+        <p class="desc">Dworce i transport · Włochy · precyzja: dokładne — Port lotniczy z 1934 roku, obsługujący ok.</p>
+        <p class="foot"><code>warsaw-map/miejsce/lotnisko-chopina/index.html</code><span class="path">/warsaw-map/miejsce/lotnisko-chopina/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="archikatedra sw. jana chrzciciela st john&#x27;s archcathedral miejsca historyczne · srodmiescie · precyzja: dokładne — gotycka katedra na starym miescie — miejsce koronacji, slubow i pogrzebow ksiazat mazowieckich. warsaw-map/miejsce/katedra-sw-jana/index.html /warsaw-map/miejsce/katedra-sw-jana/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/katedra-sw-jana/">Archikatedra św. Jana Chrzciciela</a></div>
+        <p class="desc">Miejsca historyczne · Śródmieście · precyzja: dokładne — Gotycka katedra na Starym Mieście — miejsce koronacji, ślubów i pogrzebów książąt mazowieckich.</p>
+        <p class="foot"><code>warsaw-map/miejsce/katedra-sw-jana/index.html</code><span class="path">/warsaw-map/miejsce/katedra-sw-jana/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="barbakan warszawski warsaw barbican stare miasto · srodmiescie · precyzja: dokładne — połkolista warownia z 1548 roku, wmurowana w mur obronny. warsaw-map/miejsce/barbakan/index.html /warsaw-map/miejsce/barbakan/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/barbakan/">Barbakan Warszawski</a></div>
+        <p class="desc">Stare Miasto · Śródmieście · precyzja: dokładne — Półkolista warownia z 1548 roku, wmurowana w mur obronny.</p>
+        <p class="foot"><code>warsaw-map/miejsce/barbakan/index.html</code><span class="path">/warsaw-map/miejsce/barbakan/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="biblioteka uniwersytecka w warszawie university of warsaw library parki i ogrody · srodmiescie · precyzja: dokładne — biblioteka z dachowym ogrodem, jednym z najwiekszych w europie. warsaw-map/miejsce/biblioteka-uw/index.html /warsaw-map/miejsce/biblioteka-uw/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/biblioteka-uw/">Biblioteka Uniwersytecka w Warszawie</a></div>
+        <p class="desc">Parki i ogrody · Śródmieście · precyzja: dokładne — Biblioteka z dachowym ogrodem, jednym z największych w Europie.</p>
+        <p class="foot"><code>warsaw-map/miejsce/biblioteka-uw/index.html</code><span class="path">/warsaw-map/miejsce/biblioteka-uw/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="bulwary wislane vistula boulevards mosty i wisła · srodmiescie · precyzja: rejon — promenada na obu brzegach wisły, otwarta w 2013. warsaw-map/miejsce/bulwary/index.html /warsaw-map/miejsce/bulwary/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/bulwary/">Bulwary Wiślane</a></div>
+        <p class="desc">Mosty i Wisła · Śródmieście · precyzja: rejon — Promenada na obu brzegach Wisły, otwarta w 2013.</p>
+        <p class="foot"><code>warsaw-map/miejsce/bulwary/index.html</code><span class="path">/warsaw-map/miejsce/bulwary/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="dworzec centralny warsaw central station dworce i transport · srodmiescie · precyzja: dokładne — głowny dworzec kolejowy polski, 1975, projekt armanda boisa i piotra sierakowskiego. warsaw-map/miejsce/dworzec-centralny/index.html /warsaw-map/miejsce/dworzec-centralny/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/dworzec-centralny/">Dworzec Centralny</a></div>
+        <p class="desc">Dworce i transport · Śródmieście · precyzja: dokładne — Główny dworzec kolejowy Polski, 1975, projekt Armanda Boisa i Piotra Sierakowskiego.</p>
+        <p class="foot"><code>warsaw-map/miejsce/dworzec-centralny/index.html</code><span class="path">/warsaw-map/miejsce/dworzec-centralny/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="elektrownia powisle powisle power plant kamienice i architektura · srodmiescie · precyzja: dokładne — dawna elektrownia z 1904–1911, po wojnie odstawiona, dzis centrum biurowo-usługowe. warsaw-map/miejsce/elektrownia-powisle/index.html /warsaw-map/miejsce/elektrownia-powisle/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/elektrownia-powisle/">Elektrownia Powiśle</a></div>
+        <p class="desc">Kamienice i architektura · Śródmieście · precyzja: dokładne — Dawna elektrownia z 1904–1911, po wojnie odstawiona, dziś centrum biurowo-usługowe.</p>
+        <p class="foot"><code>warsaw-map/miejsce/elektrownia-powisle/index.html</code><span class="path">/warsaw-map/miejsce/elektrownia-powisle/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="filharmonia narodowa warsaw philharmonic kamienice i architektura · srodmiescie · precyzja: dokładne — sala koncertowa z 1901 roku, scene konkursow chopinowskich. warsaw-map/miejsce/filharmonia/index.html /warsaw-map/miejsce/filharmonia/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/filharmonia/">Filharmonia Narodowa</a></div>
+        <p class="desc">Kamienice i architektura · Śródmieście · precyzja: dokładne — Sala koncertowa z 1901 roku, scene Konkursów Chopinowskich.</p>
+        <p class="foot"><code>warsaw-map/miejsce/filharmonia/index.html</code><span class="path">/warsaw-map/miejsce/filharmonia/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="hala koszyki koszyki hall kamienice i architektura · srodmiescie · precyzja: dokładne — odnowiona hala targowa z 1906 roku, dzis pasaz gastronomiczny. warsaw-map/miejsce/hala-koszyki/index.html /warsaw-map/miejsce/hala-koszyki/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/hala-koszyki/">Hala Koszyki</a></div>
+        <p class="desc">Kamienice i architektura · Śródmieście · precyzja: dokładne — Odnowiona hala targowa z 1906 roku, dziś pasaż gastronomiczny.</p>
+        <p class="foot"><code>warsaw-map/miejsce/hala-koszyki/index.html</code><span class="path">/warsaw-map/miejsce/hala-koszyki/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="kolumna zygmunta iii wazy sigismund&#x27;s column miejsca historyczne · srodmiescie · precyzja: dokładne — kolumna z 1644 roku — najstarszy pomnik swiecki warszawy i pierwszy punkt, w ktorym mapa zosi „rozjezdza sie” w... warsaw-map/miejsce/kolumna-zygmunta/index.html /warsaw-map/miejsce/kolumna-zygmunta/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/kolumna-zygmunta/">Kolumna Zygmunta III Wazy</a></div>
+        <p class="desc">Miejsca historyczne · Śródmieście · precyzja: dokładne — Kolumna z 1644 roku — najstarszy pomnik świecki Warszawy i pierwszy punkt, w którym mapa Zosi „rozjeżdża się” w…</p>
+        <p class="foot"><code>warsaw-map/miejsce/kolumna-zygmunta/index.html</code><span class="path">/warsaw-map/miejsce/kolumna-zygmunta/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="krakowskie przedmiescie krakowskie przedmiescie ulice i podworka · srodmiescie · precyzja: rejon — trakt krolewski łaczacy zamek z nowym swiatem: koscioły, pałace, uniwersytet. warsaw-map/miejsce/krakowskie-przedmiescie/index.html /warsaw-map/miejsce/krakowskie-przedmiescie/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/krakowskie-przedmiescie/">Krakowskie Przedmieście</a></div>
+        <p class="desc">Ulice i podwórka · Śródmieście · precyzja: rejon — Trakt królewski łączący Zamek z Nowym Światem: kościoły, pałace, Uniwersytet.</p>
+        <p class="foot"><code>warsaw-map/miejsce/krakowskie-przedmiescie/index.html</code><span class="path">/warsaw-map/miejsce/krakowskie-przedmiescie/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="most poniatowskiego poniatowski bridge mosty i wisła · srodmiescie · precyzja: dokładne — osiłek mostow warszawy z 1914 roku, przebudowany po 1945. warsaw-map/miejsce/most-poniatowskiego/index.html /warsaw-map/miejsce/most-poniatowskiego/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/most-poniatowskiego/">Most Poniatowskiego</a></div>
+        <p class="desc">Mosty i Wisła · Śródmieście · precyzja: dokładne — Osiłek mostów Warszawy z 1914 roku, przebudowany po 1945.</p>
+        <p class="foot"><code>warsaw-map/miejsce/most-poniatowskiego/index.html</code><span class="path">/warsaw-map/miejsce/most-poniatowskiego/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="most slasko-dabrowski slasko-dabrowski bridge mosty i wisła · srodmiescie · precyzja: dokładne — most łaczacy srodmiescie z praga, oddany w 1859, przebudowany w 1964. warsaw-map/miejsce/most-slasko-dabrowski/index.html /warsaw-map/miejsce/most-slasko-dabrowski/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/most-slasko-dabrowski/">Most Śląsko-Dąbrowski</a></div>
+        <p class="desc">Mosty i Wisła · Śródmieście · precyzja: dokładne — Most łączący Śródmieście z Pragą, oddany w 1859, przebudowany w 1964.</p>
+        <p class="foot"><code>warsaw-map/miejsce/most-slasko-dabrowski/index.html</code><span class="path">/warsaw-map/miejsce/most-slasko-dabrowski/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="muzeum narodowe w warszawie national museum in warsaw muzea i galerie · srodmiescie · precyzja: dokładne — najwieksze muzeum sztuki w polsce, załozone w 1862. warsaw-map/miejsce/muzeum-narodowe/index.html /warsaw-map/miejsce/muzeum-narodowe/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/muzeum-narodowe/">Muzeum Narodowe w Warszawie</a></div>
+        <p class="desc">Muzea i galerie · Śródmieście · precyzja: dokładne — Największe muzeum sztuki w Polsce, założone w 1862.</p>
+        <p class="foot"><code>warsaw-map/miejsce/muzeum-narodowe/index.html</code><span class="path">/warsaw-map/miejsce/muzeum-narodowe/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="ogrod saski saxon garden parki i ogrody · srodmiescie · precyzja: dokładne — najstarszy park publiczny warszawy (1727), z grobem nieznanego zołnierza. warsaw-map/miejsce/ogrod-saski/index.html /warsaw-map/miejsce/ogrod-saski/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/ogrod-saski/">Ogród Saski</a></div>
+        <p class="desc">Parki i ogrody · Śródmieście · precyzja: dokładne — Najstarszy park publiczny Warszawy (1727), z Grobem Nieznanego Żołnierza.</p>
+        <p class="foot"><code>warsaw-map/miejsce/ogrod-saski/index.html</code><span class="path">/warsaw-map/miejsce/ogrod-saski/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="pałac kultury i nauki palace of culture and science pałace i zabytki · srodmiescie · precyzja: dokładne — 237 metrow stali i betonu, podarunek zsrr z 1955 roku. warsaw-map/miejsce/pkin/index.html /warsaw-map/miejsce/pkin/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/pkin/">Pałac Kultury i Nauki</a></div>
+        <p class="desc">Pałace i zabytki · Śródmieście · precyzja: dokładne — 237 metrów stali i betonu, podarunek ZSRR z 1955 roku.</p>
+        <p class="foot"><code>warsaw-map/miejsce/pkin/index.html</code><span class="path">/warsaw-map/miejsce/pkin/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="plac grzybowski grzybowski square ulice i podworka · srodmiescie · precyzja: dokładne — plac przy ulicy proznej, z wieza cisnien i kosciołem wszystkich swietych. warsaw-map/miejsce/plac-grzybowski/index.html /warsaw-map/miejsce/plac-grzybowski/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/plac-grzybowski/">Plac Grzybowski</a></div>
+        <p class="desc">Ulice i podwórka · Śródmieście · precyzja: dokładne — Plac przy ulicy Próżnej, z wieżą ciśnień i kościołem Wszystkich Świętych.</p>
+        <p class="foot"><code>warsaw-map/miejsce/plac-grzybowski/index.html</code><span class="path">/warsaw-map/miejsce/plac-grzybowski/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="plac zbawiciela saviour square ulice i podworka · srodmiescie · precyzja: dokładne — rondo z kosciołem najswietszego zbawiciela (1903), jeden z symboli warszawy. warsaw-map/miejsce/plac-zbawiciela/index.html /warsaw-map/miejsce/plac-zbawiciela/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/plac-zbawiciela/">Plac Zbawiciela</a></div>
+        <p class="desc">Ulice i podwórka · Śródmieście · precyzja: dokładne — Rondo z kościołem Najświętszego Zbawiciela (1903), jeden z symboli Warszawy.</p>
+        <p class="foot"><code>warsaw-map/miejsce/plac-zbawiciela/index.html</code><span class="path">/warsaw-map/miejsce/plac-zbawiciela/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="pokoj map (fikcja) map room (fiction) miejsca fikcyjne (gra) · srodmiescie · precyzja: fikcja — piwnica z mapa warszawy na całej scianie — centralne miejsce produkcji. warsaw-map/miejsce/pokoj-map/index.html /warsaw-map/miejsce/pokoj-map/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/pokoj-map/">Pokój map (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Śródmieście · precyzja: fikcja — Piwnica z mapą Warszawy na całej ścianie — centralne miejsce produkcji.</p>
+        <p class="foot"><code>warsaw-map/miejsce/pokoj-map/index.html</code><span class="path">/warsaw-map/miejsce/pokoj-map/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="polin muzeum historii zydow polskich polin museum of the history of polish jews muzea i galerie · srodmiescie · precyzja: dokładne — muzeum tysiaca lat historii na terenie dawnego getta. warsaw-map/miejsce/polin/index.html /warsaw-map/miejsce/polin/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/polin/">POLIN Muzeum Historii Żydów Polskich</a></div>
+        <p class="desc">Muzea i galerie · Śródmieście · precyzja: dokładne — Muzeum tysiąca lat historii na terenie dawnego getta.</p>
+        <p class="foot"><code>warsaw-map/miejsce/polin/index.html</code><span class="path">/warsaw-map/miejsce/polin/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="rynek starego miasta old town market square stare miasto · srodmiescie · precyzja: dokładne — kwiatowski rynek z 1827 roku, syrenka posrodku i cztery kamienice-bryły odbudowane po 1945. warsaw-map/miejsce/rynek/index.html /warsaw-map/miejsce/rynek/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/rynek/">Rynek Starego Miasta</a></div>
+        <p class="desc">Stare Miasto · Śródmieście · precyzja: dokładne — Kwiatowski rynek z 1827 roku, Syrenka pośrodku i cztery kamienice-bryły odbudowane po 1945.</p>
+        <p class="foot"><code>warsaw-map/miejsce/rynek/index.html</code><span class="path">/warsaw-map/miejsce/rynek/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="stacja metra centrum centrum metro station dworce i transport · srodmiescie · precyzja: rejon — najgłebsza stacja linii m1, z peronem w kształcie wyspy. warsaw-map/miejsce/metro-centrum/index.html /warsaw-map/miejsce/metro-centrum/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/metro-centrum/">Stacja metra Centrum</a></div>
+        <p class="desc">Dworce i transport · Śródmieście · precyzja: rejon — Najgłębsza stacja linii M1, z peronem w kształcie wyspy.</p>
+        <p class="foot"><code>warsaw-map/miejsce/metro-centrum/index.html</code><span class="path">/warsaw-map/miejsce/metro-centrum/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="taras widokowy (fikcja) observation deck (fiction) miejsca fikcyjne (gra) · srodmiescie · precyzja: fikcja — taras na dachu, z ktorego grupa patrzy na miasto noca. warsaw-map/miejsce/taras-widokowy/index.html /warsaw-map/miejsce/taras-widokowy/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/taras-widokowy/">Taras widokowy (fikcja)</a></div>
+        <p class="desc">Miejsca fikcyjne (gra) · Śródmieście · precyzja: fikcja — Taras na dachu, z którego grupa patrzy na miasto nocą.</p>
+        <p class="foot"><code>warsaw-map/miejsce/taras-widokowy/index.html</code><span class="path">/warsaw-map/miejsce/taras-widokowy/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="teatr wielki opera narodowa grand theatre and national opera kamienice i architektura · srodmiescie · precyzja: dokładne — jeden z najwiekszych teatrow w europie, otwarty w 1833. warsaw-map/miejsce/teatr-wielki/index.html /warsaw-map/miejsce/teatr-wielki/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/teatr-wielki/">Teatr Wielki Opera Narodowa</a></div>
+        <p class="desc">Kamienice i architektura · Śródmieście · precyzja: dokładne — Jeden z największych teatrów w Europie, otwarty w 1833.</p>
+        <p class="foot"><code>warsaw-map/miejsce/teatr-wielki/index.html</code><span class="path">/warsaw-map/miejsce/teatr-wielki/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="ulica nowy swiat nowy swiat street ulice i podworka · srodmiescie · precyzja: rejon — dawna droga do folwarku, dzis reprezentacyjna ulica z kawiarniami. warsaw-map/miejsce/nowy-swiat/index.html /warsaw-map/miejsce/nowy-swiat/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/nowy-swiat/">Ulica Nowy Świat</a></div>
+        <p class="desc">Ulice i podwórka · Śródmieście · precyzja: rejon — Dawna droga do folwarku, dziś reprezentacyjna ulica z kawiarniami.</p>
+        <p class="foot"><code>warsaw-map/miejsce/nowy-swiat/index.html</code><span class="path">/warsaw-map/miejsce/nowy-swiat/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="zamek krolewski w warszawie royal castle stare miasto · srodmiescie · precyzja: dokładne — rezydencja krolow polski na skarpie wislanej, wysadzona w 1944 i odbudowana z rubble w latach 1971–1984. warsaw-map/miejsce/zamek-krolewski/index.html /warsaw-map/miejsce/zamek-krolewski/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/zamek-krolewski/">Zamek Królewski w Warszawie</a></div>
+        <p class="desc">Stare Miasto · Śródmieście · precyzja: dokładne — Rezydencja królów Polski na skarpie wiślanej, wysadzona w 1944 i odbudowana z rubble w latach 1971–1984.</p>
+        <p class="foot"><code>warsaw-map/miejsce/zamek-krolewski/index.html</code><span class="path">/warsaw-map/miejsce/zamek-krolewski/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="zamek ujazdowski (centrum sztuki wspołczesnej) ujazdow castle (centre for contemporary art) muzea i galerie · srodmiescie · precyzja: dokładne — zamek z 1624 roku, po wojnie odbudowany jako centrum sztuki wspołczesnej. warsaw-map/miejsce/zamek-ujazdowski/index.html /warsaw-map/miejsce/zamek-ujazdowski/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/zamek-ujazdowski/">Zamek Ujazdowski (Centrum Sztuki Współczesnej)</a></div>
+        <p class="desc">Muzea i galerie · Śródmieście · precyzja: dokładne — Zamek z 1624 roku, po wojnie odbudowany jako centrum sztuki współczesnej.</p>
+        <p class="foot"><code>warsaw-map/miejsce/zamek-ujazdowski/index.html</code><span class="path">/warsaw-map/miejsce/zamek-ujazdowski/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="łazienki krolewskie łazienki krolewskie (royal baths park) parki i ogrody · srodmiescie · precyzja: dokładne — 76 hektarow ogrodow i pałac na wyspie — letnia rezydencja ostatniego krola polski. warsaw-map/miejsce/lazienki/index.html /warsaw-map/miejsce/lazienki/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/lazienki/">Łazienki Królewskie</a></div>
+        <p class="desc">Parki i ogrody · Śródmieście · precyzja: dokładne — 76 hektarów ogrodów i Pałac na Wyspie — letnia rezydencja ostatniego króla Polski.</p>
+        <p class="foot"><code>warsaw-map/miejsce/lazienki/index.html</code><span class="path">/warsaw-map/miejsce/lazienki/</span></p>
+      </li>
+      <li class="entry" data-group="places" data-search="cytadela warszawska warsaw citadel miejsca historyczne · zoliborz · precyzja: dokładne — twierdza z 1832–1836, zbudowana po powstaniu listopadowym, z x pawilonem wieziennym. warsaw-map/miejsce/cytadela/index.html /warsaw-map/miejsce/cytadela/">
+        <div class="head"><a class="title" href="warsaw-map/miejsce/cytadela/">Cytadela Warszawska</a></div>
+        <p class="desc">Miejsca historyczne · Żoliborz · precyzja: dokładne — Twierdza z 1832–1836, zbudowana po powstaniu listopadowym, z X Pawilonem Więziennym.</p>
+        <p class="foot"><code>warsaw-map/miejsce/cytadela/index.html</code><span class="path">/warsaw-map/miejsce/cytadela/</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" aria-labelledby="g-tests">
+    <h2 id="g-tests">Testy animacji <span class="count">6</span></h2>
+    <p class="gdesc">Odtwarzacze testów 2D/2.5D (PL/EN).</p>
+    <ul class="pages">
+      <li class="entry" data-group="tests" data-search="pokoj map — test 2d map room — 2d test test animacji 2d, 28 s animation_test/index.html /animation_test/">
+        <div class="head"><a class="title" href="ANIMATION_TEST/">Pokój map — test 2D</a></div>
+        <p class="desc">Test animacji 2D, 28 s</p>
+        <p class="foot"><code>ANIMATION_TEST/index.html</code><span class="path">/ANIMATION_TEST/</span></p>
+      </li>
+      <li class="entry" data-group="tests" data-search="the unmapped bridge the unmapped bridge test animacji 2d, 6 s animation_test/02-unmapped-bridge/index.html /animation_test/02-unmapped-bridge/">
+        <div class="head"><a class="title" href="ANIMATION_TEST/02-unmapped-bridge/">The Unmapped Bridge</a></div>
+        <p class="desc">Test animacji 2D, 6 s</p>
+        <p class="foot"><code>ANIMATION_TEST/02-unmapped-bridge/index.html</code><span class="path">/ANIMATION_TEST/02-unmapped-bridge/</span></p>
+      </li>
+      <li class="entry" data-group="tests" data-search="druga mapa / stadion second map / stadium test animacji 03, 28 s animation_test/03-stadion-druga-mapa/index.html /animation_test/03-stadion-druga-mapa/">
+        <div class="head"><a class="title" href="ANIMATION_TEST/03-stadion-druga-mapa/">Druga mapa / Stadion</a></div>
+        <p class="desc">Test animacji 03, 28 s</p>
+        <p class="foot"><code>ANIMATION_TEST/03-stadion-druga-mapa/index.html</code><span class="path">/ANIMATION_TEST/03-stadion-druga-mapa/</span></p>
+      </li>
+      <li class="entry" data-group="tests" data-search="nocny tramwaj „czworka” night tram “four” test animacji 04, 28 s animation_test/04-nocny-tramwaj-czworka/index.html /animation_test/04-nocny-tramwaj-czworka/">
+        <div class="head"><a class="title" href="ANIMATION_TEST/04-nocny-tramwaj-czworka/">Nocny tramwaj „Czwórka”</a></div>
+        <p class="desc">Test animacji 04, 28 s</p>
+        <p class="foot"><code>ANIMATION_TEST/04-nocny-tramwaj-czworka/index.html</code><span class="path">/ANIMATION_TEST/04-nocny-tramwaj-czworka/</span></p>
+      </li>
+      <li class="entry" data-group="tests" data-search="warszawa w swietle warsaw in light pokaz zoomow i przejsc, 28 s animation_test/05-warszawa-w-swietle/index.html /animation_test/05-warszawa-w-swietle/">
+        <div class="head"><a class="title" href="ANIMATION_TEST/05-warszawa-w-swietle/">Warszawa w świetle</a></div>
+        <p class="desc">Pokaz zoomów i przejść, 28 s</p>
+        <p class="foot"><code>ANIMATION_TEST/05-warszawa-w-swietle/index.html</code><span class="path">/ANIMATION_TEST/05-warszawa-w-swietle/</span></p>
+      </li>
+      <li class="entry" data-group="tests" data-search="keyframe cinema keyframe cinema zoomy, pane i tekst pisany animation_test/06-keyframe-zoom-transitions/index.html /animation_test/06-keyframe-zoom-transitions/">
+        <div class="head"><a class="title" href="ANIMATION_TEST/06-keyframe-zoom-transitions/">Keyframe Cinema</a></div>
+        <p class="desc">Zoomy, pane i tekst pisany</p>
+        <p class="foot"><code>ANIMATION_TEST/06-keyframe-zoom-transitions/index.html</code><span class="path">/ANIMATION_TEST/06-keyframe-zoom-transitions/</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" aria-labelledby="g-tool">
+    <h2 id="g-tool">Narzędzia <span class="count">5</span></h2>
+    <p class="gdesc">Laboratoria, panele i narzędzia produkcyjne.</p>
+    <ul class="pages">
+      <li class="entry" data-group="tool" data-search="konfigurator strony website modifier visual configurator &amp; prompt generator universal-website-modifier/index.html /universal-website-modifier/">
+        <div class="head"><a class="title" href="universal-website-modifier/">Konfigurator strony</a></div>
+        <p class="desc">Visual configurator &amp; prompt generator</p>
+        <p class="foot"><code>universal-website-modifier/index.html</code><span class="path">/universal-website-modifier/</span></p>
+      </li>
+      <li class="entry" data-group="tool" data-search="test google flow · 24 → 25 google flow test · 24 → 25 zestaw testowy veo: para kadrow, pre-flight, prompt z kopiowaniem i lista kontroli flow-test/index.html /flow-test/">
+        <div class="head"><a class="title" href="flow-test/">Test Google Flow · 24 → 25</a></div>
+        <p class="desc">Zestaw testowy Veo: para kadrów, pre-flight, prompt z kopiowaniem i lista kontroli</p>
+        <p class="foot"><code>flow-test/index.html</code><span class="path">/flow-test/</span></p>
+      </li>
+      <li class="entry" data-group="tool" data-search="obsada głosow voice cast kto mowi w historii: role, pula aktorow z probkami i policzone nagrania cinematic/voice/casting.html /cinematic/voice/casting.html">
+        <div class="head"><a class="title" href="cinematic/voice/casting.html">Obsada głosów</a></div>
+        <p class="desc">Kto mówi w historii: role, pula aktorów z próbkami i policzone nagrania</p>
+        <p class="foot"><code>cinematic/voice/casting.html</code><span class="path">/cinematic/voice/casting.html</span></p>
+      </li>
+      <li class="entry" data-group="tool" data-search="przesłuchania lektora narrator auditions archiwum probek głosu: to samo zdanie, rozne barwy — materiał do decyzji cinematic/voice/auditions/index.html /cinematic/voice/auditions/">
+        <div class="head"><a class="title" href="cinematic/voice/auditions/">Przesłuchania lektora</a></div>
+        <p class="desc">Archiwum próbek głosu: to samo zdanie, różne barwy — materiał do decyzji</p>
+        <p class="foot"><code>cinematic/voice/auditions/index.html</code><span class="path">/cinematic/voice/auditions/</span></p>
+      </li>
+      <li class="entry" data-group="tool" data-search="voice lab — probki głosu voice lab laboratorium głosu: 10 probek emocji + całe audio projektu (lektor, sfx, ambienty) w jednym miejscu, z odsłuchem i filtrami glos.html /glos.html">
+        <div class="head"><a class="title" href="glos.html">Voice Lab — próbki głosu</a></div>
+        <p class="desc">Laboratorium głosu: 10 próbek emocji + całe audio projektu (lektor, SFX, ambienty) w jednym miejscu, z odsłuchem i filtrami</p>
+        <p class="foot"><code>glos.html</code><span class="path">/glos.html</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" aria-labelledby="g-demo">
+    <h2 id="g-demo">Dema <span class="count">2</span></h2>
+    <p class="gdesc">Wersje demonstracyjne pakietów.</p>
+    <ul class="pages">
+      <li class="entry" data-group="demo" data-search="demo multimedialne multimedia demo wczesniejsze demo (kandydat do scalenia z anim/demo) demo/index.html /demo/">
+        <div class="head"><a class="title" href="demo/">Demo multimedialne</a> <span class="tag">legacy</span></div>
+        <p class="desc">Wcześniejsze demo (kandydat do scalenia z anim/demo)</p>
+        <p class="foot"><code>demo/index.html</code><span class="path">/demo/</span></p>
+      </li>
+      <li class="entry" data-group="demo" data-search="serial studio 2d — demo serial studio 2d — demo live demo pakietu produkcyjnego anim/demo/index.html /anim/demo/">
+        <div class="head"><a class="title" href="anim/demo/">Serial Studio 2D — demo</a></div>
+        <p class="desc">Live demo pakietu produkcyjnego</p>
+        <p class="foot"><code>anim/demo/index.html</code><span class="path">/anim/demo/</span></p>
+      </li>
+    </ul>
+  </section>
+  <section class="group" aria-labelledby="g-other">
+    <h2 id="g-other">Indeks i panele <span class="count">3</span></h2>
+    <p class="gdesc">Ta lista, podglądy gałęzi i panele pomocnicze.</p>
+    <ul class="pages">
+      <li class="entry" data-group="other" data-search="panel produkcji  panel produkcji warsaw map: 112 kadrow (keyframe), sceny i postacie (action) powiazane z miejscami warszawy. przypisywanie kadrow do miejsc bez backendu. warsaw-map/production.html /warsaw-map/production.html">
+        <div class="head"><a class="title" href="warsaw-map/production.html">Panel produkcji</a></div>
+        <p class="desc">Panel produkcji WARSAW MAP: 112 kadrów (KEYFRAME), sceny i postacie (ACTION) powiązane z miejscami Warszawy. Przypisywanie kadrów do miejsc bez backendu.</p>
+        <p class="foot"><code>warsaw-map/production.html</code><span class="path">/warsaw-map/production.html</span></p>
+      </li>
+      <li class="entry" data-group="other" data-search="podglad gałezi  zywe podglady wersji strony z kazdej gałezi repo adrianmikigo-cloud/04. podglad-galezi.html /podglad-galezi.html">
+        <div class="head"><a class="title" href="podglad-galezi.html">Podgląd gałęzi</a></div>
+        <p class="desc">Żywe podglądy wersji strony z każdej gałęzi repo adrianmikigo-cloud/04.</p>
+        <p class="foot"><code>podglad-galezi.html</code><span class="path">/podglad-galezi.html</span></p>
+      </li>
+      <li class="entry" data-group="other" data-search="swiat gry i ksiega  game world i book/comic w swiecie warsaw five: piec misji gry filmowej five voices, szesc miejsc na mapie warszawy i 42 rozkładowki interaktywnej ksiegi. warsaw-map/world.html /warsaw-map/world.html">
+        <div class="head"><a class="title" href="warsaw-map/world.html">Świat gry i księga</a></div>
+        <p class="desc">GAME WORLD i BOOK/COMIC w świecie WARSAW FIVE: pięć misji gry filmowej FIVE VOICES, sześć miejsc na mapie Warszawy i 42 rozkładówki interaktywnej księgi.</p>
+        <p class="foot"><code>warsaw-map/world.html</code><span class="path">/warsaw-map/world.html</span></p>
+      </li>
+    </ul>
+  </section>
+  <p class="empty-note" id="empty">Brak stron pasujących do filtra.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>WARSAW MAP · 04 · Lista stron · <a href="./">strona główna</a> ·
+      <a href="sitemap.xml">sitemap.xml</a> · <a href="plansze.html">plansze Full HD</a> ·
+      <a href="glos.html">Voice Lab</a> · <a href="podglad-galezi.html">podgląd gałęzi</a></p>
+    <p>Regeneracja: <code>python3 tools/build_pages_list.py</code> · kontrola w CI:
+      <code>python3 tools/build_pages_list.py --check</code> · rejestr:
+      <a href="WORKFLOW_REGISTRY.md">WORKFLOW_REGISTRY.md</a> (S-45)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.entry'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.group'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var q = document.getElementById('q');
+  var result = document.getElementById('result');
+  var empty = document.getElementById('empty');
+  var fold = function (s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  };
+  var group = 'all';
+  function apply() {
+    var needle = fold(q.value.trim());
+    var shown = 0;
+    entries.forEach(function (el) {
+      var okGroup = group === 'all' || el.getAttribute('data-group') === group;
+      var okQuery = !needle || el.getAttribute('data-search').indexOf(needle) !== -1;
+      var on = okGroup && okQuery;
+      el.hidden = !on;
+      if (on) shown += 1;
+    });
+    sections.forEach(function (sec) {
+      sec.hidden = !sec.querySelector('.entry:not([hidden])');
+    });
+    result.textContent = shown === entries.length ? '' : 'Pokazano ' + shown + ' z ' + entries.length + ' stron';
+    empty.classList.toggle('on', shown === 0);
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      group = chip.getAttribute('data-filter');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

@@ -39,6 +39,7 @@ powstaje folder) — dzięki temu nazwy nie rozjeżdżają się między stroną,
 | **WALLPAPER** | *Arcane / Fortiche* | `wallpaper.html` | [/04/wallpaper.html](https://adrianmikigo-cloud.github.io/04/wallpaper.html) | galeria wallpaperów | live |
 | **WALLPAPERS ARCANE OIL** | *Cinematic Character Wallpapers* | `wallpapers_arcane_oil/` | [/04/wallpapers_arcane_oil/](https://adrianmikigo-cloud.github.io/04/wallpapers_arcane_oil/) | galeria wallpaperów 16:9 (3840×2160) | live |
 | **STORY STUDIO** | *Warsztat opowieści* | `story-studio/` | [/04/story-studio/](https://adrianmikigo-cloud.github.io/04/story-studio/) | narzędzie do budowy scen | live |
+| **PAGE LIST** | *Lista stron* | `strony.html` | [/04/strony.html](https://adrianmikigo-cloud.github.io/04/strony.html) | indeks wszystkich opublikowanych stron (ten sam zbiór co `sitemap.xml`, generator S-45) | live |
 
 ## Hierarchia marek
 

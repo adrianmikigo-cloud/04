@@ -65,6 +65,7 @@ const PAGES = [
   'wallpaper.html',
   'glos.html',
   'plansze.html',
+  'strony.html',
   'podglad-galezi.html',
   'library/index.html',
   'flow/index.html',

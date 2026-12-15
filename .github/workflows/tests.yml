@@ -38,6 +38,12 @@ jobs:
         run: python3 tests/city-reborn-check.py
       - name: Testy stron miejsc
         run: python3 tests/place-pages.py
+      - name: Lista stron (S-45)
+        # Generator + jego testy: każda opublikowana strona na liście dokładnie raz,
+        # zbiór = sitemap.xml, linki względne rozwiązują się do plików, --check.
+        run: |
+          python3 tests/pages-list.py
+          python3 tools/build_pages_list.py --check
       - name: Build idempotentny
         run: python3 tests/build-idempotent.py
       - name: Bramka na prawdziwym archiwum
