@@ -98,6 +98,12 @@ jobs:
         # glos.html jest generowana z plików audio w całym repo (S-35). Nowa
         # próbka bez przebudowy strony zatrzymuje deploy.
         run: python3 tools/build_voice_lab.py --check
+      - name: Build page list
+        # S-45: strony.html — wszystkie opublikowane strony w jednym indeksie.
+        # Ten sam zbiór stron co sitemap (S-39); --check pilnuje aktualności.
+        run: |
+          python3 tools/build_pages_list.py
+          python3 tools/build_pages_list.py --check
       - name: Check page metadata
         # S-38: unique titles, descriptions, lang, single h1, canonical, og:title.
         # Mechanical gaps can be repaired with tools/check_meta.py --fix.

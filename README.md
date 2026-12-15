@@ -17,6 +17,7 @@ history — and that someone has been erasing parts of it for seventy years.
 | FLOW — trailer room: 28 cuts incl. the 10 `flow/` clips (8 themes × 8 layouts, static-first) | https://adrianmikigo-cloud.github.io/04/flow/ |
 | CITY REBORN — AI reconstruction of war-damaged cities (3 variants + ORIGINAL/RESTORED) | https://adrianmikigo-cloud.github.io/04/city-reborn/ |
 | FIVE VOICES — gra filmowa: *Ulica Pięciu Głosów* (4 misje, wybory, dowody, zakończenia) | https://adrianmikigo-cloud.github.io/04/cinematic/ |
+| Page list — every published page in one index (94 pages, search + groups) | https://adrianmikigo-cloud.github.io/04/strony.html |
 
 The site is fully static — no build step and no framework. Pages, scripts and artwork are served straight
 from the repository; the only external calls are Google Fonts, map tiles (ArcGIS / CARTO / OSM, with
@@ -32,6 +33,7 @@ WARSAW-FIVE/
 ├── index.html                    # the whole portfolio (single page, hash navigation)
 ├── catalog.html                  # auto-synced slider, dedicated videos section & visual catalog
 ├── video.html                    # dedicated video library and player (all branch videos)
+├── strony.html                   # every published page in one index + search (tools/build_pages_list.py, S-45)
 ├── book/                         # standalone interactive illustrated book online (GSAP 3D flip + PixiJS v8 + 42 spreads / 84 pages)
 ├── cinematic/                    # FIVE VOICES — gra filmowa „Ulica Pięciu Głosów" (silniki: story/mission/evidence/save/audio)
 ├── city-reborn/                  # CITY REBORN: archival photo → historical / modern / future reconstruction

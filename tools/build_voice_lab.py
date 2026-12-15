@@ -422,7 +422,7 @@ def render(items, meta):
 
 <footer>
   <div class="wrap">WARSAW FIVE · Voice Lab · <a href="./">strona główna</a> · <a href="plansze.html">plansze Full HD</a> ·
-  <a href="podglad-galezi.html">galeria grafik</a></div>
+  <a href="podglad-galezi.html">galeria grafik</a> · <a href="strony.html">lista stron</a></div>
 </footer>
 
 <script>

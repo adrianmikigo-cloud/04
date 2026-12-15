@@ -300,7 +300,15 @@
       "group": "tool",
       "status": "final",
       "desc_pl": "Laboratorium głosu: 10 próbek emocji + całe audio projektu (lektor, SFX, ambienty) w jednym miejscu, z odsłuchem i filtrami"
-
+    },
+    {
+      "id": "strony",
+      "href": "strony.html",
+      "title_pl": "Lista stron",
+      "title": "Page Index",
+      "group": "core",
+      "status": "final",
+      "desc_pl": "Wszystkie opublikowane strony serwisu w jednym miejscu: moduły, testy, narzędzia, dema i miejsca atlasu — z linkiem, opisem i ścieżką w repo"
     }
   ],
   "groups": {
